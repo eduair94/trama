@@ -23,6 +23,11 @@ test('leads need the token, a known source and an https address', async () => {
   expect((await send('no', { items: [lead] })).status).toBe(401);
   expect((await send(process.env.LEADS_TOKEN, { items: [{ ...lead, source: 'msp' }] })).status).toBe(400);
   expect((await send(process.env.LEADS_TOKEN, { items: [{ ...lead, url: 'javascript:alert(1)' }] })).status).toBe(400);
-  expect(await (await send(process.env.LEADS_TOKEN, { items: [lead, lead] })).json()).toEqual({ received: 2, saved: 1 });
+  const offSubject = { ...lead, url: 'https://www.elpais.com.uy/b', title: 'Resultados de la quiniela' };
+  expect(await (await send(process.env.LEADS_TOKEN, { items: [lead, lead, offSubject] })).json()).toEqual({
+    received: 3,
+    relevant: 2,
+    saved: 1,
+  });
   expect(get('SELECT published_at FROM items')).toEqual({ published_at: '2026-12-24T13:00:00.000Z' });
 });
