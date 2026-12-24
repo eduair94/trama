@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return person
     ? {
         title: `${person.name}, psiquiatra`,
-        description: `${summaryOf(person)} ${onlyTeaches(person) ? 'Cargo docente' : 'Lugares y horarios publicados'}, título registrado en el MSP y fuentes.`,
+        description: `${summaryOf(person)} Lo que publican sus lugares de trabajo, título registrado en el MSP y fuentes.`,
         alternates: { canonical: `/psiquiatras/${person.slug}` },
       }
     : { title: 'No encontramos esa ficha' };
