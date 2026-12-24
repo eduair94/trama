@@ -220,6 +220,23 @@ describe('the list', () => {
     const { people, cleared } = assemble(row, later, [], { doubtful });
     expect([people.length, cleared]).toEqual([0, 1]);
   });
+  test('somebody who goes away without their institution removing them is counted', () => {
+    const before = assemble([found('cosem')], REGISTERED, []).people;
+    expect(assemble([found('cosem')], REGISTERED, before)).toMatchObject({ unexplained: 0, renamed: 0 });
+    // The institution took them off its page.
+    expect(assemble([], REGISTERED, before).unexplained).toBe(0);
+    // A homonym got the title, or the Ministry corrected a letter of the name.
+    expect(assemble([found('cosem')], [...REGISTERED, person('9', 'ANA PRUEBA OTRA')], before)).toMatchObject({
+      people: [],
+      unexplained: 1,
+    });
+    expect(assemble([], [person('1', 'ANA LAURA PRUEVA MODELO')], before, { kept: ['cosem'] })).toMatchObject({
+      people: [],
+      unexplained: 1,
+    });
+    // Same words and one more: probably the same person, and worth a look.
+    expect(assemble([], [person('1', 'ANA LAURA PRUEBA MODELO NUEVO')], before, { kept: ['cosem'] }).renamed).toBe(1);
+  });
   test('names in capitals get their accents and particles', () => {
     expect(displayName({ given: 'MA. INES', family: 'DE LOS SANTOS' }, accentsFrom([]))).toBe('María Inés de los Santos');
   });

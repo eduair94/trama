@@ -411,12 +411,18 @@ export function assemble(
   { kept = [], doubtful = [] }: { kept?: InstitutionKey[]; doubtful?: string[] } = {},
 ) {
   const accents = accentsFrom(findings.map(({ row }) => row));
-  const earlierOnes = before.map((earlier) => ({ earlier, person: inRegister(earlier.register, register) }));
+  const named = new Set(before.map((earlier) => earlier.register));
+  const earlierOnes = before.map((earlier) => {
+    const person = inRegister(earlier.register, register);
+    const isTaken = person && person.name !== earlier.register && named.has(person.name);
+    return { earlier, person: isTaken ? undefined : person };
+  });
   const slugs = new Map(earlierOnes.flatMap(({ earlier, person }) => (person ? [[person.id, earlier.slug] as const] : [])));
   const unclear = new Set(doubtful);
   let cleared = 0;
   const people = new Map<string, Entry>();
   const problems = new Set<string>();
+  const unmatched: string[][] = [];
   for (const { institution, row } of findings) {
     let match = matchName(row, register);
     const mark = fingerprint(`${row.unsplit ?? `${row.given} ${row.family}`}`);
@@ -427,6 +433,7 @@ export function assemble(
       cleared++;
     }
     if ('problem' in match) {
+      unmatched.push(words(`${row.given} ${row.family}`));
       problems.add(`${institution ?? 'particular'}: ${row.given} ${row.family}: ${match.problem}`);
       continue;
     }
@@ -464,6 +471,13 @@ export function assemble(
       return 'person' in match ? [[match.person.id, practice.slug] as const] : [];
     }),
   );
+  const isNamed = (official: string) => unmatched.some((row) => row.length > 1 && row.every((word) => words(official).includes(word)));
+  /** Gone although a page still names them, or because the register does: it may be a new homonym or a corrected name. */
+  const unexplained = earlierOnes.filter(({ earlier, person }) => {
+    if (REMOVED.includes(fingerprint(earlier.register))) return false;
+    return !person || (!people.has(person.id) && isNamed(earlier.register));
+  }).length;
+  const renamed = earlierOnes.filter(({ earlier, person }) => person && person.name !== earlier.register).length;
   const taken = new Set([...slugs.values(), ...own.values()]);
   const listed = [...people.values()].map(({ person, names, practices }): Listed => {
     const official = new Set(words(person.name));
@@ -490,6 +504,8 @@ export function assemble(
     problems: [...problems].sort(),
     doubtful: [...unclear].sort(),
     cleared,
+    unexplained,
+    renamed,
   };
 }
 
@@ -505,9 +521,11 @@ async function readRegister() {
   return { register, on: `${day[3]}-${String(month).padStart(2, '0')}-${day[1]!.padStart(2, '0')}` };
 }
 
+/** After looking at the page, a person accepts that it lost people: ACCEPT=casmu npm run jobs -- psychiatrists */
+const isAccepted = (institution: InstitutionKey) => (process.env.ACCEPT ?? '').split(/[\s,]+/).includes(institution);
 /** One list among several of an institution: empty means that it changed, not that everybody left. */
-const filled = (rows: Row[], list: string) => {
-  if (!rows.length) throw new Error(`la lista "${list}" vino vacía`);
+const filled = (institution: InstitutionKey, rows: Row[], list: string) => {
+  if (!rows.length && !isAccepted(institution)) throw new Error(`la lista "${list}" vino vacía`);
   return rows;
 };
 const read = (key: InstitutionKey) => fetchText(INSTITUTIONS[key].source.url);
@@ -529,7 +547,7 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
         ),
         care,
       );
-    return [...filled(await rows(27, 'adultos'), 'adultos'), ...filled(await rows(38, 'ninos'), 'pediátrica')];
+    return [...filled('britanico', await rows(27, 'adultos'), 'adultos'), ...filled('britanico', await rows(38, 'ninos'), 'pediátrica')];
   },
   cosem: async () => {
     const rows = async (id: number, care: Care) =>
@@ -540,14 +558,14 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
         }),
         care,
       );
-    return [...filled(await rows(15, 'adultos'), 'adultos'), ...filled(await rows(47, 'ninos'), 'pediátrica')];
+    return [...filled('cosem', await rows(15, 'adultos'), 'adultos'), ...filled('cosem', await rows(47, 'ninos'), 'pediátrica')];
   },
   evangelico: async () => {
     const rows: Row[] = [];
     for (const specialty of ['Psiquiatría', 'Psiquiatría Infantil', 'Adolescentes Psiquiatría', 'Adicciones - Psiquiatra'])
       for (let page = 1; page <= 5; page++) {
         const html = await fetchText(`${INSTITUTIONS.evangelico.source.url}?${new URLSearchParams({ specialty, page: String(page) })}`);
-        rows.push(...filled(parseEvangelico(html), `${specialty}, página ${page}`));
+        rows.push(...filled('evangelico', parseEvangelico(html), `${specialty}, página ${page}`));
         if (
           page >=
           Number(
@@ -563,14 +581,14 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
   mp: async () => {
     if (!existsSync(MP_COPIES))
       throw new NotNow(`guardá en ${MP_COPIES} las páginas de Adultos, Pediatría y Punta del Este, desde el navegador`);
-    return readdirSync(MP_COPIES).flatMap((file) => filled(parseMp(readFileSync(`${MP_COPIES}/${file}`, 'utf8')), file));
+    return readdirSync(MP_COPIES).flatMap((file) => filled('mp', parseMp(readFileSync(`${MP_COPIES}/${file}`, 'utf8')), file));
   },
   summum: async () => {
     const api = 'https://api-gateway-externo.azurewebsites.net/api/administracion/cartilla?tipoCartilla=PROFESIONALES';
     const lists = await mapLimit(['clasica', 'access', 'pmc'], 1, (list) =>
       fetchText(`${api}&Cartilla=${list}&pagina=1&CantidadRegistrosPorPagina=60&query=psiquiatria`),
     );
-    return lists.flatMap((json, index) => filled(parseSummum(json), `${index + 1} de la cartilla`));
+    return lists.flatMap((json, index) => filled('summum', parseSummum(json), `${index + 1} de la cartilla`));
   },
   casmu: async () => parseCasmu(await read('casmu')),
   camec: async () => parseFolded(await read('camec'), '.elementor-tab-title', withComma, 'Colonia'),
@@ -672,7 +690,7 @@ export async function psychiatrists() {
     readRegister(),
     mapLimit(keys, 4, async (institution) => {
       try {
-        return filled(await READERS[institution](), 'entera').map((row): Finding => ({ institution, row }));
+        return filled(institution, await READERS[institution](), 'entera').map((row): Finding => ({ institution, row }));
       } catch (error) {
         failed.set(institution, { reason: (error as Error).message, look: !isPassing(error as Error) });
         return [];
@@ -682,19 +700,22 @@ export async function psychiatrists() {
   ]);
   if (register.length < before.registered * 0.97)
     throw new Error(`el registro pasó de ${before.registered} a ${register.length} personas: puede haber venido cortado`);
+  // Without a match, whoever asked to leave would be listed again under the corrected name.
+  const known = new Set(register.map((person) => fingerprint(person.name)));
+  const lost = REMOVED.filter((mark) => !known.has(mark)).length;
+  if (lost)
+    throw new Error(`${lost} huellas de removed-psychiatrists.ts no están en el registro: rehacelas con el nombre actual, o borralas`);
   const own = PRIVATE_PRACTICE.map(({ name }): Finding => ({ row: name }));
   const build = () => {
     const findings = lists.flat().filter(({ institution }) => !failed.has(institution!));
     return assemble([...findings, ...own], register, before.people, { kept: [...failed.keys()], doubtful: before.doubtful });
   };
   const first = build().people;
-  // After looking at the page, a person accepts the loss: ACCEPT=casmu npm run jobs -- psychiatrists
-  const accepted = (process.env.ACCEPT ?? '').split(/[\s,]+/);
   for (const key of keys) {
-    const loss = failed.has(key) || accepted.includes(key) ? undefined : lossOf(before.people, first, key);
+    const loss = failed.has(key) || isAccepted(key) ? undefined : lossOf(before.people, first, key);
     if (loss) failed.set(key, { reason: loss, look: true });
   }
-  const { people, problems, doubtful, cleared } = build();
+  const { people, problems, doubtful, cleared, unexplained, renamed } = build();
   const blank = people.flatMap((person) => person.practices.flatMap((practice) => practice.places)).filter((p) => !p.name || !p.department);
   if (blank.length) throw new Error(`${blank.length} lugares sin nombre o departamento`);
   const readOn = Object.fromEntries(
@@ -705,8 +726,6 @@ export async function psychiatrists() {
   const [then, now] = [slugs(before.people), slugs(people)];
   const [gone, added] = [[...then].filter((slug) => !now.has(slug)), [...now].filter((slug) => !then.has(slug))];
   const old = keys.filter((key) => daysSince(readOn[key] ?? '2000-01-01') >= (BY_HAND.includes(key) ? BY_HAND_LIMIT : WEEKLY_LIMIT));
-  const known = new Set(register.map((person) => fingerprint(person.name)));
-  const lost = REMOVED.filter((mark) => !known.has(mark)).length;
   // The log of the weekly run is public: there it has counts, not names of people who left or could not be confirmed.
   const names = (list: string[]) => (process.env.CI || !list.length ? '' : `: ${list.join(', ')}`);
   return [
@@ -717,11 +736,10 @@ export async function psychiatrists() {
     ...[...failed].filter(([, { look }]) => look).map(([key, { reason }]) => `REVISAR ${key}: ${reason}`),
     ...old.map((key) => `REVISAR ${key}: leída por última vez el ${readOn[key]}`),
     ...(daysSince(on) > BY_HAND_LIMIT ? [`REVISAR registro del MSP: tiene datos al ${on}`] : []),
-    ...(lost
-      ? [
-          `REVISAR bajas: ${lost} de removed-psychiatrists.ts ya no coinciden con el registro; si cambió el nombre, hay que rehacer la huella`,
-        ]
+    ...(unexplained
+      ? [`REVISAR salidas: ${unexplained} personas ya no figuran y no porque su institución las haya sacado; corré la tarea a mano`]
       : []),
+    ...(renamed ? [`REVISAR registro: ${renamed} personas cambiaron de nombre; mirá el cambio en psychiatrists.json`] : []),
     ...(cleared
       ? [`REVISAR nombres: ${cleared} filas que podían ser de dos personas ahora coinciden con una sola; corré la tarea a mano`]
       : []),
