@@ -26,11 +26,11 @@ Queda afuera: enlaces por tema entre páginas (segunda etapa), cuentas o búsque
 
 ## Opciones consideradas
 
-| Opción | A favor | En contra |
-| --- | --- | --- |
+| Opción                                    | A favor                                           | En contra                                                                        |
+| ----------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------- |
 | **A. Página en Cambio Uruguay (elegida)** | Sin infraestructura nueva; Trama ya es subdominio | Puede parecer "de" Cambio Uruguay: va sin anuncios y con los tres al mismo nivel |
-| B. Sitio propio | Neutral | Un cuarto deploy para una sola página |
-| C. La misma página en los tres | Nadie sale de su sitio | Texto triplicado que se desactualiza y contenido duplicado para Google |
+| B. Sitio propio                           | Neutral                                           | Un cuarto deploy para una sola página                                            |
+| C. La misma página en los tres            | Nadie sale de su sitio                            | Texto triplicado que se desactualiza y contenido duplicado para Google           |
 
 El responsable delegó la elección y se tomó la recomendada, A.
 
@@ -49,11 +49,11 @@ El responsable delegó la elección y se tomó la recomendada, A.
 - A 320 px pasa a dos renglones; nada se desplaza de costado. Cada enlace mide al menos 44 px de alto.
 - Sale en el HTML del servidor, funciona sin JavaScript, no se cierra y no queda fija al desplazarse.
 
-| Sitio | Dónde va | Dónde no va |
-| --- | --- | --- |
+| Sitio          | Dónde va                                                                    | Dónde no va                                                                                |
+| -------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Cambio Uruguay | Primer elemento de `VMain` en `app/layouts/default.vue`, bajo la barra fija | Layout `widget`, rutas sin marco (`isBareRoute`) y `/ayuda-si-te-quedas-sin-techo-uruguay` |
-| Con la tuya | Antes de `<header class="topbar">` en `app/layouts/default.vue` | Páginas sin el layout normal |
-| Trama | Justo antes del pie, en `app/layout.tsx` | `/ayuda` |
+| Con la tuya    | Antes de `<header class="topbar">` en `app/layouts/default.vue`             | Páginas sin el layout normal                                                               |
+| Trama          | Justo antes del pie, en `app/layout.tsx`                                    | `/ayuda`                                                                                   |
 
 En las páginas para alguien en una urgencia no hay franja: nada distrae del teléfono.
 
@@ -79,6 +79,7 @@ Texto base (se puede pulir sin sumar afirmaciones):
 > **Trama. ¿Cómo está la salud mental?** Reúne noticias, datos y dónde pedir ayuda, y sigue lo que se prometió.
 >
 > **Dónde se cruzan**
+>
 > - Lo que el Parlamento decide sobre salud mental: Con la tuya lee las sesiones y Trama las usa como fuente.
 > - Los recursos del Estado para prevenir el suicidio: la investigación está en Con la tuya; los datos y la ayuda, en Trama.
 > - Cambiar de mutualista: la guía está en Cambio Uruguay; el directorio de psiquiatras, en Trama.
