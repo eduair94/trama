@@ -234,6 +234,8 @@ describe('the list', () => {
       people: [],
       unexplained: 1,
     });
+    // The institution misspelled the surname.
+    expect(assemble([found('cosem', 'Dra. Ana Pruevba')], REGISTERED, before)).toMatchObject({ people: [], unexplained: 1 });
     // Same words and one more: probably the same person, and worth a look.
     expect(assemble([], [person('1', 'ANA LAURA PRUEBA MODELO NUEVO')], before, { kept: ['cosem'] }).renamed).toBe(1);
   });

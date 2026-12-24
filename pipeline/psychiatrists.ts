@@ -474,7 +474,9 @@ export function assemble(
       return 'person' in match ? [[match.person.id, practice.slug] as const] : [];
     }),
   );
-  const isNamed = (official: string) => unmatched.some((row) => row.length > 1 && row.every((word) => words(official).includes(word)));
+  // One word may differ: a surname misspelled on the page. It only decides whether a person should look.
+  const isNamed = (official: string) =>
+    unmatched.some((row) => row.length > 1 && row.filter((word) => !words(official).includes(word)).length < 2);
   /** Gone although a page still names them, or because the register does: it may be a new homonym or a corrected name. */
   const unexplained = earlierOnes.filter(({ earlier, person }) => {
     if (REMOVED.includes(fingerprint(earlier.register))) return false;
@@ -626,12 +628,14 @@ export function nextPrices(url: string) {
   return url.replace(/(enero|julio)-\d{4}$/, month === 'enero' ? `julio-${year}` : `enero-${Number(year) + 1}`);
 }
 
+const titleOf = (html: string) => tidy(load(html)('title').first().text()).slice(0, 60);
 /** What a private practice page must still say for its entry to stand: the surname and the phone. Some sites answer
- * programs with a waiting page instead, which never speaks of psychiatry: that is not reading it. */
+ * programs with a waiting page now and then: that is not reading it. */
+const WAITING = /one moment|just a moment|un momento|attention required|checking your browser|verificando/i;
 export function missingFrom(html: string, practice: { name: Name; phone?: string }) {
   const $ = load(html);
   const text = $.text();
-  if (!/psiquiatr/.test(plain(text))) throw new NotNow(`devolvió otra cosa: "${tidy($('title').text()).slice(0, 60)}"`);
+  if (WAITING.test($('title').text())) throw new NotNow(`devolvió otra cosa: "${titleOf(html)}"`);
   const digits = (value: string) => value.replace(/\D/g, '').replace(/^0/, '');
   const surname = words(practice.name.family).every((word) => plain(text).includes(word));
   const phone = !practice.phone || digits(html).includes(digits(practice.phone));
@@ -645,8 +649,12 @@ async function changedByHand() {
     const old =
       daysSince(practice.checkedOn) > BY_HAND_LIMIT ? [`REVISAR ${practice.slug}: leída por última vez el ${practice.checkedOn}`] : [];
     try {
-      const missing = missingFrom(await fetchText(practice.source.url), practice);
-      return [...old, ...(missing.length ? [`REVISAR ${practice.slug}: su página ya no dice ${missing.join(' ni ')}`] : [])];
+      const html = await fetchText(practice.source.url);
+      const missing = missingFrom(html, practice);
+      return [
+        ...old,
+        ...(missing.length ? [`REVISAR ${practice.slug}: su página ya no dice ${missing.join(' ni ')}. Título: "${titleOf(html)}"`] : []),
+      ];
     } catch (error) {
       return [
         ...old,
@@ -694,7 +702,10 @@ export async function psychiatrists() {
     readRegister(),
     mapLimit(keys, 4, async (institution) => {
       try {
-        return filled(institution, await READERS[institution](), 'entera').map((row): Finding => ({ institution, row }));
+        const rows = filled(institution, await READERS[institution](), 'entera');
+        // Accepting a loss is not accepting a page that was never read.
+        if (!rows.length && countOf(before.people, institution) > 3) throw new Error('vino vacía y tenía más de tres personas');
+        return rows.map((row): Finding => ({ institution, row }));
       } catch (error) {
         failed.set(institution, { reason: (error as Error).message, look: !isPassing(error as Error) });
         return [];

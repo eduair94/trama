@@ -55,10 +55,11 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           # A push made with this token starts no workflow, so CI, which also deploys, is started by hand.
+          before=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           gh workflow run ci.yml --ref main
           # Nobody is told when a run started by a bot fails, so this one waits for it and fails with it.
           sleep 20
-          run=$(gh run list --workflow ci.yml --event workflow_dispatch --branch main --limit 1 --json databaseId --jq '.[0].databaseId')
+          run=$(gh run list --workflow ci.yml --event workflow_dispatch --branch main --created ">=$before" --limit 1 --json databaseId --jq '.[0].databaseId')
           gh run watch "$run" --exit-status --interval 30 > /dev/null
       - name: What a person has to look at
         if: always() && github.event_name != 'pull_request'
