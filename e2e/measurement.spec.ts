@@ -147,6 +147,17 @@ test('a source that is opened counts, by its site only', async ({ page }) => {
   expect((await sent(page))[1]).toEqual(['source_open', 'iris.paho.org']);
 });
 
+test('going to another site of the family is not opening a source', async ({ page }) => {
+  await watch(page);
+  await page.goto('/como-trabajamos');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
+  await page.locator('[data-family]').getByRole('link', { name: 'Con la tuya' }).click();
+  await page.locator('main a[href^="https://iris.paho.org"]').click();
+  expect((await sent(page)).slice(1)).toEqual([['source_open', 'iris.paho.org']]);
+});
+
 test('a phone link or a new tab does not end the measurement, and help still loads anew', async ({ page, context }) => {
   await watch(page);
   await page.goto('/');

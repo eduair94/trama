@@ -49,11 +49,11 @@ El responsable delegó la elección y se tomó la recomendada, A.
 - A 320 px pasa a dos renglones; nada se desplaza de costado. Cada enlace mide al menos 44 px de alto.
 - Sale en el HTML del servidor, funciona sin JavaScript, no se cierra y no queda fija al desplazarse.
 
-| Sitio          | Dónde va                                                                    | Dónde no va                                                                                |
-| -------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Cambio Uruguay | Primer elemento de `VMain` en `app/layouts/default.vue`, bajo la barra fija | Layout `widget`, rutas sin marco (`isBareRoute`) y `/ayuda-si-te-quedas-sin-techo-uruguay` |
-| Con la tuya    | Antes de `<header class="topbar">` en `app/layouts/default.vue`             | Páginas sin el layout normal                                                               |
-| Trama          | Justo antes del pie, en `app/layout.tsx`                                    | `/ayuda`                                                                                   |
+| Sitio          | Dónde va                                                                                                         | Dónde no va                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Cambio Uruguay | Primer elemento de `VMain` en `app/layouts/default.vue`, bajo la barra fija; por debajo de 960 px, antes del pie | Layout `widget`, rutas sin marco (`isBareRoute`) y `/ayuda-si-te-quedas-sin-techo-uruguay` |
+| Con la tuya    | Antes de `<header class="topbar">` en `app/layouts/default.vue`                                                  | Páginas sin el layout normal                                                               |
+| Trama          | Justo antes del pie, en `app/layout.tsx`                                                                         | `/ayuda`                                                                                   |
 
 En las páginas para alguien en una urgencia no hay franja: nada distrae del teléfono.
 
@@ -137,6 +137,8 @@ actual.
 
 - El nombre "Uruguay a la vista".
 - En Cambio Uruguay la franja va bajo la barra y no encima: la barra es fija y correrla obligaría a recalcular todo el layout.
+- En el celular, la franja de Cambio Uruguay cierra la página. Arriba corría el primer aviso de `/alquileres-uruguay` más allá del límite que ese
+  repo fija y prueba desde el reclamo del 22/12/2026.
 - Sin franja en las páginas de urgencia.
 - Franja sin UTM, para que el enlace sea idéntico en todos lados.
 - Salir con la dirección actual de Trama, sin esperar `tramasalud.uy`.
