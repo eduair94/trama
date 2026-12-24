@@ -105,7 +105,9 @@ test('a wrong address is caught before sending, with the message still there', a
 
 test('titles and quotes in another language say which one', async ({ page }) => {
   await page.goto('/noticias?q=udelar');
-  await page.locator('main h2 a, main h3 a').last().click();
+  await page
+    .getByRole('link', { name: 'Un estudio de la Udelar describe la espera para la primera consulta en salud mental', exact: true })
+    .click();
   await expect(page.locator('main a[lang=en]')).toHaveCount(1);
   await expect(page.locator('main dd [lang=en]')).toHaveCount(2);
 });
