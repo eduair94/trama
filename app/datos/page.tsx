@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) => (
-  <table className="mt-4 w-full border-collapse font-sans text-small md:text-body">
+  <table className="mt-4 w-full table-fixed border-collapse font-sans text-small md:text-body">
     <caption className="mb-2 text-left font-bold">{caption}</caption>
     <thead>
       <tr className="border-b-3 border-line">

@@ -20,6 +20,8 @@ export interface HelpLine {
 export interface Step {
   title: string;
   detail: string;
+  /** An address to write to, shown as a link. */
+  mail?: string;
   source: Source;
 }
 
@@ -221,7 +223,8 @@ export const COMPLAINTS: Step[] = [
   {
     title: 'Después, en el Ministerio de Salud Pública',
     detail:
-      'En línea, por correo a atencionalusuario@msp.gub.uy, por teléfono al 1934 (internos 5023 y 5026) o en persona en 18 de Julio 1892, Montevideo, de lunes a viernes de 9 a 15. En el resto del país, en la Dirección Departamental de Salud.',
+      'En línea, por correo, por teléfono al 1934 (internos 5023 y 5026) o en persona en 18 de Julio 1892, Montevideo, de lunes a viernes de 9 a 15. En el resto del país, en la Dirección Departamental de Salud.',
+    mail: 'atencionalusuario@msp.gub.uy',
     source: {
       name: 'MSP, denuncias a instituciones de salud',
       url: 'https://www.gub.uy/tramites/sistema-unico-denuncias-instituciones-salud',
@@ -230,7 +233,8 @@ export const COMPLAINTS: Step[] = [
   {
     title: 'Por internaciones, residenciales o derechos',
     detail:
-      'La Comisión Nacional de Contralor de la Atención en Salud Mental recibe denuncias de cualquier persona que conozca la situación en forma directa. Correo: comisioncontralorsaludmental@msp.gub.uy.',
+      'La Comisión Nacional de Contralor de la Atención en Salud Mental recibe denuncias de cualquier persona que conozca la situación en forma directa.',
+    mail: 'comisioncontralorsaludmental@msp.gub.uy',
     source: { name: 'MSP, denuncia sobre atención en salud mental', url: 'https://www.gub.uy/tramites/denuncia-atencion-salud-mental' },
   },
 ];

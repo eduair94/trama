@@ -13,6 +13,8 @@ test('the first stop of the keyboard jumps over the header', async ({ page }) =>
 for (const width of [1440, 390])
   test(`every stop of the keyboard can be seen at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
+    // A smooth scroll still moving when the box is read would look like a hidden stop.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const path of ['/', '/contacto', '/ayuda']) {
       await page.goto(path);
       const stops = await page

@@ -62,4 +62,4 @@ TITLES.concat(
   );
   if (index === 1) run('UPDATE stories SET reviewed_at = ? WHERE id = ?', now(), id);
 });
-console.log(closeIssues().join('\n'));
+console.log(closeIssues(today()).join('\n'));

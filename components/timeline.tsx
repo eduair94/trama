@@ -6,11 +6,17 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
   <li
     className={cx(
       'grid grid-cols-[5.25rem_1.25rem_minmax(0,1fr)] gap-2.5 md:grid-cols-[8rem_1.25rem_minmax(0,1fr)] md:gap-3.5',
-      highlight && 'bg-wash py-2',
+      highlight && 'mb-5 bg-wash py-2',
     )}
   >
     <div className="pt-0.5 text-right font-sans text-small font-bold md:text-body">{when}</div>
-    <div aria-hidden="true" className="relative before:absolute before:inset-y-0 before:left-2 before:w-1 before:bg-line">
+    <div
+      aria-hidden="true"
+      className={cx(
+        'relative before:absolute before:top-0 before:left-2 before:w-1 before:bg-line',
+        highlight ? 'before:-bottom-7' : 'before:bottom-0',
+      )}
+    >
       <span className={cx('absolute top-1 left-0 size-5 border-3 border-line', dot)} />
     </div>
     <div className={highlight ? '' : 'pb-7'}>{children}</div>
@@ -26,7 +32,6 @@ const Entry = ({ milestone, day }: { milestone: Milestone; day: string }) => {
       <p className="mt-1 max-w-text">
         {milestone.owner && <>Responsable: {milestone.owner}. </>}
         {milestone.detail}
-        {milestone.estimated && ' La fecha es estimada.'}
       </p>
       {milestone.kept && (
         <p className="mt-1">

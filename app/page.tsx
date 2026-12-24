@@ -3,12 +3,13 @@ import { Bars } from '@/components/bars';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { Wall } from '@/components/symbols';
-import { Columns, Day, Phone, StatusMark } from '@/components/ui';
+import { Columns, Day, Page, Phone, StatusMark } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
 import { SUICIDE_DEATHS } from '@/content/series';
 import { addDays, today } from '@/lib/dates';
 import { deadlines, processStatus } from '@/lib/processes';
+import { SITE } from '@/lib/site';
 import { findStories, leadStory } from '@/lib/stories';
 
 export default function Home() {
@@ -24,7 +25,10 @@ export default function Home() {
   const [before, last] = series.slice(-2) as [(typeof series)[number], (typeof series)[number]];
   return (
     <>
-      <div className="flex flex-col gap-[3px] border-b-3 border-line bg-line md:grid md:grid-cols-12">
+      <Page className="border-hair py-2.5 max-md:border-t">
+        <p className="font-sans text-small">{SITE.description}</p>
+      </Page>
+      <div className="flex flex-col gap-[3px] border-y-3 border-line bg-line md:grid md:grid-cols-12">
         <section className="flex flex-col justify-end gap-3.5 bg-blue py-6 pr-5 pl-5 text-cream md:col-span-7 md:min-h-68 md:pr-7 md:bleed-left">
           {lead ? (
             <>
@@ -73,7 +77,7 @@ export default function Home() {
           <h2 className="text-h2">Si necesitás hablar ahora</h2>
           <Phone number={NATIONAL_LINE.number} className="mt-2 text-h1" />
           <p className="font-sans text-small">
-            Desde el celular, <Phone number={NATIONAL_LINE.mobile} className="underline" />. {NATIONAL_LINE.terms}
+            Desde el celular, <Phone inline number={NATIONAL_LINE.mobile} />. {NATIONAL_LINE.terms}
           </p>
           <p className="mt-2 font-sans text-small max-md:hidden">
             <Link href="/ayuda" className="link-plain">

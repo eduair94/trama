@@ -120,7 +120,12 @@ export const Day = ({ day, long, className }: { day: string; long?: boolean; cla
   </time>
 );
 
-export const whenOf = (milestone: Milestone) => (milestone.date ? <Day day={milestone.date} /> : (milestone.when ?? 'Sin fecha'));
+export const whenOf = (milestone: Milestone) => (
+  <>
+    {milestone.date ? <Day day={milestone.date} /> : (milestone.when ?? 'Sin fecha')}
+    {milestone.estimated && <span className="block text-small font-normal">estimada</span>}
+  </>
+);
 
 /** Every outside link says it is one, and the address stays readable for people who cannot see the page. */
 export const Outside = ({ href, children, className = 'link' }: { href: string; children: ReactNode; className?: string }) => (
@@ -141,10 +146,15 @@ export const Sources = ({ sources, className }: { sources: Source[]; className?:
   </p>
 );
 
-export const Phone = ({ number, className }: { number: string; className?: string }) => (
+/** `inline` is for a number inside a sentence: the line keeps its height and the padding still gives a full-size target. */
+export const Phone = ({ number, inline, className }: { number: string; inline?: boolean; className?: string }) => (
   <a
     href={`tel:${number.replace(/\s/g, '')}`}
-    className={cx('inline-flex min-h-11 items-center font-sans font-bold hover:underline', className)}
+    className={cx(
+      'font-sans font-bold',
+      inline ? 'py-3 whitespace-nowrap underline' : 'inline-flex min-h-11 items-center hover:underline',
+      className,
+    )}
   >
     {number}
   </a>
@@ -154,7 +164,7 @@ export const HelpBox = ({ className }: { className?: string }) => (
   <Box tone="yellow" title="Si este tema te toca de cerca" className={className}>
     <Phone number={NATIONAL_LINE.number} className="text-h2" />
     <p className="font-sans text-small">
-      Desde el celular, <Phone number={NATIONAL_LINE.mobile} className="underline" />. {NATIONAL_LINE.terms}{' '}
+      Desde el celular, <Phone inline number={NATIONAL_LINE.mobile} />. {NATIONAL_LINE.terms}{' '}
       <Link href="/ayuda" className="link-plain">
         Más formas de pedir ayuda
       </Link>

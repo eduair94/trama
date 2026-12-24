@@ -22,6 +22,14 @@ const Body = ({ step }: { step: Step }) => (
   <>
     <h3 className="text-h3">{step.title}</h3>
     <p className="mt-1 max-w-text">{step.detail}</p>
+    {step.mail && (
+      <p className="mt-1">
+        Correo:{' '}
+        <a href={`mailto:${step.mail}`} className="wrap-anywhere link">
+          {step.mail}
+        </a>
+      </p>
+    )}
     <p className="mt-1 font-sans text-small">
       <Outside href={step.source.url}>{step.source.name}</Outside>
     </p>
@@ -63,12 +71,12 @@ export default function Help() {
       <Heading title="Si necesitás hablar ahora" tone="yellow">
         <Phone number={NATIONAL_LINE.number} className="text-phone" />
         <p>
-          Desde el celular, <Phone number={NATIONAL_LINE.mobile} className="underline" />. {NATIONAL_LINE.terms} Atienden profesionales y
-          podés llamar por vos o por otra persona.
+          Desde el celular, <Phone inline number={NATIONAL_LINE.mobile} />. {NATIONAL_LINE.terms} Atienden profesionales y podés llamar por
+          vos o por otra persona.
         </p>
         <p className="mt-3 border-l-8 border-night pl-4">
-          <strong>Si hay peligro en este momento</strong>, llamá al <Phone number="911" className="underline" /> o a la emergencia de tu
-          prestador, o andá a la puerta de emergencia más cercana.
+          <strong>Si hay peligro en este momento</strong>, llamá al <Phone inline number="911" /> o a la emergencia de tu prestador, o andá
+          a la puerta de emergencia más cercana.
         </p>
       </Heading>
       <Columns
@@ -107,7 +115,7 @@ export default function Help() {
         <Section id="lineas">
           <ul className="mt-4 grid gap-5 sm:grid-cols-2">
             {LINES.slice(1).map((line) => (
-              <li key={line.name} className="flex flex-col border-3 border-line p-4">
+              <li key={line.name} className="flex flex-col border-3 border-line p-4 sm:last:odd:col-span-2">
                 <h3 className="text-h3">{line.name}</h3>
                 <p className="flex flex-wrap gap-x-5">
                   {line.numbers.map((number) => (
