@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { addDays, dayOf, daysBetween, longDate, today } from '@/lib/dates';
 import { all, now, run, transaction } from '@/lib/db';
 import { isLead, sourceName } from '@/lib/sources';
-import { clip, plain } from '@/lib/text';
+import { freeSlug } from '@/lib/stories';
+import { clip } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { isAboutSuicide, problemsOf, type Draft, type Evidence } from './check';
 import { mapLimit } from './http';
@@ -114,6 +115,8 @@ export function save(
   seen: number,
 ) {
   transaction(() => {
+    // Nobody has the address of a story that was never public, so it can follow the final title.
+    run("UPDATE stories SET slug = ? WHERE id = ? AND status = 'draft'", freeSlug(draft.title, id), id);
     run(
       `UPDATE stories SET title = ?, summary = ?, plain = ?, pro = ?, unknowns = ?, disagreement = ?, sensitive = ?, status = ?, hold_reason = ?,
        written_from = ?, updated_at = ?, reviewed_at = NULL WHERE id = ?`,
@@ -172,61 +175,56 @@ async function writeOne(story: Pending) {
   return `#${story.id}: ${problems.length ? `FRENADA (${problems.length})` : 'publicada'} «${draft.title}»`;
 }
 
-const STOPWORDS = new Set(
-  'a al con de del el en es la las lo los para por que se sin su sus un una y o como deje dejar ser mas'.split(' '),
-);
-const titleWords = (title: string) =>
-  new Set(
-    plain(title)
-      .replace(/[^a-z0-9ñ ]/g, ' ')
-      .split(' ')
-      .filter((word) => word && !STOPWORDS.has(word)),
-  );
-/** 0 to 1: how much of the shorter title is in the other one. */
-export function likeness(a: string, b: string) {
-  const [first, second] = [titleWords(a), titleWords(b)];
-  const shared = [...first].filter((word) => second.has(word)).length;
-  return shared / Math.max(1, Math.min(first.size, second.size));
-}
+const Twins = z.object({
+  groups: z
+    .array(z.object({ event: z.string().describe('El hecho único que cuentan todas'), ids: z.array(z.number().int()) }))
+    .describe('Sólo grupos de dos o más notas que cuentan el mismo hecho. Vacío si no hay ninguno'),
+});
+const TWINS = `Sos editor de Trama, un sitio uruguayo de noticias sobre salud mental. Buscás notas repetidas: las que cuentan el mismo hecho central (la misma decisión, norma, anuncio, estudio o llamado del mismo organismo), aunque el título use otras palabras. No son la misma nota las reacciones de organismos distintos ante un hecho, ni un hecho y su consecuencia, ni dos pasos de un mismo proceso. Ante la duda, no las juntes.`;
+const TWIN_DAYS = 5;
 
-const SAME_TITLE = 0.72;
-/**
- * Two stories of the same days whose finished titles say the same are one: the sources of the later one move
- * to the first, which is written again with them. Triage sees only excerpts, so some pairs show up here.
- */
-export function mergeTwins() {
-  const stories = all<{ id: number; title: string; happened_on: string }>(
-    "SELECT id, title, happened_on FROM stories WHERE status = 'published' AND happened_on >= ? ORDER BY weight DESC, id",
+/** The sources of the second story move to the first, which is written again with them. The old address redirects. */
+export const joinStories = (kept: number, twin: number) =>
+  transaction(() => {
+    run('DELETE FROM claims WHERE story_id = ?', twin);
+    run('UPDATE items SET story_id = ? WHERE story_id = ?', kept, twin);
+    run('DELETE FROM stories_fts WHERE rowid = ?', twin);
+    run("UPDATE stories SET status = 'hidden', hold_reason = ? WHERE id = ?", `Repetía la nota ${kept}`, twin);
+    run('UPDATE aliases SET story_id = ? WHERE story_id = ?', kept, twin);
+    run('INSERT OR REPLACE INTO aliases (slug, story_id) SELECT slug, ? FROM stories WHERE id = ?', kept, twin);
+  });
+
+/** Triage sees only excerpts, so some pairs show up once the notes are written. An unchanged list costs nothing: its answer is stored. */
+export async function mergeTwins() {
+  const stories = all<{ id: number; title: string; summary: string; happened_on: string }>(
+    "SELECT id, title, summary, happened_on FROM stories WHERE status = 'published' AND happened_on >= ? ORDER BY weight DESC, id",
     addDays(today(), -10),
   );
-  const gone = new Set<number>();
+  if (stories.length < 2) return [];
+  const list = stories.map((story) => `[${story.id}] ${story.happened_on} ${story.title}\n${story.summary}`).join('\n\n');
+  const { groups } = await ask('twins', 'sonnet', Twins, TWINS, list);
   const lines: string[] = [];
-  stories.forEach((story, index) => {
-    if (gone.has(story.id)) return;
-    for (const twin of stories.slice(index + 1)) {
-      if (
-        gone.has(twin.id) ||
-        Math.abs(daysBetween(story.happened_on, twin.happened_on)) > 4 ||
-        likeness(story.title, twin.title) < SAME_TITLE
-      )
-        continue;
+  const gone = new Set<number>();
+  for (const group of groups) {
+    // In the order of the list, so the weightiest stays.
+    const [kept, ...twins] = stories.filter((story) => group.ids.includes(story.id) && !gone.has(story.id));
+    for (const twin of twins) {
+      if (Math.abs(daysBetween(kept!.happened_on, twin.happened_on)) > TWIN_DAYS) continue;
       gone.add(twin.id);
-      transaction(() => {
-        run('DELETE FROM claims WHERE story_id = ?', twin.id);
-        run('UPDATE items SET story_id = ? WHERE story_id = ?', story.id, twin.id);
-        run('DELETE FROM stories_fts WHERE rowid = ?', twin.id);
-        run("UPDATE stories SET status = 'hidden', hold_reason = ? WHERE id = ?", `Repetía la nota ${story.id}`, twin.id);
-      });
-      lines.push(`#${twin.id} se une a #${story.id}`);
+      joinStories(kept!.id, twin.id);
+      lines.push(`#${twin.id} se une a #${kept!.id}: ${group.event}`);
     }
-  });
+  }
   return lines;
 }
 
 /** Writes the stories that are new or have a source they did not have. Hidden and held ones wait for a person. */
 export async function write() {
   const lines = await writePending();
-  const merged = mergeTwins();
+  const merged = await mergeTwins().catch((error: Error) => {
+    lines.push(`repetidas: ${error.message}`);
+    return [];
+  });
   return merged.length ? [...lines, ...merged, ...(await writePending())] : lines;
 }
 

@@ -1,17 +1,17 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 import { today } from '@/lib/dates';
 import { all, get, run } from '@/lib/db';
-import { findStories, ftsQuery, storyBySlug } from '@/lib/stories';
+import { findStories, freeSlug, ftsQuery, movedTo, storyBySlug } from '@/lib/stories';
 import { SOURCES } from '@/lib/sources';
 import { saveItem } from '@/pipeline/collect';
 import { applyVerdicts } from '@/pipeline/triage';
-import { index, likeness, mergeTwins, save, write } from '@/pipeline/write';
+import { index, joinStories, save, write } from '@/pipeline/write';
 
 const LEAD = SOURCES.find((source) => source.lead)!.id;
 const body = 'El Ministerio anunció un plan de salud mental para los próximos meses. '.repeat(5);
 
 beforeEach(() => {
-  for (const table of ['claims', 'stories_fts', 'items', 'stories']) run(`DELETE FROM ${table}`);
+  for (const table of ['claims', 'aliases', 'stories_fts', 'items', 'stories']) run(`DELETE FROM ${table}`);
 });
 
 function item(source: string, title: string) {
@@ -67,21 +67,36 @@ test('a lead alone never becomes a note', async () => {
   expect(findStories().total).toBe(0);
 });
 
-test('titles that say the same are alike and different facts are not', () => {
-  expect(likeness('El MSP pide a ASSE un plan para cerrar el Vilardebó', 'MSP pide a ASSE plan para cerrar el Vilardebó')).toBeGreaterThan(
-    0.72,
-  );
-  expect(
-    likeness('El MSP pide a ASSE un plan para cerrar el Vilardebó', 'La INDDHH pide aplicar la ley de salud mental completa'),
-  ).toBeLessThan(0.4);
-});
-test('twins become one story with the sources of both', () => {
+test('joined stories keep the sources of both, and the old address leads to the new one', () => {
   const first = story('El MSP pide a ASSE un plan para cerrar el Vilardebó');
-  const twin = story('MSP pide a ASSE plan para cerrar el Vilardebó');
-  story('Llamado a psicólogos en Salto');
-  expect(mergeTwins()).toEqual([`#${twin} se une a #${first}`]);
-  expect(get('SELECT count(*) n FROM items WHERE story_id = ?', first)).toEqual({ n: 2 });
-  expect(findStories().total).toBe(2);
+  const second = story('Salud Pública insta a planificar el cierre');
+  const third = story('Otro título para lo mismo');
+  joinStories(second, third);
+  joinStories(first, second);
+  expect(get('SELECT count(*) n FROM items WHERE story_id = ?', first)).toEqual({ n: 3 });
+  expect(findStories().total).toBe(1);
+  const address = 'el-msp-pide-a-asse-un-plan-para-cerrar-el-vilardebo';
+  expect(['salud-publica-insta-a-planificar-el-cierre', 'otro-titulo-para-lo-mismo'].map(movedTo)).toEqual([address, address]);
+  expect(movedTo(address)).toBeUndefined();
+  expect(freeSlug('Otro título para lo mismo')).toBe('otro-titulo-para-lo-mismo-2');
+});
+
+test('the address follows the final title until the story is public, and then it stays', () => {
+  const id = story('COMUNICADO: recibimos y publicamos', 'draft');
+  const draft = {
+    title: 'La comisión pide cumplir el derecho a visitas',
+    summary: 's',
+    plain: [],
+    pro: [],
+    unknowns: [],
+    disagreement: '',
+    claims: [],
+  };
+  const slugNow = () => get<{ slug: string }>('SELECT slug FROM stories WHERE id = ?', id)!.slug;
+  save(id, [], draft, 'published', '', [], 1);
+  expect(slugNow()).toBe('la-comision-pide-cumplir-el-derecho-a-visitas');
+  save(id, [], { ...draft, title: 'Otro título' }, 'published', '', [], 2);
+  expect(slugNow()).toBe('la-comision-pide-cumplir-el-derecho-a-visitas');
 });
 
 describe('findStories', () => {

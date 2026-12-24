@@ -48,6 +48,12 @@ CREATE TABLE IF NOT EXISTS stories (
 CREATE INDEX IF NOT EXISTS stories_list ON stories (status, happened_on DESC, id DESC);
 CREATE INDEX IF NOT EXISTS stories_process ON stories (process, status);
 
+-- Addresses a story used to have: they redirect to the one it has now.
+CREATE TABLE IF NOT EXISTS aliases (
+  slug TEXT PRIMARY KEY,
+  story_id INTEGER NOT NULL REFERENCES stories (id)
+);
+
 CREATE TABLE IF NOT EXISTS claims (
   id INTEGER PRIMARY KEY,
   story_id INTEGER NOT NULL REFERENCES stories (id) ON DELETE CASCADE,

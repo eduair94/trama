@@ -1,6 +1,6 @@
 import { all, get } from './db';
 import { PROFESSIONAL_TOPICS, type Topic } from './site';
-import { list, plain } from './text';
+import { list, plain, slugify } from './text';
 
 interface Row {
   id: number;
@@ -115,6 +115,28 @@ export function leadStory(since: string) {
 export function storyBySlug(slug: string) {
   const row = get<Row>("SELECT * FROM stories WHERE slug = ? AND status = 'published'", slug);
   return row && read(row);
+}
+
+/** The current address of a story that was joined to another one. */
+export const movedTo = (slug: string) =>
+  get<{ slug: string }>(
+    "SELECT s.slug FROM aliases a JOIN stories s ON s.id = a.story_id WHERE a.slug = ? AND s.status = 'published'",
+    slug,
+  )?.slug;
+
+/** `own` is the story that will carry it: its present address does not count as taken. */
+export function freeSlug(title: string, own = 0) {
+  const base = slugify(title);
+  const taken = new Set(
+    all<{ slug: string }>(
+      'SELECT slug FROM stories WHERE slug LIKE ?1 AND id != ?2 UNION SELECT slug FROM aliases WHERE slug LIKE ?1',
+      `${base}%`,
+      own,
+    ).map((row) => row.slug),
+  );
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  return slug;
 }
 
 export const storiesToReview = () =>

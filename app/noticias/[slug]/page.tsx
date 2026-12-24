@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Box, Choices, Columns, Day, Heading, HelpBox, JsonLd, Outside } from '@/components/ui';
 import { PROCESSES } from '@/content/processes';
 import { dayOf } from '@/lib/dates';
 import { absolute, SITE, TOPICS } from '@/lib/site';
 import { sourceName } from '@/lib/sources';
-import { storyBySlug, storyClaims, storySources } from '@/lib/stories';
+import { movedTo, storyBySlug, storyClaims, storySources } from '@/lib/stories';
 import { clip } from '@/lib/text';
 
 interface Props {
@@ -32,8 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function StoryPage({ params, searchParams }: Props) {
-  const story = storyBySlug((await params).slug);
-  if (!story) notFound();
+  const { slug } = await params;
+  const story = storyBySlug(slug);
+  if (!story) {
+    const moved = movedTo(slug);
+    if (moved) permanentRedirect(`/noticias/${moved}`);
+    notFound();
+  }
   const path = `/noticias/${story.slug}`;
   const forPros = (await searchParams).para === 'profesionales';
   const sources = storySources(story.id);

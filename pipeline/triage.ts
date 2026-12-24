@@ -4,7 +4,8 @@ import { addDays, dayOf, today } from '@/lib/dates';
 import { all, now, run, transaction } from '@/lib/db';
 import { isLead, sourceName } from '@/lib/sources';
 import { topicKeys, TOPICS, type Topic } from '@/lib/site';
-import { clip, slugify } from '@/lib/text';
+import { freeSlug } from '@/lib/stories';
+import { clip } from '@/lib/text';
 import { ask } from './ai';
 
 const BATCH = 10;
@@ -47,14 +48,6 @@ interface Item {
 
 const describe = (item: Item, n: number) =>
   `[${n}] ${sourceName(item.source)}, ${dayOf(item.published_at)}\nTítulo: ${item.title}\nTexto: ${clip(item.excerpt || item.body, 500)}`;
-
-function freeSlug(title: string) {
-  const base = slugify(title);
-  const taken = new Set(all<{ slug: string }>('SELECT slug FROM stories WHERE slug LIKE ?', `${base}%`).map((row) => row.slug));
-  let slug = base;
-  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
-  return slug;
-}
 
 function openStory(item: Item, verdict: Verdict, process: string | null) {
   const result = run(
