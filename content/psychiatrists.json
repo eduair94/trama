@@ -624,11 +624,6 @@
               "name": "La Blanqueada",
               "department": "Montevideo",
               "address": "Luis Alberto de Herrera 2421"
-            },
-            {
-              "name": "Bulevar II",
-              "department": "Montevideo",
-              "address": "Bvar. Artigas 1305"
             }
           ]
         }
@@ -674,11 +669,6 @@
             "adultos"
           ],
           "places": [
-            {
-              "name": "Barros Blancos",
-              "department": "Canelones",
-              "address": "Ruta 8 km.24.400"
-            },
             {
               "name": "Cordón",
               "department": "Montevideo",
@@ -1669,34 +1659,6 @@
             {
               "name": "Colonia",
               "department": "Colonia"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "ivana-fernandez",
-      "name": "Ivana Fernández",
-      "register": "IVANNA FERNANDEZ KOZIOL",
-      "titles": [
-        "adultos"
-      ],
-      "practices": [
-        {
-          "institution": "casmu",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Agraciada",
-              "department": "Montevideo",
-              "address": "Avda. Agraciada 3691"
-            },
-            {
-              "name": "Malvín Norte",
-              "department": "Montevideo",
-              "address": "Cno. Carrasco 4641 (casi Veracierto)"
             }
           ]
         }

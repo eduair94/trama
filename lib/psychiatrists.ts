@@ -73,22 +73,16 @@ export const PSYCHIATRISTS: Psychiatrist[] = withoutRemoved(DIRECTORY.people).ma
 /** Nothing we read says where they see patients. */
 export const onlyTeaches = (person: Psychiatrist) => !person.own.length && person.practices.every((practice) => practice.role);
 
-export const kindsOf = (person: Psychiatrist) => {
-  const found = new Set<Kind>(person.practices.map((practice) => INSTITUTIONS[practice.institution].kind));
-  if (person.own.length) found.add('particular');
-  return (Object.keys(KINDS) as Kind[]).filter((kind) => found.has(kind));
-};
 /** Only what the pages say; empty when none does. */
 export const caresOf = (person: Psychiatrist) => {
   const found = new Set([...person.practices, ...person.own].flatMap((place) => place.care));
   return (Object.keys(CARES) as Care[]).filter((care) => found.has(care));
 };
-/** When a practice does not say who it sees, the title is the best clue for a search. */
-const sees = (person: Psychiatrist, care: Care) => {
-  if (onlyTeaches(person)) return false;
-  const found = caresOf(person).length ? caresOf(person) : person.titles;
-  return found.includes(care) || (care === 'adolescentes' && found.includes('ninos'));
-};
+/** One job of a person as a search sees it. When a practice does not say who it sees, the title is the best clue. */
+const jobsOf = (person: Psychiatrist) => [
+  ...person.practices.map(({ institution, care, places }) => ({ kind: INSTITUTIONS[institution].kind as Kind, care, places })),
+  ...person.own.map(({ care, places }) => ({ kind: 'particular' as Kind, care: care.length ? care : person.titles, places })),
+];
 const byName = (a: string, b: string) => a.localeCompare(b, 'es');
 export const departmentsOf = (person: Psychiatrist) =>
   [
@@ -123,11 +117,14 @@ export function findPsychiatrists({ donde, depto, edad, q }: Filters, from = PSY
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
     .filter((word) => word && !/^dra?$/.test(word));
+  // One job has to meet every filter: an insurer in Montevideo and a mutualista in Colonia are not an insurer in Colonia.
   return from.filter(
     (person) =>
-      (!donde || kindsOf(person).includes(donde)) &&
-      (!depto || departmentsOf(person).includes(depto)) &&
-      (!edad || sees(person, edad)) &&
-      words.every((word) => plain(`${person.name} ${person.register}`).includes(word)),
+      jobsOf(person).some(
+        ({ kind, care, places }) =>
+          (!donde || kind === donde) &&
+          (!depto || places.some((place) => place.department === depto)) &&
+          (!edad || care.includes(edad) || (edad === 'adolescentes' && care.includes('ninos'))),
+      ) && words.every((word) => plain(`${person.name} ${person.register}`).includes(word)),
   );
 }

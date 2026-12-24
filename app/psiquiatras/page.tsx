@@ -45,7 +45,8 @@ const detailOf = (person: Psychiatrist) => {
   if (onlyTeaches(person)) return 'Docencia. No sabemos dónde atiende.';
   const online = person.own.some((own) => own.online);
   const where = departmentsOf(person).join(', ') || (online ? 'En línea' : 'Lugar sin publicar');
-  const cares = caresOf(person).map((care) => CARES[care]);
+  const sees = caresOf(person);
+  const cares = sees.filter((care) => care !== 'adolescentes' || !sees.includes('ninos')).map((care) => CARES[care]);
   return `${where}. ${cares.length ? `${cares.join(' y ')}.` : ''}`;
 };
 
@@ -114,7 +115,8 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
                 </dl>
                 <p className="font-sans text-small">
                   <Outside href={CEILINGS.url}>{CEILINGS.name}</Outside>, leído el <Day day={PRICES_CHECKED_ON} long />. La planilla no
-                  nombra a la psiquiatría: usamos «otras especialidades». Con FONASA o un convenio podés pagar menos.
+                  nombra a la psiquiatría: usamos «otras especialidades». También tiene filas de «consulta salud mental», de hasta unos $
+                  532, que entendemos que son para psicoterapia. Preguntá cuál te corresponde. Con FONASA o un convenio podés pagar menos.
                 </p>
                 <h3 className="font-sans font-bold">ASSE</h3>
                 <p>

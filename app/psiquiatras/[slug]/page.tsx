@@ -33,7 +33,12 @@ const SPECIALTY: Record<Care, string> = {
   ninos: 'Psiquiatría pediátrica',
   adolescentes: 'Psiquiatría de adolescentes',
 };
-const listOf = (cares: Care[]) => cares.map((care) => CARES[care].toLowerCase()).join(' y ');
+/** Whoever sees children sees adolescents too, so both together would repeat it. */
+const listOf = (cares: Care[]) =>
+  cares
+    .filter((care) => care !== 'adolescentes' || !cares.includes('ninos'))
+    .map((care) => CARES[care].toLowerCase())
+    .join(' y ');
 const summaryOf = (person: Psychiatrist) => {
   if (onlyTeaches(person)) return 'Psiquiatra. Enseña en la universidad; no sabemos dónde atiende.';
   const places = departmentsOf(person).join(', ');
@@ -46,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return person
     ? {
         title: `${person.name}, psiquiatra`,
-        description: `${summaryOf(person)} Lugares y horarios publicados, título registrado en el MSP y fuentes.`,
+        description: `${summaryOf(person)} ${onlyTeaches(person) ? 'Cargo docente' : 'Lugares y horarios publicados'}, título registrado en el MSP y fuentes.`,
         alternates: { canonical: `/psiquiatras/${person.slug}` },
       }
     : { title: 'No encontramos esa ficha' };
@@ -91,8 +96,8 @@ const AtInstitution = ({ practice }: { practice: Practice }) => {
       {!practice.role && practice.places.length > 0 && <Places places={practice.places} />}
       {place.ceiling && (
         <p className="mt-2">
-          Cuesta como máximo $ {decimal(place.ceiling)} más IVA y timbres, por ser consulta con especialista.{' '}
-          <Outside href={CEILINGS.url}>Precios del MSP</Outside>
+          El tope para una consulta con especialista es de $ {decimal(place.ceiling)}, más IVA y timbres. La lista del ministerio no nombra
+          a la psiquiatría aparte. <Outside href={CEILINGS.url}>Precios del MSP</Outside>
         </p>
       )}
       {place.kind === 'seguro' && <p className="mt-2">Lo que se paga depende de tu plan. La página no publica precios.</p>}
@@ -166,7 +171,7 @@ export default async function PsychiatristPage({ params }: Props) {
           <div className="space-y-8">
             <Box title="Antes de ir" tone="wash">
               <p>Los horarios y lugares cambian seguido. Confirmalos con la institución o el consultorio.</p>
-              {JSON.stringify(care).includes(' (') && (
+              {care.some((practice) => practice.places.some((place) => place.hours?.some((hours) => hours.includes('(')))) && (
                 <p>Un número entre paréntesis en el horario, como (2°), suele ser la semana del mes.</p>
               )}
               <p>

@@ -12,6 +12,7 @@ import {
   fingerprint,
   onlyTeaches,
   PSYCHIATRISTS,
+  type Psychiatrist,
   withoutRemoved,
 } from '@/lib/psychiatrists';
 import { harmfulWords } from '@/pipeline/check';
@@ -45,13 +46,14 @@ const REGISTERED = [
   person('4', 'CARLA DEL PRADO INVENTADA'),
   person('5', 'DARDO TIPO MUESTRA'),
   person('6', 'ELENA CARLA EJEMPLO'),
+  person('7', 'FABIO DE ANA INVENTADO'),
 ];
 const idOf = (match: ReturnType<typeof matchName>) => ('person' in match ? match.person.id : match.problem);
 
 describe('matching a published name with the register', () => {
   test.each([
     ['one surname', givenFirst('Dra. Ana Prueba'), '1'],
-    ['a letter apart', givenFirst('Dra. Ana Pruevba'), '1'],
+    ['a surname a letter apart', givenFirst('Dra. Ana Pruevba'), 'no está en el registro'],
     ['surname first, with a particle', familyFirst('DEL PRADO CARLA'), '4'],
     ['two surnames', withComma('EJEMPLO FICTICIO, BRUNO'), '3'],
     ['two people fit', givenFirst('Dr. Bruno Ejemplo'), 'más de una persona'],
@@ -62,6 +64,7 @@ describe('matching a published name with the register', () => {
     ['an initial that does not', givenFirst('Dra. Ana C. Prueba'), 'no está en el registro'],
     ['only the second surname, with three words', givenFirst('Dr. Dardo Muestra'), 'no está en el registro'],
     ['a second given name, with three words', givenFirst('Dra. Elena Ejemplo'), '6'],
+    ['a second surname after a particle', givenFirst('Dr. Fabio Inventado'), 'no está en el registro'],
     ['a surname alone', givenFirst('Dra. Prueba'), 'sin apellido o nombre'],
   ])('%s', (_, name, expected) => expect(idOf(matchName(name, REGISTERED))).toBe(expected));
 });
@@ -204,6 +207,19 @@ describe('filters', () => {
     const [first] = own;
     expect(findPsychiatrists({ donde: 'particular', q: `Dra. ${first!.name.toUpperCase()}` })).toEqual([first]);
   });
+  test('one job has to meet every filter', () => {
+    const place = (department: string) => [{ name: department, department }];
+    const one: Psychiatrist = {
+      ...{ slug: 'ana-prueba', name: 'Ana Prueba', register: 'ANA PRUEBA', titles: ['adultos'], own: [] },
+      practices: [
+        { institution: 'mp', care: ['adultos'], places: place('Montevideo') },
+        { institution: 'camec', care: ['ninos'], places: place('Colonia') },
+      ],
+    };
+    expect(findPsychiatrists({ donde: 'mutualista', depto: 'Colonia', edad: 'adolescentes' }, [one])).toEqual([one]);
+    expect(findPsychiatrists({ donde: 'seguro', depto: 'Colonia' }, [one])).toEqual([]);
+    expect(findPsychiatrists({ depto: 'Montevideo', edad: 'ninos' }, [one])).toEqual([]);
+  });
   test('a teaching post says nothing about patients', () => {
     const teachers = PSYCHIATRISTS.filter(onlyTeaches);
     expect(findPsychiatrists({ edad: 'adultos' }).filter((one) => teachers.includes(one))).toEqual([]);
@@ -220,7 +236,8 @@ describe('what is published', () => {
       expect(one.titles.length).toBeGreaterThan(0);
       expect(one.practices.length + one.own.length).toBeGreaterThan(0);
     }
-    for (const practice of PRIVATE_PRACTICE) expect(slugs).toContain(practice.slug);
+    const listed = DIRECTORY.people.map((one) => one.slug);
+    for (const practice of PRIVATE_PRACTICE) expect(listed).toContain(practice.slug);
   });
   test('no identity numbers, phones or mail addresses come from the institutions', () => {
     const text = JSON.stringify(DIRECTORY.people);

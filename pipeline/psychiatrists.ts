@@ -288,25 +288,27 @@ export function parseRegister(csv: string): Registered[] {
   return [...found.values()];
 }
 
-const oneLetterApart = (a: string, b: string) => {
-  if (a === b) return true;
-  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
-  let start = 0;
-  while (start < Math.min(a.length, b.length) && a[start] === b[start]) start++;
-  const [restA, restB] = [a.slice(start), b.slice(start)];
-  return restA.slice(1) === restB.slice(1) || restA.slice(1) === restB || restA === restB.slice(1);
-};
-
 export type Match =
   { person: Registered; name: Name } | { problem: 'sin apellido o nombre' | 'no está en el registro' | 'más de una persona' };
-/** Given names that a page and the register spell differently, checked one by one: page, register. */
-const SPELLINGS: Record<string, string> = { ivana: 'ivanna', vanesa: 'vanessa', mirelle: 'mireille' };
+/** People whose page and register spell the name differently, checked one by one: words of the page, name in the register. */
+const SAME_PERSON: Record<string, string> = {
+  'florencia pamparato rubino': 'FLORENCIA PAMPARATO RUBIDO',
+  'luis maria kempner lorenzo losad': 'LUIS MARIA KEMPNER LORENZO Y LOSADA',
+  'mariana acheriteguy': 'MARIANA ARCHERITEGUY CABRERA',
+  'mirelle oyarzun': 'MIREILLE HAYDEE OYARZUN SECONDO',
+  // The congress of child psychiatry of 2024 lists the same teacher, in Paysandú, as "Oneto".
+  'sergio onetto': 'SERGIO GUSTAVO ONETO MEDINA',
+  'vanesa chappe': 'VANESSA STEPHANIE CHAPPE TEMPERAN',
+};
 /**
  * Finds one person, or none: a page about the wrong doctor is worse than no page. Every word has to be in the
- * register, initials included; only a surname may be a letter apart, since "Mario" and "Daniel" are not María and
- * Daniela. A surname on its own has to be the first one.
+ * register, initials included, and spelled the same: Fernández and Hernández are a letter apart, Mario and María too.
+ * A surname on its own has to be the first one.
  */
 export function matchName(name: Name, register: Registered[]): Match {
+  const known = SAME_PERSON[words(name.unsplit ?? `${name.given} ${name.family}`).join(' ')];
+  const same = register.filter((person) => person.name === known);
+  if (same.length === 1) return { person: same[0]!, name };
   if (!name.unsplit) return matchSplit(name, register);
   const parts = name.unsplit.split(' ');
   const tries = parts
@@ -329,28 +331,22 @@ function matchSplit(name: Name, register: Registered[]): Match {
   const [given, family] = [words(name.given), words(name.family)];
   if (!given.length || !family.length) return { problem: 'sin apellido o nombre' };
   const firstNames = new Set(register.map((person) => words(person.name)[0]));
-  const search = (same: (a: string, b: string) => boolean) =>
-    register.filter((person) => {
-      const official = words(person.name);
-      const places = [
-        ...given.map((word) => official.findIndex((other) => other === word || other === SPELLINGS[word])),
-        ...family.map((word) => official.findIndex((other) => same(word, other))),
-      ];
-      if (places.includes(-1) || new Set(places).size < places.length) return false;
-      const surname = places[given.length]!;
-      if (places.slice(0, given.length).some((place) => place > surname)) return false;
-      const free = official.map((word, place) => ({ word, place })).filter(({ place }) => !places.includes(place));
-      const fits = (letter: string, before: boolean) =>
-        free.some(({ word, place }) => word.startsWith(letter) && place < surname === before);
-      if (!initials(name.given).every((letter) => fits(letter, true)) || !initials(name.family).every((letter) => fits(letter, false)))
-        return false;
-      const last = official.length - 1;
-      if (surname < last || places.includes(last - 1)) return true;
-      // The last word alone is a second surname, so probably somebody else, unless what comes before is a second name.
-      return official.length === 3 && firstNames.has(official[1]);
-    });
-  const exact = search((a, b) => a === b);
-  const people = exact.length ? exact : search(oneLetterApart);
+  const people = register.filter((person) => {
+    const official = words(person.name);
+    const places = [...given, ...family].map((word) => official.indexOf(word));
+    if (places.includes(-1) || new Set(places).size < places.length) return false;
+    const surname = places[given.length]!;
+    if (places.slice(0, given.length).some((place) => place > surname)) return false;
+    const free = official.map((word, place) => ({ word, place })).filter(({ place }) => !places.includes(place));
+    const fits = (letter: string, before: boolean) => free.some(({ word, place }) => word.startsWith(letter) && place < surname === before);
+    if (!initials(name.given).every((letter) => fits(letter, true)) || !initials(name.family).every((letter) => fits(letter, false)))
+      return false;
+    const last = official.length - 1;
+    if (surname < last || places.includes(last - 1)) return true;
+    // The last word alone is a second surname, so probably somebody else, unless what comes before is a second name
+    // ("DE MARIA" is a surname).
+    return official.length === 3 && firstNames.has(official[1]) && !/ (DE|DI|DA|DOS) (?!L[AO]S? )/.test(person.name);
+  });
   if (people.length > 1) return { problem: 'más de una persona' };
   return people[0] ? { person: people[0], name } : { problem: 'no está en el registro' };
 }
