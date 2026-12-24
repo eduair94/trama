@@ -36,6 +36,13 @@ export function tooMany(request: Request, name: string, max: number, minutes = 1
 export const goTo = (path: string, headers: Record<string, string> = {}) =>
   new Response(null, { status: 303, headers: { Location: path, ...headers } });
 
+/** The page of this site a form was sent from, as a path: never an address of another site. */
+export function cameFrom(request: Request) {
+  const page = URL.parse(request.headers.get('referer') ?? '');
+  const ours = page && [SITE.url, new URL(request.url).origin].includes(page.origin);
+  return ours && !page.pathname.startsWith('//') ? page.pathname + page.search : '/';
+}
+
 export const field = (form: FormData, name: string, max: number) => {
   const value = form.get(name);
   return typeof value === 'string' ? value.trim().slice(0, max) : '';

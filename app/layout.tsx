@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Faustina, Rambla } from 'next/font/google';
+import { cookies, headers } from 'next/headers';
 import { Footer, Header } from '@/components/chrome';
+import { Measurement } from '@/components/measurement';
+import { MeasurementQuestion } from '@/components/measurement-question';
+import { ANSWER_COOKIE, companies, hasAgreed, measurementTools, refusesSharing } from '@/lib/measurement';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -34,10 +38,15 @@ const AsWritten = ({ mark }: { mark: 'email_off' | '/email_off' }) => (
   <span hidden dangerouslySetInnerHTML={{ __html: `<!--${mark}-->` }} />
 );
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const tools = measurementTools();
+  const answer = (await cookies()).get(ANSWER_COOKIE)?.value;
+  const asked = await headers();
+  const ask = companies(tools) && !answer && !refusesSharing(asked);
   return (
     <html lang="es-UY" className={`${rambla.variable} ${faustina.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+      {/* The mark is for Clarity: it records shapes and movement, never the words. */}
+      <body data-clarity-mask="true" className="flex min-h-dvh flex-col">
         <AsWritten mark="email_off" />
         <a
           href="#contenido"
@@ -46,11 +55,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Saltar al contenido
         </a>
         <Header />
+        {ask && <MeasurementQuestion tools={tools} />}
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <Footer />
         <AsWritten mark="/email_off" />
+        {hasAgreed(answer, asked) && <Measurement {...tools} />}
       </body>
     </html>
   );
