@@ -113,8 +113,8 @@ export const PAGES = {
   },
   '/privacidad': {
     title: 'Privacidad',
-    description: 'Qué guarda Trama y qué no: sin cookies de seguimiento, sin analítica y sin publicidad.',
-    headline: 'Privacidad: no guardamos qué leés',
+    description: 'Qué guarda Trama y qué no: sin publicidad, y sin medir a nadie que no haya aceptado.',
+    headline: 'Privacidad: no medimos a nadie sin su permiso',
     tone: 'blue',
     symbol: 'casa',
   },
