@@ -47,6 +47,8 @@ export interface Listed {
   titles: Care[];
   practices: Practice[];
 }
+/** Has the title, and no page we read says where they work. They may not practise any more: the register does not tell. */
+export type OnlyRegistered = Omit<Listed, 'practices'>;
 export interface Psychiatrist extends Listed {
   own: PrivatePractice[];
 }
@@ -59,6 +61,7 @@ interface Directory {
   /** Day each institution was last read. One that does not answer keeps what it said and its older day. */
   readOn: Record<InstitutionKey, string>;
   people: Listed[];
+  others: OnlyRegistered[];
 }
 
 export const DIRECTORY = people as Directory;
