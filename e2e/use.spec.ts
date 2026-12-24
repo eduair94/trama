@@ -103,6 +103,13 @@ test('a wrong address is caught before sending, with the message still there', a
   await expect(page.locator('input:invalid')).toBeFocused();
 });
 
+test('titles and quotes in another language say which one', async ({ page }) => {
+  await page.goto('/noticias?q=udelar');
+  await page.locator('main h2 a, main h3 a').last().click();
+  await expect(page.locator('main a[lang=en]')).toHaveCount(1);
+  await expect(page.locator('main dd [lang=en]')).toHaveCount(2);
+});
+
 test('review needs its password and headers protect every page', async ({ page, request }) => {
   await page.goto('/revision');
   await expect(page.locator('main')).not.toContainText('frenada');

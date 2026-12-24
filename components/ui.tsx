@@ -128,8 +128,18 @@ export const whenOf = (milestone: Milestone) => (
 );
 
 /** Every outside link says it is one, and the address stays readable for people who cannot see the page. */
-export const Outside = ({ href, children, className = 'link' }: { href: string; children: ReactNode; className?: string }) => (
-  <a href={href} rel="noopener external" className={className}>
+export const Outside = ({
+  href,
+  lang,
+  children,
+  className = 'link',
+}: {
+  href: string;
+  lang?: string;
+  children: ReactNode;
+  className?: string;
+}) => (
+  <a href={href} lang={lang} rel="noopener external" className={className}>
     {children}
   </a>
 );

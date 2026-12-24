@@ -12,6 +12,8 @@ export interface SourceConfig {
   official?: boolean;
   lead?: boolean;
   all?: boolean;
+  /** Language of its texts when it is not Spanish, so screen readers say titles and quotes right. */
+  lang?: string;
   /** Minutes between reads (30 unless said). */
   every?: number;
 }
@@ -82,6 +84,7 @@ export const SOURCES: SourceConfig[] = [
     reader: 'pubmed',
     url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/',
     home: 'https://pubmed.ncbi.nlm.nih.gov/',
+    lang: 'en',
     official: true,
     all: true,
     every: 720,

@@ -16,7 +16,10 @@ export function Bars({ rows, className }: { rows: Row[]; className?: string }) {
           <span className="flex items-center gap-2 pr-12">
             <span
               aria-hidden="true"
-              className={cx('block h-6 shrink-0 forced-color-adjust-none', bar.last ? 'bg-current' : 'bg-stone')}
+              className={cx(
+                'block h-6 shrink-0 forced-color-adjust-none',
+                bar.last ? 'bg-current forced-colors:bg-[CanvasText]' : 'bg-stone',
+              )}
               style={{ width: `${(bar.value / max) * 100}%` }}
             />
             <span className={cx(bar.last && 'font-bold')}>{bar.value}</span>

@@ -5,7 +5,7 @@ import { Box, Choices, Columns, Day, Heading, HelpBox, JsonLd, Outside } from '@
 import { PROCESSES } from '@/content/processes';
 import { dayOf } from '@/lib/dates';
 import { absolute, SITE, TOPICS } from '@/lib/site';
-import { sourceName } from '@/lib/sources';
+import { sourceName, sourceOf } from '@/lib/sources';
 import { movedTo, storyBySlug, storyClaims, storySources } from '@/lib/stories';
 import { clip } from '@/lib/text';
 
@@ -98,7 +98,9 @@ export default async function StoryPage({ params, searchParams }: Props) {
               <ul>
                 {sources.map((source) => (
                   <li key={source.id} className="border-t border-hair py-3">
-                    <Outside href={source.url}>{source.title}</Outside>
+                    <Outside href={source.url} lang={sourceOf(source.source)?.lang}>
+                      {source.title}
+                    </Outside>
                     <p className="font-sans text-small text-muted">
                       {sourceName(source.source)}, <Day day={dayOf(source.published_at)} />
                     </p>
@@ -142,7 +144,8 @@ export default async function StoryPage({ params, searchParams }: Props) {
                   <div key={claim.text}>
                     <dt>{claim.text}</dt>
                     <dd className="mt-1 border-l-3 border-hair pl-3 text-muted">
-                      «{claim.quote}», {source && <Outside href={source.url}>{sourceName(source.source)}</Outside>}
+                      «<span lang={source && sourceOf(source.source)?.lang}>{claim.quote}</span>»,{' '}
+                      {source && <Outside href={source.url}>{sourceName(source.source)}</Outside>}
                     </dd>
                   </div>
                 );
