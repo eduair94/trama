@@ -64,6 +64,8 @@ const issue = (day: string, edition: string): Card | undefined => {
       note: longDate(found.day),
       tone: 'blue',
       symbol: 'carta',
+      // Its subject is the title of any story of the week, and the page of an issue always shows the help box.
+      sensitive: true,
     }
   );
 };

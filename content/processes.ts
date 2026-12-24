@@ -13,7 +13,7 @@ export const PROCESSES: Process[] = [
   {
     slug: 'vilardebo',
     title: 'Cierre del Vilardebó como hospital psiquiátrico',
-    searchTitle: 'Cierre del Hospital Vilardebó: plazos y qué falta',
+    searchTitle: 'Vilardebó: cierre como hospital psiquiátrico y plazos',
     symbol: 'casa',
     summary: 'El MSP le pidió a ASSE un plan para que deje de ser un hospital sólo psiquiátrico. La ley pone 2029 como límite.',
     checkedOn: '2026-12-24',

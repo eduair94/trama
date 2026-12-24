@@ -153,12 +153,32 @@ test('every page of the sitemap is shared with its own image, words and address'
     expect.soft(tag('description')?.length, url).toBeGreaterThan(30);
     expect.soft(html, url).toContain('type="application/rss+xml"');
     titles.add(html.match(/<title>([^<]*)/)![1]!);
-    const image = await request.get(tag('og:image')!.replaceAll('&amp;', '&'));
-    expect.soft(image.status(), url).toBe(200);
+    const address = tag('og:image')!.replaceAll('&amp;', '&');
+    // A 503 means "in a moment" (the burst test may be running): whoever asks for an image tries again.
+    await expect.poll(async () => (await request.get(address)).status(), { message: url, timeout: 15_000 }).toBe(200);
+    const image = await request.get(address);
     const png = await image.body();
     expect.soft([png.readUInt32BE(16), png.readUInt32BE(20)], url).toEqual([1200, 630]);
   }
   expect(titles.size, 'two pages with the same title').toBe(kinds.size);
+});
+
+test('a burst of share images does not delay the help page', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>[^<]*(\/(?:noticias|boletin)\/[^<?]+)/g)].map(([, path]) => path);
+  expect(paths.length).toBeGreaterThan(15);
+  const burst = Promise.all(paths.map(async (path) => (await request.get(`/og${path}.png`)).status()));
+  await new Promise((done) => setTimeout(done, 100));
+  const start = Date.now();
+  expect((await request.get('/ayuda')).status()).toBe(200);
+  expect(Date.now() - start).toBeLessThan(3000);
+  for (const status of await burst) expect([200, 503]).toContain(status);
+});
+
+test('a page of a list that does not exist is not one more empty page', async ({ request }) => {
+  for (const path of ['/noticias?pagina=400', '/noticias?tema=normas&pagina=300', '/tratamientos?pagina=77'])
+    expect((await request.get(path)).status(), path).toBe(404);
+  expect(await (await request.get('/tratamientos?tipo=autorizacion')).text()).toContain('content="noindex');
 });
 
 test('no share image for what does not exist, nor with words from the address', async ({ request }) => {

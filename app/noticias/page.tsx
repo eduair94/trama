@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { SearchForm } from '@/components/forms';
@@ -29,6 +30,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return pageMetadata('/noticias', {
     // Each page of the list holds other stories, so each one is its own address for a search engine.
     canonical: href(label ? topic : '', '', page),
+    index: findStories({ topics: isTopic(topic) ? [topic] : [], size: 1 }).total > 0,
     title: `${label ? `${label}: noticias de salud mental` : PAGES['/noticias'].title}${part}`,
     ...(label && { description: `${label}: hechos sobre salud mental en Uruguay, con enlaces a todas las fuentes.` }),
   });
@@ -40,6 +42,7 @@ export default async function News({ searchParams }: { searchParams: Search }) {
   const words = one(search.q).trim().slice(0, 80);
   const page = pageOf(search.pagina);
   const { stories, total, pages } = findStories({ topics: isTopic(topic) ? [topic] : [], words, page });
+  if (page > pages) notFound();
   return (
     <>
       <Heading title="Noticias">

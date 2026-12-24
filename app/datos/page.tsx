@@ -16,6 +16,17 @@ const FILE = '/datos/muertes-por-suicidio.csv';
 
 export const metadata = staticMetadata('/datos');
 
+const SERIES = datasetData({
+  path: '/datos',
+  file: FILE,
+  name: `Muertes por suicidio en Uruguay, ${first.year}-${last.year}`,
+  description: 'Muertes por suicidio por año en Uruguay y tasa cada 100.000 habitantes, en total, en varones y en mujeres.',
+  from: first.year,
+  to: last.year,
+  creator: 'Ministerio de Salud Pública de Uruguay',
+  source: VITAL_STATISTICS.url,
+});
+
 const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) => (
   <table className="mt-4 w-full table-fixed border-collapse font-sans text-small md:text-body">
     <caption className="mb-2 text-left font-bold">{caption}</caption>
@@ -48,7 +59,7 @@ const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows:
 export default function Data() {
   return (
     <>
-      <JsonLd data={datasetData({ path: '/datos', file: FILE, from: first.year, to: last.year, source: VITAL_STATISTICS.url })} />
+      <JsonLd data={SERIES} />
       <Heading title={`${last.deaths} personas murieron por suicidio en ${last.year}`} tone="black">
         <p>
           Son {before.deaths - last.deaths} menos que en {before.year}. La tasa fue de {decimal(last.rate)} cada 100.000 habitantes. Un año

@@ -50,16 +50,26 @@ export const articleData = (article: {
   isBasedOn: article.sources,
 });
 
-export const datasetData = (set: { path: PagePath; file: string; from: number; to: number; source: string }) => ({
+/** The figures belong to whoever published them: Trama only puts them in one file. */
+export const datasetData = (set: {
+  path: PagePath;
+  file: string;
+  name: string;
+  description: string;
+  from: number;
+  to: number;
+  creator: string;
+  source: string;
+}) => ({
   ...CONTEXT,
   '@type': 'Dataset',
-  name: PAGES[set.path].title,
-  description: PAGES[set.path].description,
+  name: set.name,
+  description: set.description,
   url: absolute(set.path),
   inLanguage: 'es-UY',
   isAccessibleForFree: true,
-  license: SITE.license,
-  creator: PUBLISHER,
+  creator: { '@type': 'GovernmentOrganization', name: set.creator },
+  publisher: PUBLISHER,
   isBasedOn: set.source,
   temporalCoverage: `${set.from}/${set.to}`,
   spatialCoverage: 'Uruguay',

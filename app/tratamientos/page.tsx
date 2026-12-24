@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Report } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { NotAdvice, StoryList } from '@/components/story';
@@ -26,7 +27,11 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   const kind = kindIn(search.tipo);
   const page = pageOf(search.pagina);
   const title = kind ? `Tratamientos de salud mental: ${TREATMENTS[kind].toLowerCase()}` : PAGES['/tratamientos'].title;
-  return pageMetadata('/tratamientos', { canonical: href(kind, page), title: page > 1 ? `${title}, página ${page}` : title });
+  return pageMetadata('/tratamientos', {
+    canonical: href(kind, page),
+    title: page > 1 ? `${title}, página ${page}` : title,
+    index: findStories({ treatment: kind ?? true, size: 1 }).total > 0,
+  });
 }
 
 export default async function Treatments({ searchParams }: { searchParams: Search }) {
@@ -34,6 +39,7 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
   const kind = kindIn(search.tipo);
   const page = pageOf(search.pagina);
   const { stories, total, pages } = findStories({ treatment: kind ?? true, page });
+  if (page > pages) notFound();
   const readAt = get<{ ok_at: string | null }>("SELECT ok_at FROM sources WHERE id = 'msp-normativa'")?.ok_at;
   return (
     <>

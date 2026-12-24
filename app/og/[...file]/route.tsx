@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import { ImageResponse } from 'next/og';
 import { ShareCard } from '@/components/share-card';
 import { cardOf, cardPath, CARD_SIZE, cardVersion } from '@/lib/cards';
@@ -10,16 +11,35 @@ const fonts = [
   { name: 'Rambla', data: font('Rambla-Bold.ttf'), weight: 700 as const },
 ];
 
-/** Drawing one takes a good part of a second of processor: the last ones are kept, whatever the address carries after "?". */
+/** The last ones drawn, whatever the address carries after "?". */
 const KEEP = 200;
 const drawn = new Map<string, Promise<ArrayBuffer>>();
+
+/**
+ * Drawing holds the only web process for a third of a second. They go one at a time, with a pause in which the pages
+ * that wait are finished, and a long queue is turned away: a burst of images must never delay the help page.
+ */
+const QUEUE = 8;
+const PAUSE_MS = 100;
+let waiting = 0;
+let last: Promise<unknown> = Promise.resolve();
+const inTurn = (make: () => Promise<ArrayBuffer>) => {
+  waiting++;
+  const image = last.then(() => setTimeout(PAUSE_MS)).then(make);
+  last = image.catch(() => undefined).finally(() => waiting--);
+  return image;
+};
+
+/** Nothing when too many are waiting. */
 const draw = (key: string, make: () => Promise<ArrayBuffer>) => {
-  const ready = drawn.get(key) ?? make();
+  const known = drawn.get(key);
+  if (!known && waiting >= QUEUE) return undefined;
+  const image = known ?? inTurn(make);
   drawn.delete(key);
-  drawn.set(key, ready);
-  ready.catch(() => drawn.delete(key));
+  drawn.set(key, image);
+  image.catch(() => drawn.delete(key));
   if (drawn.size > KEEP) drawn.delete(drawn.keys().next().value!);
-  return ready;
+  return image;
 };
 
 /** The share image of a page: `/og/noticias/<slug>.png`. An hour of cache, so a story that is withdrawn takes its image with it. */
@@ -27,5 +47,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
   const card = cardOf(cardPath((await params).file));
   if (!card) return new Response('No existe', { status: 404 });
   const image = await draw(cardVersion(card), () => new ImageResponse(<ShareCard card={card} />, { ...CARD_SIZE, fonts }).arrayBuffer());
+  if (!image) return new Response('Probá en un momento', { status: 503, headers: { 'Retry-After': '10', 'Cache-Control': 'no-store' } });
   return new Response(image, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' } });
 }
