@@ -1,12 +1,14 @@
+import { addDays, today } from './dates';
+
 /**
  * Every place the site reads. `official` sources speak for themselves; a `lead` never starts or proves a
  * story on its own (it only adds a link once another source confirms the fact); `all` sources write only
- * about the subject or about health, so their items skip the word filter.
+ * about the subject, or their reader already searched for it, so their items skip the word filter.
  */
 export interface SourceConfig {
   id: string;
   name: string;
-  reader: 'rss' | 'gub' | 'wordpress' | 'asse' | 'pubmed' | 'instagram' | 'push';
+  reader: 'rss' | 'gub' | 'wordpress' | 'asse' | 'pubmed' | 'instagram' | 'parliament' | 'push';
   url: string;
   home: string;
   official?: boolean;
@@ -16,7 +18,14 @@ export interface SourceConfig {
   lang?: string;
   /** Minutes between reads (30 unless said). */
   every?: number;
+  /** How many days back its items still count (14 unless said). */
+  days?: number;
+  /** What the writer and the reader must know about its texts. */
+  caveat?: string;
 }
+
+/** The first day whose items still count. */
+export const oldestDay = (source: SourceConfig, day = today()) => addDays(day, -(source.days ?? 14));
 
 const gub = (id: string, name: string, path: string, rest: Partial<SourceConfig> = {}): SourceConfig => ({
   id,
@@ -55,6 +64,19 @@ export const SOURCES: SourceConfig[] = [
   }),
   { id: 'asse', name: 'ASSE', reader: 'asse', url: 'https://www.asse.com.uy/home', home: 'https://www.asse.com.uy/home', official: true },
   {
+    id: 'parlamento',
+    name: 'Parlamento',
+    reader: 'parliament',
+    url: 'https://conlatuya.checkleaked.cc/api/parlamento',
+    home: 'https://conlatuya.checkleaked.cc/parlamento',
+    official: true,
+    all: true,
+    every: 180,
+    // YouTube can take weeks to subtitle a long session.
+    days: 45,
+    caveat: 'Subtitulado automático del video oficial: puede oír mal nombres y cifras.',
+  },
+  {
     id: 'smu',
     name: 'Sindicato Médico del Uruguay',
     reader: 'wordpress',
@@ -88,6 +110,7 @@ export const SOURCES: SourceConfig[] = [
     official: true,
     all: true,
     every: 720,
+    days: 60,
   },
   instagram('ig-spu', 'Sociedad de Psiquiatría del Uruguay', 'socpsiquy', true),
   instagram('ig-psicologos', 'Coordinadora de Psicólogos del Uruguay', 'cpuuruguay', true),

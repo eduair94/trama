@@ -73,6 +73,11 @@ export default function Method() {
             De los medios tomamos los hechos, los contamos con palabras propias y enlazamos la nota original. Los diarios por suscripción
             sólo se enlazan. De Instagram leemos cuentas de instituciones, nunca de personas.
           </p>
+          <p>
+            Del Parlamento buscamos lo que se decidió sobre salud mental en las sesiones de las dos cámaras. Las leemos en el subtitulado
+            automático de sus videos oficiales, que reúne Con la tuya, otro sitio del mismo responsable. Ese texto puede oír mal un nombre o
+            una cifra: por eso el enlace lleva al momento exacto del video.
+          </p>
           <ul>
             {SOURCES.map((source) => {
               const state = reads.get(source.id);

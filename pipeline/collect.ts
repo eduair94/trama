@@ -1,20 +1,12 @@
-import { addDays, today } from '@/lib/dates';
+import { today } from '@/lib/dates';
 import { all, get, now, run } from '@/lib/db';
-import { sourceOf, SOURCES, type SourceConfig } from '@/lib/sources';
-import { plain } from '@/lib/text';
+import { oldestDay, sourceOf, SOURCES, type SourceConfig } from '@/lib/sources';
 import { fetchText, mapLimit } from './http';
 import { articleText, readSource, type Found } from './readers';
-
-/** A first, free filter: only what names the subject goes on to be read by the model. */
-const SUBJECT =
-  /salud mental|salas? de internacion|psiqui|psicolog|psicoter|psicosoc|suicid|autoelimin|autoles|vilardebo|depresi|ansiedad|esquizofren|bipolar|adiccion|consumo problematico|desmanicomial|manicomi|19\.?529|neurodiver|autis|trastorno|bienestar emocional|musto|etchepare/;
-export const mentionsSubject = (found: Pick<Found, 'title' | 'excerpt'>) => SUBJECT.test(plain(`${found.title} ${found.excerpt}`));
-
-const MAX_AGE_DAYS = 14;
-const RESEARCH_AGE_DAYS = 60;
+import { mentionsSubject } from './subject';
 
 export function keep(source: SourceConfig, found: Found[], day = today()) {
-  const oldest = addDays(day, source.reader === 'pubmed' ? -RESEARCH_AGE_DAYS : -MAX_AGE_DAYS);
+  const oldest = oldestDay(source, day);
   return found.filter((item) => item.published.slice(0, 10) >= oldest && (source.all || mentionsSubject(item)));
 }
 
@@ -30,12 +22,14 @@ const isDue = (source: SourceConfig) => {
 const isReadable = (source: SourceConfig) =>
   source.reader !== 'push' && (source.reader !== 'instagram' || Boolean(process.env.IGAPI_TOKEN));
 
+const MAY_BE_EMPTY: SourceConfig['reader'][] = ['instagram', 'pubmed', 'parliament'];
+
 async function readOne(source: SourceConfig) {
   try {
-    const found = await readSource(source);
+    const lastRead = get<{ ok_at: string | null }>('SELECT ok_at FROM sources WHERE id = ?', source.id)?.ok_at;
+    const found = await readSource(source, lastRead ?? undefined);
     // A list that parses to nothing usually means the page changed: that is a failure to look at, not a quiet day.
-    const optional = source.reader === 'instagram' || source.reader === 'pubmed';
-    if (!found.length && !optional) throw new Error('la lista llegó vacía');
+    if (!found.length && !MAY_BE_EMPTY.includes(source.reader)) throw new Error('la lista llegó vacía');
     const added = keep(source, found).reduce((sum, item) => sum + saveItem(source.id, item), 0);
     run(
       `INSERT INTO sources (id, read_at, ok_at) VALUES (?1, ?2, ?2)

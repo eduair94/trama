@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
-import { keep, mentionsSubject } from '@/pipeline/collect';
+import { keep } from '@/pipeline/collect';
 import { articleText, cleanUrl, parseAsse, parseGub, parseInstagram, parseRss, parseWordPress, spanishDate } from '@/pipeline/readers';
+import { mentionsSubject } from '@/pipeline/subject';
 import { SOURCES } from '@/lib/sources';
 
 test('tracking parameters and anchors do not make a new address', () => {

@@ -52,8 +52,16 @@ export const PROCESSES: Process[] = [
         kind: 'fact',
         title: 'El Parlamento aprueba reponer la prohibición de internar en los asilos existentes',
         detail:
-          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. El Senado lo había votado el 18 de agosto de 2026. No encontramos su número de ley ni la promulgación.',
+          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. No encontramos su número de ley ni la promulgación.',
         sources: [
+          {
+            name: 'Cámara de Representantes, video de la sesión del 15/12/2026, desde 5:56:23',
+            url: 'https://www.youtube.com/watch?v=7IJh59mBJTA&t=21383s',
+          },
+          {
+            name: 'Cámara de Senadores, video de la sesión del 18/08/2026, desde 6:32:40',
+            url: 'https://www.youtube.com/watch?v=uwT7te8CmBc&t=23560s',
+          },
           {
             name: 'Parlamento, Repartido 736 de la Cámara de Representantes (2026)',
             url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',

@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { sameSecret, tooMany } from '@/lib/requests';
 import { SOURCES } from '@/lib/sources';
-import { mentionsSubject, saveItem } from '@/pipeline/collect';
+import { saveItem } from '@/pipeline/collect';
+import { mentionsSubject } from '@/pipeline/subject';
 
 const pushed = new Set(SOURCES.filter((source) => source.reader === 'push').map((source) => source.id));
 const Body = z.object({

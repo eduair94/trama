@@ -1,7 +1,8 @@
 import * as cheerio from 'cheerio';
-import type { SourceConfig } from '@/lib/sources';
+import { oldestDay, type SourceConfig } from '@/lib/sources';
 import { clip } from '@/lib/text';
 import { fetchJson, fetchText } from './http';
+import { readParliament } from './parliament';
 
 export interface Found {
   url: string;
@@ -190,7 +191,8 @@ async function readInstagram(account: string) {
   return parseInstagram(answer.data.items);
 }
 
-export async function readSource(source: SourceConfig): Promise<Found[]> {
+/** `lastRead` is the last time the source answered well, for the readers that only ask for what is new. */
+export async function readSource(source: SourceConfig, lastRead?: string): Promise<Found[]> {
   switch (source.reader) {
     case 'rss':
       return parseRss(await fetchText(source.url));
@@ -204,6 +206,8 @@ export async function readSource(source: SourceConfig): Promise<Found[]> {
       return readPubmed(source.url);
     case 'instagram':
       return readInstagram(source.url);
+    case 'parliament':
+      return readParliament(source.url, oldestDay(source), lastRead);
     case 'push':
       return [];
   }

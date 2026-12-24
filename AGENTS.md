@@ -37,7 +37,7 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 
 ## Adding things
 
-- **A source:** an entry in `lib/sources.ts`; a new format also needs a parser in `pipeline/readers.ts` with a test. `lead: true` = it can add a link, never start or prove a story.
+- **A source:** an entry in `lib/sources.ts`; a new format also needs a parser in `pipeline/readers.ts` with a test. `lead: true` = it can add a link, never start or prove a story. `caveat` = what to know about its text; the writer reads it and the story page shows it.
 - **A commitment:** an entry in `content/processes.ts`. Dates may be a year or a month when nobody published a day.
 - **A page:** add it to `PAGES` in `e2e/pages.spec.ts` and to `app/sitemap.ts`.
 - **A setting:** `.env.example`; in production also `SECRET_KEYS` of the deploy gate, `ci.yml` and the repository secret.

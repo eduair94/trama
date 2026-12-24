@@ -103,6 +103,7 @@ export default async function StoryPage({ params, searchParams }: Props) {
                     </Outside>
                     <p className="font-sans text-small text-muted">
                       {sourceName(source.source)}, <Day day={dayOf(source.published_at)} />
+                      {sourceOf(source.source)?.caveat && <span className="block">{sourceOf(source.source)?.caveat}</span>}
                     </p>
                   </li>
                 ))}

@@ -27,7 +27,7 @@ TITLES.concat(
   const topic = topicKeys[index % topicKeys.length]!;
   const day = addDays(today(), -Math.floor(index / 4));
   const body = `${TOPICS[topic].label}. ${'La institución informó que el plan empieza en marzo y alcanza a todo el país. '.repeat(4)}`;
-  for (const source of index === 5 ? ['pubmed'] : index % 3 ? ['msp'] : ['msp', 'smu'])
+  for (const source of index === 5 ? ['pubmed'] : index % 3 ? ['msp'] : ['msp', 'parlamento'])
     saveItem(source, { url: `https://example.org/${source}/${index}`, title, excerpt: body, body, published: `${day}T12:00:00.000Z` });
   const items = all<{ id: number; source: string; title: string; excerpt: string; body: string; published_at: string; published: string }>(
     "SELECT *, published_at AS published FROM items WHERE state = 'new' ORDER BY id",

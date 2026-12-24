@@ -32,6 +32,8 @@ const SYSTEM = `Sos editor de Trama, un sitio público uruguayo que reúne notic
 SE QUEDA (keep = true): hechos sobre salud mental EN URUGUAY: servicios y acceso a la atención, normas, presupuesto, planes y anuncios oficiales, prevención, datos oficiales, posiciones de instituciones y gremios de la salud, proyectos comunitarios, investigación hecha en Uruguay o con autores en Uruguay sobre salud mental, llamados laborales y cursos para profesionales de la salud mental.
 SE DESCARTA (keep = false): casos individuales (crimen, muerte, desaparición, enfermedad de una persona, famosos), salvo que la publicación trate de la respuesta de una institución; columnas de opinión, entrevistas de vida, consejos de bienestar, horóscopos, publicidad; noticias de otro país; notas donde la salud mental es una mención al pasar; reels o saludos institucionales sin información nueva; investigación sin relación con la salud mental.
 
+SESIONES DEL PARLAMENTO (subtitulado automático de un tramo del video): se quedan las decisiones (una ley o moción sobre salud mental que se votó, un proyecto que se presentó, una comisión que se creó) y lo que informa una autoridad del gobierno citada a sala. Se descartan los discursos, homenajes y pedidos de un legislador que no anuncian un hecho nuevo, y los debates sobre otro asunto que sólo nombran la salud mental.
+
 topic: ${topicKeys.map((key) => `${key} = ${TOPICS[key].label}`).join('; ')}.
 weight: 3 = cambia la atención de mucha gente o fija un compromiso nacional; 2 = noticia relevante del sector; 1 = el resto.
 Mismo hecho = el mismo anuncio, decisión o episodio, aunque lo cuente otro medio, con otro ángulo, con contexto o con declaraciones de autoridades y funcionarios sobre él: va a la nota que ya existe. Es una nota aparte sólo si trae un hecho nuevo (otra decisión, otra fecha, otra norma) o el comunicado propio de una institución que toma posición.
@@ -47,7 +49,7 @@ interface Item {
 }
 
 const describe = (item: Item, n: number) =>
-  `[${n}] ${sourceName(item.source)}, ${dayOf(item.published_at)}\nTítulo: ${item.title}\nTexto: ${clip(item.excerpt || item.body, 500)}`;
+  `[${n}] ${sourceName(item.source)}, ${dayOf(item.published_at)}\nTítulo: ${item.title}\nTexto: ${clip(item.excerpt || item.body, 3_000)}`;
 
 function openStory(item: Item, verdict: Verdict, process: string | null) {
   const result = run(
