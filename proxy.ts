@@ -22,6 +22,10 @@ export function proxy(request: NextRequest) {
   headers.set('Content-Security-Policy', policy);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set('Content-Security-Policy', policy);
+  // `no-transform`: Cloudflare would otherwise replace every mail address with one only its own script can
+  // read, and the policy above rightly blocks that script. Only the review panel must never be stored.
+  const isPanel = request.nextUrl.pathname.startsWith('/revision');
+  response.headers.set('Cache-Control', isPanel ? 'private, no-store, no-transform' : 'private, no-cache, no-transform');
   return response;
 }
 

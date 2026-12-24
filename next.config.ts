@@ -15,7 +15,7 @@ const config: NextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           // Nobody else learns which page of a mental health site the reader came from.
           { key: 'Referrer-Policy', value: 'same-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],

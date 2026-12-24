@@ -1,4 +1,5 @@
 # Measures the live site with Lighthouse, three times per page, and prints the medians. By hand: Actions → Lighthouse → Run.
+# With a visible Chrome: Cloudflare challenges the headless one, and the numbers would be of its page.
 name: Lighthouse
 on: workflow_dispatch
 permissions:
@@ -8,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
+      fail-fast: false
       matrix:
         form: [mobile, desktop]
     steps:
@@ -18,8 +20,11 @@ jobs:
           [ "$FORM" = desktop ] && preset=--preset=desktop
           for page in / /ayuda /datos /noticias /seguimiento/vilardebo; do
             for run in 1 2 3; do
-              npx --yes lighthouse@13 "https://trama.cambio-uruguay.com$page" $preset --quiet --output=json \
-                --output-path="$run.json" --chrome-flags="--headless=new --no-sandbox"
+              for try in 1 2 3; do
+                xvfb-run -a npx --yes lighthouse@13 "https://trama.cambio-uruguay.com$page" $preset --quiet --output=json \
+                  --output-path="$run.json" --chrome-flags="--no-sandbox" && break
+                sleep 10
+              done
             done
             jq -rs --arg page "$page" '
               def median(f): map(f) | sort | .[1];
@@ -29,6 +34,7 @@ jobs:
                median(.audits["total-blocking-time"].numericValue | round),
                median(.audits["cumulative-layout-shift"].numericValue)] | @tsv' 1.json 2.json 3.json | tee -a table.tsv
             jq -r '.audits[] | select(.score != null and .score < 0.9) | "  \(.id): \(.displayValue // "") \(.title)"' 1.json
+            jq -c '.audits["errors-in-console", "inspector-issues"].details.items[]?' 1.json | cut -c1-600
           done
           {
             echo "| Página ($FORM) | Rendimiento | Accesibilidad | Prácticas | SEO | LCP ms | TBT ms | CLS |"

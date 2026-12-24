@@ -112,9 +112,14 @@ jobs:
         run: |
           for i in $(seq 1 12); do
             body=$(curl -fsS --max-time 15 "$HEALTH_URL" || true)
-            case "$body" in *"\"commit\":\"$GITHUB_SHA\""*) echo "live: $body"; exit 0 ;; esac
+            case "$body" in *"\"commit\":\"$GITHUB_SHA\""*) echo "live: $body"; break ;; esac
             sleep 5
           done
+          case "$body" in *"\"commit\":\"$GITHUB_SHA\""*)
+            # What the visitor gets must be what was tested: no proxy in between may rewrite the page.
+            curl -fsS --max-time 15 "${HEALTH_URL%/api/health}/ayuda" | grep -q 'href="mailto:atencionalusuario@msp.gub.uy"' && exit 0
+            echo "::error::the mail addresses of /ayuda do not reach the visitor"; exit 1 ;;
+          esac
           echo "::error::$HEALTH_URL does not answer with $GITHUB_SHA (last: $body)"
           exit 1
 

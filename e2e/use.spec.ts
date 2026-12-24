@@ -119,6 +119,8 @@ test('review needs its password and headers protect every page', async ({ page, 
   expect(headers['content-security-policy']).toContain("script-src 'self' 'nonce-");
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['x-powered-by']).toBeUndefined();
+  expect(headers['cache-control']).toBe('private, no-cache, no-transform');
+  expect((await request.get('/revision')).headers()['cache-control']).toContain('no-store');
 });
 
 test('feeds, sitemap and data answer', async ({ request }) => {
