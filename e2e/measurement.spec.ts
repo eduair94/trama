@@ -134,6 +134,29 @@ test('a source that is opened counts, by its site only', async ({ page }) => {
   expect((await sent(page))[1]).toEqual(['source_open', 'iris.paho.org']);
 });
 
+test('a phone link or a new tab does not end the measurement, and help still loads anew', async ({ page, context }) => {
+  await watch(page);
+  await page.goto('/');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.evaluate(() => {
+    const noCall = (event: Event) => (event.target as Element).closest('a[href^="tel:"]') && event.preventDefault();
+    window.addEventListener('click', noCall, true);
+    for (const type of ['click', 'contextmenu']) window.addEventListener(type, () => document.body.classList.add('heard'));
+  });
+  await page.locator('main a[href^="tel:"]').first().dispatchEvent('click');
+  const help = page.getByRole('link', { name: 'Pedir ayuda', exact: true });
+  await help.click({ button: 'right' });
+  const [tab] = await Promise.all([context.waitForEvent('page'), help.click({ modifiers: ['ControlOrMeta'] })]);
+  await tab.close();
+  await expect(page.locator('body.heard')).toHaveCount(0);
+  expect(await off(page)).toBe(false);
+  await help.click();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await expect.poll(() => clarity(page)).toEqual([]);
+  expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
+});
+
 test('nobody is asked for anything on the pages for asking for help, nor when the browser already said no', async ({ page, browser }) => {
   for (const path of ['/ayuda', '/psiquiatras', '/tratamientos', '/contacto']) {
     await page.goto(path);
@@ -146,11 +169,12 @@ test('nobody is asked for anything on the pages for asking for help, nor when th
   // Also when it was turned on after a yes.
   const outside = await watch(other);
   const { origin } = new URL(other.url());
-  await context.addCookies([{ name: 'medicion', value: 'si', url: origin }]);
+  await context.addCookies(['medicion', 'trama_ga', 'trama_ga_PRUEBA'].map((name) => ({ name, value: 'si', url: origin })));
   await other.goto('/privacidad');
   await expect(other.getByText('no te medimos, aunque hayas aceptado antes')).toBeVisible();
   await expect(other.locator('main').getByRole('button', { name: 'Acepto' })).toHaveCount(0);
   await other.waitForTimeout(300);
   expect(outside).toEqual([]);
+  expect((await context.cookies()).map(({ name, value }) => [name, value])).toEqual([['medicion', 'no']]);
   await context.close();
 });

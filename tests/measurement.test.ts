@@ -89,6 +89,9 @@ test('the question names only the companies in use', () => {
   ]);
 });
 test('pages may reach another site only for a reader who agreed', () => {
+  const refusing = new NextRequest(`${HERE}/`, { headers: { cookie: 'medicion=si', 'sec-gpc': '1' } });
+  expect(proxy(refusing).headers.getSetCookie()[0]).toMatch(/^medicion=no;/);
+  expect(proxy(new NextRequest(`${HERE}/`, { headers: { cookie: 'medicion=si' } })).headers.getSetCookie()).toEqual([]);
   const policy = (cookie?: string, more = {}) =>
     proxy(new NextRequest(`${HERE}/`, { headers: { ...(cookie && { cookie }), ...more } })).headers.get('Content-Security-Policy')!;
   for (const cookie of [undefined, 'medicion=no', 'medicion=otra']) expect(policy(cookie)).not.toContain('https:');

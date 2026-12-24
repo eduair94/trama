@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   cameFromPrivate,
   GA_COOKIE_PREFIX,
@@ -21,6 +21,8 @@ declare global {
   }
 }
 
+/** Whether this document holds a script of theirs, running or not. */
+const loaded = () => Boolean(window.gtag || window.clarity);
 const load = (src: string) => document.head.append(Object.assign(document.createElement('script'), { src, async: true }));
 
 function startAnalytics(id: string) {
@@ -67,6 +69,8 @@ export function Measurement({ gaId, clarityId }: Tools) {
   const path = usePathname();
   const query = useSearchParams().toString();
   const running = useRef(false);
+  /** How many times the back button brought this same page back: each one is a visit. */
+  const [returns, setReturns] = useState(0);
 
   useEffect(() => {
     const { origin } = window.location;
@@ -91,23 +95,30 @@ export function Measurement({ gaId, clarityId }: Tools) {
       return replaceState.apply(this, args);
     };
     const onBack = (event: Event) => {
-      if (!running.current || mayMeasure(window.location.href, origin)) return;
+      if (!loaded() || mayMeasure(window.location.href, origin)) return;
       stop();
       event.stopImmediatePropagation();
       window.location.reload();
     };
+    /** A left or a right click on a link: Clarity would note where it goes. */
     const onClick = (event: MouseEvent) => {
       stopUnlessAgreed();
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
-      if (!running.current || !link) return;
-      if (link.protocol.startsWith('http') && link.origin !== origin) {
+      if (!link || !loaded()) return;
+      const web = link.protocol.startsWith('http');
+      if (web && link.origin !== origin) {
+        if (!running.current || event.type !== 'click') return;
         window.gtag?.('event', 'source_open', { link_domain: link.hostname });
         window.clarity?.('event', 'source_open');
       } else if (!mayMeasure(link.href, origin)) {
-        // Neither the tools nor the router hear of this click: the browser follows the link by itself.
-        stop();
+        // Neither the tools nor the router hear of it: the browser follows the link by itself.
         event.stopPropagation();
+        const staysHere = !web || event.type !== 'click' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+        if (!staysHere && !link.download && !link.target) stop();
       }
+    };
+    const onShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setReturns((times) => times + 1);
     };
     const onSubmit = (event: SubmitEvent) => {
       if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') stop();
@@ -117,7 +128,9 @@ export function Measurement({ gaId, clarityId }: Tools) {
     // Where the browser has no cookieStore, and for a page the back button brings back.
     for (const name of ['pageshow', 'focus', 'visibilitychange']) window.addEventListener(name, stopUnlessAgreed, true);
     window.addEventListener('popstate', onBack, true);
+    window.addEventListener('pageshow', onShow);
     window.addEventListener('click', onClick, true);
+    window.addEventListener('contextmenu', onClick, true);
     window.addEventListener('submit', onSubmit, true);
     return () => {
       stop();
@@ -125,7 +138,9 @@ export function Measurement({ gaId, clarityId }: Tools) {
       store?.removeEventListener('change', stopUnlessAgreed);
       for (const name of ['pageshow', 'focus', 'visibilitychange']) window.removeEventListener(name, stopUnlessAgreed, true);
       window.removeEventListener('popstate', onBack, true);
+      window.removeEventListener('pageshow', onShow);
       window.removeEventListener('click', onClick, true);
+      window.removeEventListener('contextmenu', onClick, true);
       window.removeEventListener('submit', onSubmit, true);
     };
   }, [gaId]);
@@ -144,7 +159,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
     window.gtag?.('set', page);
     window.gtag?.('event', 'page_view', page);
     if (path === '/boletin' && new URLSearchParams(query).get('estado') === 'pendiente') window.gtag?.('event', 'newsletter_signup');
-  }, [gaId, clarityId, path, query]);
+  }, [gaId, clarityId, path, query, returns]);
 
   return null;
 }
