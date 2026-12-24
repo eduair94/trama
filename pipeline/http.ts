@@ -1,15 +1,23 @@
 /** Says who reads and where to complain. */
 const USER_AGENT = 'Mozilla/5.0 (compatible; TramaBot/1.0; +https://github.com/eduair94/trama)';
 
-export async function fetchText(url: string, init: RequestInit = {}, timeout = 25_000) {
+/** The official gazette still writes in Latin-1, and says so in its header. */
+const charsetOf = (response: Response) => /charset=["']?([\w-]+)/i.exec(response.headers.get('content-type') ?? '')?.[1] ?? 'utf-8';
+
+async function request(url: string, init: RequestInit = {}, timeout = 25_000) {
   const response = await fetch(url, {
     ...init,
     headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'es-UY,es;q=0.9', ...init.headers },
     signal: AbortSignal.timeout(timeout),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.text();
+  return response;
 }
+export async function fetchText(url: string, init?: RequestInit, timeout?: number) {
+  const response = await request(url, init, timeout);
+  return new TextDecoder(charsetOf(response)).decode(await response.arrayBuffer());
+}
+export const fetchBytes = async (url: string) => (await request(url)).arrayBuffer();
 export const fetchJson = async <T>(url: string, init?: RequestInit) => JSON.parse(await fetchText(url, init)) as T;
 
 /** Runs `work` over `items` with at most `limit` at a time. */

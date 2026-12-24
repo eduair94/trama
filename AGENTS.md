@@ -38,6 +38,8 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 ## Adding things
 
 - **A source:** an entry in `lib/sources.ts`; a new format also needs a parser in `pipeline/readers.ts` with a test. `lead: true` = it can add a link, never start or prove a story. `caveat` = what to know about its text; the writer reads it and the story page shows it.
+- **A treatment decision:** nobody writes it by hand. The `norms` reader brings the ministry's norms, `answers` its replies to requests for information (the only place that tells which medicines were registered; the online register gives no news), the word filter reads their whole text (`byText`), and the second reading in `pipeline/write.ts` sets `treatment` when a story tells a decision already taken. `/tratamientos` lists those. A new drug name goes in `TREATMENT` of `pipeline/subject.ts`; what each kind means is in `content/treatments.ts`.
+- **A database column:** `LATER_COLUMNS` in `lib/db.ts`, so the file in production gets it too.
 - **A commitment:** an entry in `content/processes.ts`. Dates may be a year or a month when nobody published a day.
 - **A page:** add it to `PAGES` in `e2e/pages.spec.ts` and to `app/sitemap.ts`.
 - **A psychiatrist:** never by hand in `content/psychiatrists.json`: `npm run jobs -- psychiatrists` writes it from the pages of the institutions and the register of the Ministry, and you read the diff. An institution is an entry in `content/institutions.ts` and a reader in `pipeline/psychiatrists.ts`; a private practice, an entry in `content/private-practice.ts`. The names the job rejects are for you, not for publishing.

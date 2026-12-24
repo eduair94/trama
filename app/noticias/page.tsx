@@ -2,13 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
-import { Button, Choices, Heading, input, Page } from '@/components/ui';
+import { Button, Choices, Heading, input, Page, Pager } from '@/components/ui';
 import { isTopic, TOPICS, topicKeys } from '@/lib/site';
+import { one, pageOf, type Search } from '@/lib/requests';
 import { findStories } from '@/lib/stories';
 import { plural } from '@/lib/text';
-
-type Search = Promise<Record<string, string | string[] | undefined>>;
-const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? '';
 
 const href = (topic: string, words: string, page = 1) => {
   const query = new URLSearchParams();
@@ -34,7 +32,7 @@ export default async function News({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
   const topic = isTopic(one(search.tema)) ? one(search.tema) : '';
   const words = one(search.q).trim().slice(0, 80);
-  const page = Math.min(500, Math.max(1, Math.floor(Number(one(search.pagina))) || 1));
+  const page = pageOf(search.pagina);
   const { stories, total, pages } = findStories({ topics: isTopic(topic) ? [topic] : [], words, page });
   return (
     <>
@@ -61,6 +59,11 @@ export default async function News({ searchParams }: { searchParams: Search }) {
             ...topicKeys.map((key) => ({ href: href(key, words), label: TOPICS[key].label, current: topic === key })),
           ]}
         />
+        <p className="mt-3">
+          <Link href="/tratamientos" className="inline-flex min-h-11 items-center font-sans font-bold link">
+            Qué se decidió sobre tratamientos
+          </Link>
+        </p>
         <p role="status" className="my-4 font-sans text-small text-muted">
           {plural(total, 'nota', 'notas')}
           {words && ` con «${words}»`}
@@ -75,23 +78,7 @@ export default async function News({ searchParams }: { searchParams: Search }) {
             </Link>
           </p>
         )}
-        {pages > 1 && (
-          <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4 border-t border-hair pt-5 font-sans">
-            {page > 1 && (
-              <Link rel="prev" href={href(topic, words, page - 1)} className="inline-flex min-h-11 items-center font-bold link">
-                Más nuevas
-              </Link>
-            )}
-            <span>
-              Página {page} de {pages}
-            </span>
-            {page < pages && (
-              <Link rel="next" href={href(topic, words, page + 1)} className="inline-flex min-h-11 items-center font-bold link">
-                Más antiguas
-              </Link>
-            )}
-          </nav>
-        )}
+        <Pager page={page} pages={pages} href={(to) => href(topic, words, to)} />
       </Page>
       <Subscribe />
     </>

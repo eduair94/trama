@@ -81,6 +81,28 @@ export const Choices = ({ label, options }: { label: string; options: { href: st
   </nav>
 );
 
+/** Older and newer pages of a list; nothing when it fits in one. */
+export const Pager = ({ page, pages, href }: { page: number; pages: number; href: (page: number) => string }) => {
+  const step = 'inline-flex min-h-11 items-center font-bold link';
+  return pages > 1 ? (
+    <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4 border-t border-hair pt-5 font-sans">
+      {page > 1 && (
+        <Link rel="prev" href={href(page - 1)} className={step}>
+          Más nuevas
+        </Link>
+      )}
+      <span>
+        Página {page} de {pages}
+      </span>
+      {page < pages && (
+        <Link rel="next" href={href(page + 1)} className={step}>
+          Más antiguas
+        </Link>
+      )}
+    </nav>
+  ) : null;
+};
+
 const MARKS: Record<Status, ReactNode> = {
   kept: <path d="M0 0h16v16H0z" fill="currentColor" />,
   late: <path d="M1 1h14v14H1zM1 1l14 14M15 1 1 15" fill="none" stroke="currentColor" strokeWidth="2" />,

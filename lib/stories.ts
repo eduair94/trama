@@ -1,5 +1,5 @@
 import { all, get } from './db';
-import { PROFESSIONAL_TOPICS, type Topic } from './site';
+import { PROFESSIONAL_TOPICS, type Topic, type Treatment } from './site';
 import { list, plain, slugify } from './text';
 
 interface Row {
@@ -13,6 +13,8 @@ interface Row {
   disagreement: string;
   topic: Topic;
   process: string | null;
+  /** What it changes about a treatment, when it tells an official decision on one. */
+  treatment: Treatment | null;
   weight: number;
   sensitive: string;
   status: 'draft' | 'published' | 'held' | 'hidden';
@@ -65,12 +67,14 @@ export interface StoryQuery {
   topics?: Topic[];
   words?: string;
   process?: string;
+  /** One kind of decision about treatments, or `true` for all of them. */
+  treatment?: Treatment | true;
   since?: string;
   page?: number;
   size?: number;
 }
 
-export function findStories({ topics = [], words = '', process, since, page = 1, size = PAGE_SIZE }: StoryQuery = {}) {
+export function findStories({ topics = [], words = '', process, treatment, since, page = 1, size = PAGE_SIZE }: StoryQuery = {}) {
   const where = ["status = 'published'"];
   const params: (string | number)[] = [];
   if (topics.length) {
@@ -85,6 +89,11 @@ export function findStories({ topics = [], words = '', process, since, page = 1,
   if (process) {
     where.push('process = ?');
     params.push(process);
+  }
+  if (treatment === true) where.push('treatment IS NOT NULL');
+  else if (treatment) {
+    where.push('treatment = ?');
+    params.push(treatment);
   }
   if (since) {
     where.push('happened_on >= ?');

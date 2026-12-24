@@ -32,5 +32,14 @@ export const TOPICS = {
 export type Topic = keyof typeof TOPICS;
 export const isTopic = (value: unknown): value is Topic => typeof value === 'string' && value in TOPICS;
 export const topicKeys = Object.keys(TOPICS) as [Topic, ...Topic[]];
+/** What an official decision changes about a treatment. A story has one of these only when it tells such a decision. */
+export const TREATMENTS = {
+  autorizacion: 'Autorización',
+  cobertura: 'Cobertura',
+  indicacion: 'Cómo se indica',
+} as const;
+export type Treatment = keyof typeof TREATMENTS;
+export const treatmentKeys = Object.keys(TREATMENTS) as [Treatment, ...Treatment[]];
+
 /** What a health professional comes for; the general front page leaves the last two out. */
 export const PROFESSIONAL_TOPICS: Topic[] = ['normas', 'investigacion', 'llamados', 'agenda', 'trabajo'];

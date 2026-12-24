@@ -119,15 +119,36 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 `;
 
+/** Columns that came after the first release: a database that already exists gets them when it is opened. */
+const LATER_COLUMNS = [{ table: 'stories', name: 'treatment', type: 'TEXT' }];
+
+function addLaterColumns(file: DatabaseSync) {
+  // The site and the jobs can open the file at the same moment: the second one waits, and finds the column there.
+  file.exec('BEGIN IMMEDIATE');
+  for (const { table, name, type } of LATER_COLUMNS) {
+    const known = file.prepare('SELECT 1 FROM pragma_table_info(?) WHERE name = ?').get(table, name);
+    if (!known) file.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+  }
+  file.exec('COMMIT');
+}
+
 let open: DatabaseSync | undefined;
 
 export function db() {
   if (open) return open;
   const folder = process.env.TRAMA_DATA || './data';
   if (folder !== ':memory:') mkdirSync(folder, { recursive: true });
-  open = new DatabaseSync(folder === ':memory:' ? folder : join(folder, 'trama.sqlite'));
-  open.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 8000; PRAGMA foreign_keys = ON;');
-  open.exec(SCHEMA);
+  const file = new DatabaseSync(folder === ':memory:' ? folder : join(folder, 'trama.sqlite'));
+  try {
+    file.exec('PRAGMA busy_timeout = 8000; PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+    file.exec(SCHEMA);
+    addLaterColumns(file);
+  } catch (error) {
+    // Half prepared is not open: the next call starts again.
+    file.close();
+    throw error;
+  }
+  open = file;
   return open;
 }
 

@@ -7,6 +7,7 @@ import { absolute } from '@/lib/site';
 const PAGES = [
   '/',
   '/noticias',
+  '/tratamientos',
   '/seguimiento',
   '/ayuda',
   '/psiquiatras',

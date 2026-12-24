@@ -8,12 +8,16 @@ import { addDays, today } from './dates';
 export interface SourceConfig {
   id: string;
   name: string;
-  reader: 'rss' | 'gub' | 'wordpress' | 'asse' | 'pubmed' | 'instagram' | 'parliament' | 'push';
+  reader: 'rss' | 'gub' | 'wordpress' | 'asse' | 'pubmed' | 'instagram' | 'parliament' | 'norms' | 'answers' | 'push';
   url: string;
   home: string;
   official?: boolean;
   lead?: boolean;
   all?: boolean;
+  /** Its titles say little ("Modificación del Formulario"): the word filter reads the whole text, once it is here. */
+  byText?: boolean;
+  /** What its titles and first lines, without accents or capitals, must name for the item to be looked at, when they name no treatment. */
+  about?: RegExp;
   /** Language of its texts when it is not Spanish, so screen readers say titles and quotes right. */
   lang?: string;
   /** Minutes between reads (30 unless said). */
@@ -58,6 +62,28 @@ const instagram = (id: string, name: string, account: string, all = false): Sour
 export const SOURCES: SourceConfig[] = [
   gub('msp', 'Ministerio de Salud Pública', 'ministerio-salud-publica/comunicacion/noticias'),
   gub('msp-publicaciones', 'MSP, publicaciones', 'ministerio-salud-publica/comunicacion/publicaciones', { every: 120 }),
+  gub('msp-normativa', 'MSP, normativa', 'ministerio-salud-publica/institucional/normativa', {
+    reader: 'norms',
+    byText: true,
+    every: 180,
+    // A norm is in force long after its day, and the first read brings the year behind.
+    days: 365,
+  }),
+  gub(
+    'msp-respuestas',
+    'MSP, respuestas a pedidos de información',
+    'ministerio-salud-publica/institucional/informacion-gestion/informes-sobre-solicitudes-acceso-informacion-publica',
+    {
+      reader: 'answers',
+      byText: true,
+      // Of some 380 answers a year, about 40 are on medicines. This is where the ministry tells which ones it registered.
+      about: /medicament|especialidad(?:es)? farmac|principios? activos?|\bfarmacos?\b/,
+      every: 180,
+      days: 365,
+      caveat:
+        'Respuesta a un pedido de acceso a la información. Vale a la fecha del informe, que puede ser meses anterior a la de su publicación. El número del título es el del pedido, no el de una ordenanza.',
+    },
+  ),
   gub('presidencia', 'Presidencia', 'presidencia/comunicacion/noticias'),
   gub('inddhh', 'Institución Nacional de Derechos Humanos', 'institucion-nacional-derechos-humanos-uruguay/comunicacion/noticias', {
     every: 120,

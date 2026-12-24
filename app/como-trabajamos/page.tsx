@@ -59,6 +59,18 @@ export default function Method() {
             tratamientos, medicamentos ni profesionales: la lista de psiquiatras sólo dice dónde trabajan. No hay comentarios abiertos,
             tests ni un chat de apoyo.
           </p>
+          <h2>Tratamientos</h2>
+          <p>
+            En <Link href="/tratamientos">Tratamientos</Link> juntamos las notas que cuentan una decisión oficial: un medicamento o una
+            terapia que se autoriza, que los prestadores tienen que cubrir o que cambia la forma en que se indica. Un programa lee la
+            normativa que publica el Ministerio de Salud Pública y toma el texto de los decretos de IMPO, el diario oficial. La inteligencia
+            artificial decide qué notas entran, con los mismos controles que las demás.
+          </p>
+          <p>
+            El registro de medicamentos del ministerio no publica sus novedades. Las buscamos en las respuestas que da a pedidos de acceso a
+            la información, donde dice qué medicamentos registró. Esas respuestas salen a veces meses después del informe, y sólo hablan de
+            lo que alguien preguntó: puede faltar alguna decisión.
+          </p>
           <h2>Seguimiento de compromisos</h2>
           <p>
             Los plazos se cargan a mano, con el documento que los prueba. Un compromiso figura cumplido sólo cuando hay un documento público

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { SYMBOLS } from '@/components/symbols';
 import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
+import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
 import { SUICIDE_BY_AGE_2025, SUICIDE_DEATHS } from '@/content/series';
 import { harmfulWords } from '@/pipeline/check';
 
@@ -34,6 +35,12 @@ test('every help text names its official source and the national line is there',
   expect(LINES[0]!.numbers).toEqual([NATIONAL_LINE.number, NATIONAL_LINE.mobile]);
 });
 
+test('what an approval means names its official source', () => {
+  expect(CHECKED_ON).toMatch(/^\d{4}-\d\d-\d\d$/);
+  for (const source of [REGISTER, REGISTER_COPY, ...Object.values(MEANINGS).flatMap((meaning) => meaning.sources)])
+    expect(isLink(source.url)).toBe(true);
+});
+
 test('hand-written texts follow the same rules as the generated ones', () => {
   const text = [
     ...PROCESSES.flatMap((p) => [
@@ -46,6 +53,7 @@ test('hand-written texts follow the same rules as the generated ones', () => {
     ]),
     ...steps.flatMap((step) => [step.title, step.detail]),
     ...LINES.map((line) => line.detail),
+    ...Object.values(MEANINGS).map((meaning) => meaning.means),
   ];
   expect(harmfulWords({ title: '', summary: '', plain: text, pro: [], unknowns: [], disagreement: '', claims: [] })).toEqual([]);
   expect(text.filter((line) => /[—–!¡]/.test(line))).toEqual([]);

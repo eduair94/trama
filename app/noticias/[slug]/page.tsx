@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
+import { kindOf, NotAdvice } from '@/components/story';
 import { Box, Choices, Columns, Day, Heading, HelpBox, JsonLd, Outside } from '@/components/ui';
 import { PROCESSES } from '@/content/processes';
 import { dayOf } from '@/lib/dates';
-import { absolute, SITE, TOPICS } from '@/lib/site';
+import { absolute, SITE } from '@/lib/site';
 import { sourceName, sourceOf } from '@/lib/sources';
 import { movedTo, storyBySlug, storyClaims, storySources } from '@/lib/stories';
 import { clip } from '@/lib/text';
@@ -66,7 +67,7 @@ export default async function StoryPage({ params, searchParams }: Props) {
       <Heading title={story.title} tone="blue">
         <p>{story.summary}</p>
         <p className="mt-3 font-sans text-small">
-          {TOPICS[story.topic].label}. <Day day={story.happened_on} long />.
+          {kindOf(story)}. <Day day={story.happened_on} long />.
           {dayOf(story.updated_at) !== story.happened_on && (
             <>
               {' '}
@@ -78,6 +79,15 @@ export default async function StoryPage({ params, searchParams }: Props) {
       <Columns
         aside={
           <div className="space-y-7">
+            {story.treatment && (
+              <NotAdvice>
+                <p>
+                  <Link href="/tratamientos" className="link">
+                    Otras decisiones sobre tratamientos
+                  </Link>
+                </p>
+              </NotAdvice>
+            )}
             {story.disagreement && (
               <Box title="Las fuentes no coinciden" tone="wash">
                 <p>{story.disagreement}</p>

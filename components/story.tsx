@@ -1,14 +1,30 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { sourceName } from '@/lib/sources';
-import { TOPICS } from '@/lib/site';
+import { TOPICS, TREATMENTS } from '@/lib/site';
 import { sourcesOf, type Story } from '@/lib/stories';
-import { Day } from './ui';
+import { Box, Day } from './ui';
 import { Symbol } from './symbols';
 
 const names = (ids: string[]) => {
   const list = [...new Set(ids.map(sourceName))];
   return list.length > 3 ? `${list.slice(0, 3).join(', ')} y ${list.length - 3} más` : list.join(', ');
 };
+
+/** "Normas", or "Normas, tratamientos: cobertura" when it tells a decision about one. */
+export const kindOf = ({ topic, treatment }: Story) =>
+  `${TOPICS[topic].label}${treatment ? `, tratamientos: ${TREATMENTS[treatment].toLowerCase()}` : ''}`;
+
+/** Goes wherever a decision about a treatment is told. */
+export const NotAdvice = ({ className, children }: { className?: string; children?: ReactNode }) => (
+  <Box title="Aprobado no quiere decir recomendado para vos" tone="wash" className={className}>
+    <p>
+      Acá contamos decisiones oficiales, no qué tratamiento conviene. Si tomás una medicación, no la dejes ni la cambies por tu cuenta:
+      consultá con quien te atiende.
+    </p>
+    {children}
+  </Box>
+);
 
 export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 | 3 }) {
   const sources = sourcesOf(stories.map((story) => story.id));
@@ -26,7 +42,7 @@ export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 
             </Title>
             <p className="mt-1.5 max-w-text">{story.summary}</p>
             <p className="mt-1 font-sans text-small text-muted">
-              {TOPICS[story.topic].label}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}
+              {kindOf(story)}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}
             </p>
           </article>
         </li>

@@ -20,6 +20,11 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
     <>
       <Heading title="Para profesionales">
         <p>Normativa, investigación con autores en Uruguay, llamados y cursos. Con enlace directo al documento.</p>
+        <p className="mt-2">
+          <Link href="/tratamientos" className="link">
+            Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo
+          </Link>
+        </p>
       </Heading>
       <Page className="py-8">
         <Choices

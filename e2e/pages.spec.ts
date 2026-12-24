@@ -13,6 +13,10 @@ const PAGES = [
   '/seguimiento',
   '/seguimiento/vilardebo',
   '/seguimiento/prevencion-suicidio?para=profesionales',
+  '/tratamientos',
+  '/tratamientos?tipo=cobertura',
+  '/tratamientos?tipo=autorizacion',
+  'treatment',
   '/ayuda',
   '/psiquiatras',
   '/psiquiatras?donde=particular&edad=ninos&depto=Montevideo',
@@ -49,6 +53,7 @@ const firstLink = async (page: Page, list: string, pattern: string) => {
 async function open(page: Page, path: string) {
   let real = path;
   if (path.startsWith('story')) real = (await firstLink(page, '/noticias', '/noticias/')) + path.slice(5);
+  if (path === 'treatment') real = await firstLink(page, '/tratamientos', '/noticias/');
   if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');
   // Whoever is first on the list: a person who asks to be removed must not break the tests.
   if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/');

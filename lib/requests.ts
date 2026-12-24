@@ -8,6 +8,11 @@ export function isOwnForm(request: Request) {
   return (origin === null || origin === SITE.url || origin === new URL(request.url).origin) && (site === null || site === 'same-origin');
 }
 
+/** What follows the "?" of an address: a word can come once, several times or not at all. */
+export type Search = Promise<Record<string, string | string[] | undefined>>;
+export const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? '';
+export const pageOf = (value: string | string[] | undefined) => Math.min(500, Math.max(1, Math.floor(Number(one(value))) || 1));
+
 const digest = (text: string) => createHash('sha256').update(text).digest();
 export const sameSecret = (given: string, expected: string | undefined) =>
   Boolean(expected && expected.length >= 24) && timingSafeEqual(digest(given), digest(expected!));

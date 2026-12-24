@@ -1,7 +1,7 @@
 import { addDays, today } from '@/lib/dates';
 import { all, get, now, run } from '@/lib/db';
 import { closeIssues } from '@/lib/newsletter';
-import { topicKeys, TOPICS } from '@/lib/site';
+import { topicKeys, TOPICS, type Treatment } from '@/lib/site';
 import { saveItem } from '@/pipeline/collect';
 import { applyVerdicts } from '@/pipeline/triage';
 import { save } from '@/pipeline/write';
@@ -60,6 +60,9 @@ TITLES.concat(
     index % 4 === 2 ? ['suicidio'] : [],
     items.length,
   );
+  // One kind stays empty, so that page is looked at too.
+  const treatment = (['cobertura', 'indicacion'] as Treatment[])[index - 8];
+  if (treatment) run('UPDATE stories SET treatment = ? WHERE id = ?', treatment, id);
   if (index === 1) run('UPDATE stories SET reviewed_at = ? WHERE id = ?', now(), id);
 });
 console.log(closeIssues(today()).join('\n'));

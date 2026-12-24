@@ -1,8 +1,10 @@
 import * as cheerio from 'cheerio';
+import { addDays, today } from '@/lib/dates';
 import { oldestDay, type SourceConfig } from '@/lib/sources';
 import { clip } from '@/lib/text';
-import { fetchJson, fetchText } from './http';
+import { fetchBytes, fetchJson, fetchText } from './http';
 import { readParliament } from './parliament';
+import { pdfText } from './pdf';
 
 export interface Found {
   url: string;
@@ -72,6 +74,69 @@ export function parseGub(html: string, base: string): Found[] {
         },
       ];
     });
+}
+
+/**
+ * Where the text of a norm can be read. The ministry links decrees as scanned images; the official gazette has
+ * the same ones as text, by number and year. Its "originales" keep the words that later norms replace.
+ */
+function readableNorm(title: string, href: string) {
+  const [, number, year] = /^Decreto N\S* ([\d.]+)\/0?(\d{2})\b/.exec(title) ?? [];
+  if (number) return `https://www.impo.com.uy/bases/decretos-originales/${number.replaceAll('.', '')}-20${year}`;
+  if (/\.pdf$/i.test(href)) return undefined;
+  return href.replace(/(impo\.com\.uy\/bases\/(?:decretos|leyes))\//, '$1-originales/');
+}
+
+/** The ministry's list of laws, decrees and ordinances. Scans without a readable twin are left out. */
+export function parseNorms(html: string, base: string): Found[] {
+  const $ = cheerio.load(html);
+  return $('li.Media')
+    .toArray()
+    .flatMap((node) => {
+      const norm = $(node);
+      const link = norm.find('h3 a').first();
+      const title = link.text().replace(/\s+/g, ' ').trim();
+      const published = spanishDate(norm.find('.Box-info').text());
+      const url = readableNorm(title, link.attr('href') ?? '');
+      if (!title || !published || !url) return [];
+      return [{ url: cleanUrl(url, base), title, excerpt: norm.find('p').text().replace(/\s+/g, ' ').trim(), published }];
+    });
+}
+
+const NORM_PAGES = 12;
+
+/** The whole window every time: norms are listed by the day they were signed, and some are put up months later. */
+async function readNorms(source: SourceConfig) {
+  const from = oldestDay(source);
+  const found: Found[] = [];
+  for (let page = 0; page < NORM_PAGES; page++) {
+    const norms = parseNorms(await fetchText(`${source.url}?page=${page}`), source.url);
+    found.push(...norms);
+    if (!norms.length || norms.at(-1)!.published.slice(0, 10) < from) break;
+  }
+  return found;
+}
+
+/** A year fills some 38 pages. */
+const ANSWER_PAGES = 60;
+/** Answers are listed by the day they were put up, so what was read before stays behind; this is the margin, long enough to
+ * reach the list of last year while the new one is still empty. */
+const ANSWERS_AGAIN_DAYS = 30;
+
+/** What the ministry answered to requests for information: one list per year, with the markup of its norms. */
+async function readAnswers(source: SourceConfig, lastRead?: string) {
+  const oldest = oldestDay(source);
+  const again = lastRead ? addDays(lastRead.slice(0, 10), -ANSWERS_AGAIN_DAYS) : oldest;
+  const from = again > oldest ? again : oldest;
+  const found: Found[] = [];
+  for (let year = Number(today().slice(0, 4)); year >= Number(from.slice(0, 4)); year--) {
+    for (let page = 0; page < ANSWER_PAGES; page++) {
+      const answers = parseNorms(await fetchText(`${source.url}-${year}?page=${page}`), source.url);
+      found.push(...answers);
+      if (!answers.length || answers.at(-1)!.published.slice(0, 10) < from) break;
+    }
+  }
+  return found;
 }
 
 interface WordPressPost {
@@ -208,6 +273,10 @@ export async function readSource(source: SourceConfig, lastRead?: string): Promi
       return readInstagram(source.url);
     case 'parliament':
       return readParliament(source.url, oldestDay(source), lastRead);
+    case 'norms':
+      return readNorms(source);
+    case 'answers':
+      return readAnswers(source, lastRead);
     case 'push':
       return [];
   }
@@ -228,15 +297,41 @@ export function articleText(html: string) {
     }
   }
   $('script, style, noscript, nav, header, footer, aside, form, figure').remove();
+  // The official gazette prints its texts in `pre` and the day of publication, from which many norms count, in `h5`.
   const best = ['article', '[itemprop="articleBody"]', 'main', 'body']
     .map((selector) =>
       $(selector)
         .first()
-        .find('p, li, h2, h3')
+        .find('p, li, h2, h3, h5, pre')
         .toArray()
         .map((node) => $(node).text().replace(/\s+/g, ' ').trim()),
     )
     .map((parts) => parts.filter((part) => part.length > 30).join('\n'))
     .find((candidate) => candidate.length > 300);
   return best ?? '';
+}
+
+/** The report comes first; the resolution after it "authorises" the access to information, not a medicine. */
+const withoutResolution = (answer: string) => {
+  const end = answer.search(/\bVISTO:/);
+  return end > 300 ? answer.slice(0, end).trim() : answer;
+};
+
+/** An answer of the ministry: what was asked is on its page, what it said is in the attached PDF. */
+async function answerText(html: string, base: string) {
+  const $ = cheerio.load(html);
+  const asked = $('main .Page-description').first().text().replace(/\s+/g, ' ').trim();
+  const files = $('main a.Download')
+    .toArray()
+    .map((link) => new URL($(link).attr('href') ?? '', base))
+    .filter((file) => file.hostname === 'www.gub.uy' && /\.pdf$/i.test(file.pathname));
+  const answers: string[] = [];
+  for (const file of files) answers.push(withoutResolution(await pdfText(await fetchBytes(file.href))));
+  return answers.length ? [`Pedido: ${asked}`, ...answers].join('\n\n') : '';
+}
+
+/** The text of an item whose list did not bring it. */
+export async function readBody(url: string, source?: SourceConfig) {
+  const html = await fetchText(url);
+  return source?.reader === 'answers' ? answerText(html, url) : articleText(html);
 }

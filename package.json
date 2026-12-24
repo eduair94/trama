@@ -28,9 +28,12 @@
     "nodemailer": "^10.6.8",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "unpdf": "^3.1.0",
     "zod": "^4.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^24",
     "@types/nodemailer": "^7",
@@ -42,8 +45,6 @@
     "prettier-plugin-tailwindcss": "^0.7.0",
     "tailwindcss": "^4",
     "typescript": "^5.9",
-    "vitest": "^4",
-    "@playwright/test": "^1.57.0",
-    "@axe-core/playwright": "^4.11.0"
+    "vitest": "^4"
   }
 }

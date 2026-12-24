@@ -9,6 +9,7 @@ Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién
 ## Qué hace
 
 - **Noticias.** Un hecho, una nota, con enlaces a todas sus fuentes, en dos versiones: en claro y para profesionales.
+- **Tratamientos.** Decisiones oficiales sobre tratamientos de salud mental: qué se autoriza, qué se cubre y cómo se indica.
 - **Seguimiento.** Compromisos públicos con responsable, plazo y prueba de cumplimiento.
 - **Ayuda, Datos y Boletín.** Líneas oficiales y cómo atenderse; series con su fuente; un resumen los viernes.
 

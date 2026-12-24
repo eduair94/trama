@@ -115,6 +115,24 @@ describe('findStories', () => {
   });
 });
 
+test('decisions about treatments are listed apart, by kind', () => {
+  const draft = { title: 't', summary: 's', plain: [], pro: [], unknowns: [], disagreement: '', claims: [] };
+  save(story('Medicina general puede indicar tres antidepresivos'), [], { ...draft, title: 'Uno' }, 'published', '', [], 1, 'indicacion');
+  save(story('Los prestadores cubren los parches'), [], { ...draft, title: 'Dos' }, 'published', '', [], 1, 'cobertura');
+  save(story('Una decisión frenada'), [], { ...draft, title: 'Tres' }, 'held', 'x', [], 1, 'cobertura');
+  story('Abre una policlínica');
+  expect(findStories({ treatment: true }).total).toBe(2);
+  expect(findStories({ treatment: 'cobertura' }).stories.map((found) => found.title)).toEqual(['Dos']);
+  expect(findStories().total).toBe(3);
+});
+
+test('a decision about a treatment is not lost when its story joins another', () => {
+  const [news, norm] = [story('Médicos de familia van a poder indicar antidepresivos'), story('Ordenanza 426')];
+  run("UPDATE stories SET treatment = 'indicacion' WHERE id = ?", norm);
+  joinStories(news, norm);
+  expect(findStories({ treatment: true }).stories.map((found) => found.id)).toEqual([news]);
+});
+
 test('writing again replaces the claims and clears the human review', () => {
   const id = story('Una nota');
   const source = { ...item('msp', 'Fuente'), published: '' };
