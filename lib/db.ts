@@ -1,0 +1,155 @@
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+
+/**
+ * One SQLite file holds everything the site gathers. The web server and the scheduled jobs are separate
+ * processes on the same machine: WAL lets one write while the other reads.
+ */
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS items (
+  id INTEGER PRIMARY KEY,
+  source TEXT NOT NULL,
+  url TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  excerpt TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL DEFAULT '',
+  published_at TEXT NOT NULL,
+  seen_at TEXT NOT NULL,
+  state TEXT NOT NULL DEFAULT 'new' CHECK (state IN ('new', 'off', 'used')),
+  note TEXT NOT NULL DEFAULT '',
+  story_id INTEGER REFERENCES stories (id)
+);
+CREATE INDEX IF NOT EXISTS items_state ON items (state, published_at);
+CREATE INDEX IF NOT EXISTS items_story ON items (story_id);
+
+CREATE TABLE IF NOT EXISTS stories (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  summary TEXT NOT NULL DEFAULT '',
+  plain TEXT NOT NULL DEFAULT '[]',
+  pro TEXT NOT NULL DEFAULT '[]',
+  unknowns TEXT NOT NULL DEFAULT '[]',
+  disagreement TEXT NOT NULL DEFAULT '',
+  topic TEXT NOT NULL,
+  process TEXT,
+  weight INTEGER NOT NULL DEFAULT 1,
+  sensitive TEXT NOT NULL DEFAULT '[]',
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published', 'held', 'hidden')),
+  hold_reason TEXT NOT NULL DEFAULT '',
+  written_from INTEGER NOT NULL DEFAULT 0,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  happened_on TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  reviewed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS stories_list ON stories (status, happened_on DESC, id DESC);
+CREATE INDEX IF NOT EXISTS stories_process ON stories (process, status);
+
+CREATE TABLE IF NOT EXISTS claims (
+  id INTEGER PRIMARY KEY,
+  story_id INTEGER NOT NULL REFERENCES stories (id) ON DELETE CASCADE,
+  item_id INTEGER NOT NULL REFERENCES items (id),
+  text TEXT NOT NULL,
+  quote TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS claims_story ON claims (story_id);
+
+CREATE VIRTUAL TABLE IF NOT EXISTS stories_fts USING fts5 (title, body, tokenize = 'unicode61 remove_diacritics 2');
+
+CREATE TABLE IF NOT EXISTS answers (
+  key TEXT PRIMARY KEY,
+  purpose TEXT NOT NULL,
+  model TEXT NOT NULL,
+  answer TEXT NOT NULL,
+  input_tokens INTEGER NOT NULL,
+  output_tokens INTEGER NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sources (
+  id TEXT PRIMARY KEY,
+  read_at TEXT,
+  ok_at TEXT,
+  failures INTEGER NOT NULL DEFAULT 0,
+  error TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS subscribers (
+  id INTEGER PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  edition TEXT NOT NULL CHECK (edition IN ('general', 'profesional')),
+  token TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL,
+  confirmed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS issues (
+  id INTEGER PRIMARY KEY,
+  day TEXT NOT NULL,
+  edition TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  content TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  UNIQUE (day, edition)
+);
+CREATE TABLE IF NOT EXISTS deliveries (
+  issue_id INTEGER NOT NULL REFERENCES issues (id),
+  subscriber_id INTEGER NOT NULL REFERENCES subscribers (id) ON DELETE CASCADE,
+  sent_at TEXT NOT NULL,
+  PRIMARY KEY (issue_id, subscriber_id)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY,
+  kind TEXT NOT NULL,
+  about TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  reply_to TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  done_at TEXT
+);
+`;
+
+let open: DatabaseSync | undefined;
+
+export function db() {
+  if (open) return open;
+  const folder = process.env.TRAMA_DATA || './data';
+  if (folder !== ':memory:') mkdirSync(folder, { recursive: true });
+  open = new DatabaseSync(folder === ':memory:' ? folder : join(folder, 'trama.sqlite'));
+  open.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 8000; PRAGMA foreign_keys = ON;');
+  open.exec(SCHEMA);
+  return open;
+}
+
+type Params = SQLInputValue[];
+export const all = <T>(sql: string, ...params: Params) =>
+  db()
+    .prepare(sql)
+    .all(...params) as T[];
+export const get = <T>(sql: string, ...params: Params) =>
+  db()
+    .prepare(sql)
+    .get(...params) as T | undefined;
+export const run = (sql: string, ...params: Params) =>
+  db()
+    .prepare(sql)
+    .run(...params);
+
+/** All of `work` or none of it. */
+export function transaction<T>(work: () => T): T {
+  db().exec('BEGIN IMMEDIATE');
+  try {
+    const result = work();
+    db().exec('COMMIT');
+    return result;
+  } catch (error) {
+    db().exec('ROLLBACK');
+    throw error;
+  }
+}
+
+export const now = () => new Date().toISOString();

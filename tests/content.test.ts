@@ -1,0 +1,62 @@
+import { describe, expect, test } from 'vitest';
+import { SYMBOLS } from '@/components/symbols';
+import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES } from '@/content/help';
+import { PROCESSES } from '@/content/processes';
+import { SUICIDE_BY_AGE_2025, SUICIDE_DEATHS } from '@/content/series';
+import { harmfulWords } from '@/pipeline/check';
+
+const steps = [...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
+const isLink = (url: string) => /^https:\/\/[^\s]+$/.test(url);
+
+describe('commitments', () => {
+  test('addresses are unique and symbols exist', () => {
+    expect(new Set(PROCESSES.map((process) => process.slug)).size).toBe(PROCESSES.length);
+    for (const process of PROCESSES) expect(SYMBOLS).toHaveProperty(process.symbol);
+  });
+  test.each(PROCESSES.flatMap((process) => process.milestones.map((milestone) => [milestone.title, milestone] as const)))(
+    '%s',
+    (_, milestone) => {
+      expect(milestone.sources.length).toBeGreaterThan(0);
+      expect(milestone.sources.every((source) => isLink(source.url))).toBe(true);
+      if (milestone.date) expect(milestone.date).toMatch(/^\d{4}(-\d\d){0,2}$/);
+      else expect(milestone.when).toBeTruthy();
+      if (milestone.kind === 'promise') expect(milestone.owner).toBeTruthy();
+      if (milestone.kept) expect(isLink(milestone.kept.source.url)).toBe(true);
+    },
+  );
+  test('titles do not repeat inside a process (they are its keys)', () => {
+    for (const process of PROCESSES) expect(new Set(process.milestones.map((m) => m.title)).size).toBe(process.milestones.length);
+  });
+});
+
+test('every help text names its official source and the national line is there', () => {
+  for (const step of [...steps, ...LINES]) expect(isLink(step.source.url)).toBe(true);
+  expect(LINES[0]!.numbers).toEqual([NATIONAL_LINE.number, NATIONAL_LINE.mobile]);
+});
+
+test('hand-written texts follow the same rules as the generated ones', () => {
+  const text = [
+    ...PROCESSES.flatMap((p) => [
+      p.summary,
+      ...p.plain,
+      ...p.pro,
+      ...p.unknowns,
+      ...p.milestones.flatMap((m) => [m.title, m.detail]),
+      ...p.positions.map((x) => x.says),
+    ]),
+    ...steps.flatMap((step) => [step.title, step.detail]),
+    ...LINES.map((line) => line.detail),
+  ];
+  expect(harmfulWords({ title: '', summary: '', plain: text, pro: [], unknowns: [], disagreement: '', claims: [] })).toEqual([]);
+  expect(text.filter((line) => /[—–!¡]/.test(line))).toEqual([]);
+});
+
+test('the yearly series is whole and the totals agree with their parts', () => {
+  SUICIDE_DEATHS.forEach((row, index) => {
+    expect(row.year).toBe(2000 + index);
+    // The files have up to one death a year with no sex on record.
+    expect(row.deaths - row.men - row.women).toBeGreaterThanOrEqual(0);
+    expect(row.deaths - row.men - row.women).toBeLessThanOrEqual(1);
+  });
+  expect(SUICIDE_BY_AGE_2025.reduce((sum, row) => sum + row.deaths, 0)).toBe(SUICIDE_DEATHS.at(-1)!.deaths);
+});

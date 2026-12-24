@@ -1,0 +1,8 @@
+[Unit]
+Description=Trama: encrypted copy of the database to Google Drive
+ConditionPathExists=/var/lib/trama/data/copias
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/trama-offsite
+Nice=10

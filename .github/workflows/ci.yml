@@ -1,0 +1,123 @@
+name: CI
+
+# Every push and pull request is verified; a push to main that passes is then deployed to box13
+# (deploy/box13/README.md). This workflow is the only way production changes.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+
+  # The real build with made-up stories, in a browser: accessibility, narrow screens, keyboard, no JavaScript.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TRAMA_DATA: ./data/e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pantallas
+          path: e2e/shots
+          retention-days: 7
+
+  deploy:
+    needs: [check, browser]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # One deploy at a time, and never cancel one half way.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      DEPLOY_HOST: 100.84.47.65 # box13 on the tailnet
+      HEALTH_URL: https://trama.cambio-uruguay.com/api/health
+    steps:
+      # The key runs one thing on box13, deploy/box13/trama-deploy-gate, which takes a commit that
+      # is on main and nothing else. The host key is pinned, not scanned.
+      - name: Set up the deploy key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/deploy"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/deploy/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/deploy/known_hosts"
+
+      # box13's SSH is reachable from GitHub-hosted runners only over the tailnet.
+      - name: Join the tailnet
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: 100.84.47.65
+
+      # Builds this commit into a new release, switches the site to it and waits for it to answer;
+      # one that does not come up is rolled back there and this step fails. The secrets go on
+      # stdin, never on a command line.
+      - name: Deploy
+        env:
+          CLAUDE_CLI_API_KEY: ${{ secrets.CLAUDE_CLI_API_KEY }}
+          IGAPI_TOKEN: ${{ secrets.IGAPI_TOKEN }}
+          REVIEW_TOKEN: ${{ secrets.REVIEW_TOKEN }}
+          LEADS_TOKEN: ${{ secrets.LEADS_TOKEN }}
+          SMTP_URL: ${{ secrets.SMTP_URL }}
+          ALERT_MAIL_TO: ${{ secrets.ALERT_MAIL_TO }}
+        run: |
+          for name in CLAUDE_CLI_API_KEY IGAPI_TOKEN REVIEW_TOKEN LEADS_TOKEN SMTP_URL ALERT_MAIL_TO; do
+            printf '%s=%s\n' "$name" "${!name}"
+          done |
+            ssh -i "$RUNNER_TEMP/deploy/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+              -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/deploy/known_hosts" \
+              -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
+              "root@$DEPLOY_HOST" "deploy $GITHUB_SHA"
+
+      # From outside, through Cloudflare and the tunnel: the address visitors use.
+      - name: Public health check
+        run: |
+          for i in $(seq 1 12); do
+            body=$(curl -fsS --max-time 15 "$HEALTH_URL" || true)
+            case "$body" in *"\"commit\":\"$GITHUB_SHA\""*) echo "live: $body"; exit 0 ;; esac
+            sleep 5
+          done
+          echo "::error::$HEALTH_URL does not answer with $GITHUB_SHA (last: $body)"
+          exit 1
+
+      - name: Remove the deploy key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/deploy"

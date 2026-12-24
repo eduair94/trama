@@ -1,0 +1,49 @@
+{
+  "name": "trama",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Noticias y seguimiento de compromisos sobre salud mental en Uruguay",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && npm run build:jobs && node deploy/package.mjs",
+    "build:jobs": "esbuild pipeline/cli.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/jobs.mjs --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\"",
+    "start": "node .next/standalone/server.js",
+    "jobs": "npm run build:jobs --silent && node dist/jobs.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "seed": "esbuild e2e/seed.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/seed.mjs --banner:js=\"import{createRequire}from'module';const require=createRequire(import.meta.url);\" && node dist/seed.mjs",
+    "e2e": "npm run seed && playwright test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "cheerio": "^1.1.0",
+    "next": "16.5.1",
+    "nodemailer": "^10.6.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24",
+    "@types/nodemailer": "^7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.27.0",
+    "postcss": "^8",
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.7.0",
+    "tailwindcss": "^4",
+    "typescript": "^5.9",
+    "vitest": "^4",
+    "@playwright/test": "^1.57.0",
+    "@axe-core/playwright": "^4.11.0"
+  }
+}

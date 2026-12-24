@@ -1,0 +1,143 @@
+import { all, get } from './db';
+import { PROFESSIONAL_TOPICS, type Topic } from './site';
+import { list, plain } from './text';
+
+interface Row {
+  id: number;
+  slug: string;
+  title: string;
+  summary: string;
+  plain: string;
+  pro: string;
+  unknowns: string;
+  disagreement: string;
+  topic: Topic;
+  process: string | null;
+  weight: number;
+  sensitive: string;
+  status: 'draft' | 'published' | 'held' | 'hidden';
+  hold_reason: string;
+  happened_on: string;
+  updated_at: string;
+  reviewed_at: string | null;
+}
+
+export type Story = Omit<Row, 'plain' | 'pro' | 'unknowns' | 'sensitive'> & {
+  plain: string[];
+  pro: string[];
+  unknowns: string[];
+  sensitive: string[];
+};
+export interface StorySource {
+  id: number;
+  source: string;
+  url: string;
+  title: string;
+  published_at: string;
+}
+export interface Claim {
+  text: string;
+  quote: string;
+  item_id: number;
+}
+
+const read = (row: Row): Story => ({
+  ...row,
+  plain: list(row.plain),
+  pro: list(row.pro),
+  unknowns: list(row.unknowns),
+  sensitive: list(row.sensitive),
+});
+
+export const PAGE_SIZE = 20;
+
+/** Words as an FTS5 query that needs all of them; quotes make any input safe. */
+export const ftsQuery = (words: string) =>
+  plain(words)
+    .replace(/[^a-z0-9ñ ]+/g, ' ')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 8)
+    .map((word) => `"${word}"*`)
+    .join(' ');
+
+export interface StoryQuery {
+  topics?: Topic[];
+  words?: string;
+  process?: string;
+  since?: string;
+  page?: number;
+  size?: number;
+}
+
+export function findStories({ topics = [], words = '', process, since, page = 1, size = PAGE_SIZE }: StoryQuery = {}) {
+  const where = ["status = 'published'"];
+  const params: (string | number)[] = [];
+  if (topics.length) {
+    where.push(`topic IN (${topics.map(() => '?').join(',')})`);
+    params.push(...topics);
+  }
+  const query = ftsQuery(words);
+  if (query) {
+    where.push('id IN (SELECT rowid FROM stories_fts WHERE stories_fts MATCH ?)');
+    params.push(query);
+  }
+  if (process) {
+    where.push('process = ?');
+    params.push(process);
+  }
+  if (since) {
+    where.push('happened_on >= ?');
+    params.push(since);
+  }
+  const filter = where.join(' AND ');
+  const total = get<{ n: number }>(`SELECT count(*) n FROM stories WHERE ${filter}`, ...params)?.n ?? 0;
+  const rows = all<Row>(
+    `SELECT * FROM stories WHERE ${filter} ORDER BY happened_on DESC, weight DESC, id DESC LIMIT ? OFFSET ?`,
+    ...params,
+    size,
+    (page - 1) * size,
+  );
+  return { total, pages: Math.max(1, Math.ceil(total / size)), stories: rows.map(read) };
+}
+
+/** The story that opens the front page: the weightiest of the last days, then the newest. */
+export function leadStory(since: string) {
+  const row =
+    get<Row>(
+      `SELECT * FROM stories WHERE status = 'published' AND happened_on >= ? AND topic NOT IN ('llamados', 'agenda', 'investigacion')
+       ORDER BY weight DESC, happened_on DESC, id DESC LIMIT 1`,
+      since,
+    ) ?? get<Row>("SELECT * FROM stories WHERE status = 'published' ORDER BY happened_on DESC, weight DESC, id DESC LIMIT 1");
+  return row && read(row);
+}
+
+export function storyBySlug(slug: string) {
+  const row = get<Row>("SELECT * FROM stories WHERE slug = ? AND status = 'published'", slug);
+  return row && read(row);
+}
+
+export const storiesToReview = () =>
+  all<Row>(
+    `SELECT * FROM stories WHERE status = 'held' OR (status = 'published' AND reviewed_at IS NULL)
+     ORDER BY status = 'held' DESC, weight DESC, updated_at DESC LIMIT 60`,
+  ).map(read);
+
+export const storySources = (id: number) =>
+  all<StorySource>('SELECT id, source, url, title, published_at FROM items WHERE story_id = ? ORDER BY published_at, id', id);
+
+export const storyClaims = (id: number) => all<Claim>('SELECT text, quote, item_id FROM claims WHERE story_id = ? ORDER BY id', id);
+
+/** Source ids of many stories in one query, for lists. */
+export function sourcesOf(ids: number[]) {
+  const found = new Map<number, string[]>();
+  if (!ids.length) return found;
+  const rows = all<{ story_id: number; source: string }>(
+    `SELECT DISTINCT story_id, source FROM items WHERE story_id IN (${ids.map(() => '?').join(',')}) ORDER BY id`,
+    ...ids,
+  );
+  for (const row of rows) found.set(row.story_id, [...(found.get(row.story_id) ?? []), row.source]);
+  return found;
+}
+
+export const isProfessional = (story: Story) => PROFESSIONAL_TOPICS.includes(story.topic);

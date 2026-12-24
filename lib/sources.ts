@@ -1,0 +1,98 @@
+/**
+ * Every place the site reads. `official` sources speak for themselves; a `lead` never starts or proves a
+ * story on its own (it only adds a link once another source confirms the fact); `all` sources write only
+ * about the subject or about health, so their items skip the word filter.
+ */
+export interface SourceConfig {
+  id: string;
+  name: string;
+  reader: 'rss' | 'gub' | 'wordpress' | 'asse' | 'pubmed' | 'instagram' | 'push';
+  url: string;
+  home: string;
+  official?: boolean;
+  lead?: boolean;
+  all?: boolean;
+  /** Minutes between reads (30 unless said). */
+  every?: number;
+}
+
+const gub = (id: string, name: string, path: string, rest: Partial<SourceConfig> = {}): SourceConfig => ({
+  id,
+  name,
+  reader: 'gub',
+  url: `https://www.gub.uy/${path}`,
+  home: `https://www.gub.uy/${path}`,
+  official: true,
+  ...rest,
+});
+const rss = (id: string, name: string, url: string, home: string, rest: Partial<SourceConfig> = {}): SourceConfig => ({
+  id,
+  name,
+  reader: 'rss',
+  url,
+  home,
+  ...rest,
+});
+const instagram = (id: string, name: string, account: string, all = false): SourceConfig => ({
+  id,
+  name: `${name} (Instagram)`,
+  reader: 'instagram',
+  url: account,
+  home: `https://www.instagram.com/${account}/`,
+  official: true,
+  every: 360,
+  all,
+});
+
+export const SOURCES: SourceConfig[] = [
+  gub('msp', 'Ministerio de Salud Pública', 'ministerio-salud-publica/comunicacion/noticias'),
+  gub('msp-publicaciones', 'MSP, publicaciones', 'ministerio-salud-publica/comunicacion/publicaciones', { every: 120 }),
+  gub('presidencia', 'Presidencia', 'presidencia/comunicacion/noticias'),
+  gub('inddhh', 'Institución Nacional de Derechos Humanos', 'institucion-nacional-derechos-humanos-uruguay/comunicacion/noticias', {
+    every: 120,
+  }),
+  { id: 'asse', name: 'ASSE', reader: 'asse', url: 'https://www.asse.com.uy/home', home: 'https://www.asse.com.uy/home', official: true },
+  {
+    id: 'smu',
+    name: 'Sindicato Médico del Uruguay',
+    reader: 'wordpress',
+    url: 'https://www.smu.org.uy/wp-json/wp/v2/posts?per_page=20',
+    home: 'https://www.smu.org.uy/',
+    official: true,
+  },
+  {
+    id: 'medios-publicos',
+    name: 'Medios Públicos',
+    reader: 'wordpress',
+    url: 'https://mediospublicos.uy/wp-json/wp/v2/posts?per_page=20&search=salud+mental',
+    home: 'https://mediospublicos.uy/',
+  },
+  rss('ladiaria', 'la diaria', 'https://ladiaria.com.uy/feeds/articulos/', 'https://ladiaria.com.uy/salud/'),
+  rss('busqueda', 'Búsqueda', 'https://www.busqueda.com.uy/rss/pages/home.xml', 'https://www.busqueda.com.uy/'),
+  rss('elobservador', 'El Observador', 'https://www.elobservador.com.uy/rss/pages/home.xml', 'https://www.elobservador.com.uy/'),
+  rss('montevideo', 'Montevideo Portal', 'https://www.montevideo.com.uy/anxml.aspx?58', 'https://www.montevideo.com.uy/'),
+  rss('subrayado', 'Subrayado', 'https://www.subrayado.com.uy/rss/pages/home.xml', 'https://www.subrayado.com.uy/'),
+  rss('telenoche', 'Telenoche', 'https://www.telenoche.com.uy/rss/pages/home.xml', 'https://www.telenoche.com.uy/'),
+  rss('carasycaretas', 'Caras y Caretas', 'https://www.carasycaretas.com.uy/rss/pages/home.xml', 'https://www.carasycaretas.com.uy/'),
+  // A subscription newspaper that turns bots away: titles and links arrive through /api/pistas, and never carry a story.
+  { id: 'elpais', name: 'El País', reader: 'push', url: '', home: 'https://www.elpais.com.uy/', lead: true },
+  {
+    id: 'pubmed',
+    name: 'PubMed',
+    reader: 'pubmed',
+    url: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/',
+    home: 'https://pubmed.ncbi.nlm.nih.gov/',
+    official: true,
+    all: true,
+    every: 720,
+  },
+  instagram('ig-spu', 'Sociedad de Psiquiatría del Uruguay', 'socpsiquy', true),
+  instagram('ig-psicologos', 'Coordinadora de Psicólogos del Uruguay', 'cpuuruguay', true),
+  instagram('ig-msp', 'Ministerio de Salud Pública', 'mspuruguay'),
+  instagram('ig-asse', 'ASSE', 'assecomunica'),
+];
+
+const byId = new Map(SOURCES.map((source) => [source.id, source]));
+export const sourceOf = (id: string): SourceConfig | undefined => byId.get(id);
+export const sourceName = (id: string) => byId.get(id)?.name ?? id;
+export const isLead = (id: string) => byId.get(id)?.lead ?? false;

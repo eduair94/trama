@@ -1,0 +1,29 @@
+# Runs jobs of the live release in order: trama-jobs@collect-triage-write runs `jobs.mjs collect triage write`.
+[Unit]
+Description=Trama jobs: %i
+ConditionPathExists=/opt/trama/current/jobs.mjs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=trama
+Group=trama
+WorkingDirectory=/opt/trama/current
+EnvironmentFile=/etc/trama/production.env
+EnvironmentFile=-/etc/trama/secrets.env
+Environment=NODE_ENV=production "JOBS=%i"
+ExecStart=/bin/bash -c 'exec /usr/local/bin/node jobs.mjs $${JOBS//-/ }'
+TimeoutStartSec=25min
+Nice=10
+MemoryMax=1G
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/trama/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes

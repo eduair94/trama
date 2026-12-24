@@ -1,0 +1,58 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+> Aprobado por el responsable el 2026-12-24. Lo marcado _(inferido)_ es criterio de Claude.
+
+## Platform
+
+web
+
+## Stack
+
+Next.js, TypeScript, Tailwind con tokens propios y SQLite. Un solo servidor, búsqueda en español incluida y respaldo de un archivo.
+
+## Users
+
+- Profesionales de la salud mental de Uruguay (psiquiatras, psicólogos, enfermería, trabajo social, residentes): quieren enterarse en minutos de normativa, llamados, congresos, investigación y decisiones que afectan su trabajo.
+- Personas afines y población general: quieren entender qué pasa con la salud mental en el país.
+- Personas que buscan ayuda para sí o para alguien cercano, a veces en crisis, casi siempre desde el celular _(inferido)_.
+
+## Product Purpose
+
+Hub público de noticias y seguimiento de la salud mental en Uruguay. Reúne medios, organismos, sociedades científicas, investigación y redes sociales; la IA ayuda a clasificar, resumir y armar un boletín semanal. Éxito: que profesionales y público lo usen como referencia y que quien busca ayuda llegue a un canal real en segundos.
+
+## Positioning
+
+Sigue los compromisos en el tiempo (qué se prometió, quién, para cuándo, qué pasó), no solo la noticia del día _(inferido)_.
+
+## Operating Context
+
+Boletín semanal, consulta rápida en guardia o consultorio, llegada desde Google o WhatsApp a una nota suelta.
+
+## Capabilities and Constraints
+
+- Todo resumen enlaza a su fuente original; no se copian notas ni publicaciones completas.
+- Contenido sobre suicidio: sigue las recomendaciones OPS/OMS para medios. Sin métodos, lugares, fotos ni causas simplificadas.
+- No diagnostica, no recomienda tratamientos, no hay chatbot de apoyo emocional.
+- Nunca se guarda ni se infiere información de salud de una persona identificable.
+- Responsable visible en el sitio: Eduardo Airaudo.
+- Se publica sin revisión profesional, con un aviso visible en cada nota, hasta que haya quien revise. Los controles automáticos frenan lo que falla; el panel `/revision` marca lo revisado.
+
+## Evidence on Hand
+
+- Líneas confirmadas por MSP: 0800 0767 / *0767 (prevención del suicidio), 0800 1920 (apoyo emocional), 24 h, gratis.
+- Cifras del MSP para 2025: 668 muertes por suicidio, tasa 19,16 cada 100.000. En 2024, 764 y 21,88 con la población recalculada (21,35 con la anterior).
+- No hay testimonios, avales ni alianzas. No inventarlos.
+
+## Product Principles
+
+1. La ayuda está siempre a un toque.
+2. Cada afirmación lleva a su fuente.
+3. Seguir procesos, no perseguir titulares.
+4. La IA escribe con controles; una persona responde por el sitio.
+5. Mismo hecho, dos profundidades: lectura clara para todos, detalle técnico para profesionales.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA como mínimo _(inferido)_. Lenguaje claro, español rioplatense, lectura cómoda en celulares básicos.

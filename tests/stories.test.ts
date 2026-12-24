@@ -1,0 +1,120 @@
+import { beforeEach, describe, expect, test } from 'vitest';
+import { today } from '@/lib/dates';
+import { all, get, run } from '@/lib/db';
+import { findStories, ftsQuery, storyBySlug } from '@/lib/stories';
+import { SOURCES } from '@/lib/sources';
+import { saveItem } from '@/pipeline/collect';
+import { applyVerdicts } from '@/pipeline/triage';
+import { index, likeness, mergeTwins, save, write } from '@/pipeline/write';
+
+const LEAD = SOURCES.find((source) => source.lead)!.id;
+const body = 'El Ministerio anunció un plan de salud mental para los próximos meses. '.repeat(5);
+
+beforeEach(() => {
+  for (const table of ['claims', 'stories_fts', 'items', 'stories']) run(`DELETE FROM ${table}`);
+});
+
+function item(source: string, title: string) {
+  saveItem(source, { url: `https://a.uy/${encodeURIComponent(title)}`, title, excerpt: '', body, published: `${today()}T12:00:00.000Z` });
+  return get<{ id: number; source: string; title: string; excerpt: string; body: string; published_at: string }>(
+    'SELECT * FROM items WHERE title = ?',
+    title,
+  )!;
+}
+const verdict = (n: number, more = {}) => ({
+  n,
+  keep: true,
+  why: 'sirve',
+  topic: 'atencion' as const,
+  process: null,
+  same_story: null,
+  same_item: null,
+  weight: 2,
+  ...more,
+});
+function story(title: string, status = 'published') {
+  const added = item('msp', title);
+  const storyId = applyVerdicts([added], [verdict(1)], new Set()).get(1)!;
+  run('UPDATE stories SET status = ?, written_from = 1 WHERE id = ?', status, storyId);
+  index(storyId, { title, summary: '', plain: [body], pro: [] });
+  return storyId;
+}
+
+test('the same address is stored once', () => {
+  const found = { url: 'https://a.uy/1', title: 'Una nota', excerpt: '', published: '2026-12-24T12:00:00.000Z' };
+  expect([saveItem('msp', found), saveItem('msp', found)]).toEqual([1, 0]);
+});
+
+describe('applyVerdicts', () => {
+  test('groups what tells the same fact and sets aside the rest', () => {
+    const items = [item('msp', 'Plan nuevo'), item('smu', 'El plan nuevo'), item('msp', 'Otra cosa')];
+    const placed = applyVerdicts(items, [verdict(1), verdict(2, { same_item: 1 }), verdict(3, { keep: false, why: 'no' })], new Set());
+    expect(placed.get(1)).toBe(placed.get(2));
+    expect(all<{ state: string }>('SELECT state FROM items ORDER BY id').map((row) => row.state)).toEqual(['used', 'used', 'off']);
+  });
+  test('ignores a story or a process the model made up, and leaves an unanswered item for later', () => {
+    const items = [item('msp', 'Plan nuevo'), item('msp', 'Sin respuesta')];
+    applyVerdicts(items, [verdict(1, { same_story: 999, process: 'inventado' })], new Set([1]));
+    expect(all('SELECT process FROM stories')).toEqual([{ process: null }]);
+    expect(get('SELECT state FROM items WHERE title = ?', 'Sin respuesta')).toEqual({ state: 'new' });
+  });
+});
+
+test('a lead alone never becomes a note', async () => {
+  applyVerdicts([item(LEAD, 'Título de un diario por suscripción')], [verdict(1)], new Set());
+  const lines = await write();
+  expect(lines).toEqual([expect.stringContaining('sin una fuente que se pueda leer')]);
+  expect(findStories().total).toBe(0);
+});
+
+test('titles that say the same are alike and different facts are not', () => {
+  expect(likeness('El MSP pide a ASSE un plan para cerrar el Vilardebó', 'MSP pide a ASSE plan para cerrar el Vilardebó')).toBeGreaterThan(
+    0.72,
+  );
+  expect(
+    likeness('El MSP pide a ASSE un plan para cerrar el Vilardebó', 'La INDDHH pide aplicar la ley de salud mental completa'),
+  ).toBeLessThan(0.4);
+});
+test('twins become one story with the sources of both', () => {
+  const first = story('El MSP pide a ASSE un plan para cerrar el Vilardebó');
+  const twin = story('MSP pide a ASSE plan para cerrar el Vilardebó');
+  story('Llamado a psicólogos en Salto');
+  expect(mergeTwins()).toEqual([`#${twin} se une a #${first}`]);
+  expect(get('SELECT count(*) n FROM items WHERE story_id = ?', first)).toEqual({ n: 2 });
+  expect(findStories().total).toBe(2);
+});
+
+describe('findStories', () => {
+  test('shows only what is published', () => {
+    story('Nota publicada');
+    story('Nota frenada', 'held');
+    expect(findStories().stories.map((found) => found.title)).toEqual(['Nota publicada']);
+    expect(storyBySlug('nota-frenada')).toBeUndefined();
+  });
+  test('finds words without accents, by their start, and any input is safe', () => {
+    story('Psicología en los liceos');
+    story('Llamado en Salto');
+    expect(findStories({ words: 'psicolog' }).total).toBe(1);
+    expect(findStories({ words: '" OR title:* --' }).total).toBe(0);
+    expect(ftsQuery('  ¿?  ')).toBe('');
+  });
+});
+
+test('writing again replaces the claims and clears the human review', () => {
+  const id = story('Una nota');
+  const source = { ...item('msp', 'Fuente'), published: '' };
+  const draft = {
+    title: 'Una nota',
+    summary: 's',
+    plain: ['p'],
+    pro: ['q'],
+    unknowns: [],
+    disagreement: '',
+    claims: [{ text: 't', quote: 'q', source: 1 }],
+  };
+  run('UPDATE stories SET reviewed_at = ? WHERE id = ?', '2026-12-24', id);
+  save(id, [source], draft, 'published', '', [], 1);
+  save(id, [source], draft, 'published', '', [], 2);
+  expect(get('SELECT count(*) n FROM claims WHERE story_id = ?', id)).toEqual({ n: 1 });
+  expect(storyBySlug('una-nota')!.reviewed_at).toBeNull();
+});

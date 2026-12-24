@@ -1,0 +1,85 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+/** WCAG 2.2 A and AA plus axe's good practices: a page with one violation does not ship. */
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+const PAGES = [
+  '/',
+  '/noticias',
+  '/noticias?q=plan&tema=normas',
+  '/noticias?q=nadaquever',
+  'story',
+  'story?para=profesionales',
+  '/seguimiento',
+  '/seguimiento/vilardebo',
+  '/seguimiento/prevencion-suicidio?para=profesionales',
+  '/ayuda',
+  '/datos',
+  '/profesionales',
+  '/boletin',
+  'issue',
+  '/boletin?estado=correo',
+  '/boletin?estado=pendiente',
+  '/boletin/confirmar?t=x',
+  '/boletin/baja?t=x',
+  '/contacto?sobre=/ayuda',
+  '/como-trabajamos',
+  '/correcciones',
+  '/privacidad',
+  '/accesibilidad',
+  '/revision',
+  '/no-existe',
+];
+const VIEWS = [
+  { name: 'escritorio', width: 1440, height: 900 },
+  { name: 'celular', width: 390, height: 844 },
+  { name: 'angosta', width: 320, height: 640 },
+];
+
+const firstLink = async (page: Page, list: string, pattern: string) => {
+  await page.goto(list);
+  return (await page.locator(`main a[href^="${pattern}"]`).first().getAttribute('href'))!;
+};
+async function open(page: Page, path: string) {
+  let real = path;
+  if (path.startsWith('story')) real = (await firstLink(page, '/noticias', '/noticias/')) + path.slice(5);
+  if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');
+  const response = await page.goto(real);
+  expect(response!.status()).toBe(path === '/no-existe' ? 404 : 200);
+  await page.evaluate(() => document.fonts.ready);
+}
+const overflowing = () => {
+  const width = document.documentElement.clientWidth;
+  return document.documentElement.scrollWidth <= width
+    ? []
+    : [...document.querySelectorAll('body *')]
+        .filter((node) => node.getBoundingClientRect().right > width + 1)
+        .map((node) => node.outerHTML.slice(0, 120));
+};
+
+for (const view of VIEWS)
+  for (const scheme of ['light', 'dark'] as const)
+    test.describe(`${view.name}, ${scheme}`, () => {
+      test.use({ viewport: { width: view.width, height: view.height }, colorScheme: scheme });
+      for (const path of PAGES)
+        test(path, async ({ page }) => {
+          const errors: string[] = [];
+          page.on(
+            'console',
+            (message) => message.type() === 'error' && !/404 \(Not Found\)/.test(message.text()) && errors.push(message.text()),
+          );
+          page.on('pageerror', (error) => errors.push(error.message));
+          await open(page, path);
+          for (const closed of await page.locator('details:not([open]) > summary').all()) await closed.click();
+          const name = `${view.name}-${scheme}-${path.replace(/[^a-z0-9]+/gi, '_')}`;
+          await page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });
+          const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+          expect
+            .soft(
+              violations.map((found) => `${found.id}: ${found.nodes.map((node) => `${node.target} ${node.failureSummary}`).join(' | ')}`),
+            )
+            .toEqual([]);
+          expect.soft(await page.evaluate(overflowing)).toEqual([]);
+          expect.soft(errors).toEqual([]);
+        });
+    });

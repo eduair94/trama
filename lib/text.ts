@@ -1,0 +1,35 @@
+/** Lower case, no accents, straight quotes, single spaces: for comparing texts, never for showing them. */
+export function plain(text: string) {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[“”«»„"']|[‘’]/g, '')
+    .replace(/[\u2010-\u2015]/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function slugify(text: string, max = 70) {
+  const words = plain(text)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(' ');
+  let slug = '';
+  for (const word of words) {
+    if (slug.length + word.length + 1 > max) break;
+    slug += (slug && '-') + word;
+  }
+  return slug || 'nota';
+}
+
+export const clip = (text: string, max: number) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1))}…`);
+
+/** The value of a JSON column that holds a list of strings. */
+export const list = (json: string): string[] => JSON.parse(json) as string[];
+
+export const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+
+/** 21.8 as "21,80" and 5704 as "5.704", whatever locale data the server has. */
+export const decimal = (value: number) => value.toFixed(2).replace('.', ',');
+export const thousands = (value: number) => String(value).replace(/\B(?=(\d{3})+$)/g, '.');

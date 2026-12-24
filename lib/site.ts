@@ -1,0 +1,35 @@
+export const SITE = {
+  name: 'Trama',
+  url: (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
+  description: 'Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.',
+  responsible: 'Eduardo Airaudo',
+  repo: 'https://github.com/eduair94/trama',
+} as const;
+
+export const absolute = (path: string) => `${SITE.url}${path}`;
+
+/** Main sections, in the order of the header. */
+export const NAV = [
+  { href: '/noticias', label: 'Noticias' },
+  { href: '/seguimiento', label: 'Seguimiento' },
+  { href: '/datos', label: 'Datos' },
+  { href: '/profesionales', label: 'Profesionales' },
+  { href: '/boletin', label: 'Boletín' },
+] as const;
+
+export const TOPICS = {
+  atencion: { label: 'Atención', symbol: 'casa' },
+  normas: { label: 'Normas', symbol: 'ley' },
+  prevencion: { label: 'Prevención', symbol: 'sol' },
+  comunidad: { label: 'Comunidad', symbol: 'barco' },
+  trabajo: { label: 'Trabajo y gremios', symbol: 'persona' },
+  investigacion: { label: 'Investigación', symbol: 'libro' },
+  llamados: { label: 'Llamados', symbol: 'carta' },
+  agenda: { label: 'Cursos y agenda', symbol: 'reloj' },
+} as const;
+
+export type Topic = keyof typeof TOPICS;
+export const isTopic = (value: unknown): value is Topic => typeof value === 'string' && value in TOPICS;
+export const topicKeys = Object.keys(TOPICS) as [Topic, ...Topic[]];
+/** What a health professional comes for; the general front page leaves the last two out. */
+export const PROFESSIONAL_TOPICS: Topic[] = ['normas', 'investigacion', 'llamados', 'agenda', 'trabajo'];

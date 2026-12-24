@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Sends the newest daily copy of the database (the `backup` job makes it) to box13's Google Drive,
+# encrypted with the box's backup passphrase, and reads it back. The 30 newest stay.
+#
+# Restore: rclone cat gdrive13:trama-backup/<file> |
+#          gpg -d --batch --passphrase-file /root/.backup104/passphrase >trama.sqlite
+set -euo pipefail
+export LC_ALL=C
+REMOTE=gdrive13:trama-backup
+PASSFILE=/root/.backup104/passphrase
+# Google over IPv6 from this box cuts long transfers.
+RCLONE_BIND=$(ip -4 route get 1.1.1.1 | sed -nE 's/.* src ([0-9.]+).*/\1/p')
+export RCLONE_BIND
+
+copy=$(ls -1 /var/lib/trama/data/copias/trama-*.sqlite | tail -1)
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+name=$(basename "$copy").gpg
+gpg -c --batch --yes --cipher-algo AES256 --passphrase-file "$PASSFILE" -o "$work/$name" "$copy"
+rclone copyto "$work/$name" "$REMOTE/$name"
+rclone cat "$REMOTE/$name" | gpg -d --batch --quiet --passphrase-file "$PASSFILE" | cmp - "$copy"
+rclone lsf "$REMOTE" | sort -r | tail -n +31 | while IFS= read -r old; do rclone deletefile "$REMOTE/$old"; done
+echo "$name saved and read back"

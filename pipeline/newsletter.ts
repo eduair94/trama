@@ -1,0 +1,110 @@
+import { NATIONAL_LINE } from '@/content/help';
+import { longDate, shortDate, today } from '@/lib/dates';
+import { all, now, run } from '@/lib/db';
+import { EDITIONS, fridayOf, issueOf, type Edition, type Issue } from '@/lib/newsletter';
+import { STATUSES } from '@/lib/processes';
+import { absolute, SITE } from '@/lib/site';
+import { mapLimit } from './http';
+import { mailReady, sendMail, type Mail } from './mail';
+
+export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const SANS = "font-family:Rambla,'Trebuchet MS',sans-serif";
+const DISCLAIMER =
+  'Escrito con IA a partir de fuentes enlazadas, con controles automáticos. Todavía no lo revisa un profesional de la salud.';
+
+/** The outer frame every mail shares. */
+function frame(title: string, preview: string, body: string, foot: string) {
+  return `<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"><title>${escape(title)}</title></head>
+<body style="margin:0;background:#f1f4f4;color:#1b1e22;font:17px/1.55 Georgia,serif"><div style="display:none">${escape(preview)}</div>
+<div style="max-width:640px;margin:0 auto;padding:20px 12px"><div style="border:3px solid #1b1e22;background:#ffffff">${body}
+<div style="background:#ecb42f;border-top:3px solid #1b1e22;padding:18px 24px"><h2 style="${SANS};font-size:20px;margin:0 0 6px">Si necesitás hablar</h2><p style="margin:0">${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}</p></div></div>
+<div style="${SANS};font-size:14px;color:#4b545b;padding:16px 4px">${foot}</div></div></body></html>`;
+}
+
+const unsubscribePage = (token: string) => absolute(`/boletin/baja?t=${token}`);
+
+export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
+  const link = (path: string, text: string) => `<a href="${absolute(path)}" style="color:#23457f">${escape(text)}</a>`;
+  const { sections, deadlines } = issue.content;
+  const html = [
+    `<div style="background:#23457f;color:#f5f8f8;padding:22px 24px"><p style="${SANS};font-size:15px;margin:0 0 8px">Trama, ${longDate(issue.day)}. ${EDITIONS[issue.edition]}</p><h1 style="${SANS};font-size:27px;line-height:1.15;margin:0">${escape(issue.subject)}</h1></div><div style="padding:8px 24px 20px">`,
+    ...sections.map(
+      (section) =>
+        `<h2 style="${SANS};font-size:22px;margin:22px 0 4px">${escape(section.title)}</h2>` +
+        section.stories
+          .map(
+            (story) =>
+              `<h3 style="${SANS};font-size:18px;line-height:1.25;margin:16px 0 4px">${link(`/noticias/${story.slug}`, story.title)}</h3><p style="margin:0">${escape(story.summary)}</p>`,
+          )
+          .join(''),
+    ),
+    deadlines.length ? `<h2 style="${SANS};font-size:22px;margin:26px 0 4px">Plazos que miramos</h2>` : '',
+    ...deadlines.map(
+      (entry) =>
+        `<p style="margin:12px 0 0"><strong>${shortDate(entry.date)}${entry.estimated ? ' (estimada)' : ''}.</strong> ${link(`/seguimiento/${entry.process}`, entry.title)}. ${STATUSES[entry.status]}.</p>`,
+    ),
+    '</div>',
+  ].join('');
+  const text = [
+    `Trama, ${longDate(issue.day)}. ${EDITIONS[issue.edition]}`,
+    ...sections.flatMap((section) => [
+      '',
+      section.title.toUpperCase(),
+      ...section.stories.flatMap((story) => ['', story.title, story.summary, absolute(`/noticias/${story.slug}`)]),
+    ]),
+    ...(deadlines.length
+      ? ['', 'PLAZOS QUE MIRAMOS', ...deadlines.map((entry) => `${shortDate(entry.date)}: ${entry.title}. ${STATUSES[entry.status]}.`)]
+      : []),
+    '',
+    `Si necesitás hablar: ${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}`,
+    '',
+    DISCLAIMER,
+    `Darme de baja: ${unsubscribePage(token)}`,
+  ].join('\n');
+  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} <a href="${absolute('/contacto')}" style="color:#23457f">Avisar un error</a>.</p><p style="margin:0">Responsable: ${SITE.responsible}. Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#23457f">Darme de baja</a>.</p>`;
+  return {
+    subject: issue.subject,
+    html: frame(issue.subject, sections[0]?.stories[0]?.summary ?? '', html, foot),
+    text,
+    headers: { 'List-Unsubscribe': `<${absolute(`/api/baja?t=${token}`)}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+  };
+}
+
+export function renderConfirmation(token: string): Omit<Mail, 'to'> {
+  const url = absolute(`/boletin/confirmar?t=${token}`);
+  const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">Confirmá tu suscripción</h1><p>Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#23457f;color:#ffffff;padding:12px 20px;font-weight:bold">Confirmar suscripción</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
+  return {
+    subject: 'Confirmá tu suscripción a Trama',
+    html: frame('Confirmá tu suscripción', 'Un paso y listo.', body, `Responsable: ${SITE.responsible}.`),
+    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.`,
+  };
+}
+
+interface Subscriber {
+  id: number;
+  email: string;
+  token: string;
+  edition: Edition;
+}
+
+/** Sends this week's issue to whoever has not had it. Each delivery is written down as it happens, so a rerun never repeats one. */
+export async function sendIssues(day = fridayOf(today())) {
+  if (!mailReady()) return ['sin correo configurado, no se envía'];
+  const due = all<Subscriber>(
+    `SELECT s.id, s.email, s.token, s.edition FROM subscribers s JOIN issues i ON i.edition = s.edition AND i.day = ?
+     WHERE s.confirmed_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM deliveries d WHERE d.issue_id = i.id AND d.subscriber_id = s.id)`,
+    day,
+  );
+  let failed = 0;
+  await mapLimit(due, 3, async (person) => {
+    const issue = issueOf(day, person.edition)!;
+    try {
+      await sendMail({ to: person.email, ...renderIssue(issue, person.token) });
+      run('INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) VALUES (?, ?, ?)', issue.id, person.id, now());
+    } catch {
+      failed++;
+    }
+  });
+  return [`boletín ${day}: ${due.length - failed} enviados, ${failed} fallaron`];
+}

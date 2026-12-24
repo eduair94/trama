@@ -1,0 +1,32 @@
+# Trama, the Next.js site behind trama.cambio-uruguay.com (deploy/box13/README.md).
+# /opt/trama/current points at the live release's standalone output; the deploy gate switches it
+# and restarts this unit. Only cloudflared-trama reaches it (127.0.0.1).
+[Unit]
+Description=Trama (Next.js, trama.cambio-uruguay.com)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=trama
+Group=trama
+WorkingDirectory=/opt/trama/current
+EnvironmentFile=/etc/trama/production.env
+EnvironmentFile=-/etc/trama/secrets.env
+Environment=NODE_ENV=production PORT=3421 HOSTNAME=127.0.0.1 NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/local/bin/node server.js
+Restart=always
+RestartSec=3
+MemoryMax=1G
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/trama/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

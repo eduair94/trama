@@ -1,0 +1,35 @@
+import { closeIssues } from '@/lib/newsletter';
+import { collect } from './collect';
+import { sendIssues } from './newsletter';
+import { triage } from './triage';
+import { alert, backup, clean } from './upkeep';
+import { write } from './write';
+
+/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13. */
+const JOBS: Record<string, () => string[] | Promise<string[]>> = {
+  collect,
+  triage,
+  write,
+  issue: () => closeIssues(),
+  send: () => sendIssues(),
+  clean,
+  backup,
+  alert,
+};
+
+let failed = false;
+for (const name of process.argv.slice(2)) {
+  const job = JOBS[name];
+  if (!job) throw new Error(`No existe la tarea ${name}. Hay: ${Object.keys(JOBS).join(', ')}`);
+  const start = Date.now();
+  let lines: string[];
+  try {
+    lines = await job();
+  } catch (error) {
+    // The next job still runs: stories already sorted can be written although a new batch could not be.
+    failed = true;
+    lines = [`FALLÓ: ${(error as Error).stack ?? error}`];
+  }
+  console.log([`== ${name} (${Math.round((Date.now() - start) / 1000)} s)`, ...lines].join('\n'));
+}
+if (failed) process.exitCode = 1;

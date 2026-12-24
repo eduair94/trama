@@ -1,0 +1,11 @@
+[Unit]
+Description=Trama: read the sources and write what is new, every half hour
+
+[Timer]
+OnCalendar=*:07,37
+RandomizedDelaySec=60
+Persistent=true
+Unit=trama-jobs@collect-triage-write.service
+
+[Install]
+WantedBy=timers.target

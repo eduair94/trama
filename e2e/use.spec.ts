@@ -1,0 +1,113 @@
+import { expect, test } from '@playwright/test';
+
+test('the first stop of the keyboard jumps over the header', async ({ page }) => {
+  await page.goto('/noticias');
+  await page.keyboard.press('Tab');
+  await expect(page.locator(':focus')).toHaveText(/Saltar al contenido/);
+  await expect(page.locator(':focus')).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => Boolean(document.activeElement?.closest('main')))).toBe(true);
+});
+
+for (const width of [1440, 390])
+  test(`every stop of the keyboard can be seen at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of ['/', '/contacto', '/ayuda']) {
+      await page.goto(path);
+      const stops = await page
+        .locator('a[href]:visible, button:visible, input:visible, select:visible, textarea:visible, summary:visible')
+        .count();
+      for (let stop = 0; stop < Math.min(stops, 60); stop++) {
+        await page.keyboard.press('Tab');
+        const seen = await page.evaluate(() => {
+          const node = document.activeElement as HTMLElement;
+          const box = node.getClientRects()[0];
+          if (node === document.body || !box) return 'fuera';
+          const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          const ring = getComputedStyle(node).outlineStyle !== 'none';
+          return ring && top && (node.contains(top) || top.contains(node)) ? 'bien' : node.outerHTML.slice(0, 150);
+        });
+        expect(seen, `${path}, parada ${stop + 1}`).toBe('bien');
+      }
+    }
+  });
+
+test('text at 200 % and wide spacing cut nothing off', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const path of ['/', '/ayuda', '/datos', '/seguimiento/vilardebo', '/noticias', '/contacto']) {
+    await page.goto(path);
+    for (const css of [
+      'html { font-size: 200% }',
+      '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important } p { margin-bottom: 2em !important }',
+    ]) {
+      const cut = await page.evaluate((rules) => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(rules);
+        document.adoptedStyleSheets = [sheet];
+        const width = document.documentElement.clientWidth;
+        const clipped = [...document.querySelectorAll<HTMLElement>('main *, header *, footer *')].filter((node) => {
+          const style = getComputedStyle(node);
+          return (
+            style.overflow !== 'visible' &&
+            !node.closest('svg') &&
+            (node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1)
+          );
+        });
+        return [
+          document.documentElement.scrollWidth > width + 1 && `desborda ${document.documentElement.scrollWidth - width}px`,
+          ...clipped.map((node) => node.outerHTML.slice(0, 100)),
+        ].filter(Boolean);
+      }, css);
+      expect(cut, `${path} con ${css.slice(0, 30)}`).toEqual([]);
+    }
+  }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('search and reading levels work', async ({ page }) => {
+    await page.goto('/noticias');
+    await page.getByRole('searchbox').fill('protocolo');
+    await page.getByRole('button', { name: 'Buscar' }).click();
+    await expect(page).toHaveURL(/q=protocolo/);
+    await page.locator('main h2 a, main h3 a').first().click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('protocolo');
+    await page.getByRole('link', { name: 'Para profesionales' }).last().click();
+    await expect(page.getByText('circuitos de derivación')).toBeVisible();
+  });
+  test('a message is sent and confirmed, and a wrong address is explained', async ({ page }) => {
+    await page.goto('/contacto');
+    await page.getByRole('textbox', { name: /mensaje/i }).fill('El teléfono de la página de ayuda cambió.');
+    await page.locator('main form').last().getByRole('button').click();
+    await expect(page.getByRole('status')).toBeVisible();
+    await page.goto('/boletin');
+    await page.getByLabel('Tu correo').fill('ana@mal');
+    await page.getByRole('button', { name: 'Suscribirme' }).click();
+    await expect(page.getByLabel('Tu correo')).toHaveAttribute('aria-invalid', 'true');
+  });
+});
+
+test('review needs its password and headers protect every page', async ({ page, request }) => {
+  await page.goto('/revision');
+  await expect(page.locator('main')).not.toContainText('frenada');
+  const { headers } = { headers: (await request.get('/')).headers() };
+  expect(headers['content-security-policy']).toContain("script-src 'self' 'nonce-");
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['x-powered-by']).toBeUndefined();
+});
+
+test('feeds, sitemap and data answer', async ({ request }) => {
+  for (const [path, type] of [
+    ['/feed.xml', 'xml'],
+    ['/sitemap.xml', 'xml'],
+    ['/robots.txt', 'text/plain'],
+    ['/datos/muertes-por-suicidio.csv', 'text/csv'],
+    ['/icon.svg', 'svg'],
+    ['/opengraph-image', 'image/png'],
+  ] as const) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()['content-type'], path).toContain(type);
+  }
+});

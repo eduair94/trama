@@ -1,0 +1,10 @@
+[Unit]
+Description=Trama: cleaning, copy of the database and notices
+
+[Timer]
+OnCalendar=*-*-* 03:10:00 America/Montevideo
+Persistent=true
+Unit=trama-jobs@clean-backup-alert.service
+
+[Install]
+WantedBy=timers.target

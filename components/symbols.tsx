@@ -1,0 +1,77 @@
+/** The symbols of the wall, on a 40 by 40 grid. Drawn for this site after the constructive tradition of the Escuela del Sur. */
+export const SYMBOLS = {
+  casa: 'M6 20 20 8l14 12v14H6zM16 34V24h8v10',
+  persona: 'M20 6a5 5 0 1 0 .1 0M20 16v11M9 20h22M20 27l-8 9M20 27l8 9',
+  barco: 'M5 26h30l-6 9H11zM20 5v21M20 8l11 14H20',
+  libro: 'M20 11v22M20 11C15 7 9 7 5 9v22c4-2 10-2 15 2 5-4 11-4 15-2V9c-4-2-10-2-15 2',
+  reloj: 'M20 6a14 14 0 1 0 .1 0M20 12v8l7 4',
+  ley: 'M20 6v28M12 34h16M7 12h26M7 12 3 23h8zM33 12l-4 11h8z',
+  escalera: 'M13 4v32M27 4v32M13 11h14M13 20h14M13 29h14',
+  sol: 'M20 13a7 7 0 1 0 .1 0M20 3v5M20 32v5M3 20h5M32 20h5M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4',
+  carta: 'M5 10h30v21H5zM5 10l15 12 15-12',
+} as const;
+export type SymbolName = keyof typeof SYMBOLS;
+
+export const Symbol = ({ name, className }: { name: string; className?: string }) => (
+  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true" className={className}>
+    <path d={SYMBOLS[name as SymbolName] ?? SYMBOLS.sol} />
+  </svg>
+);
+
+const BLUE = '#23457f';
+const RED = '#a5341d';
+const YELLOW = '#ecb42f';
+const NIGHT = '#1b1e22';
+const STONE = '#cfd7d8';
+const CREAM = '#f5f8f8';
+
+/** x, y, width, height, plane, symbol, stroke */
+const WALL: [number, number, number, number, string, SymbolName | null, string][] = [
+  [0, 0, 150, 120, YELLOW, 'sol', NIGHT],
+  [150, 0, 90, 190, CREAM, 'persona', NIGHT],
+  [240, 0, 150, 84, RED, 'barco', CREAM],
+  [390, 0, 90, 140, STONE, 'escalera', NIGHT],
+  [0, 120, 64, 210, RED, null, NIGHT],
+  [64, 120, 86, 100, STONE, 'reloj', NIGHT],
+  [240, 84, 150, 140, YELLOW, 'casa', NIGHT],
+  [150, 190, 90, 140, BLUE, 'libro', CREAM],
+  [64, 220, 86, 110, CREAM, 'carta', NIGHT],
+  [390, 140, 90, 84, NIGHT, null, NIGHT],
+  [240, 224, 96, 106, NIGHT, 'ley', CREAM],
+  [336, 224, 144, 106, BLUE, null, CREAM],
+  [336, 274, 70, 56, CREAM, null, NIGHT],
+];
+
+/** Decoration: the page says in words everything the wall suggests. */
+export const Wall = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 480 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={className}>
+    {WALL.map(([x, y, width, height, plane, symbol, stroke]) => {
+      const scale = (Math.min(width, height) * 0.68) / 40;
+      return (
+        <g key={`${x}-${y}`}>
+          <rect x={x} y={y} width={width} height={height} fill={plane} stroke={NIGHT} strokeWidth="4" />
+          {symbol && (
+            <path
+              d={SYMBOLS[symbol]}
+              transform={`translate(${x + width / 2 - 20 * scale} ${y + height / 2 - 20 * scale}) scale(${scale})`}
+              fill="none"
+              stroke={stroke}
+              strokeWidth={4 / scale}
+            />
+          )}
+        </g>
+      );
+    })}
+  </svg>
+);
+
+export const Mark = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 34 34" aria-hidden="true" className={className}>
+    <path fill={BLUE} d="M0 0h20v13H0z" />
+    <path fill={YELLOW} d="M20 0h14v22H20z" />
+    <path fill={RED} d="M0 13h11v21H0z" />
+    <path fill={STONE} d="M11 13h9v21h-9z" />
+    <path fill={NIGHT} d="M20 22h14v12H20z" />
+    <path d="M20 0v34M0 13h20M11 13v21M20 22h14M1.5 1.5h31v31h-31z" fill="none" stroke={NIGHT} strokeWidth="3" />
+  </svg>
+);

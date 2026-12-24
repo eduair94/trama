@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+
+/*
+ * The whole design system. Tailwind's default theme is switched off (`--*: initial`), so a colour, size or
+ * breakpoint that is not named here does not exist and cannot slip into a component.
+ *
+ * Colour carries meaning in content blocks: yellow = help, red = deadline, blue = news, black = data.
+ */
+@theme {
+  --*: initial;
+
+  --spacing: 0.25rem;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 54rem;
+  --breakpoint-lg: 75rem;
+  --container-page: 77.5rem;
+  --container-text: 42rem;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: light-dark(#f1f4f4, #15191d);
+  --color-ink: light-dark(#1b1e22, #eef1f0);
+  --color-muted: light-dark(#4b545b, #b4bdc2);
+  --color-line: light-dark(#1b1e22, #5d6872);
+  --color-hair: light-dark(#c3cbcd, #333c43);
+  --color-wash: light-dark(#dde3e4, #262d33);
+  --color-link: light-dark(#23457f, #9dbdf2);
+  --color-alert: light-dark(#a5341d, #f09a83);
+  --color-blue: light-dark(#23457f, #274c8b);
+  --color-red: light-dark(#a5341d, #9b3420);
+  --color-yellow: light-dark(#ecb42f, #e3aa2a);
+  --color-black: light-dark(#1b1e22, #0a0c0e);
+  --color-cream: #f5f8f8;
+  --color-night: #1b1e22;
+  --color-stone: #aab5ba;
+
+  --font-sans: var(--font-rambla), 'Trebuchet MS', sans-serif;
+  --font-serif: var(--font-faustina), Georgia, serif;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.4;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.5;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.2;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.1;
+  --text-h1: clamp(2rem, 1.35rem + 2.5vw, 3.125rem);
+  --text-h1--line-height: 1.08;
+  --text-phone: clamp(2.375rem, 1.6rem + 3.2vw, 3.75rem);
+  --text-phone--line-height: 1.05;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    @apply bg-paper font-serif text-body text-ink;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  legend,
+  label,
+  th,
+  button {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* One focus ring that shows on every surface of the wall: yellow inside, black outside. */
+  :focus-visible {
+    outline: 3px solid var(--color-yellow);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-night);
+  }
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-night);
+  }
+  summary {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media print {
+    [data-chrome] {
+      display: none;
+    }
+  }
+}
+
+/* A link inside running text: always underlined, never by colour alone. */
+@utility link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+/* The same on a coloured surface, where the surface decides the colour. */
+@utility link-plain {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+/* Long-form text: spacing between blocks lives here and nowhere else. */
+@utility prose {
+  max-width: var(--container-text);
+  & > * + * {
+    margin-top: 0.85em;
+  }
+  & > h2 {
+    font-size: var(--text-h2);
+    line-height: 1.1;
+    margin-top: 2.25rem;
+  }
+  & > h3 {
+    font-size: var(--text-h3);
+    line-height: 1.2;
+    margin-top: 1.75rem;
+  }
+  & > h2:first-child,
+  & > h3:first-child {
+    margin-top: 0;
+  }
+  & ul {
+    list-style: square;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.25rem;
+  }
+  & li + li {
+    margin-top: 0.5rem;
+  }
+  & a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* Aligns the first column of a full-bleed wall with the page margin. */
+@utility bleed-left {
+  padding-left: max(1.25rem, calc((100vw - var(--container-page)) / 2 + 1.25rem));
+}
