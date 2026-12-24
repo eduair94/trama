@@ -97,15 +97,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Profesora agregada"
         }
       ]
@@ -335,15 +328,8 @@
         },
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Profesora agregada"
         }
       ]
@@ -575,7 +561,7 @@
         {
           "institution": "casmu",
           "care": [
-            "ninos"
+            "adolescentes"
           ],
           "places": [
             {
@@ -702,15 +688,8 @@
         },
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Docente adjunta"
         }
       ]
@@ -799,15 +778,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -830,8 +802,7 @@
               "name": "Sede Central",
               "department": "Montevideo",
               "hours": [
-                "Jueves 10:30 a 12:30 y 08:30 a 10:30",
-                "Miércoles 17:30 a 19:30"
+                "Jueves 10:30 a 12:30 y 08:30 a 10:30"
               ]
             },
             {
@@ -839,6 +810,14 @@
               "department": "Montevideo",
               "hours": [
                 "Jueves 08:30 a 12:00"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "note": "Consulta de adicciones",
+              "hours": [
+                "Miércoles 17:30 a 19:30"
               ]
             }
           ]
@@ -880,15 +859,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -1244,15 +1216,8 @@
         },
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -1267,15 +1232,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -1312,15 +1270,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -1364,15 +1315,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -1572,15 +1516,8 @@
         },
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -2232,7 +2169,8 @@
         {
           "institution": "evangelico",
           "care": [
-            "ninos"
+            "ninos",
+            "adolescentes"
           ],
           "places": [
             {
@@ -2361,7 +2299,7 @@
         {
           "institution": "casmu",
           "care": [
-            "ninos"
+            "adolescentes"
           ],
           "places": [
             {
@@ -2384,7 +2322,7 @@
         {
           "institution": "casmu",
           "care": [
-            "ninos"
+            "adolescentes"
           ],
           "places": [
             {
@@ -2441,6 +2379,7 @@
             {
               "name": "Parque Batlle",
               "department": "Montevideo",
+              "note": "Sólo para repetir medicación",
               "address": "Cataluña 3140 casi Ricaldoni"
             }
           ]
@@ -2457,15 +2396,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Profesora agregada"
         }
       ]
@@ -2965,6 +2897,7 @@
         {
           "institution": "casmu",
           "care": [
+            "adolescentes",
             "ninos"
           ],
           "places": [
@@ -3159,7 +3092,8 @@
         {
           "institution": "evangelico",
           "care": [
-            "ninos"
+            "ninos",
+            "adolescentes"
           ],
           "places": [
             {
@@ -3608,15 +3542,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Docente adjunta"
         }
       ]
@@ -3814,15 +3741,8 @@
         },
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -3905,15 +3825,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Profesor agregado"
         }
       ]
@@ -3940,15 +3853,8 @@
         },
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Docente adjunto"
         }
       ]
@@ -4002,15 +3908,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Docente adjunta"
         }
       ]
@@ -4105,15 +4004,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Profesora"
         }
       ]
@@ -4278,15 +4170,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -4417,15 +4302,8 @@
         },
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Asistente"
         }
       ]
@@ -4466,15 +4344,8 @@
       "practices": [
         {
           "institution": "udelar",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Facultad de Medicina",
-              "department": "Montevideo"
-            }
-          ],
+          "care": [],
+          "places": [],
           "role": "Docente adjunta"
         }
       ]

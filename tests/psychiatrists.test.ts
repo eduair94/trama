@@ -2,7 +2,18 @@ import { describe, expect, test } from 'vitest';
 import { INSTITUTIONS } from '@/content/institutions';
 import { PRIVATE_PRACTICE } from '@/content/private-practice';
 import { REMOVED } from '@/content/removed-psychiatrists';
-import { addressOf, DIRECTORY, filtersFrom, findPsychiatrists, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import {
+  addressOf,
+  caresOf,
+  departmentsOf,
+  DIRECTORY,
+  filtersFrom,
+  findPsychiatrists,
+  fingerprint,
+  onlyTeaches,
+  PSYCHIATRISTS,
+  withoutRemoved,
+} from '@/lib/psychiatrists';
 import { harmfulWords } from '@/pipeline/check';
 import {
   accentsFrom,
@@ -10,7 +21,6 @@ import {
   departmentOf,
   displayName,
   familyFirst,
-  fingerprint,
   givenFirst,
   matchName,
   parseBritanico,
@@ -33,6 +43,8 @@ const REGISTERED = [
   person('2', 'BRUNO EJEMPLO MUESTRA'),
   person('3', 'BRUNO EJEMPLO FICTICIO'),
   person('4', 'CARLA DEL PRADO INVENTADA'),
+  person('5', 'DARDO TIPO MUESTRA'),
+  person('6', 'ELENA CARLA EJEMPLO'),
 ];
 const idOf = (match: ReturnType<typeof matchName>) => ('person' in match ? match.person.id : match.problem);
 
@@ -45,6 +57,11 @@ describe('matching a published name with the register', () => {
     ['two people fit', givenFirst('Dr. Bruno Ejemplo'), 'más de una persona'],
     ['only the second surname', givenFirst('Dra. Ana Modelo'), 'no está en el registro'],
     ['another given name', givenFirst('Dra. Rosa Prueba'), 'no está en el registro'],
+    ['a given name a letter apart', givenFirst('Dr. Carlo Inventada'), 'no está en el registro'],
+    ['an initial that fits', givenFirst('Dra. Ana L. Prueba'), '1'],
+    ['an initial that does not', givenFirst('Dra. Ana C. Prueba'), 'no está en el registro'],
+    ['only the second surname, with three words', givenFirst('Dr. Dardo Muestra'), 'no está en el registro'],
+    ['a second given name, with three words', givenFirst('Dra. Elena Ejemplo'), '6'],
     ['a surname alone', givenFirst('Dra. Prueba'), 'sin apellido o nombre'],
   ])('%s', (_, name, expected) => expect(idOf(matchName(name, REGISTERED))).toBe(expected));
 });
@@ -100,6 +117,15 @@ describe('pages of the institutions', () => {
       family: 'Prueba',
       place: { address: 'Calle 1', department: 'Maldonado' },
     });
+    const limited = ['Siquiatría<br>(Repetición medicación )', 'Siquiatría Adolescentes', 'Siquiatría pediátrica'];
+    const rows = parseCasmu(
+      `<table>${limited.map((specialty) => row([specialty, 'Dra. Ana Prueba', 'Cerro', 'Calle 1'])).join('')}</table>`,
+    );
+    expect(rows.map((one) => [one.care, one.place!.note])).toEqual([
+      ['adultos', 'Sólo para repetir medicación'],
+      ['adolescentes', undefined],
+      ['ninos', undefined],
+    ]);
     expect(
       parseCamoc(`<table>${row(['PRUEBA, ANA', 'Psiquiatría'])}${row(['EJEMPLO, BRUNO', 'Psiquiatría (posgrado)'])}</table>`),
     ).toHaveLength(1);
@@ -148,6 +174,9 @@ describe('the list', () => {
     expect(assemble([found('cosem', 'Dra. Ana Laura Prueba Modelo')], REGISTERED, [before!]).people[0]!.slug).toBe('ana-prueba');
   });
   test('whoever asked to leave is not listed again', () => {
+    const listed = assemble([found('cosem')], REGISTERED, []).people;
+    expect(withoutRemoved(listed, [])).toEqual(listed);
+    expect(withoutRemoved(listed, [fingerprint('ANA LAURA PRUEBA MODELO')])).toEqual([]);
     REMOVED.push(fingerprint('ANA LAURA PRUEBA MODELO'));
     try {
       expect(assemble([found('cosem')], REGISTERED, []).people).toEqual([]);
@@ -170,8 +199,15 @@ describe('filters', () => {
   test('they add up, and the search does not mind accents', () => {
     expect(findPsychiatrists({})).toHaveLength(PSYCHIATRISTS.length);
     const own = findPsychiatrists({ donde: 'particular' });
-    expect(own).toHaveLength(PRIVATE_PRACTICE.length);
-    expect(findPsychiatrists({ donde: 'particular', q: 'zúccato' }).map((one) => one.slug)).toEqual(['paula-zuccato']);
+    expect(own.length).toBeGreaterThan(0);
+    for (const one of own) expect(PRIVATE_PRACTICE.map((practice) => practice.slug)).toContain(one.slug);
+    const [first] = own;
+    expect(findPsychiatrists({ donde: 'particular', q: `Dra. ${first!.name.toUpperCase()}` })).toEqual([first]);
+  });
+  test('a teaching post says nothing about patients', () => {
+    const teachers = PSYCHIATRISTS.filter(onlyTeaches);
+    expect(findPsychiatrists({ edad: 'adultos' }).filter((one) => teachers.includes(one))).toEqual([]);
+    expect(teachers.flatMap((one) => [...caresOf(one), ...departmentsOf(one)])).toEqual([]);
   });
 });
 

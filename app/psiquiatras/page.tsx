@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Box, Button, Choices, Columns, Day, Field, Heading, HelpBox, input, Outside } from '@/components/ui';
-import { CEILINGS, institution, INSTITUTIONS, type InstitutionKey } from '@/content/institutions';
+import { CEILINGS, institution, INSTITUTIONS, PRICES_CHECKED_ON, type InstitutionKey } from '@/content/institutions';
 import {
   addressOf,
   CARES,
@@ -12,6 +12,7 @@ import {
   filtersFrom,
   findPsychiatrists,
   KINDS,
+  onlyTeaches,
   PSYCHIATRISTS,
   REGISTER,
   type Care,
@@ -27,7 +28,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   const filtered = Object.keys(filtersFrom(await searchParams)).length > 0;
   return {
     title: 'Psiquiatras en Uruguay',
-    description: `${PSYCHIATRISTS.length} psiquiatras con título registrado en el MSP: dónde atienden, en qué horarios y cuánto cuesta la consulta cuando es público.`,
+    description: `${PSYCHIATRISTS.length} psiquiatras con título registrado en el MSP: dónde trabajan, en qué horarios y cuánto cuesta la consulta cuando es público.`,
     alternates: { canonical: '/psiquiatras' },
     ...(filtered && { robots: { index: false } }),
   };
@@ -38,6 +39,15 @@ const worksAt = (person: Psychiatrist) =>
     ...person.practices.map((practice) => institution(practice.institution).name),
     ...person.own.map((own) => own.clinic ?? 'Consulta particular'),
   ].join(', ');
+
+/** Department and who they see, or what the pages leave unsaid. */
+const detailOf = (person: Psychiatrist) => {
+  if (onlyTeaches(person)) return 'Docencia. No sabemos dónde atiende.';
+  const online = person.own.some((own) => own.online);
+  const where = departmentsOf(person).join(', ') || (online ? 'En línea' : 'Lugar sin publicar');
+  const cares = caresOf(person).map((care) => CARES[care]);
+  return `${where}. ${cares.length ? `${cares.join(' y ')}.` : ''}`;
+};
 
 /** One row of links per question; choosing one keeps the others. */
 const Filter = <Key extends 'donde' | 'edad' | 'depto'>({
@@ -67,55 +77,71 @@ const Filter = <Key extends 'donde' | 'edad' | 'depto'>({
 export default async function Psychiatrists({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(await searchParams);
   const people = findPsychiatrists(filters);
+  const teachers = PSYCHIATRISTS.filter(onlyTeaches).length;
   const priced = (Object.keys(INSTITUTIONS) as InstitutionKey[]).map(institution).filter((place) => place.ceiling);
   return (
     <>
       <Heading title="Psiquiatras en Uruguay">
         <p>
-          Dónde atienden {PSYCHIATRISTS.length} psiquiatras, según lo que publican las instituciones o cada profesional. Todas las personas
-          de la lista tienen su título registrado en el Ministerio de Salud Pública.
+          Dónde atienden {PSYCHIATRISTS.length - teachers} psiquiatras, y otros {teachers} de quienes sólo sabemos que enseñan en la
+          universidad. Sale de lo que publican las instituciones o cada profesional. Todas las personas de la lista tienen su título
+          registrado en el Ministerio de Salud Pública.
+        </p>
+        <p className="flex flex-wrap gap-x-6 font-sans text-small">
+          <a href="#costos" className="inline-flex min-h-11 items-center link">
+            Cuánto cuesta la consulta
+          </a>
+          <a href="#que-es" className="inline-flex min-h-11 items-center link">
+            Quiénes faltan en la lista
+          </a>
         </p>
       </Heading>
       <Columns
         aside={
           <div className="space-y-8">
             <HelpBox />
-            <Box title="Cuánto cuesta">
-              <h3 className="font-sans font-bold">Mutualistas</h3>
-              <p>Lo máximo que pueden cobrar por una consulta con especialista en el consultorio, sin IVA ni timbres:</p>
-              <dl className="font-sans text-small">
-                {priced.map((place) => (
-                  <div key={place.name} className="flex justify-between gap-4 border-t border-hair py-2">
-                    <dt>{place.name}</dt>
-                    <dd className="font-bold whitespace-nowrap">$ {decimal(place.ceiling!)}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="font-sans text-small">
-                <Outside href={CEILINGS.url}>{CEILINGS.name}</Outside>. La planilla no nombra a la psiquiatría: usamos «otras
-                especialidades». Con FONASA o un convenio podés pagar menos.
-              </p>
-              <h3 className="font-sans font-bold">ASSE</h3>
-              <p>No se pagan órdenes ni tickets.</p>
-              <h3 className="font-sans font-bold">Particulares y seguros</h3>
-              <p>Ninguna de las páginas que leímos publica el precio de la consulta. Preguntalo antes de agendar.</p>
-            </Box>
-            <Box title="Qué es esta lista" tone="wash">
-              <p>No es una recomendación. Está en orden alfabético y nadie paga por figurar.</p>
-              <p>
-                No están todos. Faltan ASSE y varias mutualistas, que no publican sus médicos o no nos dejan leerlos. Que alguien no figure
-                no dice nada sobre su habilitación.
-              </p>
-              <p>
-                Leímos las páginas el <Day day={DIRECTORY.checkedOn} long /> y el <Outside href={REGISTER.url}>registro del MSP</Outside>{' '}
-                con datos al <Day day={DIRECTORY.registerOn} long />.
-              </p>
-              <p>
-                <Link href="/contacto?sobre=/psiquiatras" className="inline-flex min-h-11 items-center link">
-                  Pedir que te agreguemos o te quitemos
-                </Link>
-              </p>
-            </Box>
+            <div id="costos" className="scroll-mt-4">
+              <Box title="Cuánto cuesta">
+                <h3 className="font-sans font-bold">Mutualistas</h3>
+                <p>Lo máximo que pueden cobrar por una consulta con especialista en el consultorio, sin IVA ni timbres:</p>
+                <dl className="font-sans text-small">
+                  {priced.map((place) => (
+                    <div key={place.name} className="flex justify-between gap-4 border-t border-hair py-2">
+                      <dt>{place.name}</dt>
+                      <dd className="font-bold whitespace-nowrap">$ {decimal(place.ceiling!)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="font-sans text-small">
+                  <Outside href={CEILINGS.url}>{CEILINGS.name}</Outside>, leído el <Day day={PRICES_CHECKED_ON} long />. La planilla no
+                  nombra a la psiquiatría: usamos «otras especialidades». Con FONASA o un convenio podés pagar menos.
+                </p>
+                <h3 className="font-sans font-bold">ASSE</h3>
+                <p>
+                  No se pagan órdenes ni tickets. <Outside href="https://www.gub.uy/tramites/afiliacion-asse">ASSE, afiliación</Outside>
+                </p>
+                <h3 className="font-sans font-bold">Particulares y seguros</h3>
+                <p>Ninguna de las páginas que leímos publica el precio de la consulta. Preguntalo antes de agendar.</p>
+              </Box>
+            </div>
+            <div id="que-es" className="scroll-mt-4">
+              <Box title="Qué es esta lista" tone="wash">
+                <p>No es una recomendación. Está en orden alfabético y nadie paga por figurar.</p>
+                <p>
+                  No están todos. Faltan ASSE y varias mutualistas, que no publican sus médicos o no nos dejan leerlos. Que alguien no
+                  figure no dice nada sobre su habilitación.
+                </p>
+                <p>
+                  Cada ficha dice qué día leímos cada página. El <Outside href={REGISTER.url}>registro del MSP</Outside> tiene datos al{' '}
+                  <Day day={DIRECTORY.registerOn} long />.
+                </p>
+                <p>
+                  <Link href="/contacto?sobre=/psiquiatras" className="inline-flex min-h-11 items-center link">
+                    Pedir que te agreguemos o te quitemos
+                  </Link>
+                </p>
+              </Box>
+            </div>
           </div>
         }
       >
@@ -136,7 +162,7 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
               Buscar
             </Button>
           </form>
-          <Filter title="Dónde atiende" name="donde" filters={filters} options={Object.entries(KINDS) as [Kind, string][]} />
+          <Filter title="Dónde trabaja" name="donde" filters={filters} options={Object.entries(KINDS) as [Kind, string][]} />
           <Filter title="A quién atiende" name="edad" filters={filters} options={Object.entries(CARES) as [Care, string][]} />
           <Filter title="Departamento" name="depto" filters={filters} options={DEPARTMENTS.map((name) => [name, name])} />
         </section>
@@ -154,13 +180,7 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
                     </Link>
                   </h3>
                   <p>{worksAt(person)}</p>
-                  <p className="font-sans text-small text-muted">
-                    {departmentsOf(person).join(', ') || 'Lugar sin publicar'}.{' '}
-                    {caresOf(person)
-                      .map((care) => CARES[care])
-                      .join(' y ')}
-                    .
-                  </p>
+                  <p className="font-sans text-small text-muted">{detailOf(person)}</p>
                 </li>
               ))}
             </ul>

@@ -9,6 +9,8 @@ export interface Institution {
   kind: Kind;
   /** The page where it lists its doctors. */
   source: Source;
+  /** Day a person read or saved that page. Without it, the job reads it: `DIRECTORY.checkedOn`. */
+  readOn?: string;
   /** What to know about that page. */
   caveat?: string;
   /**
@@ -36,6 +38,7 @@ export const INSTITUTIONS = {
     name: 'MP',
     kind: 'seguro',
     source: { name: 'MP, médicos', url: 'https://www.mp.com.uy/medicos/' },
+    readOn: '2026-12-24',
   },
   summum: {
     name: 'SUMMUM',
@@ -89,6 +92,7 @@ export const INSTITUTIONS = {
       name: 'Clínica de Psiquiatría, integrantes (copia del 9 de mayo de 2026)',
       url: 'https://web.archive.org/web/20260509223317/http://www.psiquiatria.fmed.edu.uy/content/integrantes-0',
     },
+    readOn: '2026-12-24',
     caveat: 'Es un cargo docente. La página original no tiene fecha y no dice en qué hospital atiende cada docente.',
   },
 } as const satisfies Record<string, Institution>;

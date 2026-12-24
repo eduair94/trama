@@ -1,4 +1,4 @@
-import type { Place } from '@/lib/psychiatrists';
+import type { Care, Place } from '@/lib/psychiatrists';
 import type { Source } from '@/lib/processes';
 
 /**
@@ -10,8 +10,11 @@ export interface PrivatePractice {
   slug: string;
   /** As the page writes it; the job looks for it in the register. */
   name: { given: string; family: string };
+  /** Who they see, when that page says it. */
+  care: Care[];
   /** Clinic, when it is not an office of their own. */
   clinic?: string;
+  /** Offices for patients. Where the person lives is not one: empty when they only work online. */
   places: Place[];
   online?: boolean;
   home?: boolean;
@@ -46,6 +49,7 @@ export const PRIVATE_PRACTICE: PrivatePractice[] = [
   {
     slug: 'alvaro-trindade',
     name: { given: 'Álvaro', family: 'Trindade' },
+    care: ['adultos', 'adolescentes'],
     places: [
       { name: 'Pocitos', department: 'Montevideo' },
       { name: 'Centro', department: 'Montevideo' },
@@ -62,6 +66,7 @@ export const PRIVATE_PRACTICE: PrivatePractice[] = [
   {
     slug: 'vanessa-chappe',
     name: { given: 'Vanessa', family: 'Chappe' },
+    care: ['adultos'],
     places: [
       { name: 'Consultorio o domicilio', department: 'Maldonado' },
       { name: 'Consultorio o domicilio', department: 'Montevideo' },
@@ -77,15 +82,17 @@ export const PRIVATE_PRACTICE: PrivatePractice[] = [
   {
     slug: 'katherin-bone',
     name: { given: 'Katherin', family: 'Boné' },
-    places: [{ name: 'Carmelo', department: 'Colonia' }],
+    care: ['adultos'],
+    places: [],
     online: true,
-    about: ['Psiquiatra de personas adultas y perita forense.', 'Vive en Colonia y atiende en línea a todo el país.'],
+    about: ['Psiquiatra de personas adultas y perita forense.', 'Atiende en línea a todo el país.'],
     checkedOn: READ,
     source: { name: 'psiquiatria.com, su perfil', url: 'https://psiquiatria.com/directorio/katherin-bone/psiquiatra/carmelo/uruguay' },
   },
   {
     slug: 'natalia-aurrecochea-duval',
     name: { given: 'Natalia', family: 'Aurrecochea Duval' },
+    care: [],
     places: [{ name: 'Consultorio', address: 'Bulevar Artigas 1925', department: 'Montevideo' }],
     about: ['Formación en neurología y neuropsiquiatría, y en trauma complejo.', 'Horario a convenir.'],
     checkedOn: READ,
@@ -97,12 +104,12 @@ export const PRIVATE_PRACTICE: PrivatePractice[] = [
   {
     slug: 'paula-zuccato',
     name: { given: 'Paula', family: 'Zuccato' },
+    care: ['ninos'],
     places: [{ name: 'Montevideo', department: 'Montevideo' }],
-    online: true,
     about: [
       'Médica de la Universidad de Buenos Aires, especialista en psiquiatría de niñez, adolescencia y juventud.',
       'Máster en neuropsiquiatría de adolescentes y jóvenes, Universidad Autónoma de Barcelona.',
-      'Vive por temporadas en Uruguay, Argentina y España.',
+      'Trabaja por temporadas en Uruguay, Argentina y España.',
     ],
     checkedOn: READ,
     source: {
@@ -113,42 +120,49 @@ export const PRIVATE_PRACTICE: PrivatePractice[] = [
   {
     slug: 'alexander-lyford-pike',
     name: { given: 'Alexander', family: 'Lyford-Pike' },
+    care: [],
     ...IPM,
     about: ['Fundador y director general de IPM.', 'Certificado en estimulación magnética transcraneal.'],
   },
   {
     slug: 'erika-olave',
     name: { given: 'Erika', family: 'Olave' },
+    care: ['adultos'],
     ...IPM,
     about: ['Atiende a personas adultas.', 'Fue docente grado 2 de la Facultad de Medicina (Udelar).'],
   },
   {
     slug: 'andrea-constanst',
     name: { given: 'Andrea', family: 'Constanst' },
+    care: ['ninos'],
     ...IPM,
     about: ['Dirige el Departamento de Niños y Adolescentes de IPM.', 'Psicoterapeuta cognitivo comportamental.'],
   },
   {
     slug: 'johann-schoepf-barchi',
     name: { given: 'Johann', family: 'Schoepf' },
+    care: ['ninos'],
     ...IPM,
     about: ['Atiende a niños, niñas y adolescentes.'],
   },
   {
     slug: 'gabriela-morales',
     name: { given: 'Gabriela', family: 'Morales' },
+    care: ['ninos'],
     ...PSICOSALUD,
     about: ['Psiquiatra pediátrica (Udelar), con posgrado en psicotraumatología.', 'Terapeuta EMDR. Diplomada en psicofarmacología.'],
   },
   {
     slug: 'juan-insfran',
     name: { given: 'Juan', family: 'Insfran' },
+    care: [],
     ...PSICOSALUD,
     about: ['Tratamientos farmacológicos e interdisciplinarios.'],
   },
   {
     slug: 'enrique-pera',
     name: { given: 'Enrique', family: 'Pera' },
+    care: [],
     clinic: 'Clínica InterCrea',
     places: [{ name: 'Clínica InterCrea', department: 'Montevideo' }],
     phone: '091 218 946',

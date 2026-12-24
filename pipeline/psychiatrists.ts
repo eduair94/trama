@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { INSTITUTIONS, type InstitutionKey } from '@/content/institutions';
@@ -6,7 +5,7 @@ import { PRIVATE_PRACTICE } from '@/content/private-practice';
 import { REMOVED } from '@/content/removed-psychiatrists';
 import { TEACHERS } from '@/content/teaching';
 import { today } from '@/lib/dates';
-import type { Care, Listed, Place, Practice } from '@/lib/psychiatrists';
+import { fingerprint, type Care, type Listed, type Place, type Practice } from '@/lib/psychiatrists';
 import { plain, slugify } from '@/lib/text';
 import { fetchText, mapLimit } from './http';
 
@@ -19,7 +18,7 @@ import { fetchText, mapLimit } from './http';
  * Its identity numbers are used here to count people and are never written down.
  */
 const FILE = 'content/psychiatrists.json';
-/** MP asks programs to prove they are a browser, so a person saves its pages: https://www.mp.com.uy/medicos/ */
+/** MP asks programs to prove they are a browser, so a person saves its pages (and updates `readOn` in INSTITUTIONS). */
 const MP_COPIES = 'data/mp';
 
 export interface Name {
@@ -29,7 +28,7 @@ export interface Name {
   unsplit?: string;
 }
 export interface Row extends Name {
-  care: Care;
+  care?: Care;
   place?: Place;
   role?: string;
 }
@@ -65,7 +64,15 @@ export const withComma = (text: string): Name => {
   return { given, family };
 };
 
-const careOf = (specialty: string): Care => (/infantil|pedi[aá]tric|adolesc|niñ/i.test(specialty) ? 'ninos' : 'adultos');
+const careOf = (specialty: string): Care =>
+  /infantil|pedi[aá]tric|niñ/i.test(specialty) ? 'ninos' : /adolesc/i.test(specialty) ? 'adolescentes' : 'adultos';
+const NOTES: [RegExp, string][] = [
+  [/repetici[oó]n/i, 'Sólo para repetir medicación'],
+  [/orientativa/i, 'Consulta médica orientativa'],
+  [/adiccion/i, 'Consulta de adicciones'],
+];
+/** What the name of the specialty limits the visit to. */
+const noteOf = (specialty: string) => NOTES.find(([pattern]) => pattern.test(specialty))?.[1];
 
 /**
  * Where each clinic is, read on the page of its institution or from its address there. Names mislead: "Policlínico
@@ -185,7 +192,10 @@ export function parseEvangelico(html: string): Row[] {
     .map(({ name, specialty, site, days }) => ({
       ...givenFirst(name),
       care: careOf(specialty),
-      place: placeOf(site, { hours: days.flatMap((hours, day) => (/\d/.test(hours) ? hoursOf(`${DAYS[day]} ${hours}`) : [])) }),
+      place: placeOf(site, {
+        note: noteOf(specialty),
+        hours: days.flatMap((hours, day) => (/\d/.test(hours) ? hoursOf(`${DAYS[day]} ${hours}`) : [])),
+      }),
     }));
 }
 
@@ -195,7 +205,11 @@ export function parseCasmu(html: string): Row[] {
     .toArray()
     .map((line) => [1, 2, 3, 4].map((column) => tidy($(line).find(`.column-${column}`).text())))
     .filter(([specialty]) => /^siquiatr/i.test(specialty!))
-    .map(([specialty, name, site, address]) => ({ ...givenFirst(name!), care: careOf(specialty!), place: placeOf(site!, { address }) }));
+    .map(([specialty, name, site, address]) => ({
+      ...givenFirst(name!),
+      care: careOf(specialty!),
+      place: placeOf(site!, { note: noteOf(specialty!), address }),
+    }));
 }
 
 interface MpDoctor {
@@ -285,9 +299,12 @@ const oneLetterApart = (a: string, b: string) => {
 
 export type Match =
   { person: Registered; name: Name } | { problem: 'sin apellido o nombre' | 'no está en el registro' | 'más de una persona' };
+/** Given names that a page and the register spell differently, checked one by one: page, register. */
+const SPELLINGS: Record<string, string> = { ivana: 'ivanna', vanesa: 'vanessa', mirelle: 'mireille' };
 /**
  * Finds one person, or none: a page about the wrong doctor is worse than no page. Every word has to be in the
- * register, and one surname on its own has to be the first one.
+ * register, initials included; only a surname may be a letter apart, since "Mario" and "Daniel" are not María and
+ * Daniela. A surname on its own has to be the first one.
  */
 export function matchName(name: Name, register: Registered[]): Match {
   if (!name.unsplit) return matchSplit(name, register);
@@ -304,19 +321,33 @@ export function matchName(name: Name, register: Registered[]): Match {
     tries[0] ?? { problem: 'sin apellido o nombre' }
   );
 }
+const initials = (text: string) =>
+  plain(text)
+    .match(/(?<![a-z])[a-z](?![a-z])/g)
+    ?.filter((letter) => letter !== 'y') ?? [];
 function matchSplit(name: Name, register: Registered[]): Match {
   const [given, family] = [words(name.given), words(name.family)];
   if (!given.length || !family.length) return { problem: 'sin apellido o nombre' };
+  const firstNames = new Set(register.map((person) => words(person.name)[0]));
   const search = (same: (a: string, b: string) => boolean) =>
     register.filter((person) => {
       const official = words(person.name);
-      const at = (word: string) => official.findIndex((other) => same(word, other));
-      const places = [...given, ...family].map(at);
+      const places = [
+        ...given.map((word) => official.findIndex((other) => other === word || other === SPELLINGS[word])),
+        ...family.map((word) => official.findIndex((other) => same(word, other))),
+      ];
       if (places.includes(-1) || new Set(places).size < places.length) return false;
-      const surname = at(family[0]!);
-      if (given.some((word) => at(word) > surname)) return false;
-      // With four words or more, the last one is a second surname: alone, it is probably somebody else.
-      return official.length < 4 || surname < official.length - 1 || places.includes(official.length - 2);
+      const surname = places[given.length]!;
+      if (places.slice(0, given.length).some((place) => place > surname)) return false;
+      const free = official.map((word, place) => ({ word, place })).filter(({ place }) => !places.includes(place));
+      const fits = (letter: string, before: boolean) =>
+        free.some(({ word, place }) => word.startsWith(letter) && place < surname === before);
+      if (!initials(name.given).every((letter) => fits(letter, true)) || !initials(name.family).every((letter) => fits(letter, false)))
+        return false;
+      const last = official.length - 1;
+      if (surname < last || places.includes(last - 1)) return true;
+      // The last word alone is a second surname, so probably somebody else, unless what comes before is a second name.
+      return official.length === 3 && firstNames.has(official[1]);
     });
   const exact = search((a, b) => a === b);
   const people = exact.length ? exact : search(oneLetterApart);
@@ -346,7 +377,6 @@ interface Finding {
   institution?: InstitutionKey;
   row: Row;
 }
-export const fingerprint = (register: string) => createHash('sha256').update(plain(register)).digest('hex').slice(0, 24);
 
 interface Entry {
   person: Registered;
@@ -377,10 +407,10 @@ export function assemble(findings: Finding[], register: Registered[], before: Li
       ...(row.role && { role: row.role }),
     };
     entry.practices.set(institution, practice);
-    if (!practice.care.includes(row.care)) practice.care.push(row.care);
+    if (row.care && !practice.care.includes(row.care)) practice.care.push(row.care);
     if (!row.place) continue;
     const { hours = [], ...rest } = row.place;
-    const known = practice.places.find((place) => place.name === rest.name);
+    const known = practice.places.find((place) => place.name === rest.name && place.note === rest.note);
     if (known) known.hours = [...new Set([...(known.hours ?? []), ...hours])];
     else practice.places.push({ ...rest, hours });
   }
@@ -407,6 +437,7 @@ export function assemble(findings: Finding[], register: Registered[], before: Li
       for (const place of practice.places) {
         if (!place.hours?.length) delete place.hours;
         if (!place.address) delete place.address;
+        if (!place.note) delete place.note;
       }
     return { slug, name, register: person.name, titles: person.titles.toSorted(), practices: [...practices.values()] };
   });
@@ -486,9 +517,7 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
     Object.entries(TEACHERS).flatMap(([role, names]) =>
       names.map((name) => ({
         ...givenFirst(name),
-        care: 'adultos' as const,
         role,
-        place: { name: 'Facultad de Medicina', department: 'Montevideo' },
       })),
     ),
 };
@@ -506,7 +535,7 @@ export async function psychiatrists() {
       return rows.map((row): Finding => ({ institution, row }));
     }),
   ]);
-  const own = PRIVATE_PRACTICE.map(({ name }): Finding => ({ row: { ...name, care: 'adultos' } }));
+  const own = PRIVATE_PRACTICE.map(({ name }): Finding => ({ row: name }));
   const { people, problems } = assemble([...lists.flat(), ...own], register, before.people);
   writeFileSync(FILE, `${JSON.stringify({ registerOn: on, checkedOn: today(), people }, null, 2)}\n`);
   const now = new Set(people.map((person) => person.slug));

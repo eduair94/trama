@@ -141,7 +141,7 @@ export default function Help() {
             <Link href="/psiquiatras" className="link">
               Lista de psiquiatras
             </Link>
-            : dónde atienden, en qué horarios y cuánto cuesta cuando se publica.
+            : dónde trabajan, en qué horarios y cuánto cuesta cuando se publica.
           </p>
           <div className="mt-6 border-3 border-line bg-wash p-5">
             <Body step={YOUTH_CENTRES} />

@@ -1,12 +1,17 @@
+import { createHash } from 'node:crypto';
 import people from '@/content/psychiatrists.json';
 import { INSTITUTIONS, type InstitutionKey } from '@/content/institutions';
 import { PRIVATE_PRACTICE, type PrivatePractice } from '@/content/private-practice';
+import { REMOVED } from '@/content/removed-psychiatrists';
 import type { Source } from './processes';
 import { plain } from './text';
 
-/** Who a psychiatrist sees. The register has two titles: psychiatry, and child psychiatry under several names. */
-export type Care = 'adultos' | 'ninos';
-export const CARES: Record<Care, string> = { adultos: 'Personas adultas', ninos: 'Niñez y adolescencia' };
+/**
+ * Who a psychiatrist sees, as the page of each place says. The register only tells psychiatry (`adultos`) from child
+ * psychiatry (`ninos`), which includes adolescents; `adolescentes` is for whoever sees them and no younger children.
+ */
+export type Care = 'adultos' | 'ninos' | 'adolescentes';
+export const CARES: Record<Care, string> = { adultos: 'Personas adultas', ninos: 'Niñez y adolescencia', adolescentes: 'Adolescentes' };
 
 export type Kind = 'particular' | 'mutualista' | 'seguro' | 'publica';
 export const KINDS: Record<Kind, string> = {
@@ -20,6 +25,8 @@ export interface Place {
   name: string;
   address?: string;
   department: string;
+  /** What the visit is limited to: "Sólo para repetir medicación". */
+  note?: string;
   /** "Lunes 09:00 a 11:40", as the institution writes them. */
   hours?: string[];
 }
@@ -28,7 +35,7 @@ export interface Practice {
   institution: InstitutionKey;
   care: Care[];
   places: Place[];
-  /** Post held, for the university. */
+  /** Post held, for the university: a teaching post says nothing about patients, so `care` and `places` are empty. */
   role?: string;
 }
 /** An entry of `content/psychiatrists.json`, written by the `psychiatrists` job. */
@@ -44,7 +51,7 @@ export interface Psychiatrist extends Listed {
   own: PrivatePractice[];
 }
 interface Directory {
-  /** Day the register was closed, and day the pages of the institutions were read. */
+  /** Day the register was closed, and day the job read the pages (`readOn` of an institution, when a person did). */
   registerOn: string;
   checkedOn: string;
   people: Listed[];
@@ -55,19 +62,32 @@ export const REGISTER: Source = {
   name: 'MSP, registro de títulos (Infotítulos)',
   url: 'https://www.gub.uy/ministerio-salud-publica/datos-y-estadisticas/microdatos/infotitulos-base-datos',
 };
-export const PSYCHIATRISTS: Psychiatrist[] = DIRECTORY.people.map((person) => ({
+export const fingerprint = (register: string) => createHash('sha256').update(plain(register)).digest('hex').slice(0, 24);
+/** Whoever asked to leave is out of every page as soon as this is deployed, with no need to run the job. */
+export const withoutRemoved = (listed: Listed[], removed = REMOVED) =>
+  listed.filter((person) => !removed.includes(fingerprint(person.register)));
+export const PSYCHIATRISTS: Psychiatrist[] = withoutRemoved(DIRECTORY.people).map((person) => ({
   ...person,
   own: PRIVATE_PRACTICE.filter((practice) => practice.slug === person.slug),
 }));
+/** Nothing we read says where they see patients. */
+export const onlyTeaches = (person: Psychiatrist) => !person.own.length && person.practices.every((practice) => practice.role);
 
 export const kindsOf = (person: Psychiatrist) => {
   const found = new Set<Kind>(person.practices.map((practice) => INSTITUTIONS[practice.institution].kind));
   if (person.own.length) found.add('particular');
   return (Object.keys(KINDS) as Kind[]).filter((kind) => found.has(kind));
 };
+/** Only what the pages say; empty when none does. */
 export const caresOf = (person: Psychiatrist) => {
-  const found = new Set([...person.titles, ...person.practices.flatMap((practice) => practice.care)]);
+  const found = new Set([...person.practices, ...person.own].flatMap((place) => place.care));
   return (Object.keys(CARES) as Care[]).filter((care) => found.has(care));
+};
+/** When a practice does not say who it sees, the title is the best clue for a search. */
+const sees = (person: Psychiatrist, care: Care) => {
+  if (onlyTeaches(person)) return false;
+  const found = caresOf(person).length ? caresOf(person) : person.titles;
+  return found.includes(care) || (care === 'adolescentes' && found.includes('ninos'));
 };
 const byName = (a: string, b: string) => a.localeCompare(b, 'es');
 export const departmentsOf = (person: Psychiatrist) =>
@@ -76,7 +96,6 @@ export const departmentsOf = (person: Psychiatrist) =>
       [...person.practices.flatMap((practice) => practice.places), ...person.own.flatMap((own) => own.places)].map((p) => p.department),
     ),
   ].sort(byName);
-export const isOnline = (person: Psychiatrist) => person.own.some((own) => own.online);
 export const DEPARTMENTS = [...new Set(PSYCHIATRISTS.flatMap(departmentsOf))].sort(byName);
 
 export interface Filters {
@@ -103,12 +122,12 @@ export const addressOf = (filters: Filters) => {
 export function findPsychiatrists({ donde, depto, edad, q }: Filters, from = PSYCHIATRISTS) {
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
-    .filter(Boolean);
+    .filter((word) => word && !/^dra?$/.test(word));
   return from.filter(
     (person) =>
       (!donde || kindsOf(person).includes(donde)) &&
       (!depto || departmentsOf(person).includes(depto)) &&
-      (!edad || caresOf(person).includes(edad)) &&
+      (!edad || sees(person, edad)) &&
       words.every((word) => plain(`${person.name} ${person.register}`).includes(word)),
   );
 }

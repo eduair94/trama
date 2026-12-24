@@ -56,7 +56,7 @@ export default function Method() {
           <h2>Lo que no publicamos</h2>
           <p>
             No cubrimos casos de personas particulares ni nombramos a pacientes, familiares, víctimas o acusados. No recomendamos
-            tratamientos, medicamentos ni profesionales: la lista de psiquiatras sólo dice dónde atienden. No hay comentarios abiertos,
+            tratamientos, medicamentos ni profesionales: la lista de psiquiatras sólo dice dónde trabajan. No hay comentarios abiertos,
             tests ni un chat de apoyo.
           </p>
           <h2>Seguimiento de compromisos</h2>
@@ -67,9 +67,9 @@ export default function Method() {
           <h2>Lista de psiquiatras</h2>
           <p>
             Una persona figura en la <Link href="/psiquiatras">lista</Link> cuando se cumplen dos cosas: una institución o su propia página
-            dice dónde atiende hoy, y su título está en el registro del Ministerio de Salud Pública. Un programa junta los datos y, si el
-            nombre puede ser de dos personas, no publica a ninguna. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien
-            no quiera estar puede pedirlo desde <Link href="/contacto">Contacto</Link>.
+            dice dónde atiende o enseña, y su título está en el registro del Ministerio de Salud Pública. Un programa junta los datos y, si
+            el nombre puede ser de dos personas, no publica a ninguna. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar.
+            Quien no quiera estar puede pedirlo desde <Link href="/contacto">Contacto</Link>.
           </p>
           <h2>Errores</h2>
           <p>

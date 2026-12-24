@@ -9,12 +9,15 @@ import {
   caresOf,
   departmentsOf,
   DIRECTORY,
+  onlyTeaches,
   PSYCHIATRISTS,
   REGISTER,
+  type Care,
   type Place,
   type Practice,
   type Psychiatrist,
 } from '@/lib/psychiatrists';
+import type { Source } from '@/lib/processes';
 import { absolute } from '@/lib/site';
 import { decimal, thousands } from '@/lib/text';
 
@@ -25,12 +28,17 @@ const find = async (params: Props['params']) => {
   const { slug } = await params;
   return PSYCHIATRISTS.find((person) => person.slug === slug);
 };
-const SPECIALTY = { adultos: 'Psiquiatría', ninos: 'Psiquiatría pediátrica' } as const;
+const SPECIALTY: Record<Care, string> = {
+  adultos: 'Psiquiatría',
+  ninos: 'Psiquiatría pediátrica',
+  adolescentes: 'Psiquiatría de adolescentes',
+};
+const listOf = (cares: Care[]) => cares.map((care) => CARES[care].toLowerCase()).join(' y ');
 const summaryOf = (person: Psychiatrist) => {
+  if (onlyTeaches(person)) return 'Psiquiatra. Enseña en la universidad; no sabemos dónde atiende.';
   const places = departmentsOf(person).join(', ');
-  return `Psiquiatra. Atiende: ${caresOf(person)
-    .map((care) => CARES[care].toLowerCase())
-    .join(' y ')}.${places && ` ${places}.`}`;
+  const cares = listOf(caresOf(person));
+  return ['Psiquiatra.', cares && `Atiende: ${cares}.`, places && `${places}.`].filter(Boolean).join(' ');
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -47,9 +55,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const Places = ({ places }: { places: Place[] }) => (
   <ul className="mt-2 space-y-3">
     {places.map((place) => (
-      <li key={place.name + place.department}>
+      <li key={place.name + place.department + place.note}>
         <strong className="font-sans">{place.name}</strong>
         {place.name !== place.department && `, ${place.department}`}
+        {place.note && <span className="block font-bold">{place.note}</span>}
         {place.address && <span className="block">{place.address}</span>}
         {place.hours && (
           <ul className="font-sans text-small">
@@ -63,12 +72,22 @@ const Places = ({ places }: { places: Place[] }) => (
   </ul>
 );
 
+/** Where it comes from and the day it was read: pages change and some are read by hand. */
+const ReadOn = ({ source, day }: { source: Source; day: string }) => (
+  <div className="mt-2">
+    <Sources sources={[source]} />
+    <p className="font-sans text-small text-muted">
+      Leída el <Day day={day} long />.
+    </p>
+  </div>
+);
+
 const AtInstitution = ({ practice }: { practice: Practice }) => {
   const place = institution(practice.institution);
   return (
     <li className="border-t border-hair pt-4">
       <h3 className="text-h3">{place.name}</h3>
-      {practice.role ? <p>{practice.role}.</p> : <p>Atiende: {practice.care.map((care) => CARES[care].toLowerCase()).join(' y ')}.</p>}
+      {practice.role ? <p>{practice.role}.</p> : <p>Atiende: {listOf(practice.care)}.</p>}
       {!practice.role && practice.places.length > 0 && <Places places={practice.places} />}
       {place.ceiling && (
         <p className="mt-2">
@@ -78,7 +97,7 @@ const AtInstitution = ({ practice }: { practice: Practice }) => {
       )}
       {place.kind === 'seguro' && <p className="mt-2">Lo que se paga depende de tu plan. La página no publica precios.</p>}
       {place.caveat && <p className="mt-2 text-muted">{place.caveat}</p>}
-      <Sources sources={[place.source]} className="mt-2" />
+      <ReadOn source={place.source} day={place.readOn ?? DIRECTORY.checkedOn} />
     </li>
   );
 };
@@ -86,9 +105,13 @@ const AtInstitution = ({ practice }: { practice: Practice }) => {
 const Private = ({ practice }: { practice: PrivatePractice }) => (
   <li className="border-t border-hair pt-4">
     <h3 className="text-h3">{practice.clinic ?? 'Consulta particular'}</h3>
-    <Places places={practice.places} />
+    {practice.care.length > 0 && <p>Atiende: {listOf(practice.care)}.</p>}
+    {practice.places.length > 0 && <Places places={practice.places} />}
     {(practice.online || practice.home) && (
-      <p className="mt-2">También atiende {[practice.online && 'en línea', practice.home && 'a domicilio'].filter(Boolean).join(' y ')}.</p>
+      <p className="mt-2">
+        {practice.places.length > 0 ? 'También atiende' : 'Atiende'}{' '}
+        {[practice.online && 'en línea', practice.home && 'a domicilio'].filter(Boolean).join(' y ')}.
+      </p>
     )}
     <p className="mt-2">
       {practice.price ? `Precio: $ ${thousands(practice.price.amount)}. ${practice.price.detail}` : 'No publica el precio de la consulta.'}
@@ -104,7 +127,7 @@ const Private = ({ practice }: { practice: PrivatePractice }) => (
         <Outside href={practice.site}>Sitio propio</Outside>
       </p>
     )}
-    <Sources sources={[practice.source]} className="mt-2" />
+    <ReadOn source={practice.source} day={practice.checkedOn} />
   </li>
 );
 
@@ -211,13 +234,13 @@ export default async function PsychiatristPage({ params }: Props) {
             Título
           </h2>
           <p className="mt-2">
-            {person.titles.map((title) => SPECIALTY[title]).join(' y ')}, habilitado. Figura en el registro como{' '}
+            Título habilitado de {person.titles.map((title) => SPECIALTY[title]).join(' y ')}. Figura en el registro como{' '}
             <strong>{person.register}</strong>.
           </p>
           <Sources sources={[REGISTER]} className="mt-2" />
           <p className="mt-6 border-t border-hair pt-4 font-sans text-small text-muted">
-            Leímos las páginas el <Day day={DIRECTORY.checkedOn} long />. El registro del MSP tiene datos al{' '}
-            <Day day={DIRECTORY.registerOn} long />. Unimos cada página con el registro por nombre y apellido: si ves un error, avisanos.
+            El registro del MSP tiene datos al <Day day={DIRECTORY.registerOn} long />. Unimos cada página con el registro por nombre y
+            apellido: si ves un error, avisanos.
           </p>
         </section>
       </Columns>
