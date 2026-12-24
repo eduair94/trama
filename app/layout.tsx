@@ -26,10 +26,19 @@ export const viewport: Viewport = {
   ],
 };
 
+/**
+ * Cloudflare replaces mail addresses with a code that only its own script can read, and the content policy
+ * rightly blocks that script. Between these marks it leaves the page as written.
+ */
+const AsWritten = ({ mark }: { mark: 'email_off' | '/email_off' }) => (
+  <span hidden dangerouslySetInnerHTML={{ __html: `<!--${mark}-->` }} />
+);
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-UY" className={`${rambla.variable} ${faustina.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        <AsWritten mark="email_off" />
         <a
           href="#contenido"
           className="absolute left-2 z-10 -translate-y-full bg-yellow px-4 py-3 font-sans font-bold text-night focus:top-2 focus:translate-y-0"
@@ -41,6 +50,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <Footer />
+        <AsWritten mark="/email_off" />
       </body>
     </html>
   );
