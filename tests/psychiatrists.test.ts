@@ -256,8 +256,9 @@ describe('what the weekly run watches', () => {
   });
   test('a private practice page that no longer names the person or the phone', () => {
     const practice = { name: { given: 'Ana', family: 'Prueba' }, phone: '099 123 456' };
-    expect(missingFrom('<p>Dra. Ana PRUEBA</p><a href="https://wa.me/59899123456">Escribinos</a>', practice)).toEqual([]);
-    expect(missingFrom('<p>Equipo</p>', practice)).toEqual(['el apellido', 'el teléfono']);
+    expect(missingFrom('<p>Dra. Ana PRUEBA, psiquiatra</p><a href="https://wa.me/59899123456">Escribinos</a>', practice)).toEqual([]);
+    expect(missingFrom('<p>Equipo de psiquiatría</p>', practice)).toEqual(['el apellido', 'el teléfono']);
+    expect(() => missingFrom('<title>One moment, please...</title>', practice)).toThrow('One moment');
   });
 });
 

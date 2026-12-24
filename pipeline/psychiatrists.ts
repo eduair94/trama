@@ -40,6 +40,9 @@ export interface Registered {
   titles: Care[];
 }
 
+/** Could not read it today; next week may be fine. Any other failure means that something changed. */
+class NotNow extends Error {}
+
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 const TITLE = /^(?:(?:prof|adj|agd[ao]|dr|dra)\s*\.?\s+)+/i;
 const untitled = (text: string) => tidy(text.replace(/\(.*?\)|\*/g, ' ')).replace(TITLE, '');
@@ -529,8 +532,6 @@ const filled = (institution: InstitutionKey, rows: Row[], list: string) => {
   return rows;
 };
 const read = (key: InstitutionKey) => fetchText(INSTITUTIONS[key].source.url);
-/** Could not read it today; next week may be fine. Any other failure means that something changed. */
-class NotNow extends Error {}
 const isPassing = (error: Error) =>
   error instanceof NotNow || error.name === 'TimeoutError' || /^(HTTP (403|408|429|5\d\d)|fetch failed)/.test(error.message);
 /** Day the copies of MP were saved. */
@@ -625,9 +626,12 @@ export function nextPrices(url: string) {
   return url.replace(/(enero|julio)-\d{4}$/, month === 'enero' ? `julio-${year}` : `enero-${Number(year) + 1}`);
 }
 
-/** What a private practice page must still say for its entry to stand: the surname and the phone. */
+/** What a private practice page must still say for its entry to stand: the surname and the phone. Some sites answer
+ * programs with a waiting page instead, which never speaks of psychiatry: that is not reading it. */
 export function missingFrom(html: string, practice: { name: Name; phone?: string }) {
-  const text = load(html).text();
+  const $ = load(html);
+  const text = $.text();
+  if (!/psiquiatr/.test(plain(text))) throw new NotNow(`devolvió otra cosa: "${tidy($('title').text()).slice(0, 60)}"`);
   const digits = (value: string) => value.replace(/\D/g, '').replace(/^0/, '');
   const surname = words(practice.name.family).every((word) => plain(text).includes(word));
   const phone = !practice.phone || digits(html).includes(digits(practice.phone));
