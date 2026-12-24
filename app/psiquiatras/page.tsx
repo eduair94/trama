@@ -134,8 +134,8 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
                   figure no dice nada sobre su habilitación.
                 </p>
                 <p>
-                  Cada ficha dice qué día leímos cada página. El <Outside href={REGISTER.url}>registro del MSP</Outside> tiene datos al{' '}
-                  <Day day={DIRECTORY.registerOn} long />.
+                  Leemos la mayoría de las páginas cada semana. Cada ficha dice qué día leímos cada una. El{' '}
+                  <Outside href={REGISTER.url}>registro del MSP</Outside> tiene datos al <Day day={DIRECTORY.registerOn} long />.
                 </p>
                 <p>
                   <Link href="/contacto?sobre=/psiquiatras" className="inline-flex min-h-11 items-center link">

@@ -1,6 +1,22 @@
 {
   "registerOn": "2026-11-30",
-  "checkedOn": "2026-12-24",
+  "registered": 811,
+  "readOn": {
+    "britanico": "2026-12-24",
+    "cosem": "2026-12-24",
+    "evangelico": "2026-12-24",
+    "mp": "2026-12-24",
+    "summum": "2026-12-24",
+    "casmu": "2026-12-24",
+    "camec": "2026-12-24",
+    "camoc": "2026-12-24",
+    "comepa": "2026-12-24",
+    "udelar": "2026-12-24"
+  },
+  "doubtful": [
+    "191044b7fdc77b806e3d73fc",
+    "3f53c52e42bed02f7d353eba"
+  ],
   "people": [
     {
       "slug": "adolfo-lea-plaza",
@@ -582,6 +598,13 @@
       ],
       "practices": [
         {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        },
+        {
           "institution": "cosem",
           "care": [
             "adultos"
@@ -596,13 +619,6 @@
               ]
             }
           ]
-        },
-        {
-          "institution": "summum",
-          "care": [
-            "adultos"
-          ],
-          "places": []
         }
       ]
     },
@@ -1604,6 +1620,18 @@
           ]
         },
         {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "adultos"
@@ -1625,18 +1653,6 @@
                 "Martes 13:20 a 15:40",
                 "Sábado 09:00 a 11:00"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Setiembre",
-              "department": "Montevideo"
             }
           ]
         }
@@ -1924,6 +1940,18 @@
       ],
       "practices": [
         {
+          "institution": "mp",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Golf",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "ninos"
@@ -1936,18 +1964,6 @@
               "hours": [
                 "Jueves 15:00 a 18:00"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "ninos"
-          ],
-          "places": [
-            {
-              "name": "Golf",
-              "department": "Montevideo"
             }
           ]
         }
@@ -2129,6 +2145,22 @@
       ],
       "practices": [
         {
+          "institution": "mp",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Golf",
+              "department": "Montevideo"
+            },
+            {
+              "name": "Punta del Este",
+              "department": "Maldonado"
+            }
+          ]
+        },
+        {
           "institution": "evangelico",
           "care": [
             "ninos",
@@ -2158,22 +2190,6 @@
                 "Martes 10:00 a 12:00",
                 "Martes 12:00 a 14:00"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "ninos"
-          ],
-          "places": [
-            {
-              "name": "Golf",
-              "department": "Montevideo"
-            },
-            {
-              "name": "Punta del Este",
-              "department": "Maldonado"
             }
           ]
         },
@@ -2373,6 +2389,18 @@
       ],
       "practices": [
         {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "adultos"
@@ -2393,18 +2421,6 @@
               "hours": [
                 "Lunes 14:00 a 16:20"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Setiembre",
-              "department": "Montevideo"
             }
           ]
         }
@@ -2539,6 +2555,22 @@
       ],
       "practices": [
         {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta del Este",
+              "department": "Maldonado"
+            },
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "adultos"
@@ -2562,22 +2594,6 @@
                 "Miércoles 12:00 a 16:40",
                 "Viernes 12:00 a 16:40"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Punta del Este",
-              "department": "Maldonado"
-            },
-            {
-              "name": "Setiembre",
-              "department": "Montevideo"
             }
           ]
         }
@@ -2641,6 +2657,13 @@
       ],
       "practices": [
         {
+          "institution": "summum",
+          "care": [
+            "ninos"
+          ],
+          "places": []
+        },
+        {
           "institution": "cosem",
           "care": [
             "ninos"
@@ -2657,13 +2680,6 @@
               ]
             }
           ]
-        },
-        {
-          "institution": "summum",
-          "care": [
-            "ninos"
-          ],
-          "places": []
         }
       ]
     },
@@ -2758,22 +2774,6 @@
           ]
         },
         {
-          "institution": "cosem",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Punta Carretas",
-              "department": "Montevideo",
-              "address": "Ellauri 461",
-              "hours": [
-                "Sábado 08:00 a 09:00 y 09:40 a 11:40"
-              ]
-            }
-          ]
-        },
-        {
           "institution": "mp",
           "care": [
             "adultos"
@@ -2786,6 +2786,22 @@
             {
               "name": "Setiembre",
               "department": "Montevideo"
+            }
+          ]
+        },
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Sábado 08:00 a 09:00 y 09:40 a 11:40"
+              ]
             }
           ]
         }
@@ -2982,6 +2998,18 @@
       ],
       "practices": [
         {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "adultos"
@@ -3004,18 +3032,6 @@
                 "Martes 16:40 a 19:20",
                 "Viernes 17:00 a 19:40"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Setiembre",
-              "department": "Montevideo"
             }
           ]
         }
@@ -3528,6 +3544,18 @@
       ],
       "practices": [
         {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "adultos"
@@ -3550,18 +3578,6 @@
                 "Lunes 08:00 a 09:40",
                 "Martes 08:00 a 11:20"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Setiembre",
-              "department": "Montevideo"
             }
           ]
         }
@@ -4077,6 +4093,18 @@
       ],
       "practices": [
         {
+          "institution": "mp",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "ninos"
@@ -4105,18 +4133,6 @@
               "hours": [
                 "Martes 10:30 a 12:30"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "ninos"
-          ],
-          "places": [
-            {
-              "name": "Carrasco",
-              "department": "Montevideo"
             }
           ]
         }
@@ -4162,6 +4178,18 @@
           ]
         },
         {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            }
+          ]
+        },
+        {
           "institution": "cosem",
           "care": [
             "adultos"
@@ -4186,18 +4214,6 @@
               "hours": [
                 "Martes 08:00 a 12:40"
               ]
-            }
-          ]
-        },
-        {
-          "institution": "mp",
-          "care": [
-            "adultos"
-          ],
-          "places": [
-            {
-              "name": "Carrasco",
-              "department": "Montevideo"
             }
           ]
         }
