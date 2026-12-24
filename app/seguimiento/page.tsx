@@ -38,7 +38,7 @@ export default function Tracking() {
                   <div className="mt-auto border-t border-hair pt-3">
                     {next && (
                       <p className="mb-1">
-                        Próximo: {next.milestone.title}, <Day day={next.milestone.date} />
+                        {next.status === 'late' ? 'Pendiente' : 'Próximo'}: {next.milestone.title}, <Day day={next.milestone.date} />
                         {next.milestone.estimated && ' (fecha estimada)'}
                       </p>
                     )}

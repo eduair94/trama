@@ -56,7 +56,18 @@ export default async function Contact({ searchParams }: { searchParams: Search }
               hint="Sólo si querés que te respondamos. Podés dejarlo vacío."
               error={estado === 'correo' ? ERRORS.correo : undefined}
             >
-              {(ids) => <input {...ids} type="email" name="correo" autoComplete="email" className={input} />}
+              {(ids) => (
+                // The pattern asks for the same as the server, so a wrong address does not cost the message already written.
+                <input
+                  {...ids}
+                  type="email"
+                  name="correo"
+                  autoComplete="email"
+                  pattern=".+@.+\..+"
+                  title="Con esta forma: nombre@ejemplo.com"
+                  className={input}
+                />
+              )}
             </Field>
             <div hidden>
               <label>

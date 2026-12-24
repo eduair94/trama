@@ -93,6 +93,16 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test('a wrong address is caught before sending, with the message still there', async ({ page }) => {
+  await page.goto('/contacto');
+  await page.getByRole('textbox', { name: /mensaje/i }).fill('Un mensaje largo que no se puede perder.');
+  await page.getByRole('textbox', { name: 'Correo' }).fill('ana@mal');
+  await page.locator('main form').last().getByRole('button').click();
+  await expect(page).toHaveURL(/\/contacto$/);
+  await expect(page.getByRole('textbox', { name: /mensaje/i })).toHaveValue(/no se puede perder/);
+  await expect(page.locator('input:invalid')).toBeFocused();
+});
+
 test('review needs its password and headers protect every page', async ({ page, request }) => {
   await page.goto('/revision');
   await expect(page.locator('main')).not.toContainText('frenada');
