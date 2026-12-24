@@ -1,8 +1,8 @@
-# Trama, the Next.js site behind trama.cambio-uruguay.com (deploy/box13/README.md).
+# Trama, the Next.js site behind tramasalud.uy (deploy/box13/README.md).
 # /opt/trama/current points at the live release's standalone output; the deploy gate switches it
 # and restarts this unit. Only cloudflared-trama reaches it (127.0.0.1).
 [Unit]
-Description=Trama (Next.js, trama.cambio-uruguay.com)
+Description=Trama (Next.js, tramasalud.uy)
 After=network-online.target
 Wants=network-online.target
 
