@@ -34,6 +34,12 @@ export default function Privacy() {
           </p>
           <h2>Si nos escribís</h2>
           <p>Guardamos el mensaje y, si lo dejaste, tu correo para responderte. Los borramos al año. No mandes datos de salud.</p>
+          <h2>Si figurás en la lista de psiquiatras</h2>
+          <p>
+            Publicamos datos de tu trabajo que ya son públicos: tu nombre y tu título en el registro del Ministerio de Salud Pública, y los
+            lugares, horarios y teléfonos que publica tu institución o tu propia página. No publicamos tu cédula ni tu domicilio particular.
+            Pedí un cambio o la baja desde <Link href="/contacto?sobre=/psiquiatras">Contacto</Link>, sin explicar por qué.
+          </p>
           <h2>Tus derechos</h2>
           <p>
             La <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008">ley 18.331</Outside> te da derecho a ver, corregir y borrar

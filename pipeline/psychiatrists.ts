@@ -1,0 +1,521 @@
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { load } from 'cheerio';
+import { INSTITUTIONS, type InstitutionKey } from '@/content/institutions';
+import { PRIVATE_PRACTICE } from '@/content/private-practice';
+import { REMOVED } from '@/content/removed-psychiatrists';
+import { TEACHERS } from '@/content/teaching';
+import { today } from '@/lib/dates';
+import type { Care, Listed, Place, Practice } from '@/lib/psychiatrists';
+import { plain, slugify } from '@/lib/text';
+import { fetchText, mapLimit } from './http';
+
+/*
+ * The directory of psychiatrists. It runs by hand (`npm run jobs -- psychiatrists`) and writes
+ * `content/psychiatrists.json`, which a person reads as a diff before it is published.
+ *
+ * A person is listed only when both are true: an institution, or their own page, says where they work now, and the
+ * register of the Ministry has their title in psychiatry. The register alone would list people who no longer practise.
+ * Its identity numbers are used here to count people and are never written down.
+ */
+const FILE = 'content/psychiatrists.json';
+/** MP asks programs to prove they are a browser, so a person saves its pages: https://www.mp.com.uy/medicos/ */
+const MP_COPIES = 'data/mp';
+
+export interface Name {
+  given: string;
+  family: string;
+  /** The surname comes first and nothing says where it ends: "DEL PRIORE SANTIAGO". */
+  unsplit?: string;
+}
+export interface Row extends Name {
+  care: Care;
+  place?: Place;
+  role?: string;
+}
+export interface Registered {
+  id: string;
+  name: string;
+  titles: Care[];
+}
+
+const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
+const TITLE = /^(?:(?:prof|adj|agd[ao]|dr|dra)\s*\.?\s+)+/i;
+const untitled = (text: string) => tidy(text.replace(/\(.*?\)|\*/g, ' ')).replace(TITLE, '');
+/** "Lyford-Pike" and "de los Santos" as the words the register has. */
+const words = (text: string) =>
+  plain(text)
+    .replace(/\bma\./g, 'maria')
+    .split(/[^a-z]+/)
+    .filter((word) => word.length > 1 && !/^(de|del|la|las|los|di|da|do|dos|y)$/.test(word));
+
+/** "Dra. Inés Aramendi": the last word is the surname. */
+export const givenFirst = (text: string): Name => {
+  const parts = untitled(text).split(' ');
+  return { given: parts.slice(0, -1).join(' '), family: parts.at(-1)! };
+};
+/** "Dra. AGUERRE MARIA MAGDALENA" */
+export const familyFirst = (text: string): Name => {
+  const [family = '', ...given] = untitled(text).split(' ');
+  return { given: given.join(' '), family, unsplit: untitled(text) };
+};
+/** "BRANDO, MARIA VICTORIA" */
+export const withComma = (text: string): Name => {
+  const [family = '', given = ''] = untitled(text).split(',').map(tidy);
+  return { given, family };
+};
+
+const careOf = (specialty: string): Care => (/infantil|pedi[aá]tric|adolesc|niñ/i.test(specialty) ? 'ninos' : 'adultos');
+
+/**
+ * Where each clinic is, read on the page of its institution or from its address there. Names mislead: "Policlínico
+ * Colonia" is on a street of Montevideo and "Golf" is not in Punta del Este. So nothing is guessed: a clinic that is
+ * not here stops the job until somebody looks it up.
+ */
+const CLINICS: Record<string, string[]> = {
+  Montevideo: [
+    ...['Sede Central', 'Carrasco', 'Golf', 'Setiembre', 'Policlínico Colonia', 'Centro "Carlos Comba"', 'Maroñas "Delma Oreiro"'],
+    ...[
+      'La Teja "Aldo José Tosi"',
+      'Prado / Sayago "Prudencia Castro"',
+      'Agraciada',
+      'Bulevar',
+      'Bulevar II',
+      'Cerro',
+      'Colón',
+      'Cordón',
+      'La Blanqueada',
+      'Malvín',
+    ],
+    ...['Malvín Norte', 'Parque Batlle', 'Parque Posadas', 'Piedras Blancas', 'Portones', 'Punta Carretas', 'Sur y Palermo', 'Vilamajo'],
+  ],
+  Canelones: [
+    'Horneros',
+    'Ciudad de la Costa',
+    'Lagomar',
+    'Solymar',
+    'Atlántida',
+    'Barros Blancos',
+    'Ciudad de Canelones',
+    'La Floresta',
+    'Las Piedras',
+    'Paso Carrasco',
+    'Salinas',
+  ],
+  Maldonado: ['Punta del Este', 'Ciudad de Maldonado', 'Piriápolis'],
+};
+export function departmentOf(clinic: string) {
+  const found = Object.keys(CLINICS).find((department) => CLINICS[department]!.includes(clinic));
+  if (!found) throw new Error(`falta decir en CLINICS en qué departamento queda "${clinic}"`);
+  return found;
+}
+/** Every way they write hours, as "Lunes 08:00 a 09:00 y 09:40 a 11:40 (2do)"; some glue two ranges together. */
+const hoursOf = (text: string) =>
+  tidy(
+    text
+      .replace(/\s*-\s*/g, ' a ')
+      .replace(/\s*\|\s*/g, ' y ')
+      .replace(/(\d\d:\d\d|\))(?=\d\d:\d\d)/g, '$1 y ')
+      .replace(/(\d)\(/g, '$1 (')
+      .replace('Sábados', 'Sábado'),
+  ).replace(/,$/, '');
+const placeOf = (name: string, more: Partial<Place> = {}): Place => ({ name, department: departmentOf(name), ...more });
+
+export function parseBritanico(json: string, care: Care): Row[] {
+  const $ = load((JSON.parse(json) as { resultados_html: string }).resultados_html);
+  return $('.horarios-medico')
+    .toArray()
+    .flatMap((block) => {
+      const name = withComma($(block).find('.text-primary').first().text());
+      return $(block)
+        .find('.horarios-grid')
+        .toArray()
+        .map((line) => {
+          const clinic = tidy($(line).children().eq(1).text()).replace(/^(Clínica:?\s*)+/, '');
+          const site = clinic === 'CENTRAL' ? 'Sede Central' : clinic.charAt(0) + clinic.slice(1).toLowerCase();
+          const hours = $(line)
+            .find('.horarios-mobile > div')
+            .toArray()
+            .map((day) => hoursOf($(day).text().replace(':', '')));
+          return { ...name, care, place: placeOf(site === 'Punta del este' ? 'Punta del Este' : site, { hours }) };
+        });
+    });
+}
+
+export function parseCosem(html: string, care: Care): Row[] {
+  const $ = load(html);
+  let place: Place | undefined;
+  const rows: Row[] = [];
+  for (const node of $('.contendor_horarios_medicos .equipo_separador, .contendor_horarios_medicos .equipo_entrada').toArray()) {
+    if ($(node).hasClass('equipo_separador')) {
+      const [name = '', address] = tidy($(node).text()).split(/ - (.*)/);
+      place = placeOf(
+        name
+          .replace(/^Policlínico /, '')
+          .replace('Malvin', 'Malvín')
+          .replace('Pque.', 'Parque'),
+        { address },
+      );
+      continue;
+    }
+    const cells = $(node)
+      .find('.equipo_valor')
+      .toArray()
+      .map((cell) => tidy($(cell).text()));
+    const hours = [...(cells[2] ?? '').matchAll(/([A-Za-zÁÉÍÓÚáéíóú]+):\s*([^A-Za-z]+)/g)].map((day) => hoursOf(`${day[1]} ${day[2]}`));
+    rows.push({ ...familyFirst(cells[0]!), care, place: { ...place!, hours } });
+  }
+  return rows;
+}
+
+const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+export function parseEvangelico(html: string): Row[] {
+  const $ = load(html);
+  return $('table tbody tr')
+    .toArray()
+    .map((line) => {
+      const [site, ...days] = $(line)
+        .find('td')
+        .toArray()
+        .slice(1)
+        .map((cell) => tidy($(cell).text()));
+      return { name: $(line).find('p').eq(0).text(), specialty: $(line).find('p').eq(1).text(), site: site ?? '', days };
+    })
+    .filter(({ specialty }) => /psiquiatr/i.test(specialty))
+    .map(({ name, specialty, site, days }) => ({
+      ...givenFirst(name),
+      care: careOf(specialty),
+      place: placeOf(site, { hours: days.flatMap((hours, day) => (/\d/.test(hours) ? hoursOf(`${DAYS[day]} ${hours}`) : [])) }),
+    }));
+}
+
+export function parseCasmu(html: string): Row[] {
+  const $ = load(html);
+  return $('tr')
+    .toArray()
+    .map((line) => [1, 2, 3, 4].map((column) => tidy($(line).find(`.column-${column}`).text())))
+    .filter(([specialty]) => /^siquiatr/i.test(specialty!))
+    .map(([specialty, name, site, address]) => ({ ...givenFirst(name!), care: careOf(specialty!), place: placeOf(site!, { address }) }));
+}
+
+interface MpDoctor {
+  title: string;
+  especialidad: { name: string }[];
+  clinica: { name: string }[];
+}
+export function parseMp(html: string): Row[] {
+  const context = JSON.parse(load(html)('.mp-medicos').attr('data-wp-context') ?? '{}') as Record<string, unknown>;
+  const lists = Object.values(context).filter((value): value is MpDoctor[] => Array.isArray(value) && !!value[0]?.especialidad);
+  // No list means the page changed; an empty answer would pass for "nobody works here".
+  if (!lists.length) throw new Error('la página ya no trae la lista de médicos');
+  return lists
+    .flat()
+    .flatMap((doctor) =>
+      doctor.especialidad
+        .filter((specialty) => /^psiquiatr/i.test(specialty.name))
+        .flatMap((specialty) =>
+          doctor.clinica.map((clinic) => ({ ...givenFirst(doctor.title), care: careOf(specialty.name), place: placeOf(clinic.name) })),
+        ),
+    );
+}
+
+export const parseSummum = (json: string): Row[] =>
+  (JSON.parse(json) as { data: { results: { especialidad: string; prestador: string }[] } }).data.results
+    .filter((row) => /^psiquiatr/i.test(row.especialidad))
+    .map((row) => ({ ...familyFirst(row.prestador), care: careOf(row.especialidad) }));
+
+/** COMEPA and CAMEC: a folded list per specialty. */
+export function parseFolded(html: string, title: string, read: (text: string) => Name, department: string): Row[] {
+  const $ = load(html);
+  return $(title)
+    .toArray()
+    .filter((node) => /^psiquiatr/i.test(tidy($(node).text())))
+    .flatMap((node) =>
+      $(node)
+        .parent()
+        .find('li')
+        .toArray()
+        .map((item) => ({
+          ...read($(item).text().replace(' ,', ',')),
+          care: careOf($(node).text()),
+          place: { name: department, department },
+        })),
+    );
+}
+
+/** Whoever is still studying the specialty is left out. */
+export function parseCamoc(html: string): Row[] {
+  const $ = load(html);
+  return $('tr')
+    .toArray()
+    .map((line) =>
+      $(line)
+        .find('td')
+        .toArray()
+        .map((cell) => tidy($(cell).text())),
+    )
+    .filter(([, specialty]) => /^psiquiatr/i.test(specialty ?? '') && !/posgrado/i.test(specialty!))
+    .map(([name, specialty]) => ({ ...withComma(name!), care: careOf(specialty!), place: { name: 'Colonia', department: 'Colonia' } }));
+}
+
+/** Titles of the register that make a psychiatrist; nursing and therapy ones also carry the word. */
+const SPECIALIST = /^(ESPECIALISTA EN )?PSIQUIATRIA( (INFANTIL|PEDIATRICA|DE NIÑOS Y ADOLESCENTES))?$/;
+export function parseRegister(csv: string): Registered[] {
+  const found = new Map<string, Registered>();
+  for (const line of csv.split(/\r?\n/)) {
+    const cells = line.split(';').map((cell) => cell.replace(/^"|"$/g, ''));
+    const [, id = '', name = '', , title = '', status] = cells;
+    if (status !== 'Habilitado' || !SPECIALIST.test(title)) continue;
+    const person = found.get(id) ?? { id, name: tidy(name.replace(' - ', ' ')), titles: [] };
+    const care = careOf(title);
+    if (!person.titles.includes(care)) person.titles.push(care);
+    found.set(id, person);
+  }
+  return [...found.values()];
+}
+
+const oneLetterApart = (a: string, b: string) => {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
+  let start = 0;
+  while (start < Math.min(a.length, b.length) && a[start] === b[start]) start++;
+  const [restA, restB] = [a.slice(start), b.slice(start)];
+  return restA.slice(1) === restB.slice(1) || restA.slice(1) === restB || restA === restB.slice(1);
+};
+
+export type Match =
+  { person: Registered; name: Name } | { problem: 'sin apellido o nombre' | 'no está en el registro' | 'más de una persona' };
+/**
+ * Finds one person, or none: a page about the wrong doctor is worse than no page. Every word has to be in the
+ * register, and one surname on its own has to be the first one.
+ */
+export function matchName(name: Name, register: Registered[]): Match {
+  if (!name.unsplit) return matchSplit(name, register);
+  const parts = name.unsplit.split(' ');
+  const tries = parts
+    .slice(1)
+    .map((_, n) => matchSplit({ family: parts.slice(0, n + 1).join(' '), given: parts.slice(n + 1).join(' ') }, register));
+  const found = tries.filter((match) => 'person' in match);
+  const people = new Set(found.map((match) => match.person.id));
+  if (people.size > 1) return { problem: 'más de una persona' };
+  return (
+    found[0] ??
+    tries.find((match) => 'problem' in match && match.problem === 'más de una persona') ??
+    tries[0] ?? { problem: 'sin apellido o nombre' }
+  );
+}
+function matchSplit(name: Name, register: Registered[]): Match {
+  const [given, family] = [words(name.given), words(name.family)];
+  if (!given.length || !family.length) return { problem: 'sin apellido o nombre' };
+  const search = (same: (a: string, b: string) => boolean) =>
+    register.filter((person) => {
+      const official = words(person.name);
+      const at = (word: string) => official.findIndex((other) => same(word, other));
+      const places = [...given, ...family].map(at);
+      if (places.includes(-1) || new Set(places).size < places.length) return false;
+      const surname = at(family[0]!);
+      if (given.some((word) => at(word) > surname)) return false;
+      // With four words or more, the last one is a second surname: alone, it is probably somebody else.
+      return official.length < 4 || surname < official.length - 1 || places.includes(official.length - 2);
+    });
+  const exact = search((a, b) => a === b);
+  const people = exact.length ? exact : search(oneLetterApart);
+  if (people.length > 1) return { problem: 'más de una persona' };
+  return people[0] ? { person: people[0], name } : { problem: 'no está en el registro' };
+}
+
+const COMMON =
+  'Agustín Álvarez Álvaro Andrés Ángeles Fernández García Germán Gómez González Hernández Inés José López Lucía María Martín Martínez Pérez Rodríguez Sebastián Sofía Suárez Vázquez Verónica';
+/** Accents that institutions leave out when they write in capitals, taken from the ones that write them. */
+export function accentsFrom(names: Name[]) {
+  const seen = new Map(COMMON.split(' ').map((word) => [plain(word), word]));
+  for (const { given, family } of names)
+    for (const word of `${given} ${family}`.split(/[\s-]+/)) if (/[a-z]/.test(word) && /[áéíóúñü]/i.test(word)) seen.set(plain(word), word);
+  return seen;
+}
+export const displayName = ({ given, family }: Name, accents: Map<string, string>) =>
+  tidy(`${given} ${family}`.replace(/\bMa\./gi, 'María').replace(/(^|\s)\p{L}\.(?=\s)/gu, ' '))
+    .replace(/[^\s-]+/g, (word) => {
+      const shown = accents.get(plain(word));
+      if (shown) return shown;
+      return /[a-záéíóúñü]/.test(word.slice(1)) ? word : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .replace(/(?<= )(De( L(a|as|os))?|Del|Di|Y)(?= )/g, (particle) => particle.toLowerCase());
+
+interface Finding {
+  institution?: InstitutionKey;
+  row: Row;
+}
+export const fingerprint = (register: string) => createHash('sha256').update(plain(register)).digest('hex').slice(0, 24);
+
+interface Entry {
+  person: Registered;
+  names: Name[];
+  practices: Map<InstitutionKey, Practice>;
+}
+export function assemble(findings: Finding[], register: Registered[], before: Listed[]) {
+  const accents = accentsFrom(findings.map(({ row }) => row));
+  const slugs = new Map(before.map((person) => [person.register, person.slug]));
+  const people = new Map<string, Entry>();
+  const problems = new Set<string>();
+  for (const { institution, row } of findings) {
+    const match = matchName(row, register);
+    if ('problem' in match) {
+      problems.add(`${institution ?? 'particular'}: ${row.given} ${row.family}: ${match.problem}`);
+      continue;
+    }
+    const { person } = match;
+    if (REMOVED.includes(fingerprint(person.name))) continue;
+    const entry: Entry = people.get(person.id) ?? { person, names: [], practices: new Map() };
+    people.set(person.id, entry);
+    entry.names.push(match.name);
+    if (!institution) continue;
+    const practice: Practice = entry.practices.get(institution) ?? {
+      institution,
+      care: [],
+      places: [],
+      ...(row.role && { role: row.role }),
+    };
+    entry.practices.set(institution, practice);
+    if (!practice.care.includes(row.care)) practice.care.push(row.care);
+    if (!row.place) continue;
+    const { hours = [], ...rest } = row.place;
+    const known = practice.places.find((place) => place.name === rest.name);
+    if (known) known.hours = [...new Set([...(known.hours ?? []), ...hours])];
+    else practice.places.push({ ...rest, hours });
+  }
+  const own = new Map(
+    PRIVATE_PRACTICE.flatMap((practice) => {
+      const match = matchName(practice.name, register);
+      return 'person' in match ? [[match.person.id, practice.slug] as const] : [];
+    }),
+  );
+  const taken = new Set([...slugs.values(), ...own.values()]);
+  const listed = [...people.values()].map(({ person, names, practices }): Listed => {
+    const official = new Set(words(person.name));
+    const wordsOf = (name: Name) => words(`${name.given} ${name.family}`);
+    const exact = names.filter((name) => wordsOf(name).every((word) => official.has(word)));
+    const longest = (exact.length ? exact : names).toSorted((a, b) => wordsOf(b).length - wordsOf(a).length)[0]!;
+    const name = displayName(longest, accents);
+    let slug = own.get(person.id) ?? slugs.get(person.name);
+    if (!slug) {
+      slug = slugify(name);
+      if (taken.has(slug)) slug = slugify(person.name);
+      taken.add(slug);
+    }
+    for (const practice of practices.values())
+      for (const place of practice.places) {
+        if (!place.hours?.length) delete place.hours;
+        if (!place.address) delete place.address;
+      }
+    return { slug, name, register: person.name, titles: person.titles.toSorted(), practices: [...practices.values()] };
+  });
+  return { people: listed.sort((a, b) => a.name.localeCompare(b.name, 'es')), problems: [...problems].sort() };
+}
+
+/** The page of the register names its file by month, so the link is read from it. */
+async function readRegister() {
+  const page = await fetchText('https://www.gub.uy/ministerio-salud-publica/datos-y-estadisticas/microdatos/infotitulos-base-datos');
+  const file = page.match(/href=["']([^"']+\.csv)["']/)?.[1];
+  const day = page.match(/informaci[oó]n al (\d{1,2}) de ([a-z]+) de (\d{4})/i);
+  if (!file || !day) throw new Error('la página del registro cambió');
+  const months = 'enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre'.split(' ');
+  const month = months.indexOf(day[2]!.toLowerCase().replace('septiembre', 'setiembre')) + 1;
+  const register = parseRegister(await fetchText(new URL(file, 'https://www.gub.uy').href, {}, 90_000));
+  return { register, on: `${day[3]}-${String(month).padStart(2, '0')}-${day[1]!.padStart(2, '0')}` };
+}
+
+const read = (key: InstitutionKey) => fetchText(INSTITUTIONS[key].source.url);
+const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
+  britanico: async () => {
+    const rows = async (id: number, care: Care) =>
+      parseBritanico(
+        await fetchText(
+          `https://www.hospitalbritanico.org.uy/ajax/horarios_medicos_resultados.php?especialidad=${id}&medico=0&clinica=ALL&dia=0&desde=08:00&hasta=20:30`,
+        ),
+        care,
+      );
+    return [...(await rows(27, 'adultos')), ...(await rows(38, 'ninos'))];
+  },
+  cosem: async () => {
+    const rows = async (id: number, care: Care) =>
+      parseCosem(
+        await fetchText(INSTITUTIONS.cosem.source.url, {
+          method: 'POST',
+          body: new URLSearchParams({ a: '1', clinica: '0', nombre: '', apellido: '', especialidad: String(id), dias_de_semana: '' }),
+        }),
+        care,
+      );
+    return [...(await rows(15, 'adultos')), ...(await rows(47, 'ninos'))];
+  },
+  evangelico: async () => {
+    const rows: Row[] = [];
+    for (const specialty of ['Psiquiatría', 'Psiquiatría Infantil', 'Adolescentes Psiquiatría', 'Adicciones - Psiquiatra'])
+      for (let page = 1; page <= 5; page++) {
+        const html = await fetchText(`${INSTITUTIONS.evangelico.source.url}?${new URLSearchParams({ specialty, page: String(page) })}`);
+        rows.push(...parseEvangelico(html));
+        if (
+          page >=
+          Number(
+            load(html)('body')
+              .text()
+              .match(/Página \d+ de (\d+)/)?.[1] ?? 1,
+          )
+        )
+          break;
+      }
+    return rows;
+  },
+  mp: async () => {
+    if (!existsSync(MP_COPIES))
+      throw new Error(`mp: guardá en ${MP_COPIES} las páginas de Adultos, Pediatría y Punta del Este, desde el navegador`);
+    return readdirSync(MP_COPIES).flatMap((file) => parseMp(readFileSync(`${MP_COPIES}/${file}`, 'utf8')));
+  },
+  summum: async () => {
+    const api = 'https://api-gateway-externo.azurewebsites.net/api/administracion/cartilla?tipoCartilla=PROFESIONALES';
+    const lists = await mapLimit(['clasica', 'access', 'pmc'], 1, (list) =>
+      fetchText(`${api}&Cartilla=${list}&pagina=1&CantidadRegistrosPorPagina=60&query=psiquiatria`),
+    );
+    return lists.flatMap(parseSummum);
+  },
+  casmu: async () => parseCasmu(await read('casmu')),
+  camec: async () => parseFolded(await read('camec'), '.elementor-tab-title', withComma, 'Colonia'),
+  camoc: async () => parseCamoc(await read('camoc')),
+  comepa: async () => parseFolded(await read('comepa'), '.toggle h3', givenFirst, 'Paysandú'),
+  udelar: async () =>
+    Object.entries(TEACHERS).flatMap(([role, names]) =>
+      names.map((name) => ({
+        ...givenFirst(name),
+        care: 'adultos' as const,
+        role,
+        place: { name: 'Facultad de Medicina', department: 'Montevideo' },
+      })),
+    ),
+};
+
+export async function psychiatrists() {
+  const before = JSON.parse(readFileSync(FILE, 'utf8')) as { people: Listed[] };
+  const [{ register, on }, lists] = await Promise.all([
+    readRegister(),
+    mapLimit(Object.keys(READERS) as InstitutionKey[], 4, async (institution) => {
+      const rows = await READERS[institution]().catch((error: Error) => {
+        throw new Error(`${institution}: ${error.message}`);
+      });
+      // Every one of these pages has psychiatrists: none found means it changed, and publishing would erase them.
+      if (!rows.length) throw new Error(`${institution}: no se encontró a nadie`);
+      return rows.map((row): Finding => ({ institution, row }));
+    }),
+  ]);
+  const own = PRIVATE_PRACTICE.map(({ name }): Finding => ({ row: { ...name, care: 'adultos' } }));
+  const { people, problems } = assemble([...lists.flat(), ...own], register, before.people);
+  writeFileSync(FILE, `${JSON.stringify({ registerOn: on, checkedOn: today(), people }, null, 2)}\n`);
+  const now = new Set(people.map((person) => person.slug));
+  const gone = before.people.filter((person) => !now.has(person.slug)).map((person) => person.slug);
+  return [
+    `${people.length} personas, de ${register.length} con título`,
+    ...lists.map((list) => `${list[0]!.institution}: ${list.length} filas`),
+    ...(gone.length ? [`Ya no figuran: ${gone.join(', ')}`] : []),
+    `Sin publicar (${problems.length}):`,
+    ...problems,
+  ];
+}

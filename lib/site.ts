@@ -12,6 +12,7 @@ export const absolute = (path: string) => `${SITE.url}${path}`;
 export const NAV = [
   { href: '/noticias', label: 'Noticias' },
   { href: '/seguimiento', label: 'Seguimiento' },
+  { href: '/psiquiatras', label: 'Psiquiatras' },
   { href: '/datos', label: 'Datos' },
   { href: '/profesionales', label: 'Profesionales' },
   { href: '/boletin', label: 'Boletín' },

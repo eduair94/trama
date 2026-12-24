@@ -1,0 +1,4549 @@
+{
+  "registerOn": "2026-11-30",
+  "checkedOn": "2026-12-24",
+  "people": [
+    {
+      "slug": "adolfo-lea-plaza",
+      "name": "Adolfo Lea Plaza",
+      "register": "ADOLFO ALEJANDRO LEA PLAZA BRUM",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "adriana-beatriz-vera-gatebled",
+      "name": "Adriana Beatriz Vera Gatebled",
+      "register": "ADRIANA BEATRIZ VERA GATEBLED",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adriana-martinez",
+      "name": "Adriana Martínez",
+      "register": "ADRIANA CARMEN MARTINEZ SCHIAVO",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "agustin-cola",
+      "name": "Agustín Cola",
+      "register": "AGUSTIN COLA DARTAYET",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "La Floresta",
+              "department": "Canelones",
+              "address": "Larrañaga esquina Rivera."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alejandra-moreira",
+      "name": "Alejandra Moreira",
+      "register": "ALEJANDRA GABRIELA MOREIRA ROSA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Profesora agregada"
+        }
+      ]
+    },
+    {
+      "slug": "alejandra-suarez",
+      "name": "Alejandra Suárez",
+      "register": "ALEJANDRA SUAREZ LOPEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Cerro",
+              "department": "Montevideo",
+              "address": "Grecia 4268"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alexander-lyford-pike",
+      "name": "Alexander Lyford-Pike",
+      "register": "ALEXANDER GEORGE LYFORD-PIKE PEIRANO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 09:30 a 11:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alvaro-castello",
+      "name": "Álvaro Castello",
+      "register": "ALVARO ALEJANDRO CASTELLO ARBULO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Bulevar",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alvaro-trindade",
+      "name": "Álvaro Trindade",
+      "register": "ALVARO DANIEL TRINDADE MIHALI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": []
+    },
+    {
+      "slug": "ana-alejandra-severgnini-gomez",
+      "name": "Ana Alejandra Severgnini Gómez",
+      "register": "ANA ALEJANDRA SEVERGNINI GOMEZ",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 11:00 a 19:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ana-carolina-arce-bonjour",
+      "name": "Ana Carolina Arce Bonjour",
+      "register": "ANA CAROLINA ARCE BONJOUR",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "camec",
+          "care": [
+            "adultos",
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ana-goodson",
+      "name": "Ana Goodson",
+      "register": "ANA EUNICE GOODSON ROJAS",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "mp",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Golf",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ana-ines-paullier-olivera",
+      "name": "Ana Inés Paullier Olivera",
+      "register": "ANA INES PAULLIER OLIVERA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 13:00 a 15:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ana-ines-ruiz",
+      "name": "Ana Inés Ruiz",
+      "register": "ANA INES RUIZ FUIDIO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 12:40 a 18:20",
+                "Miércoles 12:40 a 17:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Av Italia 2603",
+              "hours": [
+                "Martes 11:40 a 14:00"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Jueves 08:00 a 11:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Profesora agregada"
+        }
+      ]
+    },
+    {
+      "slug": "ana-laura-hernandez",
+      "name": "Ana Laura Hernández",
+      "register": "ANA LAURA HERNANDEZ IBERO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "ana-lia-camiruaga",
+      "name": "Ana Lía Camiruaga",
+      "register": "ANA LIA CAMIRUAGA PAROLI",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "andrea-constanst",
+      "name": "Andrea Constanst",
+      "register": "ANDREA ELIZABETH CONSTANST ELIZAGA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": []
+    },
+    {
+      "slug": "andrea-hopenhaym",
+      "name": "Andrea Hopenhaym",
+      "register": "MARIA ANDREA HOPENHAYM CABRERA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 13:00 a 18:00",
+                "Viernes 17:30 a 19:30 (1°,2°,3°,5°)"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 08:00 a 11:40 (1°,2°,3°) y 09:00 a 11:40 (5°)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "andrea-storch",
+      "name": "Andrea Storch",
+      "register": "ANDREA ELSA STORCH OPPENHEIMER",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 09:00 a 13:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "antonio-barrios",
+      "name": "Antonio Barrios",
+      "register": "ANTONIO MARIA BARRIOS DIAZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Centro \"Carlos Comba\"",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 09:00 a 10:30",
+                "Miércoles 15:00 a 16:30"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 09:00 a 11:00",
+                "Miércoles 15:00 a 17:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ariel-gold",
+      "name": "Ariel Gold",
+      "register": "ARIEL GOLD HOLENDER",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "ninos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "ariel-littera",
+      "name": "Ariel Littera",
+      "register": "ARIEL LITTERA CARDOZO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Maroñas \"Delma Oreiro\"",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 13:00 a 16:00"
+              ]
+            },
+            {
+              "name": "Prado / Sayago \"Prudencia Castro\"",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 14:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "beatriz-assanelli",
+      "name": "Beatriz Assanelli",
+      "register": "BEATRIZ SUSANA ASSANELLI CASTRO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            },
+            {
+              "name": "Horneros",
+              "department": "Canelones"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "beatriz-pasturino",
+      "name": "Beatriz Pasturino",
+      "register": "BEATRIZ PASTURINO ROSENBERG",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Solymar",
+              "department": "Canelones",
+              "address": "Av. Giannattasio Km. 23.800 y Gral. Artigas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bethania-beyhaut",
+      "name": "Bethania Beyhaut",
+      "register": "BETHANIA BEYHAUT BERNADA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Lunes 08:00 a 11:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "carina-ferreira",
+      "name": "Carina Ferreira",
+      "register": "CARINA INES FERREIRA BALAN",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            },
+            {
+              "name": "Bulevar II",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "carlos-martello",
+      "name": "Carlos Martello",
+      "register": "CARLOS NICOLAS MARTELLO MIRABALLES",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Martes 12:30 a 14:10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "carolina-caffarelli",
+      "name": "Carolina Caffarelli",
+      "register": "CAROLINA SARA CAFFARELLI CREMONA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Barros Blancos",
+              "department": "Canelones",
+              "address": "Ruta 8 km.24.400"
+            },
+            {
+              "name": "Cordón",
+              "department": "Montevideo",
+              "address": "Arenal Grande 1539 esq. Colonia"
+            }
+          ]
+        },
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Docente adjunta"
+        }
+      ]
+    },
+    {
+      "slug": "carolina-carvallo-russo",
+      "name": "Carolina Carvallo Russo",
+      "register": "CAROLINA CARVALLO RUSSO",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 15:00 a 17:30"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 08:30 a 10:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "carolina-sivori",
+      "name": "Carolina Sivori",
+      "register": "CAROLINA SIVORI ALARIO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Martes 18:00 a 19:40"
+              ]
+            },
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Av Italia 2603",
+              "hours": [
+                "Jueves 16:00 a 17:40"
+              ]
+            },
+            {
+              "name": "Vilamajo",
+              "department": "Montevideo",
+              "address": "Gaston Ramon 2328",
+              "hours": [
+                "Viernes 15:00 a 18:40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cecilia-herrera",
+      "name": "Cecilia Herrera",
+      "register": "MARIA CECILIA HERRERA PILETTI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "cecilia-idiarte",
+      "name": "Cecilia Idiarte",
+      "register": "CECILIA IDIARTE BORDA DIAZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 10:30 a 12:30 y 08:30 a 10:30",
+                "Miércoles 17:30 a 19:30"
+              ]
+            },
+            {
+              "name": "Centro \"Carlos Comba\"",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 08:30 a 12:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cecilia-pittamiglio",
+      "name": "Cecilia Pittamiglio",
+      "register": "CECILIA PITTAMIGLIO PLANA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Prado / Sayago \"Prudencia Castro\"",
+              "department": "Montevideo",
+              "hours": [
+                "Sábado 09:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cecilia-rodriguez",
+      "name": "Cecilia Rodríguez",
+      "register": "CECILIA RODRIGUEZ ARZUAGA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "clara-vainer",
+      "name": "Clara Vainer",
+      "register": "CLARA VIRGINIA VAINER APOLITO",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "claudia-de-la-fuente",
+      "name": "Claudia de la Fuente",
+      "register": "CLAUDIA JOHANNA DE LA FUENTE CARMENES",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Lunes 18:00 a 20:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "claudia-quercia",
+      "name": "Claudia Quercia",
+      "register": "CLAUDIA QUERCIA NAVAY",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Portones",
+              "department": "Montevideo",
+              "address": "Av. Bolivia 2149 esquina Av. Italia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "clio-cheroni",
+      "name": "Clio Cheroni",
+      "register": "CLIO MARIA CHERONI GIMENEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cristina-pivel",
+      "name": "Cristina Pivel",
+      "register": "CRISTINA PIVEL ZIEGLER",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Av Italia 2603",
+              "hours": [
+                "Martes 19:00 a 20:00"
+              ]
+            },
+            {
+              "name": "Vilamajo",
+              "department": "Montevideo",
+              "address": "Gaston Ramon 2328",
+              "hours": [
+                "Jueves 08:00 a 09:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "daniel-lijtenstein",
+      "name": "Daniel Lijtenstein",
+      "register": "DANIEL LIJTENSTEIN MORGANTI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "david-svarcas",
+      "name": "David Svarcas",
+      "register": "DAVID SVARCAS LASSUS",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 09:30 a 12:30"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 16:00 a 18:20",
+                "Miércoles 15:00 a 18:00",
+                "Jueves 09:00 a 11:40 y 14:40 a 16:20"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Martes 16:00 a 19:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "eduardo-cruz",
+      "name": "Eduardo Cruz",
+      "register": "EDUARDO ANTONIO CRUZ GIL",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Ciudad de Canelones",
+              "department": "Canelones",
+              "address": "Tomás Berreta 177"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "eliana-albano",
+      "name": "Eliana Albano",
+      "register": "ELIANA MARIA ALBANO GRILLI",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ema-bitancur",
+      "name": "Ema Bitancur",
+      "register": "EMA FERNANDA BITANCUR GONZALEZ",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "ninos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "emiliano-pagano",
+      "name": "Emiliano Pagano",
+      "register": "EMILIANO DIEGO PAGANO ARTIGAS",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            },
+            {
+              "name": "Cordón",
+              "department": "Montevideo",
+              "address": "Arenal Grande 1539 esq. Colonia"
+            },
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            },
+            {
+              "name": "Sur y Palermo",
+              "department": "Montevideo",
+              "address": "Santiago de chile 1241 esquina Soriano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "enrique-pera",
+      "name": "Enrique Marcelo Pera Pirotto",
+      "register": "ENRIQUE MARCELO PERA PIROTTO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "erika-olave",
+      "name": "Erika Olave",
+      "register": "ERIKA ESTHER OLAVE GOMEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": []
+    },
+    {
+      "slug": "estefania-mariana-galli-fuentes",
+      "name": "Estefanía Mariana Galli Fuentes",
+      "register": "ESTEFANIA MARIANA GALLI FUENTES",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 13:30 a 15:10"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "felicia-torres",
+      "name": "Felicia Torres",
+      "register": "FELICIA TORRES SILVA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "florencia-amonte-belmonte",
+      "name": "Florencia Amonte Belmonte",
+      "register": "FLORENCIA AMONTE BELMONTE",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "florencia-cadenas",
+      "name": "Florencia Cadenas",
+      "register": "MARIA FLORENCIA CADENAS LEVAGGI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "florencia-pamparato",
+      "name": "Florencia Pamparato",
+      "register": "FLORENCIA PAMPARATO RUBIDO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        },
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "frank-lozano",
+      "name": "Frank Lozano",
+      "register": "FRANK JAIRTH LOZANO JARA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "gabriela-fernandez",
+      "name": "Gabriela Fernández",
+      "register": "GABRIELA FERNANDEZ BARBIERI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Agraciada",
+              "department": "Montevideo",
+              "address": "Avda. Agraciada 3691"
+            },
+            {
+              "name": "Malvín Norte",
+              "department": "Montevideo",
+              "address": "Cno. Carrasco 4641 (casi Veracierto)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gabriela-morales",
+      "name": "Gabriela Morales",
+      "register": "MARIA GABRIELA MORALES MOLINA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Agraciada",
+              "department": "Montevideo",
+              "address": "Avda. Agraciada 3691"
+            },
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gerardo-sosa",
+      "name": "Gerardo Sosa",
+      "register": "GERARDO GABRIEL SOSA RIBOLDAZZI",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 13:00 a 14:30",
+                "Jueves 15:00 a 18:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "german-decuadro",
+      "name": "Germán Decuadro",
+      "register": "GERMAN EMILIO DECUADRO SAENZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            },
+            {
+              "name": "Bulevar",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gloria-mendaro",
+      "name": "Gloria Mendaro",
+      "register": "GLORIA PATRICIA MENDARO CURUCHET",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Piedras Blancas",
+              "department": "Montevideo",
+              "address": "José Belloni 4611 esquina Domingo Arena"
+            },
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "graciela-roca",
+      "name": "Graciela Roca",
+      "register": "GRACIELA ROCA PINI",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Bulevar",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guillermo-ezeiza",
+      "name": "Guillermo Ezeiza",
+      "register": "GUILLERMO DANIEL EZEIZA DE CASTELLET",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 14:40 a 17:20",
+                "Jueves 15:00 a 17:40",
+                "Sábado 09:30 a 11:30 (3º)"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        },
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "gustavo-curbelo",
+      "name": "Gustavo Curbelo",
+      "register": "GUSTAVO JOSE CURBELO MACCHI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ignacio-andres-giaudrone-gaudenzi",
+      "name": "Ignacio Andrés Giaudrone Gaudenzi",
+      "register": "IGNACIO ANDRES GIAUDRONE GAUDENZI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 17:00 a 19:00"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 16:30 a 17:10",
+                "Sábado 09:20 a 11:40 (2°,3°,4°,5°)"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ines-aramendi-epstein",
+      "name": "Inés Aramendi Epstein",
+      "register": "INES ARAMENDI EPSTEIN",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 09:30 a 11:10",
+                "Jueves 12:00 a 15:00"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Lagomar",
+              "department": "Canelones",
+              "address": "Av. Giannattasio Km 21.5 M34s9",
+              "hours": [
+                "Jueves 08:10 a 10:50"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Martes 13:20 a 15:40",
+                "Sábado 09:00 a 11:00"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "irene-rosa-garcia-maggi",
+      "name": "Irene Rosa García Maggi",
+      "register": "IRENE ROSA GARCIA MAGGI",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "camec",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ivana-fernandez",
+      "name": "Ivana Fernández",
+      "register": "IVANNA FERNANDEZ KOZIOL",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Agraciada",
+              "department": "Montevideo",
+              "address": "Avda. Agraciada 3691"
+            },
+            {
+              "name": "Malvín Norte",
+              "department": "Montevideo",
+              "address": "Cno. Carrasco 4641 (casi Veracierto)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "jenny-alvarez",
+      "name": "Jenny Álvarez",
+      "register": "JENNY FERNANDA ALVAREZ VELASQUEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Miércoles 11:00 a 13:40"
+              ]
+            },
+            {
+              "name": "Lagomar",
+              "department": "Canelones",
+              "address": "Av. Giannattasio Km 21.5 M34s9",
+              "hours": [
+                "Martes 11:30 a 13:10",
+                "Sábado 09:00 a 12:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 12:00 a 14:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "jessica-schorr",
+      "name": "Jessica Schorr",
+      "register": "JESSICA FELA SCHORR RODRIGUEZ",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 08:00 a 11:00",
+                "Viernes 08:00 a 11:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "johann-schoepf-barchi",
+      "name": "Johann Schoepf Barchi",
+      "register": "JOHANN LUDWING SCHOEPF BARCHI",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 13:30 a 16:30"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 09:00 a 11:00",
+                "Jueves 13:30 a 16:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "jose-manuel-rodriguez",
+      "name": "José Manuel Rodríguez",
+      "register": "JOSE MANUEL RODRIGUEZ ODRIOZOLA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 08:00 a 12:00"
+              ]
+            },
+            {
+              "name": "Centro \"Carlos Comba\"",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 08:00 a 11:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "juan-insfran",
+      "name": "Juan Insfran",
+      "register": "JUAN MIGUEL INSFRAN FRANCO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": []
+    },
+    {
+      "slug": "juan-manuel-suarez",
+      "name": "Juan Manuel Suárez",
+      "register": "JUAN MANUEL SUAREZ BACIGALUPE",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "katherin-bone",
+      "name": "Katherin Boné",
+      "register": "KATHERIN MICHELLE BONE PERDOMO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": []
+    },
+    {
+      "slug": "laura-borthagaray",
+      "name": "Laura Borthagaray",
+      "register": "LAURA BORTHAGARAY TABOAS",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "laura-jaime",
+      "name": "Laura Jaime",
+      "register": "LAURA HELENA JAIME ROSSENBLATT",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Cordón",
+              "department": "Montevideo",
+              "address": "Arenal Grande 1539 esq. Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "laura-montero",
+      "name": "Laura Montero",
+      "register": "LAURA ALEJANDRA MONTERO SILVA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Prado / Sayago \"Prudencia Castro\"",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 08:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "laura-russi",
+      "name": "Laura Russi",
+      "register": "LAURA ALBERTA RUSSI MOR",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Jueves 15:00 a 18:00"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Golf",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "leandro-bazzan",
+      "name": "Leandro Bazzan",
+      "register": "LEANDRO ARIEL BAZZAN RUIZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Miércoles 15:00 a 16:20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "leonardo-hekimian",
+      "name": "Leonardo Hekimian",
+      "register": "LEONARDO EMILIO HEKIMIAN LOPEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 15:30 a 19:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "leticia-lassus",
+      "name": "Leticia Lassus",
+      "register": "MARIA LETICIA LASSUS GERPE",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 14:00 a 16:00 (2da, 3ra y 4ta sem)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lia-esther-escobar-mas",
+      "name": "Lía Esther Escobar Más",
+      "register": "LIA ESTHER ESCOBAR MAS",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        },
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "liliana-perez",
+      "name": "Liliana Pérez",
+      "register": "LILIANA PEREZ MATABUENA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Portones",
+              "department": "Montevideo",
+              "address": "Av. Bolivia 2149 esquina Av. Italia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lucia-tortosa",
+      "name": "Lucía Tortosa",
+      "register": "MARIA LUCIA TORTOSA VARGAS",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "luciana-farina-jorcin",
+      "name": "Luciana Fariña Jorcin",
+      "register": "LUCIANA FARINA JORCIN",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "luis-maria-kempner",
+      "name": "Luis María Kempner",
+      "register": "LUIS MARIA KEMPNER LORENZO Y LOSADA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Centro \"Carlos Comba\"",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 10:30 a 12:00",
+                "Martes 12:30 a 14:00"
+              ]
+            },
+            {
+              "name": "Policlínico Colonia",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 08:00 a 12:00 (2do) y 16:30 a 20:30 (3er)"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 08:00 a 11:00",
+                "Martes 10:00 a 12:00",
+                "Martes 12:00 a 14:00"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Golf",
+              "department": "Montevideo"
+            },
+            {
+              "name": "Punta del Este",
+              "department": "Maldonado"
+            }
+          ]
+        },
+        {
+          "institution": "camec",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "luis-rodriguez",
+      "name": "Luis Rodríguez",
+      "register": "LUIS HUMBERTO RODRIGUEZ FORMOSO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Centro \"Carlos Comba\"",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 15:30 a 17:00",
+                "Viernes 08:30 a 12:30"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 15:30 a 17:30",
+                "Viernes 08:30 a 11:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "madelon-rodriguez",
+      "name": "Madelon Rodríguez",
+      "register": "MADELON RAQUEL RODRIGUEZ CANEDO",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 15:00 a 18:00 y 10:30 a 11:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "magali-guerrini",
+      "name": "Magali Guerrini",
+      "register": "MAGALI GUERRINI PEREZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "manuel-alcalde",
+      "name": "Manuel Alcalde",
+      "register": "MANUEL VICTOR ALCALDE PEREZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Sur y Palermo",
+              "department": "Montevideo",
+              "address": "Santiago de chile 1241 esquina Soriano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "manuel-mantero",
+      "name": "Manuel Mantero",
+      "register": "MANUEL ROBERTO MANTERO MAURI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Bulevar",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            },
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marcelo-fridlenderis",
+      "name": "Marcelo Fridlenderis",
+      "register": "MARCELO ENRIQUE FRIDLENDERIS LEFFLER",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "margarita-wschebor",
+      "name": "Margarita Wschebor",
+      "register": "MARGARITA MARIA WSCHEBOR PELLEGRINO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Profesora agregada"
+        }
+      ]
+    },
+    {
+      "slug": "maria-ardao",
+      "name": "María Ardao",
+      "register": "MARIA LUCIA ARDAO BULANTI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Av Italia 2603",
+              "hours": [
+                "Miércoles 12:40 a 15:00"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Lunes 14:00 a 16:20"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-ayllon",
+      "name": "María Ayllon",
+      "register": "MARIA DOLORES AYLLON GARCIA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-carolina-fernandez",
+      "name": "María Carolina Fernández",
+      "register": "MARIA CAROLINA FERNANDEZ GARCIA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Solymar",
+              "department": "Canelones",
+              "address": "Av. Giannattasio Km. 23.800 y Gral. Artigas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-charruti",
+      "name": "María Charruti",
+      "register": "MARIA ALEXANDRA CHARRUTI MARA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-eugenia-alles",
+      "name": "María Eugenia Alles",
+      "register": "MARIA EUGENIA ALLES GARCIA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 17:00 a 19:40",
+                "Jueves 17:00 a 19:40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-eugenia-la-cava",
+      "name": "María Eugenia La Cava",
+      "register": "MARIA EUGENIA LA CAVA SUGUETI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 15:00 a 17:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-eugenia-marius",
+      "name": "María Eugenia Marius",
+      "register": "MARIA EUGENIA MARIUS BASSO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Av Italia 2603",
+              "hours": [
+                "Sábado 09:00 a 11:40"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Lunes 08:00 a 12:40",
+                "Martes 08:00 a 10:40",
+                "Miércoles 12:00 a 16:40",
+                "Viernes 12:00 a 16:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta del Este",
+              "department": "Maldonado"
+            },
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-fernanda-citrone-charlin",
+      "name": "María Fernanda Citrone Charlin",
+      "register": "MARIA FERNANDA CITRONE CHARLIN",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-hernandez",
+      "name": "María Hernández",
+      "register": "MARIA EUGENIA HERNANDEZ SEPICH",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Vilamajo",
+              "department": "Montevideo",
+              "address": "Gaston Ramon 2328",
+              "hours": [
+                "Miércoles 16:00 a 17:30",
+                "Viernes 08:00 a 11:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-kehyaian",
+      "name": "María Kehyaian",
+      "register": "MARIA VALENTINA KEHYAIAN SEIJAS",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Lunes 08:20 a 12:50",
+                "Martes 09:30 a 11:00",
+                "Miércoles 08:20 a 12:50"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "summum",
+          "care": [
+            "ninos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "maria-lourdes-piedra",
+      "name": "María Lourdes Piedra",
+      "register": "MARIA LOURDES PIEDRA OYERNAD",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "maria-magdalena-aguerre",
+      "name": "María Magdalena Aguerre",
+      "register": "MARIA MAGDALENA AGUERRE MARTIRENA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "maria-rosa-de-los-angeles-ortiz-moreno",
+      "name": "María Rosa de los Ángeles Ortiz Moreno",
+      "register": "MARIA ROSA DE LOS ANGELES ORTIZ MORENO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 16:00 a 16:20 (1°,3°,4°,5°)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-victoria-brando",
+      "name": "María Victoria Brando",
+      "register": "MARIA VICTORIA BRANDO SOLARI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 11:30 a 13:30",
+                "Miércoles 16:00 a 19:20"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 09:00 a 12:00"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Sábado 08:00 a 09:00 y 09:40 a 11:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            },
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "maria-virginia-marset",
+      "name": "María Virginia Marset",
+      "register": "MARIA VIRGINIA MARSET PEREIRA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Centro \"Carlos Comba\"",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 12:00 a 13:30"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 08:00 a 10:00",
+                "Miércoles 12:00 a 13:00",
+                "Viernes 13:00 a 15:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mariana-acheriteguy",
+      "name": "Mariana Acheriteguy",
+      "register": "MARIANA ARCHERITEGUY CABRERA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Cordón",
+              "department": "Montevideo",
+              "address": "Arenal Grande 1539 esq. Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mariana-sienra",
+      "name": "Mariana Sienra",
+      "register": "MARIANA SIENRA GELBER",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            },
+            {
+              "name": "Portones",
+              "department": "Montevideo",
+              "address": "Av. Bolivia 2149 esquina Av. Italia"
+            },
+            {
+              "name": "Agraciada",
+              "department": "Montevideo",
+              "address": "Avda. Agraciada 3691"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mariela-culela",
+      "name": "Mariela Culela",
+      "register": "MARIELA CULELA MACHUCA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mariela-tubino",
+      "name": "Mariela Tubino",
+      "register": "MARIELA LILIAN TUBINO DOS SANTOS",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Bulevar",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "marina-hanisch",
+      "name": "Marina Hanisch",
+      "register": "MARINA HANISCH BENZANO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Bulevar",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mario-carballoso",
+      "name": "Mario Carballoso",
+      "register": "MARIO RAUL CARBALLOSO ACOSTA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín Norte",
+              "department": "Montevideo",
+              "address": "Cno. Carrasco 4641 (casi Veracierto)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "martin-bouissa",
+      "name": "Martín Bouissa",
+      "register": "MARTIN ABEL BOUISSA VILLALBA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Miércoles 08:00 a 10:40"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Lunes 16:30 a 19:10",
+                "Martes 16:40 a 19:20",
+                "Viernes 17:00 a 19:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "martin-de-maria",
+      "name": "Martín de María",
+      "register": "MARTIN DE MARIA FERNANDEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "matilde-di-lorenzo",
+      "name": "Matilde di Lorenzo",
+      "register": "MATILDE DI LORENZO ASTORT",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Policlínico Colonia",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 12:30 a 16:30 (3er) meses impar",
+                "Sábado 08:00 a 12:00 (3er) meses par"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 08:00 a 10:00 (1ra, 2da, 3ra, 4ta y 5ta sem)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mercedes-pazos",
+      "name": "Mercedes Pazos",
+      "register": "MERCEDES PAZOS VIANA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 09:00 a 11:30",
+                "Jueves 09:00 a 11:30 (2°)"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 14:00 a 19:30"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Portones",
+              "department": "Montevideo",
+              "address": "Av. Bolivia 2149 esquina Av. Italia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mikael-cabarro",
+      "name": "Mikael Cabarro",
+      "register": "MIKAEL CABARRO RUBIL",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Vilamajo",
+              "department": "Montevideo",
+              "address": "Gaston Ramon 2328",
+              "hours": [
+                "Miércoles 16:00 a 19:40",
+                "Jueves 10:00 a 11:40"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Viernes 10:30 a 12:10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "milton-choca",
+      "name": "Milton Choca",
+      "register": "MILTON FABRICIO CHOCA RAMOS",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Vilamajo",
+              "department": "Montevideo",
+              "address": "Gaston Ramon 2328",
+              "hours": [
+                "Martes 08:00 a 09:30"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Jueves 08:00 a 12:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mireille-haydee-oyarzun-secondo",
+      "name": "Mireille Haydee Oyarzun Secondo",
+      "register": "MIREILLE HAYDEE OYARZUN SECONDO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 08:30 a 11:30",
+                "Viernes 13:00 a 16:00"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            },
+            {
+              "name": "Golf",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nairovi-casadiego-herrera",
+      "name": "Nairovi Casadiego Herrera",
+      "register": "NAIROVI YAMILETH CASADIEGO HERRERA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sur y Palermo",
+              "department": "Montevideo",
+              "address": "Santiago de chile 1241 esquina Soriano"
+            }
+          ]
+        },
+        {
+          "institution": "camec",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "natalia-aurrecochea-duval",
+      "name": "Natalia Aurrecochea Duval",
+      "register": "NATALIA AURRECOCHEA DUVAL",
+      "titles": [
+        "adultos"
+      ],
+      "practices": []
+    },
+    {
+      "slug": "natalia-bueno",
+      "name": "Natalia Bueno",
+      "register": "NATALIA BUENO RODRIGUEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "natalia-orrico",
+      "name": "Natalia Orrico",
+      "register": "NATALIA ORRICO ROCCA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "natalia-punales",
+      "name": "Natalia Puñales",
+      "register": "NATALIA VENECIA PUNALES BARRIOS",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta del Este",
+              "department": "Maldonado",
+              "hours": [
+                "Miércoles 13:20 a 16:20"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "natalia-tailanian",
+      "name": "Natalia Tailanian",
+      "register": "NATALIA TAILANIAN HAGOPIAN",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "ninos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "nelia-rava",
+      "name": "Nelia Rava",
+      "register": "NELIA MARIA RAVA CAMACHO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 09:00 a 10:00",
+                "Viernes 09:00 a 12:00 y 13:00 a 13:40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nicole-marie-davezac-piccone",
+      "name": "Nicole Marie Davezac Piccone",
+      "register": "NICOLE MARIE DAVEZAC PICCONE",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 15:00 a 16:30"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 13:00 a 15:30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "noelia-goyeneche",
+      "name": "Noelia Goyeneche",
+      "register": "NOELIA GOYENECHE SCHNEIDER",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            },
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            },
+            {
+              "name": "Sur y Palermo",
+              "department": "Montevideo",
+              "address": "Santiago de chile 1241 esquina Soriano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pablo-curbelo",
+      "name": "Pablo Curbelo",
+      "register": "PABLO ADRIAN CURBELO MENDEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Jueves 08:00 a 12:40"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Lunes 08:00 a 12:40",
+                "Martes 08:00 a 11:40",
+                "Miércoles 08:00 a 11:40",
+                "Viernes 08:00 a 11:40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "paola-pereira",
+      "name": "Paola Pereira",
+      "register": "PAOLA NOELIA PEREIRA RODRIGUEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Docente adjunta"
+        }
+      ]
+    },
+    {
+      "slug": "paula-zuccato",
+      "name": "Paula Zuccato",
+      "register": "PAULA BEATRIZ ZUCCATO CORTEJARENA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": []
+    },
+    {
+      "slug": "pedro-zurmendi",
+      "name": "Pedro Zurmendi",
+      "register": "PEDRO ZURMENDI DIBARBOURE",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Martes 17:00 a 20:00",
+                "Miércoles 08:00 a 09:40"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Lunes 08:00 a 09:40",
+                "Martes 08:00 a 11:20"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ramiro-almada",
+      "name": "Ramiro Almada",
+      "register": "RAMIRO JOSE ALMADA BRIANZA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colón",
+              "department": "Montevideo",
+              "address": "Av. Lezica 5692 esquina Av. Garzón"
+            },
+            {
+              "name": "Cordón",
+              "department": "Montevideo",
+              "address": "Arenal Grande 1539 esq. Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ricardo-fleitas",
+      "name": "Ricardo Fleitas",
+      "register": "RICARDO MARIA FLEITAS MERELLO",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ricardo-laube",
+      "name": "Ricardo Laube",
+      "register": "RICARDO WERNER LAUBE GOLDENBERG",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            },
+            {
+              "name": "Bulevar",
+              "department": "Montevideo",
+              "address": "Bvar. Artigas 1305"
+            },
+            {
+              "name": "Portones",
+              "department": "Montevideo",
+              "address": "Av. Bolivia 2149 esquina Av. Italia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rodrigo-miraballes",
+      "name": "Rodrigo Miraballes",
+      "register": "PEDRO RODRIGO MIRABALLES GALEANO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Vilamajo",
+              "department": "Montevideo",
+              "address": "Gaston Ramon 2328",
+              "hours": [
+                "Martes 18:00 a 19:40",
+                "Viernes 16:30 a 18:10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "romina-aguerre",
+      "name": "Romina Aguerre",
+      "register": "ROMINA ERIKA AGUERRE ESTEVEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 12:40 a 15:20",
+                "Viernes 09:00 a 11:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "rosario-perez",
+      "name": "Rosario Pérez",
+      "register": "MARIA DEL ROSARIO PEREZ OLIVERA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Cataluña 3140 casi Ricaldoni"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rosina-nopitsch",
+      "name": "Rosina Nopitsch",
+      "register": "ROSINA NOPITSCH GORLERO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Parque Batlle",
+              "department": "Montevideo",
+              "address": "Av Italia 2603",
+              "hours": [
+                "Lunes 14:00 a 16:40",
+                "Martes 17:00 a 19:40",
+                "Jueves 11:00 a 13:40"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "santiago-del-priore",
+      "name": "Santiago del Priore",
+      "register": "SANTIAGO PEDRO DEL PRIORE UBERTI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "sebastian-lema",
+      "name": "Sebastián Lema",
+      "register": "SEBASTIAN LEMA SPINELLI",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Profesor agregado"
+        }
+      ]
+    },
+    {
+      "slug": "sergio-onetto",
+      "name": "Sergio Onetto",
+      "register": "SERGIO GUSTAVO ONETO MEDINA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        },
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Docente adjunto"
+        }
+      ]
+    },
+    {
+      "slug": "silvina-aramburu-mernies",
+      "name": "Silvina Aramburu Mernies",
+      "register": "SILVINA LORENA ARAMBURU MERNIES",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 08:00 a 10:00"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Viernes 14:30 a 16:30"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "summum",
+          "care": [
+            "ninos"
+          ],
+          "places": []
+        }
+      ]
+    },
+    {
+      "slug": "sylvana-de-mattos",
+      "name": "Sylvana de Mattos",
+      "register": "SYLVANA NOEL DE MATTOS RODRIGUEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Docente adjunta"
+        }
+      ]
+    },
+    {
+      "slug": "tamara-messano",
+      "name": "Tamara Messano",
+      "register": "TAMARA CATALINA MESSANO FAGUNDEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            },
+            {
+              "name": "Golf",
+              "department": "Montevideo"
+            },
+            {
+              "name": "Setiembre",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "valeria-gomez-de-freitas",
+      "name": "Valeria Gómez de Freitas",
+      "register": "VALERIA GOMEZ DE FREITAS SUM",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "camoc",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Colonia",
+              "department": "Colonia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vanessa-chappe",
+      "name": "Vanessa Chappe",
+      "register": "VANESSA STEPHANIE CHAPPE TEMPERAN",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Ciudad de Maldonado",
+              "department": "Maldonado",
+              "address": "Joaquín de Viana casi Ventura Alegre"
+            },
+            {
+              "name": "Piriápolis",
+              "department": "Maldonado",
+              "address": "Salta entre Av. Uruguay y Piria"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vanessa-ems",
+      "name": "Vanessa Ems",
+      "register": "VANESSA DEBORA EMS RUIZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Profesora"
+        }
+      ]
+    },
+    {
+      "slug": "vanessa-torowsky",
+      "name": "Vanessa Torowsky",
+      "register": "VANESSA TOROWSKY NUNEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "evangelico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Prado / Sayago \"Prudencia Castro\"",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 11:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "veronica-aiscar",
+      "name": "Verónica Aiscar",
+      "register": "VERONICA SUSANA AISCAR OLIVERA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "veronica-perez",
+      "name": "Verónica Pérez",
+      "register": "VERONICA ANAHLIA PEREZ RODRIGUEZ",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Jueves 08:00 a 13:00"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "victoria-leoni",
+      "name": "Victoria Leoni",
+      "register": "MARIA VICTORIA LEONI MELE",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "virginia-besio",
+      "name": "Virginia Besio",
+      "register": "VIRGINIA BESIO LEMA",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "cosem",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Lunes 08:30 a 13:00"
+              ]
+            },
+            {
+              "name": "Lagomar",
+              "department": "Canelones",
+              "address": "Av. Giannattasio Km 21.5 M34s9",
+              "hours": [
+                "Miércoles 13:00 a 15:00"
+              ]
+            },
+            {
+              "name": "Punta Carretas",
+              "department": "Montevideo",
+              "address": "Ellauri 461",
+              "hours": [
+                "Martes 10:30 a 12:30"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "virginia-bilat",
+      "name": "Virginia Bilat",
+      "register": "MARIA VIRGINIA BILAT GALIN",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "virginia-bonfiglio",
+      "name": "Virginia Bonfiglio",
+      "register": "VIRGINIA DANIELA BONFIGLIO GNAZZO",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Jueves 16:00 a 19:00"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "cosem",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Malvín",
+              "department": "Montevideo",
+              "address": "Av. Italia 4206 Y Mariscala",
+              "hours": [
+                "Lunes 13:00 a 15:40",
+                "Martes 14:00 a 16:30",
+                "Jueves 12:00 a 15:20",
+                "Viernes 10:00 a 16:00",
+                "Sábado 08:00 a 11:40"
+              ]
+            },
+            {
+              "name": "Lagomar",
+              "department": "Canelones",
+              "address": "Av. Giannattasio Km 21.5 M34s9",
+              "hours": [
+                "Martes 08:00 a 12:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "mp",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "virginia-ourthe-cabale",
+      "name": "Virginia Ourthe Cabale",
+      "register": "VIRGINIA OURTHE- CABALE LORENZO",
+      "titles": [
+        "ninos"
+      ],
+      "practices": [
+        {
+          "institution": "comepa",
+          "care": [
+            "ninos"
+          ],
+          "places": [
+            {
+              "name": "Paysandú",
+              "department": "Paysandú"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "viviana-martino-mesa",
+      "name": "Viviana Martino Mesa",
+      "register": "VIVIANA MARTINO MESA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Carrasco",
+              "department": "Montevideo",
+              "hours": [
+                "Miércoles 12:40 a 15:00"
+              ]
+            },
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Martes 16:00 a 16:40"
+              ]
+            }
+          ]
+        },
+        {
+          "institution": "summum",
+          "care": [
+            "adultos"
+          ],
+          "places": []
+        },
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Asistente"
+        }
+      ]
+    },
+    {
+      "slug": "viviana-navarro",
+      "name": "Viviana Navarro",
+      "register": "VIVIANA MONICA NAVARRO TELAINE",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "britanico",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Sede Central",
+              "department": "Montevideo",
+              "hours": [
+                "Lunes 09:00 a 13:20",
+                "Miércoles 09:20 a 11:20 (3°)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "viviana-porto",
+      "name": "Viviana Porto",
+      "register": "VIVIANA MARIA PORTO CESPEDES",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "udelar",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Facultad de Medicina",
+              "department": "Montevideo"
+            }
+          ],
+          "role": "Docente adjunta"
+        }
+      ]
+    },
+    {
+      "slug": "walter-gonzalez",
+      "name": "Walter González",
+      "register": "WALTER RAMON GONZALEZ GARCIA",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Agraciada",
+              "department": "Montevideo",
+              "address": "Avda. Agraciada 3691"
+            },
+            {
+              "name": "Parque Posadas",
+              "department": "Montevideo",
+              "address": "Pascual Costa 3879 local 6"
+            },
+            {
+              "name": "La Blanqueada",
+              "department": "Montevideo",
+              "address": "Luis Alberto de Herrera 2421"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "yamila-birriel",
+      "name": "Yamila Birriel",
+      "register": "YAMILA NATALY BIRRIEL GODAY",
+      "titles": [
+        "adultos"
+      ],
+      "practices": [
+        {
+          "institution": "casmu",
+          "care": [
+            "adultos"
+          ],
+          "places": [
+            {
+              "name": "Atlántida",
+              "department": "Canelones",
+              "address": "Roger Ballet s/n entre Av. Artigas y Rep. de Chile"
+            },
+            {
+              "name": "Salinas",
+              "department": "Canelones",
+              "address": "Zorrila de San Martín km. 37.800 entre Sarandí y Pitanga"
+            },
+            {
+              "name": "Portones",
+              "department": "Montevideo",
+              "address": "Av. Bolivia 2149 esquina Av. Italia"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

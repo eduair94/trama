@@ -1,11 +1,12 @@
 import { closeIssues } from '@/lib/newsletter';
 import { collect } from './collect';
 import { sendIssues } from './newsletter';
+import { psychiatrists } from './psychiatrists';
 import { triage } from './triage';
 import { alert, backup, clean } from './upkeep';
 import { write } from './write';
 
-/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13. */
+/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists` has none: a person runs it and reads what changed. */
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   collect,
   triage,
@@ -15,6 +16,7 @@ const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   clean,
   backup,
   alert,
+  psychiatrists,
 };
 
 let failed = false;

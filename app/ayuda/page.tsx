@@ -137,6 +137,12 @@ export default function Help() {
             andá directo a la emergencia.
           </p>
           <Steps steps={CARE_STEPS} numbered />
+          <p className="mt-6 max-w-text">
+            <Link href="/psiquiatras" className="link">
+              Lista de psiquiatras
+            </Link>
+            : dónde atienden, en qué horarios y cuánto cuesta cuando se publica.
+          </p>
           <div className="mt-6 border-3 border-line bg-wash p-5">
             <Body step={YOUTH_CENTRES} />
           </div>
