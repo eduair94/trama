@@ -20,6 +20,7 @@ test('the news and the sections are measured, with their filters', () => {
     expect(may(address), address).toBe(true);
   expect(may(`${HERE}/noticias/una-nota?utm_source=whatsapp&fbclid=abc`)).toBe(true);
   expect(may('/boletin/2026-12-25')).toBe(true);
+  expect(may('/boletin?estado=pendiente')).toBe(true);
 });
 test('what tells something about a person is not', () => {
   for (const address of [
@@ -34,6 +35,10 @@ test('what tells something about a person is not', () => {
     '/boletin/confirmar?t=clave',
     '/boletin/baja?t=clave',
     '/noticias/una-nota?algo=nuevo',
+    '/boletin?estado=confirmada',
+    '/boletin?estado=baja',
+    '/boletin?estado=vencida',
+    '/boletin?estado=pendiente&estado=baja',
     'https://otro.example/',
   ])
     expect(may(address), address).toBe(false);
@@ -63,6 +68,7 @@ test('a section nobody has thought about yet is not measured', () => {
 });
 test('a visit that comes from one of those pages is not measured either', () => {
   expect(cameFromPrivate(`${HERE}/noticias?q=litio`, HERE)).toBe(true);
+  expect(cameFromPrivate(`${HERE}/boletin?estado=baja`, HERE)).toBe(true);
   expect(cameFromPrivate(`${HERE}/noticias`, HERE)).toBe(false);
   expect(cameFromPrivate('https://www.google.com/', HERE)).toBe(false);
   expect(cameFromPrivate('', HERE)).toBe(false);
@@ -72,7 +78,7 @@ test('the marks other sites add to a link are not passed on', () => {
 });
 test('a no also ends the cookies a yes had left', () => {
   const tools = { gaId: 'G-ABC123' };
-  expect(answerCookies('si', tools)).toHaveLength(1);
+  expect(answerCookies('si', tools)).toEqual(['medicion=si; Path=/; Secure; SameSite=Lax; Max-Age=15552000']);
   expect(answerCookies('no', tools).slice(1)).toEqual(['trama_ga=; Path=/; Max-Age=0', 'trama_ga_ABC123=; Path=/; Max-Age=0']);
 });
 test('the question names only the companies in use', () => {
@@ -83,9 +89,10 @@ test('the question names only the companies in use', () => {
   ]);
 });
 test('pages may reach another site only for a reader who agreed', () => {
-  const policy = (cookie?: string) =>
-    proxy(new NextRequest(`${HERE}/`, { headers: cookie ? { cookie } : {} })).headers.get('Content-Security-Policy')!;
+  const policy = (cookie?: string, more = {}) =>
+    proxy(new NextRequest(`${HERE}/`, { headers: { ...(cookie && { cookie }), ...more } })).headers.get('Content-Security-Policy')!;
   for (const cookie of [undefined, 'medicion=no', 'medicion=otra']) expect(policy(cookie)).not.toContain('https:');
+  expect(policy('medicion=si', { 'sec-gpc': '1' })).not.toContain('https:');
   expect(policy('medicion=si')).toMatch(/connect-src 'self' https:\/\/www\.googletagmanager\.com/);
 });
 test('an answer goes back to the page it was given on, never to another site', () => {

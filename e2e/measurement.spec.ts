@@ -50,18 +50,22 @@ test('a yes measures the news and stops before the help page', async ({ page }) 
   await expect.poll(async () => (await sent(page)).length).toBe(2);
   expect((await sent(page))[1]![1]).toMatch(/^\/noticias\/./);
 
-  // Without loading the site again: the scripts are still there and must not see it.
-  await page.getByRole('link', { name: 'Pedir ayuda' }).click();
+  // The help page is loaded anew, so nothing of theirs is in it.
+  const heard = outside.length;
+  await page.getByRole('link', { name: 'Pedir ayuda', exact: true }).click();
   await expect(page).toHaveURL(/\/ayuda$/);
-  expect(await off(page)).toBe(true);
-  expect(await clarity(page)).toEqual(['consentv2', 'stop']);
   await page.waitForTimeout(500);
-  expect(await sent(page)).toHaveLength(2);
+  expect([await sent(page), await clarity(page), outside.slice(heard)]).toEqual([[], [], []]);
 
   await page.getByRole('link', { name: 'Trama', exact: true }).first().click();
-  await expect.poll(async () => (await sent(page))[2]).toEqual(['page_view', '/']);
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/']]);
   expect(await off(page)).toBe(false);
-  expect(await clarity(page)).toEqual(['consentv2', 'stop', 'start', 'consentv2']);
+
+  // Back to it, from a page where they run.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await expect.poll(() => clarity(page)).toEqual([]);
+  expect(await sent(page)).toEqual([]);
   expect(errors).toEqual([]);
 });
 
@@ -85,6 +89,41 @@ test('a yes does not reach searches, help, or the answer changed in Privacidad',
   expect(outside).toEqual([]);
 });
 
+test('a no in one tab stops the others at once', async ({ page, context }) => {
+  await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  const other = await context.newPage();
+  await watch(other);
+  await other.goto('/privacidad');
+  await other.locator('main').getByRole('button', { name: 'No, gracias' }).click();
+  await expect(other.getByText('Hoy la medición está rechazada')).toBeVisible();
+  await expect.poll(() => off(page)).toBe(true);
+  await page.locator('main h2 a, main h3 a').first().click();
+  await expect(page).toHaveURL(/\/noticias\/./);
+  await page.waitForTimeout(400);
+  expect(await sent(page)).toHaveLength(1);
+  expect(await clarity(page)).toEqual(['consentv2', 'stop']);
+});
+
+test('the result of a newsletter link is not measured, and nothing is asked there', async ({ page }) => {
+  const outside = await watch(page);
+  await page.goto('/privacidad');
+  await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  outside.length = 0;
+  for (const state of ['confirmada', 'baja', 'vencida']) {
+    await page.goto(`/boletin?estado=${state}`);
+    await page.waitForTimeout(300);
+    expect(await sent(page), state).toEqual([]);
+  }
+  expect(outside).toEqual([]);
+  await page.context().clearCookies();
+  await page.goto('/boletin?estado=baja');
+  await expect(question(page)).toHaveCount(0);
+});
+
 test('a source that is opened counts, by its site only', async ({ page }) => {
   await watch(page);
   await page.goto('/como-trabajamos');
@@ -104,5 +143,14 @@ test('nobody is asked for anything on the pages for asking for help, nor when th
   const other = await context.newPage();
   await other.goto('/');
   await expect(question(other)).toHaveCount(0);
+  // Also when it was turned on after a yes.
+  const outside = await watch(other);
+  const { origin } = new URL(other.url());
+  await context.addCookies([{ name: 'medicion', value: 'si', url: origin }]);
+  await other.goto('/privacidad');
+  await expect(other.getByText('no te medimos, aunque hayas aceptado antes')).toBeVisible();
+  await expect(other.locator('main').getByRole('button', { name: 'Acepto' })).toHaveCount(0);
+  await other.waitForTimeout(300);
+  expect(outside).toEqual([]);
   await context.close();
 });

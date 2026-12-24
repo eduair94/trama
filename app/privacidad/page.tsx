@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import Link from 'next/link';
 import { MeasurementForm } from '@/components/measurement-question';
 import { Heading, Outside, Page } from '@/components/ui';
-import { ANSWER_COOKIE, companies, measurementTools } from '@/lib/measurement';
+import { ANSWER_COOKIE, companies, measurementTools, refusesSharing } from '@/lib/measurement';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 export default async function Privacy() {
   const tools = measurementTools();
   const answer = (await cookies()).get(ANSWER_COOKIE)?.value;
+  const refused = refusesSharing(await headers());
   return (
     <>
       <Heading title="Privacidad">
@@ -43,8 +44,8 @@ export default async function Privacy() {
                 {tools.gaId && (
                   <li>
                     Google, con Analytics: qué noticias y secciones abrís, desde qué sitio llegaste, a qué sitio vas cuando abrís una
-                    fuente, y tu país y tipo de aparato. Deja una cookie propia de este sitio, que dura 180 días, para reconocer que
-                    volviste.
+                    fuente, si te suscribís al boletín, y tu país y tipo de aparato. Como todo sitio al que se conecta tu navegador, ve tu
+                    dirección de internet. Deja dos cookies propias de este sitio, que duran 180 días, para reconocer que volviste.
                   </li>
                 )}
                 {tools.clarityId && (
@@ -63,14 +64,16 @@ export default async function Privacy() {
                 correo, y apagamos las funciones de publicidad de Google.
               </p>
               <p>
-                {answer === 'si'
-                  ? 'Hoy la medición está aceptada en este navegador.'
-                  : answer === 'no'
-                    ? 'Hoy la medición está rechazada en este navegador.'
-                    : 'Todavía no respondiste en este navegador, así que no te medimos.'}{' '}
-                Podés cambiar tu respuesta cuando quieras:
+                {refused
+                  ? 'Tu navegador les pide a los sitios que no compartan tus datos. Le hacemos caso: no te medimos, aunque hayas aceptado antes.'
+                  : answer === 'si'
+                    ? 'Hoy la medición está aceptada en este navegador.'
+                    : answer === 'no'
+                      ? 'Hoy la medición está rechazada en este navegador.'
+                      : 'Todavía no respondiste en este navegador, así que no te medimos.'}
+                {!refused && ' Podés cambiar tu respuesta cuando quieras. La guardamos 180 días en una cookie de este sitio:'}
               </p>
-              <MeasurementForm />
+              {!refused && <MeasurementForm />}
               <p>Hasta el 24 de diciembre de 2026 el sitio no usaba ninguna medición. Esta página cambió ese día.</p>
             </>
           )}

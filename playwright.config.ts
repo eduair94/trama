@@ -29,6 +29,8 @@ export default defineConfig({
       // The question shows; e2e/measurement.spec.ts answers for both companies, so nothing reaches them.
       GA_ID: 'G-PRUEBA',
       CLARITY_ID: 'prueba',
+      // Starts the error report as production does; nothing listens there.
+      SENTRY_DSN: 'http://prueba@127.0.0.1:1/1',
     },
   },
 });

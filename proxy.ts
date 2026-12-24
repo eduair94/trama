@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { ANSWER_COOKIE, MEASUREMENT_HOSTS } from '@/lib/measurement';
+import { ANSWER_COOKIE, hasAgreed, MEASUREMENT_HOSTS } from '@/lib/measurement';
 
 /**
  * A Content-Security-Policy per request: only scripts carrying this request's nonce run, and they reach no other
@@ -8,7 +8,7 @@ import { ANSWER_COOKIE, MEASUREMENT_HOSTS } from '@/lib/measurement';
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const dev = process.env.NODE_ENV === 'development';
-  const measured = request.cookies.get(ANSWER_COOKIE)?.value === 'si' ? ` ${MEASUREMENT_HOSTS}` : '';
+  const measured = hasAgreed(request.cookies.get(ANSWER_COOKIE)?.value, request.headers) ? ` ${MEASUREMENT_HOSTS}` : '';
   const policy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,

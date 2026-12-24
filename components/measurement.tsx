@@ -2,7 +2,15 @@
 
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { cameFromPrivate, GA_COOKIE_PREFIX, GA_COOKIE_SECONDS, mayMeasure, withoutClickIds, type Tools } from '@/lib/measurement';
+import {
+  cameFromPrivate,
+  GA_COOKIE_PREFIX,
+  GA_COOKIE_SECONDS,
+  mayMeasure,
+  stillAgrees,
+  withoutClickIds,
+  type Tools,
+} from '@/lib/measurement';
 
 type Call = (...args: unknown[]) => void;
 declare global {
@@ -52,8 +60,8 @@ function startClarity(id: string) {
 }
 
 /**
- * Runs only for a reader who said yes, and only on the pages lib/measurement.ts names. It stops before the
- * address changes to any other page, so neither tool gets to read it.
+ * Runs only for a reader who said yes, and only on the pages lib/measurement.ts names. Every other page is loaded
+ * anew, so it never shares a document with the tools; stopping them before the address changes is the second lock.
  */
 export function Measurement({ gaId, clarityId }: Tools) {
   const path = usePathname();
@@ -67,6 +75,9 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (running.current) window.clarity?.('stop');
       running.current = false;
     };
+    const stopUnlessAgreed = () => {
+      if (!stillAgrees()) stop();
+    };
     const stopBefore = (address?: string | URL | null) => {
       if (address && !mayMeasure(String(address), origin)) stop();
     };
@@ -79,40 +90,60 @@ export function Measurement({ gaId, clarityId }: Tools) {
       stopBefore(args[2]);
       return replaceState.apply(this, args);
     };
-    const onBack = () => stopBefore(window.location.href);
-    const onClick = (event: MouseEvent) => {
-      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="http"]');
-      if (!running.current || !link || link.origin === origin) return;
-      window.gtag?.('event', 'source_open', { link_domain: link.hostname });
-      window.clarity?.('event', 'source_open');
+    const onBack = (event: Event) => {
+      if (!running.current || mayMeasure(window.location.href, origin)) return;
+      stop();
+      event.stopImmediatePropagation();
+      window.location.reload();
     };
+    const onClick = (event: MouseEvent) => {
+      stopUnlessAgreed();
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
+      if (!running.current || !link) return;
+      if (link.protocol.startsWith('http') && link.origin !== origin) {
+        window.gtag?.('event', 'source_open', { link_domain: link.hostname });
+        window.clarity?.('event', 'source_open');
+      } else if (!mayMeasure(link.href, origin)) {
+        // Neither the tools nor the router hear of this click: the browser follows the link by itself.
+        stop();
+        event.stopPropagation();
+      }
+    };
+    const onSubmit = (event: SubmitEvent) => {
+      if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') stop();
+    };
+    const store = (window as { cookieStore?: EventTarget }).cookieStore;
+    store?.addEventListener('change', stopUnlessAgreed);
+    // Where the browser has no cookieStore, and for a page the back button brings back.
+    for (const name of ['pageshow', 'focus', 'visibilitychange']) window.addEventListener(name, stopUnlessAgreed, true);
     window.addEventListener('popstate', onBack, true);
-    document.addEventListener('click', onClick, true);
+    window.addEventListener('click', onClick, true);
+    window.addEventListener('submit', onSubmit, true);
     return () => {
       stop();
       Object.assign(window.history, { pushState, replaceState });
+      store?.removeEventListener('change', stopUnlessAgreed);
+      for (const name of ['pageshow', 'focus', 'visibilitychange']) window.removeEventListener(name, stopUnlessAgreed, true);
       window.removeEventListener('popstate', onBack, true);
-      document.removeEventListener('click', onClick, true);
+      window.removeEventListener('click', onClick, true);
+      window.removeEventListener('submit', onSubmit, true);
     };
   }, [gaId]);
 
   useEffect(() => {
     const { href, origin } = window.location;
-    if (!mayMeasure(href, origin) || cameFromPrivate(document.referrer, origin)) return;
+    if (!stillAgrees() || !mayMeasure(href, origin) || cameFromPrivate(document.referrer, origin)) return;
+    // The address stands in for the title: the document's own may still be that of the page before, which can be a search.
+    const page = { page_location: withoutClickIds(href), page_title: path };
     if (gaId) {
       Object.assign(window, { [`ga-disable-${gaId}`]: false });
       startAnalytics(gaId);
     }
     if (clarityId && !running.current) startClarity(clarityId);
     running.current = true;
-    // The title of the new page arrives a moment after its address.
-    const timer = window.setTimeout(() => {
-      const page = { page_location: withoutClickIds(href), page_title: document.title };
-      window.gtag?.('set', page);
-      window.gtag?.('event', 'page_view', page);
-      if (path === '/boletin' && new URLSearchParams(query).get('estado') === 'pendiente') window.gtag?.('event', 'newsletter_signup');
-    }, 300);
-    return () => window.clearTimeout(timer);
+    window.gtag?.('set', page);
+    window.gtag?.('event', 'page_view', page);
+    if (path === '/boletin' && new URLSearchParams(query).get('estado') === 'pendiente') window.gtag?.('event', 'newsletter_signup');
   }, [gaId, clarityId, path, query]);
 
   return null;
@@ -120,6 +151,6 @@ export function Measurement({ gaId, clarityId }: Tools) {
 
 /** Hides the question on the pages that are not measured, also when the reader gets there without loading the site again. */
 export const OnMeasuredPages = ({ children }: { children: ReactNode }) => {
-  const path = usePathname();
-  return mayMeasure(path, 'https://trama.invalid') ? children : null;
+  const address = `${usePathname()}?${useSearchParams()}`;
+  return mayMeasure(address, 'https://trama.invalid') ? children : null;
 };

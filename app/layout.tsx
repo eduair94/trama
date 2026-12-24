@@ -4,7 +4,7 @@ import { cookies, headers } from 'next/headers';
 import { Footer, Header } from '@/components/chrome';
 import { Measurement } from '@/components/measurement';
 import { MeasurementQuestion } from '@/components/measurement-question';
-import { ANSWER_COOKIE, companies, measurementTools } from '@/lib/measurement';
+import { ANSWER_COOKIE, companies, hasAgreed, measurementTools, refusesSharing } from '@/lib/measurement';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -41,8 +41,8 @@ const AsWritten = ({ mark }: { mark: 'email_off' | '/email_off' }) => (
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const tools = measurementTools();
   const answer = (await cookies()).get(ANSWER_COOKIE)?.value;
-  // A browser set to ask sites not to share data has already answered.
-  const ask = companies(tools) && !answer && (await headers()).get('sec-gpc') !== '1';
+  const asked = await headers();
+  const ask = companies(tools) && !answer && !refusesSharing(asked);
   return (
     <html lang="es-UY" className={`${rambla.variable} ${faustina.variable}`}>
       {/* The mark is for Clarity: it records shapes and movement, never the words. */}
@@ -61,7 +61,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         </main>
         <Footer />
         <AsWritten mark="/email_off" />
-        {answer === 'si' && <Measurement {...tools} />}
+        {hasAgreed(answer, asked) && <Measurement {...tools} />}
       </body>
     </html>
   );

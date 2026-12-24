@@ -10,7 +10,9 @@ const MEASURED = [
   /^\/boletin(?:\/\d{4}-\d\d-\d\d)?$/,
   /^\/(?:datos|profesionales|como-trabajamos|correcciones|privacidad|accesibilidad)$/,
 ];
-const PAGE_STATE = ['tema', 'pagina', 'para', 'edicion', 'estado'];
+const PAGE_STATE = ['tema', 'pagina', 'para', 'edicion'];
+/** Of the newsletter page, only what the form itself answers: that somebody confirmed or left is between them and us. */
+const FORM_STATE = ['pendiente', 'correo', 'limite', 'envio', 'sin-correo'];
 const CAMPAIGN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 /** What other sites add to a link: it does not stop the measurement, and it is not passed on. */
 const CLICK_IDS = ['fbclid', 'gclid', 'gbraid', 'wbraid', 'srsltid', 'igsh', 'msclkid'];
@@ -20,7 +22,9 @@ export function mayMeasure(address: string, origin: string) {
   return (
     url.origin === origin &&
     MEASURED.some((page) => page.test(url.pathname)) &&
-    [...url.searchParams.keys()].every((name) => [...PAGE_STATE, ...CAMPAIGN, ...CLICK_IDS].includes(name))
+    [...url.searchParams].every(([name, value]) =>
+      name === 'estado' ? FORM_STATE.includes(value) : [...PAGE_STATE, ...CAMPAIGN, ...CLICK_IDS].includes(name),
+    )
   );
 }
 
@@ -45,13 +49,19 @@ export const companies = ({ gaId, clarityId }: Tools) => [gaId && 'Google', clar
 export const ANSWER_COOKIE = 'medicion';
 export type Answer = 'si' | 'no';
 export const isAnswer = (value: unknown): value is Answer => value === 'si' || value === 'no';
+/** A browser that asks sites not to share data (`Sec-GPC: 1`) has answered no, whatever was answered before. */
+export const refusesSharing = (headers: Pick<Headers, 'get'>) => headers.get('sec-gpc') === '1';
+export const hasAgreed = (answer: string | undefined, headers: Pick<Headers, 'get'>) => answer === 'si' && !refusesSharing(headers);
+/** The same, asked in the page: a no given in another tab counts here from that moment. */
+export const stillAgrees = () =>
+  document.cookie.split('; ').includes(`${ANSWER_COOKIE}=si`) && !(navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl;
 
 /** Analytics' own cookies carry this prefix and stay on this host: cambio-uruguay.com and its other sites never see them. */
 export const GA_COOKIE_PREFIX = 'trama';
 const DAYS = 180;
-/** The answer, and with a no, the end of what a yes had left. */
+/** The answer, which the page can read (stillAgrees), and with a no, the end of what a yes had left. */
 export const answerCookies = (answer: Answer, { gaId }: Tools) => [
-  `${ANSWER_COOKIE}=${answer}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${DAYS * 86_400}`,
+  `${ANSWER_COOKIE}=${answer}; Path=/; Secure; SameSite=Lax; Max-Age=${DAYS * 86_400}`,
   ...(answer === 'no' && gaId
     ? [`${GA_COOKIE_PREFIX}_ga`, `${GA_COOKIE_PREFIX}_ga_${gaId.replace(/^G-/, '')}`].map((name) => `${name}=; Path=/; Max-Age=0`)
     : []),
