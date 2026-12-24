@@ -1,3 +1,4 @@
+import type { SymbolName } from '@/components/symbols';
 import { addDays, daysBetween } from './dates';
 
 export interface Source {
@@ -22,7 +23,9 @@ export interface Milestone {
 export interface Process {
   slug: string;
   title: string;
-  symbol: string;
+  /** Title for search results, with the words people look for. */
+  searchTitle: string;
+  symbol: SymbolName;
   summary: string;
   plain: string[];
   pro: string[];

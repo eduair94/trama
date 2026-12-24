@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import { companies, type Tools } from '@/lib/measurement';
 import { OnMeasuredPages } from './measurement';
-import { Button, Page } from './ui';
+import { Button, Inside, Page } from './ui';
 
 /** Two buttons that weigh the same, in a plain form. */
 export const MeasurementForm = () => (
@@ -22,10 +21,7 @@ export const MeasurementQuestion = ({ tools }: { tools: Tools }) => (
       <Page className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2.5">
         <p className="max-w-text">
           ¿Nos ayudás a mejorar Trama? Si aceptás, le contamos a {companies(tools)} qué noticias y secciones leés. Nunca lo que buscás, ni
-          si entrás a Ayuda, Psiquiatras o Tratamientos.{' '}
-          <Link href="/privacidad" className="link">
-            Más detalles
-          </Link>
+          si entrás a Ayuda, Psiquiatras o Tratamientos. <Inside href="/privacidad">Más detalles</Inside>
         </p>
         <MeasurementForm />
       </Page>
