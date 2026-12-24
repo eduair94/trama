@@ -42,7 +42,7 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 - **A database column:** `LATER_COLUMNS` in `lib/db.ts`, so the file in production gets it too.
 - **A commitment:** an entry in `content/processes.ts`. Dates may be a year or a month when nobody published a day.
 - **A page:** add it to `PAGES` in `e2e/pages.spec.ts` and to `app/sitemap.ts`.
-- **A psychiatrist:** never by hand in `content/psychiatrists.json`: `npm run jobs -- psychiatrists` writes it from the pages of the institutions and the register of the Ministry, and you read the diff. An institution is an entry in `content/institutions.ts` and a reader in `pipeline/psychiatrists.ts`; a private practice, an entry in `content/private-practice.ts`. The names the job rejects are for you, not for publishing.
+- **A psychiatrist:** never by hand in `content/psychiatrists.json`: `npm run jobs -- psychiatrists` writes it from the pages of the institutions and the register of the Ministry. `directory.yml` runs it every Monday, commits to `main` and starts CI; a red run lists what a person has to look at (lines with REVISAR). MP needs copies of its pages saved from a browser in `data/mp`. An institution is an entry in `content/institutions.ts` and a reader in `pipeline/psychiatrists.ts`; a private practice, an entry in `content/private-practice.ts`. The names the job rejects are for you, not for publishing.
 - **A setting:** `.env.example`; in production also `SECRET_KEYS` of the deploy gate, `ci.yml` and the repository secret.
 
 ## Model calls

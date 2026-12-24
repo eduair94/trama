@@ -1,0 +1,56 @@
+name: Directory of psychiatrists
+
+# Every Monday: reads the pages of the institutions and the register of the Ministry again, and publishes what changed.
+# A page that does not answer keeps what it said, with the day it was last read. A red run means a person has to look:
+# the last step says at what. A pull request that touches the job runs it without publishing.
+
+on:
+  schedule:
+    - cron: '20 9 * * 1' # 6:20 in Montevideo
+  workflow_dispatch: {}
+  pull_request:
+    paths: [pipeline/psychiatrists.ts, .github/workflows/directory.yml]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: directory-${{ github.ref }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Read every page again
+        run: |
+          npm run jobs --silent -- psychiatrists | tee "$RUNNER_TEMP/log.txt"
+          git diff --stat
+      - run: npm test
+      - name: Publish
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- content/psychiatrists.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: weekly reading of the directory of psychiatrists' -- content/psychiatrists.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with this token starts no workflow, so CI, which also deploys, is started by hand.
+          gh workflow run ci.yml --ref main
+      - name: What a person has to look at
+        if: github.event_name != 'pull_request'
+        run: |
+          if grep '^REVISAR' "$RUNNER_TEMP/log.txt" | sed 's/^/::error::/'; then exit 1; fi

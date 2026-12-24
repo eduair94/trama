@@ -38,13 +38,25 @@ export default function Privacy() {
           <p>
             Publicamos datos de tu trabajo que ya son públicos: tu nombre y tu título en el registro del Ministerio de Salud Pública, y los
             lugares, horarios y teléfonos que publica tu institución o tu propia página. No publicamos tu cédula ni tu domicilio particular.
-            Pedí un cambio o la baja desde <Link href="/contacto?sobre=/psiquiatras">Contacto</Link>, sin explicar por qué.
+          </p>
+          <p>
+            Así leemos la ley 18.331, sin que sea un dictamen: el consentimiento previo no es necesario cuando los datos vienen de fuentes
+            públicas (<Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/9">artículo 9, literal A</Outside>), el{' '}
+            <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/9_BIS">artículo 9 bis</Outside> dice cuáles son, y en esos casos
+            también se pueden comunicar (<Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/17">artículo 17, literal B</Outside>
+            ).
+          </p>
+          <p>
+            Igual podés pedir un cambio o la baja desde <Link href="/contacto?sobre=/psiquiatras">Contacto</Link>, sin explicar por qué. La
+            ley da cinco días hábiles como máximo para hacerlo o responderte (
+            <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/15">artículo 15</Outside>).
           </p>
           <h2>Tus derechos</h2>
           <p>
-            La <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008">ley 18.331</Outside> te da derecho a ver, corregir y borrar
-            tus datos. Pedilo desde <Link href="/contacto">Contacto</Link>. Responsable de la base: {SITE.responsible}. También podés
-            reclamar ante la{' '}
+            La <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008">ley 18.331</Outside> te da derecho a ver (
+            <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/14">artículo 14</Outside>), corregir y borrar tus datos (
+            <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/15">artículo 15</Outside>). Pedilo desde{' '}
+            <Link href="/contacto">Contacto</Link>. Responsable de la base: {SITE.responsible}. También podés reclamar ante la{' '}
             <Outside href="https://www.gub.uy/unidad-reguladora-control-datos-personales/">
               Unidad Reguladora y de Control de Datos Personales
             </Outside>

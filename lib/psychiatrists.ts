@@ -51,9 +51,10 @@ export interface Psychiatrist extends Listed {
   own: PrivatePractice[];
 }
 interface Directory {
-  /** Day the register was closed, and day the job read the pages (`readOn` of an institution, when a person did). */
+  /** Day the register was closed. */
   registerOn: string;
-  checkedOn: string;
+  /** Day each institution was last read. One that does not answer keeps what it said and its older day. */
+  readOn: Record<InstitutionKey, string>;
   people: Listed[];
 }
 

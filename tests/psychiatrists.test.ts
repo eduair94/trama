@@ -24,6 +24,8 @@ import {
   familyFirst,
   givenFirst,
   matchName,
+  missingFrom,
+  nextPrices,
   parseBritanico,
   parseCamoc,
   parseCasmu,
@@ -33,6 +35,7 @@ import {
   parseMp,
   parseRegister,
   parseSummum,
+  shrank,
   withComma,
   type Registered,
 } from '@/pipeline/psychiatrists';
@@ -168,7 +171,7 @@ describe('the list', () => {
     const { people, problems } = assemble([found('cosem'), found('mp'), found('mp', 'Dr. Bruno Ejemplo')], REGISTERED, []);
     expect(people).toHaveLength(1);
     expect(people[0]).toMatchObject({ slug: 'ana-prueba', name: 'Ana Prueba', register: 'ANA LAURA PRUEBA MODELO' });
-    expect(people[0]!.practices.map((practice) => practice.institution)).toEqual(['cosem', 'mp']);
+    expect(people[0]!.practices.map((practice) => practice.institution)).toEqual(['mp', 'cosem']);
     expect(people[0]).not.toHaveProperty('id');
     expect(problems).toHaveLength(1);
   });
@@ -187,8 +190,31 @@ describe('the list', () => {
       REMOVED.pop();
     }
   });
+  test('an institution that could not be read keeps its people, and only it', () => {
+    const before = assemble([found('cosem'), found('mp'), found('mp', 'Dra. Carla Del Prado')], REGISTERED, []).people;
+    const now = assemble([], REGISTERED, before, ['cosem']).people;
+    expect(now).toEqual([{ ...before[0], practices: before[0]!.practices.filter((practice) => practice.institution === 'cosem') }]);
+    expect(assemble([found('cosem'), found('mp')], REGISTERED, before, []).people).toEqual([before[0]]);
+    // Whoever lost the title is not kept.
+    expect(assemble([], REGISTERED.slice(1), before, ['cosem']).people).toEqual([]);
+  });
   test('names in capitals get their accents and particles', () => {
     expect(displayName({ given: 'MA. INES', family: 'DE LOS SANTOS' }, accentsFrom([]))).toBe('María Inés de los Santos');
+  });
+});
+
+describe('what the weekly run watches', () => {
+  test('a page that loses many people at once is not believed', () => {
+    expect([shrank(40, 30), shrank(40, 20), shrank(2, 0), shrank(10, 5)]).toEqual([false, true, false, true]);
+  });
+  test('the next price list', () => {
+    expect(nextPrices('https://example.org/iamc-julio-2026')).toBe('https://example.org/iamc-enero-2027');
+    expect(nextPrices('https://example.org/iamc-enero-2027')).toBe('https://example.org/iamc-julio-2027');
+  });
+  test('a private practice page that no longer names the person or the phone', () => {
+    const practice = { name: { given: 'Ana', family: 'Prueba' }, phone: '099 123 456' };
+    expect(missingFrom('<p>Dra. Ana PRUEBA</p><a href="https://wa.me/59899123456">Escribinos</a>', practice)).toEqual([]);
+    expect(missingFrom('<p>Equipo</p>', practice)).toEqual(['el apellido', 'el teléfono']);
   });
 });
 

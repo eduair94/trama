@@ -1,6 +1,6 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import { INSTITUTIONS, type InstitutionKey } from '@/content/institutions';
+import { CEILINGS, INSTITUTIONS, institution as entryOf, type InstitutionKey } from '@/content/institutions';
 import { PRIVATE_PRACTICE } from '@/content/private-practice';
 import { REMOVED } from '@/content/removed-psychiatrists';
 import { TEACHERS } from '@/content/teaching';
@@ -10,15 +10,16 @@ import { plain, slugify } from '@/lib/text';
 import { fetchText, mapLimit } from './http';
 
 /*
- * The directory of psychiatrists. It runs by hand (`npm run jobs -- psychiatrists`) and writes
- * `content/psychiatrists.json`, which a person reads as a diff before it is published.
+ * The directory of psychiatrists: writes `content/psychiatrists.json`. `.github/workflows/directory.yml` runs it every
+ * week and publishes the result; a person can run it too (`npm run jobs -- psychiatrists`). What it cannot settle on its
+ * own it leaves as it was and reports in a line that starts with REVISAR, which turns that run red.
  *
  * A person is listed only when both are true: an institution, or their own page, says where they work now, and the
  * register of the Ministry has their title in psychiatry. The register alone would list people who no longer practise.
  * Its identity numbers are used here to count people and are never written down.
  */
 const FILE = 'content/psychiatrists.json';
-/** MP asks programs to prove they are a browser, so a person saves its pages (and updates `readOn` in INSTITUTIONS). */
+/** MP asks programs to prove they are a browser, so a person saves its pages from time to time. */
 const MP_COPIES = 'data/mp';
 
 export interface Name {
@@ -369,6 +370,10 @@ export const displayName = ({ given, family }: Name, accents: Map<string, string
     })
     .replace(/(?<= )(De( L(a|as|os))?|Del|Di|Y)(?= )/g, (particle) => particle.toLowerCase());
 
+/** The same order whether an institution was read now or kept from before. */
+const ORDER = Object.keys(INSTITUTIONS);
+const inOrder = (practices: Practice[]) => practices.sort((a, b) => ORDER.indexOf(a.institution) - ORDER.indexOf(b.institution));
+
 interface Finding {
   institution?: InstitutionKey;
   row: Row;
@@ -379,7 +384,8 @@ interface Entry {
   names: Name[];
   practices: Map<InstitutionKey, Practice>;
 }
-export function assemble(findings: Finding[], register: Registered[], before: Listed[]) {
+/** `kept` are the institutions that could not be read this time: their people stay as they were. */
+export function assemble(findings: Finding[], register: Registered[], before: Listed[], kept: InstitutionKey[] = []) {
   const accents = accentsFrom(findings.map(({ row }) => row));
   const slugs = new Map(before.map((person) => [person.register, person.slug]));
   const people = new Map<string, Entry>();
@@ -410,6 +416,15 @@ export function assemble(findings: Finding[], register: Registered[], before: Li
     if (known) known.hours = [...new Set([...(known.hours ?? []), ...hours])];
     else practice.places.push({ ...rest, hours });
   }
+  for (const earlier of before) {
+    const practices = earlier.practices.filter((practice) => kept.includes(practice.institution));
+    const person = register.find((one) => one.name === earlier.register);
+    if (!practices.length || !person || REMOVED.includes(fingerprint(person.name))) continue;
+    const entry: Entry = people.get(person.id) ?? { person, names: [], practices: new Map() };
+    people.set(person.id, entry);
+    entry.names.push({ given: earlier.name, family: '' });
+    for (const practice of practices) entry.practices.set(practice.institution, structuredClone(practice));
+  }
   const own = new Map(
     PRIVATE_PRACTICE.flatMap((practice) => {
       const match = matchName(practice.name, register);
@@ -435,7 +450,7 @@ export function assemble(findings: Finding[], register: Registered[], before: Li
         if (!place.address) delete place.address;
         if (!place.note) delete place.note;
       }
-    return { slug, name, register: person.name, titles: person.titles.toSorted(), practices: [...practices.values()] };
+    return { slug, name, register: person.name, titles: person.titles.toSorted(), practices: inOrder([...practices.values()]) };
   });
   return { people: listed.sort((a, b) => a.name.localeCompare(b.name, 'es')), problems: [...problems].sort() };
 }
@@ -453,6 +468,11 @@ async function readRegister() {
 }
 
 const read = (key: InstitutionKey) => fetchText(INSTITUTIONS[key].source.url);
+/** Day the copies of MP were saved. */
+const savedOn = () => {
+  const oldest = Math.min(...readdirSync(MP_COPIES).map((file) => statSync(`${MP_COPIES}/${file}`).mtimeMs));
+  return new Date(oldest).toLocaleDateString('en-CA', { timeZone: 'America/Montevideo' });
+};
 const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
   britanico: async () => {
     const rows = async (id: number, care: Care) =>
@@ -518,29 +538,109 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
     ),
 };
 
+interface Earlier {
+  registerOn: string;
+  readOn: Partial<Record<InstitutionKey, string>>;
+  people: Listed[];
+}
+const daysSince = (day: string) => Math.round((Date.parse(today()) - Date.parse(day)) / 86_400_000);
+/** Days before a person should look: the job reads most pages every week, and a person reads the rest. */
+const WEEKLY_LIMIT = 21;
+const BY_HAND_LIMIT = 120;
+const BY_HAND: InstitutionKey[] = ['mp', 'udelar'];
+
+/** The Ministry publishes prices in January and July, each on a page of its own. */
+export function nextPrices(url: string) {
+  const [, month, year] = url.match(/(enero|julio)-(\d{4})$/) ?? [];
+  if (!month) throw new Error('la dirección de los precios no termina en mes y año');
+  return url.replace(/(enero|julio)-\d{4}$/, month === 'enero' ? `julio-${year}` : `enero-${Number(year) + 1}`);
+}
+
+/** What a private practice page must still say for its entry to stand: the surname and the phone. */
+export function missingFrom(html: string, practice: { name: Name; phone?: string }) {
+  const text = load(html).text();
+  const digits = (value: string) => value.replace(/\D/g, '').replace(/^0/, '');
+  const surname = words(practice.name.family).every((word) => plain(text).includes(word));
+  const phone = !practice.phone || digits(html).includes(digits(practice.phone));
+  return [...(surname ? [] : ['el apellido']), ...(phone ? [] : ['el teléfono'])];
+}
+
+/** Things written by hand that changed at their source: only a person can update them. */
+async function changedByHand() {
+  const isGone = (error: Error) => /HTTP (404|410)/.test(error.message);
+  const practices = await mapLimit(PRIVATE_PRACTICE, 4, async (practice) => {
+    const old =
+      daysSince(practice.checkedOn) > BY_HAND_LIMIT ? [`REVISAR ${practice.slug}: leída por última vez el ${practice.checkedOn}`] : [];
+    try {
+      const missing = missingFrom(await fetchText(practice.source.url), practice);
+      return [...old, ...(missing.length ? [`REVISAR ${practice.slug}: su página ya no dice ${missing.join(' ni ')}`] : [])];
+    } catch (error) {
+      return [
+        ...old,
+        `${isGone(error as Error) ? 'REVISAR ' : ''}${practice.slug}: su página no se pudo leer (${(error as Error).message})`,
+      ];
+    }
+  });
+  const prices = await fetchText(nextPrices(CEILINGS.url)).then(
+    () => [`REVISAR precios: el MSP publicó los nuevos en ${nextPrices(CEILINGS.url)}`],
+    (error: Error) => (isGone(error) ? [] : [`precios: no se pudo ver si hay nuevos (${error.message})`]),
+  );
+  return [...practices.flat(), ...prices];
+}
+
+const countOf = (people: Listed[], institution: InstitutionKey) =>
+  people.filter((person) => person.practices.some((practice) => practice.institution === institution)).length;
+/** A page that suddenly lists far fewer people probably changed its format. */
+export const shrank = (before: number, now: number) => before - now > Math.max(3, before * 0.3);
+
 export async function psychiatrists() {
-  const before = JSON.parse(readFileSync(FILE, 'utf8')) as { people: Listed[] };
-  const [{ register, on }, lists] = await Promise.all([
+  const before = JSON.parse(readFileSync(FILE, 'utf8')) as Earlier;
+  const keys = Object.keys(READERS) as InstitutionKey[];
+  const failed = new Map<InstitutionKey, string>();
+  const [{ register, on }, lists, byHand] = await Promise.all([
     readRegister(),
-    mapLimit(Object.keys(READERS) as InstitutionKey[], 4, async (institution) => {
-      const rows = await READERS[institution]().catch((error: Error) => {
-        throw new Error(`${institution}: ${error.message}`);
-      });
-      // Every one of these pages has psychiatrists: none found means it changed, and publishing would erase them.
-      if (!rows.length) throw new Error(`${institution}: no se encontró a nadie`);
-      return rows.map((row): Finding => ({ institution, row }));
+    mapLimit(keys, 4, async (institution) => {
+      try {
+        const rows = await READERS[institution]();
+        // Every one of these pages has psychiatrists: none found means it changed, and publishing would erase them.
+        if (!rows.length) throw new Error('no se encontró a nadie');
+        return rows.map((row): Finding => ({ institution, row }));
+      } catch (error) {
+        failed.set(institution, (error as Error).message);
+        return [];
+      }
     }),
+    changedByHand(),
   ]);
   const own = PRIVATE_PRACTICE.map(({ name }): Finding => ({ row: name }));
-  const { people, problems } = assemble([...lists.flat(), ...own], register, before.people);
-  writeFileSync(FILE, `${JSON.stringify({ registerOn: on, checkedOn: today(), people }, null, 2)}\n`);
+  const build = () => {
+    const findings = lists.flat().filter(({ institution }) => !failed.has(institution!));
+    return assemble([...findings, ...own], register, before.people, [...failed.keys()]);
+  };
+  let { people, problems } = build();
+  // After looking at the page, a person accepts the drop: ACCEPT=casmu npm run jobs -- psychiatrists
+  const accepted = (process.env.ACCEPT ?? '').split(',');
+  for (const key of keys) {
+    const [then, now] = [countOf(before.people, key), countOf(people, key)];
+    if (!accepted.includes(key) && shrank(then, now)) failed.set(key, `pasó de ${then} a ${now} personas`);
+  }
+  ({ people, problems } = build());
+  const readOn = Object.fromEntries(
+    keys.map((key) => [key, failed.has(key) ? before.readOn[key] : key === 'mp' ? savedOn() : (entryOf(key).readOn ?? today())]),
+  );
+  writeFileSync(FILE, `${JSON.stringify({ registerOn: on, readOn, people }, null, 2)}\n`);
   const now = new Set(people.map((person) => person.slug));
   const gone = before.people.filter((person) => !now.has(person.slug)).map((person) => person.slug);
+  const old = keys.filter((key) => daysSince(readOn[key] ?? '2000-01-01') > (BY_HAND.includes(key) ? BY_HAND_LIMIT : WEEKLY_LIMIT));
   return [
     `${people.length} personas, de ${register.length} con título`,
-    ...lists.map((list) => `${list[0]!.institution}: ${list.length} filas`),
+    ...keys.map((key) => `${key}: ${countOf(people, key)} personas, ${failed.has(key) ? `sin leer: ${failed.get(key)}` : 'leída'}`),
     ...(gone.length ? [`Ya no figuran: ${gone.join(', ')}`] : []),
-    `Sin publicar (${problems.length}):`,
-    ...problems,
+    ...old.map((key) => `REVISAR ${key}: leída por última vez el ${readOn[key]}`),
+    ...(daysSince(on) > BY_HAND_LIMIT ? [`REVISAR registro del MSP: tiene datos al ${on}`] : []),
+    ...byHand,
+    `Sin publicar: ${problems.length}`,
+    // The log of the weekly run is public and these are names of people we could not confirm.
+    ...(process.env.CI ? [] : problems),
   ];
 }
