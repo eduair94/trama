@@ -17,10 +17,13 @@ for (const width of [1440, 390])
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const path of ['/', '/contacto', '/ayuda']) {
       await page.goto(path);
+      // One stop per group of options, and none for the spam trap, which the keyboard skips on purpose.
       const stops = await page
-        .locator('a[href]:visible, button:visible, input:visible, select:visible, textarea:visible, summary:visible')
+        .locator('a[href], button, input:not([type=radio]), input[type=radio]:checked, select, textarea, summary')
+        .and(page.locator(':visible:not([tabindex="-1"])'))
         .count();
-      for (let stop = 0; stop < Math.min(stops, 60); stop++) {
+      expect(stops, path).toBeGreaterThan(20);
+      for (let stop = 0; stop < stops; stop++) {
         await page.keyboard.press('Tab');
         const seen = await page.evaluate(() => {
           const node = document.activeElement as HTMLElement;
