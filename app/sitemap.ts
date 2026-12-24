@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { PROCESSES } from '@/content/processes';
 import { all } from '@/lib/db';
+import { DIRECTORY, PSYCHIATRISTS } from '@/lib/psychiatrists';
 import { absolute } from '@/lib/site';
 
 const PAGES = [
@@ -8,6 +9,7 @@ const PAGES = [
   '/noticias',
   '/seguimiento',
   '/ayuda',
+  '/psiquiatras',
   '/datos',
   '/profesionales',
   '/boletin',
@@ -25,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...PAGES.map((path) => ({ url: absolute(path) })),
     ...PROCESSES.map((process) => ({ url: absolute(`/seguimiento/${process.slug}`), lastModified: process.checkedOn })),
+    ...PSYCHIATRISTS.map((person) => ({ url: absolute(`/psiquiatras/${person.slug}`), lastModified: DIRECTORY.checkedOn })),
     ...stories.map((story) => ({ url: absolute(`/noticias/${story.slug}`), lastModified: story.updated_at })),
   ];
 }
