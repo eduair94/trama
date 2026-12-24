@@ -53,6 +53,9 @@ export interface Psychiatrist extends Listed {
 interface Directory {
   /** Day the register was closed. */
   registerOn: string;
+  /** People with the title in the register, and names that could be two people: only the job uses them. */
+  registered: number;
+  doubtful: string[];
   /** Day each institution was last read. One that does not answer keeps what it said and its older day. */
   readOn: Record<InstitutionKey, string>;
   people: Listed[];

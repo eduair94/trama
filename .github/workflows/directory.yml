@@ -7,7 +7,11 @@ name: Directory of psychiatrists
 on:
   schedule:
     - cron: '20 9 * * 1' # 6:20 in Montevideo
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: Institutions whose loss of people you looked at and is real (casmu, cosem)
+        default: ''
   pull_request:
     paths: [pipeline/psychiatrists.ts, .github/workflows/directory.yml]
 
@@ -21,7 +25,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 50
     defaults:
       run:
         shell: bash
@@ -33,6 +37,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Read every page again
+        env:
+          ACCEPT: ${{ inputs.accept }}
         run: |
           npm run jobs --silent -- psychiatrists | tee "$RUNNER_TEMP/log.txt"
           git diff --stat
@@ -50,7 +56,11 @@ jobs:
           git push origin HEAD:main
           # A push made with this token starts no workflow, so CI, which also deploys, is started by hand.
           gh workflow run ci.yml --ref main
+          # Nobody is told when a run started by a bot fails, so this one waits for it and fails with it.
+          sleep 15
+          run=$(gh run list --workflow ci.yml --event workflow_dispatch --commit "$(git rev-parse HEAD)" --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run watch "$run" --exit-status --interval 30 > /dev/null
       - name: What a person has to look at
-        if: github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request'
         run: |
           if grep '^REVISAR' "$RUNNER_TEMP/log.txt" | sed 's/^/::error::/'; then exit 1; fi

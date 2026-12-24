@@ -1,5 +1,6 @@
 {
   "registerOn": "2026-11-30",
+  "registered": 811,
   "readOn": {
     "britanico": "2026-12-24",
     "cosem": "2026-12-24",
@@ -12,6 +13,10 @@
     "comepa": "2026-12-24",
     "udelar": "2026-12-24"
   },
+  "doubtful": [
+    "191044b7fdc77b806e3d73fc",
+    "3f53c52e42bed02f7d353eba"
+  ],
   "people": [
     {
       "slug": "adolfo-lea-plaza",
