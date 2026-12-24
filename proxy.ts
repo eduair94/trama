@@ -1,17 +1,22 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { ANSWER_COOKIE, MEASUREMENT_HOSTS } from '@/lib/measurement';
 
-/** A Content-Security-Policy per request: only scripts carrying this request's nonce run. */
+/**
+ * A Content-Security-Policy per request: only scripts carrying this request's nonce run, and they reach no other
+ * site unless this reader agreed to be measured.
+ */
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const dev = process.env.NODE_ENV === 'development';
+  const measured = request.cookies.get(ANSWER_COOKIE)?.value === 'si' ? ` ${MEASUREMENT_HOSTS}` : '';
   const policy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     // React writes style attributes (bar widths); no inline <style> comes from content.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    `img-src 'self' data:${measured}`,
     "font-src 'self'",
-    `connect-src 'self'${dev ? ' ws:' : ''}`,
+    `connect-src 'self'${dev ? ' ws:' : ''}${measured}`,
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",

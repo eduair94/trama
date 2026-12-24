@@ -3,25 +3,32 @@ import { defineConfig, devices } from '@playwright/test';
 
 /** Looks at the real build with made-up stories (e2e/seed.ts): `npm run build && TRAMA_DATA=./data/e2e npm run e2e`. */
 const SECRET = 'solo-para-pruebas-0123456789';
+/** Another one when 3000 is taken: E2E_PORT=3177 npm run e2e. */
+const PORT = process.env.E2E_PORT ?? '3000';
+const ADDRESS = `http://127.0.0.1:${PORT}`;
 export default defineConfig({
   testDir: 'e2e',
   outputDir: 'e2e/results',
   fullyParallel: true,
   retries: 0,
   reporter: [['list']],
-  use: { baseURL: 'http://127.0.0.1:3000', locale: 'es-UY', timezoneId: 'America/Montevideo' },
+  use: { baseURL: ADDRESS, locale: 'es-UY', timezoneId: 'America/Montevideo' },
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: 'npm start',
-    url: 'http://127.0.0.1:3000/api/health',
+    url: `${ADDRESS}/api/health`,
     env: {
       TRAMA_DATA: resolve(process.env.TRAMA_DATA ?? 'data/e2e'),
       HOSTNAME: '127.0.0.1',
-      SITE_URL: 'http://127.0.0.1:3000',
+      SITE_URL: ADDRESS,
+      PORT,
       REVIEW_TOKEN: SECRET,
       // Shows the subscription form; nothing listens there, so no mail can leave.
       SMTP_URL: 'smtp://127.0.0.1:1',
       MAIL_FROM: 'Trama <prueba@example.org>',
+      // The question shows; e2e/measurement.spec.ts answers for both companies, so nothing reaches them.
+      GA_ID: 'G-PRUEBA',
+      CLARITY_ID: 'prueba',
     },
   },
 });
