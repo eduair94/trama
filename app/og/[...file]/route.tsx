@@ -21,11 +21,17 @@ const drawn = new Map<string, Promise<ArrayBuffer>>();
  */
 const QUEUE = 8;
 const PAUSE_MS = 100;
+/** One that never ends must not stop the ones behind it. */
+const LIMIT_MS = 10_000;
+const tooLate = async () => {
+  await setTimeout(LIMIT_MS);
+  throw new Error('The share image took too long');
+};
 let waiting = 0;
 let last: Promise<unknown> = Promise.resolve();
 const inTurn = (make: () => Promise<ArrayBuffer>) => {
   waiting++;
-  const image = last.then(() => setTimeout(PAUSE_MS)).then(make);
+  const image = last.then(() => setTimeout(PAUSE_MS)).then(() => Promise.race([make(), tooLate()]));
   last = image.catch(() => undefined).finally(() => waiting--);
   return image;
 };

@@ -1,7 +1,10 @@
 import { globSync, readFileSync } from 'node:fs';
-import { describe, expect, test } from 'vitest';
+import { ImageResponse } from 'next/og';
+import { createElement } from 'react';
+import { describe, expect, test, vi } from 'vitest';
+import { ShareCard } from '@/components/share-card';
 import { PROCESSES } from '@/content/processes';
-import { cardAddress, cardOf, cardPath, cardVersion } from '@/lib/cards';
+import { cardAddress, cardOf, cardPath, CARD_SIZE, cardVersion, drawable } from '@/lib/cards';
 import { pageMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
 
@@ -62,6 +65,40 @@ describe('share images', () => {
     const { note } = cardOf('/seguimiento/vilardebo')!;
     if (note) expect(note).toMatch(/\d{4}( \(estimada\))?: .{10,}/);
   });
+  test('letters the font does not have are written another way', () => {
+    expect(drawable('Post\u2011alta: ≥\u202f12 años, β-bloqueantes y Kovač 🧠 (N\u0303)')).toBe(
+      'Post-alta: >= 12 años, beta-bloqueantes y Kovac (Ñ)',
+    );
+    expect(drawable('¿Qué cambió? «Ley 19.529», 1.º–3.º…')).toBe('¿Qué cambió? «Ley 19.529», 1.º–3.º…');
+  });
+  test('drawing any letter we let through asks nobody for a font', async () => {
+    const asked: string[] = [];
+    const { fetch } = globalThis;
+    vi.stubGlobal('fetch', async (address: string | URL | Request, init?: RequestInit) => {
+      const url = address instanceof Request ? address.url : String(address);
+      // The drawing engine loads itself from a `data:` address.
+      if (url.startsWith('data:')) return fetch(address, init);
+      asked.push(url);
+      throw new Error('no network');
+    });
+    const font = (file: string, weight: 400 | 700) => ({ name: 'Rambla', data: readFileSync(`assets/fonts/${file}`), weight });
+    const fonts = [font('Rambla-Regular.ttf', 400), font('Rambla-Bold.ttf', 700)];
+    const draw = (words: string) =>
+      new ImageResponse(createElement(ShareCard, { card: { ...cardOf('/datos')!, title: words, note: words } }), {
+        ...CARD_SIZE,
+        fonts,
+      }).arrayBuffer();
+    const all = Array.from({ length: 0x3000 }, (_, code) => String.fromCodePoint(code)).filter(
+      (letter) => drawable(`a${letter}`) === `a${letter}`,
+    );
+    expect(all.length).toBeGreaterThan(190);
+    expect((await draw(all.join(''))).byteLength).toBeGreaterThan(10_000);
+    expect(asked).toEqual([]);
+    // And it would have been seen.
+    await draw('≥').catch(() => undefined);
+    expect(asked).not.toEqual([]);
+    vi.unstubAllGlobals();
+  }, 30_000);
   test('delicate subjects carry the help line', () => {
     expect(cardOf('/datos')!.sensitive).toBe(true);
     expect(cardOf('/seguimiento/prevencion-suicidio')!.sensitive).toBe(true);
