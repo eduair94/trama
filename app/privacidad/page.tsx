@@ -26,11 +26,12 @@ export default async function Privacy() {
           <h2>Si sólo leés</h2>
           <p>
             Si no aceptaste la medición, no hay cookies de seguimiento, no registramos qué páginas visitás y tu navegador no se conecta con
-            ninguna otra empresa: las letras y las imágenes salen de este mismo sitio. Nunca hay publicidad.
+            ninguna otra empresa, salvo Cloudflare: las letras y las imágenes salen de este mismo sitio. Nunca hay publicidad.
           </p>
           <p>
-            El sitio pasa por Cloudflare, que recibe la dirección de internet de cada visita para entregarla y frenar ataques, y nos muestra
-            totales sin datos personales.
+            El sitio pasa por Cloudflare, que recibe la dirección de internet de cada visita para entregarla y frenar ataques. También mide
+            cuánto tarda en cargar cada página, sin cookies: recibe la dirección de la página sin lo que buscaste, desde dónde llegaste y tu
+            tipo de navegador. A nosotros nos muestra totales sin datos personales.
           </p>
           <p>
             Cuando una página falla, guardamos el error en Sentry, un servicio para encontrar fallas: qué página fue y qué se rompió. Va sin
