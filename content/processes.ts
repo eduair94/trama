@@ -13,6 +13,7 @@ export const PROCESSES: Process[] = [
   {
     slug: 'vilardebo',
     title: 'Cierre del Vilardebó como hospital psiquiátrico',
+    searchTitle: 'Cierre del Hospital Vilardebó: plazos y qué falta',
     symbol: 'casa',
     summary: 'El MSP le pidió a ASSE un plan para que deje de ser un hospital sólo psiquiátrico. La ley pone 2029 como límite.',
     checkedOn: '2026-12-24',
@@ -221,6 +222,7 @@ export const PROCESSES: Process[] = [
   {
     slug: 'estrategia-2025-2030',
     title: 'Estrategia Nacional de Salud Mental 2025-2030',
+    searchTitle: 'Estrategia Nacional de Salud Mental 2025-2030: plazos',
     symbol: 'ley',
     summary: 'El plan del MSP hasta 2030: qué se va a hacer, quién se encarga y en qué años.',
     checkedOn: '2026-12-24',
@@ -321,6 +323,7 @@ export const PROCESSES: Process[] = [
   {
     slug: 'psicoterapia',
     title: 'Ampliación de la psicoterapia',
+    searchTitle: 'Psicoterapia en Uruguay: cobertura, copago y plazos',
     symbol: 'persona',
     summary: 'El MSP anunció que en el segundo semestre de 2026 iba a llegar a más personas. No encontramos la norma que lo haga.',
     checkedOn: '2026-12-24',
@@ -445,6 +448,7 @@ export const PROCESSES: Process[] = [
   {
     slug: 'prevencion-suicidio',
     title: 'Prevención del suicidio',
+    searchTitle: 'Prevención del suicidio en Uruguay: compromisos y plazos',
     symbol: 'sol',
     summary: 'La estrategia anterior terminó en 2025. La de 2026 a 2030 todavía no está publicada.',
     checkedOn: '2026-12-24',

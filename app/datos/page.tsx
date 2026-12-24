@@ -1,8 +1,10 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Bars } from '@/components/bars';
-import { Box, Columns, Heading, HelpBox, Outside } from '@/components/ui';
+import { HelpBox } from '@/components/blocks';
+import { Box, Bullets, Columns, Details, Heading, Inside, JsonLd, Outside, Section } from '@/components/ui';
 import { ATTEMPTS, SUICIDE_BY_AGE_2025, SUICIDE_DEATHS, VITAL_STATISTICS } from '@/content/series';
+import { staticMetadata } from '@/lib/metadata';
+import { datasetData } from '@/lib/structured';
 import { decimal, thousands } from '@/lib/text';
 
 const first = SUICIDE_DEATHS[0]!;
@@ -10,11 +12,9 @@ const last = SUICIDE_DEATHS.at(-1)!;
 const before = SUICIDE_DEATHS.at(-2)!;
 const highest = SUICIDE_DEATHS.reduce((top, row) => (row.rate > top.rate ? row : top));
 
-export const metadata: Metadata = {
-  title: 'Datos',
-  description: `Muertes por suicidio en Uruguay de ${first.year} a ${last.year}, por sexo y edad, e intentos registrados. Con la fuente oficial y cómo leer cada cifra.`,
-  alternates: { canonical: '/datos' },
-};
+const FILE = '/datos/muertes-por-suicidio.csv';
+
+export const metadata = staticMetadata('/datos');
 
 const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) => (
   <table className="mt-4 w-full table-fixed border-collapse font-sans text-small md:text-body">
@@ -48,6 +48,7 @@ const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows:
 export default function Data() {
   return (
     <>
+      <JsonLd data={datasetData({ path: '/datos', file: FILE, from: first.year, to: last.year, source: VITAL_STATISTICS.url })} />
       <Heading title={`${last.deaths} personas murieron por suicidio en ${last.year}`} tone="black">
         <p>
           Son {before.deaths - last.deaths} menos que en {before.year}. La tasa fue de {decimal(last.rate)} cada 100.000 habitantes. Un año
@@ -56,7 +57,7 @@ export default function Data() {
       </Heading>
       <Columns
         aside={
-          <div className="space-y-8">
+          <>
             <Box title="Cómo leer estos datos" tone="wash">
               <p>
                 <strong>Muertes y tasa no son lo mismo.</strong> La tasa tiene en cuenta cuánta gente vive en el país: sirve para comparar
@@ -72,29 +73,25 @@ export default function Data() {
             </Box>
             <Box title="Usar los datos">
               <p>
-                <a href="/datos/muertes-por-suicidio.csv" className="inline-flex min-h-11 items-center link" download>
+                <Inside href={FILE} alone download>
                   Descargar la serie {first.year}-{last.year} (CSV)
-                </a>
+                </Inside>
               </p>
               <p>
                 Fuente: <Outside href={VITAL_STATISTICS.url}>{VITAL_STATISTICS.name}</Outside>.
               </p>
             </Box>
             <HelpBox />
-          </div>
+          </>
         }
       >
-        <section>
-          <h2 className="text-h2">Año por año</h2>
-          <p className="mt-2 max-w-text">
+        <Section title="Año por año">
+          <p className="max-w-text">
             La tasa más alta desde {first.year} fue la de {highest.year}: {decimal(highest.rate)} cada 100.000 habitantes, con{' '}
             {highest.deaths} muertes.
           </p>
           <Bars rows={SUICIDE_DEATHS.slice(-10)} className="mt-5" />
-          <details className="mt-5">
-            <summary className="inline-flex min-h-11 items-center font-sans font-bold underline underline-offset-3">
-              Ver la tabla completa, {first.year}-{last.year}
-            </summary>
+          <Details className="mt-5" summary={`Ver la tabla completa, ${first.year}-${last.year}`}>
             <Table
               caption="Muertes por suicidio y tasa cada 100.000 habitantes"
               head={['Año', 'Muertes', 'Tasa', 'Tasa en varones', 'Tasa en mujeres']}
@@ -106,26 +103,23 @@ export default function Data() {
                 decimal(row.womenRate),
               ])}
             />
-          </details>
-        </section>
-        <section className="mt-11">
-          <h2 className="text-h2">Varones y mujeres</h2>
-          <p className="mt-2 max-w-text">
+          </Details>
+        </Section>
+        <Section title="Varones y mujeres">
+          <p className="max-w-text">
             En {last.year} murieron {last.men} varones y {last.women} mujeres. En los intentos registrados es al revés: en 2024, 4.048
             fueron de mujeres y 1.656 de varones.
           </p>
-        </section>
-        <section className="mt-11">
-          <h2 className="text-h2">Por edad, en {last.year}</h2>
-          <p className="mt-2 max-w-text">
+        </Section>
+        <Section title={`Por edad, en ${last.year}`}>
+          <p className="max-w-text">
             Son cantidades, no tasas: no encontramos publicadas las tasas de {last.year} por edad. Un grupo con más gente puede tener más
             muertes sin tener más riesgo.
           </p>
           <Bars rows={SUICIDE_BY_AGE_2025.map((row) => ({ label: row.group, value: row.deaths }))} className="mt-5" />
-        </section>
-        <section className="mt-11">
-          <h2 className="text-h2">Intentos registrados</h2>
-          <p className="mt-2 max-w-text">
+        </Section>
+        <Section title="Intentos registrados">
+          <p className="max-w-text">
             Son los que llegaron al sistema de salud. El registro digital empezó en octubre de 2022, así que parte de la suba puede ser que
             se registra más y mejor.
           </p>
@@ -141,15 +135,16 @@ export default function Data() {
               </>,
             ])}
           />
-        </section>
-        <section className="mt-11">
-          <h2 className="text-h2">Lo que no se publica</h2>
-          <ul className="mt-2 max-w-text list-[square] space-y-1.5 pl-5">
-            <li>Intentos de años completos anteriores a 2023.</li>
-            <li>Una serie anual de consultas en salud mental o de tiempos de espera.</li>
-            <li>Cuántos profesionales de salud mental trabajan en cada departamento.</li>
-          </ul>
-        </section>
+        </Section>
+        <Section title="Lo que no se publica">
+          <Bullets
+            items={[
+              'Intentos de años completos anteriores a 2023.',
+              'Una serie anual de consultas en salud mental o de tiempos de espera.',
+              'Cuántos profesionales de salud mental trabajan en cada departamento.',
+            ]}
+          />
+        </Section>
       </Columns>
     </>
   );

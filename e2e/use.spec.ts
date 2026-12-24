@@ -130,10 +130,38 @@ test('feeds, sitemap and data answer', async ({ request }) => {
     ['/robots.txt', 'text/plain'],
     ['/datos/muertes-por-suicidio.csv', 'text/csv'],
     ['/icon.svg', 'svg'],
-    ['/opengraph-image', 'image/png'],
   ] as const) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(200);
     expect(response.headers()['content-type'], path).toContain(type);
   }
+});
+
+test('every page of the sitemap is shared with its own image, words and address', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const all = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(([, url]) => url!.replaceAll('&amp;', '&'));
+  // One of each kind is enough for the kinds with many: they share their code.
+  const kinds = new Map(all.map((url) => [url.replace(/(\/[a-z]+\/|[?]\w+=)[^?]+/, '$1'), url]));
+  expect(kinds.size).toBeGreaterThan(20);
+  const titles = new Set<string>();
+  for (const url of kinds.values()) {
+    const html = await (await request.get(url)).text();
+    const tag = (name: string) => html.match(new RegExp(`<(?:meta (?:property|name)|link rel)="${name}" (?:content|href)="([^"]*)"`))?.[1];
+    expect.soft(tag('canonical')?.replace(/\/$/, ''), url).toBe(url.replace(/\/$/, ''));
+    expect.soft(tag('robots'), url).toContain('max-image-preview:large');
+    expect.soft(tag('og:site_name'), url).toBe('Trama');
+    expect.soft(tag('description')?.length, url).toBeGreaterThan(30);
+    expect.soft(html, url).toContain('type="application/rss+xml"');
+    titles.add(html.match(/<title>([^<]*)/)![1]!);
+    const image = await request.get(tag('og:image')!.replaceAll('&amp;', '&'));
+    expect.soft(image.status(), url).toBe(200);
+    const png = await image.body();
+    expect.soft([png.readUInt32BE(16), png.readUInt32BE(20)], url).toEqual([1200, 630]);
+  }
+  expect(titles.size, 'two pages with the same title').toBe(kinds.size);
+});
+
+test('no share image for what does not exist, nor with words from the address', async ({ request }) => {
+  for (const path of ['/og/noticias/no-existe.png', '/og/nada.png', '/og/psiquiatras/alguien.png', '/og/seguimiento.png/x.png'])
+    expect((await request.get(path)).status(), path).toBe(404);
 });

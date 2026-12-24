@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { NAV, SITE } from '@/lib/site';
+import type { Edition } from '@/lib/newsletter';
 import { mailReady } from '@/lib/settings';
 import { Mark } from './symbols';
 import { NavLinks } from './nav-links';
-import { Button, Field, input, Outside, Page } from './ui';
+import { Field, input, Radios, Trap } from './forms';
+import { Button, Inside, Outside, Page, Small } from './ui';
 
 export const Header = () => (
   <header data-chrome className="border-b-3 border-line">
@@ -38,6 +40,7 @@ const FOOTER = [
   { href: '/contacto', label: 'Contacto' },
   { href: '/privacidad', label: 'Privacidad' },
   { href: '/accesibilidad', label: 'Accesibilidad' },
+  { href: '/feed.xml', label: 'RSS' },
 ];
 
 export const Footer = () => (
@@ -51,23 +54,18 @@ export const Footer = () => (
         <p>Informa y no atiende: no reemplaza una consulta.</p>
         <p>
           Responsable: {SITE.responsible}. Código abierto en <Outside href={SITE.repo}>GitHub</Outside>. Textos y datos propios con licencia{' '}
-          <Outside href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</Outside>.
+          <Outside href={SITE.license}>CC BY 4.0</Outside>.
         </p>
       </div>
       <nav aria-label="Sobre el sitio">
         <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-1">
           {FOOTER.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="inline-flex min-h-11 items-center link">
+              <Inside href={link.href} alone>
                 {link.label}
-              </Link>
+              </Inside>
             </li>
           ))}
-          <li>
-            <a href="/feed.xml" className="inline-flex min-h-11 items-center link">
-              RSS
-            </a>
-          </li>
         </ul>
       </nav>
       <p className="text-muted md:col-span-2">
@@ -77,8 +75,10 @@ export const Footer = () => (
   </footer>
 );
 
+const SUBSCRIBE_TO: Record<Edition, string> = { general: 'General', profesional: 'Para profesionales de la salud' };
+
 /** The newsletter form, or how to follow the site while mail is not set up. */
-export const Subscribe = ({ error, edition = 'general' }: { error?: string; edition?: string }) => (
+export const Subscribe = ({ error, edition = 'general' }: { error?: string; edition?: Edition }) => (
   <section aria-labelledby="suscribirse" className="border-t-3 border-line bg-blue py-9 text-cream" id="boletin">
     <Page>
       <h2 id="suscribirse" className="text-h2">
@@ -89,46 +89,28 @@ export const Subscribe = ({ error, edition = 'general' }: { error?: string; edit
           <Field label="Tu correo" error={error}>
             {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
           </Field>
-          <fieldset>
-            <legend className="font-bold">Edición</legend>
-            <div className="flex flex-wrap gap-x-6">
-              {[
-                ['general', 'General'],
-                ['profesional', 'Para profesionales de la salud'],
-              ].map(([value, label]) => (
-                <label key={value} className="flex min-h-11 items-center gap-2">
-                  <input type="radio" name="edicion" value={value} defaultChecked={value === edition} className="size-5 accent-yellow" />
-                  {label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          {/* People leave it empty; form-filling bots do not. */}
-          <div hidden>
-            <label>
-              No completar <input name="sitio" tabIndex={-1} autoComplete="off" />
-            </label>
-          </div>
+          <Radios legend="Edición" name="edicion" options={SUBSCRIBE_TO} checked={edition} inline onBlue />
+          <Trap />
           <div>
             <Button className="border-cream bg-cream font-bold text-night hover:bg-cream hover:underline">Suscribirme</Button>
           </div>
-          <p className="font-sans text-small">
+          <Small>
             Te mandamos un correo para confirmar. Te das de baja con un clic.{' '}
-            <Link href="/privacidad" className="link-plain">
+            <Inside plain href="/privacidad">
               Qué guardamos
-            </Link>
-          </p>
+            </Inside>
+          </Small>
         </form>
       ) : (
         <p className="mt-3 max-w-text">
           El envío por correo todavía no está activo. Mientras tanto, cada edición se publica en{' '}
-          <Link href="/boletin" className="link-plain">
+          <Inside plain href="/boletin">
             la página del boletín
-          </Link>{' '}
+          </Inside>{' '}
           y también podés seguir el sitio por{' '}
-          <a href="/feed.xml" className="link-plain">
+          <Inside plain href="/feed.xml">
             RSS
-          </a>
+          </Inside>
           .
         </p>
       )}

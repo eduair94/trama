@@ -1,0 +1,96 @@
+import { createHash } from 'node:crypto';
+import type { SymbolName } from '@/components/symbols';
+import { PROCESSES } from '@/content/processes';
+import { longDate, shortDate, today } from './dates';
+import { EDITIONS, issueOf } from './newsletter';
+import { pageInfo, type Tone } from './pages';
+import { deadlines } from './processes';
+import { TOPICS } from './site';
+import { movedTo, storyBySlug } from './stories';
+import { clip } from './text';
+
+/** What the share image of a page says. */
+export interface Card {
+  /** What kind of page it is, when the title does not say it. */
+  kicker?: string;
+  title: string;
+  /** Only facts that stay true: whoever shares the link keeps the image for months. */
+  note?: string;
+  tone: Tone;
+  symbol: SymbolName;
+  sensitive?: boolean;
+}
+
+/** Raise it when the drawing changes, so the networks ask for the images again. */
+const DRAWING = 1;
+export const CARD_SIZE = { width: 1200, height: 630 };
+
+const story = (slug: string): Card | undefined => {
+  // A story joined to another one keeps showing the image wherever its old address was shared.
+  const found = storyBySlug(slug) ?? storyBySlug(movedTo(slug) ?? '');
+  return (
+    found && {
+      kicker: TOPICS[found.topic].label,
+      title: found.title,
+      note: longDate(found.happened_on),
+      tone: 'blue',
+      symbol: TOPICS[found.topic].symbol,
+      sensitive: isDelicate(found.sensitive),
+    }
+  );
+};
+
+const commitment = (slug: string): Card | undefined => {
+  const process = PROCESSES.find((candidate) => candidate.slug === slug);
+  if (!process) return undefined;
+  const next = deadlines([process], today()).find((entry) => entry.status !== 'late');
+  return {
+    kicker: 'Seguimiento',
+    title: process.title,
+    // Always with what is due: a date alone under "Cierre del Vilardebó" would read as the day it closes.
+    note: next && `${shortDate(next.milestone.date)}${next.milestone.estimated ? ' (estimada)' : ''}: ${clip(next.milestone.title, 90)}`,
+    tone: 'red',
+    symbol: process.symbol,
+    sensitive: process.sensitive,
+  };
+};
+
+const issue = (day: string, edition: string): Card | undefined => {
+  const found = issueOf(day, edition === 'profesional' ? 'profesional' : 'general');
+  return (
+    found && {
+      kicker: `Boletín. ${EDITIONS[found.edition]}`,
+      title: found.subject,
+      note: longDate(found.day),
+      tone: 'blue',
+      symbol: 'carta',
+    }
+  );
+};
+
+/** Subjects that never travel without the help line. */
+export const isDelicate = (subjects: string[]) => subjects.includes('suicidio') || subjects.includes('violencia');
+
+/** The card of an address, or nothing when that page does not exist. Never takes words from the visitor. */
+export function cardOf(path: string): Card | undefined {
+  const page = pageInfo(path);
+  if (page) return { title: page.headline, tone: page.tone, symbol: page.symbol, sensitive: page.sensitive };
+  const [, section, slug = '', edition = ''] = path.split('/');
+  if (section === 'noticias' && !edition) return story(slug);
+  if (section === 'seguimiento' && !edition) return commitment(slug);
+  if (section === 'boletin') return issue(slug, edition);
+  return undefined;
+}
+
+const HOME = 'inicio';
+export const cardPath = (file: string[]) => {
+  const path = file.join('/').replace(/\.png$/, '');
+  return path === HOME ? '/' : `/${path}`;
+};
+/** Changes with the words of the card: the networks and the cache then see a new image. */
+export const cardVersion = (card: Card) =>
+  createHash('sha256')
+    .update(JSON.stringify([DRAWING, card]))
+    .digest('hex')
+    .slice(0, 10);
+export const cardAddress = (path: string, card: Card) => `/og${path === '/' ? `/${HOME}` : path}.png?v=${cardVersion(card)}`;

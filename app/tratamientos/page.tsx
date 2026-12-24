@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Report } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { NotAdvice, StoryList } from '@/components/story';
-import { Choices, Columns, Day, Heading, Outside, Pager, Sources } from '@/components/ui';
+import { Choices, Columns, Day, Heading, Outside, Pager, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
 import { dayOf } from '@/lib/dates';
 import { get } from '@/lib/db';
+import { pageMetadata } from '@/lib/metadata';
+import { PAGES } from '@/lib/pages';
 import { one, pageOf, type Search } from '@/lib/requests';
 import { treatmentKeys, TREATMENTS, type Treatment } from '@/lib/site';
 import { findStories } from '@/lib/stories';
@@ -20,13 +22,11 @@ const href = (kind?: Treatment, page = 1) => {
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
-  const kind = kindIn((await searchParams).tipo);
-  return {
-    title: kind ? `Tratamientos: ${TREATMENTS[kind].toLowerCase()}` : 'Tratamientos de salud mental aprobados en Uruguay',
-    description:
-      'Qué tratamientos de salud mental se autorizan en Uruguay, cuáles tienen que cubrir los prestadores y quién los puede indicar, con la norma oficial.',
-    alternates: { canonical: href(kind) },
-  };
+  const search = await searchParams;
+  const kind = kindIn(search.tipo);
+  const page = pageOf(search.pagina);
+  const title = kind ? `Tratamientos de salud mental: ${TREATMENTS[kind].toLowerCase()}` : PAGES['/tratamientos'].title;
+  return pageMetadata('/tratamientos', { canonical: href(kind, page), title: page > 1 ? `${title}, página ${page}` : title });
 }
 
 export default async function Treatments({ searchParams }: { searchParams: Search }) {
@@ -44,10 +44,9 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
       </Heading>
       <Columns
         aside={
-          <div className="space-y-7">
+          <>
             <NotAdvice />
-            <section>
-              <h2 className="mb-2 text-h2">Qué quiere decir «aprobado»</h2>
+            <Section title="Qué quiere decir «aprobado»">
               <dl>
                 {treatmentKeys.map((key) => (
                   <div key={key} className="border-t border-hair py-3">
@@ -59,13 +58,13 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
                   </div>
                 ))}
               </dl>
-              <p className="border-t border-hair pt-3 font-sans text-small text-muted">
+              <Small muted className="border-t border-hair pt-3">
                 Consultado el <Day day={CHECKED_ON} />. Para saber si un medicamento está registrado:{' '}
                 <Outside href={REGISTER.url}>{REGISTER.name}</Outside>. Si no abre, está la{' '}
                 <Outside href={REGISTER_COPY.url}>{REGISTER_COPY.name}</Outside>, del <Day day={REGISTER_COPY.day} />.
-              </p>
-            </section>
-          </div>
+              </Small>
+            </Section>
+          </>
         }
       >
         <Choices
@@ -75,27 +74,24 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
             ...treatmentKeys.map((key) => ({ href: href(key), label: TREATMENTS[key], current: kind === key })),
           ]}
         />
-        <p role="status" className="my-4 font-sans text-small text-muted">
+        <Small muted role="status" className="my-4">
           {plural(total, 'decisión', 'decisiones')}
           {readAt && (
             <>
               . Última lectura de la normativa del MSP: <Day day={dayOf(readAt)} />
             </>
           )}
-        </p>
-        <p className="mb-4 max-w-text font-sans text-small text-muted">
+        </Small>
+        <Small muted className="mb-4 max-w-text">
           Una norma lleva el día en que se firmó. Un registro lleva el día en que el MSP publicó la respuesta que lo informa: puede ser de
           bastante antes.
-        </p>
+        </Small>
         {stories.length ? (
           <StoryList stories={stories} />
         ) : (
           <p className="max-w-text">
             Todavía no encontramos decisiones de este tipo en las fuentes que leemos. Puede haber alguna que no vimos: si la conocés,{' '}
-            <Link href="/contacto?sobre=/tratamientos" className="link">
-              avisanos
-            </Link>
-            .
+            <Report about="/tratamientos">avisanos</Report>.
           </p>
         )}
         <Pager page={page} pages={pages} href={(to) => href(kind, to)} />

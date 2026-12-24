@@ -32,3 +32,10 @@ curl -s 127.0.0.1:3421/api/health
 ```
 
 Restore: the command is at the top of `trama-offsite`. Stop `trama` and the timers first, put the file in place as `trama:trama`, remove any `-wal` and `-shm` beside it, and start them again.
+
+## Changing the domain
+
+1. Cloudflare: the new zone, and a public host in the tunnel that points to `127.0.0.1:3421`. Leave the old one working.
+2. One commit: `SITE_URL` in `production.env`, `HEALTH_URL` in `ci.yml`, the address in `lighthouse.yml` and `README.md`. Addresses, sitemap, feed, share images and mails read `SITE_URL`. `MAIL_FROM` changes only once the new domain is verified where the mail is sent.
+3. When the new address answers: a Cloudflare redirect rule from the old host to the new one, 301, keeping path and query. Keep it for good: links in mails already sent use the old one.
+4. Search Console: add the new property, send its sitemap and use "Change of address" from the old one.
