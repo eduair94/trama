@@ -69,6 +69,9 @@ export const Footer = () => (
           </li>
         </ul>
       </nav>
+      <p className="text-muted md:col-span-2">
+        Hecho con amor pensando en T. Si algún día visitas este sitio, espero sepas que nunca dejé de amarte.
+      </p>
     </Page>
   </footer>
 );
