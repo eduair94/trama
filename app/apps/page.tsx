@@ -87,6 +87,11 @@ const Sheet = ({ app }: { app: App }) => (
 );
 
 /** What each level means. The numbers and the names come from the list, so they never say something else than the sheets. */
+const LEVELS: Record<Evidence, string> = {
+  improved: 'tienen un ensayo que encontró mejoras',
+  unclear: 'se estudiaron, sin pruebas claras de que funcionen',
+  none: 'no tienen estudios que hayamos encontrado',
+};
 const MEANING: Record<Evidence, ReactNode> = {
   improved: (
     <>
@@ -112,7 +117,7 @@ const Proof = () => (
       items={evidenceKeys.map((level) => (
         <Fragment key={level}>
           <strong>
-            {withEvidence(level).length} de {APPS.length}. {EVIDENCE[level]}.
+            {withEvidence(level).length} {LEVELS[level]}.
           </strong>{' '}
           {MEANING[level]}
         </Fragment>
