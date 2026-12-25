@@ -238,7 +238,7 @@
     }
   }
   /* With big letters a long word breaks before it leaves its box. */
-  :is(.action, .way, .entry, .fold > summary) {
+  :is(.action, .way, .outside, .entry, .fold > summary) {
     overflow-wrap: anywhere;
   }
   /* A link on a line of its own is a button. */
