@@ -48,7 +48,7 @@ const Sheet = ({ app }: { app: App }) => (
         />
       </div>
     )}
-    <ul className="flex flex-wrap gap-x-6 font-bold">
+    <ul className="flex flex-wrap gap-3 font-bold">
       {storesOf(app).map((store) => (
         <li key={store.name}>
           <Outside href={store.url} alone>

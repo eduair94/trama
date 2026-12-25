@@ -153,7 +153,7 @@ export function Directory({ initial }: { initial: Listing }) {
             choose({});
           }}
         >
-          <h2 id="buscar" className="text-h2">
+          <h2 id="buscar" className="text-h2 max-md:sr-only">
             Buscar
           </h2>
           <Field label="Nombre o apellido">
@@ -193,34 +193,36 @@ export function Directory({ initial }: { initial: Listing }) {
               </select>
             )}
           </Field>
-          <Field label="A quién atiende">
-            {(ids) => (
-              <select
-                {...ids}
-                name="edad"
-                value={filters.edad ?? ''}
-                className={input}
-                onChange={(event) => choose({ edad: (event.target.value || undefined) as Filters['edad'] })}
-              >
-                <option value="">Cualquier edad</option>
-                <Options options={choices.edad} />
-              </select>
-            )}
-          </Field>
-          <Field label="Departamento">
-            {(ids) => (
-              <select
-                {...ids}
-                name="depto"
-                value={filters.depto ?? ''}
-                className={input}
-                onChange={(event) => choose({ depto: event.target.value || undefined })}
-              >
-                <option value="">Todo el país</option>
-                <Options options={choices.depto} />
-              </select>
-            )}
-          </Field>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-1">
+            <Field label="A quién atiende">
+              {(ids) => (
+                <select
+                  {...ids}
+                  name="edad"
+                  value={filters.edad ?? ''}
+                  className={input}
+                  onChange={(event) => choose({ edad: (event.target.value || undefined) as Filters['edad'] })}
+                >
+                  <option value="">Cualquier edad</option>
+                  <Options options={choices.edad} />
+                </select>
+              )}
+            </Field>
+            <Field label="Departamento">
+              {(ids) => (
+                <select
+                  {...ids}
+                  name="depto"
+                  value={filters.depto ?? ''}
+                  className={input}
+                  onChange={(event) => choose({ depto: event.target.value || undefined })}
+                >
+                  <option value="">Todo el país</option>
+                  <Options options={choices.depto} />
+                </select>
+              )}
+            </Field>
+          </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Button strong>Buscar</Button>
             {isFiltered && (

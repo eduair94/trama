@@ -49,7 +49,7 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
           Están las {PSYCHIATRISTS.length} personas con título de psiquiatría en el registro del Ministerio de Salud Pública. De {WORKING}{' '}
           sabemos dónde atienden, porque lo publica su institución o su propia página.
         </p>
-        <Small className="flex flex-wrap gap-x-6">
+        <Small className="flex flex-wrap gap-3">
           <Inside href="/psiquiatras/mapa" alone>
             Mapa: cuántos hay en cada departamento
           </Inside>

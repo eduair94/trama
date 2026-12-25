@@ -41,7 +41,7 @@ export default function Research() {
             respuesta local. Estas son las que tienen una decisión más cerca:
           </p>
           <GapLinks gaps={GAPS.slice(0, 5)} />
-          <p className="flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-3">
             <Inside href="/investigacion/que-falta" alone strong>
               Ver el análisis completo
             </Inside>
@@ -62,7 +62,7 @@ export default function Research() {
               </Inside>
             ))}
           />
-          <p className="flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-3">
             <Inside href="/investigacion/conclusiones" alone strong>
               Ver las conclusiones
             </Inside>

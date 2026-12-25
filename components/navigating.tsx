@@ -61,7 +61,7 @@ export function Navigating() {
           <div className="arriving-line relative z-10 h-1 bg-yellow" />
           <div className="arriving-sheet absolute inset-x-0 top-header bottom-0 flex flex-col items-center justify-center gap-5 bg-paper/92">
             <div className="relative size-24 overflow-hidden rounded-card bg-blue text-cream">
-              <span className="arriving-cuts cuts absolute inset-0" />
+              <span className="arriving-cuts cuts absolute inset-0 forced-colors:hidden" />
               <Mark className="absolute inset-6 size-12" />
             </div>
             <p className="font-display text-h3 font-bold">Cargando</p>

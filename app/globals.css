@@ -184,11 +184,6 @@
   background: currentColor;
   mask: url('./cuts.svg') 0 0 / 22.5rem 15rem;
   pointer-events: none;
-  @media (forced-colors: active) {
-    & {
-      display: none;
-    }
-  }
 }
 /* The same, coming in from nothing towards the side of the text. */
 @utility cuts-fade {
@@ -470,6 +465,10 @@
   }
   .stack > * + :is(h3, h4, h5) {
     margin-top: 1.25rem;
+  }
+  /* A button is not a line of the text above it. */
+  .stack > * + :has(> .action) {
+    margin-top: 1rem;
   }
   .stack > :is(h1, h2, h3, h4, h5, dt) + * {
     margin-top: 0.75rem;

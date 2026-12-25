@@ -33,7 +33,7 @@ export const Band = ({ tone, strip, className, children, ...rest }: ComponentPro
     <span
       aria-hidden="true"
       className={cx(
-        'cuts absolute inset-x-0 bottom-0 -z-10 h-3 opacity-50',
+        'cuts absolute inset-x-0 bottom-0 -z-10 h-3 opacity-50 forced-colors:hidden',
         !strip && 'lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[40%] lg:cuts-fade lg:opacity-30',
       )}
     />

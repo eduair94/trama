@@ -75,7 +75,7 @@ export default function Help() {
             {LINES.slice(1).map((line) => (
               <Card key={line.name} className="sm:last:odd:col-span-2">
                 <h3 className="text-h3">{line.name}</h3>
-                <p className="flex flex-wrap gap-x-5">
+                <p className="flex flex-wrap gap-3">
                   {line.numbers.map((number) => (
                     <Phone key={number} number={number} className="text-h2" />
                   ))}
