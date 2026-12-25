@@ -69,7 +69,10 @@ export const StepText = ({ step }: { step: Step }) => (
       </p>
     )}
     <Small>
-      <Outside href={step.source.url}>{step.source.name}</Outside>
+      {/* A phone at the end of the text above reaches down to here: a full-size target keeps the two apart. */}
+      <Outside href={step.source.url} alone>
+        {step.source.name}
+      </Outside>
     </Small>
     {step.more && (
       <p>
