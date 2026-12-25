@@ -4,6 +4,7 @@ import { Claims, StorySources } from '@/components/story';
 import { Body, Bullets, Button, Day, Details, Heading, Notice, Row, Section, Small } from '@/components/ui';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
+import { textFor } from '@/lib/requests';
 import { isReviewer, reviewOpen } from '@/lib/session';
 import { sourceName } from '@/lib/sources';
 import { storiesToReview, storyClaims, storySources, type Story } from '@/lib/stories';
@@ -155,6 +156,8 @@ function Panel() {
 
 export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ estado?: string }> }) {
   const { estado = '' } = await searchParams;
+  const done = textFor(STATES, estado);
+  const error = textFor(ERRORS, estado);
   const inside = await isReviewer();
   return (
     <>
@@ -162,9 +165,9 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
         <p>Para quien revisa las notas. Cada afirmación aparece junto a la frase que la respalda.</p>
       </Heading>
       <Body className="space-y-6">
-        {STATES[estado] && <Notice>{STATES[estado]}</Notice>}
-        {inside && ERRORS[estado] && <Notice tone="alert">Error: {ERRORS[estado]}</Notice>}
-        {inside ? <Panel /> : reviewOpen() ? <Login error={ERRORS[estado]} /> : <p>El panel está cerrado: falta configurar su clave.</p>}
+        {done && <Notice>{done}</Notice>}
+        {inside && error && <Notice tone="alert">Error: {error}</Notice>}
+        {inside ? <Panel /> : reviewOpen() ? <Login error={error} /> : <p>El panel está cerrado: falta configurar su clave.</p>}
       </Body>
     </>
   );

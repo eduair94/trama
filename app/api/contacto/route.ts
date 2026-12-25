@@ -1,5 +1,5 @@
 import { now, run } from '@/lib/db';
-import { answerForm, field, isOwnForm, tooMany } from '@/lib/requests';
+import { answerForm, field, formOf, isOwnForm, tooMany } from '@/lib/requests';
 import { mailReady } from '@/lib/settings';
 import { isEmail } from '@/lib/subscribers';
 import { sendMail } from '@/pipeline/mail';
@@ -8,7 +8,7 @@ const KINDS = ['error', 'novedad', 'otro'];
 
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
-  const form = await request.formData();
+  const form = await formOf(request);
   const kind = field(form, 'tipo', 20);
   const about = field(form, 'sobre', 300);
   const body = field(form, 'mensaje', 4000);

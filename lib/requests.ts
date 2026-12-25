@@ -14,6 +14,9 @@ export type Search = Promise<Record<string, string | string[] | undefined>>;
 export const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? '';
 export const pageOf = (value: string | string[] | undefined) => Math.min(500, Math.max(1, Math.floor(Number(one(value))) || 1));
 
+/** The text for a word of the address, only when the list has it: "constructor" is in every object and is no message. */
+export const textFor = (texts: Record<string, string>, word: string) => (Object.hasOwn(texts, word) ? texts[word] : undefined);
+
 const digest = (text: string) => createHash('sha256').update(text).digest();
 export const sameSecret = (given: string, expected: string | undefined) =>
   Boolean(expected && expected.length >= 24) && timingSafeEqual(digest(given), digest(expected!));
@@ -47,6 +50,9 @@ export function cameFrom(request: Request) {
   const ours = page && [SITE.url, new URL(request.url).origin].includes(page.origin);
   return ours && !page.pathname.startsWith('//') ? page.pathname + page.search : '/';
 }
+
+/** What a form sent. A body that is no form counts as an empty one: each endpoint already says what is missing. */
+export const formOf = (request: Request) => request.formData().catch(() => new FormData());
 
 export const field = (form: FormData, name: string, max: number) => {
   const value = form.get(name);

@@ -1,5 +1,5 @@
 import { get, now, run, transaction } from '@/lib/db';
-import { field, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/requests';
+import { field, formOf, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/requests';
 import { closedCookie, isReviewer, sessionCookie } from '@/lib/session';
 import { list } from '@/lib/text';
 import { index } from '@/pipeline/write';
@@ -13,7 +13,7 @@ const paragraphs = (text: string) =>
 /** Everything the review panel can do. One address, because every action needs the same two checks. */
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
-  const form = await request.formData();
+  const form = await formOf(request);
   const action = field(form, 'accion', 20);
   if (action === 'entrar') {
     if (tooMany(request, 'revision', 6)) return goTo('/revision?estado=limite');
