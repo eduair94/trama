@@ -65,9 +65,9 @@ export const childShare = Math.round(
 /** What kind of answer each method can give. */
 export const KINDS_OF_ANSWER = {
   measures: { label: 'Mide', methods: ['encuesta', 'registros', 'instrumento'] },
-  understands: { label: 'Describe o discute', methods: ['cualitativo', 'documental', 'teorico', 'revision', 'caso'] },
-  follows: { label: 'Sigue en el tiempo', methods: ['seguimiento'] },
-  compares: { label: 'Prueba o evalúa', methods: ['ensayo-clinico', 'evaluacion'] },
+  understands: { label: 'Describe', methods: ['cualitativo', 'documental', 'teorico', 'revision', 'caso'] },
+  follows: { label: 'Sigue', methods: ['seguimiento'] },
+  compares: { label: 'Prueba', methods: ['ensayo-clinico', 'evaluacion'] },
 } as const satisfies Record<string, { label: string; methods: MethodKey[] }>;
 export type AnswerKind = keyof typeof KINDS_OF_ANSWER;
 const using = (works: Work[], methods: readonly MethodKey[]) =>

@@ -100,7 +100,7 @@ export default function Crosses() {
           <Table
             names
             caption="Tasa de suicidio cada 100.000 habitantes (promedio 2019-2024), horas de psiquiatra por mes cada 1.000 usuarios de 15 años o más, y trabajos que nombran el departamento"
-            head={['Depar\u00adtamento', 'Tasa de suicidio', 'Horas de psiquiatra', 'Trabajos', 'Sobre suicidio']}
+            head={['Depar\u00adtamento', 'Tasa', 'Horas', 'Tra\u00adbajos', 'Sobre sui\u00adcidio']}
             rows={byDepartment.map((row) => [
               row.name,
               oneDecimal(row.rate),
@@ -142,7 +142,9 @@ export default function Crosses() {
             ])}
           />
           <Small muted className="mt-3 max-w-text">
-            No entran los estudios de varios países a la vez ni los de laboratorio. Un trabajo puede contar en más de una columna.
+            Mide: encuestas, registros y escalas. Describe: entrevistas, historia, teoría, revisiones y casos. Sigue: a las mismas personas
+            en el tiempo. Prueba: ensayos y evaluaciones de servicios. No entran los estudios de varios países a la vez ni los de
+            laboratorio. Un trabajo puede contar en más de una columna.
           </Small>
         </Section>
         <Footnote>
