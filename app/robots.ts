@@ -1,9 +1,20 @@
 import type { MetadataRoute } from 'next';
 import { absolute } from '@/lib/site';
 
+/**
+ * Lists with filters are an endless mix of addresses: on 2026-12-25 one crawler asked for 47,000 mixes of
+ * /investigacion/trabajos in two hours, seven pages a second. Crawlers get the pages of the sitemap, and of the
+ * filters only one at a time; each topic of the news keeps its pages, which hold other stories.
+ */
+const MIXES = ['/investigacion/trabajos?', '/contacto?', '/*?*&'];
+
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/api/', '/revision', '/boletin/confirmar', '/boletin/baja'] },
+    rules: {
+      userAgent: '*',
+      allow: ['/', '/noticias?tema='],
+      disallow: ['/api/', '/revision', '/boletin/confirmar', '/boletin/baja', ...MIXES],
+    },
     sitemap: absolute('/sitemap.xml'),
   };
 }
