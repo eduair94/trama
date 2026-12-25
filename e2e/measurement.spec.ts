@@ -166,6 +166,43 @@ test('the back button to a page that is not measured closes the way out', async 
   ]);
 });
 
+test('the last message of Clarity never carries a page that is not measured, nor leaves after a no', async ({ page }) => {
+  const outside = await watch(page);
+  // As the real one does with 'stop': every call tells Microsoft the address of that moment.
+  const body = `window.clarity = (name) => void fetch('https://j.clarity.ms/collect?' + name + '&' + location.pathname, { mode: 'no-cors', keepalive: true }).catch(() => {})`;
+  await page.route('https://www.clarity.ms/tag/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body }),
+  );
+  const told = () => outside.filter((address) => address.includes('/collect')).map((address) => address.split('?')[1]);
+  const isThere = () => page.evaluate(() => Boolean(window.clarity && !window.clarity.q));
+
+  await page.goto('/privacidad');
+  await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
+  await expect(page.getByText('Hoy la medición está aceptada')).toBeVisible();
+  await page.goto('/ayuda');
+  await page.getByRole('link', { name: 'Trama', exact: true }).first().click();
+  await expect.poll(isThere).toBe(true);
+  await page.evaluate(() => window.clarity!('event'));
+  await expect.poll(told).toEqual(['event&/']);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await page.waitForTimeout(400);
+  expect(told()).toEqual(['event&/']);
+
+  await page.goto('/');
+  await expect.poll(isThere).toBe(true);
+  await page.getByRole('link', { name: 'Pedir ayuda', exact: true }).click();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await page.waitForTimeout(400);
+  expect(told()).toEqual(['event&/']);
+
+  await page.goto('/privacidad');
+  await expect.poll(isThere).toBe(true);
+  await page.locator('main').getByRole('button', { name: 'No, gracias' }).click();
+  await expect(page.getByText('Hoy la medición está rechazada')).toBeVisible();
+  expect(told()).toEqual(['event&/']);
+});
+
 test('a no in one tab stops the others at once', async ({ page, context }) => {
   await watch(page);
   await page.goto('/noticias');
@@ -266,7 +303,8 @@ test('a phone link or a new tab does not end the measurement, and help does', as
   await page.evaluate(() => {
     const noCall = (event: Event) => (event.target as Element).closest('a[href^="tel:"]') && event.preventDefault();
     window.addEventListener('click', noCall, true);
-    for (const type of ['click', 'contextmenu']) window.addEventListener(type, () => document.body.classList.add('heard'));
+    for (const type of ['click', 'contextmenu', 'mousedown', 'mouseup'])
+      window.addEventListener(type, () => document.body.classList.add('heard'));
   });
   await page.locator('main a[href^="tel:"]').first().dispatchEvent('click');
   const help = page.getByRole('link', { name: 'Pedir ayuda', exact: true });

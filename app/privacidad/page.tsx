@@ -44,8 +44,9 @@ export default async function Privacy() {
             {tools.clarityId && (
               <li>
                 Microsoft, con Clarity: una grabación de cómo te movés por la página, con todos los textos tapados, la dirección y el título
-                de la página y desde dónde llegaste. No deja cookies en este sitio, pero si tu navegador ya tiene alguna de Microsoft por
-                haber entrado a otros, la recibe. Microsoft también puede usar esos datos para sus productos y su publicidad.{' '}
+                de la página y desde dónde llegaste. Ve también tu dirección de internet, tu aparato, tu navegador, tu idioma y tu huso
+                horario. No deja cookies en este sitio, pero si tu navegador ya tiene alguna de Microsoft por haber entrado a otros, la
+                recibe. Microsoft también puede usar esos datos para sus productos y su publicidad.{' '}
                 <Outside href="https://www.microsoft.com/es-es/privacy/privacystatement">Declaración de privacidad de Microsoft</Outside>.
               </li>
             )}

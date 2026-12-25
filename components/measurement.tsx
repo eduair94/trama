@@ -22,6 +22,7 @@ declare global {
   }
 }
 
+const PRESSES = ['mousedown', 'mouseup', 'touchstart', 'touchend'];
 /** Whether this document holds a script of theirs, running or not. */
 const loaded = () => Boolean(window.gtag || window.clarity);
 const load = (src: string, how = {}) => document.head.append(Object.assign(document.createElement('script'), { src, async: true, ...how }));
@@ -85,7 +86,7 @@ function lock() {
 
 /**
  * Runs only for a reader who said yes, and only on the pages lib/measurement.ts names. On the way to any other page the
- * tools are stopped and the document is locked, both before the address changes.
+ * document is locked and the tools are stopped, both before the address changes.
  */
 export function Measurement({ gaId, clarityId }: Tools) {
   const path = usePathname();
@@ -101,15 +102,16 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (running.current) window.clarity?.('stop');
       running.current = false;
     };
-    const stopUnlessAgreed = () => {
-      if (stillAgrees()) return;
-      // Clarity rests when nobody moves and wakes up by itself, deaf to a 'stop' it got meanwhile: the way out is closed too.
+    /**
+     * The way out goes first: Clarity answers 'stop' with a last message that carries the address of that moment, which
+     * after the back button is already the private one. It also wakes up by itself after a rest, deaf to an earlier 'stop'.
+     */
+    const close = () => {
       if (loaded()) lock();
       stop();
     };
-    const close = () => {
-      stop();
-      if (loaded()) lock();
+    const stopUnlessAgreed = () => {
+      if (!stillAgrees()) close();
     };
     /** The router writes the address it knows each time the page is refreshed, with the marks it came with. */
     const before = (address?: string | URL | null) => {
@@ -126,6 +128,13 @@ export function Measurement({ gaId, clarityId }: Tools) {
     };
     const onBack = () => {
       if (!mayMeasure(window.location.href, origin)) close();
+    };
+    /** Clarity notes what is pressed before the click comes: not when it is a link to a page that is not measured, or a phone. */
+    const onPress = (event: Event) => {
+      const link = pressedLink(event);
+      if (!link || !loaded()) return;
+      const otherSite = link.to.protocol.startsWith('http') && link.to.origin !== origin;
+      if (!otherSite && !mayMeasure(link.to.href, origin)) event.stopPropagation();
     };
     /** A left or a right click on a link: Clarity would note where it goes. */
     const onClick = (event: MouseEvent) => {
@@ -149,7 +158,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (event.persisted) setReturns((times) => times + 1);
     };
     const onSubmit = (event: SubmitEvent) => {
-      if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') stop();
+      if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') close();
       const form = event.target as HTMLFormElement;
       if (form.method !== 'get' || !loaded()) return;
       if (mayMeasure(searchAddress(form).href, origin)) return;
@@ -162,6 +171,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
     for (const name of ['pageshow', 'focus', 'visibilitychange']) window.addEventListener(name, stopUnlessAgreed, true);
     window.addEventListener('popstate', onBack, true);
     window.addEventListener('pageshow', onShow);
+    for (const name of PRESSES) window.addEventListener(name, onPress, true);
     window.addEventListener('click', onClick, true);
     window.addEventListener('contextmenu', onClick, true);
     window.addEventListener('submit', onSubmit, true);
@@ -172,6 +182,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       for (const name of ['pageshow', 'focus', 'visibilitychange']) window.removeEventListener(name, stopUnlessAgreed, true);
       window.removeEventListener('popstate', onBack, true);
       window.removeEventListener('pageshow', onShow);
+      for (const name of PRESSES) window.removeEventListener(name, onPress, true);
       window.removeEventListener('click', onClick, true);
       window.removeEventListener('contextmenu', onClick, true);
       window.removeEventListener('submit', onSubmit, true);
