@@ -15,6 +15,7 @@ import {
   type Finding,
 } from '@/content/health-workers';
 import { staticMetadata } from '@/lib/metadata';
+import { themeAddress } from '@/lib/research';
 import { trailData } from '@/lib/structured';
 import { thousands } from '@/lib/text';
 
@@ -140,6 +141,9 @@ export default function HealthWorkers() {
               </>,
             ]}
           />
+          <Inside href={themeAddress('trabajo')} alone strong className="mt-3">
+            Todos los trabajos que juntamos sobre trabajo y desgaste
+          </Inside>
         </Section>
         <Footnote>
           Cómo lo hicimos: una inteligencia artificial buscó estudios publicados y leyó cada cifra en el estudio o en su resumen el{' '}

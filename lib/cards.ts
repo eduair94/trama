@@ -1,10 +1,12 @@
 import { createHash } from 'node:crypto';
 import type { SymbolName } from '@/components/symbols';
 import { PROCESSES } from '@/content/processes';
+import { THEMES } from '@/content/research-vocabulary';
 import { longDate, shortDate, today } from './dates';
 import { EDITIONS, issueOf } from './newsletter';
 import { pageInfo, type Tone } from './pages';
 import { deadlines } from './processes';
+import { isDelicateTheme, isTheme } from './research';
 import { TOPICS } from './site';
 import { movedTo, storyBySlug } from './stories';
 import { clip } from './text';
@@ -55,6 +57,18 @@ const commitment = (slug: string): Card | undefined => {
   };
 };
 
+const theme = (key: string): Card | undefined =>
+  isTheme(key)
+    ? {
+        kicker: 'Investigación en Uruguay',
+        title: THEMES[key].label,
+        note: THEMES[key].covers,
+        tone: 'black',
+        symbol: 'libro',
+        sensitive: isDelicateTheme(key),
+      }
+    : undefined;
+
 const issue = (day: string, edition: string): Card | undefined => {
   const found = issueOf(day, edition === 'profesional' ? 'profesional' : 'general');
   return (
@@ -90,6 +104,7 @@ function wordsOf(path: string): Card | undefined {
   const page = pageInfo(path);
   if (page) return { title: page.headline, tone: page.tone, symbol: page.symbol, sensitive: page.sensitive };
   const [, section, slug = '', edition = ''] = path.split('/');
+  if (section === 'investigacion' && slug === 'temas') return theme(edition);
   if (section === 'noticias' && !edition) return story(slug);
   if (section === 'seguimiento' && !edition) return commitment(slug);
   if (section === 'boletin') return issue(slug, edition);

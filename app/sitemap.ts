@@ -4,6 +4,7 @@ import { all } from '@/lib/db';
 import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
 import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import { RESEARCH, THEME_COUNTS, themeAddress } from '@/lib/research';
 import { absolute, type Topic } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(PAGES).map((path) => page(path)),
     ...topics.map(({ topic, updated_at }) => page(`/noticias?tema=${topic}`, updated_at)),
     ...PROCESSES.map((process) => page(`/seguimiento/${process.slug}`, process.checkedOn)),
+    ...THEME_COUNTS.map(({ theme }) => page(themeAddress(theme), RESEARCH.checkedOn)),
     ...DEPARTMENT_PAGES.map((depto) => page(addressOf({ depto }))),
     ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
     ...issues.map(({ day, edition }) => page(issuePath(edition, day), day)),

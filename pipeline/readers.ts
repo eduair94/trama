@@ -210,7 +210,7 @@ const PUBMED_TERM =
   '(Uruguay[Affiliation] OR Uruguay[Title/Abstract]) AND ("mental health"[Title/Abstract] OR psychiatr*[Title/Abstract] OR suicid*[Title/Abstract] OR psychotherap*[Title/Abstract] OR depressi*[Title/Abstract] OR anxiety[Title/Abstract] OR schizophren*[Title/Abstract])';
 
 /** NCBI turns away agents that call themselves bots, and asks clients to name their tool. */
-const NCBI = { headers: { 'User-Agent': 'trama/1.0' } };
+export const NCBI = { headers: { 'User-Agent': 'trama/1.0' } };
 
 async function readPubmed(base: string) {
   const query = new URLSearchParams({

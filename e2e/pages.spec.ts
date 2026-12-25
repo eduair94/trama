@@ -28,6 +28,12 @@ const PAGES = [
   'psychiatrist?donde=publica',
   'psychiatrist?donde=registro',
   '/datos',
+  '/investigacion',
+  '/investigacion/que-falta',
+  '/investigacion/cruces',
+  '/investigacion/trabajos?tema=suicidio&edad=mayores',
+  '/investigacion/trabajos?q=nadaquever',
+  '/investigacion/temas/medicacion',
   '/profesionales',
   '/profesionales/salud-mental',
   '/boletin',
@@ -87,9 +93,9 @@ for (const view of VIEWS)
           );
           page.on('pageerror', (error) => errors.push(error.message));
           await open(page, path);
-          // One at a time: each one that opens leaves the list.
-          const closed = page.locator('details:not([open]) > summary');
-          while (await closed.count()) await closed.first().click();
+          // From the last one: each one that opens leaves the list, and the ones before keep their place.
+          for (const closed of (await page.locator('details:not([open]) > summary').all()).reverse()) await closed.click();
+          await expect(page.locator('details:not([open])')).toHaveCount(0);
           const name = `${view.name}-${scheme}-${path.replace(/[^a-z0-9]+/gi, '_')}`;
           await page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });
           const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();

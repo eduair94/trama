@@ -84,6 +84,38 @@ export const PAGES = {
     symbol: 'escalera',
     sensitive: true,
   },
+  '/investigacion': {
+    title: 'Investigación en salud mental en Uruguay',
+    description: 'Tesis, artículos e informes sobre salud mental en Uruguay, por tema, edad y método, con enlace a cada trabajo.',
+    headline: 'Qué se investigó sobre salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'libro',
+  },
+  '/investigacion/que-falta': {
+    title: 'Qué falta investigar en salud mental en Uruguay',
+    description:
+      'Los huecos de la investigación y de los datos oficiales en salud mental en Uruguay: qué se sabe, qué falta y qué estudio lo respondería.',
+    headline: 'Qué falta saber sobre salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion/cruces': {
+    title: 'Dónde se investiga y dónde hace falta',
+    description:
+      'Las muertes por suicidio por edad y departamento frente a los trabajos que estudian cada grupo y lugar de Uruguay. Con las fuentes oficiales.',
+    headline: 'Dónde se investiga y dónde hace falta',
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion/trabajos': {
+    title: 'Tesis y artículos de salud mental en Uruguay',
+    description: 'Buscador de tesis, artículos e informes sobre salud mental en Uruguay por tema, edad, grupo, método y departamento.',
+    headline: 'Tesis y artículos sobre salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'libro',
+  },
   '/profesionales': {
     title: 'Llamados, cursos y normativa de salud mental',
     description: 'Normativa, investigación, llamados y cursos de salud mental en Uruguay, con enlace al documento.',
