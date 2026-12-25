@@ -66,6 +66,18 @@ export default async function Services({ searchParams }: { searchParams: Search 
   const found = findServices(filters);
   const unsure = unsureServices(filters);
   const chosen = Object.keys(filters).length > 0;
+  /** Before everything on a phone, until a list has been asked for: then the list goes first. */
+  const start = (
+    <Box title="Por dónde empezar">
+      <p>Tu mutualista o ASSE tiene que darte atención en salud mental.</p>
+      <WayList
+        ways={[
+          ['/ayuda#atenderte', 'Cómo pedirla y en cuánto tiempo'],
+          ['/psiquiatras', 'Lista de psiquiatras, con título comprobado'],
+        ]}
+      />
+    </Box>
+  );
   return (
     <>
       <Heading title={titleOf(filters)} symbol="casa">
@@ -85,22 +97,11 @@ export default async function Services({ searchParams }: { searchParams: Search 
         </Small>
       </Heading>
       <Columns
-        first={
-          !chosen && (
-            <Box title="Por dónde empezar">
-              <p>Tu mutualista o ASSE tiene que darte atención en salud mental.</p>
-              <WayList
-                ways={[
-                  ['/ayuda#atenderte', 'Cómo pedirla y en cuánto tiempo'],
-                  ['/psiquiatras', 'Lista de psiquiatras, con título comprobado'],
-                ]}
-              />
-            </Box>
-          )
-        }
+        first={!chosen && start}
         aside={
           <>
             {!isCrisis(filters.q) && <HelpBox />}
+            {chosen && start}
             <div id="elegir" className="scroll-mt-4">
               <Box title="Qué preguntar antes de elegir">
                 <Bullets

@@ -1,7 +1,16 @@
+/** `URL.parse` is not in the browsers of a few years ago, and here an error would silence every link. */
+const addressOf = (href: string) => {
+  try {
+    return new URL(href, window.location.href);
+  } catch {
+    return undefined;
+  }
+};
+
 /** What a click is about to open: also the links of a drawing, whose `href`, `target` and `protocol` are not those of a page link. */
 export function pressedLink(event: Event) {
   const element = event.target instanceof Element ? event.target.closest('a[href]') : null;
-  const to = element && URL.parse(element.getAttribute('href')!, window.location.href);
+  const to = element && addressOf(element.getAttribute('href')!);
   if (!element || !to) return undefined;
   const { button, ctrlKey, metaKey, shiftKey, altKey } = event as MouseEvent;
   const here = event.type === 'click' && !button && !ctrlKey && !metaKey && !shiftKey && !altKey;

@@ -99,8 +99,8 @@
   :root {
     color-scheme: light dark;
     @variant pinned {
-      /* With letters smaller than usual, the row of the logo is the tallest: 54px. */
-      --spacing-header: calc(max(3.5rem, 54px) + 3px);
+      /* With letters smaller than usual, the help button is the tallest: 56px. */
+      --spacing-header: calc(max(3.5rem, 56px) + 3px);
     }
   }
   html {
