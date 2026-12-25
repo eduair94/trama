@@ -73,25 +73,13 @@
   --spacing-header: 0rem;
 }
 
-/* The sections do not fit in one row and the browser can open a menu without JavaScript (`popover`, 2023-2024 on). */
-@custom-variant folded {
-  @media (width < 75rem) {
-    @supports selector(:popover-open) {
-      @slot;
-    }
-  }
-}
+/* The sections do not fit in one row: they are in the menu. */
+@custom-variant folded (@media (width < 75rem));
 /*
  * There is room for a header that stays: it takes less than a fifth of a phone lying down. With the page enlarged to
  * 400 %, or with letters so big that it needs two rows, it goes up with the page.
  */
-@custom-variant pinned {
-  @media screen and (min-width: 20rem) and (min-height: 20rem) {
-    @supports selector(:popover-open) {
-      @slot;
-    }
-  }
-}
+@custom-variant pinned (@media screen and (min-width: 20rem) and (min-height: 20rem));
 /* A small phone, or one lying down: the sections of the menu do not fit one under the other. */
 @custom-variant low (@media (height < 44rem));
 
@@ -101,6 +89,8 @@
     /* Quick at first and calm at the end; and the same going a little too far, for what springs back from the finger. */
     --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+    /* For what slides over the page, and is let go by a finger halfway. */
+    --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
     @variant pinned {
       /* With letters smaller than usual, the help button is the tallest: 56px. */
       --spacing-header: calc(max(3.5rem, 56px) + 3px);
@@ -110,25 +100,13 @@
     scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
   }
   /* What is in the header is always in sight, so the page does not move when the keyboard gets there. */
-  header[data-chrome] :is(a, button):not(dialog *) {
+  header[data-chrome] :is(a, button) {
     scroll-margin-top: calc(-1 * (var(--spacing-header) + 1.5rem));
-  }
-  /* Behind an open menu the page keeps still, and the bar at its side keeps its place. */
-  html:has(dialog:modal) {
-    overflow: hidden;
-    scrollbar-gutter: stable;
-  }
-  html:has(#menu:popover-open) {
-    overflow: hidden;
-    scrollbar-gutter: stable;
-    /* Without JavaScript the menu is not modal. Where this is known, the page behind it takes no focus either. */
-    & body > :not(header),
-    & header a:not(dialog a) {
-      interactivity: inert;
-    }
   }
   body {
     @apply bg-paper font-sans text-body text-ink;
+    /* The veil behind an open window covers all of the screen of an iPhone only if it is placed from here. */
+    position: relative;
     overflow-wrap: break-word;
   }
   h1,
@@ -478,39 +456,49 @@
   }
 }
 /*
- * The menu slides in and out, and what is behind it darkens and clears with it. Closed, it stays drawn and on top until
- * it is out of sight (`display` and `overlay`); a browser that does not know how to wait just closes it.
+ * What opens over the page (`Menu` and `Sheet`, made with Base UI): the menu from the side, the answers to a question from
+ * the lower edge on a phone and beside their button on a wide screen. The page behind goes dark and out of focus. A finger
+ * takes a sheet away: it follows the finger and, let go, goes on at its speed.
  */
 @layer components {
-  .drawer {
-    translate: -100%;
-    &::backdrop {
+  .veil {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    min-height: 100dvh;
+    background: rgb(12 17 34 / 0.62);
+    backdrop-filter: blur(8px);
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    transition: opacity 0.4s var(--ease-glide);
+    @supports (-webkit-touch-callout: none) {
+      position: absolute;
+    }
+    &[data-swiping] {
+      transition: none;
+    }
+    &:is([data-starting-style], [data-ending-style]) {
       opacity: 0;
     }
-    &:is([open], :popover-open) {
-      translate: 0;
-      &::backdrop {
-        opacity: 1;
-      }
-      @starting-style {
-        translate: -100%;
-        &::backdrop {
-          opacity: 0;
-        }
-      }
+  }
+  :is(.drawer, .sheet) {
+    outline: none;
+    transition: transform 0.4s var(--ease-glide);
+    &[data-swiping] {
+      transition: none;
+      user-select: none;
     }
+    &[data-ending-style] {
+      transition-duration: calc(var(--drawer-swipe-strength, 1) * 0.35s);
+    }
+  }
+  .drawer {
+    transform: translateX(var(--drawer-swipe-movement-x, 0px));
+    &:is([data-starting-style], [data-ending-style]) {
+      transform: translateX(-100%);
+    }
+    /* What it holds comes in just behind it, first the sections and then the rest. */
     @media (prefers-reduced-motion: no-preference) {
-      &,
-      &::backdrop {
-        /* `allow-discrete` goes in each one: written once for all, the build drops it and the menu vanishes. */
-        transition:
-          translate 0.28s var(--ease-settle),
-          opacity 0.28s ease-out,
-          display 0.28s ease-out allow-discrete,
-          overlay 0.28s ease-out allow-discrete;
-      }
-      /* What it holds comes in just behind it, first the sections and then the rest. */
-      &:is([open], :popover-open) ul {
+      & ul {
         animation: settle 0.4s 0.04s var(--ease-settle) both;
         & + ul {
           animation-delay: 0.1s;
@@ -518,11 +506,44 @@
       }
     }
   }
-  /*
-   * The answers to a question (`Picker`). On a phone, a sheet that comes up from the edge the thumb is at, with a strip of
-   * the page over it; on a wide screen, a panel under its button. A browser that cannot tie one to the other leaves it in
-   * the middle.
-   */
+  .sheet {
+    width: 100%;
+    max-width: 40rem;
+    /* It goes over the header, which would seem to be on top of it if it began right under. */
+    max-height: calc(100dvh - 1.75rem);
+    border-bottom: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: var(--shadow-lift);
+    transform: translateY(var(--drawer-swipe-movement-y, 0px));
+    &:is([data-starting-style], [data-ending-style]) {
+      transform: translateY(100%);
+    }
+  }
+  /* With many answers it keeps its height while the letters leave fewer of them. */
+  .sheet-tall {
+    height: calc(100dvh - 1.75rem);
+  }
+  .panel {
+    width: max(var(--anchor-width), 20rem);
+    max-height: min(30rem, var(--available-height));
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-lift);
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 0.18s ease-out,
+      scale 0.3s var(--ease-settle);
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.veil, .drawer, .sheet, .panel),
+    :is(.drawer, .sheet)[data-ending-style] {
+      transition: none;
+    }
+  }
   .picker {
     display: flex;
     align-items: center;
@@ -560,15 +581,70 @@
     border-radius: var(--radius-control);
     line-height: 1.3;
     cursor: pointer;
-    &[hidden] {
-      display: none;
-    }
-    &:has(:checked) {
+    &:is(:has(:checked), [aria-pressed='true']) {
       background-color: var(--color-tint);
       font-weight: 700;
     }
     @variant hover {
       background-color: var(--color-wash);
+    }
+  }
+  /* An answer to choose, one of several or as many as wanted (`type`). Its mark is drawn here to spring in. */
+  .tick {
+    --mark: var(--color-paper);
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 2px solid var(--color-line);
+    border-radius: 0.375rem;
+    background-color: transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out;
+    .field & {
+      --mark: var(--color-blue);
+    }
+    &::before {
+      content: '';
+      width: 0.875rem;
+      height: 0.875rem;
+      background: var(--mark);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      scale: 0;
+      transition: scale 0.3s var(--ease-spring);
+    }
+    &[type='radio'] {
+      border-radius: var(--radius-full);
+      &::before {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--radius-full);
+        mask: none;
+      }
+    }
+    &:checked {
+      border-color: var(--color-link);
+      background-color: var(--color-link);
+      &::before {
+        scale: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        transition: none;
+      }
+    }
+    /* The browser draws its own, with the colours the reader chose. */
+    @media (forced-colors: active) {
+      appearance: auto;
+      &::before {
+        content: none;
+      }
     }
   }
   .chip {
@@ -587,87 +663,6 @@
       text-underline-offset: 3px;
     }
   }
-  .sheet {
-    position: fixed;
-    inset: auto 0 0;
-    width: 100%;
-    max-width: none;
-    max-height: 85dvh;
-    border-radius: 1.25rem 1.25rem 0 0;
-    translate: 0 100%;
-    /* With many answers it keeps its height while the letters leave fewer of them. */
-    &:has([type='search']) {
-      height: 85dvh;
-    }
-    &::backdrop {
-      background: rgb(20 26 46 / 0.7);
-      opacity: 0;
-    }
-    &:is([open], :popover-open) {
-      /* Only the answers in it give way when there is little height: its title and its button are always in sight. */
-      display: flex;
-      flex-direction: column;
-      translate: 0;
-      &::backdrop {
-        opacity: 1;
-      }
-      @starting-style {
-        translate: 0 100%;
-        &::backdrop {
-          opacity: 0;
-        }
-      }
-    }
-    @variant md {
-      inset: 0;
-      width: 24rem;
-      max-height: min(30rem, 80dvh);
-      margin: auto;
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-lift);
-      opacity: 0;
-      translate: 0 -0.5rem;
-      &:has([type='search']) {
-        height: auto;
-      }
-      &::backdrop {
-        background: none;
-      }
-      &:is([open], :popover-open) {
-        opacity: 1;
-        @starting-style {
-          opacity: 0;
-          translate: 0 -0.5rem;
-        }
-      }
-      @supports (position-area: bottom) {
-        /* In a window with little height there is no room for it over or under the button: it stays in the middle. */
-        @media (height >= 40rem) {
-          inset: auto;
-          width: max(anchor-size(width), 20rem);
-          max-height: min(30rem, 100% - 1rem);
-          margin: 0.375rem 0;
-          position-area: bottom span-right;
-          /* Over the button when there is more room there. */
-          position-try-order: most-height;
-          position-try-fallbacks:
-            flip-inline,
-            flip-block,
-            flip-block flip-inline;
-        }
-      }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      &,
-      &::backdrop {
-        transition:
-          translate 0.32s var(--ease-settle),
-          opacity 0.2s ease-out,
-          display 0.32s ease-out allow-discrete,
-          overlay 0.32s ease-out allow-discrete;
-      }
-    }
-  }
   /* The three lines of the menu. The button that closes it takes the place of the one that opened it, and they cross into an X. */
   .lines path {
     transform-box: view-box;
@@ -679,7 +674,7 @@
         opacity 0.15s ease-out;
     }
   }
-  .drawer:is([open], :popover-open) .lines path {
+  .drawer .lines path {
     &:nth-child(1) {
       transform: rotate(45deg) translateY(6px);
     }
@@ -689,13 +684,11 @@
     &:nth-child(3) {
       transform: rotate(-45deg) translateY(-6px);
     }
-    /* Where they come from, for the three: a rule of its own for each one would win over a common one. */
-    @starting-style {
-      &:nth-child(n) {
-        opacity: 1;
-        transform: rotate(0deg) translateY(0);
-      }
-    }
+  }
+  /* Where they come from. */
+  .drawer[data-starting-style] .lines path:nth-child(n) {
+    opacity: 1;
+    transform: rotate(0deg) translateY(0);
   }
 }
 @keyframes settle {
@@ -783,7 +776,7 @@
     }
   }
   /* Whatever lost the mark a phone puts on what is pressed gets this one, where there is no wave. */
-  @media (prefers-reduced-motion: reduce) or (scripting: none) {
+  @media (prefers-reduced-motion: reduce) {
     :is(a:not(.link, .cover), button, summary, .entry):active {
       background-image: linear-gradient(color-mix(in srgb, currentColor 14%, transparent) 0 0);
     }

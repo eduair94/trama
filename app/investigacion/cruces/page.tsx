@@ -103,7 +103,7 @@ export default function Crosses() {
           </p>
           <Table
             caption="Tasa de suicidio cada 100.000 habitantes (promedio 2019-2024), horas de psiquiatra por mes cada 1.000 usuarios de 15 años o más, y trabajos que nombran el departamento"
-            sortable="tabla-departamentos"
+            sortable
             columns={[
               { label: 'Departamento', text: true },
               { label: 'Tasa' },
@@ -142,7 +142,7 @@ export default function Crosses() {
           </p>
           <Table
             caption="Trabajos hechos en Uruguay, por tema y clase de estudio"
-            sortable="tabla-temas"
+            sortable
             columns={[{ label: 'Tema', text: true }, ...kinds.map((kind) => ({ label: KINDS_OF_ANSWER[kind].label }))]}
             rows={answersByTheme.map((row) => [
               { show: <Inside href={themeAddress(row.theme)}>{THEMES[row.theme].label}</Inside>, value: THEMES[row.theme].label },

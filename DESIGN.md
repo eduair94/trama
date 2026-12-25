@@ -51,6 +51,7 @@ A status always has a shape and words too.
 | a number to call                         | `Phone`                                     | a tinted button with a phone                  |
 | a number to call now                     | `Phone strong`                              | a dark button with a phone                    |
 | something to read more of, in this place | `Details`                                   | a white line with a chevron                   |
+| an answer to choose                      | `tick` in a `pick`, `Radios`, `Checks`      | a box or a circle whose mark springs in       |
 
 A `Picker` takes as many answers as the reader wants. On a phone it opens a sheet from the lower edge, where the thumb is;
 on a wide screen, a panel under its button; with more than eight answers it has a box to look for one. Nothing changes
@@ -89,6 +90,14 @@ line at once, a sheet after 0.6 s.
 
 The wave is the longest, under 0.8 s. With reduced motion nothing travels: what is pressed only darkens.
 
+## What opens over the page
+
+`Menu` and `Sheet`, made with Base UI. The page behind goes dark and out of focus. On a phone a finger takes them away: the
+menu to its side, a sheet downwards; a sheet with many answers goes over the header, never right under it. On a wide screen
+with room below the header (640 px of height) a `Sheet` is a panel that grows from its button. Opened with a finger, they bring neither the keyboard nor a focus ring.
+
+What is chosen and the cards of the directory come in, go out and make room for each other with Motion (`Moving`).
+
 ## A line that opens
 
 `Details` is the only one. Its spaces are the same everywhere: 8 px between two of them, 12 px from the line to what it
@@ -97,5 +106,5 @@ public pages that have one.
 
 ## Limits
 
-WCAG 2.2 AA in light and dark at 1440, 390 and 320 px; targets of 44 px; nothing scrolls sideways; every page works
-without JavaScript.
+WCAG 2.2 AA in light and dark at 1440, 390 and 320 px; targets of 44 px; nothing scrolls sideways. Current browsers only;
+help, phones and text can be read before any JavaScript arrives.
