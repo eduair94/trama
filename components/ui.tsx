@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { longDate, shortDate } from '@/lib/dates';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
 import { cx } from './cx';
+import { FoldOnChoice } from './fold-on-choice';
 import { Waiting } from './waiting';
 
 export { cx };
@@ -198,8 +199,9 @@ export const Button = ({ className, strong, ...rest }: ComponentProps<'button'> 
   />
 );
 
-/** Links that act as filters or views of one page. They wrap; nothing scrolls sideways. */
-export const Choices = ({ label, options }: { label: string; options: { href: string; label: string; current: boolean }[] }) => (
+type Option = { href: string; label: string; current: boolean };
+/** Links that act as views of one page. They wrap; nothing scrolls sideways. To narrow a list, `Filter`. */
+export const Choices = ({ label, options }: { label: string; options: Option[] }) => (
   <nav aria-label={label}>
     <ul className="flex flex-wrap gap-2">
       {options.map((option) => (
@@ -218,6 +220,43 @@ export const Choices = ({ label, options }: { label: string; options: { href: st
     </ul>
   </nav>
 );
+
+/**
+ * One question that narrows a list. On a narrow screen it is one line that says what is chosen: open, the buttons of a few
+ * questions fill a phone and push the list out of sight. `long`: too many options to show them all on any screen.
+ * `bare`: the only question of the page, which needs no title where its buttons are in sight.
+ */
+export const Filter = ({
+  title,
+  none = 'todo',
+  options,
+  long,
+  bare,
+}: {
+  title: string;
+  /** How the line reads while nothing is chosen. The first option is the one that chooses nothing. */
+  none?: string;
+  options: Option[];
+  long?: boolean;
+  bare?: boolean;
+}) => {
+  const chosen = options.slice(1).find((option) => option.current)?.label;
+  const choices = <Choices label={title} options={options} />;
+  return (
+    <>
+      <Details summary={`${title}: ${chosen ?? none}`} className={cx(!long && 'md:hidden')}>
+        <FoldOnChoice chosen={chosen ?? ''} />
+        <div className="pt-1 pb-3">{choices}</div>
+      </Details>
+      {!long && (
+        <div className="stack max-md:hidden">
+          {!bare && <h3 className="text-h3">{title}</h3>}
+          {choices}
+        </div>
+      )}
+    </>
+  );
+};
 
 /**
  * A link to another page of the site. `alone`: it stands on a line of its own, so it gets a full-size target.

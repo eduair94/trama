@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { SearchForm } from '@/components/forms';
-import { Body, Choices, Heading, Inside, Pager, Small } from '@/components/ui';
+import { Body, Filter, Heading, Inside, Pager, Small } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
 import { isTopic, TOPICS, topicKeys } from '@/lib/site';
@@ -50,8 +50,9 @@ export default async function News({ searchParams }: { searchParams: Search }) {
       </Heading>
       <Body>
         <SearchForm action="/noticias" label="Buscar en las noticias" words={words} keep={{ tema: topic }} />
-        <Choices
-          label="Filtrar por tema"
+        <Filter
+          bare
+          title="Tema"
           options={[
             { href: href('', words), label: 'Todo', current: !topic },
             ...topicKeys.map((key) => ({ href: href(key, words), label: TOPICS[key].label, current: topic === key })),

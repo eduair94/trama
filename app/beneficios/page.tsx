@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Filter, HelpBox, Report } from '@/components/blocks';
-import { Box, Columns, Day, Details, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { HelpBox, optionsOf, Report } from '@/components/blocks';
+import { Box, Columns, Day, Details, Filter, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
 import { BENEFITS } from '@/content/benefits';
 import { CHECKED_ON, SITUATIONS } from '@/content/benefits/situations';
 import {
@@ -125,23 +125,28 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
           </>
         )}
         <Section id="elegir" title="Elegir por tema o lugar">
-          <div className="space-y-5">
+          <div className="md:space-y-5">
             <Filter
               title="Qué necesitás"
-              name="tema"
-              filters={filters}
-              addressOf={addressOf}
-              options={areaKeys.map((area) => [area, AREAS[area]])}
+              options={optionsOf(
+                filters,
+                'tema',
+                addressOf,
+                areaKeys.map((area) => [area, AREAS[area]]),
+              )}
             />
-            <Details summary={`Dónde: ${filters.donde ?? 'todo el país'}`}>
-              <Filter
-                title="Departamentos con algo propio"
-                name="donde"
-                filters={filters}
-                addressOf={addressOf}
-                options={PLACES.map((name) => [name, name])}
-              />
-            </Details>
+            {/* The list holds only the departments with something of their own. */}
+            <Filter
+              long
+              title="Dónde"
+              none="todo el país"
+              options={optionsOf(
+                filters,
+                'donde',
+                addressOf,
+                PLACES.map((name) => [name, name]),
+              )}
+            />
           </div>
         </Section>
         {chosen ? (

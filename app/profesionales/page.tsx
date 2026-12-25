@@ -1,6 +1,6 @@
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
-import { Body, Choices, Heading, Inside } from '@/components/ui';
+import { Body, Filter, Heading, Inside } from '@/components/ui';
 import { staticMetadata } from '@/lib/metadata';
 import { PROFESSIONAL_TOPICS, TOPICS } from '@/lib/site';
 import { findStories } from '@/lib/stories';
@@ -37,8 +37,9 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
         </p>
       </Heading>
       <Body>
-        <Choices
-          label="Filtrar por tipo"
+        <Filter
+          bare
+          title="Tipo"
           options={[
             { href: '/profesionales', label: 'Todo', current: !topic },
             ...PROFESSIONAL_TOPICS.map((key) => ({ href: `/profesionales?tipo=${key}`, label: TOPICS[key].label, current: topic === key })),

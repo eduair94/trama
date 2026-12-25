@@ -1,7 +1,22 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
-import { Emergency, Filter, HelpBox, Report } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Details, Dialable, Heading, Inside, Outside, Row, Section, Small, Sources } from '@/components/ui';
+import { Emergency, HelpBox, optionsOf, Report } from '@/components/blocks';
+import {
+  Box,
+  Bullets,
+  Columns,
+  Day,
+  Details,
+  Dialable,
+  Filter,
+  Heading,
+  Inside,
+  Outside,
+  Row,
+  Section,
+  Small,
+  Sources,
+} from '@/components/ui';
 import { APA_MODEL, APPS, CHECKED_ON, GAPS } from '@/content/apps';
 import { addressOf, EVIDENCE, filtersFrom, findApps, NEEDS, storesOf, type App } from '@/lib/apps';
 import { pageMetadata } from '@/lib/metadata';
@@ -156,9 +171,9 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
           </div>
         )}
         <Section id="buscar" title="Elegir">
-          <div className="space-y-5">
-            <Filter title="Para qué" name="para" filters={filters} addressOf={addressOf} options={Object.entries(NEEDS)} />
-            <Filter title="Idioma" name="idioma" filters={filters} addressOf={addressOf} options={[['es', 'En español']]} />
+          <div className="md:space-y-5">
+            <Filter title="Para qué" options={optionsOf(filters, 'para', addressOf, Object.entries(NEEDS))} />
+            <Filter title="Idioma" options={optionsOf(filters, 'idioma', addressOf, [['es', 'En español']])} />
           </div>
         </Section>
         <Section id="lista" title={found.length ? plural(found.length, 'app', 'apps') : 'Ninguna con esos filtros'}>

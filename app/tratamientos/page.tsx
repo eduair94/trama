@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Report } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { NotAdvice, StoryList } from '@/components/story';
-import { Bullets, Choices, Columns, Day, Heading, Inside, Outside, Pager, Section, Small, Sources } from '@/components/ui';
+import { Bullets, Columns, Day, Filter, Heading, Inside, Outside, Pager, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
 import { THEMES } from '@/content/research-vocabulary';
 import { dayOf } from '@/lib/dates';
@@ -86,8 +86,9 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
           </>
         }
       >
-        <Choices
-          label="Filtrar por tipo de decisión"
+        <Filter
+          bare
+          title="Tipo de decisión"
           options={[
             { href: href(), label: 'Todo', current: !kind },
             ...treatmentKeys.map((key) => ({ href: href(key), label: TREATMENTS[key], current: kind === key })),
