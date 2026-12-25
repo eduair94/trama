@@ -51,6 +51,8 @@ export interface Found {
   lang: string;
   abstract: string;
   keywords: string[];
+  /** Ids of the records of other catalogs that were joined to this one. */
+  also?: string[];
 }
 
 const tidy = (text: string) =>
@@ -430,7 +432,14 @@ function sameWords() {
   };
 }
 
-const surnames = (work: Found) => new Set(work.authors.flatMap((name) => plain(name).match(/[a-z]{4,}/g) ?? []));
+/** Without the first name, which strangers share. Some records give a last name alone. */
+const surnames = (work: Found) =>
+  new Set(
+    work.authors.flatMap((name) => {
+      const all = plain(name).split(/\s+/);
+      return (all.length > 1 ? all.slice(1) : all).flatMap((word) => word.match(/[a-z]{4,}/g) ?? []);
+    }),
+  );
 /** A repository dates some works by the day it received them, so years apart the same title needs an author in common. */
 const isSame = (a: Found, b: Found) => Math.abs(a.year - b.year) <= 2 || !surnames(a).isDisjointFrom(surnames(b));
 
@@ -443,6 +452,7 @@ export function merge(found: Found[]): Found[] {
     const keys = [record.doi, titleKey(record.title)].filter((key): key is string => Boolean(key && key.length > 7));
     const known = keys.map((key) => byKey.get(key)).find((work) => work && isSame(work, record)) ?? alike.find(record);
     if (known) {
+      known.also = [...(known.also ?? []), record.id];
       if (record.abstract.length > known.abstract.length) known.abstract = record.abstract;
       known.keywords = [...new Set([...known.keywords, ...record.keywords])];
       known.doi ??= record.doi;
@@ -571,7 +581,14 @@ export function toWork(work: Found, reading: Reading): Work {
 
 const BATCH = 15;
 
-export const candidatesOf = (found: Found[]) => merge(found.filter(({ id }) => !Object.hasOwn(EXCEPTIONS, id))).filter(mayBelong);
+export function candidatesOf(found: Found[]) {
+  // What must not be shown does not come back under the id of another catalog.
+  const hidden = found.filter(({ id }) => EXCEPTIONS[id] === 'names-a-patient' || EXCEPTIONS[id] === 'asked');
+  const dois = new Set(hidden.map(({ doi }) => doi).filter(Boolean));
+  const titles = new Set(hidden.map(({ title }) => titleKey(title)));
+  const isOut = ({ id, doi, title }: Found) => Object.hasOwn(EXCEPTIONS, id) || dois.has(doi) || titles.has(titleKey(title));
+  return merge(found.filter((record) => !isOut(record))).filter(mayBelong);
+}
 
 /** Everything the catalogs have that may belong here, each work once. */
 export async function readCatalogs() {
@@ -601,12 +618,14 @@ export function refresh(known: Known, candidates: Found[]) {
   const withheld = new Set(candidates.filter((work) => isHarmful(work.title, work)).map((work) => work.id));
   const unlisted = new Set(known.unlisted);
   const works = new Map<string, Work>();
-  // A work that now comes under the name of another catalog, or that no catalog has any more, leaves the list.
-  for (const work of known.works) {
-    const source = byId.get(work.id);
-    if (!source || withheld.has(work.id)) continue;
+  // A work joined to the record of another catalog keeps what was read of it. One that no catalog has any more leaves the list.
+  const joined = new Map(candidates.flatMap((work) => (work.also ?? []).map((id) => [id, work] as const)));
+  for (const work of known.works.toSorted((a, b) => Number(byId.has(b.id)) - Number(byId.has(a.id)))) {
+    const source = byId.get(work.id) ?? joined.get(work.id);
+    if (!source || withheld.has(source.id) || works.has(source.id)) continue;
     const isBad = isHarmful(work.about, source, work.themes.includes('suicidio'));
-    works.set(work.id, { ...work, ...factsOf(source), about: isBad ? '' : work.about });
+    const url = source.id === work.id ? work.url : source.url;
+    works.set(source.id, { ...work, ...factsOf(source), id: source.id, url, about: isBad ? '' : work.about });
   }
   const discarded = new Set(known.discarded);
   const pending = candidates

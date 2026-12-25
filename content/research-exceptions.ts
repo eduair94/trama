@@ -17,6 +17,8 @@ export const EXCEPTIONS: Record<string, Exception> = {
   UY_34a4d2ae24e398110ed55f5be47abbe8: 'same-work',
   UY_2530a506b88de0d596fd6c2e2a8659d5: 'same-work',
   'openalex:W1730128206': 'same-work',
+  UY_87b233f8cac271ac7c6c90792dca6898: 'same-work',
+  UY_6527c91c6b7fc83599a43689d60c9480: 'same-work',
   'openalex:W4406371346': 'same-work',
   'pubmed:31017994': 'same-work',
   'openalex:W3187964483': 'same-work',

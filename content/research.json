@@ -5,7 +5,7 @@
     "pubmed": 896,
     "openalex": 2072,
     "journal": 198,
-    "candidates": 2776
+    "candidates": 2774
   },
   "withheld": 17,
   "works": [
@@ -8258,28 +8258,6 @@
       "departments": []
     },
     {
-      "id": "UY_87b233f8cac271ac7c6c90792dca6898",
-      "title": "Evidence of structure and internal consistency of the Risk Inventory Suicidal Adolescent (IRISA) in Uruguay population",
-      "about": "Evalúa si un cuestionario para detectar riesgo suicida funciona adecuadamente en estudiantes adolescentes de Uruguay.",
-      "authors": [
-        "Ana Inés Machado",
-        "Antonella Bobbio",
-        "Karin Arbach",
-        "Alfredo Parra",
-        "Claudia Riestra",
-        "Quetzalcoátl Hernández-Cervantes"
-      ],
-      "year": 2021,
-      "format": "articulo",
-      "where": "Universidad Católica del Uruguay",
-      "url": "https://hdl.handle.net/10895/5494",
-      "themes": ["suicidio"],
-      "ages": ["adolescencia"],
-      "groups": ["estudiantes"],
-      "methods": ["instrumento"],
-      "departments": []
-    },
-    {
       "id": "openalex:W3161831364",
       "title": "Evidencia de estructura y consistencia interna del Inventario de Riesgo Suicida en Adolescentes (IRISA) uruguayos",
       "about": "Analiza las propiedades de un inventario para valorar el riesgo suicida en estudiantes adolescentes uruguayos.",
@@ -16040,21 +16018,6 @@
       "departments": []
     },
     {
-      "id": "UY_6527c91c6b7fc83599a43689d60c9480",
-      "title": "EMPIRIC SYNDROMES IN A YOUTH POPULATION, ASSESSED BY THE YSR",
-      "about": "Adapta un cuestionario sobre problemas psicológicos y competencias para estudiantes de secundaria de una institución educativa.",
-      "authors": ["Lilián R. Daset", "Concepción López Soler", "María Dolores Hidalgo Montesinos"],
-      "year": 2009,
-      "format": "articulo",
-      "where": "Universidad Católica del Uruguay",
-      "url": "https://hdl.handle.net/10895/5240",
-      "themes": ["bienestar"],
-      "ages": ["adolescencia"],
-      "groups": ["estudiantes"],
-      "methods": ["instrumento", "encuesta"],
-      "departments": ["Montevideo"]
-    },
-    {
       "id": "spu:2009-estudio-de-los-pacientes-que-recibieron-ect-en-el-hospital",
       "title": "Estudio de los pacientes que recibieron ECT en el Hospital Vilardebó en el año 2006",
       "about": "Revisa historias clínicas de pacientes del Hospital Vilardebó que recibieron electroconvulsoterapia durante un año.",
@@ -17371,6 +17334,21 @@
       "ages": [],
       "groups": ["internacion"],
       "methods": ["registros"],
+      "departments": []
+    },
+    {
+      "id": "UY_4b893fdf0693e8be6db1d60a38dd6c2e",
+      "title": "Jornadas sobre depresión",
+      "about": "Reúne trabajos de unas jornadas que abordan la depresión desde distintas perspectivas, incluida su presencia en Uruguay.",
+      "authors": ["Pbro. Vitale Doroskevich"],
+      "year": 2002,
+      "format": "articulo",
+      "where": "Universidad Católica del Uruguay",
+      "url": "https://hdl.handle.net/10895/4466",
+      "themes": ["depresion-ansiedad"],
+      "ages": [],
+      "groups": [],
+      "methods": ["teorico"],
       "departments": []
     },
     {

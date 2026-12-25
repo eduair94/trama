@@ -258,7 +258,7 @@ export const GAPS: Gap[] = [
     question: '¿Qué parte de la población tuvo cada trastorno en el último año, y qué parte de esas personas recibió algún tratamiento?',
     design:
       'Encuesta de hogares de todo el país con una entrevista diagnóstica estandarizada, que permita comparar con otros países. Si no alcanza el dinero, un tamizaje nacional con entrevista a una submuestra.',
-    data: 'No los encontramos: hay que producirlos con una encuesta. El MSP tiene un proyecto en marcha.',
+    data: 'No los encontramos: hay que producirlos con una encuesta. En 2024 el MSP dijo que se había trabajado en un proyecto para eso.',
   },
   {
     id: 'tiempos-de-espera',

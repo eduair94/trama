@@ -11,6 +11,7 @@ import {
   fromPubmed,
   isAbout,
   isHarmful,
+  markOf,
   mayBelong,
   merge,
   placesIn,
@@ -146,12 +147,14 @@ describe('one list out of four', () => {
     const [work, ...rest] = merge([found(), found({ id: 'openalex:W2', year: 2008, authors: ['A. Prueba'] })]);
     expect(rest).toEqual([]);
     expect(work).toMatchObject({ id: 'UY_1', year: 2008 });
-    expect(merge([found(), found({ id: 'UY_2', year: 2008, authors: ['Otra Persona'] })])).toHaveLength(2);
+    expect(merge([found(), found({ id: 'UY_2', year: 2008, authors: ['Ana Otra'] })])).toHaveLength(2);
   });
   test('a record left out by hand never comes back', () => {
     const [id] = Object.keys(EXCEPTIONS);
     expect(candidatesOf([found({ id }), found({ id: 'UY_2', title: 'Depresión en Salto' })]).map((work) => work.id)).toEqual(['UY_2']);
     expect(WORKS.filter((work) => Object.hasOwn(EXCEPTIONS, work.id))).toEqual([]);
+    const patient = Object.keys(EXCEPTIONS).find((key) => EXCEPTIONS[key] === 'names-a-patient')!;
+    expect(candidatesOf([found({ id: patient }), found({ id: 'UY_3' })])).toEqual([]);
   });
 });
 
@@ -174,6 +177,13 @@ describe('a second run', () => {
     expect(state.pending).toEqual([]);
     expect(state.works.get('UY_1')).toMatchObject({ authors: ['Ana Prueba'], about: 'Estudia algo.' });
     expect(refresh(known, []).works.size).toBe(0);
+  });
+  test('keeps what was read of a work that now joins a record left out before', () => {
+    const listed = toWork(found({ id: 'openalex:W2' }), reading);
+    const candidates = merge([work, found({ id: 'openalex:W2' })]);
+    const state = refresh({ works: [listed], discarded: [markOf('UY_1')] }, candidates);
+    expect(state.pending).toEqual([]);
+    expect([...state.works.values()]).toMatchObject([{ id: 'UY_1', about: 'Estudia algo.', url: work.url }]);
   });
   test('does not ask again about a work left out after it was read', () => {
     const quiet = found({ title: 'Quemaduras en un centro nacional', abstract: 'Registros de ingresos.' });
