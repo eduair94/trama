@@ -28,6 +28,7 @@ test('what tells something about a person is not', () => {
     '/psiquiatras',
     '/psiquiatras/alguien',
     '/tratamientos',
+    '/profesionales/salud-mental',
     '/contacto?sobre=/ayuda',
     '/revision',
     '/noticias?q=depresion',

@@ -29,6 +29,7 @@ const PAGES = [
   'psychiatrist?donde=registro',
   '/datos',
   '/profesionales',
+  '/profesionales/salud-mental',
   '/boletin',
   'issue',
   '/boletin?estado=correo',

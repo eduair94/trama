@@ -18,6 +18,9 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
         <p className="mt-2">
           <Inside href="/tratamientos">Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo</Inside>
         </p>
+        <p className="mt-2">
+          <Inside href="/profesionales/salud-mental">Cómo está la salud mental de quienes trabajan en salud</Inside>
+        </p>
       </Heading>
       <Body>
         <Choices
