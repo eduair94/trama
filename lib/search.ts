@@ -13,7 +13,7 @@ import * as visit from '@/content/visit';
 import { NEEDS } from './apps';
 import { AREAS, whereOf as whereGiven } from './benefits';
 import { pathOf } from './concerns';
-import { lone } from './filters';
+import { lone, withFilters } from './filters';
 import { PAGES, type PagePath } from './pages';
 import { addressOf as psychiatristsAt, DEPARTMENT_PAGES, PSYCHIATRISTS } from './psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
@@ -151,15 +151,33 @@ const worthOf = ({ parts }: Entry, word: string) => {
   return Math.max(at(stem(word)), ...alsoCalled(word).map((option) => at(option) * ALMOST));
 };
 
+interface Part {
+  group: Group;
+  found: Found[];
+  /** Where the rest is, when it does not come here. */
+  more?: { href: string; total: number };
+}
 export interface Answer {
   /** The parts with something in them, the one that fits best first. */
-  groups: { group: Group; found: Found[]; more?: { href: string; total: number } }[];
+  groups: Part[];
   total: number;
   /** Nothing has all the words: this is what has the most of them. */
   nearly: boolean;
 }
 
 const STORIES = 5;
+/** The news that have every word. In a title they are worth the same as in any other title. */
+function newsWith(words: string[]) {
+  const { stories, total } = findStories({ words: words.join(' '), size: STORIES });
+  const inTitle = stories.some(({ title }) => words.every((word) => inside(comparable(title), stem(word))));
+  const part: Part = {
+    group: 'noticias',
+    found: stories.map(({ slug, title, summary }) => ({ href: `/noticias/${slug}`, title, text: summary })),
+    ...(total > STORIES && { more: { href: withFilters('/noticias', { q: words.join(' ') }), total } }),
+  };
+  return { part, total, worth: words.length * WORTH[inTitle ? 0 : 2]! };
+}
+
 export function searchSite(q: string): Answer {
   const typed = wordsOf(q);
   const telling = typed.filter((word) => !EMPTY.has(word));
@@ -167,45 +185,27 @@ export function searchSite(q: string): Answer {
   const words = [...new Set(telling.length ? telling : typed)].slice(0, 8);
   if (!words.length) return { groups: [], total: 0, nearly: false };
 
-  const scored = (entries ??= build()).flatMap((candidate) => {
+  const scored = (entries ??= build()).map((candidate) => {
     const worth = words.map((word) => worthOf(candidate, word));
-    const has = worth.filter(Boolean).length;
-    return has ? [{ candidate, has, worth: worth.reduce((sum, one) => sum + one, 0) }] : [];
+    return { ...candidate, has: worth.filter(Boolean).length, worth: worth.reduce((sum, one) => sum + one, 0) };
   });
-  const stories = findStories({ words: words.join(' '), size: STORIES });
-  const nearly = !stories.total && !scored.some(({ has }) => has === words.length);
-  const most = nearly ? Math.max(0, ...scored.map(({ has }) => has)) : words.length;
+  const news = newsWith(words);
+  const most = Math.max(...scored.map(({ has }) => has));
+  const nearly = !news.total && most > 0 && most < words.length;
   const best = scored
-    .filter(({ has }) => has === most)
-    .sort((a, b) => b.worth - a.worth || a.candidate.title.localeCompare(b.candidate.title, 'es'));
+    .filter(({ has }) => has > 0 && has === (nearly ? most : words.length))
+    .sort((a, b) => b.worth - a.worth || a.title.localeCompare(b.title, 'es'));
 
-  const groups = ORDER.flatMap((group) => {
-    if (group === 'noticias')
-      return stories.total
-        ? [
-            {
-              group,
-              // In a title it is worth as much as anywhere else; in the text of a story, as in any other text.
-              worth: Math.max(
-                ...stories.stories.map(
-                  ({ title }) => (words.every((word) => inside(comparable(title), stem(word))) ? WORTH[0]! : 1) * words.length,
-                ),
-              ),
-              found: stories.stories.map(({ slug, title, summary }) => ({ href: `/noticias/${slug}`, title, text: summary })),
-              ...(stories.total > STORIES && {
-                more: { href: `/noticias?${new URLSearchParams({ q: words.join(' ') })}`, total: stories.total },
-              }),
-            },
-          ]
-        : [];
-    const own = best.filter(({ candidate }) => candidate.group === group);
+  const parts = ORDER.flatMap((group): { part: Part; worth: number }[] => {
+    if (group === 'noticias') return news.total ? [news] : [];
+    const own = best.filter((one) => one.group === group);
     return own.length
-      ? [{ group, worth: own[0]!.worth, found: own.map(({ candidate: { href, title, text } }) => ({ href, title, text })) }]
+      ? [{ worth: own[0]!.worth, part: { group, found: own.map(({ href, title, text }) => ({ href, title, text })) } }]
       : [];
-  }).sort((a, b) => b.worth - a.worth);
+  });
   return {
-    groups: groups.map(({ worth: _, ...rest }) => rest),
-    total: best.length + stories.total,
-    nearly: nearly && best.length > 0,
+    groups: parts.sort((a, b) => b.worth - a.worth).map(({ part }) => part),
+    total: best.length + news.total,
+    nearly,
   };
 }
