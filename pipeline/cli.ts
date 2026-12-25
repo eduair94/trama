@@ -10,6 +10,10 @@ import { alert, backup, clean } from './upkeep';
 import { write } from './write';
 
 let failed = false;
+/** What rides along with another job: one that fails is told, and hides nothing of the other. */
+const orTell = (what: string, lines: Promise<string[]>) =>
+  lines.catch((error: Error) => ((failed = true), [`FALLÓ ${what}: ${error.stack}`]));
+
 /** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists` and `references` run every week in .github/workflows, and `research` has none: a person runs it and reads what changed. */
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   collect,
@@ -17,15 +21,15 @@ const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   // The notices go right after what they are about. The timer that runs `write` is on the server and knows no other name.
   write: async () => {
     const lines = await write();
-    // One that fails is told, and does not hide what was written.
-    return [...lines, ...(await notify().catch((error: Error) => ((failed = true), [`FALLÓ avisos: ${error.stack}`])))];
+    return [...lines, ...(await orTell('avisos', notify()))];
   },
   notify: () => notify(),
   issue: () => closeIssues(),
   send: () => sendIssues(),
   clean,
   backup,
-  alert,
+  // What the provider's daily limit left out on Friday goes out here. The daily timer knows only the name `alert`.
+  alert: async () => [...(await orTell('boletín', sendIssues())), ...(await alert())],
   psychiatrists,
   research,
   references,

@@ -22,10 +22,8 @@ export const sameSecret = (given: string, expected: string | undefined) =>
   Boolean(expected && expected.length >= 24) && timingSafeEqual(digest(given), digest(expected!));
 
 const hits = new Map<string, { count: number; until: number }>();
-/** At most `max` tries per visitor and window. In memory: there is one web process, and nothing about visitors is stored. */
-export function tooMany(request: Request, name: string, max: number, minutes = 10) {
-  const visitor = request.headers.get('cf-connecting-ip') ?? 'local';
-  const key = `${name}:${visitor}`;
+/** At most `max` times per key and window. In memory: there is one web process, and nothing about visitors is stored. */
+export function tooOften(key: string, max: number, minutes: number) {
   const time = Date.now();
   if (hits.size > 5_000) for (const [old, hit] of hits) if (hit.until < time) hits.delete(old);
   const hit = hits.get(key);
@@ -35,6 +33,8 @@ export function tooMany(request: Request, name: string, max: number, minutes = 1
   }
   return ++hit.count > max;
 }
+export const tooMany = (request: Request, name: string, max: number, minutes = 10) =>
+  tooOften(`${name}:${request.headers.get('cf-connecting-ip') ?? 'local'}`, max, minutes);
 
 /** After a form: 303, so a reload does not send it again. Relative, because the proxy hides the public host. */
 export const goTo = (path: string, headers: Record<string, string> = {}) =>

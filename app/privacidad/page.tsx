@@ -4,6 +4,7 @@ import { Inside, Outside, TextPage } from '@/components/ui';
 import { accountsOpen } from '@/lib/identity';
 import { ANSWER_COOKIE, companies, measurementTools, refusesSharing } from '@/lib/measurement';
 import { staticMetadata } from '@/lib/metadata';
+import { mailReady } from '@/lib/settings';
 import { SITE } from '@/lib/site';
 
 export const metadata = staticMetadata('/privacidad');
@@ -73,6 +74,13 @@ export default async function Privacy() {
         boletín. No medimos si lo abrís. Si no confirmás, lo borramos a los 7 días. Si te das de baja, lo borramos en el momento; puede
         quedar hasta 30 días en las copias de respaldo.
       </p>
+      {mailReady() && (
+        <p>
+          Los correos los entrega Resend, una empresa de Estados Unidos: recibe tu dirección y el texto de cada correo, y guarda el registro
+          30 días. Tenemos apagado su seguimiento, así que los enlaces van directo a cada página.{' '}
+          <Outside href="https://resend.com/legal/privacy-policy">Privacidad de Resend</Outside>.
+        </p>
+      )}
       {accountsOpen() && (
         <>
           <h2 id="cuenta">Si entrás con una cuenta</h2>

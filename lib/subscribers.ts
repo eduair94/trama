@@ -4,6 +4,13 @@ import type { Edition } from './newsletter';
 
 export const isEmail = (text: string) => text.length <= 254 && /^[^\s@<>"',;]+@[^\s@<>"',;.]+(?:\.[^\s@<>"',;.]+)+$/.test(text);
 
+/** The inbox behind an address: what follows a "+" does not change it, and in Gmail neither do the dots. */
+export function inboxOf(email: string) {
+  const [name = '', domain = ''] = email.toLowerCase().split('@');
+  const box = name.split('+')[0]!;
+  return /^(gmail|googlemail)\.com$/.test(domain) ? `${box.replaceAll('.', '')}@gmail.com` : `${box}@${domain}`;
+}
+
 /**
  * Notes who asked to subscribe. Returns the token to confirm with, or nothing when the address is already
  * confirmed (then only its edition may change, once the person confirms again it is them: we send nothing).

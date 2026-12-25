@@ -1,3 +1,4 @@
+import { takeTurn } from '@/lib/daily';
 import { now, run } from '@/lib/db';
 import { answerForm, field, formOf, isOwnForm, tooMany } from '@/lib/requests';
 import { mailReady } from '@/lib/settings';
@@ -5,6 +6,9 @@ import { isEmail } from '@/lib/subscribers';
 import { sendMail } from '@/pipeline/mail';
 
 const KINDS = ['error', 'novedad', 'otro'];
+
+/** Mails a day that say a message arrived: the newsletter shares the same quota. */
+const NOTICES_PER_DAY = 5;
 
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
@@ -28,7 +32,7 @@ export async function POST(request: Request) {
     now(),
   );
   // The message is already kept; the mail only tells that there is one, without its text.
-  if (mailReady() && process.env.ALERT_MAIL_TO) {
+  if (mailReady() && process.env.ALERT_MAIL_TO && takeTurn('aviso-contacto', NOTICES_PER_DAY)) {
     const text = `Llegó un mensaje (${kind}) a Trama${about ? ` sobre ${about}` : ''}. Está en el panel de revisión.`;
     await sendMail({
       to: process.env.ALERT_MAIL_TO,
