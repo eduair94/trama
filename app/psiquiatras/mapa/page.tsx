@@ -79,6 +79,7 @@ export default function PsychiatristsMap() {
           <Details className="mt-5" summary="Ver la tabla por departamento">
             <Table
               caption="Psiquiatras que encontramos atendiendo"
+              sortable="tabla-departamentos"
               columns={[{ label: 'Lugar', text: true }, { label: 'Personas' }, { label: 'Cada 100.000' }, { label: 'Páginas' }]}
               rows={BY_DEPARTMENT.map(({ name, people, rate, publishers }) =>
                 people

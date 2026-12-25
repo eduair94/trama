@@ -50,7 +50,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <AsWritten mark="email_off" />
         <a
           href="#contenido"
-          className="absolute left-2 z-10 -translate-y-full bg-yellow px-4 py-3 font-sans font-bold text-night focus:top-2 focus:translate-y-0"
+          className="absolute left-2 z-30 -translate-y-full bg-yellow px-4 py-3 font-sans font-bold text-night focus:top-2 focus:translate-y-0"
         >
           Saltar al contenido
         </a>

@@ -19,7 +19,7 @@ export default function Accessibility() {
         <li>Todo funciona con teclado, y el foco se ve siempre.</li>
         <li>Los estados tienen forma y texto, además de color.</li>
         <li>Se puede agrandar el texto al doble y usar una pantalla de 320 píxeles sin moverse de costado.</li>
-        <li>Los formularios y los filtros andan sin JavaScript.</li>
+        <li>El menú, los formularios y los filtros andan sin JavaScript.</li>
         <li>Hay modo oscuro, según la preferencia de tu equipo.</li>
         <li>No hay movimiento automático, sonido ni límites de tiempo.</li>
       </ul>

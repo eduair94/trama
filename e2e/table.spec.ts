@@ -35,13 +35,55 @@ test('on a phone each row is a card with its labels, and the order comes from a 
   await expect(cards.first()).toContainText('Treinta y Tres');
 });
 
+test('a table with few rows offers no order, and keeps its headings', async ({ page }) => {
+  await page.goto('/datos');
+  const table = page.getByRole('table', { name: 'Registros de intentos de suicidio por año' });
+  await expect(table.getByRole('columnheader')).toHaveText(['Año', 'Registros', 'Fuente']);
+  await expect(table.getByRole('button')).toHaveCount(0);
+});
+
+test('every value of a card on a phone says what it is', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ['/datos', '/investigacion/cruces', '/psiquiatras/mapa', '/psiquiatras']) {
+    await page.goto(path);
+    await page.evaluate(() => document.querySelectorAll('details').forEach((closed) => (closed.open = true)));
+    const tables = await page.getByRole('table').all();
+    expect(tables.length, path).toBeGreaterThan(0);
+    for (const table of tables) {
+      const headings = await table.locator('th[scope=col]').evaluateAll((cells) => cells.map((cell) => cell.textContent));
+      if (headings.length === 2) {
+        await expect(table.getByRole('columnheader')).toHaveText(headings as string[]);
+        continue;
+      }
+      const row = table.getByRole('row').first();
+      await expect(row.getByRole('rowheader')).toBeVisible();
+      for (const [index, cell] of (await row.getByRole('cell').all()).entries()) {
+        await expect(cell.getByText(headings[index + 1]!, { exact: true })).toBeVisible();
+      }
+    }
+  }
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('a table is a plain table and offers no order', async ({ page }) => {
+  test('a table is put in order from its headings, and the rest of the address stays', async ({ page }) => {
+    await page.goto('/investigacion/cruces?orden-tabla-temas=1-desc');
+    const table = page.getByRole('table', { name: /^Tasa de suicidio/ });
+    await table.getByRole('columnheader', { name: 'Departamento' }).getByRole('button').click();
+    await expect(page).toHaveURL(/\?orden-tabla-temas=1-desc&orden-tabla-departamentos=0-asc#tabla-departamentos$/);
+    await expect(table.getByRole('rowheader').first()).toHaveText('Artigas');
+    await expect(table.getByRole('columnheader', { name: 'Departamento' })).toHaveAttribute('aria-sort', 'ascending');
+    await table.getByRole('columnheader', { name: 'Departamento' }).getByRole('button').click();
+    await expect(table.getByRole('rowheader').first()).toHaveText('Treinta y Tres');
+  });
+  test('on a phone the order comes from the list and its button', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(PAGE);
     await page.getByText('Ver la tabla por departamento').click();
+    await page.getByLabel('Ordenar por').selectOption({ label: 'Lugar, de la Z a la A' });
+    await page.getByRole('button', { name: 'Ordenar' }).click();
+    // The browser opens the folded block that the address points at.
+    await expect(page.getByRole('rowheader').first()).toHaveText('Treinta y Tres');
     await expect(page.getByRole('rowheader').first()).toBeVisible();
-    await page.setViewportSize({ width: 320, height: 640 });
-    await expect(page.getByLabel('Ordenar por')).toBeHidden();
   });
 });

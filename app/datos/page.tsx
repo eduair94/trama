@@ -80,6 +80,7 @@ export default function Data() {
           <Details className="mt-5" summary={`Ver la tabla completa, ${first.year}-${last.year}`}>
             <Table
               caption="Muertes por suicidio y tasa cada 100.000 habitantes"
+              sortable="serie"
               columns={[
                 { label: 'Año' },
                 { label: 'Muertes' },

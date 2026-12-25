@@ -201,7 +201,7 @@ export const Choices = ({ label, options }: { label: string; options: { href: st
   <nav aria-label={label}>
     <ul className="flex flex-wrap gap-2">
       {options.map((option) => (
-        <li key={option.href}>
+        <li key={option.href} className="max-w-full wrap-anywhere">
           <Link
             href={option.href}
             scroll={false}
@@ -289,7 +289,7 @@ const MARKS: Record<Status, ReactNode> = {
 export const StatusMark = ({ status }: { status: Status }) => (
   <span
     className={cx(
-      'inline-flex items-center gap-2 font-sans text-small font-bold',
+      'inline-flex flex-wrap items-center gap-x-2 font-sans text-small font-bold',
       (status === 'late' || status === 'soon') && 'text-alert',
     )}
   >
