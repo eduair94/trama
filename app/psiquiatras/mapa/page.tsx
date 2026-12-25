@@ -8,6 +8,7 @@ import { CENSUS } from '@/content/departments';
 import { BY_DEPARTMENT, BY_REGION, COUNTRY_RATE } from '@/lib/coverage';
 import { staticMetadata } from '@/lib/metadata';
 import { addressOf, departmentsOf, DIRECTORY, hasWork, onlyTeaches, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import type { Search } from '@/lib/requests';
 import { decimal, thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/psiquiatras/mapa');
@@ -22,7 +23,8 @@ const ATTENDING = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeach
 const NOWHERE = ATTENDING.filter((person) => !departmentsOf(person).length).length;
 const READ_ON = Object.values(DIRECTORY.readOn).reduce((last, day) => (day > last ? day : last), '');
 
-export default function PsychiatristsMap() {
+export default async function PsychiatristsMap({ searchParams }: { searchParams: Search }) {
+  const search = await searchParams;
   return (
     <>
       <Heading title="¿Alcanzan los psiquiatras en Uruguay?" tone="black">
@@ -76,9 +78,10 @@ export default function PsychiatristsMap() {
               dónde lo dicen.
             </p>
           )}
-          <Details className="mt-5" summary="Ver la tabla por departamento">
+          <Details className="mt-5" open={'orden-tabla-departamentos' in search} summary="Ver la tabla por departamento">
             <Table
               caption="Psiquiatras que encontramos atendiendo"
+              sortable="tabla-departamentos"
               columns={[{ label: 'Lugar', text: true }, { label: 'Personas' }, { label: 'Cada 100.000' }, { label: 'Páginas' }]}
               rows={BY_DEPARTMENT.map(({ name, people, rate, publishers }) =>
                 people

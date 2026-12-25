@@ -146,7 +146,7 @@ export function Directory({ initial }: { initial: Listing }) {
           action="/psiquiatras"
           role="search"
           aria-labelledby="buscar"
-          className="space-y-4 md:sticky md:top-6"
+          className="space-y-4 md:sticky md:top-[calc(var(--spacing-header)+1.5rem)]"
           onSubmit={(event: FormEvent) => {
             event.preventDefault();
             choose({});

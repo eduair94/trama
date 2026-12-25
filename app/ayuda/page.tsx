@@ -1,4 +1,4 @@
-import { LineTerms, PageIndex, Report, StepText } from '@/components/blocks';
+import { LineTerms, Numbered, PageIndex, Report, StepText } from '@/components/blocks';
 import { Box, Card, Columns, Day, Heading, Inside, Outside, Phone, Row, Section, Small } from '@/components/ui';
 import { CARE_STEPS, CHECKED_ON, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES, type Step } from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
@@ -14,18 +14,9 @@ const SECTIONS = {
 };
 
 const Steps = ({ steps }: { steps: Step[] }) => (
-  <ol className="mt-4 space-y-5">
-    {steps.map((step, index) => (
-      <li key={step.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3.5">
-        <span aria-hidden="true" className="flex size-10 items-center justify-center border-3 border-line font-sans text-h3 font-bold">
-          {index + 1}
-        </span>
-        <div>
-          <StepText step={step} />
-        </div>
-      </li>
-    ))}
-  </ol>
+  <div className="mt-4">
+    <Numbered items={steps.map((step) => ({ key: step.title, body: <StepText step={step} /> }))} />
+  </div>
 );
 
 /** A part of the page that the index on the side points to. */
@@ -70,7 +61,7 @@ export default function Help() {
         }
       >
         <Part id="lineas">
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {LINES.slice(1).map((line) => (
               <Card as="li" key={line.name} className="sm:last:odd:col-span-2">
                 <h3 className="text-h3">{line.name}</h3>
@@ -102,6 +93,13 @@ export default function Help() {
           </p>
           <p className="mt-2 max-w-text">
             <Inside href="/guia">Derechos y trámites</Inside>: internación, historia clínica, licencias, pensiones y recetas.
+          </p>
+          <p className="mt-2 max-w-text">
+            <Inside href="/adicciones">Adicciones</Inside> y <Inside href="/trastornos">trastornos</Inside>: por dónde empezar en cada tema,
+            grupos y recursos.
+          </p>
+          <p className="mt-2 max-w-text">
+            <Inside href="/beneficios">Beneficios</Inside>: boletos, subsidios, pensiones y cómo empezar el trámite con tu psiquiatra.
           </p>
           <Box tone="wash" className="mt-6">
             <div>
