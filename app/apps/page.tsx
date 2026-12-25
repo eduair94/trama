@@ -1,10 +1,21 @@
 import type { Metadata } from 'next';
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Emergency, HelpBox, Report } from '@/components/blocks';
 import { Box, Bullets, Card, Columns, Day, Details, Dialable, Heading, Inside, Outside, Section, Small, Sources } from '@/components/ui';
 import { Filters } from '@/components/filters';
 import { APA_MODEL, APPS, CHECKED_ON, GAPS } from '@/content/apps';
-import { addressOf, EVIDENCE, filtersFrom, findApps, NEEDS, storesOf, type App } from '@/lib/apps';
+import {
+  addressOf,
+  EVIDENCE,
+  evidenceKeys,
+  filtersFrom,
+  findApps,
+  NEEDS,
+  storesOf,
+  withEvidence,
+  type App,
+  type Evidence,
+} from '@/lib/apps';
 import { choicesOf, listOf } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
@@ -22,9 +33,12 @@ const Sheet = ({ app }: { app: App }) => (
       <strong>Para:</strong> {app.needs.map((need) => NEEDS[need]).join(', ')}. <strong>Idioma:</strong> {app.languages}.{' '}
       <strong>Costo:</strong> {app.cost}.
     </Small>
-    <Small>
-      <strong>Estudios:</strong> {EVIDENCE[app.evidence.level]}.
-    </Small>
+    <div className="stack">
+      <p className="max-w-text">
+        <strong>{EVIDENCE[app.evidence.level]}.</strong> {app.evidence.text}
+      </p>
+      {app.evidence.studies.length > 0 && <Sources sources={app.evidence.studies} />}
+    </div>
     {app.careful.length > 0 && (
       <div className="stack">
         <p className="font-bold">Antes de usarla</p>
@@ -44,13 +58,10 @@ const Sheet = ({ app }: { app: App }) => (
         </li>
       ))}
     </ul>
-    <Details summary={`Estudios, datos y uso en tratamiento de ${app.name}`}>
+    <Details summary={`Tus datos y uso en tratamiento de ${app.name}`}>
       <div className="stack max-w-text">
         <p>
           <strong>En un tratamiento.</strong> {app.inTreatment}
-        </p>
-        <p>
-          <strong>Qué dicen los estudios.</strong> {app.evidence.text ?? `${EVIDENCE[app.evidence.level]}.`}
         </p>
         <p>
           <strong>Tus datos.</strong> {app.privacy}
@@ -69,10 +80,45 @@ const Sheet = ({ app }: { app: App }) => (
               ),
           )}
         </p>
-        <Sources sources={[...app.evidence.studies, ...app.sources]} />
+        <Sources sources={app.sources} />
       </div>
     </Details>
   </Card>
+);
+
+/** What each level means. The numbers and the names come from the list, so they never say something else than the sheets. */
+const MEANING: Record<Evidence, ReactNode> = {
+  improved: (
+    <>
+      {withEvidence('improved').map((app, index) => (
+        <Fragment key={app.slug}>
+          {index > 0 && ' y '}
+          <Inside href={`/apps#${app.slug}`}>{app.name}</Inside>
+        </Fragment>
+      ))}
+      . Nos basamos en un ensayo de cada una, con límites que contamos en su ficha.
+    </>
+  ),
+  unclear: 'No hubo una mejora clara, no se comparó con otro grupo, o se probó en personas con otro problema o sin el diagnóstico.',
+  none: 'No se sabe si ayudan.',
+};
+
+const Proof = () => (
+  <Box title="Pocas tienen pruebas de que ayuden">
+    <p className="max-w-text">
+      Un ensayo compara a personas que usan la app con otras que no la usan. De las {APPS.length} apps de esta lista:
+    </p>
+    <Bullets
+      items={evidenceKeys.map((level) => (
+        <Fragment key={level}>
+          <strong>
+            {withEvidence(level).length} de {APPS.length}. {EVIDENCE[level]}.
+          </strong>{' '}
+          {MEANING[level]}
+        </Fragment>
+      ))}
+    />
+  </Box>
 );
 
 export default async function Apps({ searchParams }: { searchParams: Search }) {
@@ -158,6 +204,7 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
             <HelpBox />
           </div>
         )}
+        <Proof />
         <Section id="buscar" title="Elegir">
           <Filters
             action="/apps"

@@ -4,7 +4,7 @@ import * as families from '@/content/families';
 import type { TalkList } from '@/content/care-sources';
 import { CHECKED_ON as GUIDES_CHECKED_ON } from '@/content/care-sources';
 import * as visit from '@/content/visit';
-import { addressOf, filtersFrom, findApps, needKeys, storesOf, type App } from '@/lib/apps';
+import { addressOf, evidenceKeys, filtersFrom, findApps, needKeys, storesOf, withEvidence, type App } from '@/lib/apps';
 import { harmfulWords } from '@/pipeline/check';
 
 const isLink = (url: string) => /^https:\/\/[^\s]+$/.test(url);
@@ -52,6 +52,11 @@ describe('apps', () => {
     // The page writes the full stop after these two.
     expect([app.languages, app.cost].filter((text) => text.endsWith('.'))).toEqual([]);
     follows(textOf(app));
+  });
+  test('each one has one level of evidence, and few reach the first', () => {
+    expect(evidenceKeys.flatMap((level) => withEvidence(level))).toHaveLength(APPS.length);
+    // Whoever adds one here has read a trial with a comparison group, in people like those the app is listed for.
+    expect(withEvidence('improved').map((app) => app.slug)).toEqual(['insomnia-coach', 'medito']);
   });
   test('the notes around the list', () => {
     follows(GAPS);
