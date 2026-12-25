@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { NoAnswer, NoRoom, Refused } from '@/pipeline/ai';
-import { giveUpOnText, isTimeToRead, keep, readPicturesOfOldAnswers, saveItem, withoutRepeats } from '@/pipeline/collect';
+import {
+  giveUpOnText,
+  isTimeToRead,
+  keep,
+  readObservatorioAgain,
+  readPicturesOfOldAnswers,
+  saveItem,
+  withoutRepeats,
+} from '@/pipeline/collect';
 import {
   articleText,
   cleanUrl,
@@ -70,10 +78,32 @@ test('the Observatorio gives title and day of each card, and a card without a da
     {
       url: 'https://observatoriosalud.org.uy/articulo/plan',
       title: 'Marcha del 13 de octubre de 2026',
-      excerpt: '',
+      excerpt: 'Sección: Noticias',
       published: '2026-12-24T12:00:00.000Z',
     },
   ]);
+});
+test('a note of the Observatorio is read without the titles of the other notes under it', async () => {
+  const body = 'El Observatorio sostiene que la red tiene que existir antes que el cierre. '.repeat(6).trim();
+  const other =
+    '<article><a href="/articulo/otra"><p>Noticias</p><p>Otra nota, con un título bastante largo</p><p>Por OSS • 24 de diciembre de 2026</p></a></article>';
+  vi.stubGlobal('fetch', async () => new Response(`<article><p>${body}</p><h3>Seguir leyendo</h3>${other}</article>`));
+  const source = SOURCES.find((candidate) => candidate.reader === 'observatorio')!;
+  expect(await readBody('https://observatoriosalud.org.uy/articulo/plan', source)).toBe(body);
+  vi.unstubAllGlobals();
+});
+test('notes of the Observatorio set aside before their text was read are sorted again, once', () => {
+  const add = (title: string, body: string, note: string, source = 'observatorio-salud') => {
+    saveItem(source, { url: `https://a.uy/${title}`, title, excerpt: '', body, published: '2026-12-24T12:00:00.000Z' });
+    run("UPDATE items SET state = 'off', note = ? WHERE title = ?", note, title);
+  };
+  add('sólo título', '', 'opinión');
+  add('ya leída', 'Texto', 'opinión');
+  add('sin texto', '', 'sin un texto que se pueda leer');
+  add('de otra fuente', '', 'opinión', 'ladiaria');
+  readObservatorioAgain();
+  expect(all<{ title: string }>("SELECT title FROM items WHERE state = 'new'").map((item) => item.title)).toEqual(['sólo título']);
+  run('DELETE FROM items');
 });
 test('WordPress brings the whole text, Instagram skips empty captions', () => {
   const [post] = parseWordPress([

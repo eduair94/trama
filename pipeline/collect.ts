@@ -63,10 +63,11 @@ export function withoutRepeats(source: SourceConfig, found: Found[]) {
 
 /** How long a text that is not there yet is asked for again: the gazette prints a decree weeks after it is signed. */
 const TEXT_DAYS = 45;
+const NO_TEXT = 'sin un texto que se pueda leer';
 /** Sets aside an item that cannot be sorted without its text, once that text has been missing for long. */
 export function giveUpOnText(item: { id: number; source: string; seen_at: string }, day = today()) {
   if (sourceOf(item.source)?.byText && item.seen_at.slice(0, 10) < addDays(day, -TEXT_DAYS))
-    run("UPDATE items SET state = 'off', note = 'sin un texto que se pueda leer' WHERE id = ?", item.id);
+    run("UPDATE items SET state = 'off', note = ? WHERE id = ?", NO_TEXT, item.id);
 }
 
 /** How long a text waits for its pictures to be read. After that it goes on without them, and says so. */
@@ -83,6 +84,17 @@ export const readPicturesOfOldAnswers = () =>
     now(),
   );
 
+/**
+ * Notes of the Observatorio set aside by their title alone, before their text was read (December 2026), are sorted
+ * again, once: then they have a text. Exported for its test.
+ */
+export const readObservatorioAgain = () =>
+  run(
+    "UPDATE items SET state = 'new', note = '', seen_at = ? WHERE source = 'observatorio-salud' AND state = 'off' AND body = '' AND note <> ?",
+    now(),
+    NO_TEXT,
+  );
+
 /** Whether to ask again for a text that did not come: on every run the first day, then in one hour of each day. */
 export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Date()) =>
   at.getTime() - Date.parse(item.seen_at) < 86_400_000 || at.getUTCHours() === item.id % 24;
@@ -90,6 +102,7 @@ export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Dat
 /** Reads every source that is due, then the text of the new items that came without one. */
 export async function collect() {
   readPicturesOfOldAnswers();
+  readObservatorioAgain();
   const lines = await mapLimit(
     SOURCES.filter((source) => isReadable(source) && isDue(source)),
     5,
