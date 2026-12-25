@@ -18,14 +18,20 @@ const sent = vi.hoisted(() => ({
   mails: [] as { to: string; html: string; text: string; headers?: Record<string, string> }[],
   fail: '',
   cut: false,
+  down: false,
+  during: undefined as (() => void) | undefined,
 }));
 vi.mock('nodemailer', () => ({
   default: {
     createTransport: () => ({
+      verify: async () => {
+        if (sent.down) throw Object.assign(new Error('Connection timeout'), { code: 'ETIMEDOUT' });
+      },
       sendMail: async (mail: (typeof sent.mails)[number]) => {
         // As nodemailer tells a server that says no.
         if (mail.to === sent.fail) throw Object.assign(new Error(`450 <${mail.to}> rechazado`), { responseCode: 450 });
         sent.mails.push(mail);
+        sent.during?.();
         // The server took it and the connection went down before its answer.
         if (sent.cut) throw Object.assign(new Error('Connection closed unexpectedly'), { code: 'ECONNECTION' });
       },
@@ -49,6 +55,8 @@ beforeEach(() => {
   sent.mails.length = 0;
   sent.fail = '';
   sent.cut = false;
+  sent.down = false;
+  sent.during = undefined;
   vi.stubEnv('SMTP_URL', 'smtp://127.0.0.1:2525');
   vi.stubEnv('MAIL_FROM', 'Trama <boletin@example.org>');
 });
@@ -121,6 +129,29 @@ describe('sending', () => {
     run('DELETE FROM deliveries');
     await Promise.all([sendIssues(DAY), sendIssues(DAY)]);
     expect(sent.mails).toHaveLength(6);
+  });
+  test('an outage loses nobody: before the run no one is noted, and half way it stops', async () => {
+    add('Nota', 'normas');
+    for (const name of ['a', 'b', 'c', 'd', 'e']) subscribe(`${name}@example.org`);
+    closeIssues(DAY);
+    sent.down = true;
+    await expect(sendIssues(DAY)).rejects.toThrow('Connection timeout');
+    expect(all('SELECT * FROM deliveries')).toEqual([]);
+    sent.down = false;
+    sent.cut = true;
+    await sendIssues(DAY);
+    expect(sent.mails).toHaveLength(3);
+    sent.cut = false;
+    await sendIssues(DAY);
+    expect(new Set(sent.mails.map((mail) => mail.to)).size).toBe(5);
+    expect(sent.mails).toHaveLength(5);
+  });
+  test('whoever leaves while it is being sent gets none, and the rest do', async () => {
+    add('Nota', 'normas');
+    for (const name of ['a', 'b', 'c', 'd', 'e']) subscribe(`${name}@example.org`);
+    closeIssues(DAY);
+    sent.during = () => run("DELETE FROM subscribers WHERE email = 'e@example.org'");
+    expect(await sendIssues(DAY)).toEqual([`boletín ${DAY}: 4 enviados, 0 fallaron`]);
   });
   test('on later days it reaches who was left out, not who came after it closed nor who changed edition', async () => {
     add('Nota', 'normas');

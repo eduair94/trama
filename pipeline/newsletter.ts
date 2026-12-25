@@ -5,7 +5,7 @@ import { EDITIONS, fridayOf, issueOf, undelivered, type Issue } from '@/lib/news
 import { STATUSES } from '@/lib/processes';
 import { absolute, SITE } from '@/lib/site';
 import { mapLimit } from './http';
-import { mailReady, reasonOf, sendMail, wasRefused, type Mail } from './mail';
+import { checkMail, mailReady, reasonOf, sendMail, wasRefused, type Mail } from './mail';
 
 export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -93,16 +93,25 @@ export function renderConfirmation(token: string): Omit<Mail, 'to'> {
 /**
  * Sends this week's issue to whoever has not had it. The provider's free plan stops at 100 mails a day: the daily job runs
  * this again for the rest. Each delivery is noted before it is sent, so neither two jobs at once nor one cut half way
- * repeat a mail; the note goes away only when the mail certainly did not go out.
+ * repeat a mail; the note goes away only when the mail certainly did not go out. A server that does not answer is found
+ * before noting anybody, and the first mail of unknown fate stops the run: an outage costs the few in flight, not the list.
  */
 export async function sendIssues(day = fridayOf(today())) {
   if (!mailReady()) return ['sin correo configurado, no se envía'];
   const due = undelivered(day);
+  if (due.length) await checkMail();
   const count = { sent: 0, refused: 0, unknown: 0 };
   const reasons = new Set<string>();
   await mapLimit(due, 3, async (person) => {
+    if (count.unknown) return;
     const issue = issueOf(day, person.edition)!;
-    const noted = run('INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) VALUES (?, ?, ?)', issue.id, person.id, now());
+    // Read again: whoever left while this runs is no longer there.
+    const noted = run(
+      'INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) SELECT ?, id, ? FROM subscribers WHERE id = ?',
+      issue.id,
+      now(),
+      person.id,
+    );
     if (!noted.changes) return;
     try {
       await sendMail({ to: person.email, ...renderIssue(issue, person.token) });

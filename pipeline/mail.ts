@@ -13,11 +13,13 @@ export { mailReady };
 
 let transport: Transporter | undefined;
 /** Any SMTP server: `smtp://127.0.0.1:2525` for a local relay, `smtps://resend:<key>@smtp.resend.com` for Resend. */
-export async function sendMail(mail: Mail) {
+function server() {
   if (!mailReady()) throw new Error('el correo no está configurado');
-  transport ??= nodemailer.createTransport(process.env.SMTP_URL);
-  await transport.sendMail({ from: process.env.MAIL_FROM, ...mail });
+  return (transport ??= nodemailer.createTransport(process.env.SMTP_URL));
 }
+export const sendMail = async (mail: Mail) => void (await server().sendMail({ from: process.env.MAIL_FROM, ...mail }));
+/** Connects and signs in without sending anything, or says why it cannot. */
+export const checkMail = async () => void (await server().verify());
 
 /** Whether the mail certainly did not go out: the server said no, or nobody answered. A connection cut half way proves nothing. */
 export function wasRefused(error: unknown) {

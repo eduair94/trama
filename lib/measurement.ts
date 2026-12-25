@@ -12,7 +12,7 @@ const MEASURED = [
 ];
 const PAGE_STATE = ['tema', 'pagina', 'para', 'edicion'];
 /** Of the newsletter page, only what the form itself answers: that somebody confirmed or left is between them and us. */
-const FORM_STATE = ['pendiente', 'correo', 'limite', 'envio', 'sin-correo'];
+const FORM_STATE = ['pendiente', 'correo', 'limite', 'sin-correo'];
 const CAMPAIGN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 /** What other sites add to a link: it does not stop the measurement, and it is not passed on. */
 const CLICK_IDS = ['fbclid', 'gclid', 'gbraid', 'wbraid', 'srsltid', 'igsh', 'msclkid'];
