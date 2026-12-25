@@ -40,6 +40,23 @@ test('the directory filters, searches and grows in place, and the address can be
   expect(await isSame(page)).toBe(true);
 });
 
+test('the cards ask for nobody until one is opened: it held up the filters', async ({ page }) => {
+  const ahead: string[] = [];
+  page.on('request', (request) => {
+    const { pathname, searchParams } = new URL(request.url());
+    if (searchParams.has('_rsc')) ahead.push(pathname);
+  });
+  await page.goto('/psiquiatras');
+  await page.getByRole('link', { name: /^Mostrar 24 más/ }).click();
+  await expect(cards(page)).toHaveCount(48);
+  await cards(page).nth(47).scrollIntoViewIfNeeded();
+  await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
+  // The footer's links do ask ahead: by then the cards had their turn.
+  await expect.poll(() => ahead).toContain('/contacto');
+  await page.waitForLoadState('networkidle');
+  expect(ahead.filter((path) => /^\/psiquiatras\/(?!mapa$)/.test(path))).toEqual([]);
+});
+
 test('back from a person, the list is as it was left', async ({ page }) => {
   await page.goto('/psiquiatras');
   await mark(page);
