@@ -9,6 +9,12 @@ export const STRATEGY =
 const ORDER_1436 =
   'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/noticias/Ordenanza%201436_2026.pdf';
 
+/** The ministry's own account of 2020 to 2025, signed in April 2026 and published on 23 December. */
+const REPLY_1846 = {
+  name: 'MSP, respuesta 3/1846/2026 a un pedido de información (abril de 2026, publicada el 23/12/2026)',
+  url: 'https://www.gub.uy/ministerio-salud-publica/institucional/informacion-gestion/informes-sobre-solicitudes-acceso-informacion-publica-2026-375',
+};
+
 export const PROCESSES: Process[] = [
   {
     slug: 'vilardebo',
@@ -16,7 +22,7 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Vilardebó: cierre como hospital psiquiátrico y plazos',
     symbol: 'casa',
     summary: 'El MSP le pidió a ASSE un plan para que deje de ser un hospital sólo psiquiátrico. La ley pone 2029 como límite.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     sensitive: true,
     plain: [
       'El 21 de diciembre de 2026 el Ministerio de Salud Pública le pidió a ASSE un plan para que el Hospital Vilardebó deje de funcionar como hospital exclusivamente psiquiátrico.',
@@ -53,7 +59,7 @@ export const PROCESSES: Process[] = [
         kind: 'fact',
         title: 'El Parlamento aprueba reponer la prohibición de internar en los asilos existentes',
         detail:
-          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. No encontramos su número de ley ni la promulgación.',
+          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. Al 25 de diciembre de 2026 no está en la lista de leyes promulgadas del Parlamento.',
         sources: [
           {
             name: 'Cámara de Representantes, video de la sesión del 15/12/2026, desde 5:56:23',
@@ -67,6 +73,10 @@ export const PROCESSES: Process[] = [
             name: 'Parlamento, Repartido 736 de la Cámara de Representantes (2026)',
             url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',
           },
+          {
+            name: 'Parlamento, leyes promulgadas (consultado el 25/12/2026)',
+            url: 'https://parlamento.gub.uy/index.php/actividad-parlamentaria/documentos/leyes-promulgadas',
+          },
         ],
       },
       {
@@ -79,6 +89,10 @@ export const PROCESSES: Process[] = [
           {
             name: 'UyPress, 23/12/2026',
             url: 'https://www.uypress.net/Secciones/FFSP-advierte-que-es-imposible-cerrar-el-Vilardebo-uc158847',
+          },
+          {
+            name: 'El Observador, 18/12/2026',
+            url: 'https://www.elobservador.com.uy/nacional/lustemberg-convoco-urgencia-al-directorio-asse-homicidio-el-vilardebo-que-advertencias-no-fueron-escuchadas-segun-el-sindicato-n6067683',
           },
         ],
       },
@@ -154,7 +168,7 @@ export const PROCESSES: Process[] = [
         owner: 'Poder Ejecutivo, MSP y ASSE',
         sources: [
           {
-            name: 'IMPO, Ley 19.529, artículo 38 vigente (consultado el 24/12/2026)',
+            name: 'IMPO, Ley 19.529, artículo 38 vigente (consultado el 25/12/2026)',
             url: 'https://www.impo.com.uy/bases/leyes/19529-2017',
           },
         ],
@@ -211,7 +225,7 @@ export const PROCESSES: Process[] = [
       },
     ],
     unknowns: [
-      'Si ASSE ya presentó el plan de los 10 días. Al 24 de diciembre de 2026 ninguna página que abrimos lo muestra, y el plazo todavía no venció.',
+      'Si ASSE ya presentó el plan de los 10 días. Al 25 de diciembre de 2026 ninguna página que abrimos lo muestra, y el plazo todavía no venció.',
       'En qué fecha se notificó la ordenanza a ASSE. De eso depende el día exacto en que vencen los 120 días.',
       'Si los plazos se cuentan en días corridos o hábiles.',
       'Quiénes integran el comité de seguimiento. La ordenanza dice ASSE y Dirección General de la Salud del MSP. Según Búsqueda (23/12/2026), todavía se estaba armando.',
@@ -225,7 +239,7 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Estrategia Nacional de Salud Mental 2025-2030: plazos',
     symbol: 'ley',
     summary: 'El plan del MSP hasta 2030: qué se va a hacer, quién se encarga y en qué años.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     plain: [
       'Es el plan del Ministerio de Salud Pública para la salud mental hasta 2030. Dice qué se va a hacer, quién se encarga y en qué años. No pone números a alcanzar: para casi todo se puede comprobar si se hizo o no, pero no si se llegó a una cantidad prometida.',
     ],
@@ -239,9 +253,9 @@ export const PROCESSES: Process[] = [
         kind: 'promise',
         title: 'Diagnóstico nacional de dispositivos alternativos',
         detail:
-          'Línea 3.2, prevista solo para 2025 (cronograma, pág. 61). Es saber qué lugares hay en el país para atender fuera del hospital psiquiátrico. No encontramos el diagnóstico publicado.',
+          'Línea 3.2, prevista solo para 2025 (cronograma, pág. 61). Es saber qué lugares hay en el país para atender fuera del hospital psiquiátrico. En abril de 2026 el MSP respondió que todavía estaba relevando los que existen. No encontramos el diagnóstico publicado.',
         owner: 'MSP',
-        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 34', url: STRATEGY }],
+        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 34', url: STRATEGY }, REPLY_1846],
       },
       {
         date: '2026-04-20',
@@ -326,9 +340,9 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Psicoterapia en Uruguay: cobertura, copago y plazos',
     symbol: 'persona',
     summary: 'El MSP anunció que en el segundo semestre de 2026 iba a llegar a más personas. No encontramos la norma que lo haga.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     plain: [
-      'Hoy la psicoterapia está cubierta por los prestadores de salud hasta los 30 años inclusive, y después de esa edad solo para algunos grupos. En noviembre de 2025 el Ministerio de Salud Pública anunció que la iba a ampliar en el segundo semestre de 2026. Al 24 de diciembre de 2026 no encontramos ninguna norma que lo haga.',
+      'Hoy la psicoterapia está cubierta por los prestadores de salud hasta los 30 años inclusive, y después de esa edad solo para algunos grupos. En noviembre de 2025 el Ministerio de Salud Pública anunció que la iba a ampliar en el segundo semestre de 2026. Al 25 de diciembre de 2026 no encontramos ninguna norma que lo haga.',
     ],
     pro: [
       'El Decreto 114/024 extendió a la población de más de 25 y hasta 30 años la cobertura creada por el Decreto 305/011, pasó a las personas con intento de autoeliminación a la tasa moderadora del Modo 3 y mencionó hasta 48 sesiones anuales.',
@@ -366,6 +380,10 @@ export const PROCESSES: Process[] = [
             name: 'IMPO, Decreto 114/024 (promulgado el 23/04/2024, publicado el 03/05/2024)',
             url: 'https://www.impo.com.uy/bases/decretos/114-2024',
           },
+          {
+            name: 'MSP, Prestaciones en salud mental (consultado el 25/12/2026)',
+            url: 'https://www.gub.uy/ministerio-salud-publica/salud-mental',
+          },
         ],
       },
       {
@@ -378,6 +396,10 @@ export const PROCESSES: Process[] = [
           {
             name: 'IMPO, Decreto 114/024 (promulgado el 23/04/2024, publicado el 03/05/2024)',
             url: 'https://www.impo.com.uy/bases/decretos/114-2024',
+          },
+          {
+            name: 'Asociación Española, tasas moderadoras (consultado el 25/12/2026)',
+            url: 'https://www.asesp.com.uy/Socios/Tasas-Moderadoras-y-Precios-uc140',
           },
         ],
       },
@@ -411,13 +433,14 @@ export const PROCESSES: Process[] = [
         kind: 'promise',
         title: 'Vence el plazo anunciado para ampliar la psicoterapia',
         detail:
-          'El anuncio habló del segundo semestre, sin un día. La Estrategia 2025-2030 también pone 2026 como último año de esta línea (3.3, pág. 61).',
+          'El anuncio habló del segundo semestre, sin un día. La Estrategia 2025-2030 también pone 2026 como último año de esta línea (3.3, pág. 61). El MSP dice que en 2025 elaboró un plan para cambiar las prestaciones de salud mental, pero la respuesta donde lo cuenta no trae el plan.',
         owner: 'MSP y Junta Nacional de Salud (JUNASA)',
         sources: [
           {
             name: 'Presidencia, 14/11/2025',
             url: 'https://www.gub.uy/presidencia/comunicacion/noticias/salud-mental-mejora-respuesta-policlinicas-ultimo-trimestre-acorta-listas',
           },
+          REPLY_1846,
         ],
       },
     ],
@@ -451,10 +474,10 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Prevención del suicidio en Uruguay: compromisos y plazos',
     symbol: 'sol',
     summary: 'La estrategia anterior terminó en 2025. La de 2026 a 2030 todavía no está publicada.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     sensitive: true,
     plain: [
-      'La estrategia nacional para prevenir el suicidio cubría de 2021 a 2025. La siguiente, de 2026 a 2030, se está diseñando y al 24 de diciembre de 2026 no la encontramos publicada.',
+      'La estrategia nacional para prevenir el suicidio cubría de 2021 a 2025. La siguiente, de 2026 a 2030, se está diseñando y al 25 de diciembre de 2026 no la encontramos publicada.',
       'Mientras tanto se eligieron 42 proyectos comunitarios y se arman planes en los departamentos.',
     ],
     pro: [
@@ -519,6 +542,10 @@ export const PROCESSES: Process[] = [
             name: 'Presidencia, 14/07/2026',
             url: 'https://www.gub.uy/presidencia/comunicacion/noticias/msp-financia-proyectos-comunitarios-para-abordaje-salud-mental-todo',
           },
+          {
+            name: 'MSP, acta de Acción País, etapa 2',
+            url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/comunicados/acta-proyectos-accion-pais-etapa-2',
+          },
         ],
       },
       {
@@ -531,6 +558,10 @@ export const PROCESSES: Process[] = [
           {
             name: 'MSP, 17/07/2026',
             url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias/encuentro-trabajo-dia-nacional-prevencion-del-suicidio',
+          },
+          {
+            name: 'MSP, presentación del 17/07/2025',
+            url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/noticias/PRENSA%20-%20Presentacio%CC%81n%20dia%20nacional%2017-7-25.pdf',
           },
         ],
       },
@@ -551,9 +582,10 @@ export const PROCESSES: Process[] = [
         date: '2026',
         kind: 'promise',
         title: 'Publicar la evaluación final de la estrategia 2021-2025',
-        detail: 'Línea 7.1 de la Estrategia de Salud Mental 2025-2030 (cronograma, pág. 65). No encontramos la evaluación publicada.',
+        detail:
+          'Línea 7.1 de la Estrategia de Salud Mental 2025-2030 (cronograma, pág. 65). El MSP la anota entre lo que hizo en 2025, pero la respuesta donde lo cuenta no la trae. No encontramos la evaluación publicada.',
         owner: 'Comisión Nacional Honoraria de Prevención del Suicidio',
-        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 53', url: STRATEGY }],
+        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 53', url: STRATEGY }, REPLY_1846],
       },
       {
         date: '2026',

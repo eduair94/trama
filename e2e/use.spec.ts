@@ -132,6 +132,52 @@ test('review needs its password and headers protect every page', async ({ page, 
   expect((await request.get('/revision')).headers()['cache-control']).toContain('no-store');
 });
 
+test('a wrong address leads to the help line without JavaScript', async ({ browser }) => {
+  // The tunnel says https while the server listens on http: a page that is fine without this header can fail with it.
+  const page = await browser.newPage({ javaScriptEnabled: false, extraHTTPHeaders: { 'x-forwarded-proto': 'https' } });
+  for (const list of [
+    '/noticias',
+    '/seguimiento',
+    '/psiquiatras',
+    '/servicios',
+    '/adicciones',
+    '/trastornos',
+    '/beneficios',
+    '/boletin',
+    '/investigacion/temas',
+  ]) {
+    const response = (await page.goto(`${list}/no-existe`))!;
+    expect.soft(response.status(), list).toBe(404);
+    // One answer, not one server asking another: the scripts carry the nonce of the policy that came with them.
+    const nonce = response.headers()['content-security-policy']?.match(/'nonce-([^']+)'/)?.[1];
+    expect.soft(await response.text(), list).toContain(`nonce="${nonce}"`);
+    await expect.soft(page.getByRole('heading', { level: 1 }), list).toHaveText('No encontramos esa página');
+    await expect.soft(page.getByRole('link', { name: 'Pedir ayuda' }).first(), list).toBeVisible();
+  }
+  await page.close();
+});
+
+test('nobody can ask for the page of a wrong address in place of another', async ({ request }) => {
+  const headers = { 'x-trama-missing': '1' };
+  for (const path of ['/ayuda', '/icon.svg', '/robots.txt', '/feed.xml', '/api/health'])
+    expect.soft((await request.get(path, { headers })).status(), path).toBe(200);
+  const script = (await (await request.get('/ayuda')).text()).match(/\/_next\/static\/[^"]+\.js/)![0];
+  expect((await request.get(script, { headers })).status(), script).toBe(200);
+});
+
+test('an address or a form written by hand is no error of the server', async ({ request }) => {
+  for (const path of [
+    '/boletin?estado=constructor',
+    '/contacto?estado=toString',
+    '/contacto?sobre=/a&sobre=/b&estado=correo&estado=limite',
+    '/revision?estado=__proto__',
+    '/noticias?tema=constructor',
+  ])
+    expect.soft((await request.get(path)).status(), path).toBe(200);
+  for (const path of ['/api/suscripcion', '/api/contacto', '/api/confirmar', '/api/baja', '/api/revision'])
+    expect.soft((await request.post(path, { data: { a: 1 }, maxRedirects: 0 })).status(), path).toBe(303);
+});
+
 test('feeds, sitemap and data answer', async ({ request }) => {
   for (const [path, type] of [
     ['/feed.xml', 'xml'],

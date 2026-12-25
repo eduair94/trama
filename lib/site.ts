@@ -48,7 +48,7 @@ export const TOPICS = {
 } as const;
 
 export type Topic = keyof typeof TOPICS;
-export const isTopic = (value: unknown): value is Topic => typeof value === 'string' && value in TOPICS;
+export const isTopic = (value: unknown): value is Topic => typeof value === 'string' && Object.hasOwn(TOPICS, value);
 export const topicKeys = Object.keys(TOPICS) as [Topic, ...Topic[]];
 /** What an official decision changes about a treatment. A story has one of these only when it tells such a decision. */
 export const TREATMENTS = {

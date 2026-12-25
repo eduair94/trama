@@ -1,5 +1,5 @@
 import { isEdition } from '@/lib/newsletter';
-import { answerForm, field, isOwnForm, tooMany } from '@/lib/requests';
+import { answerForm, field, formOf, isOwnForm, tooMany } from '@/lib/requests';
 import { mailReady } from '@/lib/settings';
 import { isEmail, requestSubscription } from '@/lib/subscribers';
 import { sendMail } from '@/pipeline/mail';
@@ -7,7 +7,7 @@ import { renderConfirmation } from '@/pipeline/newsletter';
 
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
-  const form = await request.formData();
+  const form = await formOf(request);
   const email = field(form, 'correo', 254);
   const edition = field(form, 'edicion', 20);
   const back = (state: string) =>

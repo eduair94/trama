@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { ANSWER_COOKIE, answerCookies, hasAgreed, MEASUREMENT_HOSTS, measurementTools, refusesSharing } from '@/lib/measurement';
+import { isMissing } from '@/lib/missing';
+import { MISSING_HEADER } from '@/lib/missing-header';
 
 /**
  * A Content-Security-Policy per request: only scripts carrying this request's nonce run, and they reach no other
@@ -26,6 +28,9 @@ export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set('x-nonce', nonce);
   headers.set('Content-Security-Policy', policy);
+  // No page has that address, so next.config.ts gives it the whole «No encontramos esa página», readable without JavaScript.
+  if (isMissing(request.nextUrl.pathname, request.nextUrl.searchParams)) headers.set(MISSING_HEADER, '1');
+  else headers.delete(MISSING_HEADER);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set('Content-Security-Policy', policy);
   // Pages can come back at once with the back button; the review panel is never stored.

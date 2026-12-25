@@ -4,9 +4,9 @@ import { PostForm } from '@/components/post-form';
 import { Box, Button, Columns, Heading, Notice, Outside } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { pageMetadata } from '@/lib/metadata';
+import { one, textFor, type Search } from '@/lib/requests';
 import { SITE } from '@/lib/site';
 
-type Search = Promise<{ estado?: string; sobre?: string }>;
 const ERRORS: Record<string, string> = {
   mensaje: 'contanos un poco más, con diez letras alcanza.',
   correo: 'revisá la dirección, o dejala vacía.',
@@ -20,12 +20,15 @@ const KINDS = {
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
-  const { estado = '' } = await searchParams;
-  return pageMetadata('/contacto', estado in ERRORS ? { title: 'Error: Contacto' } : {});
+  const estado = one((await searchParams).estado);
+  return pageMetadata('/contacto', textFor(ERRORS, estado) ? { title: 'Error: Contacto' } : {});
 }
 
 export default async function Contact({ searchParams }: { searchParams: Search }) {
-  const { estado = '', sobre = '' } = await searchParams;
+  const search = await searchParams;
+  const estado = one(search.estado);
+  const sobre = one(search.sobre);
+  const error = textFor(ERRORS, estado);
   const about = sobre.startsWith('/') ? sobre.slice(0, 300) : '';
   return (
     <>
@@ -51,7 +54,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
       >
         <div className="max-w-text space-y-5">
           {estado === 'enviado' && <Notice>Recibimos tu mensaje. Gracias.</Notice>}
-          {ERRORS[estado] && <Notice tone="alert">No se envió: {ERRORS[estado]}</Notice>}
+          {error && <Notice tone="alert">No se envió: {error}</Notice>}
           <PostForm action="/api/contacto" className="space-y-5">
             <Radios legend="¿Qué querés hacer?" name="tipo" options={KINDS} checked="error" />
             <Field label="Página" hint="Si es sobre una página del sitio, su dirección. Podés dejarlo vacío.">
