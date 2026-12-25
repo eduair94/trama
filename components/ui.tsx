@@ -130,15 +130,17 @@ export const Bullets = ({ items }: { items: ReactNode[] }) => (
 export const Details = ({
   id,
   summary,
+  open,
   className,
   children,
 }: {
   id?: string;
   summary: ReactNode;
+  open?: boolean;
   className?: string;
   children: ReactNode;
 }) => (
-  <details id={id} className={cx('border-t border-hair py-2', className)}>
+  <details id={id} open={open} className={cx('border-t border-hair py-2', className)}>
     <summary className="min-h-11 py-2 font-sans font-bold">{summary}</summary>
     {children}
   </details>

@@ -128,6 +128,14 @@ test.describe('the menu on a phone', () => {
       }
     });
 
+  test('a page that is left with the menu open comes back without it', async ({ page }) => {
+    await page.goto('/noticias');
+    await ready(page);
+    await opener(page).click();
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+    await expect(drawer(page)).toBeHidden();
+  });
+
   test('backwards with the keyboard, nothing in it hides under its own bar', async ({ page }) => {
     await page.setViewportSize({ width: 740, height: 300 });
     await page.goto('/noticias');
@@ -226,6 +234,12 @@ test.describe('the header', () => {
       await expect(opener(page)).toBeVisible({ visible: width < 1200 });
       await expect(header.getByRole('link', { name: 'Boletín' })).toBeVisible({ visible: width >= 1200 });
     });
+
+  test('needs one row even with a scrollbar on a 320 px window', async ({ page }) => {
+    await page.setViewportSize({ width: 305, height: 640 });
+    await page.goto('/noticias');
+    expect((await page.getByRole('banner').boundingBox())!.height).toBe(59);
+  });
 
   test('goes up with the page when the window is too short for it', async ({ page }) => {
     // 1280x900 at 400 %, and a phone lying down with the keyboard open.

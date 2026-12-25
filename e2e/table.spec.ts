@@ -27,6 +27,8 @@ test('on a phone each row is a card with its labels, and the order comes from a 
   await page.getByText('Ver la tabla por departamento').click();
   const table = page.getByRole('table', { name: 'Psiquiatras que encontramos atendiendo' });
   await expect(table.getByRole('columnheader')).toHaveCount(0);
+  // The button is for who has no JavaScript: here the list is enough.
+  await expect(page.getByRole('button', { name: 'Ordenar' })).toBeHidden();
   const cards = table.getByRole('row');
   await expect(cards).toHaveCount(19);
   await expect(cards.first()).toContainText(/Personas\s*\d+/);
@@ -44,7 +46,7 @@ test('a table with few rows offers no order, and keeps its headings', async ({ p
 
 test('every value of a card on a phone says what it is', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['/datos', '/investigacion/cruces', '/psiquiatras/mapa', '/psiquiatras']) {
+  for (const path of ['/datos', '/investigacion/cruces', '/investigacion/conclusiones', '/psiquiatras/mapa', '/psiquiatras']) {
     await page.goto(path);
     await page.evaluate(() => document.querySelectorAll('details').forEach((closed) => (closed.open = true)));
     const tables = await page.getByRole('table').all();
@@ -82,7 +84,8 @@ test.describe('without JavaScript', () => {
     await page.getByText('Ver la tabla por departamento').click();
     await page.getByLabel('Ordenar por').selectOption({ label: 'Lugar, de la Z a la A' });
     await page.getByRole('button', { name: 'Ordenar' }).click();
-    // The browser opens the folded block that the address points at.
+    // The page comes back with the table in sight, not folded as it was at first.
+    await expect(page.locator('details[open] table')).toHaveCount(1);
     await expect(page.getByRole('rowheader').first()).toHaveText('Treinta y Tres');
     await expect(page.getByRole('rowheader').first()).toBeVisible();
   });

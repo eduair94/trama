@@ -40,7 +40,10 @@ export const Header = () => (
           </ul>
         </nav>
       </Menu>
-      <Link href="/" className="flex flex-1 items-center gap-2.5 px-3 py-2.5 font-sans text-h2 font-bold sm:px-5 lg:flex-none lg:px-0">
+      <Link
+        href="/"
+        className="flex flex-1 items-center gap-2 px-2 py-2.5 font-sans text-h2 font-bold sm:gap-2.5 sm:px-5 lg:flex-none lg:px-0"
+      >
         <Mark className="size-8.5" />
         Trama
       </Link>

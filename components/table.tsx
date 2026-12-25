@@ -91,7 +91,9 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
                 )),
               )}
             </select>
-            <Button className="hidden noscript:inline-flex">Ordenar</Button>
+            <div className="hidden noscript:block">
+              <Button>Ordenar</Button>
+            </div>
           </div>
         </form>
       )}

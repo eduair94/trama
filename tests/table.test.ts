@@ -1,24 +1,26 @@
-import { describe, expect, test } from 'vitest';
-import { orderFrom, sorted } from '@/components/table';
+import { expect, test } from 'vitest';
+import { orderFrom, sorted, type Cell } from '@/components/table';
 
-const COLUMNS = [{ label: 'Lugar', text: true }, { label: 'Personas' }];
+const names = (rows: Cell[][]) => rows.map(([name]) => name);
+const rows: Cell[][] = [
+  ['Ávila', 9],
+  ['Zapicán', { show: '1.200', value: 1200 }],
+  ['Sin nada', { show: 'Sin datos', value: null }],
+  ['Baltasar', 30],
+];
 
-describe('the order of a table', () => {
-  test('comes from the address only when the table can give it', () => {
-    expect(orderFrom('0-asc', COLUMNS)).toEqual({ column: 0, down: false });
-    expect(orderFrom('1-desc', COLUMNS)).toEqual({ column: 1, down: true });
-    for (const wrong of [undefined, null, '', '2-asc', '1', '1-DESC', '-1-asc', '1-asc-0', '99999999999-asc'])
-      expect(orderFrom(wrong, COLUMNS), String(wrong)).toBeUndefined();
-  });
-  test('leaves whoever has no data at the end, up or down', () => {
-    const rows = [
-      ['Artigas', { show: 'Sin datos', value: null }],
-      ['Rocha', 3],
-      ['Ñandubay', 1],
-    ];
-    const names = (column: number, down: boolean) => sorted(rows, { column, down }).map(([name]) => name);
-    expect(names(1, true)).toEqual(['Rocha', 'Ñandubay', 'Artigas']);
-    expect(names(1, false)).toEqual(['Ñandubay', 'Rocha', 'Artigas']);
-    expect(names(0, false)).toEqual(['Artigas', 'Ñandubay', 'Rocha']);
-  });
+test('figures go by their value, not by how they are written, and what has no data is always last', () => {
+  expect(names(sorted(rows, { column: 1, down: true }))).toEqual(['Zapicán', 'Baltasar', 'Ávila', 'Sin nada']);
+  expect(names(sorted(rows, { column: 1, down: false }))).toEqual(['Ávila', 'Baltasar', 'Zapicán', 'Sin nada']);
+});
+test('names go in Spanish order, and the rows given stay as they were', () => {
+  expect(names(sorted(rows, { column: 0, down: false }))).toEqual(['Ávila', 'Baltasar', 'Sin nada', 'Zapicán']);
+  expect(names(rows)[0]).toBe('Ávila');
+});
+test('the order comes from the address only when the table can give it', () => {
+  const columns = [{ label: 'Lugar', text: true }, { label: 'Personas' }];
+  expect(orderFrom('0-asc', columns)).toEqual({ column: 0, down: false });
+  expect(orderFrom('1-desc', columns)).toEqual({ column: 1, down: true });
+  for (const wrong of [undefined, null, '', '2-asc', '1', '1-DESC', '-1-asc', '1-asc-0', '99999999999-asc'])
+    expect(orderFrom(wrong, columns), String(wrong)).toBeUndefined();
 });

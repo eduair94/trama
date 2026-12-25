@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 
 const ID = 'menu';
 /** The button that opens and the one that closes: the same size in the same corner. */
@@ -24,6 +24,12 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
   const drawer = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
+  // A page kept for the back button comes back as it was left: without this, with the menu on top.
+  useEffect(() => {
+    window.addEventListener('pagehide', close);
+    return () => window.removeEventListener('pagehide', close);
+  }, []);
+
   function show(event: MouseEvent) {
     // Already open by the browser, before this code arrived: it closes it too.
     if (drawer.current!.matches(':popover-open')) return;
@@ -35,7 +41,7 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
   }
   function close() {
     if (drawer.current!.open) drawer.current!.close();
-    else drawer.current!.hidePopover();
+    else drawer.current!.hidePopover?.();
   }
 
   return (
