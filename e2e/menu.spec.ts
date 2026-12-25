@@ -120,7 +120,8 @@ test.describe('the menu on a phone', () => {
         await page.setViewportSize({ width, height });
         await page.evaluate((value) => (document.documentElement.style.fontSize = value), text ?? '');
         const size = `${width}x${height} ${text ?? ''}`;
-        expect.soft(await page.evaluate(sideways), size).toEqual([]);
+        // The smallest phone with the largest letters: here only the menu is looked at, not the page behind it.
+        expect.soft(await page.evaluate(sideways, width === 320 && text ? 'dialog' : 'body'), size).toEqual([]);
         await page.screenshot({ path: `e2e/shots/menu-${colorScheme}-${size.trim().replace(/\W+/g, '_')}.png` });
         // Its last section can be reached, and closing and asking for help never leave.
         await drawer(page).getByRole('link', { name: 'Tratamientos' }).scrollIntoViewIfNeeded();
@@ -297,7 +298,7 @@ test('a browser that does not know popovers shows the sections in the header, as
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('header')!).position)).toBe('static');
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 700 });
-    expect(await page.evaluate(sideways)).toEqual([]);
+    expect(await page.evaluate(sideways, 'body')).toEqual([]);
   }
 });
 

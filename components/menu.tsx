@@ -70,7 +70,8 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
           const at = event.target as Element;
           if (at === event.currentTarget || at.closest('a')) close();
         }}
-        className="drawer right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] overflow-hidden border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70"
+        // In px: the strip left at its side is for a finger, and must not take room from enlarged letters.
+        className="drawer right-auto h-dvh max-h-none w-80 max-w-[calc(100%-48px)] overflow-hidden border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70"
       >
         <div className="flex h-full flex-col">
           <div className="flex shrink-0 flex-wrap justify-between border-b-3 border-line">
