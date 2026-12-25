@@ -17,11 +17,8 @@ import {
 } from '@/lib/services';
 import { serviceData } from '@/lib/structured';
 import { harmfulWords } from '@/pipeline/check';
+import { DEPARTMENTS, DIALLABLE } from './support';
 
-const DEPARTMENTS =
-  'Artigas,Canelones,Cerro Largo,Colonia,Durazno,Flores,Florida,Lavalleja,Maldonado,Montevideo,Paysandú,Río Negro,Rivera,Rocha,Salto,San José,Soriano,Tacuarembó,Treinta y Tres'.split(
-    ',',
-  );
 const phonesOf = (service: Service) => [...service.phones, ...service.places.flatMap((place) => place.phones ?? [])];
 const textOf = (service: Service) => [
   service.name,
@@ -52,9 +49,7 @@ describe('entries', () => {
     for (const { url } of service.sources) expect(url).toMatch(/^https?:\/\/[^\s]+$/);
     expect(service.about.length).toBeGreaterThan(0);
     for (const department of departmentsOf(service)) expect(DEPARTMENTS).toContain(department);
-    // What a phone dials: a short line (*1020, 1934), or eight or nine digits with or without the country, or 0800.
-    for (const { number } of phonesOf(service))
-      expect(number).toMatch(/^(\*?\d{3,4}|0800 \d{4}|1950 \d{4}|2\d{3} \d{4}|4\d{3} \d{4}|09\d \d{3} \d{3}|\*\d{4})$/);
+    for (const { number } of phonesOf(service)) expect(number).toMatch(DIALLABLE);
     // Somebody who reads the page can reach the service.
     expect(phonesOf(service).length + (service.mail ? 1 : 0) + (service.site ? 1 : 0) + service.places.length).toBeGreaterThan(0);
     // Two places written the same would be one place twice (they are its keys).

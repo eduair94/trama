@@ -396,4 +396,130 @@ export const CLINICA: Service[] = [
       },
     ],
   },
+  {
+    slug: 'cedam',
+    name: 'CEDAM',
+    kind: 'clinica',
+    runBy: 'sociedad-civil',
+    people: ['ninos', 'adolescentes', 'adultos'],
+    summary:
+      'Centro diurno de Montevideo para niños y jóvenes de 6 a 22 años con dificultades de aprendizaje, discapacidad intelectual o problemas emocionales.',
+    about: ['Existe desde 1995.', 'Tiene convenios con INAU y con el BPS.', 'Da desayuno, almuerzo y merienda.'],
+    offers: ['Atención por dislexia, discalculia y problemas de atención, entre otros', 'Comedor'],
+    access: ['Llamar y preguntar por los convenios con INAU y BPS.'],
+    places: [
+      {
+        address: 'Avda. Garibaldi 1929',
+        city: 'Montevideo',
+        department: 'Montevideo',
+      },
+    ],
+    phones: [
+      {
+        number: '2203 4147',
+      },
+    ],
+    mail: 'cedam@adinet.com.uy',
+    unknowns: ['Precio sin convenio', 'Horario', 'Cupos'],
+    caveat:
+      'Los datos los carga la organización en el Mapeo de la Sociedad Civil, un directorio que no es oficial. La ficha es de mayo de 2020. Llamá antes de ir.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'Mapeo de la Sociedad Civil: CEDAM',
+        url: 'https://www.mapeosociedadcivil.uy/organizaciones/centro-especializado-diurno-de-atencion-al-menor/',
+      },
+    ],
+  },
+  {
+    slug: 'cirel-rocha',
+    name: 'CIREL: rehabilitación y educación en Lascano y Chuy',
+    kind: 'clinica',
+    runBy: 'sociedad-civil',
+    people: ['ninos', 'adolescentes'],
+    summary: 'Dos centros de Rocha que trabajan con niños y jóvenes con dificultades de aprendizaje y con personas con discapacidad.',
+    about: ['El de Lascano existe desde 1994 y el de Chuy desde 2019.'],
+    offers: ['Diagnóstico y orientación', 'Pedagogía, psicología, fonoaudiología, fisioterapia y psicomotricidad'],
+    access: [
+      'Por Ayuda Extraordinaria del BPS.',
+      'En Chuy, también por la atención integral de ASSE y por Sanidad Policial, entre otros.',
+      'También se puede consultar a cada técnico de forma particular.',
+    ],
+    places: [
+      {
+        address: 'Colonos Valdenses s/n, entre Dr. Nicolás Corbo y Dr. Víctor Fonseca',
+        city: 'Lascano',
+        department: 'Rocha',
+        phones: [
+          {
+            number: '4456 7064',
+          },
+        ],
+      },
+      {
+        address: 'Laguna de Rocha 817 esquina José Rodríguez',
+        city: 'Chuy',
+        department: 'Rocha',
+        phones: [
+          {
+            number: '4474 2892',
+          },
+        ],
+      },
+    ],
+    phones: [],
+    mail: 'centrocirel@yahoo.com',
+    unknowns: ['Precio de la consulta particular', 'Horario'],
+    caveat:
+      'Los datos los carga la organización en el Mapeo de la Sociedad Civil, un directorio que no es oficial. La ficha de Lascano es de junio de 2024 y la de Chuy de agosto de 2022.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'Mapeo de la Sociedad Civil: CIREL Lascano',
+        url: 'https://www.mapeosociedadcivil.uy/organizaciones/centro-integral-de-rehabilitacion-y-educacion-de-lascano/',
+      },
+      {
+        name: 'Mapeo de la Sociedad Civil: CIREL Chuy',
+        url: 'https://www.mapeosociedadcivil.uy/organizaciones/cirel-chuy/',
+      },
+    ],
+  },
+  {
+    slug: 'ciam-minas',
+    name: 'CIAM: Centro Interdisciplinario de Asistencia Minas',
+    kind: 'clinica',
+    runBy: 'sociedad-civil',
+    people: ['ninos', 'adolescentes', 'familias'],
+    summary: 'Centro de Minas para niños, adolescentes y familias, dedicado al neurodesarrollo y al aprendizaje.',
+    about: ['Atiende en Minas a niños, adolescentes y sus familias.'],
+    offers: [
+      'Psicología y psicopedagogía',
+      'Fonoaudiología, psicomotricidad, fisioterapia y terapia ocupacional',
+      'Apoyo escolar y liceal',
+    ],
+    access: ['Llamar o escribir.'],
+    places: [
+      {
+        address: 'Treinta y Tres 897',
+        city: 'Minas',
+        department: 'Lavalleja',
+      },
+    ],
+    phones: [
+      {
+        number: '4444 3448',
+      },
+    ],
+    mail: 'ciam@vera.com.uy',
+    unknowns: ['Precio y convenios', 'Horario'],
+    caveat:
+      'Los datos los carga la organización en el Mapeo de la Sociedad Civil, un directorio que no es oficial. La ficha es de julio de 2024.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'Mapeo de la Sociedad Civil: CIAM',
+        url: 'https://www.mapeosociedadcivil.uy/organizaciones/centro-interdisciplinario-de-asistencia-minas/',
+      },
+    ],
+  },
 ];

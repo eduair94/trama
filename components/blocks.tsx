@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { NATIONAL_LINE, type Step } from '@/content/help';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
-import { Box, Bullets, Choices, Inside, Mail, Outside, Phone, Section, Small } from './ui';
+import { Box, Bullets, Choices, Dialable, Inside, Mail, Outside, Phone, Section, Small } from './ui';
 
 /* Blocks with their own words that more than one page shows. */
 
@@ -68,7 +68,75 @@ export const StepText = ({ step }: { step: Step }) => (
     <Small className="mt-1">
       <Outside href={step.source.url}>{step.source.name}</Outside>
     </Small>
+    {step.more && (
+      <Inside href={step.more.href} alone strong>
+        {step.more.label}
+      </Inside>
+    )}
   </>
+);
+
+/** Things to do in order, each with its number. */
+export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] }) => (
+  <ol className="space-y-5">
+    {items.map(({ key, body }, index) => (
+      <li key={key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3.5">
+        <span aria-hidden="true" className="flex size-10 items-center justify-center border-3 border-line font-sans text-h3 font-bold">
+          {index + 1}
+        </span>
+        <div className="self-center">{body}</div>
+      </li>
+    ))}
+  </ol>
+);
+
+/** A list with its title; nothing when the list is empty. Phone numbers inside can be dialled. */
+export const Part = ({
+  id,
+  title,
+  items,
+  ordered,
+  children,
+}: {
+  id: string;
+  title: string;
+  items?: string[];
+  ordered?: boolean;
+  children?: ReactNode;
+}) =>
+  items?.length ? (
+    <Section id={id} title={title}>
+      {ordered ? (
+        <Numbered
+          items={items.map((text) => ({
+            key: text,
+            body: (
+              <p className="max-w-text">
+                <Dialable>{text}</Dialable>
+              </p>
+            ),
+          }))}
+        />
+      ) : (
+        <Bullets
+          items={items.map((text) => (
+            <Dialable key={text}>{text}</Dialable>
+          ))}
+        />
+      )}
+      {children}
+    </Section>
+  ) : null;
+
+/** A page that somebody in danger may open says first where to go. */
+export const Emergency = ({ className, children }: { className?: string; children?: ReactNode }) => (
+  <Box title="Si es urgente" className={className}>
+    <p>
+      Si hay peligro ahora, llamá al <Phone inline number="911" /> o a la emergencia de tu prestador, o andá a la puerta de emergencia más
+      cercana.
+    </p>
+    {children}
+  </Box>
 );
 
 /** The parts of a long page, by `id`. */

@@ -55,18 +55,21 @@ export const GUIDE: Record<Audience, Step[]> = {
       detail:
         'El médico carga la certificación y el pedido llega solo al BPS. No tenés que ir, pero sí avisar en tu trabajo. Paga el 70 % de tus ingresos, con un tope, desde el cuarto día, o desde el primero si hay internación. Puede durar un año, con otro de prórroga. Pide 3 meses de trabajo, o 75 jornales, en el año anterior.',
       source: { name: 'BPS, subsidio por enfermedad', url: 'https://www.bps.gub.uy/4774/subsidio-por-enfermedad.html' },
+      more: { href: '/beneficios/subsidio-por-enfermedad', label: 'Requisitos, topes y pasos' },
     },
     {
       title: 'Licencia sin sueldo por discapacidad',
       detail:
         'En las empresas privadas que alcanza la ley de inclusión laboral podés pedir hasta tres meses al año, además de la licencia común y la médica, si el motivo está ligado a tu discapacidad. Se avisa 48 horas antes, con certificado del BPS.',
       source: { name: 'IMPO, Ley 19.691 de inclusión laboral', url: 'https://www.impo.com.uy/bases/leyes/19691-2018' },
+      more: { href: '/beneficios/licencia-sin-sueldo-por-discapacidad', label: 'Quién la puede pedir y cómo' },
     },
     {
       title: 'Pensión por invalidez',
       detail:
         'Es para personas con discapacidad, según el dictamen médico del BPS, que no tienen recursos suficientes. Pide 10 años de residencia en los últimos 20, salvo a menores de edad. Si el dictamen es de incapacidad severa, no miran tus ingresos ni los de tu familia.',
       source: { name: 'BPS, pensión por invalidez', url: 'https://www.bps.gub.uy/20545/pension-por-invalidez.html' },
+      more: { href: '/beneficios/pension-por-invalidez', label: 'Monto, requisitos y papeles' },
     },
     {
       title: 'Valoración de discapacidad',
@@ -76,6 +79,7 @@ export const GUIDE: Record<Audience, Step[]> = {
         name: 'MIDES, preguntas frecuentes sobre la valoración',
         url: 'https://www.gub.uy/ministerio-desarrollo-social/comunicacion/comunicados/preguntas-frecuentes',
       },
+      more: { href: '/beneficios/registro-de-personas-con-discapacidad', label: 'Cómo se pide y para qué sirve' },
     },
     {
       title: 'Libreta de conducir',
@@ -144,13 +148,15 @@ export const GUIDE: Record<Audience, Step[]> = {
       detail:
         'La ayuda extraordinaria aporta para un instituto de rehabilitación habilitado por el BPS, o para el transporte. En personas adultas casi siempre hace falta cobrar la pensión por invalidez. En 2026 son hasta $ 8.575,05 por mes para el instituto. La pide la propia persona o su representante legal, con un formulario que completa el médico.',
       source: { name: 'BPS, ayuda extraordinaria', url: 'https://www.bps.gub.uy/3555/ayuda-extraordinaria.html' },
+      more: { href: '/beneficios/ayuda-extraordinaria-ayex', label: 'Papeles y pasos' },
     },
     {
       title: 'Vivienda con apoyo y centros diurnos',
       detail:
-        'El MIDES tiene un programa en Montevideo y Canelones para mayores de 18 años muy vulnerables que se atienden en ASSE. Lo puede pedir la propia persona, y depende de los cupos.',
+        'El MIDES tiene un programa en Montevideo, Canelones y otros departamentos para mayores de 18 años muy vulnerables que se atienden en ASSE. Lo puede pedir la propia persona, y depende de los cupos.',
       mail: 'saludmentaldnps@mides.gub.uy',
       source: { name: 'MIDES, Programa de Salud Mental', url: 'https://guiaderecursos.mides.gub.uy/217965/programa-de-salud-mental' },
+      more: { href: '/beneficios/vivienda-con-apoyo-mides', label: 'Qué ofrece y cómo se entra' },
     },
     {
       title: 'Centro diurno o casa de medio camino por la mutualista',
