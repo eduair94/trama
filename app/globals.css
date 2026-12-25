@@ -82,7 +82,7 @@
   }
 }
 /* A small phone, or one lying down: the sections of the menu do not fit one under the other. */
-@custom-variant low (@media (height < 40rem));
+@custom-variant low (@media (height < 44rem));
 
 @layer base {
   :root {
