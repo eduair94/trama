@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
 import { agreed } from '@/pipeline/pictures';
 
-test('accents, spaces and the sign of a number do not make two readings different', () => {
-  const one = ['TÍTULOS: Principio activo | Nº', 'Paliperidona | TRÁMITE N°27743'];
-  expect(agreed(one, ['TITULOS: Principio  activo | N°', 'Paliperidona |TRAMITE Nº 27743'])).toEqual({ rows: one, doubtful: 0 });
+test('accents, spaces, the sign of a number and a last colon do not make two readings different', () => {
+  const one = ['TÍTULOS: Principio activo | Nº', 'Paliperidona | TRÁMITE N°27743', 'Productos aprobados:'];
+  const other = ['TITULOS: Principio  activo | N°', 'Paliperidona |TRAMITE Nº 27743', 'Productos aprobados'];
+  expect(agreed(one, other)).toEqual({ rows: one, doubtful: 0, trusted: true });
 });
 
 test.each([
@@ -11,14 +12,25 @@ test.each([
   ['a date in another column', 'Esketamina |  | 12/03/2024', 'Esketamina | 12/03/2024 | '],
   ['another mark', 'Esketamina | ✓', 'Esketamina | ✗'],
 ])('%s is another thing', (_, one, other) => {
-  expect(agreed([one], [other])).toEqual({ rows: [], doubtful: 1 });
+  expect(agreed([one, 'Litio | X'], [other, 'Litio | X'])).toEqual({ rows: ['Litio | X'], doubtful: 1, trusted: true });
 });
 
 test('a row counts as many times as both saw it', () => {
-  expect(agreed(['A | 1', 'A | 1'], ['A | 1', 'Litio | APROBADA'])).toEqual({ rows: ['A | 1'], doubtful: 1 });
+  expect(agreed(['A | 1', 'A | 1'], ['A | 1', 'Litio | APROBADA'])).toEqual({ rows: ['A | 1'], doubtful: 1, trusted: true });
 });
 
-test('under titles the readings do not agree on, no row of that table counts', () => {
-  const table = (title: string) => [`TÍTULOS: Nombre | ${title}`, 'Litio | X', 'TÍTULOS: Año | Total', '2026 | 4'];
-  expect(agreed(table('Aprobado'), table('En trámite'))).toEqual({ rows: ['TÍTULOS: Año | Total', '2026 | 4'], doubtful: 2 });
+const HEADINGS = [
+  ['titles that differ', 'TÍTULOS: Nombre | Aprobado', 'TÍTULOS: Nombre | En trámite'],
+  ['titles that differ, one without its accent', 'TITULOS: Nombre | Aprobado', 'Nombre | Aprobado'],
+  ['a heading that differs', 'Solicitudes en trámite', 'Solicitudes aprobadas'],
+  ['a heading only the first one saw', 'Solicitudes en trámite |  | ', undefined],
+  ['a heading only the second one saw', undefined, 'Solicitudes en trámite'],
+  ['titles neither could read', 'TÍTULOS: Nombre | [ilegible]', 'TÍTULOS: Nombre | [ilegible]'],
+  ['titles that come from a picture before', 'TÍTULOS: Nombre | [sigue]', 'TÍTULOS: Nombre | [sigue]'],
+] as const;
+test.each(HEADINGS)('from %s, no row counts, whatever comes later', (_, one, other) => {
+  const table = (heading?: string) => ['Litio | X', ...(heading ? [heading] : []), 'Zuranolona | X', 'TÍTULOS: Año | Total', '2026 | 4'];
+  const found = agreed(table(one), table(other));
+  expect(found).toEqual({ rows: ['Litio | X'], doubtful: 4, trusted: false });
+  expect(agreed(['Litio | X'], ['Litio | X'], found.trusted)).toEqual({ rows: [], doubtful: 1, trusted: false });
 });

@@ -25,61 +25,56 @@ async function withPdf<T>(bytes: ArrayBuffer, read: (pdf: Pdf, pages: number[]) 
   }
 }
 
-const textOf = async (pdf: Pdf, pages: number[]) => (await extractText(pdf, { pages, mergePages: true })).text.trim();
-
 /** Only the text, for who does not need to know what is in pictures. */
-export const pdfText = (bytes: ArrayBuffer) => withPdf(bytes, textOf);
+export const pdfText = (bytes: ArrayBuffer) =>
+  withPdf(bytes, async (pdf, pages) => (await extractText(pdf, { pages, mergePages: true })).text.trim());
 
 export interface PdfContent {
-  text: string;
-  /** Tables and scanned text, as PNG, from the first page to the last and from top to bottom. */
-  pictures: Uint8Array[];
-  /** How many pictures were too many or too big, or could not be taken out. */
+  /** The text of each page and its pictures (tables, scanned text), as PNG, from top to bottom. */
+  pages: { text: string; pictures: Uint8Array[] }[];
+  /** How much was left aside after the first picture that was too big or one too many: it may have pictures or not. */
   lost: number;
   /** Said when the document is longer than what is read. */
   cut: string;
 }
 
-interface Pictures {
-  found: Uint8Array[];
-  lost: number;
-}
-
-/** Adds to `pictures` those of one page. */
-async function takePictures(pdf: Pdf, number: number, pictures: Pictures) {
+/** The pictures of a page, and whether one could not be taken out. */
+async function picturesOf(pdf: Pdf, number: number) {
   const { imageCoverage } = (await inspectPages(pdf, { pages: [number] })).pages[0]!;
-  if (imageCoverage < PICTURE_SIZE) return;
+  if (imageCoverage < PICTURE_SIZE) return { pictures: [], missing: false };
   const { width, height } = (await pdf.getPage(number)).getViewport({ scale: 1 });
-  const big = (await extractImages(pdf, number, { format: 'png' }))
+  const pictures = (await extractImages(pdf, number, { format: 'png' }))
     .filter(({ bounds }) => bounds.width * bounds.height >= PICTURE_SIZE * width * height)
     // A PDF counts from the bottom of the page.
-    .sort((a, b) => b.bounds.y + b.bounds.height - (a.bounds.y + a.bounds.height));
-  if (!big.length && imageCoverage > PAGE_WITH_PICTURES) pictures.lost++;
-  for (const { data } of big) {
-    if (pictures.found.length < MAX_PICTURES && data.length <= MAX_PICTURE_BYTES) pictures.found.push(data);
-    else pictures.lost++;
-  }
+    .sort((a, b) => b.bounds.y + b.bounds.height - (a.bounds.y + a.bounds.height))
+    .map(({ data }) => data);
+  return { pictures, missing: !pictures.length && imageCoverage > PAGE_WITH_PICTURES };
 }
 
 /** A scanned page takes up to 100 MB, given back only when the document closes, and the job may use 1 GB. */
 const PAGES_AT_ONCE = 3;
 
 async function readOne(bytes: ArrayBuffer): Promise<PdfContent> {
-  const { text, count, total } = await withPdf(bytes.slice(0), async (pdf, pages) => ({
-    text: await textOf(pdf, pages),
-    count: pages.length,
+  const { texts, total } = await withPdf(bytes.slice(0), async (pdf, pages) => ({
+    texts: (await extractText(pdf, { pages, mergePages: false })).text,
     total: pdf.numPages,
   }));
-  const pictures: Pictures = { found: [], lost: 0 };
-  let first = 1;
-  for (; first <= count && pictures.found.length < MAX_PICTURES; first += PAGES_AT_ONCE)
+  const pages: PdfContent['pages'] = texts.map((text) => ({ text: text.trim(), pictures: [] }));
+  let taken = 0;
+  let lost = 0;
+  // It stops at the first picture it cannot give: it may hold the heading of the ones that follow.
+  for (let first = 0; first < pages.length && !lost; first += PAGES_AT_ONCE)
     await withPdf(bytes.slice(0), async (pdf) => {
-      for (let number = first; number < first + PAGES_AT_ONCE && number <= count; number++) await takePictures(pdf, number, pictures);
+      for (let index = first; index < first + PAGES_AT_ONCE && index < pages.length && !lost; index++) {
+        const { pictures, missing } = await picturesOf(pdf, index + 1);
+        const fit = pictures.findIndex((picture, n) => taken + n >= MAX_PICTURES || picture.length > MAX_PICTURE_BYTES);
+        pages[index]!.pictures = fit < 0 ? pictures : pictures.slice(0, fit);
+        taken += pages[index]!.pictures.length;
+        if (missing || fit >= 0) lost = Math.max(1, pictures.length - fit) + pages.length - index - 1;
+      }
     });
-  // The pages nobody looked at, which may have pictures.
-  pictures.lost += Math.max(0, count - first + 1);
   const cut = total > MAX_PAGES ? `[Documento largo: se leyeron ${MAX_PAGES} de ${total} páginas.]` : '';
-  return { text, pictures: pictures.found, lost: pictures.lost, cut };
+  return { pages, lost, cut };
 }
 
 let queue: Promise<unknown> = Promise.resolve();

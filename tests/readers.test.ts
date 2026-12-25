@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { NoAnswer, Refused } from '@/pipeline/ai';
+import { NoAnswer, NoRoom, Refused } from '@/pipeline/ai';
 import { giveUpOnText, isTimeToRead, keep, readPicturesOfOldAnswers, saveItem, withoutRepeats } from '@/pipeline/collect';
 import {
   articleText,
@@ -19,12 +19,14 @@ import { fetchText } from '@/pipeline/http';
 import { all, get, run } from '@/lib/db';
 import { SOURCES } from '@/lib/sources';
 
-/** What each model reads in the pictures of a document. */
-let seen: (tier: string, pictures: Uint8Array[]) => string[] = () => [];
+/** What each model reads in each picture of a document. */
+let seen: (tier: string, picture: Uint8Array) => string[] = () => [];
+let isRoomLeft = true;
 vi.mock('@/pipeline/ai', async (original) => ({
   ...(await original<typeof import('@/pipeline/ai')>()),
+  roomForPictures: () => isRoomLeft,
   ask: async (_purpose: string, tier: string, _schema: unknown, _system: string, _prompt: string, pictures: Uint8Array[]) => ({
-    rows: seen(tier, pictures),
+    pictures: pictures.map((picture) => ({ rows: seen(tier, picture) })),
   }),
 }));
 
@@ -278,20 +280,20 @@ describe('answers of the ministry to requests for information', () => {
     expect(await read([...report, 'Hoja 30', 'Hoja 31'])).toMatch(/se leyeron 30 de 31 páginas.*Hoja 30$/s);
   });
   test('of a table in a picture only the rows two models read alike count, and what is in doubt is said', async () => {
-    seen = (tier, pictures) => {
-      expect(pictures).toHaveLength(1);
-      expect([...pictures[0]!.slice(1, 4)]).toEqual([...Buffer.from('PNG')]);
+    seen = (tier, picture) => {
+      expect([...picture.slice(1, 4)]).toEqual([...Buffer.from('PNG')]);
       return [
         'Paliperidona | 47224 | PRODUCTO SIN COMERCIALIZACIÓN',
         tier === 'opus' ? 'Otra | EN TRÁMITE' : 'Otra | APROBADA',
         'Va | [ilegible]',
+        'Aprobados',
         'VISTO: la solicitud de una persona.',
         'Autorízase el acceso.',
       ];
     };
     const body = await read(withPicture);
     expect(body).toMatch(
-      /partes en imagen sin leer: 2\.\]\n\n\[Esto estaba en imagen.*\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\n\[Fin/,
+      /sin leer: 2\.\]\n\nInforme.*Tabla en imagen\n\[Imagen de la página 15, pasada a texto:\]\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\nAprobados\n\[Fin de la imagen\.\]$/s,
     );
     expect(body).not.toMatch(/Otra|ilegible|VISTO|Autorízase/);
   });
@@ -303,10 +305,34 @@ describe('answers of the ministry to requests for information', () => {
     };
     expect(await read(withPicture)).toMatch(/partes en imagen sin leer: 1\.\]/);
   });
+  test('from a heading only one model saw, nothing that follows counts, in that picture or in the next ones', async () => {
+    let picture = 0;
+    seen = (tier) => {
+      const rows = [[`Litio | 1`, ...(tier === 'opus' ? [] : ['Solicitudes en trámite']), 'Zuranolona | 2'], ['Esketamina | 3']];
+      return rows[picture++ % 2]!;
+    };
+    const body = await read([...report.slice(0, 14), PICTURE, PICTURE]);
+    expect(body).toMatch(/sin leer: 3\.\]/);
+    expect(body).toMatch(/Litio \| 1/);
+    expect(body).not.toMatch(/Zuranolona|Esketamina/);
+  });
+  test('the pictures after the first one that is not read are left aside, and it is said', async () => {
+    seen = () => ['Litio | 1'];
+    const body = await read([...report.slice(0, 14), ...Array<string>(14).fill(PICTURE)]);
+    expect(body.match(/Litio/g)).toHaveLength(12);
+    expect(body).toMatch(/sin leer: 2\.\]/);
+  });
+  test('when a run has read all it may, the text waits for the next one, without downloading it', async () => {
+    isRoomLeft = false;
+    const asked = site(() => '<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>');
+    await expect(readBody('https://www.gub.uy/r/1', source, false)).rejects.toThrow(NoRoom);
+    expect(asked).toEqual(['1']);
+    isRoomLeft = true;
+  });
   test('a long table leaves room for the report that comes after it', async () => {
     seen = () => Array.from({ length: 400 }, (_, n) => `Producto ${n} | ${'a'.repeat(60)}`);
-    const body = await read(withPicture);
-    expect(body.indexOf('Informe del Departamento')).toBeLessThan(13_000);
+    const body = await read([PICTURE, ...report]);
+    expect(body.indexOf('Informe del Departamento')).toBeLessThan(9_000);
     expect(body).toMatch(/partes en imagen sin leer: \d{3}\.\]/);
   });
   test('without the model the text waits, and in the end goes on saying what is missing', async () => {

@@ -4,7 +4,7 @@ import { oldestDay, type SourceConfig } from '@/lib/sources';
 import { clip } from '@/lib/text';
 import { fetchBytes, fetchJson, fetchText } from './http';
 import { readParliament } from './parliament';
-import { NoAnswer } from './ai';
+import { NoAnswer, NoRoom, roomForPictures, startPictures } from './ai';
 import { readPdf, type PdfContent } from './pdf';
 import { readPictures } from './pictures';
 
@@ -314,28 +314,38 @@ export function articleText(html: string) {
 }
 
 /** The report comes first; the resolution after it "authorises" the access to information, not a medicine. */
-const RESOLUTION = /\bVISTO:/;
 const withoutResolution = (answer: string) => {
-  const end = answer.search(RESOLUTION);
+  const end = answer.search(/\bVISTO:/);
   return end > 300 ? answer.slice(0, end).trim() : answer;
 };
 
-/** What a long table may take of the text of an answer, whose date and conclusion come after it. */
-const MAX_ROWS_TEXT = 12_000;
-/** The rows of the pictures, and how much was left unread. `wait`: while the model does not answer, the whole text waits. */
-async function picturesText({ pictures, lost }: Pick<PdfContent, 'pictures' | 'lost'>, wait: boolean) {
-  if (!pictures.length) return { rows: [], unread: lost };
+/** What the tables in pictures may take of the text of an answer, which gets cut further on. */
+const MAX_ROWS_TEXT = 8_000;
+/** The text of a PDF, with what its pictures say at the end of their page, and how much was left unread. */
+async function reportText({ pages, lost }: PdfContent, wait: boolean) {
+  const pictures = pages.flatMap((page) => page.pictures);
+  let read: Awaited<ReturnType<typeof readPictures>> = { rows: [], unread: 0 };
   try {
-    const read = await readPictures(pictures);
-    const end = read.rows.findIndex((row) => RESOLUTION.test(row));
-    const report = end < 0 ? read.rows : read.rows.slice(0, end);
-    let size = 0;
-    const rows = report.filter((row) => (size += row.length + 1) <= MAX_ROWS_TEXT);
-    return { rows, unread: lost + read.unread + report.length - rows.length };
+    if (pictures.length) read = await readPictures(pictures);
   } catch (error) {
+    // `wait`: while the model does not answer, the whole text waits.
     if (wait || !(error instanceof NoAnswer)) throw error;
-    return { rows: [], unread: lost + pictures.length };
+    read.unread = pictures.length;
   }
+  let unread = lost + read.unread;
+  let room = MAX_ROWS_TEXT;
+  let next = 0;
+  const parts = pages.flatMap(({ text, pictures: own }, index) => {
+    const tables = own.flatMap(() => {
+      const rows = read.rows[next++] ?? [];
+      const fit = rows.findIndex((row) => (room -= row.length + 1) < 0);
+      const shown = fit < 0 ? rows : rows.slice(0, fit);
+      unread += rows.length - shown.length;
+      return shown.length ? [`[Imagen de la página ${index + 1}, pasada a texto:]\n${shown.join('\n')}\n[Fin de la imagen.]`] : [];
+    });
+    return [text, ...tables];
+  });
+  return { text: withoutResolution(parts.filter(Boolean).join('\n')), unread };
 }
 
 /**
@@ -350,19 +360,18 @@ async function answerText(html: string, base: string, wait: boolean) {
     .map((link) => new URL($(link).attr('href') ?? '', base))
     .filter((file) => file.hostname === 'www.gub.uy' && /\.pdf$/i.test(file.pathname));
   if (!files.length) return '';
+  // Taking the pictures out is slow, and nobody knows whether there are any before doing it.
+  if (!roomForPictures()) throw new NoRoom('tope de imágenes de esta corrida');
+  startPictures();
   const notices: string[] = [];
   const answers: string[] = [];
   let unread = 0;
   for (const file of files) {
     const pdf = await readPdf(await fetchBytes(file.href));
-    const read = await picturesText(pdf, wait);
-    unread += read.unread;
+    const report = await reportText(pdf, wait);
+    unread += report.unread;
     if (pdf.cut) notices.push(pdf.cut);
-    if (read.rows.length)
-      answers.push(
-        `[Esto estaba en imagen en el documento y se pasó a texto:]\n${read.rows.join('\n')}\n[Fin de lo que estaba en imagen.]`,
-      );
-    answers.push(withoutResolution(pdf.text));
+    answers.push(report.text);
   }
   if (unread) notices.unshift(`[Quedaron partes en imagen sin leer: ${unread}.]`);
   // The notices go first: the end gets cut further on, and a table nobody read must not pass for one that says nothing.
