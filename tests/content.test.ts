@@ -4,9 +4,9 @@ import {
   BURNOUT,
   BURNOUT_IS,
   DISTRESS,
+  DOCTORS_CAVEAT,
   LINKED_TO,
   NARCISSISM,
-  PSYCHIATRISTS_2019,
   SMALL_STUDIES,
   SUPPORT,
   SURVEY_2026,
@@ -20,7 +20,7 @@ import { FAMILY } from '@/lib/site';
 import { harmfulWords } from '@/pipeline/check';
 
 const steps = [...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
-const findings = [BURNOUT_IS, ...LINKED_TO, ...DISTRESS, ...NARCISSISM, SUPPORT];
+const findings = [BURNOUT_IS, DOCTORS_CAVEAT, ...LINKED_TO, ...DISTRESS, ...NARCISSISM, SUPPORT];
 const isLink = (url: string) => /^https:\/\/[^\s]+$/.test(url);
 
 describe('commitments', () => {
@@ -65,13 +65,7 @@ test('what an approval means names its official source', () => {
 });
 
 test('every finding about health workers names its study', () => {
-  const sources = [
-    ...findings.flatMap((finding) => finding.sources),
-    ...BURNOUT.map((row) => row.source),
-    ...SMALL_STUDIES,
-    SURVEY_2026,
-    PSYCHIATRISTS_2019,
-  ];
+  const sources = [...findings.flatMap((finding) => finding.sources), ...BURNOUT.map((row) => row.source), ...SMALL_STUDIES, SURVEY_2026];
   for (const source of sources) expect(isLink(source.url), source.name).toBe(true);
   for (const finding of findings) expect(finding.sources.length, finding.text).toBeGreaterThan(0);
   // From the most answers to the fewest: ordering by the share would make a ranking the studies do not allow.

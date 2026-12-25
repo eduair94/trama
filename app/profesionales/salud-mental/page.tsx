@@ -6,9 +6,9 @@ import {
   BURNOUT_IS,
   CHECKED_ON,
   DISTRESS,
+  DOCTORS_CAVEAT,
   LINKED_TO,
   NARCISSISM,
-  PSYCHIATRISTS_2019,
   SMALL_STUDIES,
   SUPPORT,
   SURVEY_2026,
@@ -51,12 +51,14 @@ export default function HealthWorkers() {
             <HelpBox />
             <Box title="Si trabajás en salud">
               <p>{SUPPORT.text}</p>
-              <p>
-                Correo:{' '}
-                <a href={`mailto:${SUPPORT.mail}`} className="wrap-anywhere link">
-                  {SUPPORT.mail}
-                </a>
-              </p>
+              {SUPPORT.mails.map((mail) => (
+                <p key={mail}>
+                  Correo:{' '}
+                  <a href={`mailto:${mail}`} className="wrap-anywhere link">
+                    {mail}
+                  </a>
+                </p>
+              ))}
               <Sources sources={SUPPORT.sources} />
               <p>
                 Para enfermería, psicología y otros trabajos de la salud no encontramos un programa parecido. Si conocés uno,{' '}
@@ -81,23 +83,28 @@ export default function HealthWorkers() {
           <Findings items={[BURNOUT_IS]} />
           <Table
             caption="Personas con desgaste laboral en cada estudio"
-            columns={[
-              { label: 'Quiénes', text: true },
-              { label: 'Con desgaste' },
-              { label: 'Respondieron' },
-              { label: 'Estudio', text: true },
-            ]}
+            columns={[{ label: 'Quiénes', text: true }, { label: 'Con desgaste' }, { label: 'Respondieron' }]}
             rows={BURNOUT.map(({ group, when, share, answers, source }) => [
-              { show: `${group}, ${when}`, value: group },
+              {
+                show: (
+                  <Outside href={source.url}>
+                    {group}, {when}
+                  </Outside>
+                ),
+                value: group,
+              },
               { show: `${String(share).replace('.', ',')}%`, value: share },
               { show: thousands(answers), value: answers },
-              { show: <Outside href={source.url}>{source.name}</Outside>, value: source.name },
             ])}
           />
           <p className="mt-4 max-w-text">
-            No sirven para armar un ranking: preguntaron a grupos distintos, en años distintos y con pocas respuestas. En la encuesta más
-            grande contestó el 7,4% de los médicos colegiados, y sus autores avisan que la muestra no fue al azar.
+            Cada nombre lleva a su estudio. No sirven para armar un ranking: preguntaron a grupos distintos, en años distintos y con pocas
+            respuestas. En la encuesta más grande contestó el 7,4% de los médicos colegiados, y sus autores avisan que la muestra no fue al
+            azar.
           </p>
+          <div className="mt-4">
+            <Findings items={[DOCTORS_CAVEAT]} />
+          </div>
           <Small muted className="mt-3 max-w-text">
             Dejamos afuera dos estudios muy chicos, donde una persona cambia mucho el porcentaje.
           </Small>
@@ -117,8 +124,8 @@ export default function HealthWorkers() {
           </p>
           <Findings items={NARCISSISM} />
           <p className="mt-4 max-w-text">
-            Tener rasgos narcisistas no es tener un trastorno. El diagnóstico lo hace un profesional que evalúa a la persona, no quien la
-            trata en una consulta o en el trabajo.
+            Tener rasgos narcisistas no es tener un trastorno. El diagnóstico lo hace un profesional que evalúa a la persona. No se puede
+            saber por cómo alguien se porta en una consulta o en el trabajo.
           </p>
           <p className="mt-4 max-w-text">
             Si alguien te trató mal, no hace falta ponerle un diagnóstico para reclamar. Acá está{' '}
@@ -133,11 +140,6 @@ export default function HealthWorkers() {
               <>
                 Cómo cambió con los años. El Colegio Médico hizo una <Outside href={SURVEY_2026.url}>encuesta nacional en 2026</Outside> y
                 todavía no encontramos los resultados.
-              </>,
-              <>
-                Qué pasa con quienes atienden salud mental. Hay un{' '}
-                <Outside href={PSYCHIATRISTS_2019.url}>{PSYCHIATRISTS_2019.name}</Outside> que no pudimos abrir, y por eso no damos su
-                cifra.
               </>,
             ]}
           />
