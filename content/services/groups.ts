@@ -403,7 +403,7 @@ export const APOYO: Service[] = [
       },
       {
         name: 'Facultad de Psicología, Udelar (copia de Internet Archive)',
-        url: 'https://web.archive.org/web/20260516021901id_/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+        url: 'https://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
       },
     ],
   },

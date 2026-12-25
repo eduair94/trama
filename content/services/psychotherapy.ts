@@ -142,7 +142,7 @@ export const PSICOTERAPIA: Service[] = [
     sources: [
       {
         name: 'Facultad de Psicología, Udelar (copia de Internet Archive)',
-        url: 'https://web.archive.org/web/20260516021901id_/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+        url: 'https://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
       },
       {
         name: 'Intendencia de Montevideo: Espacio Contás',
@@ -242,11 +242,11 @@ export const PSICOTERAPIA: Service[] = [
     sources: [
       {
         name: 'Facultad de Psicología, Servicios a la comunidad (copia de archivo)',
-        url: 'http://web.archive.org/web/20260918223331/https://www.psico.edu.uy/servicios-a-la-comunidad',
+        url: 'https://web.archive.org/web/20260918223331/https://www.psico.edu.uy/servicios-a-la-comunidad',
       },
       {
         name: 'Facultad de Psicología, sedes (copia de archivo)',
-        url: 'http://web.archive.org/web/20260717055728/https://www.psico.edu.uy/institucional/anexo',
+        url: 'https://web.archive.org/web/20260717055728/https://www.psico.edu.uy/institucional/anexo',
       },
     ],
   },
@@ -285,11 +285,11 @@ export const PSICOTERAPIA: Service[] = [
     sources: [
       {
         name: 'Facultad de Psicología, Servicios a la comunidad (copia de archivo)',
-        url: 'http://web.archive.org/web/20260918223331/https://www.psico.edu.uy/servicios-a-la-comunidad',
+        url: 'https://web.archive.org/web/20260918223331/https://www.psico.edu.uy/servicios-a-la-comunidad',
       },
       {
         name: 'Facultad de Psicología, Atención psicológica (copia de archivo)',
-        url: 'http://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+        url: 'https://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
       },
     ],
   },
@@ -647,7 +647,7 @@ export const PSICOTERAPIA: Service[] = [
       },
       {
         name: 'Red de Psicólogos, Quiénes somos',
-        url: 'https://redpsicologos.org/quienes-somos/',
+        url: 'https://redpsicologos.org/quienes_somos/',
       },
     ],
   },

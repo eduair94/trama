@@ -44,7 +44,7 @@ export const PUBLICO: Service[] = [
     sources: [
       {
         name: 'Facultad de Psicología, Udelar (copia de Internet Archive)',
-        url: 'https://web.archive.org/web/20260516021901id_/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+        url: 'https://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
       },
     ],
   },
@@ -84,7 +84,7 @@ export const PUBLICO: Service[] = [
     sources: [
       {
         name: 'Facultad de Psicología, Udelar (copia de Internet Archive)',
-        url: 'https://web.archive.org/web/20260516021901id_/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+        url: 'https://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
       },
     ],
   },
@@ -1463,7 +1463,7 @@ export const PUBLICO: Service[] = [
     sources: [
       {
         name: 'Hospital de Clínicas: cómo agendarse',
-        url: 'https://hc.edu.uy/index.php/como-atenderse-agendarse.html',
+        url: 'https://www.hc.edu.uy/categoria/Como-agendarse-atenderse-44',
       },
       {
         name: 'Hospital de Clínicas: información para pacientes',
@@ -1471,7 +1471,7 @@ export const PUBLICO: Service[] = [
       },
       {
         name: 'Hospital de Clínicas: servicios clínicos',
-        url: 'https://hc.edu.uy/index.php/servicios-clinicos.html',
+        url: 'https://www.hc.edu.uy/categoria/Servicios-Clinicos-30',
       },
     ],
   },
@@ -1510,7 +1510,7 @@ export const PUBLICO: Service[] = [
     sources: [
       {
         name: 'Facultad de Psicología, Udelar (copia de Internet Archive)',
-        url: 'https://web.archive.org/web/20260516021901id_/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+        url: 'https://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
       },
     ],
   },
@@ -1827,7 +1827,7 @@ export const PUBLICO: Service[] = [
     sources: [
       {
         name: 'Facultad de Psicología, Udelar (copia de Internet Archive)',
-        url: 'https://web.archive.org/web/20260516021901id_/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+        url: 'https://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
       },
     ],
   },
