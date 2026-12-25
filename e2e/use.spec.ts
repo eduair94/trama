@@ -132,6 +132,26 @@ test('review needs its password and headers protect every page', async ({ page, 
   expect((await request.get('/revision')).headers()['cache-control']).toContain('no-store');
 });
 
+test('a wrong address leads to the help line without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  for (const list of [
+    '/noticias',
+    '/seguimiento',
+    '/psiquiatras',
+    '/servicios',
+    '/adicciones',
+    '/trastornos',
+    '/beneficios',
+    '/boletin',
+    '/investigacion/temas',
+  ]) {
+    expect.soft((await page.goto(`${list}/no-existe`))!.status(), list).toBe(404);
+    await expect.soft(page.getByRole('heading', { level: 1 }), list).toHaveText('No encontramos esa página');
+    await expect.soft(page.getByRole('link', { name: 'Pedir ayuda' }).first(), list).toBeVisible();
+  }
+  await page.close();
+});
+
 test('an address or a form written by hand is no error of the server', async ({ request }) => {
   for (const path of [
     '/boletin?estado=constructor',
