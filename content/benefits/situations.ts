@@ -2,7 +2,7 @@
 export const CHECKED_ON = '2026-12-24';
 
 /** What a person knows about themselves, and the benefits to look at first. */
-export const SITUATIONS: { when: string; see: string[] }[] = [
+export const SITUATIONS: { when: string; see: string[]; more?: { href: string; label: string } }[] = [
   {
     when: 'Trabajás y hoy no podés ir',
     see: ['subsidio-por-enfermedad', 'licencia-medica-de-funcionarios-publicos', 'salud-mental-y-enfermedad-profesional'],
@@ -37,6 +37,7 @@ export const SITUATIONS: { when: string; see: string[] }[] = [
   {
     when: 'Te cuesta pagar el boleto',
     see: ['montevideo-tarjeta-gestion-social', 'pase-libre-nacional-discapacidad', 'otros-departamentos-pase-libre'],
+    more: { href: '/beneficios?tema=transporte', label: 'Todos los boletos y pases, también por departamento' },
   },
   {
     when: 'Te tratás en otra ciudad',
@@ -66,6 +67,7 @@ export const SITUATIONS: { when: string; see: string[] }[] = [
   {
     when: 'El juego se te fue de las manos',
     see: ['autoexclusion-de-casinos'],
+    more: { href: '/adicciones/juego-y-apuestas', label: 'Tratamiento gratis, grupos y cómo frenar las apuestas en línea' },
   },
   {
     when: 'Te negaron algo o te discriminaron',

@@ -228,7 +228,7 @@ export const INFORMACION: Service[] = [
     ],
     mail: 'denuncias@inddhh.gub.uy',
     site: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/',
-    hours: 'En persona, de 10 a 17.',
+    hours: 'En persona, de lunes a viernes de 10 a 16.',
     unknowns: ['Cuánto demora una denuncia'],
     checkedOn: '2026-12-24',
     sources: [

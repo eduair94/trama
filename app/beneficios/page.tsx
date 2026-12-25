@@ -96,7 +96,7 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
             </Box>
             <Section id="situacion" title="Según tu situación">
               <ul>
-                {SITUATIONS.map(({ when, see }) => (
+                {SITUATIONS.map(({ when, see, more }) => (
                   <Row key={when} compact>
                     <h3 className="text-h3">{when}</h3>
                     <ul>
@@ -110,6 +110,13 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
                           </li>
                         );
                       })}
+                      {more && (
+                        <li>
+                          <Inside href={more.href} alone strong>
+                            {more.label}
+                          </Inside>
+                        </li>
+                      )}
                     </ul>
                   </Row>
                 ))}

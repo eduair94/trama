@@ -100,7 +100,7 @@ export const TRANSPORT: Benefit[] = [
     mail: 'tgs.upd@imm.gub.uy',
     link: 'https://tramites.montevideo.gub.uy/tramites-y-tributos/solicitud/tarjeta-de-gestion-social-tgs',
     unknowns: ['Si el acuerdo sigue igual hoy: está en un reglamento tramitado en 2024.'],
-    caveat: 'El espacio está en el directorio con el nombre «espacio-contas». Confirmá con el equipo antes de contar con los boletos.',
+    caveat: 'El espacio está en el directorio de servicios como Espacio Contás. Confirmá con el equipo antes de contar con los boletos.',
     checkedOn: '2026-12-24',
     sources: [
       {

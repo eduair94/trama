@@ -2262,7 +2262,7 @@ export const PUBLICO: Service[] = [
     ],
     site: 'https://www.gub.uy/ministerio-desarrollo-social/ucc',
     unknowns: ['Qué condiciones hay que cumplir para el acompañamiento familiar', 'Dónde y cuándo se hacen los grupos En Ronda'],
-    caveat: 'El asistente responde de forma automática. En una emergencia llamá al 911 o al 105.',
+    caveat: 'El asistente responde de forma automática. En una emergencia llamá al 911.',
     checkedOn: '2026-12-24',
     sources: [
       {

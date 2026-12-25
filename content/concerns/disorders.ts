@@ -226,8 +226,8 @@ export const DISORDERS: Concern[] = [
     helps: [
       'La OMS dice que hay tratamientos eficaces para la depresión leve, moderada y grave.',
       'El primer tratamiento es la terapia psicológica. Puede ser cognitivo conductual, interpersonal, de activación o de resolución de problemas.',
-      'En la depresión moderada o grave se puede combinar con antidepresivos. En la leve no hacen falta, según la OMS.',
-      'En niñas y niños no se deben usar antidepresivos para la depresión, y en adolescentes solo con mucha cautela.',
+      'Si ya tomás un antidepresivo, o lo toma tu hijo, no lo dejes ni cambies la dosis por tu cuenta: hablalo antes con quien lo indicó.',
+      'En la depresión moderada o grave se puede combinar la terapia con antidepresivos. Como guía general para los equipos de salud, la OMS dice que en la leve no hacen falta, que en la infancia no se usan para la depresión y que en la adolescencia piden mucha cautela. Cada caso lo decide el médico.',
       'Ayudan también moverse, comer y dormir con horarios, ver gente cercana y tomar menos alcohol.',
     ],
     near: [
@@ -1132,7 +1132,7 @@ export const DISORDERS: Concern[] = [
       'Casi no come o se niega a comer.',
       'Está muy débil o mareada, se confunde o no puede pensar con claridad.',
       'Adelgazó mucho en poco tiempo.',
-      'Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911 o 105.',
+      'Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911.',
     ],
     signs: [
       'La comida, el peso o la forma del cuerpo ocupan casi todo el pensamiento.',
@@ -1246,7 +1246,7 @@ export const DISORDERS: Concern[] = [
       'Si sabés o sospechás que hay maltrato, abuso o descuido, llamá a la Línea Azul del INAU: 0800 5050 o *5050. Es gratis y podés no dar tu nombre.',
     ],
     urgent: [
-      'Habla de morir o se hace daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911 o 105.',
+      'Habla de morir o se hace daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911.',
       'Oye cosas que otras personas no oyen, o cree que alguien le controla la mente.',
       'Está en peligro en este momento: 911.',
     ],
@@ -1388,7 +1388,7 @@ export const DISORDERS: Concern[] = [
       'Preguntá en el BPS por la Ayuda Extraordinaria: ayuda a pagar el instituto o el transporte de niños y adolescentes con discapacidad o alteraciones en el desarrollo. El diagnóstico solo no alcanza: lo comprueba el equipo técnico del BPS y hay condiciones según quién tiene al niño a cargo.',
       'Si la escuela o el liceo lo rechaza, pedí la respuesta por escrito. La Institución Nacional de Derechos Humanos recibe consultas y denuncias en el 1948, opción 2.',
     ],
-    urgent: ['Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911 o 105.'],
+    urgent: ['Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911.'],
     signs: [
       'En la infancia: empieza a hablar más tarde, o responde poco cuando lo llaman por su nombre.',
       'Señala o muestra pocas cosas a los demás, o le cuesta entrar en juegos con otros niños.',
@@ -1540,7 +1540,7 @@ export const DISORDERS: Concern[] = [
       'Preguntá en el BPS por la Ayuda Extraordinaria: ayuda a pagar el instituto o el transporte de niños y adolescentes con discapacidad o alteraciones en el desarrollo. El diagnóstico solo no alcanza: lo comprueba el equipo técnico del BPS y hay condiciones según quién tiene al niño a cargo.',
       'Si la escuela o el liceo pone trabas, pedí la respuesta por escrito y escribí al Programa Educación Inclusiva del MEC: educacion.inclusiva@mec.gub.uy.',
     ],
-    urgent: ['Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911 o 105.'],
+    urgent: ['Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911.'],
     signs: [
       'Le cuesta mantener la atención, incluso en juegos o en tareas que le importan.',
       'Empieza tareas y no las termina, o le cuesta seguir instrucciones.',
@@ -1663,7 +1663,7 @@ export const DISORDERS: Concern[] = [
       'Preguntá en el BPS por la Ayuda Extraordinaria: ayuda a pagar el instituto o el transporte de niños y adolescentes con discapacidad o alteraciones en el desarrollo. El diagnóstico solo no alcanza: lo comprueba el equipo técnico del BPS y hay condiciones según quién tiene al niño a cargo.',
       'Si la escuela o el liceo pone trabas, escribí al Programa Educación Inclusiva del MEC: educacion.inclusiva@mec.gub.uy.',
     ],
-    urgent: ['Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911 o 105.'],
+    urgent: ['Habla de morir o de hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911.'],
     signs: [
       'Lee por debajo de lo esperado para su edad, o lee lento y con dudas.',
       'Escribe con muchas faltas o de forma desordenada.',
@@ -1779,9 +1779,9 @@ export const DISORDERS: Concern[] = [
       'Si necesitás hablar hoy, llamá al 0800 1920, las 24 horas.',
     ],
     urgent: [
-      'Ve u oye cosas que no están, cree cosas que no son ciertas o está muy confundida, sobre todo en las primeras semanas. Es una emergencia: emergencia médica o 105.',
+      'Ve u oye cosas que no están, cree cosas que no son ciertas o está muy confundida, sobre todo en las primeras semanas. Es una emergencia: llamá al 911 o a la emergencia de tu prestador.',
       'Está muy acelerada, casi no duerme y no parece ella.',
-      'Piensa en hacerse daño o en hacerle daño al bebé: 0800 0767, 911 o 105. No la dejes sola.',
+      'Piensa en hacerse daño o en hacerle daño al bebé: 0800 0767 o 911. No la dejes sola.',
     ],
     signs: [
       'Tristeza, ansiedad o vacío la mayor parte del día, durante dos semanas o más.',
@@ -1898,7 +1898,7 @@ export const DISORDERS: Concern[] = [
       'Si murió un hijo, Grupo Renacer se reúne en varios departamentos. Si fue en el embarazo o poco después de nacer, Era en Abril Uruguay.',
       'Pedí en la administración de tu mutualista o de ASSE una entrevista con el Comité de Recepción de salud mental. Podés pedirla vos, sin pase. Te tienen que recibir en 15 días y, si te indican una atención, empezarla en otros 15.',
     ],
-    urgent: ['Pensás en morir o en hacerte daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911 o 105.'],
+    urgent: ['Pensás en morir o en hacerte daño: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911.'],
     signs: [
       'Pasan los meses y el dolor sigue igual de fuerte.',
       'No podés volver a tus actividades de todos los días.',
@@ -2018,8 +2018,8 @@ export const DISORDERS: Concern[] = [
       'Si hay maltrato o abandono, llamá al 2400 0302, internos 7551 y 7552. Si necesitás hablar hoy, al 0800 1920, las 24 horas.',
     ],
     urgent: [
-      'Habla de morir o de que sería mejor no estar: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911 o 105.',
-      'Se confunde de golpe, en horas o en pocos días: llamá a su emergencia médica o al 105.',
+      'Habla de morir o de que sería mejor no estar: 0800 0767 o *0767 desde el celular, las 24 horas. Si hay peligro ahora, 911.',
+      'Se confunde de golpe, en horas o en pocos días: llamá al 911 o a la emergencia de su prestador.',
     ],
     signs: [
       'Se aleja de la gente y de lo que le gustaba.',
@@ -2159,8 +2159,8 @@ export const DISORDERS: Concern[] = [
     ],
     urgent: [
       'Se perdió y no la encontrás: 911.',
-      'La confusión empezó de golpe, en horas o en pocos días: llamá a tu emergencia médica o al 105.',
-      'Hay riesgo de que se lastime o lastime a alguien: 911 o 105.',
+      'La confusión empezó de golpe, en horas o en pocos días: llamá al 911 o a la emergencia de su prestador.',
+      'Hay riesgo de que se lastime o lastime a alguien: 911.',
     ],
     signs: [
       'Se olvida de cosas o hechos recientes.',
@@ -2298,7 +2298,7 @@ export const DISORDERS: Concern[] = [
       'Si la persona no puede con las necesidades básicas del día, escribí al Sistema de Cuidados por un asistente personal: sistemadecuidados@mides.gub.uy. Es para dependencia severa y el diagnóstico solo no alcanza.',
     ],
     urgent: [
-      'La persona que cuidás está en crisis y hay riesgo para ella o para otros: 911 o 105.',
+      'La persona que cuidás está en crisis y hay riesgo para ella o para otros: 911.',
       'Sos vos quien piensa en morir o en hacerse daño: 0800 0767 o *0767 desde el celular, las 24 horas.',
     ],
     signs: [

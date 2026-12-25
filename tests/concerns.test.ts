@@ -91,6 +91,8 @@ describe('benefits', () => {
   });
   test('every situation leads to benefits that exist', () => {
     for (const { see } of SITUATIONS) for (const slug of see) expect(benefitBySlug(slug), slug).toBeDefined();
+    const pages = [...CONCERNS.map(pathOf), ...areaKeys.map((tema) => addressOf({ tema }))];
+    for (const { more } of SITUATIONS) if (more) expect(pages).toContain(more.href);
     for (const { benefits = [] } of PARTS) for (const slug of benefits) expect(benefitBySlug(slug), slug).toBeDefined();
   });
   test('the guide to start with the psychiatrist follows the same rules', () => {

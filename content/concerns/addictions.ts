@@ -629,7 +629,7 @@ export const ADDICTIONS: Concern[] = [
     notice:
       'Si tomás mucho y todos los días, no dejes de golpe por tu cuenta. La abstinencia puede ser muy grave y dejar tiene que ser con control médico.',
     start: [
-      'Llamá al *1020 desde un celular, o al 2309 1020 desde un teléfono fijo. Es gratis, atiende las 24 horas y también orienta a la familia.',
+      'Llamá al *1020 desde un celular, que es gratis, o al 2309 1020 desde un teléfono fijo. Atiende las 24 horas y también orienta a la familia.',
       'Hablá con tu médico antes de dejar de golpe, sobre todo si tomás todos los días.',
       'Pedí en la administración de tu prestador, sea ASSE o una mutualista, una entrevista con el comité de recepción en salud mental. No necesitás que te derive un médico. El plazo para recibirte es de 15 días, o de 7 si es por consumo problemático de drogas.',
       'Si tenés 15 años o más y tomar te trae problemas, la unidad de alcohol del Hospital de Clínicas (UNITRA) atiende en forma ambulatoria.',
@@ -856,7 +856,7 @@ export const ADDICTIONS: Concern[] = [
     notice:
       'Quien tuvo una psicosis o tiene predisposición corre más riesgo: el cannabis puede desencadenarla o empeorarla. Tampoco se recomienda en menores, en el embarazo ni al manejar.',
     start: [
-      'Llamá al *1020 desde un celular, o al 2309 1020 desde un teléfono fijo. Es gratis, atiende las 24 horas y también orienta a la familia.',
+      'Llamá al *1020 desde un celular, que es gratis, o al 2309 1020 desde un teléfono fijo. Atiende las 24 horas y también orienta a la familia.',
       'También podés ir a un centro Ciudadela sin pedir hora. Hay en todo el país, son gratuitos y te orientan sobre dónde tratarte.',
       'Pedí en la administración de tu prestador, sea ASSE o una mutualista, una entrevista con el comité de recepción en salud mental. No necesitás que te derive un médico. El plazo para recibirte es de 15 días, o de 7 si es por consumo problemático de drogas.',
       'Si es un adolescente de 10 a 17 años, INAU tiene una policlínica de adicciones. De 12 a 30 años y con ASSE, está Portal Amarillo.',
@@ -963,7 +963,7 @@ export const ADDICTIONS: Concern[] = [
     title: 'Cocaína y pasta base: ayuda y centros en Uruguay',
     summary: 'Generan una dependencia fuerte. En Uruguay hay atención gratuita, centros residenciales y grupos, también para la familia.',
     start: [
-      'Llamá al *1020 desde un celular, o al 2309 1020 desde un teléfono fijo. Es gratis, atiende las 24 horas y también orienta a la familia.',
+      'Llamá al *1020 desde un celular, que es gratis, o al 2309 1020 desde un teléfono fijo. Atiende las 24 horas y también orienta a la familia.',
       'También podés ir a un centro Ciudadela sin pedir hora. Hay en todo el país, son gratuitos y te orientan sobre dónde tratarte.',
       'Pedí en la administración de tu prestador, sea ASSE o una mutualista, una entrevista con el comité de recepción en salud mental. No necesitás que te derive un médico. El plazo para recibirte es de 15 días, o de 7 si es por consumo problemático de drogas.',
       'Pedí en esa entrevista la psicoterapia que cubre el plan de salud para cocaína y pasta base.',
@@ -1081,7 +1081,7 @@ export const ADDICTIONS: Concern[] = [
       'Pedí hora con el médico que te los receta, o con tu médico de cabecera. Decile hace cuánto los tomás, cuánto y si tomás alcohol.',
       'Mientras tanto, seguí la indicación que tenés y no la cambies por tu cuenta.',
       'Pedí en la administración de tu prestador, sea ASSE o una mutualista, una entrevista con el comité de recepción en salud mental. No necesitás que te derive un médico. El plazo para recibirte es de 15 días, o de 7 si es por consumo problemático de drogas.',
-      'Llamá al *1020 desde un celular, o al 2309 1020 desde un teléfono fijo. Es gratis, atiende las 24 horas y también orienta a la familia.',
+      'Llamá al *1020 desde un celular, que es gratis, o al 2309 1020 desde un teléfono fijo. Atiende las 24 horas y también orienta a la familia.',
     ],
     urgent: [
       'Después de dejar o bajar la dosis: convulsiones, temblores fuertes, ver u oír cosas que no están o ideas de hacerse daño.',
@@ -1175,7 +1175,7 @@ export const ADDICTIONS: Concern[] = [
     summary: 'En las drogas sintéticas no se sabe qué hay en cada una. Los opioides, también los recetados, pueden frenar la respiración.',
     notice: 'Si alguien no responde o respira con dificultad, es una emergencia. Pedí ayuda sin demora y contá qué consumió.',
     start: [
-      'Llamá al *1020 desde un celular, o al 2309 1020 desde un teléfono fijo. Es gratis, atiende las 24 horas y también orienta a la familia.',
+      'Llamá al *1020 desde un celular, que es gratis, o al 2309 1020 desde un teléfono fijo. Atiende las 24 horas y también orienta a la familia.',
       'También podés ir a un centro Ciudadela sin pedir hora. Hay en todo el país, son gratuitos y te orientan sobre dónde tratarte.',
       'Pedí en la administración de tu prestador, sea ASSE o una mutualista, una entrevista con el comité de recepción en salud mental. No necesitás que te derive un médico. El plazo para recibirte es de 15 días, o de 7 si es por consumo problemático de drogas.',
       'Narcóticos Anónimos recibe a quien quiere dejar cualquier droga: 2901 3282.',
@@ -1279,7 +1279,7 @@ export const ADDICTIONS: Concern[] = [
     title: 'Tengo un familiar con una adicción: qué hacer',
     summary: 'Podés pedir ayuda para vos aunque la otra persona todavía no quiera tratarse.',
     start: [
-      'Llamá al *1020 desde un celular, o al 2309 1020 desde un teléfono fijo. Es gratis, atiende las 24 horas y también orienta a la familia.',
+      'Llamá al *1020 desde un celular, que es gratis, o al 2309 1020 desde un teléfono fijo. Atiende las 24 horas y también orienta a la familia.',
       'Pedí en tu prestador los grupos para familiares de personas con consumo de cocaína o pasta base. Son gratuitos, hasta 16 encuentros por año, y podés ir sin que te deriven.',
       'Si es por alcohol, Al-Anon: 2915 6360. Si es por drogas, Nar-Anon: 098 554 588. Si es por juego, Jug-Anon: 2575 5396.',
       'Si es por juego, el 0800 8631 también orienta a familiares. Es gratis.',

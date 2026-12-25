@@ -129,8 +129,8 @@ export default function Method() {
       <p>
         Las páginas de <Inside href="/adicciones">Adicciones</Inside>, <Inside href="/trastornos">Trastornos</Inside> y{' '}
         <Inside href="/beneficios">Beneficios</Inside> se hacen igual: las prepara la inteligencia artificial leyendo organismos, leyes,
-        guías clínicas y la página de cada grupo, y un programa controla que lo que cita esté escrito ahí. No las revisó un profesional de
-        la salud. Orientan para pedir ayuda: no diagnostican ni recomiendan un tratamiento.
+        guías clínicas y la página de cada grupo, y, al prepararlas, un programa buscó ahí las frases en que se apoyan. No las revisó un
+        profesional de la salud. Orientan para pedir ayuda: no diagnostican ni recomiendan un tratamiento.
       </p>
       <p>
         Los montos y los requisitos cambian. Cada página dice qué día se leyó, qué no encontramos y de dónde sale. Antes de hacer un

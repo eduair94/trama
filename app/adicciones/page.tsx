@@ -1,5 +1,5 @@
 import { ConcernShelves, MoreHelp, NotDiagnosis } from '@/components/concern';
-import { HelpBox } from '@/components/blocks';
+import { Emergency, HelpBox } from '@/components/blocks';
 import { Box, Columns, Heading, Inside, Phone, Small } from '@/components/ui';
 import { staticMetadata } from '@/lib/metadata';
 import { addressOf } from '@/lib/services';
@@ -39,6 +39,7 @@ export default function Addictions() {
             </Inside>
           </Small>
         </Box>
+        <Emergency className="mb-9" />
         <ConcernShelves section="adicciones" />
         <p className="mt-6">
           Si lo que cuesta es la comida o los atracones, mirá{' '}
