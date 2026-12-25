@@ -130,15 +130,17 @@ export const Bullets = ({ items }: { items: ReactNode[] }) => (
 export const Details = ({
   id,
   summary,
+  open,
   className,
   children,
 }: {
   id?: string;
   summary: ReactNode;
+  open?: boolean;
   className?: string;
   children: ReactNode;
 }) => (
-  <details id={id} className={cx('border-t border-hair py-2', className)}>
+  <details id={id} open={open} className={cx('border-t border-hair py-2', className)}>
     <summary className="min-h-11 py-2 font-sans font-bold">{summary}</summary>
     {children}
   </details>
@@ -201,7 +203,7 @@ export const Choices = ({ label, options }: { label: string; options: { href: st
   <nav aria-label={label}>
     <ul className="flex flex-wrap gap-2">
       {options.map((option) => (
-        <li key={option.href}>
+        <li key={option.href} className="max-w-full wrap-anywhere">
           <Link
             href={option.href}
             scroll={false}
@@ -289,7 +291,7 @@ const MARKS: Record<Status, ReactNode> = {
 export const StatusMark = ({ status }: { status: Status }) => (
   <span
     className={cx(
-      'inline-flex items-center gap-2 font-sans text-small font-bold',
+      'inline-flex flex-wrap items-center gap-x-2 font-sans text-small font-bold',
       (status === 'late' || status === 'soon') && 'text-alert',
     )}
   >

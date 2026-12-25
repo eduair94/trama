@@ -5,15 +5,18 @@ import { cx, Day, Outside, Sources, StatusMark, whenOf } from './ui';
 const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string; children: ReactNode; highlight?: boolean }) => (
   <li
     className={cx(
-      'grid grid-cols-[5.25rem_1.25rem_minmax(0,1fr)] gap-2.5 md:grid-cols-[8rem_1.25rem_minmax(0,1fr)] md:gap-3.5',
+      // With very big letters the day goes above its text instead of beside it.
+      'grid grid-cols-[5.25rem_1.25rem_minmax(0,1fr)] gap-2.5 md:grid-cols-[8rem_1.25rem_minmax(0,1fr)] md:gap-3.5 @max-[14rem]:grid-cols-[1.25rem_minmax(0,1fr)]',
       highlight && 'mb-5 bg-wash py-2',
     )}
   >
-    <div className="pt-0.5 text-right font-sans text-small font-bold md:text-body">{when}</div>
+    <div className="pt-0.5 text-right font-sans text-small font-bold md:text-body @max-[14rem]:col-start-2 @max-[14rem]:text-left">
+      {when}
+    </div>
     <div
       aria-hidden="true"
       className={cx(
-        'relative before:absolute before:top-0 before:left-2 before:w-1 before:bg-line',
+        'relative before:absolute before:top-0 before:left-2 before:w-1 before:bg-line @max-[14rem]:col-start-1 @max-[14rem]:row-span-2 @max-[14rem]:row-start-1',
         highlight ? 'before:-bottom-7' : 'before:bottom-0',
       )}
     >
@@ -49,7 +52,7 @@ const Entry = ({ milestone, day }: { milestone: Milestone; day: string }) => {
 export function Timeline({ process, day }: { process: Process; day: string }) {
   const { past, next, undated } = timeline(process, day);
   return (
-    <ol className="mt-5">
+    <ol className="@container mt-5">
       {past.map((milestone) => (
         <Entry key={milestone.title} milestone={milestone} day={day} />
       ))}

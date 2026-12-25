@@ -69,6 +69,7 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
               <h3 className="font-sans font-bold">Mutualistas</h3>
               <Table
                 caption="Lo máximo que pueden cobrar por una consulta con especialista en el consultorio, sin IVA ni timbres"
+                sortable="topes"
                 columns={[{ label: 'Institución', text: true }, { label: 'Tope' }]}
                 rows={PRICED.map((place) => [place.name, { show: `$ ${decimal(place.ceiling!)}`, value: place.ceiling! }])}
               />

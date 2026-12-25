@@ -3,30 +3,59 @@ import { NAV, SITE } from '@/lib/site';
 import type { Edition } from '@/lib/newsletter';
 import { mailReady } from '@/lib/settings';
 import { Mark } from './symbols';
+import { Menu } from './menu';
 import { NavLinks } from './nav-links';
 import { Field, input, Radios, Trap } from './forms';
 import { PostForm } from './post-form';
 import { Button, Inside, Outside, Page, Small } from './ui';
 
+/** Pages with something to read that do not fit in the row of the header. */
+const MORE = [
+  { href: '/guia', label: 'Derechos y trámites' },
+  { href: '/tratamientos', label: 'Tratamientos' },
+  { href: '/profesionales', label: 'Profesionales' },
+  { href: '/boletin', label: 'Boletín' },
+];
+const CURRENT = 'bg-blue text-cream hover:bg-blue';
+
+const HelpLink = () => (
+  <Link
+    href="/ayuda"
+    className="flex min-h-14 items-center border-l-3 border-line bg-yellow px-3.5 font-sans font-bold text-night hover:underline sm:px-5 lg:order-last"
+  >
+    Pedir ayuda
+  </Link>
+);
+
+/** It stays in sight while the page moves, so that help is always one tap away. When it does not, see `pinned`. */
 export const Header = () => (
-  <header data-chrome className="border-b-3 border-line">
-    <div className="mx-auto flex max-w-page flex-wrap items-stretch md:flex-nowrap md:gap-5 md:pl-5">
-      <Link href="/" className="flex flex-1 items-center gap-2.5 px-5 py-2.5 font-sans text-h2 font-bold md:flex-none md:px-0">
+  <header data-chrome className="top-0 z-20 border-b-3 border-line bg-paper pinned:sticky">
+    <div className="mx-auto flex max-w-page flex-wrap items-stretch lg:flex-nowrap lg:gap-5 lg:pl-5">
+      <Menu first={<HelpLink />}>
+        <nav aria-label="Secciones">
+          <ul className="p-3">
+            <NavLinks
+              links={[...NAV, ...MORE]}
+              className="flex min-h-12 w-full items-center px-3 font-sans hover:bg-wash"
+              currentClassName={`${CURRENT} font-bold`}
+            />
+          </ul>
+        </nav>
+      </Menu>
+      <Link
+        href="/"
+        className="flex flex-1 items-center gap-2 px-2 py-2.5 font-sans text-h2 font-bold sm:gap-2.5 sm:px-5 lg:flex-none lg:px-0"
+      >
         <Mark className="size-8.5" />
         Trama
       </Link>
-      <Link
-        href="/ayuda"
-        className="flex min-h-14 items-center border-line bg-yellow px-5 font-sans font-bold text-night hover:underline max-md:border-l-3 md:order-last md:border-l-3"
-      >
-        Pedir ayuda
-      </Link>
-      <nav aria-label="Secciones" className="basis-full border-t border-hair md:grow md:basis-auto md:border-0">
-        <ul className="flex flex-wrap justify-between px-2.5 md:h-full md:justify-start md:px-0">
+      <HelpLink />
+      <nav aria-label="Secciones" className="basis-full border-t border-hair lg:grow lg:basis-auto lg:border-0 folded:hidden">
+        <ul className="flex h-full flex-wrap px-2.5 lg:px-0">
           <NavLinks
             links={NAV}
-            className="flex min-h-11 items-center px-1.5 font-sans text-small hover:bg-wash md:px-2.5 md:text-body"
-            currentClassName="bg-blue text-cream hover:bg-blue"
+            className="flex min-h-11 items-center px-1.5 font-sans text-small hover:bg-wash lg:px-2.5 lg:text-body"
+            currentClassName={CURRENT}
           />
         </ul>
       </nav>
@@ -35,10 +64,7 @@ export const Header = () => (
 );
 
 const FOOTER = [
-  { href: '/guia', label: 'Derechos y trámites' },
-  { href: '/tratamientos', label: 'Tratamientos' },
-  { href: '/profesionales', label: 'Profesionales' },
-  { href: '/boletin', label: 'Boletín' },
+  ...MORE,
   { href: '/como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/correcciones', label: 'Correcciones' },
   { href: '/contacto', label: 'Contacto' },
@@ -62,7 +88,7 @@ export const Footer = () => (
         </p>
       </div>
       <nav aria-label="Sobre el sitio">
-        <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-1">
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-x-6 md:grid-cols-1">
           {FOOTER.map((link) => (
             <li key={link.href}>
               <Inside href={link.href} alone>
