@@ -16,8 +16,8 @@ interface Toggle {
 
 /**
  * How a list is narrowed: some words, questions with as many answers as the reader wants and, under them, what is chosen,
- * to take it off one by one. It is one form that asks for the page with everything together, so it works without
- * JavaScript, and the address can be sent to somebody else.
+ * to take it off one by one. It is one form that asks for the page with everything together, so the address can be sent
+ * to somebody else.
  */
 export function Filters<Wanted extends object>({
   action,

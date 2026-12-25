@@ -211,7 +211,7 @@ export const Subscribe = ({ error, edition = 'general' }: { error?: string; edit
             <Field label="Tu correo" error={error}>
               {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
             </Field>
-            <Radios legend="Edición" name="edicion" options={SUBSCRIBE_TO} checked={edition} inline onBlue />
+            <Radios legend="Edición" name="edicion" options={SUBSCRIBE_TO} checked={edition} inline />
             <Trap />
             <div>
               <Button onField>Suscribirme</Button>

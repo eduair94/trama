@@ -45,7 +45,8 @@ What each piece is for and why it looks like that: [DESIGN.md](DESIGN.md).
 - The header stays on top. What sticks below it uses `--spacing-header` (`top-header`), never `top-0`.
 - No `loading.tsx`: without JavaScript a reader would never see the page. `components/navigating.tsx` says that a page is on its way.
 - A list is narrowed with `Filters`: every question takes several answers, and `lib/filters.ts` reads and writes them in the address.
-- Pages work without JavaScript: filters are a plain GET form, the other forms are plain POST followed by a 303. A client component needs a reason.
+- Only current browsers count (owner, 2026-12-25): use what they have, without code for old ones. What opens over the page is [Base UI](https://base-ui.com) (`Menu`, `Sheet`); what comes, goes and changes place is Motion, inside `Moving`. Do not write by hand what they already do, nor add a second library for it.
+- The menu, the filters and the order of a table need JavaScript. What a person in trouble needs does not: text, phones, links and what folds are in the page as it arrives, and the forms are plain POST followed by a 303. A client component needs a reason.
 - With JavaScript nothing loads the site again: links are `Inside`, a search is `Filters`, a form that is sent is `PostForm` with an endpoint that answers through `answerForm`. The exceptions are on purpose: the answer to being measured and the review panel. Leaving a measured page for one that is not does not load it again either: `components/measurement.tsx` stops the tools and locks the document with a policy the browser enforces.
 - Accessibility floor: WCAG 2.2 AA in light and dark at 1440, 390 and 320 px. `npm run e2e` fails on one violation.
 

@@ -174,7 +174,7 @@ export const Bullets = ({ items }: { items: ReactNode[] }) => (
 
 /**
  * A line that opens. The only one in the site: whatever folds uses it, so that all of them look, move and leave the same
- * space. It works without JavaScript.
+ * space.
  */
 export const Details = ({
   id,
@@ -241,7 +241,7 @@ const BUTTONS = {
   cream: 'border-transparent bg-cream text-night',
 } as const;
 
-const Tick = () => (
+export const Tick = () => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
     <path d="m2 8.5 4 4 8-9" />
   </svg>

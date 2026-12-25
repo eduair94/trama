@@ -1,21 +1,24 @@
 'use client';
 
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useSearchParams } from 'next/navigation';
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent, type Ref } from 'react';
 import { addressOf, PAGE_SIZE, type Filters, type Listing, type PersonCard } from '@/lib/directory';
 import { given, listOf, several, without, type Question } from '@/lib/filters';
 import { plural } from '@/lib/text';
 import { Chosen } from './chosen';
 import { cx } from './cx';
 import { Field } from './forms';
+import { Moving } from './moving';
 import { Picker } from './picker';
 import { input } from './search-input';
-import { Button, Entry, Notice, Small, TitleLink } from './ui';
+import { Button, Notice, Small, TitleLink } from './ui';
 
 /*
- * The search and the cards of the directory. It works without JavaScript: a GET form and a link to more cards. With it,
- * the address changes in place and only the cards that are missing are asked for (`/api/psiquiatras`). The address is
- * the only truth: the back button, a link of the header or a filter all end up in `show`.
+ * The search and the cards of the directory. The address changes in place and only the cards that are missing are asked
+ * for (`/api/psiquiatras`). The address is the only truth: the back button, a link of the header or a filter all end up
+ * in `show`.
  */
 
 /** Lists already seen, by address: the back button brings them at once and the page keeps its height. */
@@ -50,8 +53,19 @@ async function ask({ filters, page }: Wanted, from: number, signal: AbortSignal)
   return (await response.json()) as Listing;
 }
 
-const Person = ({ person, id }: { person: PersonCard; id: string }) => (
-  <Entry id={id}>
+/** An `Entry` that comes, goes and changes place. */
+const Person = ({ person, id, list, ref }: { person: PersonCard; id: string; list: Listing; ref?: Ref<HTMLLIElement> }) => (
+  <m.li
+    ref={ref}
+    id={id}
+    className="entry stack"
+    layout="position"
+    // Only a new list moves them: they are not measured for each letter of the search.
+    layoutDependency={list}
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0 }}
+  >
     <TitleLink href={`/psiquiatras/${person.slug}`} level={3} prefetch={false}>
       {person.name}
     </TitleLink>
@@ -63,7 +77,7 @@ const Person = ({ person, id }: { person: PersonCard; id: string }) => (
     )}
     <Small muted>{person.detail}</Small>
     {person.days && <Small>{person.days}</Small>}
-  </Entry>
+  </m.li>
 );
 
 export function Directory({ initial }: { initial: Listing }) {
@@ -229,13 +243,17 @@ export function Directory({ initial }: { initial: Listing }) {
           // A search still waiting for the next letter would take the reader back from the person they just chose.
           onClickCapture={() => clearTimeout(typing.current)}
           className={cx(
-            'grid grid-cols-1 gap-3 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
+            'relative grid grid-cols-1 gap-3 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
             state === 'asking' && 'opacity-60 delay-150',
           )}
         >
-          {people.map((person, index) => (
-            <Person key={person.slug} person={person} id={idOf(index)} />
-          ))}
+          <Moving>
+            <AnimatePresence initial={false} mode="popLayout">
+              {people.map((person, index) => (
+                <Person key={person.slug} person={person} id={idOf(index)} list={listing} />
+              ))}
+            </AnimatePresence>
+          </Moving>
         </ul>
         {page < pages && (
           <p className="mt-6">

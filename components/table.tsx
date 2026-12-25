@@ -1,10 +1,9 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
-import { useId, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { cx } from './cx';
-import { input } from './search-input';
-import { Button } from './ui';
+import { Sheet, useOpen } from './sheet';
+import { Tick } from './ui';
 
 export type Value = string | number | null;
 /** What a cell shows and, when that is not enough to put the rows in order, the value behind it. `null`: no data, always last. */
@@ -32,27 +31,16 @@ export function sorted(rows: Cell[][], { column, down }: Order) {
   });
 }
 
-const written = ({ column, down }: Order) => `${column}-${down ? 'desc' : 'asc'}`;
-/** The order that an address asks for, when this table can give it. */
-export function orderFrom(text: string | null | undefined, columns: Column[]): Order | undefined {
-  const [, column, way] = /^(\d{1,2})-(asc|desc)$/.exec(text ?? '') ?? [];
-  return way && columns[Number(column)] ? { column: Number(column), down: way === 'desc' } : undefined;
-}
-
 /**
  * A table that fits every screen: on a phone each row is a card with its labels, and with two columns it fits as it is.
  * The first column names the row. The roles are written out because a browser forgets that something is a table once it
  * is drawn as cards.
  *
- * `sortable` is for a table with enough rows to look for something in: its name in the address. The reader orders it
- * from its headings, or from a list on a phone. Without JavaScript the same buttons send a form, and the page comes back
- * in that order.
+ * `sortable` is for a table with enough rows to look for something in: the reader orders it from its headings, or from a
+ * list on a phone.
  */
-export function Table({ caption, columns, rows, sortable }: { caption: string; columns: Column[]; rows: Cell[][]; sortable?: string }) {
-  const params = useSearchParams();
-  const field = `orden-${sortable}`;
-  const [order, setOrder] = useState(() => (sortable ? orderFrom(params?.get(field), columns) : undefined));
-  const id = useId();
+export function Table({ caption, columns, rows, sortable }: { caption: string; columns: Column[]; rows: Cell[][]; sortable?: boolean }) {
+  const [order, setOrder] = useState<Order>();
   const cards = columns.length > 2;
   /** Names start at A and years or figures at the highest. */
   const startsDown = (column: number) => !columns[column]!.text;
@@ -61,44 +49,9 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
   /** A text needs more room than a figure: the one before it ends where the text begins. */
   const before = (column: number) => column > 0 && (columns[column]!.text ? 'pl-6' : 'pl-2');
   const grow = columns[0]!.text ? 'w-2/5' : undefined;
-  /** What the form sends besides the order: the rest of the address, which a GET form would lose. */
-  const others = [...(params ?? [])].filter(([name]) => name !== field);
-  const form = {
-    action: `#${sortable}`,
-    children: others.map(([name, value], index) => <input key={index} type="hidden" name={name} value={value} />),
-  };
   return (
-    <div id={sortable} className="my-4 text-small last:mb-0 md:text-body">
-      {sortable && <form id={id} {...form} />}
-      {sortable && cards && (
-        <form action={form.action} className="mb-3 sm:hidden">
-          {form.children}
-          <label htmlFor={`${id}-orden`} className="mb-1 block font-bold">
-            Ordenar por
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <select
-              id={`${id}-orden`}
-              name={field}
-              className={cx(input, 'min-w-0 flex-1')}
-              value={order ? written(order) : ''}
-              onChange={(event) => setOrder(orderFrom(event.target.value, columns))}
-            >
-              <option value="">Sin ordenar</option>
-              {columns.flatMap(({ label, text }, column) =>
-                [startsDown(column), !startsDown(column)].map((down) => (
-                  <option key={written({ column, down })} value={written({ column, down })}>
-                    {label}, {text ? (down ? 'de la Z a la A' : 'de la A a la Z') : down ? 'de mayor a menor' : 'de menor a mayor'}
-                  </option>
-                )),
-              )}
-            </select>
-            <div className="hidden noscript:block">
-              <Button>Ordenar</Button>
-            </div>
-          </div>
-        </form>
-      )}
+    <div className="my-4 text-small last:mb-0 md:text-body">
+      {sortable && cards && <Orders columns={columns} order={order} startsDown={startsDown} onChange={setOrder} />}
       <table role="table" className={cx('w-full table-fixed border-separate border-spacing-0', cards && 'max-sm:block')}>
         <caption className={cx('mb-2 text-left font-bold', cards && 'max-sm:block')}>{caption}</caption>
         <thead role="rowgroup" className={cx(cards && 'max-sm:hidden')}>
@@ -115,13 +68,8 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
                 >
                   {sortable ? (
                     <button
-                      form={id}
-                      name={field}
-                      value={written(nextOf(column))}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        setOrder(nextOf(column));
-                      }}
+                      type="button"
+                      onClick={() => setOrder(nextOf(column))}
                       className={cx('min-h-11 w-full cursor-pointer py-2 font-bold hover:underline', side(column), before(column))}
                     >
                       {label}
@@ -183,6 +131,55 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** The orders of a table on a phone, where its headings are not in sight. */
+function Orders({
+  columns,
+  order,
+  startsDown,
+  onChange,
+}: {
+  columns: Column[];
+  order?: Order;
+  startsDown: (column: number) => boolean;
+  onChange: (order?: Order) => void;
+}) {
+  const [open, setOpen] = useOpen();
+  const options = [
+    { label: 'Sin ordenar', order: undefined },
+    ...columns.flatMap(({ label, text }, column) =>
+      [startsDown(column), !startsDown(column)].map((down) => ({
+        label: `${label}, ${text ? (down ? 'de la Z a la A' : 'de la A a la Z') : down ? 'de mayor a menor' : 'de menor a mayor'}`,
+        order: { column, down },
+      })),
+    ),
+  ];
+  const isCurrent = (other?: Order) => other?.column === order?.column && other?.down === order?.down;
+  return (
+    <div className="mb-3 sm:hidden">
+      <Sheet title="Ordenar por" summary={options.find((option) => isCurrent(option.order))!.label} open={open} onOpenChange={setOpen}>
+        <ul data-answers className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-hair px-2 pt-2 pb-4">
+          {options.map((option) => (
+            <li key={option.label}>
+              <button
+                type="button"
+                aria-pressed={isCurrent(option.order)}
+                className="pick w-full text-left"
+                onClick={() => {
+                  onChange(option.order);
+                  setOpen(false);
+                }}
+              >
+                <span className="min-w-0 flex-1 wrap-anywhere">{option.label}</span>
+                {isCurrent(option.order) && <Tick />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
     </div>
   );
 }

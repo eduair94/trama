@@ -1,0 +1,98 @@
+'use client';
+
+import { Drawer } from '@base-ui/react/drawer';
+import { Popover } from '@base-ui/react/popover';
+import { useEffect, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
+import { cx } from './cx';
+import { Cross } from './symbols';
+
+/** Room for a panel beside its button: `md` in app/globals.css, and not in a window with little height. */
+const WIDE = '(min-width: 54rem) and (min-height: 40rem)';
+const watch = (changed: () => void) => {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener('change', changed);
+  return () => query.removeEventListener('change', changed);
+};
+const useWide = () =>
+  useSyncExternalStore(
+    watch,
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
+
+/** Whether a window over the page is open. A page kept for the back button comes back as it was left: without this, with it on top. */
+export function useOpen() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener('pagehide', close);
+    return () => window.removeEventListener('pagehide', close);
+  }, []);
+  return [open, setOpen] as const;
+}
+
+/**
+ * A button that shows its answer and opens where to change it: a sheet from the lower edge on a phone, which a finger
+ * takes away, and a panel beside the button on a wide screen. `tall`: what it holds changes while it is open, so it
+ * keeps its height. `first`: what takes the focus where there is no keyboard to cover the page.
+ */
+export function Sheet({
+  title,
+  summary,
+  open,
+  onOpenChange,
+  tall,
+  first,
+  children,
+}: {
+  title: string;
+  summary: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  tall?: boolean;
+  first?: RefObject<HTMLElement | null>;
+  children: ReactNode;
+}) {
+  const wide = useWide();
+  // The parts used here have the same names and take the same in both.
+  const Kit = (wide ? Popover : Drawer) as typeof Drawer;
+  const popup = (
+    <Kit.Popup
+      initialFocus={(by) => (by !== 'touch' && first?.current) || true}
+      className={cx(wide ? 'panel' : 'sheet', tall && !wide && 'sheet-tall', 'flex flex-col border border-hair bg-surface text-ink')}
+    >
+      {!wide && <span aria-hidden="true" className="mx-auto mt-2 h-1.5 w-11 shrink-0 rounded-full bg-line" />}
+      <div className="flex shrink-0 items-center justify-between gap-3 py-1.5 pr-1.5 pl-5">
+        <Kit.Title className="text-h3">{title}</Kit.Title>
+        <Kit.Close
+          aria-label="Cerrar"
+          className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-wash"
+        >
+          <Cross className="size-4" />
+        </Kit.Close>
+      </div>
+      {children}
+    </Kit.Popup>
+  );
+  return (
+    <Kit.Root open={open} onOpenChange={onOpenChange} modal>
+      <Kit.Trigger className="picker press">
+        <span className="min-w-0 wrap-anywhere">
+          <span className="block text-small text-muted">{title}</span> <span className="block font-bold">{summary}</span>
+        </span>
+      </Kit.Trigger>
+      <Kit.Portal>
+        {wide ? (
+          <Popover.Positioner align="start" sideOffset={6} collisionPadding={8} className="z-40">
+            {popup}
+          </Popover.Positioner>
+        ) : (
+          <>
+            <Drawer.Backdrop className="veil" />
+            <Drawer.Viewport className="fixed inset-0 z-40 flex items-end justify-center">{popup}</Drawer.Viewport>
+          </>
+        )}
+      </Kit.Portal>
+    </Kit.Root>
+  );
+}

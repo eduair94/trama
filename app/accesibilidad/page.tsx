@@ -19,12 +19,16 @@ export default function Accessibility() {
         <li>Todo funciona con teclado, y el foco se ve siempre.</li>
         <li>Los estados tienen forma y texto, además de color.</li>
         <li>Se puede agrandar el texto al doble y usar una pantalla de 320 píxeles sin moverse de costado.</li>
-        <li>El menú, los formularios y los filtros andan sin JavaScript.</li>
+        <li>Los textos, los teléfonos y los formularios andan aunque el JavaScript no cargue.</li>
         <li>Hay modo oscuro, según la preferencia de tu equipo.</li>
         <li>No hay movimiento automático, sonido ni límites de tiempo.</li>
         <li>Lo que tocás responde con un movimiento corto. Si tu equipo pide menos movimiento, no se mueve.</li>
       </ul>
       <h2>Qué falta</h2>
+      <p>
+        El menú, los filtros y el orden de las tablas necesitan JavaScript y un navegador actualizado. Sin eso, a todas las secciones se
+        llega desde el pie de página.
+      </p>
       <p>
         Todavía no lo probaron personas que usan lector de pantalla todos los días. Los documentos y sitios que enlazamos son de otros y
         pueden no ser accesibles.

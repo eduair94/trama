@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { visit } from './ready';
 
 /** Leaves a mark in the document: a page that loads again loses it. */
 const mark = (page: Page) => page.evaluate(() => void Object.assign(window, { sameDocument: true }));
@@ -6,14 +7,14 @@ const isSame = (page: Page) => page.evaluate(() => 'sameDocument' in window);
 const department = (page: Page) => page.locator('.picker').filter({ hasText: 'Departamento' });
 async function choose(page: Page, name: string) {
   await department(page).click();
-  const sheet = page.locator('#elegir-depto');
+  const sheet = page.getByRole('dialog', { name: 'Departamento' });
   await sheet.getByRole('checkbox', { name: new RegExp(`^${name}`) }).check();
   await sheet.getByRole('button', { name: 'Ver resultados' }).click();
 }
 const cards = (page: Page) => page.locator('#lista ~ ul > li');
 
 test('the directory filters, searches and grows in place, and the address can be shared', async ({ page }) => {
-  await page.goto('/psiquiatras');
+  await visit(page, '/psiquiatras');
   await mark(page);
   await expect(cards(page)).toHaveCount(24);
   await page.getByRole('link', { name: /^Mostrar 24 más/ }).click();
@@ -53,7 +54,7 @@ test('the cards ask for nobody until one is opened: it held up the filters', asy
     const { pathname, searchParams } = new URL(request.url());
     if (searchParams.has('_rsc')) ahead.push(pathname);
   });
-  await page.goto('/psiquiatras');
+  await visit(page, '/psiquiatras');
   await page.getByRole('link', { name: /^Mostrar 24 más/ }).click();
   await expect(cards(page)).toHaveCount(48);
   await cards(page).nth(47).scrollIntoViewIfNeeded();
@@ -65,7 +66,7 @@ test('the cards ask for nobody until one is opened: it held up the filters', asy
 });
 
 test('back from a person, the list is as it was left', async ({ page }) => {
-  await page.goto('/psiquiatras');
+  await visit(page, '/psiquiatras');
   await mark(page);
   await choose(page, 'Montevideo');
   await page.getByRole('link', { name: /^Mostrar 24 más/ }).click();
@@ -84,7 +85,7 @@ test('back from a person, the list is as it was left', async ({ page }) => {
 });
 
 test('a list that cannot be brought says so and offers another way', async ({ page }) => {
-  await page.goto('/psiquiatras');
+  await visit(page, '/psiquiatras');
   await page.route('**/api/psiquiatras*', (route) => route.abort());
   await choose(page, 'Colonia');
   await expect(page.getByRole('alert').filter({ hasText: 'No pudimos traer la lista' })).toBeVisible();
@@ -93,7 +94,7 @@ test('a list that cannot be brought says so and offers another way', async ({ pa
 });
 
 test('a department of the map opens its list', async ({ page }) => {
-  await page.goto('/psiquiatras/mapa');
+  await visit(page, '/psiquiatras/mapa');
   await mark(page);
   await page.getByRole('link', { name: /^Colonia: \d+ psiquiatras/ }).click();
   await expect(page).toHaveURL(/\/psiquiatras\?depto=Colonia$/);
@@ -101,19 +102,8 @@ test('a department of the map opens its list', async ({ page }) => {
   expect(await isSame(page)).toBe(true);
 });
 
-test.describe('without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-  test('the directory still filters and shows more', async ({ page }) => {
-    await page.goto('/psiquiatras');
-    await choose(page, 'Montevideo');
-    await expect(page).toHaveURL(/depto=Montevideo/);
-    await page.getByRole('link', { name: /^Mostrar/ }).click();
-    await expect(cards(page)).toHaveCount(48);
-  });
-});
-
 test('news: search and themes do not load the site again', async ({ page }) => {
-  await page.goto('/noticias');
+  await visit(page, '/noticias');
   await mark(page);
   await page.getByRole('searchbox').fill('protocolo');
   await page.getByRole('searchbox').press('Enter');
@@ -126,7 +116,7 @@ test('news: search and themes do not load the site again', async ({ page }) => {
 });
 
 test('a message is sent in place, and one that fails is not lost', async ({ page }) => {
-  await page.goto('/contacto');
+  await visit(page, '/contacto');
   await mark(page);
   const message = page.getByRole('textbox', { name: /mensaje/i });
   await message.fill('La dirección de un centro juvenil cambió.');
@@ -145,7 +135,7 @@ test('a message is sent in place, and one that fails is not lost', async ({ page
 });
 
 test('a wrong address of the newsletter is explained with the address still there', async ({ page }) => {
-  await page.goto('/boletin');
+  await visit(page, '/boletin');
   await mark(page);
   const mail = page.getByLabel('Tu correo');
   await mail.fill('ana@mal');

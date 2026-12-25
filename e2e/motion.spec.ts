@@ -1,9 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
+import { ready } from './ready';
 
 test.use({ viewport: { width: 390, height: 844 } });
-/** The code that answers to a finger has arrived. */
-const ready = (page: Page) =>
-  page.waitForFunction(() => Object.keys(document.querySelector('[popovertarget]')!).some((key) => key.startsWith('__reactProps')));
 
 /** The height of a fold in each frame, from the press until it is still. */
 const press = (page: Page) =>
@@ -147,7 +145,8 @@ test('the three lines of the menu cross into an X while it comes in', async ({ p
   await ready(page);
   const angles = await page.evaluate(async () => {
     document.querySelector<HTMLElement>('header [aria-haspopup]')!.click();
-    const line = document.querySelector('dialog .lines path')!;
+    while (!document.querySelector('.drawer .lines path')) await new Promise(requestAnimationFrame);
+    const line = document.querySelector('.drawer .lines path')!;
     const seen: number[] = [];
     for (let frame = 0; frame < 60; frame++) {
       await new Promise(requestAnimationFrame);
