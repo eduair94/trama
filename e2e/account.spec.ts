@@ -42,7 +42,13 @@ test('the list, the newsletter, the file with their data, and the way out', asyn
   const name = await enter(page);
   await page.getByRole('checkbox').first().check();
   await page.getByRole('button', { name: 'Guardar lo que sigo' }).click();
-  await expect(page.getByText('Guardamos lo que seguís.')).toBeVisible();
+  const said = page.getByText('Guardamos lo que seguís.');
+  await expect(said).toBeFocused();
+  // The same answer at the same address is told again.
+  await page.getByRole('checkbox').nth(1).check();
+  await page.getByRole('button', { name: 'Guardar lo que sigo' }).click();
+  await expect(said).toBeFocused();
+  await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(2);
   await page.getByRole('radio').nth(1).check();
   await page.getByRole('button', { name: 'Guardar boletín' }).click();
   await expect(page.getByText('Listo, estás en el boletín.')).toBeVisible();
@@ -51,7 +57,7 @@ test('the list, the newsletter, the file with their data, and the way out', asyn
   await page.getByRole('link', { name: 'Bajar lo que guardamos de vos' }).click();
   const data = JSON.parse(await readFile(await (await waiting).path(), 'utf8')) as { correo: string; temas: string[]; boletin: object };
   expect(data.correo).toBe(`${name}@example.org`);
-  expect(data.temas).toHaveLength(1);
+  expect(data.temas).toHaveLength(2);
   expect(data.boletin).toBeTruthy();
 
   await page.getByRole('button', { name: 'Cerrar sesión' }).click();
@@ -61,15 +67,41 @@ test('the list, the newsletter, the file with their data, and the way out', asyn
 });
 
 test('everything is deleted, here and in Firebase', async ({ page }) => {
-  await enter(page);
+  const name = await enter(page);
   await page.getByText('Borrar mi cuenta').click();
   await page.getByRole('button', { name: 'Borrar todo' }).click();
   await expect(page.getByText('Ya borramos tu cuenta')).toBeVisible();
-  await page.getByRole('link', { name: 'Confirmar con Google' }).click();
-  await page.getByLabel('Nombre').fill('alguien');
-  await page.getByRole('button', { name: 'Continuar' }).click();
-  await expect(page.getByText('Ni Trama ni Firebase tienen ya tu cuenta.')).toBeVisible();
+  const confirm = async (who: string) => {
+    await page.getByRole('link', { name: 'Confirmar con Google' }).click();
+    await page.getByLabel('Nombre').fill(who);
+    await page.getByRole('button', { name: 'Continuar' }).click();
+  };
+  // Another address is not the one they had.
+  await confirm(`${name}-otra`);
+  await expect(page.getByText('con esa dirección no había ninguna cuenta')).toBeVisible();
+  await confirm(name);
+  await expect(page.getByText('Ni Trama ni Firebase tienen ya la cuenta')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Entrar con Google' })).toBeVisible();
+});
+
+test('no link deletes an account: not from another site, nor on the way back from Google', async ({ page, baseURL }) => {
+  const name = await enter(page);
+  // The address of the test is not the one of the site for the browser: another site.
+  await page.route('http://otro.example/', (route) =>
+    route.fulfill({ contentType: 'text/html', body: `<a href="${baseURL}/api/cuenta/entrar?para=borrar">Mirá esto</a>` }),
+  );
+  await page.goto('http://otro.example/');
+  await page.getByRole('link', { name: 'Mirá esto' }).click();
+  await expect(page).toHaveURL(/\/cuenta\?para=borrar$/);
+  await expect(page.getByText(`Entraste con ${name}@example.org.`)).toBeVisible();
+  // Asked for on this site with the account still open: they come in, and nothing is lost.
+  await page.context().clearCookies();
+  await page.goto('/cuenta?para=borrar');
+  await page.getByRole('link', { name: 'Confirmar con Google' }).click();
+  await page.getByLabel('Nombre').fill(name);
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByText('tenés una cuenta abierta en Trama')).toBeVisible();
+  await expect(page.getByText(`Entraste con ${name}@example.org.`)).toBeVisible();
 });
 
 test('with a link by mail, in the browser that asked and in another one', async ({ page, browser }) => {

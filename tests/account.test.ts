@@ -2,13 +2,13 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { generateVAPIDKeys, WebPushError } from 'web-push';
 import {
   accountBy,
-  accountOf,
   dataOf,
   deleteAccount,
   follow,
   followOnly,
   followsOf,
   forgetOldSessions,
+  hasAccount,
   hasSaved,
   isFollowable,
   noteVisit,
@@ -25,8 +25,8 @@ import { editionOf, subscribeProved } from '@/lib/subscribers';
 import { notify } from '@/pipeline/notify';
 import { joinStories } from '@/pipeline/write';
 
-const ana = { uid: 'uid-ana', email: 'ana@example.org' };
-const enter = (person = ana) => accountBy(signIn(person))!;
+const ana = 'ana@example.org';
+const enter = (email = ana) => accountBy(signIn(email))!;
 const story = (slug: string, topic: string, published: string | null, process: string | null = null, status = 'published') =>
   Number(
     run(
@@ -54,15 +54,13 @@ afterEach(() => void vi.useRealTimers());
 describe('sessions', () => {
   test('the database keeps a digest, not what opens the session', () => {
     const token = signIn(ana);
-    expect(accountBy(token)).toMatchObject({ email: ana.email });
+    expect(accountBy(token)).toMatchObject({ email: ana });
     expect(JSON.stringify(all('SELECT * FROM sessions'))).not.toContain(token);
     expect(accountBy('otra')).toBeUndefined();
   });
-  test('coming in again is the same account, with the mail it has now', () => {
-    const first = enter();
-    const again = enter({ ...ana, email: 'ana.nueva@example.org' });
-    expect(again.id).toBe(first.id);
-    expect(accountBy(signIn(ana))!.email).toBe(ana.email);
+  test('the address is the account', () => {
+    expect(enter().id).toBe(enter().id);
+    expect(enter('beto@example.org').id).not.toBe(enter().id);
   });
   test('one is closed, or all of them, and an old one opens nothing', () => {
     const [here, there, old] = [signIn(ana), signIn(ana), signIn(ana)];
@@ -114,6 +112,8 @@ describe('what a reader keeps', () => {
     story('del-proceso', 'agenda', '2026-12-04', 'vilardebo');
     story('de-otro-tema', 'agenda', '2026-12-04');
     story('frenada', 'normas', null, null, 'held');
+    // Published by a release that did not know the column.
+    run("UPDATE stories SET published_at = NULL, created_at = '2026-12-03' WHERE slug = 'nueva'");
     const found = publishedSince({ tema: ['normas'], proceso: ['vilardebo'] }, '2026-12-02', 10);
     expect(found.map(({ slug }) => slug)).toEqual(['del-proceso', 'nueva']);
   });
@@ -129,16 +129,16 @@ describe('what a reader keeps', () => {
   });
   test('deleting takes everything, and nothing of somebody else', () => {
     const reader = enter();
-    const other = enter({ uid: 'uid-beto', email: 'beto@example.org' });
+    const other = enter('beto@example.org');
     for (const { id, session, email } of [reader, other]) {
       follow(id, 'tema', 'normas', true);
       addDevice(id, session, device(email));
       subscribeProved(email, 'general');
     }
-    expect(dataOf(reader)).toMatchObject({ correo: ana.email, temas: ['normas'], boletin: { edicion: 'general' } });
+    expect(dataOf(reader)).toMatchObject({ correo: ana, temas: ['normas'], boletin: { edicion: 'general' } });
     deleteAccount(reader);
-    expect(accountOf(ana.uid)).toBeUndefined();
-    expect(editionOf(ana.email)).toBeUndefined();
+    expect(hasAccount(ana)).toBe(false);
+    expect(editionOf(ana)).toBeUndefined();
     for (const table of ['accounts', 'sessions', 'follows', 'devices', 'subscribers'])
       expect(get(`SELECT count(*) n FROM ${table}`), table).toEqual({ n: 1 });
     expect(followsOf(other.id).tema).toEqual(['normas']);

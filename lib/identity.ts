@@ -9,8 +9,9 @@ import { z } from 'zod';
 export const accountsOpen = () => Boolean(process.env.FIREBASE_API_KEY);
 
 export interface Person {
-  uid: string;
   email: string;
+  /** Firebase had never seen this address before. */
+  isNew: boolean;
   /** Good for an hour. It is used at once or not at all, and never kept. */
   idToken: string;
 }
@@ -52,8 +53,12 @@ export const startWithGoogle = (returnTo: string) =>
     z.object({ authUri: z.url(), sessionId: z.string().min(1) }),
   );
 
-const signedIn = z.object({ localId: z.string().min(1), email: z.email(), idToken: z.string().min(1) });
-const personOf = ({ localId, email, idToken }: z.infer<typeof signedIn>): Person => ({ uid: localId, email: email.toLowerCase(), idToken });
+const signedIn = z.object({ email: z.email(), idToken: z.string().min(1), isNewUser: z.boolean().default(false) });
+const personOf = ({ email, idToken, isNewUser }: z.infer<typeof signedIn>): Person => ({
+  email: email.toLowerCase(),
+  isNew: isNewUser,
+  idToken,
+});
 
 /** `address`: the whole one Google sent the browser back to. */
 export async function finishWithGoogle(address: string, sessionId: string) {

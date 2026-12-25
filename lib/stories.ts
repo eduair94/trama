@@ -125,12 +125,17 @@ export function storiesById(ids: number[]) {
 export const notePublished = (id: number) =>
   run("UPDATE stories SET published_at = updated_at WHERE id = ? AND status = 'published' AND published_at IS NULL", id);
 
-/** Of the subjects somebody follows, what came out after a moment, the newest first. */
+/** Counting further tells a reader nothing. */
+export const NEWS_MAX = 99;
+/**
+ * Of the subjects somebody follows, what came out after a moment, the newest first. A release from before `published_at`
+ * leaves it empty, and one can still be at work, or come back: those count from the day they were noted.
+ */
 export const publishedSince = ({ tema, proceso }: { tema: string[]; proceso: string[] }, since: string, limit: number) =>
   all<Row>(
-    `SELECT * FROM stories WHERE status = 'published' AND published_at > ?
+    `SELECT * FROM stories WHERE status = 'published' AND coalesce(published_at, created_at) > ?
        AND (topic IN (SELECT value FROM json_each(?)) OR process IN (SELECT value FROM json_each(?)))
-     ORDER BY published_at DESC, id DESC LIMIT ?`,
+     ORDER BY coalesce(published_at, created_at) DESC, id DESC LIMIT ?`,
     since,
     JSON.stringify(tema),
     JSON.stringify(proceso),

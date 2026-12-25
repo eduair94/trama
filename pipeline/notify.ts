@@ -4,14 +4,13 @@ import { dayOf } from '@/lib/dates';
 import { all, run } from '@/lib/db';
 import { devicesOf, noticeKeys, type Device } from '@/lib/notices';
 import { SITE } from '@/lib/site';
-import { publishedSince } from '@/lib/stories';
+import { NEWS_MAX, publishedSince } from '@/lib/stories';
 import { mapLimit } from './http';
 
 /** Nobody is woken up or called at dinner: from 9 to 20:59 in Uruguay, and once a day at most. */
 const HOURS = { from: 9, until: 21 };
 const hourIn = (time: Date) =>
   Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'America/Montevideo' }).format(time));
-const MANY = 99;
 const HALF_A_DAY = 12 * 3600;
 
 type Send = (device: Device, payload: string) => Promise<unknown>;
@@ -41,7 +40,7 @@ export async function notify(time = new Date(), deliver: Send = send) {
   );
   const count = { sent: 0, gone: 0, failed: 0 };
   await mapLimit(waiting, 8, async ({ id, since }) => {
-    const news = publishedSince(followsOf(id), since, MANY).length;
+    const news = publishedSince(followsOf(id), since, NEWS_MAX).length;
     if (!news) return;
     // Noted first: if this stops half way, nobody gets the same notice twice.
     run('UPDATE accounts SET notified_at = ? WHERE id = ?', time.toISOString(), id);

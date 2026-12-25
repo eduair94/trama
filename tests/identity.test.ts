@@ -18,7 +18,7 @@ test('a mail that Google has not checked does not come in', async () => {
   answers(person);
   await expect(finishWithGoogle('https://x.uy/?code=1', 's')).rejects.toThrow('UNVERIFIED_EMAIL');
   answers({ ...person, emailVerified: true });
-  await expect(finishWithGoogle('https://x.uy/?code=1', 's')).resolves.toEqual({ uid: 'u', email: 'ana@example.org', idToken: 't' });
+  await expect(finishWithGoogle('https://x.uy/?code=1', 's')).resolves.toEqual({ email: 'ana@example.org', isNew: false, idToken: 't' });
 });
 test('an answer without a person is no person', async () => {
   answers({ needConfirmation: true, email: 'ana@example.org', emailVerified: true });

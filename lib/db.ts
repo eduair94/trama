@@ -118,11 +118,10 @@ CREATE TABLE IF NOT EXISTS messages (
   done_at TEXT
 );
 
--- Readers who signed in. Firebase says who they are (uid); here is only what they chose to keep.
+-- Readers who signed in. The address they proved to be theirs is the account; here is only what they chose to keep.
 CREATE TABLE IF NOT EXISTS accounts (
   id INTEGER PRIMARY KEY,
-  uid TEXT NOT NULL UNIQUE,
-  email TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
   created_at TEXT NOT NULL,
   seen_at TEXT NOT NULL,
   seen_before TEXT NOT NULL,

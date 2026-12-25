@@ -1,15 +1,15 @@
-import { accountOf, deleteAccount, signIn } from '@/lib/account';
+import { hasAccount, signIn } from '@/lib/account';
 import { forgetPerson, IdentityError, type Person } from '@/lib/identity';
-import { noSession, noTrip, sessionCookie, type Trip } from '@/lib/visitor';
+import { noTrip, sessionCookie, type Trip } from '@/lib/visitor';
 
 /** Somebody proved who they are: they come in, or Firebase forgets them. Where to send them, and with which cookies. */
 export async function arrive(person: Person, { back, forget }: Pick<Trip, 'back' | 'forget'>) {
-  if (!forget) return { to: back, cookies: [noTrip, sessionCookie(signIn(person))] };
-  // Asking Firebase first: if it fails, the reader can try again from the same place.
+  // What is kept here goes only with the button of the account: coming back from Google or from a mail never deletes it.
+  const open = forget && hasAccount(person.email);
+  if (!forget || open) return { to: open ? '/cuenta?estado=abierta' : back, cookies: [noTrip, sessionCookie(signIn(person.email))] };
   await forgetPerson(person);
-  const account = accountOf(person.uid);
-  if (account) deleteAccount(account);
-  return { to: '/cuenta?estado=olvidada', cookies: [noTrip, noSession] };
+  // They came in with another address than the one they had here: that one is still in Firebase.
+  return { to: person.isNew ? '/cuenta?estado=ninguna&para=borrar' : '/cuenta?estado=olvidada', cookies: [noTrip] };
 }
 
 const EXPIRED = ['INVALID_OOB_CODE', 'EXPIRED_OOB_CODE', 'INVALID_EMAIL', 'EMAIL_NOT_FOUND', 'MISSING_OOB_CODE'];

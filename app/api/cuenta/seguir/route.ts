@@ -1,6 +1,6 @@
-import { done, own } from '../own';
+import { done, own, turned } from '../own';
 import { follow, followOnly, isFollowable } from '@/lib/account';
-import { cameFrom, field } from '@/lib/requests';
+import { field } from '@/lib/requests';
 import { isTopic } from '@/lib/site';
 
 /** One subject from its own page, or the whole list from the account. */
@@ -14,5 +14,5 @@ export const POST = own((form, reader, request) => {
   const key = field(form, 'clave', 80);
   if (!isFollowable(kind, key)) return new Response('Falta qué seguir', { status: 400 });
   follow(reader.id, kind, key, field(form, 'poner', 2) === 'si');
-  return done(request, cameFrom(request));
+  return turned(request);
 });

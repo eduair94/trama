@@ -33,7 +33,7 @@ import { deadlines } from '@/lib/processes';
 import { one, ownPath, textFor, type Search } from '@/lib/requests';
 import { mailReady } from '@/lib/settings';
 import { TOPICS } from '@/lib/site';
-import { publishedSince } from '@/lib/stories';
+import { NEWS_MAX, publishedSince } from '@/lib/stories';
 import { editionOf } from '@/lib/subscribers';
 import { plural } from '@/lib/text';
 import { visitor } from '@/lib/visitor';
@@ -44,7 +44,7 @@ const DONE: Record<string, string> = {
   seguidos: 'Guardamos lo que seguís.',
   boletin: 'Listo, estás en el boletín.',
   'sin-boletin': 'Listo, ya no estás en el boletín y borramos tu correo de esa lista.',
-  olvidada: 'Listo. Ni Trama ni Firebase tienen ya tu cuenta.',
+  olvidada: 'Listo. Ni Trama ni Firebase tienen ya la cuenta con la que entraste recién.',
 };
 const FAILED: Record<string, string> = {
   correo: 'revisá la dirección, por ejemplo nombre@correo.com.',
@@ -53,8 +53,13 @@ const FAILED: Record<string, string> = {
   vencido: 'ese enlace ya no sirve, o es de otro correo. Pedí uno nuevo.',
   cancelado: 'no terminaste de entrar con Google.',
   fallo: 'no pudimos comprobar quién sos. Probá de nuevo en un rato.',
+  abierta: 'con esa dirección tenés una cuenta abierta en Trama, así que no borramos nada. Si querés, borrala desde «Borrar mi cuenta».',
+  ninguna: 'con esa dirección no había ninguna cuenta. Entrá con la misma con la que habías creado la tuya.',
   entrar: 'tu sesión se cerró. Entrá de nuevo para seguir.',
 };
+
+/** How many of the new ones are listed; the count says how many there are. */
+const SHOWN = 12;
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const failed = textFor(FAILED, one((await searchParams).estado));
@@ -78,9 +83,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
   const processes = PROCESSES.filter((process) => follows.proceso.includes(process.slug));
   // A page asked for ahead, that nobody is looking at, is not a visit.
   const since = (await headers()).has('next-router-prefetch') ? reader.seen_before : noteVisit(reader);
-  const latest = publishedSince(follows, '', 12);
-  const fresh = latest.filter((story) => story.published_at! > since);
-  const before = latest.filter((story) => !fresh.includes(story)).slice(0, fresh.length ? 3 : 6);
+  const fresh = publishedSince(follows, since, NEWS_MAX);
+  const before = fresh.length < SHOWN ? publishedSince(follows, '', fresh.length + (fresh.length ? 3 : 6)).slice(fresh.length) : [];
   const following = follows.tema.length + follows.proceso.length;
   const next = deadlines(processes, today()).slice(0, 4);
   const saved = savedBy(reader.id);
@@ -153,11 +157,19 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
           {!following && <p className="max-w-text">Todavía no seguís nada. Elegí abajo los temas y compromisos que te interesan.</p>}
           {following > 0 && (
             <Small muted>
+              {fresh.length === NEWS_MAX && 'Al menos '}
               {fresh.length ? plural(fresh.length, 'nota nueva', 'notas nuevas') : 'No hay notas nuevas'} desde tu visita del{' '}
               <Day day={dayOf(since)} long />.
             </Small>
           )}
-          {fresh.length > 0 && <StoryList stories={fresh} level={3} />}
+          {fresh.length > 0 && <StoryList stories={fresh.slice(0, SHOWN)} level={3} />}
+          {fresh.length > SHOWN && (
+            <p>
+              <Inside href="/noticias" alone>
+                Ver todas las noticias
+              </Inside>
+            </p>
+          )}
           {before.length > 0 && (
             <>
               <h3 className="text-h3">Ya estaban</h3>

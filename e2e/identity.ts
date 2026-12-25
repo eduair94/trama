@@ -13,7 +13,12 @@ const googlePage = (back: URL) => `<!doctype html><html lang="es"><title>Google 
 <label>Nombre <input name="code"></label><button>Continuar</button></form>
 <a href="${back.origin}${back.pathname}?error=access_denied&state=${back.searchParams.get('state')}">Cancelar</a>`;
 
-const person = (name: string, email: string) => ({ localId: `uid-${email}`, email, idToken: `token-${name}` });
+const known = new Set<string>();
+const person = (email: string) => {
+  const isNewUser = !known.has(email);
+  known.add(email);
+  return { localId: `uid-${email}`, email, idToken: email, isNewUser };
+};
 type Asked = Record<string, string>;
 const ANSWERS: Record<string, (asked: Asked) => object | string> = {
   createAuthUri: ({ continueUri }) => {
@@ -24,11 +29,11 @@ const ANSWERS: Record<string, (asked: Asked) => object | string> = {
     const { searchParams } = new URL(requestUri!);
     const name = searchParams.get('code')!;
     if (sessionId !== `s-${searchParams.get('state')}`) return 'INVALID_IDP_RESPONSE';
-    return { ...person(name, `${name}@example.org`), emailVerified: name !== 'sin-comprobar' };
+    return { ...person(`${name}@example.org`), emailVerified: name !== 'sin-comprobar' };
   },
   sendOobCode: ({ email }) => (email!.startsWith('cupo') ? 'QUOTA_EXCEEDED : Exceeded daily quota for email sign-in.' : { email }),
-  signInWithEmailLink: ({ email, oobCode }) => (oobCode === `para-${email}` ? person(email!, email!) : 'INVALID_OOB_CODE'),
-  delete: ({ idToken }) => (idToken ? {} : 'INVALID_ID_TOKEN'),
+  signInWithEmailLink: ({ email, oobCode }) => (oobCode === `para-${email}` ? person(email!) : 'INVALID_OOB_CODE'),
+  delete: ({ idToken }) => (known.delete(idToken!) ? {} : 'INVALID_ID_TOKEN'),
 };
 
 createServer(async (request, response) => {

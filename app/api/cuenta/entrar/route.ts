@@ -10,12 +10,15 @@ export async function GET(request: Request) {
   if (tooMany(request, 'entrar', 20)) return goTo('/cuenta?estado=limite');
   const { searchParams } = new URL(request.url);
   const back = ownPath(searchParams.get('volver') ?? '') ?? '/cuenta';
+  const forget = searchParams.get('para') === 'borrar';
+  // Nobody is taken to be forgotten by a link of another site: from there they see the page that says what it does.
+  if (forget && request.headers.get('sec-fetch-site') !== 'same-origin') return goTo('/cuenta?para=borrar');
   try {
     const { authUri, sessionId } = await startWithGoogle(absolute('/api/cuenta/google'));
     const state = new URL(authUri).searchParams.get('state');
     if (!state) throw new Error('Google no dio un estado');
     return goTo(authUri, {
-      'Set-Cookie': tripCookie({ back, forget: searchParams.get('para') === 'borrar', state, session: sessionId }),
+      'Set-Cookie': tripCookie({ back, forget, state, session: sessionId }),
       'Cache-Control': 'no-store',
     });
   } catch (error) {

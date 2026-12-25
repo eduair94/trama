@@ -1,7 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { PROCESSES } from '@/content/processes';
 import { all, get, now, run, transaction } from './db';
-import type { Person } from './identity';
 import { isTopic, type Topic } from './site';
 import { storiesById, type Story } from './stories';
 import { deleteSubscription } from './subscribers';
@@ -24,24 +23,26 @@ const DAY = 86_400_000;
 export const SESSION_SECONDS = SESSION_DAYS * 86_400;
 const digest = (token: string) => createHash('sha256').update(token).digest('base64url');
 
-/** Notes who came in and opens a session. Returns its token, for the browser: the database keeps only the digest. */
-export function signIn({ uid, email }: Pick<Person, 'uid' | 'email'>) {
+/**
+ * Notes who came in and opens a session. Returns its token, for the browser: the database keeps only the digest. The
+ * account is the address, which both ways to come in prove, and not Firebase's id: one of those can join a second way in
+ * that somebody else put there before.
+ */
+export function signIn(email: string) {
   const token = randomBytes(32).toString('base64url');
   transaction(() => {
     const time = now();
     run(
-      `INSERT INTO accounts (uid, email, created_at, seen_at, seen_before) VALUES (?1, ?2, ?3, ?3, ?3)
-       ON CONFLICT (uid) DO UPDATE SET email = excluded.email`,
-      uid,
+      'INSERT INTO accounts (email, created_at, seen_at, seen_before) VALUES (?1, ?2, ?2, ?2) ON CONFLICT (email) DO NOTHING',
       email,
       time,
     );
     run(
-      'INSERT INTO sessions (digest, account_id, created_at, expires_at) SELECT ?, id, ?, ? FROM accounts WHERE uid = ?',
+      'INSERT INTO sessions (digest, account_id, created_at, expires_at) SELECT ?, id, ?, ? FROM accounts WHERE email = ?',
       digest(token),
       time,
       new Date(Date.now() + SESSION_DAYS * DAY).toISOString(),
-      uid,
+      email,
     );
   });
   return token;
@@ -67,7 +68,7 @@ export const deleteAccount = ({ id, email }: Pick<Account, 'id' | 'email'>) =>
     deleteSubscription(email);
     run('DELETE FROM accounts WHERE id = ?', id);
   });
-export const accountOf = (uid: string) => get<Pick<Account, 'id' | 'email'>>('SELECT id, email FROM accounts WHERE uid = ?', uid);
+export const hasAccount = (email: string) => Boolean(get('SELECT 1 FROM accounts WHERE email = ?', email));
 
 const SAME_VISIT = 3_600_000;
 /** From when things are new to this reader. The pages they open within an hour are one visit. */
