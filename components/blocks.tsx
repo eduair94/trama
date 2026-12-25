@@ -103,10 +103,10 @@ export const StepText = ({ step }: { step: Step }) => (
 export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] }) => (
   <ol className="space-y-5">
     {items.map(({ key, body }, index) => (
-      <li key={key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3.5">
+      <li key={key} className="grid grid-cols-[min(2.5rem,48px)_minmax(0,1fr)] gap-3.5">
         <span
           aria-hidden="true"
-          className="flex size-[2.5rem] items-center justify-center rounded-full bg-blue font-display text-h3 font-bold text-cream"
+          className="flex size-[min(2.5rem,48px)] items-center justify-center rounded-full bg-blue font-display text-h3 font-bold text-cream"
         >
           {index + 1}
         </span>
