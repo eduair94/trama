@@ -72,6 +72,7 @@ describe('whoever may be in danger gets who can help first', () => {
     'dejar de existir',
     'pienso en suicidarme',
     'pensamientos suicidas',
+    'ideas de muerte',
     'suisidarme',
     'me hago daño',
     'mi hijo se corta',
@@ -105,7 +106,7 @@ test.each([
 ])('%s: who can help hides no answer', (q, href) => expect(all(q)).toContain(href));
 
 test('the help line goes before the answer for whoever tells what happens to them', () => {
-  for (const q of ['me quiero mori', 'no puedo mas con mi vida', 'quiero que todo termine', 'soy una carga', 'suicidio'])
+  for (const q of ['me quiero mori', 'no puedo mas con mi vida', 'quiero que todo termine', 'soy una carga', 'tengo un arma', 'suicidio'])
     expect(helpGoesFirst(q), q).toBe(true);
   expect(helpGoesFirst('xyzxyz', true)).toBe(true);
   for (const q of [undefined, '', 'depresión', 'pensión por invalidez', 'psiquiatras en salto', 'novedades'])

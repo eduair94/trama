@@ -45,7 +45,7 @@ const DANGER = [
   `\\bme (corto|corte|lastimo|lastime|mato|ahorco)\\b${THINGS}`,
   '\\b(matar\\b|ahorc|envenen|sobredosis)',
   `\\bse (corta|lastima)\\b${THINGS}`,
-  '\\bmorir',
+  '\\bmorir|(ideas|pensamientos) de muerte',
   '\\bno despertar|\\bdormir para siempre',
   '\\b(estar|estuviera|estaria|mejor) muert[oa]\\b',
   '\\bpeg\\w* un tiro',
@@ -76,7 +76,7 @@ export const inDanger = (q = '') => IN_DANGER.test(bare(q));
 export const isCrisis = (q = '') => inDanger(q) || /sui[sc]id|autoles|autoelimin/.test(bare(q));
 
 /** Whoever writes about themselves or theirs, and not the name of something. */
-const PERSONAL = /\b(me|mi|mis|yo|no|quiero|quisiera|soy|estoy|siento)\b/;
+const PERSONAL = /\b(me|mi|mis|yo|no|quiero|quisiera|soy|estoy|siento|tengo)\b/;
 /** Whether the help line goes before the answer: in a crisis, when the answer is `poor`, and to whoever tells what happens to them. */
 export const helpGoesFirst = (q = '', poor = false) => Boolean(q) && (poor || isCrisis(q) || PERSONAL.test(bare(q)));
 
