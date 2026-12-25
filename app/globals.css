@@ -118,11 +118,9 @@
     overflow: hidden;
     scrollbar-gutter: stable;
   }
-  html:has(dialog:popover-open) {
+  html:has(#menu:popover-open) {
     overflow: hidden;
     scrollbar-gutter: stable;
-  }
-  html:has(#menu:popover-open) {
     /* Without JavaScript the menu is not modal. Where this is known, the page behind it takes no focus either. */
     & body > :not(header),
     & header a:not(dialog a) {

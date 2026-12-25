@@ -27,6 +27,7 @@ export function Picker({ question, chosen }: { question: Question; chosen: reado
   const search = useRef<HTMLInputElement>(null);
   const apply = useRef<HTMLButtonElement>(null);
   const { open, opener, sheet, closer, close } = useSheet(id, {
+    still: true,
     onShow: () => {
       taken.current = false;
       // On a phone the keyboard would cover the answers before they are read.

@@ -257,6 +257,11 @@ test.describe('without JavaScript', () => {
       const sheet = page.locator('#elegir-donde');
       await expect(sheet).toBeVisible();
       await expect(sheet.getByRole('searchbox')).toBeHidden();
+      // The browser may move the page as it opens: it can be moved back.
+      const { scrollY } = await page.evaluate(() => ({ scrollY: window.scrollY }));
+      await page.mouse.move(width - 40, 100);
+      await page.mouse.wheel(0, 60);
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrollY);
       await sheet.getByRole('checkbox', { name: 'Montevideo' }).check();
       await sheet.getByRole('checkbox', { name: 'Salto' }).check();
       await apply(sheet);

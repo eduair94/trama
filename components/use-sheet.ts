@@ -8,9 +8,10 @@ const isPopover = (dialog: HTMLElement) => 'popover' in HTMLElement.prototype &&
 /**
  * A window that opens over the page from a button. The browser opens and closes it by itself (`popover`), so it works
  * without JavaScript. With JavaScript the same one opens as a modal window, which is the only way to keep the focus
- * inside it. `opener`, `sheet` and `closer` are for the button, the `<dialog>` and the button that closes it.
+ * inside it. `still`: it opens beside its button, so the page must not move; the browser would bring into view what takes
+ * the focus. `opener`, `sheet` and `closer` are for the button, the `<dialog>` and the button that closes it.
  */
-export function useSheet(id: string, { onShow, onClosed }: { onShow?: () => void; onClosed?: () => void } = {}) {
+export function useSheet(id: string, { onShow, onClosed, still }: { onShow?: () => void; onClosed?: () => void; still?: boolean } = {}) {
   const button = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -33,8 +34,7 @@ export function useSheet(id: string, { onShow, onClosed }: { onShow?: () => void
     dialog.current!.showModal();
     setOpen(true);
     onShow?.();
-    // The browser brings into view what takes the focus, and the page would move behind the window.
-    window.scrollTo({ left, top, behavior: 'instant' });
+    if (still) window.scrollTo({ left, top, behavior: 'instant' });
   }
   function close() {
     if (dialog.current!.open) dialog.current!.close();
