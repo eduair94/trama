@@ -72,9 +72,9 @@ export default function Method() {
       <h2>Lista de psiquiatras</h2>
       <p>
         Una persona figura en la <Inside href="/psiquiatras">lista</Inside> cuando se cumplen dos cosas: una institución o su propia página
-        dice dónde atiende o enseña, y su título está en el registro del Ministerio de Salud Pública. Un programa junta los datos y, si el
-        nombre puede ser de dos personas, no publica a ninguna. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien no
-        quiera estar puede pedirlo desde <Inside href="/contacto">Contacto</Inside>.
+        dice dónde atiende o enseña, y su título está en el registro del Ministerio de Salud Pública. Un programa junta los datos, la
+        mayoría cada semana, y, si el nombre puede ser de dos personas, no publica a ninguna. No hay puntajes, opiniones ni denuncias, y
+        nadie paga por figurar. Quien no quiera estar puede pedirlo desde <Inside href="/contacto">Contacto</Inside>.
       </p>
       <h2 id="investigacion">Catálogo de investigación</h2>
       <p>

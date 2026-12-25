@@ -120,7 +120,7 @@ const AtInstitution = ({ practice }: { practice: Practice }) => {
       )}
       {place.kind === 'seguro' && <p className="mt-2">Lo que se paga depende de tu plan. La página no publica precios.</p>}
       {place.caveat && <p className="mt-2 text-muted">{place.caveat}</p>}
-      <ReadOn source={place.source} day={place.readOn ?? DIRECTORY.checkedOn} />
+      <ReadOn source={place.source} day={DIRECTORY.readOn[practice.institution]} />
     </Row>
   );
 };

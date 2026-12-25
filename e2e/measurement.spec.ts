@@ -43,8 +43,24 @@ test('a yes measures the news and stops before the help page', async ({ page }) 
   await page.goto('/noticias');
   await question(page).getByRole('button', { name: 'Acepto' }).click();
   await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
-  expect(outside.map((address) => new URL(address).hostname).sort()).toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
+  // The queue is filled before the browser asks for the scripts.
+  await expect
+    .poll(() => outside.map((address) => new URL(address).hostname).sort())
+    .toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
   expect(await clarity(page)).toEqual(['consentv2']);
+  // Google's script acts on its own at 'js': what limits it has to be in the queue by then.
+  const before = await page.evaluate(() => {
+    const queue = (window.dataLayer ?? []).map((entry) => [...(entry as IArguments)] as [string, unknown, unknown?]);
+    return queue.slice(
+      0,
+      queue.findIndex(([kind]) => kind === 'js'),
+    );
+  });
+  expect(before[0]).toMatchObject(['consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]);
+  expect(before[1]).toMatchObject([
+    'set',
+    { send_page_view: false, allow_google_signals: false, cookie_domain: 'none', cookie_prefix: 'trama', page_title: '/noticias' },
+  ]);
 
   await page.locator('main h2 a, main h3 a').first().click();
   await expect.poll(async () => (await sent(page)).length).toBe(2);
@@ -135,6 +151,17 @@ test('a source that is opened counts, by its site only', async ({ page }) => {
   await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
   await page.locator('main a[href^="https://iris.paho.org"]').click();
   expect((await sent(page))[1]).toEqual(['source_open', 'iris.paho.org']);
+});
+
+test('going to another site of the family is not opening a source', async ({ page }) => {
+  await watch(page);
+  await page.goto('/como-trabajamos');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
+  await page.locator('[data-family]').getByRole('link', { name: 'Con la tuya' }).click();
+  await page.locator('main a[href^="https://iris.paho.org"]').click();
+  expect((await sent(page)).slice(1)).toEqual([['source_open', 'iris.paho.org']]);
 });
 
 test('a phone link or a new tab does not end the measurement, and help still loads anew', async ({ page, context }) => {

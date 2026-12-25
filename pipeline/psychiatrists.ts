@@ -1,6 +1,6 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import { INSTITUTIONS, type InstitutionKey } from '@/content/institutions';
+import { CEILINGS, INSTITUTIONS, institution as entryOf, type InstitutionKey } from '@/content/institutions';
 import { PRIVATE_PRACTICE } from '@/content/private-practice';
 import { REMOVED } from '@/content/removed-psychiatrists';
 import { TEACHERS } from '@/content/teaching';
@@ -10,15 +10,17 @@ import { plain, slugify } from '@/lib/text';
 import { fetchText, mapLimit } from './http';
 
 /*
- * The directory of psychiatrists. It runs by hand (`npm run jobs -- psychiatrists`) and writes
- * `content/psychiatrists.json`, which a person reads as a diff before it is published.
+ * The directory of psychiatrists: writes `content/psychiatrists.json`. `.github/workflows/directory.yml` runs it every
+ * week and publishes the result; a person can run it too (`npm run jobs -- psychiatrists`). What it cannot settle on its
+ * own it leaves as it was and reports in a line that starts with REVISAR, which turns that run red. A page that is only
+ * down waits: it is reported when three weeks go by.
  *
  * A person is listed only when both are true: an institution, or their own page, says where they work now, and the
  * register of the Ministry has their title in psychiatry. The register alone would list people who no longer practise.
  * Its identity numbers are used here to count people and are never written down.
  */
 const FILE = 'content/psychiatrists.json';
-/** MP asks programs to prove they are a browser, so a person saves its pages (and updates `readOn` in INSTITUTIONS). */
+/** MP asks programs to prove they are a browser, so a person saves its pages from time to time. */
 const MP_COPIES = 'data/mp';
 
 export interface Name {
@@ -37,6 +39,9 @@ export interface Registered {
   name: string;
   titles: Care[];
 }
+
+/** Could not read it today; next week may be fine. Any other failure means that something changed. */
+class NotNow extends Error {}
 
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 const TITLE = /^(?:(?:prof|adj|agd[ao]|dr|dra)\s*\.?\s+)+/i;
@@ -151,6 +156,8 @@ export function parseBritanico(json: string, care: Care): Row[] {
 
 export function parseCosem(html: string, care: Care): Row[] {
   const $ = load(html);
+  // Each clinic has a heading and a row of titles. A heading we miss would put its doctors in the clinic above.
+  if ($('.equipo_separador').length !== $('.equipo_titulo').length) throw new Error('cambió la forma de nombrar las clínicas');
   let place: Place | undefined;
   const rows: Row[] = [];
   for (const node of $('.contendor_horarios_medicos .equipo_separador, .contendor_horarios_medicos .equipo_entrada').toArray()) {
@@ -170,7 +177,8 @@ export function parseCosem(html: string, care: Care): Row[] {
       .toArray()
       .map((cell) => tidy($(cell).text()));
     const hours = [...(cells[2] ?? '').matchAll(/([A-Za-zÁÉÍÓÚáéíóú]+):\s*([^A-Za-z]+)/g)].map((day) => hoursOf(`${day[1]} ${day[2]}`));
-    rows.push({ ...familyFirst(cells[0]!), care, place: { ...place!, hours } });
+    if (!place || !cells[0]) throw new Error('hay una fila sin clínica o sin nombre');
+    rows.push({ ...familyFirst(cells[0]), care, place: { ...place, hours } });
   }
   return rows;
 }
@@ -289,7 +297,8 @@ export function parseRegister(csv: string): Registered[] {
 }
 
 export type Match =
-  { person: Registered; name: Name } | { problem: 'sin apellido o nombre' | 'no está en el registro' | 'más de una persona' };
+  | { person: Registered; name: Name }
+  | { problem: 'sin apellido o nombre' | 'no está en el registro' | 'más de una persona' | 'antes podía ser más de una persona' };
 /** People whose page and register spell the name differently, checked one by one: words of the page, name in the register. */
 const SAME_PERSON: Record<string, string> = {
   'florencia pamparato rubino': 'FLORENCIA PAMPARATO RUBIDO',
@@ -305,8 +314,22 @@ const SAME_PERSON: Record<string, string> = {
  * register, initials included, and spelled the same: Fernández and Hernández are a letter apart, Mario and María too.
  * A surname on its own has to be the first one.
  */
+const reviewed = (name: Name) => SAME_PERSON[words(name.unsplit ?? `${name.given} ${name.family}`).join(' ')];
+const isReviewed = (name: Name) => reviewed(name) !== undefined;
+/** Somebody we already list, also after the Ministry adds or drops one of their names. */
+export function inRegister(name: string, register: Registered[]) {
+  const exact = register.filter((person) => person.name === name);
+  if (exact.length) return exact.length === 1 ? exact[0] : undefined;
+  const known = words(name);
+  const alike = register.filter((person) => {
+    const official = words(person.name);
+    const [short, long] = official.length < known.length ? [official, known] : [known, official];
+    return short.length > 2 && short.every((word) => long.includes(word));
+  });
+  return alike.length === 1 ? alike[0] : undefined;
+}
 export function matchName(name: Name, register: Registered[]): Match {
-  const known = SAME_PERSON[words(name.unsplit ?? `${name.given} ${name.family}`).join(' ')];
+  const known = reviewed(name);
   const same = register.filter((person) => person.name === known);
   if (same.length === 1) return { person: same[0]!, name };
   if (!name.unsplit) return matchSplit(name, register);
@@ -369,6 +392,10 @@ export const displayName = ({ given, family }: Name, accents: Map<string, string
     })
     .replace(/(?<= )(De( L(a|as|os))?|Del|Di|Y)(?= )/g, (particle) => particle.toLowerCase());
 
+/** The same order whether an institution was read now or kept from before. */
+const ORDER = Object.keys(INSTITUTIONS);
+const inOrder = (practices: Practice[]) => practices.sort((a, b) => ORDER.indexOf(a.institution) - ORDER.indexOf(b.institution));
+
 interface Finding {
   institution?: InstitutionKey;
   row: Row;
@@ -379,14 +406,37 @@ interface Entry {
   names: Name[];
   practices: Map<InstitutionKey, Practice>;
 }
-export function assemble(findings: Finding[], register: Registered[], before: Listed[]) {
+/** `kept` are the institutions that could not be read this time: their people stay as they were. */
+export function assemble(
+  findings: Finding[],
+  register: Registered[],
+  before: Listed[],
+  { kept = [], doubtful = [] }: { kept?: InstitutionKey[]; doubtful?: string[] } = {},
+) {
   const accents = accentsFrom(findings.map(({ row }) => row));
-  const slugs = new Map(before.map((person) => [person.register, person.slug]));
+  const named = new Set(before.map((earlier) => earlier.register));
+  const earlierOnes = before.map((earlier) => {
+    const person = inRegister(earlier.register, register);
+    const isTaken = person && person.name !== earlier.register && named.has(person.name);
+    return { earlier, person: isTaken ? undefined : person };
+  });
+  const slugs = new Map(earlierOnes.flatMap(({ earlier, person }) => (person ? [[person.id, earlier.slug] as const] : [])));
+  const unclear = new Set(doubtful);
+  let cleared = 0;
   const people = new Map<string, Entry>();
   const problems = new Set<string>();
+  const unmatched: string[][] = [];
   for (const { institution, row } of findings) {
-    const match = matchName(row, register);
+    let match = matchName(row, register);
+    const mark = fingerprint(`${row.unsplit ?? `${row.given} ${row.family}`}`);
+    if ('problem' in match && match.problem === 'más de una persona') unclear.add(mark);
+    // One of two people with that name left the register: it does not say which of them works there.
+    else if ('person' in match && unclear.has(mark) && !isReviewed(row)) {
+      match = { problem: 'antes podía ser más de una persona' };
+      cleared++;
+    }
     if ('problem' in match) {
+      unmatched.push(words(`${row.given} ${row.family}`));
       problems.add(`${institution ?? 'particular'}: ${row.given} ${row.family}: ${match.problem}`);
       continue;
     }
@@ -410,12 +460,29 @@ export function assemble(findings: Finding[], register: Registered[], before: Li
     if (known) known.hours = [...new Set([...(known.hours ?? []), ...hours])];
     else practice.places.push({ ...rest, hours });
   }
+  for (const { earlier, person } of earlierOnes) {
+    const practices = earlier.practices.filter((practice) => kept.includes(practice.institution));
+    if (!practices.length || !person || REMOVED.includes(fingerprint(person.name))) continue;
+    const entry: Entry = people.get(person.id) ?? { person, names: [], practices: new Map() };
+    people.set(person.id, entry);
+    entry.names.push({ given: earlier.name, family: '' });
+    for (const practice of practices) entry.practices.set(practice.institution, structuredClone(practice));
+  }
   const own = new Map(
     PRIVATE_PRACTICE.flatMap((practice) => {
       const match = matchName(practice.name, register);
       return 'person' in match ? [[match.person.id, practice.slug] as const] : [];
     }),
   );
+  // One word may differ: a surname misspelled on the page. It only decides whether a person should look.
+  const isNamed = (official: string) =>
+    unmatched.some((row) => row.length > 1 && row.filter((word) => !words(official).includes(word)).length < 2);
+  /** Gone although a page still names them, or because the register does: it may be a new homonym or a corrected name. */
+  const unexplained = earlierOnes.filter(({ earlier, person }) => {
+    if (REMOVED.includes(fingerprint(earlier.register))) return false;
+    return !person || (!people.has(person.id) && isNamed(earlier.register));
+  }).length;
+  const renamed = earlierOnes.filter(({ earlier, person }) => person && person.name !== earlier.register).length;
   const taken = new Set([...slugs.values(), ...own.values()]);
   const listed = [...people.values()].map(({ person, names, practices }): Listed => {
     const official = new Set(words(person.name));
@@ -423,7 +490,7 @@ export function assemble(findings: Finding[], register: Registered[], before: Li
     const exact = names.filter((name) => wordsOf(name).every((word) => official.has(word)));
     const longest = (exact.length ? exact : names).toSorted((a, b) => wordsOf(b).length - wordsOf(a).length)[0]!;
     const name = displayName(longest, accents);
-    let slug = own.get(person.id) ?? slugs.get(person.name);
+    let slug = own.get(person.id) ?? slugs.get(person.id);
     if (!slug) {
       slug = slugify(name);
       if (taken.has(slug)) slug = slugify(person.name);
@@ -435,9 +502,16 @@ export function assemble(findings: Finding[], register: Registered[], before: Li
         if (!place.address) delete place.address;
         if (!place.note) delete place.note;
       }
-    return { slug, name, register: person.name, titles: person.titles.toSorted(), practices: [...practices.values()] };
+    return { slug, name, register: person.name, titles: person.titles.toSorted(), practices: inOrder([...practices.values()]) };
   });
-  return { people: listed.sort((a, b) => a.name.localeCompare(b.name, 'es')), problems: [...problems].sort() };
+  return {
+    people: listed.sort((a, b) => a.name.localeCompare(b.name, 'es')),
+    problems: [...problems].sort(),
+    doubtful: [...unclear].sort(),
+    cleared,
+    unexplained,
+    renamed,
+  };
 }
 
 /** The page of the register names its file by month, so the link is read from it. */
@@ -452,7 +526,21 @@ async function readRegister() {
   return { register, on: `${day[3]}-${String(month).padStart(2, '0')}-${day[1]!.padStart(2, '0')}` };
 }
 
+/** After looking at the page, a person accepts that it lost people: ACCEPT=casmu npm run jobs -- psychiatrists */
+const isAccepted = (institution: InstitutionKey) => (process.env.ACCEPT ?? '').split(/[\s,]+/).includes(institution);
+/** One list among several of an institution: empty means that it changed, not that everybody left. */
+const filled = (institution: InstitutionKey, rows: Row[], list: string) => {
+  if (!rows.length && !isAccepted(institution)) throw new Error(`la lista "${list}" vino vacía`);
+  return rows;
+};
 const read = (key: InstitutionKey) => fetchText(INSTITUTIONS[key].source.url);
+const isPassing = (error: Error) =>
+  error instanceof NotNow || error.name === 'TimeoutError' || /^(HTTP (403|408|429|5\d\d)|fetch failed)/.test(error.message);
+/** Day the copies of MP were saved. */
+const savedOn = () => {
+  const oldest = Math.min(...readdirSync(MP_COPIES).map((file) => statSync(`${MP_COPIES}/${file}`).mtimeMs));
+  return new Date(oldest).toLocaleDateString('en-CA', { timeZone: 'America/Montevideo' });
+};
 const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
   britanico: async () => {
     const rows = async (id: number, care: Care) =>
@@ -462,7 +550,7 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
         ),
         care,
       );
-    return [...(await rows(27, 'adultos')), ...(await rows(38, 'ninos'))];
+    return [...filled('britanico', await rows(27, 'adultos'), 'adultos'), ...filled('britanico', await rows(38, 'ninos'), 'pediátrica')];
   },
   cosem: async () => {
     const rows = async (id: number, care: Care) =>
@@ -473,14 +561,14 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
         }),
         care,
       );
-    return [...(await rows(15, 'adultos')), ...(await rows(47, 'ninos'))];
+    return [...filled('cosem', await rows(15, 'adultos'), 'adultos'), ...filled('cosem', await rows(47, 'ninos'), 'pediátrica')];
   },
   evangelico: async () => {
     const rows: Row[] = [];
     for (const specialty of ['Psiquiatría', 'Psiquiatría Infantil', 'Adolescentes Psiquiatría', 'Adicciones - Psiquiatra'])
       for (let page = 1; page <= 5; page++) {
         const html = await fetchText(`${INSTITUTIONS.evangelico.source.url}?${new URLSearchParams({ specialty, page: String(page) })}`);
-        rows.push(...parseEvangelico(html));
+        rows.push(...filled('evangelico', parseEvangelico(html), `${specialty}, página ${page}`));
         if (
           page >=
           Number(
@@ -495,15 +583,15 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
   },
   mp: async () => {
     if (!existsSync(MP_COPIES))
-      throw new Error(`mp: guardá en ${MP_COPIES} las páginas de Adultos, Pediatría y Punta del Este, desde el navegador`);
-    return readdirSync(MP_COPIES).flatMap((file) => parseMp(readFileSync(`${MP_COPIES}/${file}`, 'utf8')));
+      throw new NotNow(`guardá en ${MP_COPIES} las páginas de Adultos, Pediatría y Punta del Este, desde el navegador`);
+    return readdirSync(MP_COPIES).flatMap((file) => filled('mp', parseMp(readFileSync(`${MP_COPIES}/${file}`, 'utf8')), file));
   },
   summum: async () => {
     const api = 'https://api-gateway-externo.azurewebsites.net/api/administracion/cartilla?tipoCartilla=PROFESIONALES';
     const lists = await mapLimit(['clasica', 'access', 'pmc'], 1, (list) =>
       fetchText(`${api}&Cartilla=${list}&pagina=1&CantidadRegistrosPorPagina=60&query=psiquiatria`),
     );
-    return lists.flatMap(parseSummum);
+    return lists.flatMap((json, index) => filled('summum', parseSummum(json), `${index + 1} de la cartilla`));
   },
   casmu: async () => parseCasmu(await read('casmu')),
   camec: async () => parseFolded(await read('camec'), '.elementor-tab-title', withComma, 'Colonia'),
@@ -518,29 +606,160 @@ const READERS: Record<InstitutionKey, () => Promise<Row[]>> = {
     ),
 };
 
+interface Earlier {
+  registerOn: string;
+  /** People with the title in the register that day. */
+  registered: number;
+  /** Fingerprints of published names that could be two people. They stay so even if one of the two leaves the register. */
+  doubtful: string[];
+  readOn: Partial<Record<InstitutionKey, string>>;
+  people: Listed[];
+}
+const daysSince = (day: string) => Math.round((Date.parse(today()) - Date.parse(day)) / 86_400_000);
+/** Days before a person should look: the job reads most pages every week, and a person reads the rest. */
+const WEEKLY_LIMIT = 20;
+const BY_HAND_LIMIT = 120;
+const BY_HAND: InstitutionKey[] = ['mp', 'udelar'];
+
+/** The Ministry publishes prices in January and July, each on a page of its own. */
+export function nextPrices(url: string) {
+  const [, month, year] = url.match(/(enero|julio)-(\d{4})$/) ?? [];
+  if (!month) throw new Error('la dirección de los precios no termina en mes y año');
+  return url.replace(/(enero|julio)-\d{4}$/, month === 'enero' ? `julio-${year}` : `enero-${Number(year) + 1}`);
+}
+
+const titleOf = (html: string) => tidy(load(html)('title').first().text()).slice(0, 60);
+/** What a private practice page must still say for its entry to stand: the surname and the phone. Some sites answer
+ * programs with a waiting page now and then: that is not reading it. */
+const WAITING = /one moment|just a moment|un momento|attention required|checking your browser|verificando/i;
+export function missingFrom(html: string, practice: { name: Name; phone?: string }) {
+  const $ = load(html);
+  const text = $.text();
+  if (WAITING.test($('title').text())) throw new NotNow(`devolvió otra cosa: "${titleOf(html)}"`);
+  const digits = (value: string) => value.replace(/\D/g, '').replace(/^0/, '');
+  const surname = words(practice.name.family).every((word) => plain(text).includes(word));
+  const phone = !practice.phone || digits(html).includes(digits(practice.phone));
+  return [...(surname ? [] : ['el apellido']), ...(phone ? [] : ['el teléfono'])];
+}
+
+/** Things written by hand that changed at their source: only a person can update them. */
+async function changedByHand() {
+  const isGone = (error: Error) => /HTTP (404|410)/.test(error.message);
+  const practices = await mapLimit(PRIVATE_PRACTICE, 4, async (practice) => {
+    const old =
+      daysSince(practice.checkedOn) > BY_HAND_LIMIT ? [`REVISAR ${practice.slug}: leída por última vez el ${practice.checkedOn}`] : [];
+    try {
+      const html = await fetchText(practice.source.url);
+      const missing = missingFrom(html, practice);
+      return [
+        ...old,
+        ...(missing.length ? [`REVISAR ${practice.slug}: su página ya no dice ${missing.join(' ni ')}. Título: "${titleOf(html)}"`] : []),
+      ];
+    } catch (error) {
+      return [
+        ...old,
+        `${isGone(error as Error) ? 'REVISAR ' : ''}${practice.slug}: su página no se pudo leer (${(error as Error).message})`,
+      ];
+    }
+  });
+  const next = nextPrices(CEILINGS.url);
+  const named = new RegExp(
+    next
+      .match(/(\w+)-(\d{4})$/)!
+      .slice(1)
+      .join('.{1,6}'),
+    'i',
+  );
+  const prices = await fetchText(next).then(
+    (html) => (named.test(load(html)('h1, title').text()) ? [`REVISAR precios: el MSP publicó los nuevos en ${next}`] : []),
+    (error: Error) => (isGone(error) ? [] : [`precios: no se pudo ver si hay nuevos (${error.message})`]),
+  );
+  return [...practices.flat(), ...prices];
+}
+
+type Group = Care | 'todos';
+const countOf = (people: Listed[], institution: InstitutionKey, group: Group = 'todos') =>
+  people.filter((person) =>
+    person.practices.some((practice) => practice.institution === institution && (group === 'todos' || practice.care.includes(group))),
+  ).length;
+/** A list that empties, or loses many people at once, probably changed its format. */
+export const shrank = (before: number, now: number) => (before > 0 && now === 0) || before - now > Math.max(3, before * 0.3);
+/** What is wrong with a reading compared to the one before, if anything. */
+export function lossOf(before: Listed[], now: Listed[], institution: InstitutionKey) {
+  for (const group of ['todos', 'adultos', 'ninos', 'adolescentes'] as const) {
+    const [then, left] = [countOf(before, institution, group), countOf(now, institution, group)];
+    if (shrank(then, left)) return `pasó de ${then} a ${left} personas (${group})`;
+  }
+  return undefined;
+}
+
 export async function psychiatrists() {
-  const before = JSON.parse(readFileSync(FILE, 'utf8')) as { people: Listed[] };
-  const [{ register, on }, lists] = await Promise.all([
+  const before = JSON.parse(readFileSync(FILE, 'utf8')) as Earlier;
+  const keys = Object.keys(READERS) as InstitutionKey[];
+  /** Institutions that stay as they were, and why. `look`: a person has to see it now. */
+  const failed = new Map<InstitutionKey, { reason: string; look: boolean }>();
+  const [{ register, on }, lists, byHand] = await Promise.all([
     readRegister(),
-    mapLimit(Object.keys(READERS) as InstitutionKey[], 4, async (institution) => {
-      const rows = await READERS[institution]().catch((error: Error) => {
-        throw new Error(`${institution}: ${error.message}`);
-      });
-      // Every one of these pages has psychiatrists: none found means it changed, and publishing would erase them.
-      if (!rows.length) throw new Error(`${institution}: no se encontró a nadie`);
-      return rows.map((row): Finding => ({ institution, row }));
+    mapLimit(keys, 4, async (institution) => {
+      try {
+        const rows = filled(institution, await READERS[institution](), 'entera');
+        // Accepting a loss is not accepting a page that was never read.
+        if (!rows.length && countOf(before.people, institution) > 3) throw new Error('vino vacía y tenía más de tres personas');
+        return rows.map((row): Finding => ({ institution, row }));
+      } catch (error) {
+        failed.set(institution, { reason: (error as Error).message, look: !isPassing(error as Error) });
+        return [];
+      }
     }),
+    changedByHand(),
   ]);
+  if (register.length < before.registered * 0.97)
+    throw new Error(`el registro pasó de ${before.registered} a ${register.length} personas: puede haber venido cortado`);
+  // Without a match, whoever asked to leave would be listed again under the corrected name.
+  const known = new Set(register.map((person) => fingerprint(person.name)));
+  const lost = REMOVED.filter((mark) => !known.has(mark)).length;
+  if (lost)
+    throw new Error(`${lost} huellas de removed-psychiatrists.ts no están en el registro: rehacelas con el nombre actual, o borralas`);
   const own = PRIVATE_PRACTICE.map(({ name }): Finding => ({ row: name }));
-  const { people, problems } = assemble([...lists.flat(), ...own], register, before.people);
-  writeFileSync(FILE, `${JSON.stringify({ registerOn: on, checkedOn: today(), people }, null, 2)}\n`);
-  const now = new Set(people.map((person) => person.slug));
-  const gone = before.people.filter((person) => !now.has(person.slug)).map((person) => person.slug);
+  const build = () => {
+    const findings = lists.flat().filter(({ institution }) => !failed.has(institution!));
+    return assemble([...findings, ...own], register, before.people, { kept: [...failed.keys()], doubtful: before.doubtful });
+  };
+  const first = build().people;
+  for (const key of keys) {
+    const loss = failed.has(key) || isAccepted(key) ? undefined : lossOf(before.people, first, key);
+    if (loss) failed.set(key, { reason: loss, look: true });
+  }
+  const { people, problems, doubtful, cleared, unexplained, renamed } = build();
+  const blank = people.flatMap((person) => person.practices.flatMap((practice) => practice.places)).filter((p) => !p.name || !p.department);
+  if (blank.length) throw new Error(`${blank.length} lugares sin nombre o departamento`);
+  const readOn = Object.fromEntries(
+    keys.map((key) => [key, failed.has(key) ? before.readOn[key] : key === 'mp' ? savedOn() : (entryOf(key).readOn ?? today())]),
+  );
+  writeFileSync(FILE, `${JSON.stringify({ registerOn: on, registered: register.length, readOn, doubtful, people }, null, 2)}\n`);
+  const slugs = (list: Listed[]) => new Set(list.map((person) => person.slug));
+  const [then, now] = [slugs(before.people), slugs(people)];
+  const [gone, added] = [[...then].filter((slug) => !now.has(slug)), [...now].filter((slug) => !then.has(slug))];
+  const old = keys.filter((key) => daysSince(readOn[key] ?? '2000-01-01') >= (BY_HAND.includes(key) ? BY_HAND_LIMIT : WEEKLY_LIMIT));
+  // The log of the weekly run is public: there it has counts, not names of people who left or could not be confirmed.
+  const names = (list: string[]) => (process.env.CI || !list.length ? '' : `: ${list.join(', ')}`);
   return [
     `${people.length} personas, de ${register.length} con título`,
-    ...lists.map((list) => `${list[0]!.institution}: ${list.length} filas`),
-    ...(gone.length ? [`Ya no figuran: ${gone.join(', ')}`] : []),
-    `Sin publicar (${problems.length}):`,
-    ...problems,
+    ...keys.map((key) => `${key}: ${countOf(people, key)} personas, ${failed.has(key) ? `sin leer: ${failed.get(key)!.reason}` : 'leída'}`),
+    `Nuevas: ${added.length}${names(added)}`,
+    `Ya no figuran: ${gone.length}${names(gone)}`,
+    ...[...failed].filter(([, { look }]) => look).map(([key, { reason }]) => `REVISAR ${key}: ${reason}`),
+    ...old.map((key) => `REVISAR ${key}: leída por última vez el ${readOn[key]}`),
+    ...(daysSince(on) > BY_HAND_LIMIT ? [`REVISAR registro del MSP: tiene datos al ${on}`] : []),
+    ...(unexplained
+      ? [`REVISAR salidas: ${unexplained} personas ya no figuran y no porque su institución las haya sacado; corré la tarea a mano`]
+      : []),
+    ...(renamed ? [`REVISAR registro: ${renamed} personas cambiaron de nombre; mirá el cambio en psychiatrists.json`] : []),
+    ...(cleared
+      ? [`REVISAR nombres: ${cleared} filas que podían ser de dos personas ahora coinciden con una sola; corré la tarea a mano`]
+      : []),
+    ...byHand,
+    `Sin publicar: ${problems.length}`,
+    ...(process.env.CI ? [] : problems),
   ];
 }

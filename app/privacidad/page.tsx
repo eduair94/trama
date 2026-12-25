@@ -16,11 +16,12 @@ export default async function Privacy() {
       <h2>Si sólo leés</h2>
       <p>
         Si no aceptaste la medición, no hay cookies de seguimiento, no registramos qué páginas visitás y tu navegador no se conecta con
-        ninguna otra empresa: las letras y las imágenes salen de este mismo sitio. Nunca hay publicidad.
+        ninguna otra empresa, salvo Cloudflare: las letras y las imágenes salen de este mismo sitio. Nunca hay publicidad.
       </p>
       <p>
-        El sitio pasa por Cloudflare, que recibe la dirección de internet de cada visita para entregarla y frenar ataques, y nos muestra
-        totales sin datos personales.
+        El sitio pasa por Cloudflare, que recibe la dirección de internet de cada visita para entregarla y frenar ataques. También mide
+        cuánto tarda en cargar cada página, sin cookies: recibe la dirección de la página sin lo que buscaste, desde dónde llegaste y tu
+        tipo de navegador. A nosotros nos muestra totales sin datos personales.
       </p>
       <p>
         Cuando una página falla, guardamos el error en Sentry, un servicio para encontrar fallas: qué página fue y qué se rompió. Va sin tu
@@ -76,13 +77,24 @@ export default async function Privacy() {
       <p>
         Publicamos datos de tu trabajo que ya son públicos: tu nombre y tu título en el registro del Ministerio de Salud Pública, y los
         lugares, horarios y teléfonos que publica tu institución o tu propia página. No publicamos tu cédula ni tu domicilio particular.
-        Pedí un cambio o la baja desde <Inside href="/contacto?sobre=/psiquiatras">Contacto</Inside>, sin explicar por qué.
+      </p>
+      <p>
+        Así leemos la ley 18.331, sin que sea un dictamen: el consentimiento previo no es necesario cuando los datos vienen de fuentes
+        públicas (<Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/9">artículo 9, literal A</Outside>), el{' '}
+        <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/9_BIS">artículo 9 bis</Outside> dice cuáles son, y en esos casos
+        también se pueden comunicar (<Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/17">artículo 17, literal B</Outside>).
+      </p>
+      <p>
+        Igual podés pedir un cambio o la baja desde <Inside href="/contacto?sobre=/psiquiatras">Contacto</Inside>, sin explicar por qué. La
+        ley da cinco días hábiles como máximo para hacerlo o responderte (
+        <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/15">artículo 15</Outside>).
       </p>
       <h2>Tus derechos</h2>
       <p>
-        La <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008">ley 18.331</Outside> te da derecho a ver, corregir y borrar tus
-        datos. Pedilo desde <Inside href="/contacto">Contacto</Inside>. Responsable de la base: {SITE.responsible}. También podés reclamar
-        ante la{' '}
+        La <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008">ley 18.331</Outside> te da derecho a ver (
+        <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/14">artículo 14</Outside>), corregir y borrar tus datos (
+        <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/15">artículo 15</Outside>). Pedilo desde{' '}
+        <Inside href="/contacto">Contacto</Inside>. Responsable de la base: {SITE.responsible}. También podés reclamar ante la{' '}
         <Outside href="https://www.gub.uy/unidad-reguladora-control-datos-personales/">
           Unidad Reguladora y de Control de Datos Personales
         </Outside>

@@ -25,28 +25,32 @@ declare global {
 const loaded = () => Boolean(window.gtag || window.clarity);
 const load = (src: string) => document.head.append(Object.assign(document.createElement('script'), { src, async: true }));
 
-function startAnalytics(id: string) {
+function startAnalytics(id: string, page: Record<string, string>) {
   if (window.gtag) return;
   const layer = (window.dataLayer ??= []);
   // Google's tag only reads `arguments` objects from its queue, not arrays.
   window.gtag = function () {
     layer.push(arguments);
   };
-  window.gtag('js', new Date());
   window.gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
     analytics_storage: 'granted',
   });
-  window.gtag('config', id, {
+  const settings = {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     cookie_domain: 'none',
     cookie_prefix: GA_COOKIE_PREFIX,
     cookie_expires: GA_COOKIE_SECONDS,
-  });
+  };
+  // Google's script starts the measurement by itself at 'js', before it reads 'config': without this 'set' it counts
+  // the page with the document's title and leaves its own cookies on cambio-uruguay.com.
+  window.gtag('set', { ...settings, ...page });
+  window.gtag('js', new Date());
+  window.gtag('config', id, settings);
   load(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
 }
 
@@ -107,7 +111,8 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (!link || !loaded()) return;
       const web = link.protocol.startsWith('http');
       if (web && link.origin !== origin) {
-        if (!running.current || event.type !== 'click') return;
+        // The other two sites of the family are not sources.
+        if (!running.current || event.type !== 'click' || link.closest('[data-family]')) return;
         window.gtag?.('event', 'source_open', { link_domain: link.hostname });
         window.clarity?.('event', 'source_open');
       } else if (!mayMeasure(link.href, origin)) {
@@ -152,7 +157,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
     const page = { page_location: withoutClickIds(href), page_title: path };
     if (gaId) {
       Object.assign(window, { [`ga-disable-${gaId}`]: false });
-      startAnalytics(gaId);
+      startAnalytics(gaId, page);
     }
     if (clarityId && !running.current) startClarity(clarityId);
     running.current = true;

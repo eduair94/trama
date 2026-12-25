@@ -9,7 +9,7 @@ export interface Institution {
   kind: Kind;
   /** The page where it lists its doctors. */
   source: Source;
-  /** Day a person read or saved that page. Without it, the job reads it: `DIRECTORY.checkedOn`. */
+  /** Day a person read that page, when the job does not. */
   readOn?: string;
   /** What to know about that page. */
   caveat?: string;
@@ -38,7 +38,6 @@ export const INSTITUTIONS = {
     name: 'MP',
     kind: 'seguro',
     source: { name: 'MP, médicos', url: 'https://www.mp.com.uy/medicos/' },
-    readOn: '2026-12-24',
   },
   summum: {
     name: 'SUMMUM',
