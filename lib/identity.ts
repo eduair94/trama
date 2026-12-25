@@ -2,7 +2,8 @@ import { z } from 'zod';
 
 /**
  * Who signs in is checked by Firebase Authentication, asked from this server through its REST API. The reader's browser
- * runs nothing of Google on this site: with Google it goes to Google's own page and comes back; with a mail, never.
+ * runs nothing of Google on this site. It goes to a page of theirs and comes back: to choose the account, or for a moment
+ * when they open the link of the mail (Firebase does not let a new project change where that link leads).
  * https://docs.cloud.google.com/identity-platform/docs/reference/rest/v1/accounts
  */
 export const accountsOpen = () => Boolean(process.env.FIREBASE_API_KEY);

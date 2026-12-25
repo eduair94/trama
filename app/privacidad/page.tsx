@@ -88,8 +88,8 @@ export default async function Privacy() {
           <p>
             Quién entra lo comprueba Firebase, un servicio de Google que trabaja en Estados Unidos. Guarda tu correo, cuándo creaste la
             cuenta y cuándo entraste. Si entrás con Google, tu navegador va a una página de Google, que sabe que usás Trama; no le pedimos
-            tu nombre ni tu foto. Si entrás con un enlace, el correo lo manda Google.{' '}
-            <Outside href="https://firebase.google.com/support/privacy">Privacidad de Firebase</Outside>.
+            tu nombre ni tu foto. Si entrás con un enlace, el correo lo manda Google y el enlace pasa por una página suya antes de volver
+            acá. <Outside href="https://firebase.google.com/support/privacy">Privacidad de Firebase</Outside>.
           </p>
           <p>
             Una cookie de este sitio mantiene la sesión abierta 180 días. Los avisos los entrega la empresa de tu navegador (Google,
