@@ -113,6 +113,7 @@ test.describe('the menu on a phone', () => {
         [430, 932],
         [844, 390],
         [320, 256],
+        [360, 740, '200%'],
         [390, 844, '200%'],
       ] as [number, number, string?][]) {
         await page.setViewportSize({ width, height });
