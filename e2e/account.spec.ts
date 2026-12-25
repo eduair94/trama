@@ -90,6 +90,29 @@ test('everything is deleted, here and in Firebase', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Entrar con Google' })).toBeVisible();
 });
 
+test('nothing that is pressed moves when the browser says whether it takes notices', async ({ page }) => {
+  await enter(page);
+  // The code of the page waits, as on a slow phone.
+  let arrive = () => {};
+  const arrived = new Promise<void>((done) => (arrive = done));
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    await arrived;
+    await route.fallback();
+  });
+  await page.goto('/cuenta', { waitUntil: 'commit' });
+  const places = () =>
+    page
+      .getByRole('main')
+      .locator('button, summary, input:not([type=hidden])')
+      .evaluateAll((all) => all.map((node) => Math.round(node.getBoundingClientRect().top + window.scrollY)));
+  await expect(page.getByText('Borrar mi cuenta')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const before = await places();
+  arrive();
+  await expect(page.getByText(/bloqueados los avisos|no puede mostrar avisos|Avisarme en este navegador/)).toBeVisible();
+  expect((await places()).slice(0, before.length)).toEqual(before);
+});
+
 test('no link deletes an account: not from another site, nor on the way back from Google', async ({ page, baseURL }) => {
   const name = await enter(page);
   // The address of the test is not the one of the site for the browser: another site.
