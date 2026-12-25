@@ -181,7 +181,8 @@ export const AFTER: Step[] = [
   },
   {
     title: 'Un antidepresivo tarda',
-    detail: 'Suele demorar de 4 a 8 semanas. El sueño y el apetito pueden mejorar antes que el ánimo. A veces hay que probar más de uno.',
+    detail:
+      'Para la depresión, suele demorar de 4 a 8 semanas. El sueño y el apetito pueden mejorar antes que el ánimo. A veces hay que probar más de uno. Si te lo indicaron por otro motivo, el plazo puede ser más largo: preguntalo.',
     source: MEDLINE_ANTIDEPRESSANTS,
   },
   {

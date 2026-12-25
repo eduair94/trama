@@ -60,7 +60,9 @@ export const Unknowns = ({ items }: { items: string[] }) =>
 export const StepText = ({ step }: { step: Step }) => (
   <>
     <h3 className="text-h3">{step.title}</h3>
-    <p className="max-w-text">{step.detail}</p>
+    <p className="max-w-text">
+      <Dialable>{step.detail}</Dialable>
+    </p>
     {step.mail && (
       <p>
         Correo: <Mail address={step.mail} />

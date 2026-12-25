@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
-import { Filter, HelpBox, Report } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Details, Heading, Inside, Outside, Row, Section, Small, Sources } from '@/components/ui';
+import { Emergency, Filter, HelpBox, Report } from '@/components/blocks';
+import { Box, Bullets, Columns, Day, Details, Dialable, Heading, Inside, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { APA_MODEL, APPS, CHECKED_ON, GAPS } from '@/content/apps';
 import { addressOf, EVIDENCE, filtersFrom, findApps, NEEDS, storesOf, type App } from '@/lib/apps';
 import { pageMetadata } from '@/lib/metadata';
@@ -26,7 +26,11 @@ const Entry = ({ app }: { app: App }) => (
     {app.careful.length > 0 && (
       <div className="stack">
         <p className="font-bold">Antes de usarla</p>
-        <Bullets items={app.careful} />
+        <Bullets
+          items={app.careful.map((text) => (
+            <Dialable key={text}>{text}</Dialable>
+          ))}
+        />
       </div>
     )}
     <ul className="flex flex-wrap gap-x-6 font-sans">
@@ -145,7 +149,12 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
           </>
         }
       >
-        {filters.para === 'crisis' && <HelpBox className="mb-9" />}
+        {filters.para === 'crisis' && (
+          <div className="mb-9 space-y-5">
+            <Emergency />
+            <HelpBox />
+          </div>
+        )}
         <Section id="buscar" title="Elegir">
           <div className="space-y-5">
             <Filter title="Para qué" name="para" filters={filters} addressOf={addressOf} options={Object.entries(NEEDS)} />

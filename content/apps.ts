@@ -145,7 +145,7 @@ export const APPS: App[] = [
     name: 'Insomnia Coach',
     needs: ['sueno'],
     summary: 'Programa de cinco semanas para el insomnio, con diario de sueño y ejercicios de terapia cognitivo-conductual.',
-    inTreatment: 'Para hacer por cuenta propia, después de descartar lo que figura abajo. El diario se puede llevar a la consulta.',
+    inTreatment: 'Para hacer por cuenta propia, después de leer «Antes de usarla». El diario se puede llevar a la consulta.',
     maker: VETERANS,
     cost: 'Gratis',
     languages: 'Inglés',
@@ -168,7 +168,7 @@ export const APPS: App[] = [
     name: 'CBT-i Coach',
     needs: ['sueno'],
     summary: 'Diario de sueño y herramientas de la terapia cognitivo-conductual para el insomnio.',
-    inTreatment: 'Para acompañar esa terapia con un profesional. Se puede usar sola, pero su página aclara que no la reemplaza.',
+    inTreatment: 'Para acompañar esa terapia con un profesional. El diario se puede mirar juntos en cada sesión.',
     maker: VETERANS,
     cost: 'Gratis',
     languages: 'Inglés',
@@ -178,10 +178,15 @@ export const APPS: App[] = [
       studies: [study(27354394, 'Estudio con terapia'), study(41340824, 'Estudio de usuarios')],
     },
     privacy: VETERANS_DATA,
-    careful: [],
+    careful: [
+      'Es para usar durante la terapia con un profesional, no por cuenta propia. Para eso, el mismo organismo hizo Insomnia Coach.',
+    ],
     android: { id: 'gov.va.mobilehealth.ncptsd.cbti', updated: '2026-06-22' },
     iphone: { id: '655918660', updated: '2026-06-23' },
-    sources: [VETERANS_PRIVACY],
+    sources: [
+      { name: 'CBT-i Coach, página oficial (en inglés)', url: 'https://www.ptsd.va.gov/appvid/mobile/cbticoach_app_public.asp' },
+      VETERANS_PRIVACY,
+    ],
   },
   {
     slug: 'mindfulness-coach',
@@ -217,7 +222,7 @@ export const APPS: App[] = [
     languages: 'Inglés. No pudimos confirmar si hay meditaciones en español',
     evidence: {
       level: 'improved',
-      text: 'En un ensayo con 1.247 personas mejoraron el bienestar y los síntomas de depresión, y un poco la ansiedad. Lo terminaron sólo 300, y eso resta certeza.',
+      text: 'En un ensayo con 1.247 personas mejoraron el bienestar y los síntomas de depresión, y un poco la ansiedad. Lo terminaron sólo 300, y eso resta certeza. El resumen no dice qué pasó con el estrés.',
       studies: [study(39169217, 'Ensayo de 2024')],
     },
     privacy:
@@ -225,7 +230,7 @@ export const APPS: App[] = [
     careful: [],
     android: { id: 'meditofoundation.medito', updated: '2026-12-05' },
     iphone: { id: '1500780518', updated: '2026-12-06' },
-    sources: [{ name: 'Fundación Medito (en inglés)', url: 'https://meditofoundation.org/' }],
+    sources: [{ name: 'Fundación Medito, estudios sobre la app (en inglés)', url: 'https://meditofoundation.org/research' }],
   },
   {
     slug: 'smoke-free',
@@ -365,7 +370,10 @@ export const APPS: App[] = [
     },
     privacy:
       'En Google Play declara que recopila ubicación y datos personales, que puede compartir el identificador del teléfono y que no se pueden borrar.',
-    careful: ['La organización aclara que no reemplaza un tratamiento.', `Si hay peligro ahora, no alcanza con la app. ${CALL_HERE}`],
+    careful: [
+      'La organización aclara que no reemplaza un tratamiento.',
+      `Si hay peligro ahora, no alcanza con la app: llamá al 911 o a la emergencia de tu prestador. Para hablar con alguien, ${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular.`,
+    ],
     android: { id: 'uk.org.stem4.calmharm', updated: '2025-10-30' },
     iphone: { id: '961611581', updated: '2025-12-03' },
     sources: [{ name: 'Calm Harm, página oficial (en inglés)', url: 'https://calmharm.stem4.org.uk/' }],

@@ -44,6 +44,9 @@ export default function Guide() {
                 <Inside href="/familias">Guía para familiares</Inside>
               </p>
               <p>
+                <Inside href="/ayuda#acompanar">Cómo acompañar a alguien</Inside>
+              </p>
+              <p>
                 <Inside href="/ayuda#reclamar">Cómo reclamar</Inside>
               </p>
               <p>
