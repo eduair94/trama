@@ -15,7 +15,10 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = serviceBySlug((await params).slug);
   return service
-    ? pageMetadata(`/servicios/${service.slug}`, { title: service.name, description: clip(`${service.summary} ${whereOf(service)}.`, 170) })
+    ? pageMetadata(`/servicios/${service.slug}`, {
+        title: service.searchTitle ?? service.name,
+        description: clip(`${service.summary} ${whereOf(service)}.`, 170),
+      })
     : { title: 'No encontramos ese servicio' };
 }
 

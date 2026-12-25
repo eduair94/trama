@@ -12,6 +12,7 @@ import { Button, Inside, Outside, Page, Small } from './ui';
 /** Pages with something to read that do not fit in the row of the header. */
 const MORE = [
   { href: '/guia', label: 'Derechos y trámites' },
+  { href: '/ley-de-salud-mental', label: 'Ley de Salud Mental' },
   { href: '/tratamientos', label: 'Tratamientos' },
   { href: '/profesionales', label: 'Profesionales' },
   { href: '/boletin', label: 'Boletín' },
@@ -75,8 +76,8 @@ const FOOTER = [
 
 export const Footer = () => (
   <footer data-chrome className="border-t-3 border-line py-8 font-sans text-small">
-    <Page className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
-      <div className="max-w-text space-y-2.5">
+    <Page className="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-14">
+      <div className="stack max-w-text">
         <p>
           Trama reúne información pública y enlaza siempre a la fuente. Los textos los escribe una IA con controles automáticos. Todavía no
           los revisa un profesional de la salud.
@@ -86,9 +87,11 @@ export const Footer = () => (
           Responsable: {SITE.responsible}. Código abierto en <Outside href={SITE.repo}>GitHub</Outside>. Textos y datos propios con licencia{' '}
           <Outside href={SITE.license}>CC BY 4.0</Outside>.
         </p>
+        <p className="text-muted">Hecho con amor pensando en T. Si algún día visitas este sitio, espero sepas que nunca dejé de amarte.</p>
       </div>
       <nav aria-label="Sobre el sitio">
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-x-6 md:grid-cols-1">
+        {/* The margin takes back the air of the 44 px targets, so the first link is level with the text. As many columns as fit. */}
+        <ul className="-my-3 columns-[8rem] gap-x-6">
           {FOOTER.map((link) => (
             <li key={link.href}>
               <Inside href={link.href} alone>
@@ -98,9 +101,6 @@ export const Footer = () => (
           ))}
         </ul>
       </nav>
-      <p className="text-muted md:col-span-2">
-        Hecho con amor pensando en T. Si algún día visitas este sitio, espero sepas que nunca dejé de amarte.
-      </p>
     </Page>
   </footer>
 );

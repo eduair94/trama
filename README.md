@@ -2,7 +2,7 @@
 
 Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.
 
-**Sitio:** https://trama.cambio-uruguay.com
+**Sitio:** https://tramasalud.uy
 
 > Si necesitás hablar ahora: **0800 0767**, o ***0767** desde el celular. Gratis, las 24 horas, todos los días.
 
@@ -13,7 +13,7 @@ Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién
 - **Seguimiento.** Compromisos públicos con responsable, plazo y prueba de cumplimiento.
 - **Ayuda, Datos y Boletín.** Líneas oficiales y cómo atenderse; series con su fuente; un resumen los viernes.
 
-Los textos los escribe una IA con controles automáticos. Todavía no los revisa un profesional de la salud, y el sitio lo dice en cada nota. El método completo está en [Cómo trabajamos](https://trama.cambio-uruguay.com/como-trabajamos).
+Los textos los escribe una IA con controles automáticos. Todavía no los revisa un profesional de la salud, y el sitio lo dice en cada nota. El método completo está en [Cómo trabajamos](https://tramasalud.uy/como-trabajamos).
 
 ## Colaborar
 

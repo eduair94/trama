@@ -17,6 +17,13 @@
 | `trama-daily`   | 3:10                    | `clean backup alert`                               |
 | `trama-offsite` | 3:40                    | encrypted copy to Google Drive, read back; 30 kept |
 
+## Addresses
+
+`tramasalud.uy` is the site (`SITE_URL` in `production.env`). All of this lives in Cloudflare, not in the repository:
+
+- Zone `tramasalud.uy`: the bare domain and `www` point to the tunnel `trama-box13`; a redirect rule sends `www` to the bare domain. SPF and DMARC say the domain sends no mail: change them before the newsletter does.
+- Zone `cambio-uruguay.com`: a redirect rule sends the first address, `trama.cambio-uruguay.com`, to the same page here, except `/api/`. Keep it: old links and readers' feeds use it.
+
 ## First setup
 
 `bootstrap.sh` (idempotent, as root) creates the user, folders, units, timers, the CI key's forced command and the tunnel's token. Run it again after changing a unit, a timer or the gate: a deploy does not touch them.

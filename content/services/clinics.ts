@@ -404,12 +404,22 @@ export const CLINICA: Service[] = [
     people: ['ninos', 'adolescentes', 'adultos'],
     summary:
       'Centro diurno de Montevideo para niños y jóvenes de 6 a 22 años con dificultades de aprendizaje, discapacidad intelectual o problemas emocionales.',
-    about: ['Existe desde 1995.', 'Tiene convenios con INAU y con el BPS.', 'Da desayuno, almuerzo y merienda.'],
-    offers: ['Atención por dislexia, discalculia y problemas de atención, entre otros', 'Comedor'],
-    access: ['Llamar y preguntar por los convenios con INAU y BPS.'],
+    about: [
+      'Existe desde 1995 y no tiene fines de lucro. También es una escuela especial habilitada.',
+      'Tiene convenios con BPS (AYEX), INAU, ASSE, Tutela Policial y el servicio social de las Fuerzas Armadas.',
+      'Da desayuno, almuerzo y merienda, según su ficha de 2020.',
+    ],
+    offers: [
+      'Atención por dislexia, discalculia y problemas de atención, entre otros',
+      'Psicología, psicopedagogía, psicomotricidad y fonoaudiología',
+      'Maestra especializada y apoyo para el liceo',
+      'Asistente social para orientar a la familia',
+      'Comedor',
+    ],
+    access: ['Llamar para pedir una entrevista y preguntar por los convenios.'],
     places: [
       {
-        address: 'Avda. Garibaldi 1929',
+        address: 'Av. Garibaldi 1929 esq. José L. Terra',
         city: 'Montevideo',
         department: 'Montevideo',
       },
@@ -420,11 +430,24 @@ export const CLINICA: Service[] = [
       },
     ],
     mail: 'cedam@adinet.com.uy',
+    site: 'https://www.cedam.edu.uy/',
     unknowns: ['Precio sin convenio', 'Horario', 'Cupos'],
     caveat:
-      'Los datos los carga la organización en el Mapeo de la Sociedad Civil, un directorio que no es oficial. La ficha es de mayo de 2020. Llamá antes de ir.',
-    checkedOn: '2026-12-24',
+      'Las edades y el comedor salen de una ficha de mayo de 2020 que cargó la organización. El teléfono, la dirección y los convenios están en su página, que no dice cuándo se actualizó.',
+    checkedOn: '2026-12-25',
     sources: [
+      {
+        name: 'CEDAM',
+        url: 'https://www.cedam.edu.uy/',
+      },
+      {
+        name: 'CEDAM, convenios',
+        url: 'https://www.cedam.edu.uy/convenios/',
+      },
+      {
+        name: 'CEDAM, atenciones',
+        url: 'https://www.cedam.edu.uy/nuestras-atenciones/',
+      },
       {
         name: 'Mapeo de la Sociedad Civil: CEDAM',
         url: 'https://www.mapeosociedadcivil.uy/organizaciones/centro-especializado-diurno-de-atencion-al-menor/',

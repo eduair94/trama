@@ -61,7 +61,7 @@ test.describe('the menu on a phone', () => {
     await ready(page);
     await opener(page).click();
     await expect(drawer(page).locator('[aria-current]')).toHaveText('Noticias');
-    await expect(drawer(page).getByRole('navigation').getByRole('link')).toHaveCount(13);
+    await expect(drawer(page).getByRole('navigation').getByRole('link')).toHaveCount(14);
     for (const target of await drawer(page).locator('a, button').all())
       expect((await target.boundingBox())!.height, await target.innerText()).toBeGreaterThanOrEqual(44);
     await drawer(page).getByRole('link', { name: 'Servicios' }).click();
