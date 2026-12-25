@@ -4,6 +4,7 @@ import { Directory } from '@/components/directory';
 import { Table } from '@/components/table';
 import { Body, Box, Day, Heading, Inside, Outside, Small } from '@/components/ui';
 import { CEILINGS, institution, INSTITUTIONS, PRICES_CHECKED_ON, type InstitutionKey } from '@/content/institutions';
+import { lone } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import {
   addressOf,
@@ -22,7 +23,7 @@ import type { Search } from '@/lib/requests';
 import { decimal, plural } from '@/lib/text';
 
 /** The department when it is the only filter: the page is then about that place. */
-const onlyDepartment = (filters: Filters) => (Object.keys(filters).length === 1 ? filters.depto : undefined);
+const onlyDepartment = (filters: Filters) => (Object.keys(filters).length === 1 ? lone(filters.depto) : undefined);
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const filters = filtersFrom(await searchParams);

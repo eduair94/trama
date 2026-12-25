@@ -45,14 +45,18 @@ A status always has a shape and words too.
 | a row in a menu of links                 | `Inside way`                                | a full row with an arrow                      |
 | a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                           |
 | the way back to where this page belongs  | `Inside back`                               | the same button with the arrow first          |
-| a question that narrows a list           | `Filter`, `Choices`                         | buttons; the chosen one has a tick and a tint |
+| the questions that narrow a list         | `Filters` (made of `Picker`)                | a box with the answer in it and a chevron     |
+| views of one page                        | `Choices`                                   | buttons; the chosen one has a tick and a tint |
 | something that is on or off              | `Button pressed`                            | a button; on, it has a tick and a tint        |
 | a number to call                         | `Phone`                                     | a tinted button with a phone                  |
 | a number to call now                     | `Phone strong`                              | a dark button with a phone                    |
 | something to read more of, in this place | `Details`                                   | a white line with a chevron                   |
 
-A `Filter` is one line that opens on a phone and folds again when a choice is made. The text of the reader's phone can be
-twice as big: a word that does not fit breaks, nothing is cut.
+A `Picker` takes as many answers as the reader wants. On a phone it opens a sheet from the lower edge, where the thumb is;
+on a wide screen, a panel under its button; with more than eight answers it has a box to look for one. Nothing changes
+until "Ver resultados", and what is chosen stays under the questions, to take off one by one.
+
+The text of the reader's phone can be twice as big: a word that does not fit breaks, nothing is cut.
 
 A sheet holds one link. If it needs more things to press, it is a `Card`, which does not react as a whole.
 

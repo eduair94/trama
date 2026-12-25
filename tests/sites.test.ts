@@ -30,7 +30,10 @@ describe('sites', () => {
   });
   test('the filters add up, and an unknown value is no filter', () => {
     expect(filtersFrom({ para: 'datos', cuales: 'ingles' })).toEqual({ para: 'datos', cuales: 'ingles' });
-    expect(filtersFrom({ para: 'constructor', cuales: ['oficial'] })).toEqual({});
+    expect(filtersFrom({ para: 'constructor', cuales: ['marciana'] })).toEqual({});
+    expect(findSites({ cuales: ['oficial', 'uruguay'] })).toHaveLength(
+      findSites({ cuales: 'oficial' }).length + findSites({ cuales: 'uruguay' }).length,
+    );
     expect(addressOf({ para: 'datos', cuales: 'ingles' })).toBe('/recursos?para=datos&cuales=ingles');
     expect(findSites({})).toHaveLength(SITES.length);
     expect(findSites({ para: 'redes', cuales: 'uruguay' }).map((site) => site.slug)).toEqual(['sociedad-de-psiquiatria-del-uruguay']);

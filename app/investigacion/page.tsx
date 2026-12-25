@@ -1,11 +1,11 @@
 import { WayList } from '@/components/blocks';
 import { CatalogBox, GapLinks, ThemeCounts, WorkList } from '@/components/research';
-import { SearchForm } from '@/components/forms';
+import { Filters } from '@/components/filters';
 import { Box, Columns, Heading, Inside, Section } from '@/components/ui';
 import { CONCLUSIONS } from '@/content/conclusions';
 import { GAPS } from '@/content/research-gaps';
 import { staticMetadata } from '@/lib/metadata';
-import { RECENT_FROM, recent, THEME_COUNTS, WORKS } from '@/lib/research';
+import { RECENT_FROM, recent, THEME_COUNTS, WORKS, worksAddress } from '@/lib/research';
 import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion');
@@ -67,7 +67,7 @@ export default function Research() {
           </p>
         </Section>
         <Section title="Buscar un trabajo">
-          <SearchForm action="/investigacion/trabajos" label="Buscar por título, autor o revista" />
+          <Filters action="/investigacion/trabajos" filters={{}} addressOf={worksAddress} search="Buscar por título, autor o revista" />
           <Inside href="/investigacion/trabajos" alone>
             Ver todos, con filtros por edad, método y departamento
           </Inside>

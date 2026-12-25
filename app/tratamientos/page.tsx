@@ -2,46 +2,52 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Report } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
+import { Filters } from '@/components/filters';
 import { NotAdvice, StoryList } from '@/components/story';
-import { Bullets, Columns, Day, Filter, Heading, Inside, Outside, Pager, Section, Small, Sources } from '@/components/ui';
+import { Bullets, Columns, Day, Heading, Inside, Outside, Pager, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
 import { THEMES } from '@/content/research-vocabulary';
 import { dayOf } from '@/lib/dates';
 import { get } from '@/lib/db';
+import { choicesOf, chosenFrom, given, listOf, lone, withFilters, type Question } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
-import { one, pageOf, type Search } from '@/lib/requests';
+import { pageOf, type Search } from '@/lib/requests';
 import { themeAddress } from '@/lib/research';
-import { treatmentKeys, TREATMENTS, type Treatment } from '@/lib/site';
+import { treatmentKeys, TREATMENTS } from '@/lib/site';
 import { findStories } from '@/lib/stories';
 import { plural } from '@/lib/text';
 
 const RESEARCHED = ['medicacion', 'psicoterapia', 'otros-tratamientos'] as const;
-const kindIn = (value: string | string[] | undefined) => treatmentKeys.find((key) => key === one(value));
-const href = (kind?: Treatment, page = 1) => {
-  const query = new URLSearchParams();
-  if (kind) query.set('tipo', kind);
-  if (page > 1) query.set('pagina', String(page));
-  return `/tratamientos${query.size ? `?${query}` : ''}`;
+const KIND_QUESTION: Question = {
+  name: 'tipo',
+  title: 'Tipo de decisión',
+  none: 'Todas las decisiones',
+  groups: [{ options: choicesOf(TREATMENTS) }],
 };
+const filtersFrom = ({ tipo }: Awaited<Search>) => given({ tipo: chosenFrom(tipo, treatmentKeys) });
+const addressOf = (filters: ReturnType<typeof filtersFrom>, page = 1) => withFilters('/tratamientos', filters, page);
+const wantedOf = ({ tipo }: ReturnType<typeof filtersFrom>) => (tipo ? listOf(tipo) : true);
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const search = await searchParams;
-  const kind = kindIn(search.tipo);
+  const filters = filtersFrom(search);
+  const kind = lone(filters.tipo);
+  if (filters.tipo && !kind) return pageMetadata('/tratamientos', { index: false });
   const page = pageOf(search.pagina);
   const title = kind ? `Tratamientos de salud mental: ${TREATMENTS[kind].toLowerCase()}` : PAGES['/tratamientos'].title;
   return pageMetadata('/tratamientos', {
-    canonical: href(kind, page),
+    canonical: addressOf(filters, page),
     title: page > 1 ? `${title}, página ${page}` : title,
-    index: findStories({ treatment: kind ?? true, size: 1 }).total > 0,
+    index: findStories({ treatment: wantedOf(filters), size: 1 }).total > 0,
   });
 }
 
 export default async function Treatments({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
-  const kind = kindIn(search.tipo);
+  const filters = filtersFrom(search);
   const page = pageOf(search.pagina);
-  const { stories, total, pages } = findStories({ treatment: kind ?? true, page });
+  const { stories, total, pages } = findStories({ treatment: wantedOf(filters), page });
   if (page > pages) notFound();
   const readAt = get<{ ok_at: string | null }>("SELECT ok_at FROM sources WHERE id = 'msp-normativa'")?.ok_at;
   return (
@@ -69,7 +75,9 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
               <dl>
                 {treatmentKeys.map((key) => (
                   <div key={key} className="stack border-t border-hair py-3">
-                    <dt className="font-bold">{TREATMENTS[key]}</dt>
+                    <dt className="font-bold">
+                      <Inside href={addressOf({ tipo: key })}>{TREATMENTS[key]}</Inside>
+                    </dt>
                     <dd>
                       {MEANINGS[key].means}
                       <Sources sources={MEANINGS[key].sources} className="mt-2" />
@@ -86,14 +94,7 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
           </>
         }
       >
-        <Filter
-          bare
-          title="Tipo de decisión"
-          options={[
-            { href: href(), label: 'Todo', current: !kind },
-            ...treatmentKeys.map((key) => ({ href: href(key), label: TREATMENTS[key], current: kind === key })),
-          ]}
-        />
+        <Filters action="/tratamientos" filters={filters} addressOf={addressOf} questions={[KIND_QUESTION]} />
         <Small muted role="status" className="my-4">
           {plural(total, 'decisión', 'decisiones')}
           {readAt && (
@@ -114,7 +115,7 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
             <Report about="/tratamientos">avisanos</Report>.
           </p>
         )}
-        <Pager page={page} pages={pages} href={(to) => href(kind, to)} />
+        <Pager page={page} pages={pages} href={(to) => addressOf(filters, to)} />
       </Columns>
       <Subscribe />
     </>

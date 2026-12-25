@@ -1,8 +1,11 @@
 import { Doors } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
+import { Filters } from '@/components/filters';
 import { StoryList } from '@/components/story';
-import { Body, Filter, Heading, Inside } from '@/components/ui';
+import { Body, Heading, Inside } from '@/components/ui';
+import { chosenFrom, given, listOf, withFilters, type Question } from '@/lib/filters';
 import { staticMetadata } from '@/lib/metadata';
+import type { Search } from '@/lib/requests';
 import { PROFESSIONAL_TOPICS, TOPICS } from '@/lib/site';
 import { findStories } from '@/lib/stories';
 
@@ -18,10 +21,18 @@ const DOORS = [
 
 export const metadata = staticMetadata('/profesionales');
 
-export default async function Professionals({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
+const TOPIC_QUESTION: Question = {
+  name: 'tipo',
+  title: 'Tipo',
+  none: 'Todo',
+  groups: [{ options: PROFESSIONAL_TOPICS.map((value) => ({ value, label: TOPICS[value].label })) }],
+};
+
+export default async function Professionals({ searchParams }: { searchParams: Search }) {
   const { tipo } = await searchParams;
-  const topic = PROFESSIONAL_TOPICS.find((key) => key === tipo);
-  const { stories, total } = findStories({ topics: topic ? [topic] : PROFESSIONAL_TOPICS, size: 40 });
+  const filters = given({ tipo: chosenFrom(tipo, PROFESSIONAL_TOPICS) });
+  const topics = listOf(filters.tipo);
+  const { stories, total } = findStories({ topics: topics.length ? topics : PROFESSIONAL_TOPICS, size: 40 });
   return (
     <>
       <Heading title="Para profesionales">
@@ -29,18 +40,16 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
       </Heading>
       <Body>
         <Doors level={2} doors={DOORS} className="mb-10 sm:grid-cols-2 lg:grid-cols-3" />
-        <Filter
-          bare
-          title="Tipo"
-          options={[
-            { href: '/profesionales', label: 'Todo', current: !topic },
-            ...PROFESSIONAL_TOPICS.map((key) => ({ href: `/profesionales?tipo=${key}`, label: TOPICS[key].label, current: topic === key })),
-          ]}
+        <Filters
+          action="/profesionales"
+          filters={filters}
+          addressOf={(chosen) => withFilters('/profesionales', chosen)}
+          questions={[TOPIC_QUESTION]}
         />
         <div className="mt-5">
           {stories.length ? <StoryList stories={stories} /> : <p>Todavía no hay publicaciones de este tipo.</p>}
-          {topic && total > stories.length && (
-            <Inside href={`/noticias?tema=${topic}`} alone strong>
+          {topics.length > 0 && total > stories.length && (
+            <Inside href={withFilters('/noticias', { tema: filters.tipo })} alone strong>
               Ver las {total}
             </Inside>
           )}

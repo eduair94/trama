@@ -209,10 +209,23 @@ describe('search', () => {
     for (const slug of ['linea-1020', 'ciudadela', 'alcoholicos-anonimos', 'narcoticos-anonimos']) expect(shown).toContain(slug);
   });
   test('an address with values that do not exist is the whole list', () => {
-    expect(filtersFrom({ tipo: 'constructor', donde: 'Marte', para: ['ninos'], gratis: 'no', q: ' ' })).toEqual({});
+    expect(filtersFrom({ tipo: 'constructor', donde: 'Marte', para: ['nadie'], gratis: 'no', q: ' ' })).toEqual({});
     const filters = filtersFrom({ tipo: 'drogas', q: 'salto' });
     expect(addressOf(filters)).toBe('/servicios?tipo=drogas&q=salto');
     expect(addressOf({})).toBe('/servicios');
+  });
+  test('several answers to a question add up, and each question still counts', () => {
+    const slugs = (filters: Parameters<typeof findServices>[0]) => findServices(filters).map((found) => found.slug);
+    const both = slugs({ donde: ['Rivera', 'Salto'] });
+    expect(both).toEqual(expect.arrayContaining([...slugs({ donde: 'Rivera' }), ...slugs({ donde: 'Salto' })]));
+    expect(both.length).toBeLessThan(slugs({}).length);
+    const narrow = slugs({ donde: ['Rivera', 'Salto'], tipo: 'drogas' });
+    expect(narrow.every((slug) => both.includes(slug) && slugs({ tipo: 'drogas' }).includes(slug))).toBe(true);
+    // The order of the address does not matter: the same choice is always the same address.
+    const filters = filtersFrom({ donde: ['Salto', 'Marte', 'Rivera', 'Salto'] });
+    expect(filters).toEqual({ donde: ['Rivera', 'Salto'] });
+    expect(addressOf(filters)).toBe('/servicios?donde=Rivera&donde=Salto');
+    expect(isOwnPage(filters)).toBe(false);
   });
   test('only a list of one kind or one place is a page for search engines', () => {
     expect(isOwnPage({ tipo: 'drogas' })).toBe(true);

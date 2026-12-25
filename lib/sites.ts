@@ -1,6 +1,6 @@
 import { SITES } from '@/content/sites';
 import type { Source } from './processes';
-import { withFilters } from './filters';
+import { chosenFrom, fits, given, withFilters, type Several } from './filters';
 
 /** What a person goes to a site for. */
 export const USES = {
@@ -54,16 +54,14 @@ export const placeOf = ({ url }: Site) => {
 };
 
 export interface Filters {
-  para?: Use;
-  cuales?: Origin;
+  para?: Several<Use>;
+  cuales?: Several<Origin>;
 }
 /** Reads the address of the page; a value that does not exist counts as no filter. */
-export const filtersFrom = ({ para, cuales }: Record<string, string | string[] | undefined>): Filters => ({
-  ...(typeof para === 'string' && Object.hasOwn(USES, para) && { para: para as Use }),
-  ...(typeof cuales === 'string' && Object.hasOwn(ORIGINS, cuales) && { cuales: cuales as Origin }),
-});
+export const filtersFrom = ({ para, cuales }: Record<string, string | string[] | undefined>): Filters =>
+  given({ para: chosenFrom(para, useKeys), cuales: chosenFrom(cuales, originKeys) });
 export const addressOf = (filters: Filters) => withFilters('/recursos', filters);
 
 /** In the order of the content: the most useful of each part goes first. */
 export const findSites = ({ para, cuales }: Filters, from = SITES) =>
-  from.filter((site) => (!para || site.uses.includes(para)) && (!cuales || site.origin === cuales));
+  from.filter((site) => fits(para, site.uses) && fits(cuales, [site.origin]));

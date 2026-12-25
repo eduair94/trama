@@ -48,7 +48,7 @@ const AccountLink = () => (
 const HelpLink = () => (
   <Link
     href="/ayuda"
-    className="press my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night hover:underline max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 sm:px-5 lg:order-last lg:mr-5"
+    className="press my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night hover:underline max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 max-[24rem]:active:before:right-0 sm:px-5 lg:order-last lg:mr-5"
   >
     Pedir ayuda
   </Link>

@@ -68,11 +68,11 @@ export const ftsQuery = (words: string) =>
     .join(' ');
 
 export interface StoryQuery {
-  topics?: Topic[];
+  topics?: readonly Topic[];
   words?: string;
   process?: string;
-  /** One kind of decision about treatments, or `true` for all of them. */
-  treatment?: Treatment | true;
+  /** Some kinds of decision about treatments, or `true` for all of them. */
+  treatment?: readonly Treatment[] | true;
   since?: string;
   page?: number;
   size?: number;
@@ -95,9 +95,9 @@ export function findStories({ topics = [], words = '', process, treatment, since
     params.push(process);
   }
   if (treatment === true) where.push('treatment IS NOT NULL');
-  else if (treatment) {
-    where.push('treatment = ?');
-    params.push(treatment);
+  else if (treatment?.length) {
+    where.push(`treatment IN (${treatment.map(() => '?').join(',')})`);
+    params.push(...treatment);
   }
   if (since) {
     where.push('happened_on >= ?');
