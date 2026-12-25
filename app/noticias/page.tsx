@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Follow } from '@/components/account';
+import { ListLinks } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { Filters } from '@/components/filters';
@@ -79,6 +80,11 @@ export default async function News({ searchParams }: { searchParams: Search }) {
           </p>
         )}
         <Pager page={page} pages={pages} href={(to) => addressOf(filters, to)} />
+        <ListLinks
+          summary="Noticias por tema"
+          className="mt-6"
+          links={topicKeys.map((tema) => ({ href: addressOf({ tema, q: undefined }), label: TOPICS[tema].label }))}
+        />
       </Body>
       <Subscribe />
     </>

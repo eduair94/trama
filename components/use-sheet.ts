@@ -1,6 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+
+/** A browser from before 2024 may not know popovers: it would fail on the name, and it can still open the window from here. */
+const isPopover = (dialog: HTMLElement) => 'popover' in HTMLElement.prototype && dialog.matches(':popover-open');
 
 /**
  * A window that opens over the page from a button. The browser opens and closes it by itself (`popover`), so it works
@@ -11,6 +14,8 @@ export function useSheet(id: string, { onShow, onClosed }: { onShow?: () => void
   const button = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  /** The press began around the panel: one that began inside it, as choosing letters of a box, does not close it. */
+  const around = useRef(false);
 
   // A page kept for the back button comes back as it was left: without this, with the window on top.
   useEffect(() => {
@@ -20,7 +25,7 @@ export function useSheet(id: string, { onShow, onClosed }: { onShow?: () => void
 
   function show(event: MouseEvent) {
     // Already open by the browser, before this code arrived: it closes it too.
-    if (dialog.current!.matches(':popover-open')) return;
+    if (isPopover(dialog.current!)) return;
     event.preventDefault();
     // Safari does not focus a button that is tapped, and the focus comes back to whoever had it.
     button.current!.focus({ preventScroll: true });
@@ -34,6 +39,7 @@ export function useSheet(id: string, { onShow, onClosed }: { onShow?: () => void
   }
 
   return {
+    open,
     close,
     opener: {
       ref: button,
@@ -52,10 +58,13 @@ export function useSheet(id: string, { onShow, onClosed }: { onShow?: () => void
         setOpen(false);
         onClosed?.();
       },
-      onClick: (event: MouseEvent) => {
+      onPointerDown: (event: PointerEvent) => {
         // The dialog itself is what is around the panel, which fills it.
+        around.current = event.target === event.currentTarget;
+      },
+      onClick: (event: MouseEvent) => {
         const at = event.target as Element;
-        if (at === event.currentTarget || at.closest('a')) close();
+        if ((around.current && at === event.currentTarget) || at.closest('a')) close();
       },
     },
     closer: { type: 'button', autoFocus: true, popoverTarget: id, popoverTargetAction: 'hide', onClick: close },

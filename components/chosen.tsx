@@ -22,6 +22,8 @@ export function Chosen({ chosen, all }: { chosen: (Way & { label: string })[]; a
       (form.querySelector<HTMLElement>('.chip') ?? form.querySelector<HTMLElement>('.picker, input'))?.focus({ preventScroll: true });
   }, [now]);
   const press = (onPress: Way['onPress']) => (event: MouseEvent) => {
+    // Another tab is asked for: this list stays as it is.
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     pressed.current = event.currentTarget.closest('form');
     if (!onPress) return;
     event.preventDefault();

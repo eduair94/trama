@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { HelpBox, Report, WayList } from '@/components/blocks';
+import { HelpBox, ListLinks, Report, WayList } from '@/components/blocks';
 import { Filters as Narrow } from '@/components/filters';
 import { ServiceList } from '@/components/service';
-import { Box, Bullets, Columns, Details, Heading, Inside, Section, Small } from '@/components/ui';
+import { Box, Bullets, Columns, Heading, Inside, Section, Small } from '@/components/ui';
 import { SERVICES } from '@/content/services';
 import { choicesOf, lone, namesOf } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
@@ -189,20 +189,14 @@ export default async function Services({ searchParams }: { searchParams: Search 
         ) : (
           <>
             <p className="mt-6">{plural(SERVICES.length, 'servicio', 'servicios')}, por tipo y en orden alfabético.</p>
-            <Details summary="Por departamento" className="mt-4">
-              <ul className="flex flex-wrap gap-2">
-                {FILTER_PAGES.map(({ donde }) => lone(donde)).map(
-                  (place) =>
-                    place && (
-                      <li key={place}>
-                        <Inside href={addressOf({ donde: place })} alone>
-                          {place}
-                        </Inside>
-                      </li>
-                    ),
-                )}
-              </ul>
-            </Details>
+            <ListLinks
+              summary="Por departamento"
+              className="mt-4"
+              links={FILTER_PAGES.flatMap(({ donde }) => {
+                const place = lone(donde);
+                return place ? { href: addressOf({ donde: place }), label: place } : [];
+              })}
+            />
             {kindKeys.map((kind) => (
               <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-8">
                 <p>{KINDS[kind].about}</p>

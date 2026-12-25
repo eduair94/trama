@@ -140,6 +140,62 @@ test('the keyboard opens, chooses, applies and stays inside', async ({ page }) =
   await expect(opener).toBeFocused();
 });
 
+test('Enter on an answer sends this question, and closes it', async ({ page }) => {
+  await page.goto('/servicios');
+  await openerOf(page, 'Para quién').click();
+  const sheet = sheetOf(page, 'Para quién');
+  await sheet.getByRole('checkbox').first().check();
+  await sheet.getByRole('checkbox').first().press('Enter');
+  await expect(sheet).toBeHidden();
+  await expect(page).toHaveURL(/para=/);
+});
+
+test('a press that begins inside and ends outside does not close it', async ({ page }) => {
+  await page.goto('/servicios');
+  await openerOf(page, 'Dónde').click();
+  const sheet = sheetOf(page, 'Dónde');
+  const box = (await sheet.getByRole('searchbox').boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(1200, 10);
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  await expect(sheet).toBeVisible();
+});
+
+test('a choice whose page never came is not left written in the question', async ({ page }) => {
+  await page.goto('/servicios?tipo=drogas');
+  // The page with Montevideo stays on its way.
+  await page.route(/donde=Montevideo/, () => {});
+  await openerOf(page, 'Dónde').click();
+  await sheetOf(page, 'Dónde').getByRole('checkbox', { name: 'Montevideo' }).check();
+  await apply(sheetOf(page, 'Dónde'));
+  await expect(openerOf(page, 'Dónde')).toHaveText('Dónde Montevideo');
+  await page.getByRole('link', { name: 'Quitar filtros' }).click();
+  await expect(page).toHaveURL(/\/servicios$/);
+  await expect(openerOf(page, 'Dónde')).toHaveText('Dónde Todo el país');
+});
+
+test('a browser that does not know popovers opens the questions too', async ({ page }) => {
+  await page.addInitScript(() => {
+    for (const name of ['popover', 'showPopover', 'hidePopover', 'togglePopover'])
+      delete (HTMLElement.prototype as unknown as Record<string, unknown>)[name];
+    const { matches } = Element.prototype;
+    Element.prototype.matches = function (selector) {
+      if (selector.includes(':popover-open')) throw new SyntaxError(selector);
+      return matches.call(this, selector);
+    };
+  });
+  await page.goto('/noticias');
+  await openerOf(page, 'Tema').click();
+  const sheet = sheetOf(page, 'Tema');
+  await expect(sheet).toHaveJSProperty('open', true);
+  await sheet.getByRole('checkbox').first().check();
+  await apply(sheet);
+  await expect(page).toHaveURL(/tema=/);
+  await expect(sheet).toBeHidden();
+});
+
 for (const colorScheme of ['light', 'dark'] as const)
   for (const width of [1280, 320])
     test(`an open question meets the accessibility rules, ${colorScheme} at ${width}`, async ({ page }) => {

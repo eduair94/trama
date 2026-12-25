@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { summaryOf, type Question } from '@/lib/filters';
 import { plain } from '@/lib/text';
@@ -24,7 +25,8 @@ export function Picker({ question, chosen }: { question: Question; chosen: reado
   const [words, setWords] = useState('');
   const taken = useRef(false);
   const search = useRef<HTMLInputElement>(null);
-  const { opener, sheet, closer, close } = useSheet(id, {
+  const apply = useRef<HTMLButtonElement>(null);
+  const { open, opener, sheet, closer, close } = useSheet(id, {
     onShow: () => {
       taken.current = false;
       // On a phone the keyboard would cover the answers before they are read.
@@ -36,7 +38,11 @@ export function Picker({ question, chosen }: { question: Question; chosen: reado
     },
   });
   const now = chosen.join('|');
-  useEffect(() => setPicked(now ? now.split('|') : []), [now]);
+  const address = `${useSearchParams()}`;
+  /** Any other address says what is chosen, also when this question had not changed yet. Not under the reader's finger. */
+  useEffect(() => {
+    if (!open) setPicked(now ? now.split('|') : []);
+  }, [now, address]);
 
   const count = groups.reduce((sum, { options }) => sum + options.length, 0);
   const asked = plain(words);
@@ -101,6 +107,12 @@ export function Picker({ question, chosen }: { question: Question; chosen: reado
                       value={value}
                       checked={picked.includes(value)}
                       onChange={({ target }) => setPicked(target.checked ? [...picked, value] : picked.filter((other) => other !== value))}
+                      // Enter sends a form with its first button, which is the one of another question.
+                      onKeyDown={(event) => {
+                        if (event.key !== 'Enter') return;
+                        event.preventDefault();
+                        apply.current!.click();
+                      }}
                       className="size-5 shrink-0 accent-blue"
                     />
                     <span className="min-w-0 flex-1 wrap-anywhere">{text}</span>
@@ -116,6 +128,7 @@ export function Picker({ question, chosen }: { question: Question; chosen: reado
               Limpiar
             </Button>
             <Button
+              ref={apply}
               strong
               className="flex-1"
               onClick={() => {

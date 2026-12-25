@@ -150,7 +150,7 @@ export function Directory({ initial }: { initial: Listing }) {
       .filter(({ value }) => listOf<string>(filters[name]).includes(value))
       .map(({ value, label }) => {
         const left = without(filters, name, value);
-        return { label, href: addressOf(left), onPress: () => choose(left) };
+        return { label, href: addressOf(left), onPress: () => choose({ [name]: left[name] }) };
       }),
   );
   const clear = () => {

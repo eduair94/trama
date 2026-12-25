@@ -234,6 +234,29 @@ export const PageIndex = ({ sections }: { sections: Record<string, string> }) =>
   );
 };
 
+/** Lists that are pages of their own, as links: a reader has the questions of `Filters`, and a search engine only follows links. */
+export const ListLinks = ({
+  summary,
+  links,
+  className,
+}: {
+  summary: string;
+  links: { href: string; label: string }[];
+  className?: string;
+}) => (
+  <Details summary={summary} className={className}>
+    <ul className="flex flex-wrap gap-2">
+      {links.map(({ href, label }) => (
+        <li key={href}>
+          <Inside href={href} alone>
+            {label}
+          </Inside>
+        </li>
+      ))}
+    </ul>
+  </Details>
+);
+
 /** Other pages of the site and what each one is for. */
 export const Doors = ({
   doors,

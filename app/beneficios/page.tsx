@@ -162,6 +162,11 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
               return (
                 <Details key={tema} id={tema} summary={`${AREAS[tema]} (${benefits.length})`}>
                   <List benefits={benefits} />
+                  <p className="mt-4">
+                    <Inside href={addressOf({ tema })} alone>
+                      Sólo {AREAS[tema].toLowerCase()}
+                    </Inside>
+                  </p>
                 </Details>
               );
             })}
