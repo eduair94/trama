@@ -116,7 +116,7 @@ export const LAW_PARTS = {
       {
         title: 'Cuándo puede ser involuntaria',
         detail:
-          'Si la deciden los médicos, sólo cuando hay riesgo inminente de vida para la persona o para otros, o cuando su capacidad de juicio está afectada y no internarla la empeoraría mucho o impediría un tratamiento que sólo se da internado.',
+          'Sólo si hay riesgo inminente de vida para la persona o para otros, o si su capacidad de juicio está afectada y no internarla la empeoraría mucho o impediría un tratamiento que sólo se da internado.',
         source: article(30),
       },
       {
@@ -189,7 +189,7 @@ export const LAW_PARTS = {
       {
         title: 'Puede entrar sin avisar',
         detail:
-          'Puede recorrer cualquier establecimiento, pedir historias clínicas y hablar a solas con las personas internadas. Si alguien la necesita, puede haber un intérprete, un familiar u otra persona que ayude.',
+          'Puede recorrer cualquier establecimiento, pedir historias clínicas y hablar a solas con las personas internadas. Si hace falta, puede sumar a un intérprete, un familiar u otra persona que ayude.',
         source: decree(5),
       },
       {
