@@ -1,11 +1,10 @@
 import { HelpBox, Report } from '@/components/blocks';
 import { CatalogBox, GapLinks, WorkList } from '@/components/research';
-import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, JsonLd, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Section, Small, Sources } from '@/components/ui';
 import { GAPS, GAPS_CHECKED_ON, type Gap } from '@/content/research-gaps';
 import { THEMES } from '@/content/research-vocabulary';
 import { staticMetadata } from '@/lib/metadata';
 import { findWorks, themeAddress, WORKS, worksAddress } from '@/lib/research';
-import { trailData } from '@/lib/structured';
 
 export const metadata = staticMetadata('/investigacion/que-falta');
 
@@ -73,8 +72,11 @@ const Entry = ({ gap }: { gap: Gap }) => (
 export default function Missing() {
   return (
     <>
-      <JsonLd data={trailData('/investigacion', 'Investigación', '/investigacion/que-falta', 'Qué falta saber')} />
-      <Heading title="Qué falta saber sobre salud mental en Uruguay" tone="black">
+      <Heading
+        title="Qué falta saber sobre salud mental en Uruguay"
+        trail={{ section: '/investigacion', label: 'Investigación', path: '/investigacion/que-falta' }}
+        tone="black"
+      >
         <p>
           {GAPS.length} preguntas sin respuesta local que un psiquiatra, un equipo o un posgrado podrían tomar. Cada una dice por qué
           importa, qué se encontró, qué estudio la respondería y quién tiene los datos.

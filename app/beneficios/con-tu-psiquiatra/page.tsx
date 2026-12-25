@@ -1,9 +1,8 @@
 import { HelpBox, PageIndex, Part, Report } from '@/components/blocks';
-import { Box, Columns, Day, Heading, Inside, JsonLd, Section, Small, Sources } from '@/components/ui';
+import { Box, Columns, Day, Heading, Inside, Section, Sources } from '@/components/ui';
 import { CHECKED_ON, PARTS, SOURCES } from '@/content/benefits/psychiatrist';
 import { benefitBySlug } from '@/lib/benefits';
 import { staticMetadata } from '@/lib/metadata';
-import { trailData } from '@/lib/structured';
 
 const PATH = '/beneficios/con-tu-psiquiatra';
 const TITLE = 'Cómo empezar un trámite con tu psiquiatra';
@@ -12,17 +11,11 @@ export const metadata = staticMetadata(PATH);
 export default function WithPsychiatrist() {
   return (
     <>
-      <JsonLd data={trailData('/beneficios', 'Beneficios', PATH, TITLE)} />
-      <Heading title={TITLE}>
+      <Heading title={TITLE} trail={{ section: '/beneficios', label: 'Beneficios', path: PATH }}>
         <p>
           Licencia médica, pensión, jubilación por incapacidad o ayudas: qué pedir en la consulta, qué presentar, cómo es el examen y qué
           hacer si te lo niegan.
         </p>
-        <Small>
-          <Inside href="/beneficios" alone>
-            Todos los beneficios
-          </Inside>
-        </Small>
       </Heading>
       <Columns
         first={<PageIndex sections={Object.fromEntries(PARTS.map((part) => [part.id, part.title]))} />}

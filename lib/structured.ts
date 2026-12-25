@@ -19,16 +19,6 @@ export const websiteData = () => ({
   publisher: { ...PUBLISHER, sameAs: [SITE.repo] },
 });
 
-/** Where a page sits: its section, then itself. */
-export const trailData = (section: PagePath, label: string, path: string, title: string) => ({
-  ...CONTEXT,
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: label, item: absolute(section) },
-    { '@type': 'ListItem', position: 2, name: title, item: absolute(path) },
-  ],
-});
-
 export const articleData = (article: {
   path: string;
   title: string;

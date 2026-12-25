@@ -1,7 +1,10 @@
 import { SERVICES } from '@/content/services';
 import type { Source } from './processes';
-import { chosenFrom, fits, given, listOf, withFilters, wordsFrom, type Several } from './filters';
+import { chosenFrom, fits, given, listOf, lone, withFilters, wordsFrom, type Several } from './filters';
 import { plain } from './text';
+import { alsoCalled, isCrisis, stem, wordsOf } from './words';
+
+export { isCrisis };
 
 /** What a service mainly is. `title` and `about` are for its own list, which is also a page for search engines. */
 export const KINDS = {
@@ -142,36 +145,8 @@ export const filtersFrom = ({ tipo, donde, para, gratis, q }: Record<string, str
   });
 export const addressOf = (filters: Filters) => withFilters('/servicios', filters);
 
-const DRUGS = 'cocaina heroina marihuana cannabis pasta base crack drogadiccion drogadicto';
-const DISORDERS = 'esquizofrenia psicosis psicotico bipolar bipolaridad';
-const DISTRESS = 'panico fobia toc tristeza soledad angustia insomnio ansiedad depresion estres';
-/** What people type, and the words the pages use for it. */
-const ALSO = new Map<string, string[]>(
-  (
-    [
-      ['alcoholismo alcoholico alcoholica', ['alcohol']],
-      ['adiccion adicciones adicto', ['droga', 'alcohol']],
-      [DRUGS, ['droga']],
-      ['ludopatia apuestas casino', ['jugar', 'problemas de juego', 'juego patologico']],
-      ['tabaquismo tabaco cigarrillo', ['fumar']],
-      ['anciano ancianos ancianas', ['personas mayores']],
-      ['anorexia bulimia atracones', ['trastornos alimentarios']],
-      [DISORDERS, ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
-      [DISTRESS, ['psicoterapia', 'atencion psicologica']],
-      ['suicidio suicida suicidas autolesion autolesiones', ['suicid']],
-    ] as const
-  ).flatMap(([typed, used]) => typed.split(' ').map((word): [string, string[]] => [word, [...used]])),
-);
-/** A search that may come from somebody in danger: the help line goes first, and any wording finds who works on this. */
-export const isCrisis = (q = '') =>
-  /suicid|autoles|autoelimin|\bmatar(me|se|te)?\b|\bmorir|\bquit\w* la vida|no quier[eo] vivir|(terminar|acabar) con (mi|su|la) vida|(lastimar|cortar)(me|se|te)\b|\bme (corto|lastimo|mato)\b|hacer(me|se) dano/.test(
-    plain(q),
-  );
-
-/** The word without its ending, so "psicólogo" finds "psicología" and "talleres" finds "taller". What is left keeps five letters. */
-const stem = (word: string) => word.replace(/^(.{5,}?)(es|[aeo]s|[aeos])$/, '$1');
-
-const wordsIn = (service: Service) => {
+/** Everything its page says, for a search. */
+export const wordsIn = (service: Service) => {
   const text = plain(
     [
       service.name,
@@ -191,13 +166,12 @@ const wordsIn = (service: Service) => {
     : text;
 };
 const matches = (text: string, words: string[]) =>
-  words.every((word) => [stem(word), ...(ALSO.get(word) ?? [])].some((option) => text.includes(option)));
+  words.every((word) => [stem(word), ...alsoCalled(word)].some((option) => text.includes(option)));
 
 export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = SERVICES) => {
   const crisis = isCrisis(q);
-  const words = plain(crisis ? 'suicidio' : (q ?? ''))
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
+  // Whatever says that somebody is in danger looks for the same.
+  const words = wordsOf(crisis ? 'suicidio' : q);
   return from
     .filter(
       (service) =>
@@ -237,6 +211,15 @@ export const FILTER_PAGES: Filters[] = [
   { gratis: 'si' as const },
   ...WHERE.map((donde) => ({ donde })),
 ].filter(isOwnPage);
+
+/** A list of one kind, or of one place, is a page about that. */
+export const titleOf = (filters: Filters) => {
+  if (!isOwnPage(filters)) return 'Servicios de salud mental en Uruguay';
+  const kind = lone(filters.tipo);
+  if (kind) return `${KINDS[kind].title} en Uruguay`;
+  if (filters.gratis) return 'Servicios de salud mental gratis en Uruguay';
+  return filters.donde === ONLINE ? 'Salud mental en línea en Uruguay' : `Servicios de salud mental en ${filters.donde}`;
+};
 
 export const serviceBySlug = (slug: string) => SERVICES.find((service) => service.slug === slug);
 /** "Montevideo, Salto y en línea"; a network with places in many departments says how many. */

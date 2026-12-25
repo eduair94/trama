@@ -1,0 +1,165 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, test, vi } from 'vitest';
+import { APPS } from '@/content/apps';
+
+const folder = mkdtempSync(join(tmpdir(), 'trama-'));
+vi.stubEnv('TRAMA_DATA', folder);
+const { db } = await import('@/lib/db');
+const { searchSite } = await import('@/lib/search');
+const { helpGoesFirst, inDanger } = await import('@/lib/words');
+const { HAS } = await import('@/lib/missing');
+const { pageInfo } = await import('@/lib/pages');
+afterAll(() => {
+  db().close();
+  vi.unstubAllEnvs();
+  rmSync(folder, { recursive: true, force: true });
+});
+
+const all = (q: string) => searchSite(q).groups.flatMap(({ found }) => found.map(({ href }) => href));
+const first = (q: string) => searchSite(q).groups[0]?.found[0]?.href;
+
+describe('what people type leads to its page', () => {
+  test.each([
+    ['depresión', '/trastornos/depresion'],
+    ['DEPRESION', '/trastornos/depresion'],
+    ['toc', '/trastornos/toc'],
+    ['cocaina', '/adicciones/cocaina-y-pasta-base'],
+    ['pensión por invalidez', '/beneficios/pension-por-invalidez'],
+    ['quiero solicitar una pensión por invalidez', '/beneficios/pension-por-invalidez'],
+    ['como pido la pensión por invalidez', '/beneficios/pension-por-invalidez'],
+    ['subsidio por enfermedad', '/beneficios/subsidio-por-enfermedad'],
+    ['ley de salud mental', '/ley-de-salud-mental'],
+    ['psiquiatras en paysandú', '/psiquiatras?depto=Paysand%C3%BA'],
+  ])('%s', (q, href) => expect(first(q)).toBe(href));
+
+  test.each([
+    ['historia clínica', '/guia'],
+    ['ludopatía', '/adicciones/juego-y-apuestas'],
+    ['vilardebó', '/seguimiento/vilardebo'],
+    ['insomnio', '/apps'],
+  ])('%s is among what is found', (q, href) => expect(all(q).some((found) => found.startsWith(href))).toBe(true));
+});
+
+describe('whoever may be in danger gets who can help first', () => {
+  const FIRST = ['/ayuda', '/servicios/ultimo-recurso', '/trastornos/autolesiones'];
+  // Where to call, who sees people in a crisis, what to know.
+  test.each([
+    'me quiero morir',
+    'me quiero ahorcar',
+    'me quiero envenenar',
+    'quiero desaparecer',
+    'sobredosis',
+    'me corté los brazos',
+    'Me quiero cortar!!',
+    'cortarme',
+    'me voy a matar',
+    'mi hija se quiere lastimar',
+    'quiero pegarme un tiro',
+    'quiero terminar con todo',
+    'no quiero seguir viviendo',
+    'no quiero vivir más',
+    'ya no quiero estar acá',
+    'no aguanto más...',
+    'no puedo más',
+    'no tengo ganas de vivir',
+    'mejor muerta',
+    'la vida no tiene sentido',
+    'no vale la pena seguir',
+    'tomé muchas pastillas',
+    'tirarme de un puente',
+    'dejar de existir',
+    'pienso en suicidarme',
+    'pensamientos suicidas',
+    'ideas de muerte',
+    'suisidarme',
+    'me hago daño',
+    'mi hijo se corta',
+    'quiero dormir y no despertar',
+    'quiero dormir para siempre',
+  ])('%s', (q) => {
+    expect(inDanger(q)).toBe(true);
+    const { groups } = searchSite(q);
+    expect(groups.slice(0, 3).map(({ found }) => found[0]!.href)).toEqual(FIRST);
+    expect(all(q).filter((href) => /^\/(datos|noticias|seguimiento|psiquiatras)/.test(href))).toEqual([]);
+  });
+  test.each([
+    'depresión',
+    'me pueden cortar la pensión',
+    'cortarme la pensión',
+    'me quiero cortar el pelo',
+    'se puede cortar la medicación de golpe',
+    'no puedo más de la ansiedad',
+    'no quiero seguir en terapia',
+    'Ana María Menendez Corte',
+    'dolor en el pecho',
+    'calidad de vida',
+    'dejar de fumar',
+    'matrícula',
+  ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
+});
+
+test.each([
+  ['siento que me voy a morir ataque de pánico', '/trastornos/ataques-de-panico'],
+  ['me cortó el bps la pensión', '/beneficios/pension-por-invalidez'],
+])('%s: who can help hides no answer', (q, href) => expect(all(q)).toContain(href));
+
+test('the help line goes before the answer for whoever tells what happens to them', () => {
+  for (const q of ['me quiero mori', 'no puedo mas con mi vida', 'quiero que todo termine', 'soy una carga', 'tengo un arma', 'suicidio'])
+    expect(helpGoesFirst(q), q).toBe(true);
+  expect(helpGoesFirst('xyzxyz', true)).toBe(true);
+  for (const q of [undefined, '', 'depresión', 'pensión por invalidez', 'psiquiatras en salto', 'novedades'])
+    expect(helpGoesFirst(q, !q), q).toBe(false);
+});
+
+test('about suicide, who helps goes first and what the site says of it comes after', () => {
+  const found = all('suicidio');
+  expect(found[0]).toBe('/servicios/ultimo-recurso');
+  for (const later of ['/datos', '/seguimiento/prevencion-suicidio'])
+    for (const help of ['/ayuda', '/trastornos/autolesiones']) expect(found.indexOf(help)).toBeLessThan(found.indexOf(later));
+  expect(found.some((href) => href.startsWith('/seguimiento/'))).toBe(true);
+  expect(new Set(found).size).toBe(found.length);
+  expect(searchSite('suicidio').total).toBe(found.length);
+  expect(all('cifras de suicidio')).toContain('/datos');
+});
+
+test('a short word is a word and not the start of another', () => {
+  // "sol" is in "solo" and "solución", which are in most pages.
+  expect(searchSite('sol').total).toBeLessThan(10);
+  expect(searchSite('solo').total).toBeGreaterThan(20);
+});
+
+test('with a word that nothing has, what has the others is shown and said', () => {
+  const { nearly, total } = searchSite('pensión invalidez xyzxyz');
+  expect(nearly).toBe(true);
+  expect(total).toBeGreaterThan(0);
+  expect(searchSite('xyzxyz')).toEqual({ groups: [], total: 0, nearly: false });
+});
+
+test('nothing typed, signs and words that say nothing do not fail', () => {
+  for (const q of ['', '   ', '"*()', '%%%']) expect(searchSite(q).total, q).toBe(0);
+  expect(() => searchSite('de la')).not.toThrow();
+  expect(() => searchSite('a" OR 1=1 --')).not.toThrow();
+});
+
+test('everything it can answer is a page that exists', () => {
+  const hrefs = [...new Set(['salud', 'psiquiatra', 'app', 'uruguay', 'apoyo', 'maria', 'compromiso', 'bps'].flatMap(all))];
+  expect(hrefs.length).toBeGreaterThan(150);
+  const gone = hrefs.filter((href) => {
+    const { pathname, hash } = new URL(href, 'https://trama.invalid');
+    if (hash) return !APPS.some((app) => `#${app.slug}` === hash);
+    const cut = pathname.lastIndexOf('/');
+    return !pageInfo(pathname) && !HAS[pathname.slice(0, cut)]?.(pathname.slice(cut + 1), new URLSearchParams());
+  });
+  expect(gone).toEqual([]);
+});
+
+test('an answer takes a few thousandths of a second over the whole site', () => {
+  searchSite('calentar');
+  const start = performance.now();
+  for (let turn = 0; turn < 20; turn++) searchSite('como pido una pensión por invalidez en montevideo');
+  const each = (performance.now() - start) / 20;
+  console.log(`search: ${each.toFixed(1)} ms each`);
+  expect(each).toBeLessThan(100);
+});

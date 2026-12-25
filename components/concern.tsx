@@ -4,28 +4,10 @@ import { CONCERNS } from '@/content/concerns';
 import { concernAt, concernsIn, pathOf, SECTIONS, servicesFor, type Concern, type SectionKey, type Shelf } from '@/lib/concerns';
 import { pageMetadata } from '@/lib/metadata';
 import type { PagePath } from '@/lib/pages';
-import { trailData } from '@/lib/structured';
 import { clip } from '@/lib/text';
 import { Doors, Emergency, HelpBox, PageIndex, Part, Report } from './blocks';
 import { ServiceList } from './service';
-import {
-  Box,
-  Bullets,
-  Columns,
-  Day,
-  Dialable,
-  Entries,
-  Entry,
-  Heading,
-  Inside,
-  JsonLd,
-  Outside,
-  Row,
-  Section,
-  Small,
-  Sources,
-  TitleLink,
-} from './ui';
+import { Box, Bullets, Columns, Day, Dialable, Entries, Entry, Heading, Outside, Row, Section, Small, Sources, TitleLink } from './ui';
 
 /* The two sections of what a person may be going through, `/adicciones` and `/trastornos`, are the same pages. */
 
@@ -108,14 +90,8 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
   };
   return (
     <>
-      <JsonLd data={trailData(`/${section}` as PagePath, label, path, concern.name)} />
-      <Heading title={concern.name}>
+      <Heading title={concern.name} trail={{ section: `/${section}` as PagePath, label, path }}>
         <p>{concern.summary}</p>
-        <Small>
-          <Inside href={`/${section}`} back>
-            Todo sobre {label.toLowerCase()}
-          </Inside>
-        </Small>
       </Heading>
       <Columns
         first={

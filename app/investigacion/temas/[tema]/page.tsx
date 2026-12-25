@@ -3,12 +3,11 @@ import { notFound } from 'next/navigation';
 import { HelpBox } from '@/components/blocks';
 import { CatalogBox, GapLinks, WorkList } from '@/components/research';
 import { NotAdvice } from '@/components/story';
-import { Bullets, Columns, Heading, Inside, JsonLd, Section, Small } from '@/components/ui';
+import { Bullets, Columns, Heading, Inside, Section, Small } from '@/components/ui';
 import { AGES, METHODS, THEMES } from '@/content/research-vocabulary';
 import { GAPS } from '@/content/research-gaps';
 import { pageMetadata } from '@/lib/metadata';
 import { findWorks, isDelicateTheme, isTheme, RECENT_FROM, recent, tally, themeAddress, worksAddress } from '@/lib/research';
-import { trailData } from '@/lib/structured';
 import { plural } from '@/lib/text';
 
 type Props = { params: Promise<{ tema: string }> };
@@ -37,8 +36,7 @@ export default async function ThemePage({ params }: Props) {
   const treats = ['medicacion', 'otros-tratamientos', 'psicoterapia'].includes(tema);
   return (
     <>
-      <JsonLd data={trailData('/investigacion', 'Investigación', themeAddress(tema), label)} />
-      <Heading title={label} tone="black">
+      <Heading title={label} trail={{ section: '/investigacion', label: 'Investigación', path: themeAddress(tema) }} tone="black">
         <p>
           {covers} {plural(works.length, 'trabajo', 'trabajos')} sobre Uruguay desde 2000; {recent(works).length} de {RECENT_FROM} en
           adelante.

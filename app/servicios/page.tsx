@@ -12,7 +12,6 @@ import {
   FILTER_PAGES,
   filtersFrom,
   findServices,
-  isCrisis,
   isOwnPage,
   kindKeys,
   KINDS,
@@ -20,19 +19,10 @@ import {
   PEOPLE,
   unsureServices,
   WHERE,
-  type Filters,
+  titleOf,
 } from '@/lib/services';
 import { plural } from '@/lib/text';
-
-const TITLE = 'Servicios de salud mental en Uruguay';
-/** A list of one kind, or of one place, is a page about that. */
-const titleOf = (filters: Filters) => {
-  if (!isOwnPage(filters)) return TITLE;
-  const kind = lone(filters.tipo);
-  if (kind) return `${KINDS[kind].title} en Uruguay`;
-  if (filters.gratis) return 'Servicios de salud mental gratis en Uruguay';
-  return filters.donde === ONLINE ? 'Salud mental en línea en Uruguay' : `Servicios de salud mental en ${filters.donde}`;
-};
+import { helpGoesFirst } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const filters = filtersFrom(await searchParams);
@@ -70,6 +60,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
   const found = findServices(filters);
   const unsure = unsureServices(filters);
   const chosen = Object.keys(filters).length > 0;
+  const helpFirst = helpGoesFirst(filters.q, !found.length);
   const kind = isOwnPage(filters) ? lone(filters.tipo) : undefined;
   /** Before everything on a phone, until a list has been asked for: then the list goes first. */
   const start = (
@@ -102,7 +93,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
         first={!chosen && start}
         aside={
           <>
-            {!isCrisis(filters.q) && <HelpBox />}
+            {!helpFirst && <HelpBox />}
             {chosen && start}
             <div id="elegir" className="scroll-mt-4">
               <Box title="Qué preguntar antes de elegir">
@@ -138,7 +129,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
           </>
         }
       >
-        {isCrisis(filters.q) && <HelpBox className="mb-9" />}
+        {helpFirst && <HelpBox className="mb-9" />}
         <Section id="buscar" title="Buscar">
           <Narrow
             action="/servicios"

@@ -1,7 +1,7 @@
 import { HelpBox } from '@/components/blocks';
 import { CatalogBox } from '@/components/research';
 import { Table } from '@/components/table';
-import { Box, Columns, Footnote, Heading, Inside, JsonLd, Section, Small, Sources } from '@/components/ui';
+import { Box, Columns, Footnote, Heading, Inside, Section, Small, Sources } from '@/components/ui';
 import { PSYCHIATRY_HOURS, SUICIDE_BY_AGE_2021_2025, SUICIDE_BY_DEPARTMENT, VITAL_STATISTICS } from '@/content/series';
 import { THEMES } from '@/content/research-vocabulary';
 import {
@@ -16,7 +16,6 @@ import {
 } from '@/lib/crosses';
 import { staticMetadata } from '@/lib/metadata';
 import { themeAddress, worksAddress } from '@/lib/research';
-import { trailData } from '@/lib/structured';
 import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion/cruces');
@@ -41,8 +40,11 @@ const orNone = (count: number, href: string) => ({ show: count ? <Inside href={h
 export default function Crosses() {
   return (
     <>
-      <JsonLd data={trailData('/investigacion', 'Investigación', '/investigacion/cruces', 'Dónde se investiga y dónde hace falta')} />
-      <Heading title="Dónde se investiga y dónde hace falta" tone="black">
+      <Heading
+        title="Dónde se investiga y dónde hace falta"
+        trail={{ section: '/investigacion', label: 'Investigación', path: '/investigacion/cruces' }}
+        tone="black"
+      >
         <p>Las cifras oficiales al lado de los trabajos que estudian cada edad, cada lugar y cada tema.</p>
       </Heading>
       <Columns

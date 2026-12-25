@@ -140,8 +140,30 @@
     }
   }
   @media print {
-    [data-chrome] {
-      display: none;
+    :root {
+      color-scheme: light;
+    }
+    /* Nor what is open over the page: the reader prints the page. */
+    :is([data-chrome], .veil, .sheet, .drawer) {
+      display: none !important;
+    }
+    /* Printers leave out the colour of a surface, and light letters would go to white paper. */
+    .field {
+      background: none !important;
+      color: var(--color-night) !important;
+    }
+    /* What is folded on the screen cannot be opened on paper. */
+    details::details-content {
+      display: block !important;
+      height: auto !important;
+      opacity: 1 !important;
+      content-visibility: visible !important;
+    }
+    :is(li, tr) {
+      break-inside: avoid-page;
+    }
+    :is(h2, h3) {
+      break-after: avoid-page;
     }
   }
 }
@@ -250,18 +272,6 @@
     @variant hover {
       &::after {
         translate: 0.1875rem 0;
-      }
-    }
-  }
-  /* To the page above this one: the arrow goes first and points the other way. */
-  .action-back {
-    --turn: 180deg;
-    &::after {
-      order: -1;
-    }
-    @variant hover {
-      &::after {
-        translate: -0.1875rem 0;
       }
     }
   }
@@ -529,6 +539,26 @@
   /* With many answers it keeps its height while the letters leave fewer of them. */
   .sheet-tall {
     height: calc(100dvh - 1.75rem);
+  }
+  /* What no button holds to its side: on a wide screen it is in the middle of the page and grows there. */
+  .sheet-middle {
+    @media (min-width: 54rem) and (min-height: 40rem) {
+      align-self: center;
+      max-width: 27rem;
+      border-bottom: 1px solid var(--color-hair);
+      border-radius: var(--radius-card);
+      transition:
+        opacity 0.18s ease-out,
+        scale 0.3s var(--ease-settle);
+      & .sheet-grip {
+        display: none;
+      }
+      &:is([data-starting-style], [data-ending-style]) {
+        opacity: 0;
+        scale: 0.94;
+        transform: none;
+      }
+    }
   }
   .panel {
     width: max(var(--anchor-width), 20rem);

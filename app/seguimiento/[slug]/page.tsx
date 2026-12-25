@@ -5,14 +5,13 @@ import { HelpBox, ReadingLevel, Report, Unknowns } from '@/components/blocks';
 import { GapLinks } from '@/components/research';
 import { StoryList } from '@/components/story';
 import { Timeline } from '@/components/timeline';
-import { Columns, Day, Footnote, Heading, JsonLd, Outside, Row, Section, StatusMark } from '@/components/ui';
+import { Columns, Day, Footnote, Heading, Outside, Row, Section, StatusMark } from '@/components/ui';
 import { PROCESSES } from '@/content/processes';
 import { GAPS } from '@/content/research-gaps';
 import { today } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
 import { deadlines, processStatus } from '@/lib/processes';
 import { findStories } from '@/lib/stories';
-import { trailData } from '@/lib/structured';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -41,8 +40,7 @@ export default async function ProcessPage({ params, searchParams }: Props) {
   const next = deadlines([process], day)[0];
   return (
     <>
-      <JsonLd data={trailData('/seguimiento', 'Seguimiento', path, process.title)} />
-      <Heading title={process.title} tone="blue">
+      <Heading title={process.title} trail={{ section: '/seguimiento', label: 'Seguimiento', path }} tone="blue">
         <p>{process.summary}</p>
         <div className="mt-5">
           <StatusMark status={processStatus(process, day)} />

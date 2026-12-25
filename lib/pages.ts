@@ -252,6 +252,13 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'carta',
   },
+  '/buscar': {
+    title: 'Buscar en Trama: ayuda, trámites y servicios',
+    description: 'Un solo buscador para temas de salud mental, servicios, beneficios, psiquiatras, derechos, apps y noticias de Uruguay.',
+    headline: 'Buscá ayuda, trámites, servicios y noticias en un solo lugar',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/contacto': {
     title: 'Contacto',
     description: 'Avisar un error, mandar una novedad o hacer una consulta sobre el sitio.',

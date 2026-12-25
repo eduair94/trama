@@ -1,0 +1,273 @@
+import { APPS } from '@/content/apps';
+import { BENEFITS } from '@/content/benefits';
+import { CONCERNS } from '@/content/concerns';
+import * as families from '@/content/families';
+import { GUIDE } from '@/content/guide';
+import * as help from '@/content/help';
+import { LAW_PARTS } from '@/content/law';
+import { PROCESSES } from '@/content/processes';
+import { SERVICES } from '@/content/services';
+import { SITES } from '@/content/sites';
+import { MEANINGS } from '@/content/treatments';
+import * as visit from '@/content/visit';
+import { NEEDS } from './apps';
+import { AREAS, whereOf as whereGiven } from './benefits';
+import { pathOf } from './concerns';
+import { lone, withFilters } from './filters';
+import { PAGES, type PagePath } from './pages';
+import { addressOf as psychiatristsAt, DEPARTMENT_PAGES, PSYCHIATRISTS } from './psychiatrists';
+import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
+import { findStories } from './stories';
+import { plain } from './text';
+import { alsoCalled, inDanger, isCrisis, stem, wordsOf } from './words';
+
+/* One search over the whole site. What is written by hand is read once into memory; the news have their own index. */
+
+/** The parts of the answer. Between two that fit as well, this order. */
+export const GROUPS = {
+  temas: 'Temas de salud mental',
+  servicios: 'Servicios',
+  beneficios: 'Beneficios y trámites',
+  paginas: 'Guías y páginas',
+  psiquiatras: 'Psiquiatras',
+  apps: 'Apps',
+  seguimiento: 'Compromisos en seguimiento',
+  noticias: 'Noticias',
+} as const;
+export type Group = keyof typeof GROUPS;
+const ORDER = Object.keys(GROUPS) as Group[];
+
+export interface Found {
+  href: string;
+  title: string;
+  text?: string;
+}
+interface Entry extends Found {
+  group: Group;
+  /** Its title, its summary and everything else it says, ready to compare. */
+  parts: [title: string, text: string, rest: string];
+}
+
+/** Every text inside a piece of content, without the addresses. */
+const textsIn = (content: unknown): string[] =>
+  typeof content === 'string'
+    ? /^https?:/.test(content)
+      ? []
+      : [content]
+    : content && typeof content === 'object'
+      ? Object.values(content).flatMap(textsIn)
+      : [];
+/** Letters and numbers, with a space before each word: " centro diurno ". */
+const comparable = (text: string) => ` ${plain(text).replace(/[^a-z0-9]+/g, ' ')} `;
+const entry = (group: Group, href: string, title: string, text: string | undefined, rest = ''): Entry => ({
+  group,
+  href,
+  title,
+  text,
+  parts: [comparable(title), comparable(text ?? ''), comparable(rest)],
+});
+
+/** What the pages with a fixed address say beyond their description. */
+const INSIDE: Partial<Record<PagePath, unknown>> = {
+  '/ayuda': [help.LINES, help.CARE_STEPS, help.COVERAGE, help.COMPANY, help.COMPLAINTS, help.YOUTH_CENTRES],
+  '/guia': GUIDE,
+  '/ley-de-salud-mental': LAW_PARTS,
+  '/consulta': visit,
+  '/familias': families,
+  '/tratamientos': MEANINGS,
+  '/recursos': SITES,
+};
+
+const build = (): Entry[] => [
+  ...CONCERNS.map((concern) =>
+    entry(
+      'temas',
+      pathOf(concern),
+      concern.name,
+      concern.summary,
+      textsIn([concern.title, concern.signs, concern.start, concern.helps]).join(' '),
+    ),
+  ),
+  ...FILTER_PAGES.map((filters) => {
+    const kind = lone(filters.tipo);
+    return entry(
+      'servicios',
+      servicesAt(filters),
+      titleOf(filters),
+      kind ? KINDS[kind].about : 'La lista entera, con cómo se entra y cuánto cuesta.',
+    );
+  }),
+  ...SERVICES.map((service) =>
+    entry(
+      'servicios',
+      `/servicios/${service.slug}`,
+      service.name,
+      `${service.summary} ${whereOf(service)}.`,
+      `${wordsIn(service)} ${KINDS[service.kind].label}`,
+    ),
+  ),
+  ...BENEFITS.map((benefit) =>
+    entry(
+      'beneficios',
+      `/beneficios/${benefit.slug}`,
+      benefit.name,
+      `${benefit.summary} ${whereGiven(benefit)}.`,
+      textsIn([AREAS[benefit.area], benefit.mental, benefit.gives, benefit.who, benefit.papers, benefit.steps]).join(' '),
+    ),
+  ),
+  ...(Object.keys(PAGES) as PagePath[])
+    .filter((path) => path !== '/' && path !== '/buscar')
+    .map((path) => entry('paginas', path, PAGES[path].title, PAGES[path].description, textsIn(INSIDE[path]).join(' '))),
+  ...DEPARTMENT_PAGES.map((depto) =>
+    entry('psiquiatras', psychiatristsAt({ depto }), `Psiquiatras en ${depto}`, 'Dónde trabajan, en qué horarios y cuánto cuesta.'),
+  ),
+  ...PSYCHIATRISTS.map((person) => entry('psiquiatras', `/psiquiatras/${person.slug}`, person.name, undefined)),
+  ...APPS.map((app) => entry('apps', `/apps#${app.slug}`, app.name, app.summary, app.needs.map((need) => NEEDS[need]).join(' '))),
+  ...PROCESSES.map((process) =>
+    entry(
+      'seguimiento',
+      `/seguimiento/${process.slug}`,
+      process.title,
+      process.summary,
+      textsIn([process.searchTitle, process.plain, process.milestones.map(({ title, detail }) => [title, detail])]).join(' '),
+    ),
+  ),
+];
+let entries: Entry[] | undefined;
+const all = () => (entries ??= build());
+const shown = ({ href, title, text }: Entry): Found => ({ href, title, text });
+
+/** They are in almost every page, or say nothing about what is looked for. */
+const EMPTY = new Set(
+  'a al ante busco buscar con cual cuales como cuando de del desde donde e el ella en es esta este hay la las le lo los me mi mis o para pero pedir pido por puedo que quien quiero necesito solicitar tramitar se si sin sobre soy su sus te tengo tu tus un una uruguay y ya yo'.split(
+    ' ',
+  ),
+);
+/** In the title, in the summary, in the rest. A word that only means nearly the same counts less than any of them. */
+const WORTH = [8, 3, 1];
+const ALMOST = 0.4;
+/** Two or three letters are a whole word, or "toc" would find "tocar". Longer ones start one. */
+const inside = (part: string, word: string) => part.includes(word.length > 3 ? ` ${word}` : ` ${word} `);
+const worthOf = ({ parts }: Entry, word: string) => {
+  const at = (option: string) => WORTH[parts.findIndex((part) => inside(part, option))] ?? 0;
+  return Math.max(at(stem(word)), ...alsoCalled(word).map((option) => at(option) * ALMOST));
+};
+
+interface Part {
+  group: Group;
+  found: Found[];
+  /** Where the rest is, when it does not come here. */
+  more?: { href: string; total: number };
+}
+/**
+ * How much of its name was typed, from 0 to 1: with every word in two titles, the one that says nothing else goes first.
+ * The address counts as a name: it is shorter than a title made for search engines.
+ */
+const named = ({ href, title }: Entry, words: string[]) =>
+  Math.max(
+    ...[title, href.slice(href.lastIndexOf('/'))].map((name) => {
+      const parts = comparable(name)
+        .split(' ')
+        .filter((part) => part && !EMPTY.has(part));
+      return parts.filter((part) => words.some((word) => inside(` ${part} `, stem(word)))).length / Math.max(1, parts.length);
+    }),
+  );
+
+export interface Answer {
+  /** The parts with something in them, the one that fits best first. */
+  groups: Part[];
+  total: number;
+  /** Nothing has all the words: this is what has the most of them. */
+  nearly: boolean;
+}
+
+const STORIES = 5;
+/** The news that have every word. In a title they are worth the same as in any other title. */
+function newsWith(words: string[]) {
+  const { stories, total } = findStories({ words: words.join(' '), size: STORIES });
+  const inTitle = stories.some(({ title }) => words.every((word) => inside(comparable(title), stem(word))));
+  const part: Part = {
+    group: 'noticias',
+    found: stories.map(({ slug, title, summary }) => ({ href: `/noticias/${slug}`, title, text: summary })),
+    ...(total > STORIES && { more: { href: withFilters('/noticias', { q: words.join(' ') }), total } }),
+  };
+  return { part, total, worth: words.length * WORTH[inTitle ? 0 : 2]! };
+}
+
+/** Who helps now goes before who helps later, such as the groups for whoever lost somebody. */
+const HELP_WORDS = ['suicidio', 'prevencion', 'crisis'];
+/** For somebody who may be in danger: where to call, who sees people, what to know. */
+function whoHelps(): Part[] {
+  const worth = (one: Entry) => HELP_WORDS.reduce((sum, word) => sum + worthOf(one, word), 0);
+  const about = all().filter((one) => worthOf(one, HELP_WORDS[0]!) > 0);
+  const best = (group: Group) =>
+    about
+      .filter((one) => one.group === group)
+      .sort((a, b) => worth(b) - worth(a))
+      .map(shown);
+  return [
+    {
+      group: 'paginas' as const,
+      found: all()
+        .filter(({ href }) => href === '/ayuda')
+        .map(shown),
+    },
+    { group: 'servicios' as const, found: best('servicios') },
+    { group: 'temas' as const, found: best('temas') },
+  ].filter(({ found }) => found.length);
+}
+
+/** What somebody in danger does not get: figures, news, commitments, or a person by name. */
+const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
+
+export function searchSite(q: string): Answer {
+  const { groups, total, nearly } = searchWords(q);
+  if (!isCrisis(q)) return { groups, total, nearly };
+  // Who helps, and after it what the site says with those words: they may be about a panic attack, or a pension.
+  const danger = inDanger(q);
+  const help = whoHelps();
+  // About suicide as a subject, next to the page with the numbers to call comes the one with the figures: it goes later.
+  if (!danger) help.push(help.shift()!);
+  const first = new Set(help.flatMap(({ found }) => found.map(({ href }) => href)));
+  const others = groups
+    .map((part) => ({ ...part, found: part.found.filter(({ href }) => !first.has(href) && !(danger && NOT_NOW.test(href))) }))
+    .filter(({ found }) => found.length);
+  const together = [
+    ...help.map((part) => ({ ...part, found: [...part.found, ...(others.find(({ group }) => group === part.group)?.found ?? [])] })),
+    ...others.filter(({ group }) => !help.some((part) => part.group === group)),
+  ];
+  // The news left for their own page count too.
+  const unseen = together.reduce((sum, { found, more }) => sum + (more ? more.total - found.length : 0), 0);
+  return { groups: together, total: together.reduce((sum, { found }) => sum + found.length, unseen), nearly: nearly && !danger };
+}
+
+function searchWords(q: string): Answer {
+  const typed = wordsOf(q);
+  const telling = typed.filter((word) => !EMPTY.has(word));
+  // Enough for any question; more words would only take time.
+  const words = [...new Set(telling.length ? telling : typed)].slice(0, 8);
+  if (!words.length) return { groups: [], total: 0, nearly: false };
+
+  const scored = all().map((candidate) => {
+    const worth = words.map((word) => worthOf(candidate, word));
+    const has = worth.filter(Boolean).length;
+    return { ...candidate, has, worth: worth.reduce((sum, one) => sum + one, 0) + (has && WORTH[0]! * named(candidate, words)) };
+  });
+  const news = newsWith(words);
+  const most = Math.max(...scored.map(({ has }) => has));
+  const nearly = !news.total && most > 0 && most < words.length;
+  const best = scored
+    .filter(({ has }) => has > 0 && has === (nearly ? most : words.length))
+    .sort((a, b) => b.worth - a.worth || a.title.localeCompare(b.title, 'es'));
+
+  const parts = ORDER.flatMap((group): { part: Part; worth: number }[] => {
+    if (group === 'noticias') return news.total ? [news] : [];
+    const own = best.filter((one) => one.group === group);
+    return own.length ? [{ worth: own[0]!.worth, part: { group, found: own.map(shown) } }] : [];
+  });
+  return {
+    groups: parts.sort((a, b) => b.worth - a.worth).map(({ part }) => part),
+    total: best.length + news.total,
+    nearly,
+  };
+}

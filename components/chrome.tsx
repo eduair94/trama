@@ -9,7 +9,7 @@ import { isSomebodyIn } from '@/lib/visitor';
 import { ACCOUNT_BUTTON, Person } from './account-button';
 import { AccountMenu, SignOut } from './account-menu';
 import { cx } from './cx';
-import { Mark } from './symbols';
+import { Lens, Mark } from './symbols';
 import { Menu } from './menu';
 import { NavLinks } from './nav-links';
 import { Sections } from './sections';
@@ -31,6 +31,12 @@ const HelpLink = () => (
     className="press my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night not-folded:mr-5 hover:underline max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 max-[24rem]:active:before:right-0 sm:px-5"
   >
     Pedir ayuda
+  </Link>
+);
+
+const FindLink = ({ className }: { className?: string }) => (
+  <Link href="/buscar" prefetch={false} aria-label="Buscar" className={cx(ACCOUNT_BUTTON, 'hover:bg-wash', className)}>
+    <Lens className="size-6" />
   </Link>
 );
 
@@ -65,6 +71,7 @@ export async function Header() {
         <Menu
           first={
             <div className="flex">
+              <FindLink />
               {accounts && <Account reader={reader} />}
               <HelpLink />
             </div>
@@ -93,7 +100,8 @@ export async function Header() {
         <a href={`#${ALL_PAGES}`} className="mr-auto flex min-h-11 items-center px-2 font-display underline not-scriptless:hidden">
           Páginas
         </a>
-        {/* A narrow phone has no room for it here: it is in the menu. */}
+        {/* A phone has no room for these here, or not for both: they are in the menu. */}
+        <FindLink className="max-sm:hidden" />
         {accounts && <Account reader={reader} className="max-[24rem]:hidden" />}
         <HelpLink />
       </div>
@@ -108,6 +116,7 @@ const footer = (): Record<string, readonly { href: string; label: string }[]> =>
     SECTIONS.map(({ title, links }, at) => [title, at ? links : [{ href: '/ayuda', label: 'Cómo pedir ayuda' }, ...links]]),
   ),
   Trama: [
+    { href: '/buscar', label: 'Buscar en Trama' },
     { href: '/como-trabajamos', label: 'Cómo trabajamos' },
     { href: '/correcciones', label: 'Correcciones' },
     { href: '/contacto', label: 'Contacto' },

@@ -33,7 +33,11 @@ export default async function IssuePage(props: Props) {
   const { sections, deadlines } = issue.content;
   return (
     <>
-      <Heading title={issue.subject} tone="blue">
+      <Heading
+        title={issue.subject}
+        trail={{ section: '/boletin', label: 'Boletín', path: issuePath(issue.edition, issue.day) }}
+        tone="blue"
+      >
         <Small>
           Boletín del <Day day={issue.day} long />. {EDITIONS[issue.edition]}
         </Small>

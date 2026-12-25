@@ -142,6 +142,30 @@ test('a search from a measured page: the tools never hear the words', async ({ p
   expect(outside).toEqual([]);
 });
 
+test('the tools do not hear that a page is sent, nor by which way', async ({ page }) => {
+  await watch(page);
+  await page.context().route('https://wa.me/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  // Clarity listens on the document, as this does.
+  await page.evaluate(() => {
+    const heard: string[] = [];
+    for (const name of ['mousedown', 'mouseup', 'click'])
+      document.addEventListener(name, (event) => heard.push((event.target as Element).closest('a')?.href ?? ''), true);
+    Object.assign(window, { heard });
+  });
+  await page.locator('main').getByRole('button', { name: 'Compartir' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Compartir esta página' });
+  const popup = page.waitForEvent('popup');
+  await sheet.getByRole('link', { name: 'WhatsApp' }).click();
+  await (await popup).close();
+  const heard = await page.evaluate(() => (window as unknown as { heard: string[] }).heard);
+  expect(heard.length).toBeGreaterThan(0);
+  expect(heard.filter((href) => href.includes('wa.me'))).toEqual([]);
+  expect(await sent(page)).toHaveLength(1);
+});
+
 test('the back button to a page that is not measured closes the way out', async ({ page }) => {
   const outside = await watch(page);
   await page.goto('/privacidad');

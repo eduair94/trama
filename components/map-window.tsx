@@ -254,7 +254,7 @@ export function MapWindow(map: { places: Place[]; size: Size; legend: ReactNode 
   };
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Trigger render={<Button className="mb-4 noscript:hidden" />}>
+      <Dialog.Trigger render={<Button className="mb-4 scriptless:hidden" />}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
           <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" />
         </svg>
@@ -267,7 +267,11 @@ export function MapWindow(map: { places: Place[]; size: Size; legend: ReactNode 
           aria-label="Mapa de psiquiatras por departamento"
           // With a finger, no ring around the first control.
           initialFocus={(by) => (by === 'touch' ? whole.current : true)}
-          onClick={(event) => (event.target as Element).closest('a') && onOpenChange(false)}
+          onClick={(event) => {
+            // In another tab: the map stays as it is.
+            const elsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
+            if (!elsewhere && (event.target as Element).closest('a')) onOpenChange(false);
+          }}
           className="fixed inset-0 z-40 h-dvh overflow-hidden bg-paper text-ink transition-opacity duration-200 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
         >
           <Whole {...map} onLeave={step.left} />

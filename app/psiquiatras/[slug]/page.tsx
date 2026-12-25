@@ -23,7 +23,6 @@ import {
 import { pageMetadata } from '@/lib/metadata';
 import type { Source } from '@/lib/processes';
 import { absolute } from '@/lib/site';
-import { trailData } from '@/lib/structured';
 import { decimal, thousands } from '@/lib/text';
 
 interface Props {
@@ -188,14 +187,8 @@ export default async function PsychiatristPage({ params }: Props) {
           ].map((name) => ({ '@type': 'Organization', name })),
         }}
       />
-      <JsonLd data={trailData('/psiquiatras', 'Psiquiatras', path, person.name)} />
-      <Heading title={person.name}>
+      <Heading title={person.name} trail={{ section: '/psiquiatras', label: 'Psiquiatras', path }}>
         <p>{summaryOf(person)}</p>
-        <Small>
-          <Inside href="/psiquiatras" back>
-            Todos los psiquiatras
-          </Inside>
-        </Small>
       </Heading>
       <Columns
         aside={

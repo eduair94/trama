@@ -144,7 +144,7 @@ test('the three lines of the menu cross into an X while it comes in', async ({ p
   await page.goto('/noticias');
   await ready(page);
   const angles = await page.evaluate(async () => {
-    document.querySelector<HTMLElement>('header [aria-haspopup]')!.click();
+    document.querySelector<HTMLElement>('header[data-chrome] [aria-haspopup]')!.click();
     while (!document.querySelector('.drawer .lines path')) await new Promise(requestAnimationFrame);
     const line = document.querySelector('.drawer .lines path')!;
     const seen: number[] = [];

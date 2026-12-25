@@ -43,7 +43,11 @@ export default async function Works({ searchParams }: { searchParams: Search }) 
   if (page > pages) notFound();
   return (
     <>
-      <Heading title="Tesis y artículos sobre salud mental en Uruguay" tone="black">
+      <Heading
+        title="Tesis y artículos sobre salud mental en Uruguay"
+        trail={{ section: '/investigacion', label: 'Investigación', path: '/investigacion/trabajos' }}
+        tone="black"
+      >
         <p>Cada título lleva al trabajo original. La frase de abajo dice qué estudia, no qué concluye.</p>
       </Heading>
       <Columns aside={<CatalogBox />}>

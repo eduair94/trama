@@ -33,6 +33,22 @@ export function useOpen() {
   return [open, setOpen] as const;
 }
 
+/** The top of what opens over the page: its name and the way out. Goes inside a `Drawer.Popup`, or a `Popover.Popup` (`Kit`). */
+export const SheetHead = ({ title, Kit = Drawer, grip = true }: { title: string; Kit?: typeof Drawer; grip?: boolean }) => (
+  <>
+    {grip && <span aria-hidden="true" className="sheet-grip mx-auto mt-2 h-1.5 w-11 shrink-0 rounded-full bg-line" />}
+    <div className="flex shrink-0 items-center justify-between gap-3 py-1.5 pr-1.5 pl-5">
+      <Kit.Title className="text-h3">{title}</Kit.Title>
+      <Kit.Close
+        aria-label="Cerrar"
+        className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-wash"
+      >
+        <Cross className="size-4" />
+      </Kit.Close>
+    </div>
+  </>
+);
+
 /**
  * A button that shows its answer and opens where to change it: a sheet from the lower edge on a phone, which a finger
  * takes away, and a panel beside the button on a wide screen. `tall`: what it holds changes while it is open, so it
@@ -66,16 +82,7 @@ export function Sheet({
       initialFocus={(by) => (by === 'touch' ? box.current : (first?.current ?? true))}
       className={cx(wide ? 'panel' : 'sheet', tall && !wide && 'sheet-tall', 'flex flex-col border border-hair bg-surface text-ink')}
     >
-      {!wide && <span aria-hidden="true" className="mx-auto mt-2 h-1.5 w-11 shrink-0 rounded-full bg-line" />}
-      <div className="flex shrink-0 items-center justify-between gap-3 py-1.5 pr-1.5 pl-5">
-        <Kit.Title className="text-h3">{title}</Kit.Title>
-        <Kit.Close
-          aria-label="Cerrar"
-          className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-wash"
-        >
-          <Cross className="size-4" />
-        </Kit.Close>
-      </div>
+      <SheetHead title={title} Kit={Kit} grip={!wide} />
       {children}
     </Kit.Popup>
   );

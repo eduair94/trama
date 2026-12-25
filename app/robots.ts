@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { PRIVATE_PAGES } from '@/lib/share';
 import { absolute } from '@/lib/site';
 
 /**
@@ -7,14 +8,14 @@ import { absolute } from '@/lib/site';
  * filters only one at a time; each topic of the news and each kind of treatment keeps its pages, which hold other
  * stories.
  */
-const MIXES = ['/investigacion/trabajos?', '/contacto?', '/*?*&'];
+const MIXES = ['/investigacion/trabajos?', '/contacto?', '/buscar?', '/*?*&'];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: ['/', '/noticias?tema=', '/tratamientos?tipo='],
-      disallow: ['/api/', '/revision', '/cuenta', '/boletin/confirmar', '/boletin/baja', ...MIXES],
+      disallow: ['/api/', ...PRIVATE_PAGES, ...MIXES],
     },
     sitemap: absolute('/sitemap.xml'),
   };

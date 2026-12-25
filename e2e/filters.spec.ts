@@ -185,7 +185,15 @@ test('wherever the question is in the window, its panel is whole and the page do
   const opener = openerOf(page, 'Dónde');
   const sheet = sheetOf(page, 'Dónde');
   for (const place of [90, 250, 380, 440, 520, 700]) {
-    await opener.evaluate((node, y) => window.scrollBy({ top: node.getBoundingClientRect().top - y, behavior: 'instant' }), place);
+    // Until it is there: on a wide screen the button is changed for another as the page starts, and one that left cannot be placed.
+    await expect
+      .poll(() =>
+        opener.evaluate((node, y) => {
+          window.scrollBy({ top: node.getBoundingClientRect().top - y, behavior: 'instant' });
+          return Math.abs(node.getBoundingClientRect().top - y);
+        }, place),
+      )
+      .toBeLessThan(1);
     const before = await page.evaluate(() => window.scrollY);
     await opener.click();
     await expect(sheet).toBeVisible();
