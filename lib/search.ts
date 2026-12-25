@@ -196,7 +196,7 @@ function newsWith(words: string[]) {
 
 /** Who helps now goes before who helps later, such as the groups for whoever lost somebody. */
 const HELP_WORDS = ['suicidio', 'prevencion', 'crisis'];
-/** For somebody who may be in danger: where to get help and nothing else. Figures, commitments and news are not that. */
+/** For somebody who may be in danger: where to call, who sees people, what to know. */
 function whoHelps(): Part[] {
   const worth = (one: Entry) => HELP_WORDS.reduce((sum, word) => sum + worthOf(one, word), 0);
   const about = all().filter((one) => worthOf(one, HELP_WORDS[0]!) > 0);
@@ -217,28 +217,28 @@ function whoHelps(): Part[] {
   ].filter(({ found }) => found.length);
 }
 
+/** What somebody in danger does not get: figures, news, commitments, or a person by name. */
+const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
+
 export function searchSite(q: string): Answer {
-  if (!isCrisis(q)) return searchWords(q);
-  const [pages, ...people] = whoHelps();
-  const help = [pages!, ...people];
-  const count = (parts: Part[]) => parts.reduce((sum, { found }) => sum + found.length, 0);
-  if (inDanger(q)) return { groups: help, total: count(help), nearly: false };
-  // About suicide: who helps, and after it whatever the site says with those words.
   const { groups, total, nearly } = searchWords(q);
+  if (!isCrisis(q)) return { groups, total, nearly };
+  // Who helps, and after it what the site says with those words: they may be about a panic attack, or a pension.
+  const danger = inDanger(q);
+  const help = whoHelps();
+  // About suicide as a subject, next to the page with the numbers to call comes the one with the figures: it goes later.
+  if (!danger) help.push(help.shift()!);
   const first = new Set(help.flatMap(({ found }) => found.map(({ href }) => href)));
-  const others = groups.map((part) => ({ ...part, found: part.found.filter(({ href }) => !first.has(href)) }));
-  return {
-    groups: [
-      // The pages go after the people here: next to the one with the numbers to call comes the one with the figures.
-      ...[...people, pages!].map((part) => ({
-        ...part,
-        found: [...part.found, ...(others.find(({ group }) => group === part.group)?.found ?? [])],
-      })),
-      ...others.filter(({ group, found }) => found.length && !help.some((part) => part.group === group)),
-    ],
-    total: total + count(help) - (count(groups) - count(others)),
-    nearly,
-  };
+  const others = groups
+    .map((part) => ({ ...part, found: part.found.filter(({ href }) => !first.has(href) && !(danger && NOT_NOW.test(href))) }))
+    .filter(({ found }) => found.length);
+  const together = [
+    ...help.map((part) => ({ ...part, found: [...part.found, ...(others.find(({ group }) => group === part.group)?.found ?? [])] })),
+    ...others.filter(({ group }) => !help.some((part) => part.group === group)),
+  ];
+  // The news left for their own page count too.
+  const unseen = together.reduce((sum, { found, more }) => sum + (more ? more.total - found.length : 0), 0);
+  return { groups: together, total: together.reduce((sum, { found }) => sum + found.length, unseen), nearly: nearly && !danger };
 }
 
 function searchWords(q: string): Answer {

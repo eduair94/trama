@@ -35,12 +35,15 @@ test('whoever may be in danger sees the help line before any answer', async ({ p
 
 test('with no good answer the help line goes first too: no list has every way to ask for help', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
-  for (const path of ['/buscar?q=xyzxyz', '/servicios?q=xyzxyz']) {
+  for (const [path, answer] of [
+    ['/buscar?q=xyzxyz', 'No encontramos nada con «xyzxyz».'],
+    ['/buscar?q=soy+una+carga', /\d resultados? con|lo que más se acerca/],
+    ['/servicios?q=xyzxyz', 'Ninguno con esos filtros'],
+  ] as const) {
     await page.goto(path);
     const line = await page.locator('main a[href="tel:08000767"]').first().boundingBox();
-    const answer = await page.getByText(/^No encontramos nada/).boundingBox();
-    if (path.startsWith('/buscar')) expect(line!.y).toBeLessThan(answer!.y);
-    else expect(line!.y).toBeLessThan(1000);
+    const said = await page.locator('main').getByText(answer).first().boundingBox();
+    expect(line!.y, path).toBeLessThan(said!.y);
   }
 });
 

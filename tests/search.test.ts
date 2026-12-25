@@ -8,7 +8,7 @@ const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
 const { searchSite } = await import('@/lib/search');
-const { inDanger } = await import('@/lib/words');
+const { helpGoesFirst, inDanger } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -42,16 +42,11 @@ describe('what people type leads to its page', () => {
   ])('%s is among what is found', (q, href) => expect(all(q).some((found) => found.startsWith(href))).toBe(true));
 });
 
-describe('whoever may be in danger gets who can help and nothing else', () => {
-  const help = all('me quiero morir');
-  test('first where to call, then who sees people in a crisis, then what to know', () => {
-    expect(searchSite('me quiero morir').groups.map(({ group }) => group)).toEqual(['paginas', 'servicios', 'temas']);
-    expect(help[0]).toBe('/ayuda');
-    expect(help[1]).toBe('/servicios/ultimo-recurso');
-    expect(help).toContain('/trastornos/autolesiones');
-    expect(help.filter((href) => /^\/(datos|noticias|seguimiento|psiquiatras)/.test(href))).toEqual([]);
-  });
+describe('whoever may be in danger gets who can help first', () => {
+  const FIRST = ['/ayuda', '/servicios/ultimo-recurso', '/trastornos/autolesiones'];
+  // Where to call, who sees people in a crisis, what to know.
   test.each([
+    'me quiero morir',
     'me quiero ahorcar',
     'me quiero envenenar',
     'quiero desaparecer',
@@ -79,9 +74,14 @@ describe('whoever may be in danger gets who can help and nothing else', () => {
     'pensamientos suicidas',
     'suisidarme',
     'me hago daño',
+    'mi hijo se corta',
+    'quiero dormir y no despertar',
+    'quiero dormir para siempre',
   ])('%s', (q) => {
     expect(inDanger(q)).toBe(true);
-    expect(all(q)).toEqual(help);
+    const { groups } = searchSite(q);
+    expect(groups.slice(0, 3).map(({ found }) => found[0]!.href)).toEqual(FIRST);
+    expect(all(q).filter((href) => /^\/(datos|noticias|seguimiento|psiquiatras)/.test(href))).toEqual([]);
   });
   test.each([
     'depresión',
@@ -97,6 +97,19 @@ describe('whoever may be in danger gets who can help and nothing else', () => {
     'dejar de fumar',
     'matrícula',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
+});
+
+test.each([
+  ['siento que me voy a morir ataque de pánico', '/trastornos/ataques-de-panico'],
+  ['me cortó el bps la pensión', '/beneficios/pension-por-invalidez'],
+])('%s: who can help hides no answer', (q, href) => expect(all(q)).toContain(href));
+
+test('the help line goes before the answer for whoever tells what happens to them', () => {
+  for (const q of ['me quiero mori', 'no puedo mas con mi vida', 'quiero que todo termine', 'soy una carga', 'suicidio'])
+    expect(helpGoesFirst(q), q).toBe(true);
+  expect(helpGoesFirst('xyzxyz', true)).toBe(true);
+  for (const q of [undefined, '', 'depresión', 'pensión por invalidez', 'psiquiatras en salto', 'novedades'])
+    expect(helpGoesFirst(q, !q), q).toBe(false);
 });
 
 test('about suicide, who helps goes first and what the site says of it comes after', () => {

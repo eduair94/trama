@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
 import { GROUPS, searchSite, type Found } from '@/lib/search';
 import { plural } from '@/lib/text';
-import { inDanger, isCrisis } from '@/lib/words';
+import { helpGoesFirst, inDanger, isCrisis } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const q = wordsFrom((await searchParams).q);
@@ -41,11 +41,9 @@ const SHOWN = 4;
 
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
   const q = wordsFrom((await searchParams).q);
-  const crisis = isCrisis(q);
   const danger = inDanger(q);
   const { groups, total, nearly } = searchSite(q ?? '');
-  /** Also when nothing fits: it may be a way to ask for help that nobody foresaw. */
-  const helpFirst = crisis || Boolean(q && (!total || nearly));
+  const helpFirst = helpGoesFirst(q, !total || nearly);
   return (
     <>
       <Heading title={q && !danger ? `«${q}»` : 'Buscar en Trama'}>
@@ -56,7 +54,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           helpFirst ? (
             <>
               <HelpBox />
-              {crisis && <Emergency />}
+              {isCrisis(q) && <Emergency />}
             </>
           ) : undefined
         }

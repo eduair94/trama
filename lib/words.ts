@@ -44,7 +44,9 @@ const DANGER = [
   `\\bse (quiere|quiso|queria|intento|trato de) ${HARM}\\b${THINGS}`,
   `\\bme (corto|corte|lastimo|lastime|mato|ahorco)\\b${THINGS}`,
   '\\b(matar\\b|ahorc|envenen|sobredosis)',
+  `\\bse (corta|lastima)\\b${THINGS}`,
   '\\bmorir',
+  '\\bno despertar|\\bdormir para siempre',
   '\\b(estar|estuviera|estaria|mejor) muert[oa]\\b',
   '\\bpeg\\w* un tiro',
   '\\b(saltar|tirar\\w*) (de|del|desde) (un |una |el |la )?(puente|balcon|edificio|azotea|techo|ventana)',
@@ -66,12 +68,17 @@ const DANGER = [
 ];
 const IN_DANGER = new RegExp(DANGER.join('|'));
 /**
- * A search that says that somebody is in danger. No list has every wording: a search with no good answer has the help line
- * first too, and that is for the page to do.
+ * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
+ * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
 export const inDanger = (q = '') => IN_DANGER.test(bare(q));
 /** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
 export const isCrisis = (q = '') => inDanger(q) || /sui[sc]id|autoles|autoelimin/.test(bare(q));
+
+/** Whoever writes about themselves or theirs, and not the name of something. */
+const PERSONAL = /\b(me|mi|mis|yo|no|quiero|quisiera|soy|estoy|siento)\b/;
+/** Whether the help line goes before the answer: in a crisis, when the answer is `poor`, and to whoever tells what happens to them. */
+export const helpGoesFirst = (q = '', poor = false) => Boolean(q) && (poor || isCrisis(q) || PERSONAL.test(bare(q)));
 
 /** The word without its ending, so "psicólogo" finds "psicología" and "talleres" finds "taller". What is left keeps five letters. */
 export const stem = (word: string) => word.replace(/^(.{5,}?)(es|[aeo]s|[aeos])$/, '$1');

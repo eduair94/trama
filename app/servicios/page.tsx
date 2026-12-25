@@ -12,7 +12,6 @@ import {
   FILTER_PAGES,
   filtersFrom,
   findServices,
-  isCrisis,
   isOwnPage,
   kindKeys,
   KINDS,
@@ -23,6 +22,7 @@ import {
   titleOf,
 } from '@/lib/services';
 import { plural } from '@/lib/text';
+import { helpGoesFirst } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const filters = filtersFrom(await searchParams);
@@ -60,8 +60,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
   const found = findServices(filters);
   const unsure = unsureServices(filters);
   const chosen = Object.keys(filters).length > 0;
-  /** Also when nothing fits what was typed: it may be a way to ask for help that nobody foresaw. */
-  const helpFirst = isCrisis(filters.q) || Boolean(filters.q && !found.length);
+  const helpFirst = helpGoesFirst(filters.q, !found.length);
   const kind = isOwnPage(filters) ? lone(filters.tipo) : undefined;
   /** Before everything on a phone, until a list has been asked for: then the list goes first. */
   const start = (
