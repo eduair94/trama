@@ -111,7 +111,8 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (!link || !loaded()) return;
       const web = link.protocol.startsWith('http');
       if (web && link.origin !== origin) {
-        if (!running.current || event.type !== 'click') return;
+        // The other two sites of the family are not sources.
+        if (!running.current || event.type !== 'click' || link.closest('[data-family]')) return;
         window.gtag?.('event', 'source_open', { link_domain: link.hostname });
         window.clarity?.('event', 'source_open');
       } else if (!mayMeasure(link.href, origin)) {

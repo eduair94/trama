@@ -10,6 +10,15 @@ test('the first stop of the keyboard jumps over the header', async ({ page }) =>
   expect(await page.evaluate(() => Boolean(document.activeElement?.closest('main')))).toBe(true);
 });
 
+test('the strip of the three sites goes away on the way to the help page', async ({ page }) => {
+  await page.goto('/');
+  const strip = page.getByRole('navigation', { name: 'Uruguay a la vista' });
+  await expect(strip.locator('[aria-current="true"]')).toHaveText('Trama');
+  await page.getByRole('link', { name: 'Pedir ayuda', exact: true }).click();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await expect(strip).toHaveCount(0);
+});
+
 for (const width of [1440, 390])
   test(`every stop of the keyboard can be seen at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });

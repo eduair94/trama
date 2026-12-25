@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Faustina, Rambla } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import { Footer, Header } from '@/components/chrome';
+import { Family } from '@/components/family';
+import { NotOnHelp } from '@/components/not-on-help';
 import { Measurement } from '@/components/measurement';
 import { MeasurementQuestion } from '@/components/measurement-question';
 import { ANSWER_COOKIE, companies, hasAgreed, measurementTools, refusesSharing } from '@/lib/measurement';
@@ -57,6 +59,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
+        <NotOnHelp>
+          <Family />
+        </NotOnHelp>
         <Footer />
         <AsWritten mark="/email_off" />
         {hasAgreed(answer, asked) && <Measurement {...tools} />}

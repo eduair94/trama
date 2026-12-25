@@ -4,6 +4,7 @@ import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_
 import { PROCESSES } from '@/content/processes';
 import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
 import { SUICIDE_BY_AGE_2025, SUICIDE_DEATHS } from '@/content/series';
+import { FAMILY } from '@/lib/site';
 import { harmfulWords } from '@/pipeline/check';
 
 const steps = [...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
@@ -28,6 +29,15 @@ describe('commitments', () => {
   test('titles do not repeat inside a process (they are its keys)', () => {
     for (const process of PROCESSES) expect(new Set(process.milestones.map((m) => m.title)).size).toBe(process.milestones.length);
   });
+});
+
+test('the three sites are named alike, and in the same order, in their three repositories', () => {
+  expect([FAMILY.name, FAMILY.page]).toEqual(['Uruguay a la vista', 'https://cambio-uruguay.com/proyectos']);
+  expect(FAMILY.sites.map(({ name, href }) => [name, href])).toEqual([
+    ['Cambio Uruguay', 'https://cambio-uruguay.com/'],
+    ['Con la tuya', 'https://conlatuya.checkleaked.cc/'],
+    ['Trama', null],
+  ]);
 });
 
 test('every help text names its official source and the national line is there', () => {

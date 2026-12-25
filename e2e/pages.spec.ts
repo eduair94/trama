@@ -107,5 +107,7 @@ for (const view of VIEWS)
             .toEqual([]);
           expect.soft(await page.evaluate(overflowing)).toEqual([]);
           expect.soft(errors).toEqual([]);
+          // The strip of the three sites is everywhere but beside the phone numbers.
+          await expect.soft(page.getByRole('navigation', { name: 'Uruguay a la vista' })).toHaveCount(path === '/ayuda' ? 0 : 1);
         });
     });
