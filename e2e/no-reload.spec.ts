@@ -64,6 +64,47 @@ test('the cards ask for nobody until one is opened: it held up the filters', asy
   expect(ahead.filter((path) => /^\/psiquiatras\/(?!mapa$)/.test(path))).toEqual([]);
 });
 
+const topOf = (page: Page) => page.locator('#lista').evaluate((node) => Math.round(node.getBoundingClientRect().top));
+
+test('a search from far down the list goes up to its answer', async ({ page }) => {
+  await page.goto('/psiquiatras');
+  await page.getByRole('link', { name: /^Mostrar 24 más/ }).click();
+  await expect(cards(page)).toHaveCount(48);
+  await cards(page).nth(40).scrollIntoViewIfNeeded();
+  expect(await topOf(page)).toBeLessThan(-500);
+  await page.getByLabel('Nombre o apellido').pressSequentially('tamara', { delay: 20 });
+  await expect(cards(page).first()).toContainText('Tamara');
+  await expect(page.locator('#lista')).toBeInViewport();
+  await expect(cards(page).first()).toBeInViewport();
+  // Under the header, not behind it.
+  expect(await topOf(page)).toBeGreaterThan(59);
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+
+  test('the box stays in sight while the reader types, and to send it shows the answer', async ({ page }) => {
+    await page.goto('/psiquiatras');
+    const box = page.getByLabel('Nombre o apellido');
+    await box.tap();
+    const before = await page.evaluate(() => window.scrollY);
+    await box.pressSequentially('tamara', { delay: 20 });
+    await expect(cards(page).first()).toContainText('Tamara');
+    expect(await page.evaluate(() => window.scrollY)).toBe(before);
+    // Nothing new to ask for: the answer was already there, further down.
+    await box.press('Enter');
+    await expect.poll(() => topOf(page)).toBeLessThan(664 / 2);
+    await expect(cards(page).first()).toBeInViewport({ ratio: 1 });
+    await expect(box).not.toBeFocused();
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await choose(page, 'Montevideo');
+    await expect(page).toHaveURL(/depto=Montevideo&q=tamara$/);
+    await expect.poll(() => topOf(page)).toBeLessThan(664 / 2);
+    await expect(cards(page).first()).toBeInViewport({ ratio: 1 });
+  });
+});
+
 test('back from a person, the list is as it was left', async ({ page }) => {
   await page.goto('/psiquiatras');
   await mark(page);
