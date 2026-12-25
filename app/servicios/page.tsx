@@ -46,7 +46,7 @@ const List = ({ services }: { services: Service[] }) => (
   <ul>
     {services.map((service) => (
       <Row key={service.slug} compact>
-        <TitleLink href={`/servicios/${service.slug}`} level={3}>
+        <TitleLink href={`/servicios/${service.slug}`} level={3} prefetch={false}>
           {service.name}
         </TitleLink>
         <p className="mt-1">{service.summary}</p>
