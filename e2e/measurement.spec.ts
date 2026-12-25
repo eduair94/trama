@@ -166,6 +166,43 @@ test('the back button to a page that is not measured closes the way out', async 
   ]);
 });
 
+test('the last message of Clarity never carries a page that is not measured, nor leaves after a no', async ({ page }) => {
+  const outside = await watch(page);
+  // As the real one does with 'stop': every call tells Microsoft the address of that moment.
+  const body = `window.clarity = (name) => void fetch('https://j.clarity.ms/collect?' + name + '&' + location.pathname, { mode: 'no-cors', keepalive: true }).catch(() => {})`;
+  await page.route('https://www.clarity.ms/tag/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body }),
+  );
+  const told = () => outside.filter((address) => address.includes('/collect')).map((address) => address.split('?')[1]);
+  const isThere = () => page.evaluate(() => Boolean(window.clarity && !window.clarity.q));
+
+  await page.goto('/privacidad');
+  await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
+  await expect(page.getByText('Hoy la medición está aceptada')).toBeVisible();
+  await page.goto('/ayuda');
+  await page.getByRole('link', { name: 'Trama', exact: true }).first().click();
+  await expect.poll(isThere).toBe(true);
+  await page.evaluate(() => window.clarity!('event'));
+  await expect.poll(told).toEqual(['event&/']);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await page.waitForTimeout(400);
+  expect(told()).toEqual(['event&/']);
+
+  await page.goto('/');
+  await expect.poll(isThere).toBe(true);
+  await page.getByRole('link', { name: 'Pedir ayuda', exact: true }).click();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await page.waitForTimeout(400);
+  expect(told()).toEqual(['event&/']);
+
+  await page.goto('/privacidad');
+  await expect.poll(isThere).toBe(true);
+  await page.locator('main').getByRole('button', { name: 'No, gracias' }).click();
+  await expect(page.getByText('Hoy la medición está rechazada')).toBeVisible();
+  expect(told()).toEqual(['event&/']);
+});
+
 test('a no in one tab stops the others at once', async ({ page, context }) => {
   await watch(page);
   await page.goto('/noticias');
@@ -182,6 +219,46 @@ test('a no in one tab stops the others at once', async ({ page, context }) => {
   await page.waitForTimeout(400);
   expect(await sent(page)).toHaveLength(1);
   expect(await clarity(page)).toEqual(['consentv2', 'stop']);
+  // Clarity can wake up by itself after a rest: it finds nobody to tell.
+  expect(await refused(page)).toBe(true);
+});
+
+test('Clarity comes without its cookie, and the marks of other sites leave the address before the tools read it', async ({ page }) => {
+  await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.goto('/noticias?tema=normas&fbclid=quien-es');
+  await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
+  expect(await page.evaluate(() => JSON.stringify((window.dataLayer ?? []).map((entry) => [...(entry as IArguments)])))).not.toContain(
+    'fbclid',
+  );
+  await expect(page.locator('script[src*="clarity.ms/tag/"]')).toHaveAttribute('crossorigin', 'anonymous');
+  // The router writes its own address again when it refreshes a page, and still knows the way back.
+  await page.evaluate(() => window.history.replaceState(window.history.state, '', '/noticias?tema=normas&fbclid=quien-es'));
+  await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
+  await page.locator('main h2 a, main h3 a').first().click();
+  await expect(page).toHaveURL(/\/noticias\/./);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
+  await expect(page.locator('main h1')).toHaveText(/noticias/i);
+  // Pressing the link to the page one is already on is not another visit.
+  await page.goto('/noticias?fbclid=quien-es');
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.locator('header').getByRole('link', { name: 'Noticias', exact: true }).first().click();
+  await page.waitForTimeout(400);
+  expect(await sent(page)).toHaveLength(1);
+});
+
+test('whoever said yes before Microsoft was named is asked again, and is not measured meanwhile', async ({ page, context }) => {
+  const outside = await watch(page);
+  await page.goto('/noticias');
+  await context.addCookies([{ name: 'medicion', value: 'si', url: new URL(page.url()).origin }]);
+  await page.goto('/noticias');
+  await expect(question(page)).toContainText('Google y Microsoft');
+  await page.waitForTimeout(300);
+  expect([await sent(page), outside]).toEqual([[], []]);
 });
 
 test('the result of a newsletter link is not measured, and nothing is asked there', async ({ page }) => {
@@ -232,13 +309,15 @@ test('a phone link or a new tab does not end the measurement, and help does', as
   await page.evaluate(() => {
     const noCall = (event: Event) => (event.target as Element).closest('a[href^="tel:"]') && event.preventDefault();
     window.addEventListener('click', noCall, true);
-    for (const type of ['click', 'contextmenu']) window.addEventListener(type, () => document.body.classList.add('heard'));
+    for (const type of ['click', 'contextmenu', 'mousedown', 'mouseup', 'touchstart', 'touchend'])
+      window.addEventListener(type, () => document.body.classList.add('heard'));
   });
   await page.locator('main a[href^="tel:"]').first().dispatchEvent('click');
   const help = page.getByRole('link', { name: 'Pedir ayuda', exact: true });
   await help.click({ button: 'right' });
   const [tab] = await Promise.all([context.waitForEvent('page'), help.click({ modifiers: ['ControlOrMeta'] })]);
   await tab.close();
+  for (const type of ['touchstart', 'touchend']) await help.dispatchEvent(type);
   await expect(page.locator('body.heard')).toHaveCount(0);
   expect(await off(page)).toBe(false);
   await help.click();
