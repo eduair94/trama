@@ -133,7 +133,8 @@ test('review needs its password and headers protect every page', async ({ page, 
 });
 
 test('a wrong address leads to the help line without JavaScript', async ({ browser }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false });
+  // The tunnel says https while the server listens on http: a page that is fine without this header can fail with it.
+  const page = await browser.newPage({ javaScriptEnabled: false, extraHTTPHeaders: { 'x-forwarded-proto': 'https' } });
   for (const list of [
     '/noticias',
     '/seguimiento',
@@ -145,7 +146,11 @@ test('a wrong address leads to the help line without JavaScript', async ({ brows
     '/boletin',
     '/investigacion/temas',
   ]) {
-    expect.soft((await page.goto(`${list}/no-existe`))!.status(), list).toBe(404);
+    const response = (await page.goto(`${list}/no-existe`))!;
+    expect.soft(response.status(), list).toBe(404);
+    // One answer, not one server asking another: the scripts carry the nonce of the policy that came with them.
+    const nonce = response.headers()['content-security-policy']?.match(/'nonce-([^']+)'/)?.[1];
+    expect.soft(await response.text(), list).toContain(`nonce="${nonce}"`);
     await expect.soft(page.getByRole('heading', { level: 1 }), list).toHaveText('No encontramos esa página');
     await expect.soft(page.getByRole('link', { name: 'Pedir ayuda' }).first(), list).toBeVisible();
   }

@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { MISSING_HEADER } from './lib/missing-header';
 
 const config: NextConfig = {
   poweredByHeader: false,
@@ -6,6 +7,17 @@ const config: NextConfig = {
   // The commit this build came from: /api/health answers with it, so a deploy can tell it is live.
   env: { TRAMA_COMMIT: process.env.GIT_COMMIT ?? '' },
   agentRules: false,
+  /**
+   * A rewrite from `proxy.ts` itself would leave the server: behind the tunnel Next takes its own address for another
+   * site, calls it with https on a port that has none, and answers 500.
+   */
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: '/:path*', has: [{ type: 'header', key: MISSING_HEADER, value: '1' }], destination: '/no-encontrada' }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {
