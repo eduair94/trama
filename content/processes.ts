@@ -225,7 +225,7 @@ export const PROCESSES: Process[] = [
       },
     ],
     unknowns: [
-      'Si ASSE ya presentó el plan de los 10 días. Al 24 de diciembre de 2026 ninguna página que abrimos lo muestra, y el plazo todavía no venció.',
+      'Si ASSE ya presentó el plan de los 10 días. Al 25 de diciembre de 2026 ninguna página que abrimos lo muestra, y el plazo todavía no venció.',
       'En qué fecha se notificó la ordenanza a ASSE. De eso depende el día exacto en que vencen los 120 días.',
       'Si los plazos se cuentan en días corridos o hábiles.',
       'Quiénes integran el comité de seguimiento. La ordenanza dice ASSE y Dirección General de la Salud del MSP. Según Búsqueda (23/12/2026), todavía se estaba armando.',
@@ -342,7 +342,7 @@ export const PROCESSES: Process[] = [
     summary: 'El MSP anunció que en el segundo semestre de 2026 iba a llegar a más personas. No encontramos la norma que lo haga.',
     checkedOn: '2026-12-25',
     plain: [
-      'Hoy la psicoterapia está cubierta por los prestadores de salud hasta los 30 años inclusive, y después de esa edad solo para algunos grupos. En noviembre de 2025 el Ministerio de Salud Pública anunció que la iba a ampliar en el segundo semestre de 2026. Al 24 de diciembre de 2026 no encontramos ninguna norma que lo haga.',
+      'Hoy la psicoterapia está cubierta por los prestadores de salud hasta los 30 años inclusive, y después de esa edad solo para algunos grupos. En noviembre de 2025 el Ministerio de Salud Pública anunció que la iba a ampliar en el segundo semestre de 2026. Al 25 de diciembre de 2026 no encontramos ninguna norma que lo haga.',
     ],
     pro: [
       'El Decreto 114/024 extendió a la población de más de 25 y hasta 30 años la cobertura creada por el Decreto 305/011, pasó a las personas con intento de autoeliminación a la tasa moderadora del Modo 3 y mencionó hasta 48 sesiones anuales.',
@@ -477,7 +477,7 @@ export const PROCESSES: Process[] = [
     checkedOn: '2026-12-25',
     sensitive: true,
     plain: [
-      'La estrategia nacional para prevenir el suicidio cubría de 2021 a 2025. La siguiente, de 2026 a 2030, se está diseñando y al 24 de diciembre de 2026 no la encontramos publicada.',
+      'La estrategia nacional para prevenir el suicidio cubría de 2021 a 2025. La siguiente, de 2026 a 2030, se está diseñando y al 25 de diciembre de 2026 no la encontramos publicada.',
       'Mientras tanto se eligieron 42 proyectos comunitarios y se arman planes en los departamentos.',
     ],
     pro: [
