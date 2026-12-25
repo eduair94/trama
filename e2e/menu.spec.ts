@@ -28,8 +28,9 @@ test.describe('the menu on a phone', () => {
     await expect(drawer(page)).toBeVisible();
     await expect(page.locator('header [aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('button', { name: 'Cerrar' })).toBeFocused();
-    // Nothing behind a modal window can take the focus.
-    await page.locator('main').focus();
+    // Who listens finds nothing behind it, and neither does the keyboard.
+    for (const behind of ['main', 'footer', 'header'])
+      expect(await page.locator(behind).evaluate((node) => Boolean(node.closest('[aria-hidden=true], [inert]'))), behind).toBe(true);
     expect(await isInside(page)).toBe(true);
     for (let stop = 0; stop < 16; stop++) {
       await page.keyboard.press('Tab');
