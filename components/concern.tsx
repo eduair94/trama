@@ -19,7 +19,7 @@ const ConcernList = ({ concerns, level }: { concerns: Concern[]; level: 2 | 3 })
         <TitleLink href={pathOf(concern)} level={level} prefetch={false}>
           {concern.name}
         </TitleLink>
-        <p className="mt-1">{concern.summary}</p>
+        <p>{concern.summary}</p>
       </Row>
     ))}
   </ul>
@@ -139,7 +139,7 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
         <Part id="empezar" title={parts.empezar} items={concern.start} ordered />
         {services.length > 0 && (
           <Section id="lugares" title="Dónde atenderse y grupos">
-            <p className="mb-3">Cada ficha dice cómo se entra, cuánto cuesta y qué falta preguntar. No es una recomendación.</p>
+            <p>Cada ficha dice cómo se entra, cuánto cuesta y qué falta preguntar. No es una recomendación.</p>
             <ServiceList services={services} />
           </Section>
         )}
@@ -155,7 +155,7 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
                   <h3 className="text-h3">
                     <Outside href={resource.url}>{resource.title}</Outside>
                   </h3>
-                  <p className="mt-1">{resource.detail}</p>
+                  <p>{resource.detail}</p>
                   <Small muted>{resource.from}</Small>
                 </Row>
               ))}

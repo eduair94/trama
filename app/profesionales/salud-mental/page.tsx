@@ -26,11 +26,11 @@ const TITLE = 'La salud mental de quienes trabajan en salud';
 export const metadata = staticMetadata(PATH);
 
 const Findings = ({ items }: { items: Finding[] }) => (
-  <div className="max-w-text space-y-4">
+  <div className="my-4 max-w-text space-y-4">
     {items.map((item) => (
-      <div key={item.text}>
+      <div key={item.text} className="stack">
         <p>{item.text}</p>
-        <Sources sources={item.sources} className="mt-1" />
+        <Sources sources={item.sources} />
       </div>
     ))}
   </div>
@@ -96,37 +96,35 @@ export default function HealthWorkers() {
               { show: thousands(answers), value: answers },
             ])}
           />
-          <p className="mt-4 max-w-text">
+          <p className="max-w-text">
             Cada nombre lleva a su estudio. No sirven para armar un ranking: preguntaron a grupos distintos, en años distintos y con pocas
             respuestas. En la encuesta más grande contestó el 7,4% de los médicos colegiados, y sus autores avisan que la muestra no fue al
             azar.
           </p>
-          <div className="mt-4">
-            <Findings items={[DOCTORS_CAVEAT]} />
-          </div>
-          <Small muted className="mt-3 max-w-text">
+          <Findings items={[DOCTORS_CAVEAT]} />
+          <Small muted className="max-w-text">
             Dejamos afuera dos estudios muy chicos, donde una persona cambia mucho el porcentaje.
           </Small>
-          <Sources sources={SMALL_STUDIES} className="mt-1 max-w-text" />
+          <Sources sources={SMALL_STUDIES} className="max-w-text" />
         </Section>
         <Section title="Con qué se relaciona">
           <Findings items={LINKED_TO} />
-          <p className="mt-4 max-w-text">Que dos cosas aparezcan juntas no prueba que una cause la otra.</p>
+          <p className="max-w-text">Que dos cosas aparezcan juntas no prueba que una cause la otra.</p>
         </Section>
         <Section title="Ansiedad, depresión y psicofármacos">
           <Findings items={DISTRESS} />
         </Section>
         <Section id="narcisismo" title="¿Hay más narcisismo entre los profesionales de la salud?">
-          <p className="mb-4 max-w-text">
+          <p className="max-w-text">
             Es una idea que se repite, y los pocos datos que encontramos no alcanzan para sostenerla. Tampoco encontramos un estudio que
             diga cuántos profesionales de la salud tienen un trastorno de la personalidad, en Uruguay ni en otro país.
           </p>
           <Findings items={NARCISSISM} />
-          <p className="mt-4 max-w-text">
+          <p className="max-w-text">
             Tener rasgos narcisistas no es tener un trastorno. El diagnóstico lo hace un profesional que evalúa a la persona. No se puede
             saber por cómo alguien se porta en una consulta o en el trabajo.
           </p>
-          <p className="mt-4 max-w-text">
+          <p className="max-w-text">
             Si alguien te trató mal, no hace falta ponerle un diagnóstico para reclamar. Acá está{' '}
             <Inside href="/ayuda#reclamar">dónde y cómo hacerlo</Inside>.
           </p>
@@ -142,7 +140,7 @@ export default function HealthWorkers() {
               </>,
             ]}
           />
-          <Inside href={themeAddress('trabajo')} alone strong className="mt-3">
+          <Inside href={themeAddress('trabajo')} alone strong>
             Todos los trabajos que juntamos sobre trabajo y desgaste
           </Inside>
         </Section>

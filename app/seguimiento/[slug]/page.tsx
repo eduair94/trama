@@ -78,7 +78,7 @@ export default async function ProcessPage({ params, searchParams }: Props) {
         </Section>
         {gaps.length > 0 && (
           <Section title="Lo que todavía no se investigó">
-            <p className="mb-3 max-w-text">
+            <p className="max-w-text">
               Preguntas sin respuesta local que ayudarían a decidir esto, con lo que encontramos y qué estudio las respondería.
             </p>
             <GapLinks gaps={gaps} />

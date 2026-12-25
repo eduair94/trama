@@ -16,12 +16,12 @@ const Entry = ({ gap }: { gap: Gap }) => (
   <Section id={gap.id} title={gap.title} level={3} className="border-t-3 border-line pt-5 [&+section]:mt-9">
     <div className="max-w-text space-y-4">
       {gap.why.map((fact) => (
-        <div key={fact.text}>
+        <div key={fact.text} className="stack">
           <p>{fact.text}</p>
           <Sources sources={[fact.source]} />
         </div>
       ))}
-      <div>
+      <div className="stack">
         <h4 className="font-bold">Qué encontramos</h4>
         <Bullets
           items={gap.counts.map(({ label, filters }) => {
@@ -35,14 +35,14 @@ const Entry = ({ gap }: { gap: Gap }) => (
             );
           })}
         />
-        <p className="mt-2">{gap.found}</p>
+        <p>{gap.found}</p>
       </div>
-      <div>
+      <div className="stack">
         <h4 className="font-bold">Qué falta</h4>
         <p>{gap.missing}</p>
       </div>
       {gap.decision && (
-        <div>
+        <div className="stack">
           <h4 className="font-bold">Para qué decisión sirve, hasta {gap.decision.by}</h4>
           <p>{gap.decision.text}</p>
           <Sources sources={[gap.decision.source]} />
@@ -58,7 +58,7 @@ const Entry = ({ gap }: { gap: Gap }) => (
         </p>
       </Box>
     </div>
-    <h4 className="mt-5 font-bold">Los trabajos más cercanos</h4>
+    <h4 className="font-bold">Los trabajos más cercanos</h4>
     <WorkList works={WORKS.filter((work) => gap.works.includes(work.id))} level={5} bare />
     <Small className="flex flex-wrap gap-x-5">
       {gap.themes.map((theme) => (
@@ -109,7 +109,7 @@ export default function Missing() {
         }
       >
         <Section title="Lo que se decide pronto">
-          <p className="mb-3 max-w-text">
+          <p className="max-w-text">
             La Estrategia de Salud Mental 2025-2030 puso año a estas decisiones. En varias eligió un indicador sin decir de qué número se
             parte.
           </p>
@@ -132,7 +132,7 @@ export default function Missing() {
               'Muchos resultados quedan en jornadas y monografías que no llegan a un catálogo abierto. Publicarlos también llena un hueco.',
             ]}
           />
-          <p className="mt-3 flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-x-6">
             <Inside href="/investigacion/cruces" alone strong>
               Ver las cifras por edad, departamento y tema
             </Inside>{' '}

@@ -22,7 +22,7 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
     >
       <span className={cx('absolute top-1 left-0 size-5 border-3 border-line', dot)} />
     </div>
-    <div className={highlight ? '' : 'pb-7'}>{children}</div>
+    <div className={cx('stack', !highlight && 'pb-7')}>{children}</div>
   </li>
 );
 
@@ -32,19 +32,17 @@ const Entry = ({ milestone, day }: { milestone: Milestone; day: string }) => {
   return (
     <Row when={whenOf(milestone)} dot={dot}>
       <h3 className="text-h3">{milestone.title}</h3>
-      <p className="mt-1 max-w-text">
+      <p className="max-w-text">
         {milestone.owner && <>Responsable: {milestone.owner}. </>}
         {milestone.detail}
       </p>
       {milestone.kept && (
-        <p className="mt-1">
+        <p>
           Cumplido el <Day day={milestone.kept.on} long />. <Outside href={milestone.kept.source.url}>{milestone.kept.source.name}</Outside>
         </p>
       )}
-      <div className="mt-1.5 space-y-1">
-        {status && <StatusMark status={status} />}
-        <Sources sources={milestone.sources} />
-      </div>
+      {status && <StatusMark status={status} />}
+      <Sources sources={milestone.sources} />
     </Row>
   );
 };

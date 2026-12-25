@@ -102,7 +102,7 @@ export default async function PsychiatristsMap({ searchParams }: { searchParams:
               )}
             />
           </Details>
-          <Small muted className="mt-3">
+          <Small muted>
             Leído hasta el <Day day={READ_ON} long />. Quien trabaja en dos departamentos cuenta en los dos. «Páginas» es cuántas
             instituciones o consultorios publican a alguien ahí: con una sola, la cifra dice poco.
           </Small>
@@ -112,12 +112,11 @@ export default async function PsychiatristsMap({ searchParams }: { searchParams:
             El conteo más completo que encontramos es de {SURVEY.year} y lo hizo la Sociedad de Psiquiatría, cruzando registros, páginas de
             los prestadores y respuestas de colegas. Cuenta dónde trabajan, aunque vivan en otro lado.
           </p>
-          <p className="mt-5 font-sans font-bold">Psiquiatras que trabajan en cada región, cada 100.000 habitantes</p>
+          <h3>Psiquiatras que trabajan en cada región, cada 100.000 habitantes</h3>
           <Bars
             wide
             format={one}
             rows={BY_REGION.map((region) => ({ label: region.name, value: region.rate, strong: region.name === 'Montevideo' }))}
-            className="mt-3"
           />
           <Details className="mt-5" summary="Ver personas y departamentos de cada región">
             <Table
@@ -142,7 +141,7 @@ export default async function PsychiatristsMap({ searchParams }: { searchParams:
             No se pueden sumar: al menos {COUNTED.several} trabajan en más de un departamento, y algunos en cinco. También había unas{' '}
             {COUNTED.inTraining} personas en formación que ya cumplían esa función.
           </p>
-          <Sources sources={[SURVEY, CENSUS]} className="mt-3" />
+          <Sources sources={[SURVEY, CENSUS]} />
         </Section>
         <Section id="otros-paises" title="Comparado con otros países">
           <p className="max-w-text">
@@ -160,7 +159,7 @@ export default async function PsychiatristsMap({ searchParams }: { searchParams:
             Sirve para tener una idea y no más que eso: cada fuente cuenta a su manera y son de años distintos. No encontramos un número
             oficial de psiquiatras que Uruguay debería tener.
           </p>
-          <Sources sources={[SURVEY]} className="mt-3" />
+          <Sources sources={[SURVEY]} />
         </Section>
         <Section id="falta" title="Lo que falta para saber si alcanza">
           <Bullets

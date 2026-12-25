@@ -15,19 +15,19 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
     <>
       <Heading title="Para profesionales">
         <p>Normativa, investigación con autores en Uruguay, llamados y cursos. Con enlace directo al documento.</p>
-        <p className="mt-2">
+        <p>
           <Inside href="/tratamientos">Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo</Inside>
         </p>
-        <p className="mt-2">
+        <p>
           <Inside href="/profesionales/salud-mental">Cómo está la salud mental de quienes trabajan en salud</Inside>
         </p>
-        <p className="mt-2">
+        <p>
           <Inside href="/guia#profesional">Internación, recetas y registros: qué pide la norma</Inside>
         </p>
-        <p className="mt-2">
+        <p>
           <Inside href="/servicios">Servicios para derivar o coordinar</Inside>
         </p>
-        <p className="mt-2">
+        <p>
           <Inside href="/investigacion/que-falta">
             Qué falta investigar: preguntas abiertas, qué estudio las respondería y quién tiene los datos
           </Inside>

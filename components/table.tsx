@@ -66,7 +66,7 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
     children: others.map(([name, value], index) => <input key={index} type="hidden" name={name} value={value} />),
   };
   return (
-    <div id={sortable} className="mt-4 font-sans text-small md:text-body">
+    <div id={sortable} className="my-4 font-sans text-small last:mb-0 md:text-body">
       {sortable && <form id={id} {...form} />}
       {sortable && cards && (
         <form action={form.action} className="mb-3 sm:hidden">

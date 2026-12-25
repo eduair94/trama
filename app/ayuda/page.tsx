@@ -63,7 +63,7 @@ export default function Help() {
         <Part id="lineas">
           <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {LINES.slice(1).map((line) => (
-              <Card as="li" key={line.name} className="sm:last:odd:col-span-2">
+              <Card as="li" key={line.name} className="stack sm:last:odd:col-span-2">
                 <h3 className="text-h3">{line.name}</h3>
                 <p className="flex flex-wrap gap-x-5">
                   {line.numbers.map((number) => (
@@ -71,7 +71,7 @@ export default function Help() {
                   ))}
                 </p>
                 <Small className="font-bold">{line.hours}</Small>
-                <p className="mt-2 mb-3">{line.detail}</p>
+                <p className="mb-3">{line.detail}</p>
                 <Small className="mt-auto">
                   <Outside href={line.source.url}>{line.source.name}</Outside>
                 </Small>
@@ -88,23 +88,21 @@ export default function Help() {
           <p className="mt-6 max-w-text">
             <Inside href="/psiquiatras">Lista de psiquiatras</Inside>: dónde trabajan, en qué horarios y cuánto cuesta cuando se publica.
           </p>
-          <p className="mt-2 max-w-text">
+          <p className="max-w-text">
             <Inside href="/servicios">Servicios de salud mental</Inside>: rehabilitación, clínicas, atención pública, psicoterapia y grupos.
           </p>
-          <p className="mt-2 max-w-text">
+          <p className="max-w-text">
             <Inside href="/guia">Derechos y trámites</Inside>: internación, historia clínica, licencias, pensiones y recetas.
           </p>
-          <p className="mt-2 max-w-text">
+          <p className="max-w-text">
             <Inside href="/adicciones">Adicciones</Inside> y <Inside href="/trastornos">trastornos</Inside>: por dónde empezar en cada tema,
             grupos y recursos.
           </p>
-          <p className="mt-2 max-w-text">
+          <p className="max-w-text">
             <Inside href="/beneficios">Beneficios</Inside>: boletos, subsidios, pensiones y cómo empezar el trámite con tu psiquiatra.
           </p>
           <Box tone="wash" className="mt-6">
-            <div>
-              <StepText step={YOUTH_CENTRES} />
-            </div>
+            <StepText step={YOUTH_CENTRES} />
           </Box>
         </Part>
         <Part id="cobertura">

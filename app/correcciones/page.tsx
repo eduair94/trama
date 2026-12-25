@@ -16,8 +16,8 @@ export default function Corrections() {
             {CORRECTIONS.map((correction) => (
               <Row key={`${correction.day}-${correction.page}`}>
                 <TitleLink href={correction.page}>{correction.title}</TitleLink>
-                <p className="mt-1.5">{correction.detail}</p>
-                <Small muted className="mt-1">
+                <p>{correction.detail}</p>
+                <Small muted>
                   <Day day={correction.day} long />
                 </Small>
               </Row>

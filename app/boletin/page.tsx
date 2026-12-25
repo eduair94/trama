@@ -41,7 +41,7 @@ export default async function Newsletter({ searchParams }: { searchParams: Searc
             {past.map((issue) => (
               <Row key={issue.id}>
                 <TitleLink href={issuePath(edition, issue.day)}>{issue.subject}</TitleLink>
-                <Small muted className="mt-1">
+                <Small muted>
                   <Day day={issue.day} long />
                 </Small>
               </Row>

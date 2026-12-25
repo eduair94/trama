@@ -82,7 +82,7 @@ export default function Crosses() {
               row.works,
             ])}
           />
-          <Small muted className="mt-3 max-w-text">
+          <Small muted className="max-w-text">
             Son cantidades, no tasas. Un trabajo puede estudiar varias edades. Investigar sobre adolescentes también se justifica por los
             intentos, que esta tabla no cuenta.
           </Small>
@@ -119,7 +119,7 @@ export default function Crosses() {
               orNone(row.suicide, worksAddress({ depto: row.name, tema: 'suicidio' })),
             ])}
           />
-          <Small muted className="mt-3 max-w-text">
+          <Small muted className="max-w-text">
             Son las horas contratadas por ASSE y las mutualistas, sin los seguros privados ni los consultorios. Usamos horas y no personas
             porque un psiquiatra que trabaja en dos lugares se cuenta dos veces. San José tiene muchas más horas de ASSE por usuario que el
             resto. Que un departamento tenga más horas y una tasa más alta, o al revés, no dice que una cosa cause la otra.
@@ -133,7 +133,7 @@ export default function Crosses() {
             horas de las que se ven, entre ASSE y mutualistas. La tabla oficial no aclara cómo se atiende donde no hay: puede ser con un
             psiquiatra de adultos, con un viaje o a distancia.
           </p>
-          <Sources sources={[PSYCHIATRY_HOURS.source]} className="mt-3" />
+          <Sources sources={[PSYCHIATRY_HOURS.source]} />
         </Section>
         <Section id="respuestas" title="Qué clase de respuesta hay en cada tema">
           <p className="max-w-text">
@@ -149,7 +149,7 @@ export default function Crosses() {
               ...kinds.map((kind) => row[kind]),
             ])}
           />
-          <Small muted className="mt-3 max-w-text">
+          <Small muted className="max-w-text">
             Mide: encuestas, registros y escalas. Describe: entrevistas, historia, teoría, revisiones y casos. Sigue: a las mismas personas
             en el tiempo. Prueba: ensayos y evaluaciones de servicios. No entran los estudios de varios países a la vez ni los de
             laboratorio. Un trabajo puede contar en más de una columna.

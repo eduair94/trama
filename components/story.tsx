@@ -31,16 +31,18 @@ export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 
   return (
     <ul>
       {stories.map((story) => (
-        <Row key={story.id} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
-          <SymbolTile name={TOPICS[story.topic].symbol} />
-          <article>
-            <TitleLink href={`/noticias/${story.slug}`} level={level}>
-              {story.title}
-            </TitleLink>
-            <p className="mt-1.5 max-w-text">{story.summary}</p>
-            <Small muted className="mt-1">
-              {kindOf(story)}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}
-            </Small>
+        <Row key={story.id}>
+          <article className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
+            <SymbolTile name={TOPICS[story.topic].symbol} />
+            <div className="stack">
+              <TitleLink href={`/noticias/${story.slug}`} level={level}>
+                {story.title}
+              </TitleLink>
+              <p className="max-w-text">{story.summary}</p>
+              <Small muted>
+                {kindOf(story)}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}
+              </Small>
+            </div>
           </article>
         </Row>
       ))}

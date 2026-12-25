@@ -33,6 +33,7 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 - Colour means something: yellow = help, red = deadline, blue = news, black = data. Status always has a shape and words too.
 - Look in `components/` before writing markup: `ui.tsx` (layout, `Section`, `Row`, `TitleLink`, `Inside`/`Outside` links, `Small`, `Bullets`, `Box`), `forms.tsx` (fields, radios, search), `blocks.tsx` (help box, reading level, editions, "avisar"), `story.tsx` (lists, sources, claims). What two pages show is one component; `tests/pages.test.ts` stops a page that writes it again.
 - The space between blocks belongs to `Body`, `Columns`, `Section` and `Row`, not to the page.
+- Vertical space belongs to the container: `stack` in `globals.css` sets it, and `Section`, `Row`, `Box` and `Heading` already use it. Do not give a text its own `mt-*`; keep that for a figure that stands apart.
 - Rows wrap; nothing scrolls sideways, not even inside a box, and `overflow-x: hidden` is not a fix: `e2e/sideways.ts` finds what is cut on every page at phone widths. Targets are at least 44 px high (`min-h-11`).
 - A table is `Table` (`components/table.tsx`): on a phone each row is a card. Give it `sortable` when it has enough rows to look for one: readers then put it in order from its headings. A value we do not have is `null`, never 0.
 - The header stays on top. What sticks below it uses `--spacing-header` (`top-header`), never `top-0`.

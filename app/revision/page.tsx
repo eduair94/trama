@@ -123,7 +123,7 @@ function Panel() {
                 {message.about && `, sobre ${message.about}`}
                 {message.reply_to && `, responder a ${message.reply_to}`}
               </Small>
-              <p className="my-2 whitespace-pre-wrap">{message.body}</p>
+              <p className="whitespace-pre-wrap">{message.body}</p>
               <form action="/api/revision" method="post">
                 <input type="hidden" name="id" value={message.id} />
                 <Button name="accion" value="mensaje-listo" aria-label={`Marcar como atendido el mensaje ${message.id}`}>

@@ -8,7 +8,7 @@ export const ServiceList = ({ services }: { services: Service[] }) => (
         <TitleLink href={`/servicios/${service.slug}`} level={3} prefetch={false}>
           {service.name}
         </TitleLink>
-        <p className="mt-1">{service.summary}</p>
+        <p>{service.summary}</p>
         <Small muted>{[whereOf(service), RUN_BY[service.runBy], service.free && 'Gratis'].filter(Boolean).join('. ')}.</Small>
       </Row>
     ))}

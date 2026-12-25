@@ -36,7 +36,7 @@ const List = ({ benefits }: { benefits: Benefit[] }) => (
         <TitleLink href={`/beneficios/${benefit.slug}`} level={3} prefetch={false}>
           {benefit.name}
         </TitleLink>
-        <p className="mt-1">{benefit.summary}</p>
+        <p>{benefit.summary}</p>
         <Small muted>{whereOf(benefit)}</Small>
       </Row>
     ))}
@@ -51,7 +51,7 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
     <>
       <Heading title={filters.tema ? AREAS[filters.tema] : 'Beneficios y ayudas por salud mental'}>
         <p>Boletos, subsidios, pensiones, trabajo, cuidados y más: quién los puede pedir, con qué papeles y dónde.</p>
-        <p className="mt-2">
+        <p>
           Casi ninguno se da sólo por tener un diagnóstico. Suelen pedir un informe médico, una valoración de discapacidad o un tope de
           ingresos.
         </p>
