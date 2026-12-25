@@ -9,7 +9,7 @@ export const CHECKED_ON = '2026-12-24';
 
 const FORMULARY: Source = {
   name: 'IMPO, Decreto 130/017, artículos 1 y 2',
-  url: 'https://www.impo.com.uy/bases/decretos-originales/130-2017',
+  url: 'https://www.impo.com.uy/bases/decretos/130-2017',
 };
 
 export const MEANINGS: Record<Treatment, { means: string; sources: Source[] }> = {
@@ -35,6 +35,18 @@ export const MEANINGS: Record<Treatment, { means: string; sources: Source[] }> =
     ],
   },
 };
+
+/**
+ * The articles the meanings above rest on, in the version in force. `npm run jobs -- references` compares them every
+ * week with `content/references.json`: when one changes, read it, correct the meaning if it needs it, and commit the
+ * file that job leaves.
+ */
+export const ARTICLES = [
+  'https://www.impo.com.uy/bases/decretos-ley/15443-1983/3',
+  'https://www.impo.com.uy/bases/decretos/130-2017/1',
+  'https://www.impo.com.uy/bases/decretos/130-2017/2',
+  'https://www.impo.com.uy/bases/decretos/454-1976/98',
+];
 
 /** What the ministry handed over when somebody asked for the whole register. Its online search did not open on the day of the check. */
 export const REGISTER_COPY: Source & { day: string } = {

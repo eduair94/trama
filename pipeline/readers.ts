@@ -4,7 +4,9 @@ import { oldestDay, type SourceConfig } from '@/lib/sources';
 import { clip } from '@/lib/text';
 import { fetchBytes, fetchJson, fetchText } from './http';
 import { readParliament } from './parliament';
-import { pdfText } from './pdf';
+import { NoRoom, roomForPictures, startPictures } from './ai';
+import { readPdf, type PdfContent } from './pdf';
+import { readPictures } from './pictures';
 
 export interface Found {
   url: string;
@@ -317,21 +319,62 @@ const withoutResolution = (answer: string) => {
   return end > 300 ? answer.slice(0, end).trim() : answer;
 };
 
-/** An answer of the ministry: what was asked is on its page, what it said is in the attached PDF. */
-async function answerText(html: string, base: string) {
+/** What the tables in pictures may take of the text of an answer, which gets cut further on. */
+const MAX_ROWS_TEXT = 8_000;
+/** The text of a PDF, with what its pictures say at the end of their page, and how much was left unread. */
+async function reportText({ pages, lost }: PdfContent, wait: boolean) {
+  const read = await readPictures(
+    pages.flatMap((page) => page.pictures),
+    wait,
+  );
+  let unread = lost + read.unread;
+  let room = MAX_ROWS_TEXT;
+  let next = 0;
+  const parts = pages.flatMap(({ text, pictures: own }, index) => {
+    const tables = own.flatMap(() => {
+      const rows = read.rows[next++] ?? [];
+      const fit = rows.findIndex((row) => (room -= row.length + 1) < 0);
+      const shown = fit < 0 ? rows : rows.slice(0, fit);
+      unread += rows.length - shown.length;
+      return shown.length ? [`[Imagen de la página ${index + 1}, pasada a texto:]\n${shown.join('\n')}\n[Fin de la imagen.]`] : [];
+    });
+    return [text, ...tables];
+  });
+  return { text: withoutResolution(parts.filter(Boolean).join('\n')), unread };
+}
+
+/**
+ * An answer of the ministry: what was asked is on its page, what it said is in the attached PDF, often in a table
+ * pasted as a picture.
+ */
+async function answerText(html: string, base: string, wait: boolean) {
   const $ = cheerio.load(html);
   const asked = $('main .Page-description').first().text().replace(/\s+/g, ' ').trim();
   const files = $('main a.Download')
     .toArray()
     .map((link) => new URL($(link).attr('href') ?? '', base))
     .filter((file) => file.hostname === 'www.gub.uy' && /\.pdf$/i.test(file.pathname));
+  if (!files.length) return '';
+  // Taking the pictures out is slow, and nobody knows whether there are any before doing it.
+  if (!roomForPictures()) throw new NoRoom('tope de imágenes de esta corrida');
+  startPictures();
+  const notices: string[] = [];
   const answers: string[] = [];
-  for (const file of files) answers.push(withoutResolution(await pdfText(await fetchBytes(file.href))));
-  return answers.length ? [`Pedido: ${asked}`, ...answers].join('\n\n') : '';
+  let unread = 0;
+  for (const file of files) {
+    const pdf = await readPdf(await fetchBytes(file.href));
+    const report = await reportText(pdf, wait);
+    unread += report.unread;
+    if (pdf.cut) notices.push(pdf.cut);
+    answers.push(report.text);
+  }
+  if (unread) notices.unshift(`[Quedaron partes en imagen sin leer: ${unread}.]`);
+  // The notices go first: the end gets cut further on, and a table nobody read must not pass for one that says nothing.
+  return [`Pedido: ${asked}`, notices.join('\n'), ...answers].filter(Boolean).join('\n\n');
 }
 
-/** The text of an item whose list did not bring it. */
-export async function readBody(url: string, source?: SourceConfig) {
+/** The text of an item whose list did not bring it. With `wait` it fails, to be asked again, while its pictures cannot be read. */
+export async function readBody(url: string, source?: SourceConfig, wait = true) {
   const html = await fetchText(url);
-  return source?.reader === 'answers' ? answerText(html, url) : articleText(html);
+  return source?.reader === 'answers' ? answerText(html, url, wait) : articleText(html);
 }
