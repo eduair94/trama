@@ -7,7 +7,7 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 
 | Folder          | Holds                                                                                                    |
 | --------------- | -------------------------------------------------------------------------------------------------------- |
-| `content/`      | Facts written by hand: commitments, help, data series, corrections. No code                              |
+| `content/`      | Facts written by hand: commitments, help, data series, what is missing in research, corrections. No code |
 | `lib/`          | Rules without a framework: dates, database, stories, commitments, newsletter, requests                   |
 | `pipeline/`     | Scheduled jobs: read sources, sort, write, check, send. `cli.ts` lists them                              |
 | `components/`   | The only place with style. `ui.tsx` has the pieces every page is made of                                 |
@@ -53,6 +53,8 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 - **The map of psychiatrists:** counts come from the directory by themselves; the figures of the survey and of other countries are in `content/coverage.ts`, and the text of the page draws conclusions from them that `tests/coverage.test.ts` checks.
 - **A service or centre:** an entry in the file of its kind in `content/services/`, after reading its own page or an official one: every phone, address, price and way in comes from a page in `sources`, and what a family would ask and nobody answers goes in `unknowns`. Say it is authorised only with an official document. It stays out when we cannot tell which institution or professionals answer for it, when it promises cures, or when a serious event in its care, reported by the press or an official body, is still open. Whoever asks to leave is deleted the same day.
 - **A right or procedure:** an entry in `content/guide.ts`, with the official text that says it.
+- **A work of the research catalog:** never by hand in `content/research.json`: `npm run jobs -- research` reads the repositories, PubMed, OpenAlex and the Revista de Psiquiatría, asks the model only about works it has not seen, and you read the diff. A record to leave out (it names a patient, the catalog has it wrong, it is the same work in another language, its author asks) goes in `content/research-exceptions.ts` with its reason. OpenAlex gives a small free quota a day: one or two runs. A new theme, age or method goes in `content/research-vocabulary.ts`; the works already sorted do not get it by themselves.
+- **Something missing in research:** an entry in `content/research-gaps.ts`, with an official source that says why it matters and the searches of the catalog that show it. `atMost` makes a test fail when the catalog outgrows the text: read the new works, write it again, then raise the number. Never "there is none": "we did not find".
 - **A setting:** `.env.example`; in production, `deploy/box13/production.env` when it is not a secret. A secret goes in `SECRET_KEYS` of the deploy gate, `ci.yml` and the repository secret.
 
 ## Model calls

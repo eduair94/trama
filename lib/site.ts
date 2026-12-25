@@ -30,6 +30,7 @@ export const NAV = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/psiquiatras', label: 'Psiquiatras' },
   { href: '/datos', label: 'Datos' },
+  { href: '/investigacion', label: 'Investigación' },
   { href: '/profesionales', label: 'Profesionales' },
   { href: '/boletin', label: 'Boletín' },
 ] as const;

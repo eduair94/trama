@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HelpBox, ReadingLevel, Report, Unknowns } from '@/components/blocks';
+import { GapLinks } from '@/components/research';
 import { StoryList } from '@/components/story';
 import { Timeline } from '@/components/timeline';
 import { Columns, Day, Footnote, Heading, JsonLd, Outside, Row, Section } from '@/components/ui';
 import { PROCESSES } from '@/content/processes';
+import { GAPS } from '@/content/research-gaps';
 import { today } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
 import { findStories } from '@/lib/stories';
@@ -31,6 +33,7 @@ export default async function ProcessPage({ params, searchParams }: Props) {
   if (!process) notFound();
   const path = `/seguimiento/${process.slug}`;
   const forPros = (await searchParams).para === 'profesionales';
+  const gaps = GAPS.filter((gap) => gap.processes.includes(process.slug));
   const { stories } = findStories({ process: process.slug, size: 8 });
   return (
     <>
@@ -73,6 +76,14 @@ export default async function ProcessPage({ params, searchParams }: Props) {
             encontramos un documento público que pruebe que se cumplió. <Report about={path}>¿Tenés un dato que falta?</Report>
           </Footnote>
         </Section>
+        {gaps.length > 0 && (
+          <Section title="Lo que todavía no se investigó">
+            <p className="mb-3 max-w-text">
+              Preguntas sin respuesta local que ayudarían a decidir esto, con lo que encontramos y qué estudio las respondería.
+            </p>
+            <GapLinks gaps={gaps} />
+          </Section>
+        )}
         {stories.length > 0 && (
           <Section title="Noticias de este proceso">
             <StoryList stories={stories} level={3} />

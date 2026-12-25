@@ -24,6 +24,11 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
         <p className="mt-2">
           <Inside href="/servicios">Servicios para derivar o coordinar</Inside>
         </p>
+        <p className="mt-2">
+          <Inside href="/investigacion/que-falta">
+            Qué falta investigar: preguntas abiertas, qué estudio las respondería y quién tiene los datos
+          </Inside>
+        </p>
       </Heading>
       <Body>
         <Choices
