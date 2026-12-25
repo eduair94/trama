@@ -3,17 +3,20 @@ import { notFound } from 'next/navigation';
 import { Report } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { NotAdvice, StoryList } from '@/components/story';
-import { Choices, Columns, Day, Heading, Outside, Pager, Section, Small, Sources } from '@/components/ui';
+import { Bullets, Choices, Columns, Day, Heading, Inside, Outside, Pager, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
+import { THEMES } from '@/content/research-vocabulary';
 import { dayOf } from '@/lib/dates';
 import { get } from '@/lib/db';
 import { pageMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
 import { one, pageOf, type Search } from '@/lib/requests';
+import { themeAddress } from '@/lib/research';
 import { treatmentKeys, TREATMENTS, type Treatment } from '@/lib/site';
 import { findStories } from '@/lib/stories';
 import { plural } from '@/lib/text';
 
+const RESEARCHED = ['medicacion', 'psicoterapia', 'otros-tratamientos'] as const;
 const kindIn = (value: string | string[] | undefined) => treatmentKeys.find((key) => key === one(value));
 const href = (kind?: Treatment, page = 1) => {
   const query = new URLSearchParams();
@@ -52,6 +55,16 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
         aside={
           <>
             <NotAdvice />
+            <Section title="Qué se investigó acá">
+              <p>Trabajos sobre Uruguay: qué se usa, en quiénes y qué falta estudiar.</p>
+              <Bullets
+                items={RESEARCHED.map((theme) => (
+                  <Inside key={theme} href={themeAddress(theme)}>
+                    {THEMES[theme].label}
+                  </Inside>
+                ))}
+              />
+            </Section>
             <Section title="Qué quiere decir «aprobado»">
               <dl>
                 {treatmentKeys.map((key) => (

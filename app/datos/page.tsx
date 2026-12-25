@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react';
 import { Bars } from '@/components/bars';
 import { HelpBox } from '@/components/blocks';
+import { Table } from '@/components/table';
 import { Box, Bullets, Columns, Details, Heading, Inside, JsonLd, Outside, Section } from '@/components/ui';
 import { ATTEMPTS, SUICIDE_BY_AGE_2025, SUICIDE_DEATHS, VITAL_STATISTICS } from '@/content/series';
+import { suicideWorks } from '@/lib/crosses';
 import { staticMetadata } from '@/lib/metadata';
+import { themeAddress } from '@/lib/research';
 import { datasetData } from '@/lib/structured';
 import { decimal, thousands } from '@/lib/text';
 
@@ -26,35 +28,6 @@ const SERIES = datasetData({
   creator: 'Ministerio de Salud Pública de Uruguay',
   source: VITAL_STATISTICS.url,
 });
-
-const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) => (
-  <table className="mt-4 w-full table-fixed border-collapse font-sans text-small md:text-body">
-    <caption className="mb-2 text-left font-bold">{caption}</caption>
-    <thead>
-      <tr className="border-b-3 border-line">
-        {head.map((name, index) => (
-          <th key={name} scope="col" className={index ? 'py-2 pl-2 text-right align-bottom' : 'py-2 text-left align-bottom'}>
-            {name}
-          </th>
-        ))}
-      </tr>
-    </thead>
-    <tbody>
-      {rows.map(([name, ...cells], row) => (
-        <tr key={row} className="border-b border-hair">
-          <th scope="row" className="py-1.5 text-left font-bold">
-            {name}
-          </th>
-          {cells.map((cell, index) => (
-            <td key={index} className="py-1.5 pl-2 text-right tabular-nums">
-              {cell}
-            </td>
-          ))}
-        </tr>
-      ))}
-    </tbody>
-  </table>
-);
 
 export default function Data() {
   return (
@@ -147,12 +120,29 @@ export default function Data() {
             ])}
           />
         </Section>
+        <Section title="Qué se investigó">
+          <p className="max-w-text">
+            Juntamos {suicideWorks.all} trabajos sobre suicidio en Uruguay y los pusimos al lado de estas cifras, por edad y por
+            departamento.
+          </p>
+          <p className="flex flex-wrap gap-x-6">
+            <Inside href="/investigacion/cruces" alone strong>
+              Dónde se investiga y dónde hace falta
+            </Inside>
+            <Inside href={themeAddress('suicidio')} alone strong>
+              Los trabajos sobre suicidio
+            </Inside>
+          </p>
+        </Section>
         <Section title="Lo que no se publica">
           <Bullets
             items={[
               'Intentos de años completos anteriores a 2023.',
               'Una serie anual de consultas en salud mental o de tiempos de espera.',
-              'Cuántos profesionales de salud mental trabajan en cada departamento.',
+              <>
+                Una serie de cuántos profesionales de salud mental trabajan en cada departamento. Hay una foto de 2024, que el MSP dio en un
+                pedido de información: <Inside href="/investigacion/cruces#departamentos">las horas de psiquiatra por departamento</Inside>.
+              </>,
             ]}
           />
         </Section>

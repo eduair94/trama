@@ -14,14 +14,23 @@ export const THEMES = {
   'depresion-ansiedad': { label: 'Depresión y ansiedad', covers: 'Trastornos depresivos, de ansiedad y obsesivo compulsivo.' },
   psicosis: { label: 'Esquizofrenia y psicosis', covers: 'Esquizofrenia, primer episodio y otras psicosis.' },
   bipolar: { label: 'Trastorno bipolar', covers: 'Trastorno bipolar en cualquier edad.' },
-  consumo: { label: 'Alcohol y otras drogas', covers: 'Uso y tratamiento de alcohol, cannabis, cocaína, tabaco y otras sustancias, y juego.' },
-  neurodesarrollo: { label: 'Autismo, TDAH y desarrollo', covers: 'Autismo, déficit atencional, desarrollo infantil y discapacidad intelectual.' },
+  consumo: {
+    label: 'Alcohol y otras drogas',
+    covers: 'Uso y tratamiento de alcohol, cannabis, cocaína, tabaco y otras sustancias, y juego.',
+  },
+  neurodesarrollo: {
+    label: 'Autismo, TDAH y desarrollo',
+    covers: 'Autismo, déficit atencional, desarrollo infantil y discapacidad intelectual.',
+  },
   demencias: { label: 'Demencias', covers: 'Alzheimer, otras demencias y deterioro cognitivo.' },
   alimentaria: { label: 'Conducta alimentaria', covers: 'Anorexia, bulimia, atracones e imagen corporal.' },
   personalidad: { label: 'Trastornos de la personalidad', covers: 'Trastorno límite y otros trastornos de la personalidad.' },
   trauma: { label: 'Trauma y violencia', covers: 'Estrés postraumático, duelo, maltrato, abuso y violencia de género.' },
   perinatal: { label: 'Embarazo, parto y crianza', covers: 'Salud mental en el embarazo y después del parto, y vínculo temprano.' },
-  trabajo: { label: 'Trabajo y desgaste', covers: 'Estrés laboral, desgaste profesional y salud mental del personal de salud y de la educación.' },
+  trabajo: {
+    label: 'Trabajo y desgaste',
+    covers: 'Estrés laboral, desgaste profesional y salud mental del personal de salud y de la educación.',
+  },
   servicios: { label: 'Servicios, leyes y derechos', covers: 'Atención, internación, desinstitucionalización, políticas, leyes y costos.' },
   medicacion: { label: 'Medicación', covers: 'Psicofármacos: uso, efectos, indicación y acceso.' },
   psicoterapia: { label: 'Psicoterapia', covers: 'Psicoterapia de cualquier orientación: resultados, proceso y acceso.' },
@@ -32,7 +41,10 @@ export const THEMES = {
   digital: { label: 'Pantallas y tecnología', covers: 'Uso de internet, redes y videojuegos, y atención por medios digitales.' },
   pandemia: { label: 'Pandemia de covid-19', covers: 'Efectos de la pandemia en la salud mental o en su atención.' },
   bienestar: { label: 'Bienestar y estigma', covers: 'Malestar psicológico, bienestar, soledad, estigma y promoción en la población.' },
-  historia: { label: 'Historia e ideas', covers: 'Historia de la psiquiatría, del psicoanálisis y de las instituciones, y debates conceptuales.' },
+  historia: {
+    label: 'Historia e ideas',
+    covers: 'Historia de la psiquiatría, del psicoanálisis y de las instituciones, y debates conceptuales.',
+  },
 } as const satisfies Record<string, Theme>;
 export type ThemeKey = keyof typeof THEMES;
 export const themeKeys = Object.keys(THEMES) as [ThemeKey, ...ThemeKey[]];

@@ -37,13 +37,16 @@ export interface Work {
 interface Catalog {
   checkedOn: string;
   /** What the job read and why it left things out, for the page that explains the count. */
-  read: { repositories: number; pubmed: number; openalex: number; candidates: number };
+  read: { repositories: number; pubmed: number; openalex: number; journal: number; candidates: number };
   /** Works whose title names a method of suicide: counted here and never listed. */
   withheld: number;
   works: Work[];
   /** Short marks of what was read and does not belong, so nobody asks the model again. */
   discarded: string[];
 }
+
+/** What a second model, that did not see the first answers, said of a random sample of the candidates on 24 December 2026. */
+export const SECOND_READING = { sample: 160, included: 155, both: 56, theme: 55, method: 53 };
 
 export const RESEARCH = catalog as unknown as Catalog;
 export const WORKS = RESEARCH.works;
@@ -94,6 +97,18 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
       (!words.length || includesAll(plain(`${work.title} ${work.about} ${work.authors.join(' ')} ${work.where} ${work.year}`), words)),
   );
 }
+/** Pages of the theme, and what each one counts. */
+export const themeAddress = (theme: ThemeKey) => `/investigacion/temas/${theme}`;
+export const isTheme = (value: string): value is ThemeKey => Object.hasOwn(THEMES, value);
+/** Themes whose pages always show the help line. */
+export const isDelicateTheme = (theme: ThemeKey) => theme === 'suicidio' || theme === 'trauma';
+export const THEME_COUNTS = (Object.keys(THEMES) as ThemeKey[])
+  .map((theme) => {
+    const works = WORKS.filter((work) => work.themes.includes(theme));
+    return { theme, all: works.length, recent: recent(works).length };
+  })
+  .sort((a, b) => b.all - a.all);
+
 const includesAll = (text: string, words: string[]) => words.every((word) => text.includes(word));
 
 /** How many works carry each value of a list, most first. */

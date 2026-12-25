@@ -17,20 +17,22 @@ import {
 } from '@/content/research-vocabulary';
 import { today } from '@/lib/dates';
 import type { Work } from '@/lib/research';
-import { plain } from '@/lib/text';
+import { plain, slugify } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
-import { fetchJson, fetchText, mapLimit } from './http';
+import { fetchBytes, fetchJson, fetchText, mapLimit } from './http';
+import { pdfText } from './pdf';
 import { NCBI } from './readers';
 
 /*
  * The catalog of research. It runs by hand (`npm run jobs -- research`) and writes `content/research.json`, which a
  * person reads as a diff before it is published.
  *
- * It reads three open catalogs: LA Referencia (the network of national repositories: theses and articles of the
- * universities of Uruguay), PubMed and OpenAlex. Colibrí itself turns programs away, so its works come from the
- * network it shares them with. Code decides what may be about mental health, the model says what each one studied
- * with a closed list of words, and code checks what it can of the answer.
+ * It reads three open catalogs, LA Referencia (the network of national repositories: theses and articles of the
+ * universities of Uruguay), PubMed and OpenAlex, and the archive of the Revista de Psiquiatría del Uruguay, which none
+ * of them has whole. Colibrí itself turns programs away, so its works come from the network it shares them with. Code
+ * decides what may be about mental health, the model says what each one studied with a closed list of words, and code
+ * checks what it can of the answer.
  */
 const FILE = 'content/research.json';
 export const FIRST_YEAR = 2000;
@@ -53,6 +55,7 @@ export interface Found {
 const tidy = (text: string) =>
   text
     .replace(/<[^>]+>/g, ' ')
+    .replace(/\s*[:/]\s*$/, '')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
@@ -142,7 +145,9 @@ export function fromPubmed(xml: string): Found[] {
         {
           id: `pubmed:${pmid}`,
           doi: doiOf(article.find('PubmedData ArticleId[IdType="doi"]').first().text()),
-          title: tidy(article.find('ArticleTitle').first().text()).replace(/^\[(.*)\]\.?$/, '$1').replace(/\.$/, ''),
+          title: tidy(article.find('ArticleTitle').first().text())
+            .replace(/^\[(.*)\]\.?$/, '$1')
+            .replace(/\.$/, ''),
           authors: article
             .find('AuthorList > Author')
             .toArray()
@@ -164,7 +169,11 @@ export function fromPubmed(xml: string): Found[] {
 }
 async function readPubmed() {
   const post = (tool: string, body: Record<string, string>) =>
-    fetchText(`${PUBMED}/${tool}.fcgi`, { ...NCBI, method: 'POST', body: new URLSearchParams({ tool: 'trama', db: 'pubmed', ...body }) }, 90_000);
+    fetchText(
+      `${PUBMED}/${tool}.fcgi`,
+      { ...NCBI, method: 'POST', body: new URLSearchParams({ tool: 'trama', db: 'pubmed', ...body }) },
+      90_000,
+    );
   const search = JSON.parse(await post('esearch', { term: PUBMED_QUERY, retmode: 'json', retmax: '5000' })) as {
     esearchresult: { idlist: string[] };
   };
@@ -176,8 +185,17 @@ async function readPubmed() {
 
 // OpenAlex
 
-const OPENALEX_QUERY =
-  'title_and_abstract.search:("mental health" OR "salud mental" OR psychiatry OR psiquiatría OR suicide OR suicidio OR "mental disorder" OR schizophrenia OR esquizofrenia OR psicosis OR bipolar OR autism OR autismo OR ADHD OR depressive OR depresión OR anxiety OR ansiedad OR psicoterapia OR psychotherapy OR burnout OR dementia OR antidepressant OR antipsychotic OR psicofármacos) AND (uruguay OR uruguayan OR uruguayo OR uruguaya OR uruguayos OR uruguayas OR montevideo)';
+const OPENALEX_WORDS =
+  'title_and_abstract.search:("mental health" OR "salud mental" OR psychiatry OR psiquiatría OR suicide OR suicidio OR "mental disorder" OR schizophrenia OR esquizofrenia OR psicosis OR bipolar OR autism OR autismo OR ADHD OR depressive OR depresión OR anxiety OR ansiedad OR psicoterapia OR psychotherapy OR burnout OR dementia OR demencia OR antidepressant OR antipsychotic OR psicofármacos OR alcoholismo OR "consumo problemático")';
+/** Health, psychology and social science journals of Uruguay, and Colibrí: many of their abstracts do not say where the study was done. */
+const URUGUAYAN_JOURNALS =
+  'S4306527688|S4210203377|S2737205574|S2736436647|S2737656322|S4210211699|S4393915348|S4210178704|S4210183778|S4210193703|S2736309709|S4210175727|S4210172707|S7407161484|S5406938279|S4210199571';
+/** A work belongs to one of these: it names the country, one of its journals published it, or somebody who works here signed it. */
+const OPENALEX_QUERIES = [
+  `${OPENALEX_WORDS} AND (uruguay OR uruguayan OR uruguayo OR uruguaya OR uruguayos OR uruguayas OR montevideo)`,
+  `${OPENALEX_WORDS},primary_location.source.id:${URUGUAYAN_JOURNALS}`,
+  `${OPENALEX_WORDS},authorships.countries:UY`,
+];
 const OPENALEX_FORMATS: Record<string, FormatKey> = {
   article: 'articulo',
   review: 'articulo',
@@ -223,33 +241,168 @@ export function fromOpenAlex(record: OpenAlexRecord): Found[] {
   ];
 }
 async function readOpenAlex() {
-  const found: Found[] = [];
-  for (let page = 1; ; page++) {
-    const query = new URLSearchParams({
-      filter: OPENALEX_QUERY,
-      'per-page': '200',
-      page: String(page),
-      select: 'id,doi,title,publication_year,type,language,primary_location,authorships,abstract_inverted_index,keywords',
-    });
-    const { results } = await fetchJson<{ results: OpenAlexRecord[] }>(`https://api.openalex.org/works?${query}`);
-    found.push(...results.flatMap(fromOpenAlex));
-    if (results.length < 200) return found;
+  const records = new Map<string, OpenAlexRecord>();
+  // One at a time: it turns away whoever asks for several at once.
+  for (const filter of OPENALEX_QUERIES) {
+    for (let page = 1; ; page++) {
+      const query = new URLSearchParams({
+        filter,
+        'per-page': '200',
+        page: String(page),
+        select: 'id,doi,title,publication_year,type,language,primary_location,authorships,abstract_inverted_index,keywords',
+      });
+      const { results } = await fetchJson<{ results: OpenAlexRecord[] }>(`https://api.openalex.org/works?${query}`);
+      for (const record of results) records.set(record.id, record);
+      if (results.length < 200) break;
+    }
   }
+  return [...records.values()].flatMap(fromOpenAlex);
 }
 
-// One list out of three
+// Revista de Psiquiatría del Uruguay: no catalog has it whole, and it is where psychiatrists publish what they see here
+
+const JOURNAL = 'https://www.spu.org.uy';
+const JOURNAL_YEARS = ['2004-2010', '2011-2015', '2016-2020', '2021-2026'];
+const ISSUE = /^(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|setiembre|septiembre|octubre|noviembre|diciembre) (?:de )?(20\d\d)/i;
+/** Titles of the parts of an issue. What comes under the second group is not a study: it is left out. */
+const STUDIES =
+  /^(?:trabajos? original(?:es)?(?: breves?)?|originales breves|revisi[oó]n(?:es)?|a?spectos de salud mental|comunicaci[oó]n(?:es)? breves?|casos? cl[ií]nicos?|ateneos?(?: cl[ií]nicos?)?|psiquiatr[ií]a pedi[aá]trica|pautas de tratamiento|educaci[oó]n m[eé]dica continua|art[ií]culos? .{0,20}|debate|conferencias?)$/i;
+const OTHER_PARTS =
+  /^(?:sumario|editorial(?:es)?|di[aá]logos|cartas? al editor|conmemoraci[oó]n|homenajes?|obituarios?|p[aá]ginas? .{0,30}|libros?|rese[nñ]as?|noticias|normas .*|[ií]ndices? .*|necrol[oó]gicas?)$/i;
+
+/** "Balseiro, M., Bueno, N." and "Laura Viola, Gabriela Garrido" as names; a line with figures is a phone or a date. */
+function signers(line: string) {
+  const names: string[] = [];
+  if (/[\d@]/.test(line)) return names;
+  for (const part of line
+    .replace(/^coordinaci[oó]n: /i, '')
+    .split(/[,;]|(?: y )/)
+    .map(tidy)
+    .filter(Boolean)) {
+    if (/^(?:[A-ZÁÉÍÓÚÑ]\.? ?){1,3}$/.test(part) && names.length && !/\. /.test(names.at(-1)!)) names.push(`${part} ${names.pop()}`);
+    else names.push(part.replace(/^(?:Dr|Dra|Prof)\.? /, ''));
+  }
+  return names;
+}
+
+export function fromJournal(html: string, page = JOURNAL): Found[] {
+  const $ = load(html);
+  $('script, style').remove();
+  const lines: { text: string; pdf?: string }[] = [];
+  $('body')
+    .find('*')
+    .contents()
+    .each((_, node) => {
+      if (node.type !== 'text') return;
+      const text = tidy($(node).text().replaceAll('\u200b', ''));
+      if (!text || text === '•') return;
+      const link = $(node).closest('a').attr('href');
+      const pdf = link && /\.pdf$/.test(link) ? link : undefined;
+      const last = lines.at(-1);
+      // A title set in two styles comes as two pieces of one link.
+      if (pdf && last?.pdf === pdf) last.text = tidy(`${last.text} ${text}`);
+      else lines.push({ text, pdf });
+    });
+  const found: Found[] = [];
+  let year = 0;
+  let isStudy = false;
+  let open: Found | undefined;
+  for (const { text, pdf } of lines) {
+    const issue = ISSUE.exec(text);
+    // Some names of parts carry a link by mistake.
+    if (issue || STUDIES.test(text) || OTHER_PARTS.test(text)) {
+      open = undefined;
+      if (issue) year = Number(issue[1]);
+      isStudy = !issue && STUDIES.test(text);
+    } else if (pdf && year) {
+      open = undefined;
+      if (!isStudy || text.length < 20 || OTHER_PARTS.test(text)) continue;
+      open = {
+        id: `spu:${year}-${slugify(text, 60)}`,
+        title: text.replace(/\.$/, ''),
+        authors: [],
+        year,
+        format: 'articulo',
+        where: 'Revista de Psiquiatría del Uruguay',
+        // A link to the journal's former site no longer opens.
+        url: /_files\//.test(pdf) ? new URL(pdf, page).href : page,
+        lang: 'es',
+        abstract: '',
+        keywords: ['psiquiatría'],
+      };
+      found.push(open);
+    } else if (open && !open.authors.length) open.authors = signers(text);
+  }
+  return found;
+}
+const readJournal = async () =>
+  (
+    await mapLimit(JOURNAL_YEARS, 4, async (years) => fromJournal(await fetchText(`${JOURNAL}/${years}`, NCBI), `${JOURNAL}/${years}`))
+  ).flat();
+
+/** The index gives no abstract: it is at the start of each file, read only for the works nobody sorted yet. */
+async function withAbstract(work: Found) {
+  if (work.abstract || !work.id.startsWith('spu:') || !work.url.endsWith('.pdf')) return;
+  try {
+    const text = tidy(await pdfText(await fetchBytes(work.url)));
+    if (isAbout(text.slice(0, 6000), work.title)) work.abstract = text.slice(0, 4000);
+    // The index sends some titles to the file of another article: the reader goes to the index instead.
+    else if (text.length > 1000)
+      work.url = JOURNAL_YEARS.map((years) => [years, ...years.split('-').map(Number)] as [string, number, number])
+        .filter(([, from, to]) => work.year >= from && work.year <= to)
+        .map(([years]) => `${JOURNAL}/${years}`)[0]!;
+  } catch {
+    // An old file in pictures or a broken link: the model reads the title.
+  }
+}
+/** Most of the long words of the title are at the start of the file. */
+export function isAbout(text: string, title: string) {
+  const [long, inside] = [plain(title).match(/[a-z]{5,}/g) ?? [], plain(text)];
+  return long.filter((word) => inside.includes(word)).length >= long.length * 0.6;
+}
+
+// One list out of all
 
 const titleKey = (title: string) => plain(title).replace(/[^a-z0-9]+/g, '');
-const RANK: Record<string, number> = { UY: 0, pubmed: 1, openalex: 2 };
+const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3 };
 const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? 3;
 
-/** The same work comes from up to three catalogs, and under its DOI or only its title. The first catalog names it; the rest fill what it lacks. */
+/** Titles that say the same with a letter, an article or a city of difference. "Part I" and "Part II" are two works. */
+function sameWords() {
+  const byWord = new Map<string, { work: Found; words: Set<string>; part: string }[]>();
+  const read = ({ title }: Found) => {
+    const all = plain(title).split(/[^a-z0-9]+/);
+    return { words: new Set(all.filter((word) => word.length > 3)), part: all.filter((word) => /^(?:[ivx]+|\d{1,2})$/.test(word)).join() };
+  };
+  return {
+    add(work: Found) {
+      const entry = { work, ...read(work) };
+      for (const word of entry.words) byWord.set(word, [...(byWord.get(word) ?? []), entry]);
+    },
+    find(record: Found) {
+      const { words, part } = read(record);
+      if (words.size < 5) return;
+      const shared = new Map<Found, number>();
+      const entries = [...words].flatMap((word) => byWord.get(word) ?? []);
+      for (const { work } of entries) shared.set(work, (shared.get(work) ?? 0) + 1);
+      return entries.find(
+        (entry) =>
+          entry.part === part &&
+          Math.abs(entry.work.year - record.year) <= 2 &&
+          shared.get(entry.work)! >= 0.85 * (words.size + entry.words.size - shared.get(entry.work)!),
+      )?.work;
+    },
+  };
+}
+
+/** The same work comes from up to four catalogs, and under its DOI or only its title. The first catalog names it; the rest fill what it lacks. */
 export function merge(found: Found[]): Found[] {
   const byKey = new Map<string, Found>();
   const works = new Set<Found>();
+  const alike = sameWords();
   for (const record of found.toSorted((a, b) => rankOf(a.id) - rankOf(b.id) || a.id.localeCompare(b.id))) {
     const keys = [record.doi, titleKey(record.title)].filter((key): key is string => Boolean(key && key.length > 7));
-    const known = keys.map((key) => byKey.get(key)).find((work) => work && Math.abs(work.year - record.year) <= 2);
+    const known = keys.map((key) => byKey.get(key)).find((work) => work && Math.abs(work.year - record.year) <= 2) ?? alike.find(record);
     if (known) {
       if (record.abstract.length > known.abstract.length) known.abstract = record.abstract;
       known.keywords = [...new Set([...known.keywords, ...record.keywords])];
@@ -258,6 +411,7 @@ export function merge(found: Found[]): Found[] {
       if (known.format === 'articulo' && known.id.startsWith('UY') && record.where) known.where = record.where;
     }
     const work = known ?? { ...record };
+    if (!known) alike.add(work);
     works.add(work);
     for (const key of keys) if (!byKey.has(key)) byKey.set(key, work);
   }
@@ -267,7 +421,8 @@ export function merge(found: Found[]): Found[] {
 const MENTAL =
   /salud mental|mental health|psiqui|psychiat|psicotic|psicosis|psychosis|psychotic|suicid|autoelimina|autolesi|self.?harm|depresion\b|trastornos? depresiv|sintom\w+ depresiv|depressi(?:on|ve)\b|ansiedad|anxiety|esquizofren|schizophren|bipolar|\bautis|deficit atencional|attention deficit|\badhd\b|\btdah\b|adiccion|addicti|consumo problematico|uso problematico|substance (?:use|abuse)|alcoholi|binge|pasta base|trastornos? mental|mental disorder|mental illness|demencia|dementia|alzheimer|deterioro cognitivo|cognitive (?:impairment|decline)|anorexia nerv|bulimia|conducta alimentaria|eating disorder|psicoterap|psychotherap|psicoanal|psychoanal|manicomi|vilardebo|burnout|desgaste profesional|post.?traumatic|psicofarmac|psychotropic|benzodiazep|antidepres|antipsic|antipsych|trastornos? (?:limite )?de (?:la )?personalidad|personality disorder|sufrimiento psiquic|padecimientos? (?:psiquic|mental)|(?:bienestar|malestar) (?:psicologic|emocional|subjetivo|psiquic)|psychological (?:distress|well)|electroconvul/;
 /** Words that say little inside an abstract ("stress" in plants, "alcohol" in chemistry): they count in a title or a keyword. */
-const MAYBE = /alcohol|cannabis|mari[jh]uana|cocain|drogas|drug use|substance|well.?being|bienestar|malestar|estres\b|stress|duelo|grief|emocional|emotional|psicolog|psycholog/;
+const MAYBE =
+  /alcohol|cannabis|mari[jh]uana|cocain|drogas|drug use|substance|well.?being|bienestar|malestar|estres\b|stress|duelo|grief|emocional|emotional|psicolog|psycholog/;
 const textOf = (work: Found) => plain(`${work.title} ${work.abstract} ${work.keywords.join('. ')}`);
 /** Works that may be about mental health, from the first year on. The model decides the rest. */
 export const mayBelong = (work: Found) =>
@@ -328,14 +483,15 @@ Métodos:
 ${words(METHODS)}`;
 
 export const card = (work: Found, index: number) =>
-  `### ${index + 1}\nTítulo: ${work.title}\nTipo: ${work.format}, ${work.year}. Publicado en: ${work.where}\nPalabras clave: ${work.keywords.slice(0, 15).join('; ')}\nResumen: ${work.abstract.slice(0, 1600) || '(sin resumen)'}`;
+  `### ${index + 1}\nTítulo: ${work.title}\nTipo: ${work.format}, ${work.year}. Publicado en: ${work.where}\nPalabras clave: ${work.keywords.slice(0, 15).join('; ')}\nResumen: ${work.abstract.slice(0, work.id.startsWith('spu:') ? 3000 : 1600) || '(sin resumen)'}`;
 
 export const markOf = (id: string) => createHash('sha256').update(id).digest('hex').slice(0, 10);
-/** A method or a note. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
-const METHOD = /nota de despedida|suicide note|\bhanging\b|firearm|armas de fuego|self.?poison|overdose|pesticid|plaguicid|jump(?:ing|ed)? from/;
+/** A method, a note, or suicide called an epidemic. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
+const METHOD =
+  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|armas? de fuego|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemia/;
 /** Whether a text of ours or a title says what a text about suicide must not say. */
-export const isHarmful = (text: string, work: Found) =>
-  isAboutSuicide(textOf(work)) &&
+export const isHarmful = (text: string, work: Found, isAbout = isAboutSuicide(textOf(work))) =>
+  isAbout &&
   (METHOD.test(plain(text)) ||
     harmfulWords({ title: `suicidio. ${text}`, summary: '', plain: [], pro: [], unknowns: [], disagreement: '', claims: [] }).length > 0);
 
@@ -370,13 +526,19 @@ export function toWork(work: Found, reading: Reading): Work {
 
 const BATCH = 15;
 
-/** Everything the three catalogs have that may belong here, each work once. */
+/** Everything the catalogs have that may belong here, each work once. */
 export async function readCatalogs() {
-  const [repositories, pubmed, openalex] = await Promise.all([readNetwork(), readPubmed(), readOpenAlex()]);
-  const candidates = merge([...repositories, ...pubmed, ...openalex]).filter(mayBelong);
+  const [repositories, pubmed, openalex, journal] = await Promise.all([readNetwork(), readPubmed(), readOpenAlex(), readJournal()]);
+  const candidates = merge([...repositories, ...pubmed, ...openalex, ...journal]).filter(mayBelong);
   return {
     candidates,
-    read: { repositories: repositories.length, pubmed: pubmed.length, openalex: openalex.length, candidates: candidates.length },
+    read: {
+      repositories: repositories.length,
+      pubmed: pubmed.length,
+      openalex: openalex.length,
+      journal: journal.length,
+      candidates: candidates.length,
+    },
   };
 }
 
@@ -386,16 +548,31 @@ export async function research() {
     : { works: [], discarded: [] };
   const { candidates, read: sizes } = await readCatalogs();
   const withheld = candidates.filter((work) => isHarmful(work.title, work));
-  const works = new Map(known.works.map((work) => [work.id, work]));
+  // A work that now comes under the name of another catalog, or that no catalog has any more, leaves the list.
+  const listed = new Map(candidates.filter((work) => !withheld.includes(work)).map((work) => [work.id, work]));
+  const works = new Map(
+    known.works
+      .filter((work) => listed.has(work.id))
+      // The title as the catalog has it today, and our sentence under today's rules.
+      .map((work) => {
+        const source = listed.get(work.id)!;
+        const isBad = isHarmful(work.about, source, work.themes.includes('suicidio'));
+        return [work.id, { ...work, title: source.title, about: isBad ? '' : work.about }];
+      }),
+  );
+  const gone = known.works.length - works.size;
   const discarded = new Set(known.discarded);
   const pending = candidates
     .filter((work) => !works.has(work.id) && !discarded.has(markOf(work.id)) && !withheld.includes(work))
     .sort((a, b) => a.id.localeCompare(b.id));
 
-  const batches = Array.from({ length: Math.ceil(pending.length / BATCH) }, (_, index) => pending.slice(index * BATCH, (index + 1) * BATCH));
+  const batches = Array.from({ length: Math.ceil(pending.length / BATCH) }, (_, index) =>
+    pending.slice(index * BATCH, (index + 1) * BATCH),
+  );
   const problems: string[] = [];
   let read = 0;
   await mapLimit(batches, 6, async (batch) => {
+    await mapLimit(batch, 5, withAbstract);
     try {
       const answer = await ask('research', 'sonnet', Reading, SYSTEM, batch.map(card).join('\n\n'));
       batch.forEach((work, index) => {
@@ -411,6 +588,12 @@ export async function research() {
     }
   });
 
+  // The model may find that a work is about suicide when its words alone did not say it.
+  for (const { id, title, themes } of [...works.values()])
+    if (themes.includes('suicidio') && isHarmful(title, listed.get(id)!, true)) {
+      works.delete(id);
+      withheld.push(listed.get(id)!);
+    }
   const list = [...works.values()].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, 'es'));
   writeFileSync(
     FILE,
@@ -427,8 +610,8 @@ export async function research() {
     )}\n`,
   );
   return [
-    `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed y ${sizes.openalex} de OpenAlex; ${sizes.candidates} candidatos sin repetir`,
-    `${read} leídos ahora de ${pending.length} pendientes; ${list.length} trabajos en el catálogo, ${withheld.length} sin listar por su título`,
+    `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex y ${sizes.journal} de la Revista de Psiquiatría; ${sizes.candidates} candidatos sin repetir`,
+    `${read} leídos ahora de ${pending.length} pendientes; ${list.length} trabajos en el catálogo, ${withheld.length} sin listar por su título, ${gone} que ya no están con ese nombre`,
     ...new Set(problems),
   ];
 }

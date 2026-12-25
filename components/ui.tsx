@@ -137,19 +137,26 @@ export const Card = ({ as: Tag = 'article', className, children }: { as?: 'artic
 export const Box = ({
   title,
   tone,
+  level = 2,
   children,
   className,
 }: {
   title?: string;
   tone?: 'wash' | 'yellow';
+  level?: 2 | 4;
   children: ReactNode;
   className?: string;
-}) => (
-  <section className={cx('border-3 border-line p-5', tone === 'wash' && 'bg-wash', tone === 'yellow' && 'bg-yellow text-night', className)}>
-    {title && <h2 className="mb-2 text-h3">{title}</h2>}
-    <div className="space-y-2.5">{children}</div>
-  </section>
-);
+}) => {
+  const Title = `h${level}` as const;
+  return (
+    <section
+      className={cx('border-3 border-line p-5', tone === 'wash' && 'bg-wash', tone === 'yellow' && 'bg-yellow text-night', className)}
+    >
+      {title && <Title className="mb-2 text-h3">{title}</Title>}
+      <div className="space-y-2.5">{children}</div>
+    </section>
+  );
+};
 
 const button = 'inline-flex min-h-11 items-center justify-center border-2 border-line px-4 py-2 font-sans hover:bg-wash';
 

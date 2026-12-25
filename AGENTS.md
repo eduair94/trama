@@ -7,7 +7,7 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 
 | Folder          | Holds                                                                                                    |
 | --------------- | -------------------------------------------------------------------------------------------------------- |
-| `content/`      | Facts written by hand: commitments, help, data series, corrections. No code                              |
+| `content/`      | Facts written by hand: commitments, help, data series, what is missing in research, corrections. No code |
 | `lib/`          | Rules without a framework: dates, database, stories, commitments, newsletter, requests                   |
 | `pipeline/`     | Scheduled jobs: read sources, sort, write, check, send. `cli.ts` lists them                              |
 | `components/`   | The only place with style. `ui.tsx` has the pieces every page is made of                                 |
@@ -47,6 +47,8 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 - **A share image:** nothing to do: `/og/<path>.png` is drawn on request from the page's own words, and its address changes with them. It never takes words from the address and never names a psychiatrist.
 - **An event to measure:** only one that answers a question about the site, in `components/measurement.tsx`. Today: `page_view`, `source_open` (the site's domain, not the address) and `newsletter_signup`.
 - **A psychiatrist:** never by hand in `content/psychiatrists.json`: `npm run jobs -- psychiatrists` writes it from the pages of the institutions and the register of the Ministry, and you read the diff. An institution is an entry in `content/institutions.ts` and a reader in `pipeline/psychiatrists.ts`; a private practice, an entry in `content/private-practice.ts`. The names the job rejects are for you, not for publishing.
+- **A work of the research catalog:** never by hand in `content/research.json`: `npm run jobs -- research` reads the repositories, PubMed, OpenAlex and the Revista de Psiquiatría, asks the model only about works it has not seen, and you read the diff. OpenAlex gives a small free quota a day: one or two runs. A new theme, age or method goes in `content/research-vocabulary.ts`; the works already sorted do not get it by themselves.
+- **Something missing in research:** an entry in `content/research-gaps.ts`, with an official source that says why it matters and the searches of the catalog that show it. `atMost` makes a test fail when the catalog outgrows the text: read the new works, write it again, then raise the number. Never "there is none": "we did not find".
 - **A setting:** `.env.example`; in production, `deploy/box13/production.env` when it is not a secret. A secret goes in `SECRET_KEYS` of the deploy gate, `ci.yml` and the repository secret.
 
 ## Model calls
