@@ -14,6 +14,13 @@ const PLACES = [
 const ITEM = 'flex min-h-11 w-full cursor-pointer items-center rounded-control px-3 text-left outline-none data-highlighted:bg-wash';
 const SIGN_OUT = 'salir';
 
+/** The notice goes with its button: the focus goes to the first thing of the header that is in sight, not to nowhere. */
+const backToHeader = () => {
+  const inSight = (what: string) =>
+    [...document.querySelectorAll<HTMLElement>(`header[data-chrome] ${what}`)].find((button) => button.checkVisibility());
+  (inSight('[aria-haspopup=menu]') ?? inSight('[aria-haspopup]'))?.focus();
+};
+
 /**
  * The form that `AccountMenu` sends. It is not in the menu, which is gone as soon as something in it is chosen: from here it
  * can still say that it failed, and take the reader to the answer.
@@ -25,8 +32,8 @@ export const SignOut = () => (
     className="absolute inset-x-2 top-full mx-auto max-w-text"
     failure={
       <>
-        No se pudo cerrar la sesión: seguís adentro. Revisá la conexión y probá de nuevo.{' '}
-        <button type="reset" className="press ml-1 inline-flex min-h-11 cursor-pointer items-center underline">
+        No se pudo cerrar la sesión: puede que sigas adentro. Revisá la conexión y probá de nuevo.{' '}
+        <button type="reset" onClick={backToHeader} className="press ml-1 inline-flex min-h-11 cursor-pointer items-center underline">
           Cerrar aviso
         </button>
       </>

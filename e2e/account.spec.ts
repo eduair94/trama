@@ -195,6 +195,7 @@ test('when signing out from the menu fails, it is said', async ({ page }) => {
   await expect(page.getByRole('alert').filter({ hasText: 'No se pudo cerrar la sesión' })).toBeInViewport();
   await page.getByRole('button', { name: 'Cerrar aviso' }).click();
   await expect(page.getByText('No se pudo cerrar la sesión')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true })).toBeFocused();
   // It does not follow the reader to the next page either.
   await page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true }).click();
   await page.getByRole('menuitem', { name: 'Cerrar sesión' }).click();
