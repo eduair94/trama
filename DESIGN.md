@@ -79,7 +79,7 @@ everything that is read: it was drawn so that no letter is taken for another. Li
 ## The marks of the gouge
 
 `app/cuts.svg`, one seamless tile. At the side of a field on a wide screen, along its lower edge on a phone, and in the
-sheet that says a page is loading. Never behind text.
+sheet that says a page is loading. Never behind text. At the side of a field they fade before its edges, so that none is cut.
 
 ## Movement
 
@@ -98,6 +98,12 @@ menu to its side, a sheet downwards; a sheet with many answers goes over the hea
 with room below the header (640 px of height) a `Sheet` is a panel that grows from its button. Opened with a finger, they bring neither the keyboard nor a focus ring.
 
 `Share` opens a sheet too; on a wide screen, with no button to grow from, it is in the middle of the page.
+
+On a wide screen the header has three buttons (`Sections`), one for each thing a reader comes for. They share one panel,
+which goes from one to the next and says in a few words what each page holds. Under 64rem the same three groups are in
+`Menu`. Whoever signed in has `AccountMenu` there: go to the account, or sign out from any page. It never shows their address.
+The lens that leads to `/buscar` is in the header from 30rem, and in `Menu` on a phone.
+Nothing draws a line under the header: a shadow tells it from the page.
 
 What is chosen and the cards of the directory come in, go out and make room for each other with Motion (`Moving`).
 

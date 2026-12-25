@@ -270,7 +270,11 @@ test('Clarity comes without its cookie, and the marks of other sites leave the a
   // Pressing the link to the page one is already on is not another visit.
   await page.goto('/noticias?fbclid=quien-es');
   await expect.poll(() => sent(page)).toHaveLength(1);
-  await page.locator('header').getByRole('link', { name: 'Noticias', exact: true }).first().click();
+  await page.getByRole('banner').getByRole('button', { name: 'Actualidad' }).click();
+  await page
+    .locator('.sections-panel')
+    .getByRole('link', { name: /^Noticias/ })
+    .click();
   await page.waitForTimeout(400);
   expect(await sent(page)).toHaveLength(1);
 });

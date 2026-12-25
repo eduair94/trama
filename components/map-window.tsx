@@ -254,7 +254,7 @@ export function MapWindow(map: { places: Place[]; size: Size; legend: ReactNode 
   };
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Trigger render={<Button className="mb-4 noscript:hidden" />}>
+      <Dialog.Trigger render={<Button className="mb-4 scriptless:hidden" />}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
           <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" />
         </svg>

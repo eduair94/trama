@@ -97,6 +97,21 @@ export const Tick = ({ className = 'size-4' }: { className?: string }) => (
   </svg>
 );
 
+/** Searches the whole site. */
+export const Lens = ({ className }: { className: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    aria-hidden="true"
+    className={`shrink-0 ${className}`}
+  >
+    <path d="M10.5 4a6.5 6.5 0 1 0 .1 0M15.5 15.5 20.5 20.5" />
+  </svg>
+);
+
 /** Closes, or takes off. */
 export const Cross = ({ className }: { className: string }) => (
   <svg

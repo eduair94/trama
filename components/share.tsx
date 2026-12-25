@@ -86,7 +86,7 @@ export function Share() {
     >
       <Drawer.Trigger
         data-chrome
-        className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3 noscript:hidden"
+        className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3 scriptless:hidden"
       >
         <Icon name="share" />
         Compartir
