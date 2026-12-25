@@ -45,6 +45,13 @@ test('a crawler does not get lost in mixes of filters', () => {
     '/revision',
   ])
     expect(crawlable(path), path).toBe(false);
-  for (const path of ['/investigacion/trabajos', '/contacto', '/ayuda', '/noticias?tema=normas', '/noticias?tema=normas&pagina=2'])
+  for (const path of [
+    '/investigacion/trabajos',
+    '/contacto',
+    '/ayuda',
+    '/noticias?tema=normas',
+    '/noticias?tema=normas&pagina=2',
+    '/tratamientos?tipo=medicamento&pagina=2',
+  ])
     expect(crawlable(path), path).toBe(true);
 });

@@ -28,7 +28,7 @@ export function proxy(request: NextRequest) {
   headers.set('x-nonce', nonce);
   headers.set('Content-Security-Policy', policy);
   // No page has that address, so it gets the whole «No encontramos esa página», readable without JavaScript.
-  const response = isMissing(request.nextUrl.pathname)
+  const response = isMissing(request.nextUrl.pathname, request.nextUrl.searchParams)
     ? NextResponse.rewrite(new URL('/no-encontrada', request.url), { request: { headers } })
     : NextResponse.next({ request: { headers } });
   response.headers.set('Content-Security-Policy', policy);

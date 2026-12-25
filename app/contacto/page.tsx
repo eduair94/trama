@@ -4,10 +4,9 @@ import { PostForm } from '@/components/post-form';
 import { Box, Button, Columns, Heading, Notice, Outside } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { pageMetadata } from '@/lib/metadata';
-import { textFor } from '@/lib/requests';
+import { one, textFor, type Search } from '@/lib/requests';
 import { SITE } from '@/lib/site';
 
-type Search = Promise<{ estado?: string; sobre?: string }>;
 const ERRORS: Record<string, string> = {
   mensaje: 'contanos un poco más, con diez letras alcanza.',
   correo: 'revisá la dirección, o dejala vacía.',
@@ -21,12 +20,14 @@ const KINDS = {
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
-  const { estado = '' } = await searchParams;
+  const estado = one((await searchParams).estado);
   return pageMetadata('/contacto', textFor(ERRORS, estado) ? { title: 'Error: Contacto' } : {});
 }
 
 export default async function Contact({ searchParams }: { searchParams: Search }) {
-  const { estado = '', sobre = '' } = await searchParams;
+  const search = await searchParams;
+  const estado = one(search.estado);
+  const sobre = one(search.sobre);
   const error = textFor(ERRORS, estado);
   const about = sobre.startsWith('/') ? sobre.slice(0, 300) : '';
   return (

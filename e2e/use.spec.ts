@@ -156,6 +156,7 @@ test('an address or a form written by hand is no error of the server', async ({ 
   for (const path of [
     '/boletin?estado=constructor',
     '/contacto?estado=toString',
+    '/contacto?sobre=/a&sobre=/b&estado=correo&estado=limite',
     '/revision?estado=__proto__',
     '/noticias?tema=constructor',
   ])

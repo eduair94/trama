@@ -24,7 +24,7 @@ test('every list of pages knows what it has', () => {
 
 test('no page that exists is taken for a missing one', () => {
   const fixed = routes.filter((route) => !route.includes('['));
-  expect([...fixed, ...sitemap().map(({ url }) => new URL(url).pathname)].filter(isMissing)).toEqual([]);
+  expect([...fixed, ...sitemap().map(({ url }) => new URL(url).pathname)].filter((path) => isMissing(path))).toEqual([]);
 });
 
 test('a published story, and one that moved, are there; a withdrawn one is not', () => {
@@ -41,4 +41,22 @@ test('a published story, and one that moved, are there; a withdrawn one is not',
     true,
     true,
   ]);
+});
+
+test('an issue is there only in the edition that had one', () => {
+  const insert = db().prepare("INSERT INTO issues (day, edition, subject, content, created_at) VALUES (?, ?, 'A', '{}', '')");
+  insert.run('2026-01-02', 'general');
+  insert.run('2026-01-09', 'profesional');
+  const missing = (address: string) => {
+    const { pathname, searchParams } = new URL(address, 'https://example.org');
+    return isMissing(pathname, searchParams);
+  };
+  expect(
+    [
+      '/boletin/2026-01-02',
+      '/boletin/2026-01-02?edicion=profesional',
+      '/boletin/2026-01-09',
+      '/boletin/2026-01-09?edicion=profesional',
+    ].map(missing),
+  ).toEqual([false, true, true, false]);
 });
