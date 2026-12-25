@@ -45,6 +45,19 @@ test('a yes measures the news and stops before the help page', async ({ page }) 
   await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
   expect(outside.map((address) => new URL(address).hostname).sort()).toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
   expect(await clarity(page)).toEqual(['consentv2']);
+  // Google's script acts on its own at 'js': what limits it has to be in the queue by then.
+  const before = await page.evaluate(() => {
+    const queue = (window.dataLayer ?? []).map((entry) => [...(entry as IArguments)] as [string, unknown, unknown?]);
+    return queue.slice(
+      0,
+      queue.findIndex(([kind]) => kind === 'js'),
+    );
+  });
+  expect(before[0]).toMatchObject(['consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]);
+  expect(before[1]).toMatchObject([
+    'set',
+    { send_page_view: false, allow_google_signals: false, cookie_domain: 'none', cookie_prefix: 'trama', page_title: '/noticias' },
+  ]);
 
   await page.locator('main h2 a, main h3 a').first().click();
   await expect.poll(async () => (await sent(page)).length).toBe(2);
