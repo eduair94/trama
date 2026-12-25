@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { sideways } from './sideways';
 
 /** WCAG 2.2 A and AA plus axe's good practices: a page with one violation does not ship. */
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
@@ -124,3 +125,26 @@ for (const view of VIEWS)
           await expect.soft(page.getByRole('navigation', { name: 'Uruguay a la vista' })).toHaveCount(path === '/ayuda' ? 0 : 1);
         });
     });
+
+/** The widths of real phones, one of them lying down, and the letters at twice their size. */
+const PHONES = [
+  { width: 320, height: 640 },
+  { width: 360, height: 740 },
+  { width: 390, height: 844 },
+  { width: 430, height: 932 },
+  { width: 844, height: 390 },
+  { width: 390, height: 844, text: '200%' },
+];
+test.describe('nothing scrolls sideways or is cut on a phone', () => {
+  for (const path of PAGES)
+    test(path, async ({ page }) => {
+      await page.setViewportSize(PHONES[0]!);
+      await open(page, path);
+      await page.evaluate(() => document.querySelectorAll('details').forEach((closed) => (closed.open = true)));
+      for (const { text, ...size } of PHONES) {
+        await page.setViewportSize(size);
+        await page.evaluate((value) => (document.documentElement.style.fontSize = value), text ?? '');
+        expect.soft(await page.evaluate(sideways), `${size.width}x${size.height}${text ? `, text at ${text}` : ''}`).toEqual([]);
+      }
+    });
+});
