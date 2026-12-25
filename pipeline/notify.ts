@@ -1,10 +1,9 @@
 import { sendNotification, WebPushError } from 'web-push';
-import { followsOf } from '@/lib/account';
+import { newsSince } from '@/lib/account';
 import { dayOf } from '@/lib/dates';
 import { all, run } from '@/lib/db';
 import { devicesOf, noticeKeys, type Device } from '@/lib/notices';
 import { SITE } from '@/lib/site';
-import { NEWS_MAX, publishedSince } from '@/lib/stories';
 import { mapLimit } from './http';
 
 /** Nobody is woken up or called at dinner: from 9 to 20:59 in Uruguay, and once a day at most. */
@@ -40,7 +39,7 @@ export async function notify(time = new Date(), deliver: Send = send) {
   );
   const count = { sent: 0, gone: 0, failed: 0 };
   await mapLimit(waiting, 8, async ({ id, since }) => {
-    const news = publishedSince(followsOf(id), since, NEWS_MAX).length;
+    const news = newsSince(id, since);
     if (!news) return;
     // Noted first: if this stops half way, nobody gets the same notice twice.
     run('UPDATE accounts SET notified_at = ? WHERE id = ?', time.toISOString(), id);

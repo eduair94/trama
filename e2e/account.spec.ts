@@ -76,6 +76,10 @@ test('everything is deleted, here and in Firebase', async ({ page }) => {
     await page.getByLabel('Nombre').fill(who);
     await page.getByRole('button', { name: 'Continuar' }).click();
   };
+  // Changing their mind on Google's page leaves them where they were.
+  await page.getByRole('link', { name: 'Confirmar con Google' }).click();
+  await page.getByRole('link', { name: 'Cancelar' }).click();
+  await expect(page.getByText('no terminaste de entrar con Google')).toBeVisible();
   // Another address is not the one they had.
   await confirm(`${name}-otra`);
   await expect(page.getByText('con esa dirección no había ninguna cuenta')).toBeVisible();

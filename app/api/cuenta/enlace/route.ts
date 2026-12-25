@@ -1,4 +1,4 @@
-import { arrive, failureOf } from '../arriving';
+import { againTo, arrive, failureOf } from '../arriving';
 import { accountsOpen, finishWithLink } from '@/lib/identity';
 import { answerForm, field, formOf, isOwnForm, tooMany } from '@/lib/requests';
 import { isEmail } from '@/lib/subscribers';
@@ -19,6 +19,6 @@ export async function POST(request: Request) {
     const { to, cookies } = await arrive(await finishWithLink(email, code), trip ?? { back: '/cuenta', forget: false });
     return answerForm(request, to, true, { changed: true, cookies });
   } catch (error) {
-    return answerForm(request, `/cuenta?estado=${failureOf(error)}`);
+    return answerForm(request, againTo(failureOf(error), trip));
   }
 }

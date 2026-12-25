@@ -194,6 +194,16 @@ describe('notices', () => {
     await notify(new Date('2026-12-11T13:00:00Z'), deliver);
     expect(sent).toHaveLength(2);
   });
+  test('what was already out when they began to follow is not news, and choosing again forgets nothing', async () => {
+    const reader = waiting();
+    const sent: string[] = [];
+    const deliver = async (_: unknown, payload: string) => void sent.push(payload);
+    story('de-antes', 'agenda', '2026-12-10T11:00:00.000Z');
+    followOnly(reader.id, { tema: ['normas', 'agenda'], proceso: [] });
+    save(reader.id, { id: story('otra', 'atencion', '2026-12-10T11:00:00.000Z') }, true);
+    await notify(NOON, deliver);
+    expect(sent).toEqual(['{"news":1}']);
+  });
   test('nobody is told at night, nor of what they already saw', async () => {
     const reader = waiting();
     const deliver = vi.fn(async () => undefined);

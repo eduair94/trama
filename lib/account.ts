@@ -105,11 +105,28 @@ export function follow(account: number, kind: FollowKind, key: string, on: boole
   if (on) run('INSERT OR IGNORE INTO follows (account_id, kind, key, created_at) VALUES (?, ?, ?, ?)', account, kind, key, now());
   else run('DELETE FROM follows WHERE account_id = ? AND kind = ? AND key = ?', account, kind, key);
 }
+/** What they already followed keeps the day they began. */
 export const followOnly = (account: number, follows: Follows) =>
   transaction(() => {
-    run('DELETE FROM follows WHERE account_id = ?', account);
-    for (const kind of Object.keys(FOLLOWABLE) as FollowKind[]) for (const key of follows[kind]) follow(account, kind, key, true);
+    for (const kind of Object.keys(FOLLOWABLE) as FollowKind[]) {
+      run(
+        'DELETE FROM follows WHERE account_id = ? AND kind = ? AND key NOT IN (SELECT value FROM json_each(?))',
+        account,
+        kind,
+        JSON.stringify(follows[kind]),
+      );
+      for (const key of follows[kind]) follow(account, kind, key, true);
+    }
   });
+/** How many stories came out after a moment, and after they began to follow what each one is about. */
+export const newsSince = (account: number, since: string) =>
+  get<{ n: number }>(
+    `SELECT count(DISTINCT s.id) n FROM follows f
+     JOIN stories s ON (f.kind = 'tema' AND s.topic = f.key) OR (f.kind = 'proceso' AND s.process = f.key)
+     WHERE f.account_id = ? AND s.status = 'published' AND coalesce(s.published_at, s.created_at) > max(f.created_at, ?)`,
+    account,
+    since,
+  )!.n;
 
 const SAVED_MAX = 500;
 export const savedBy = (account: number) =>

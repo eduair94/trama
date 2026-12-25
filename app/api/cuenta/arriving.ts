@@ -12,6 +12,9 @@ export async function arrive(person: Person, { back, forget }: Pick<Trip, 'back'
   return { to: person.isNew ? '/cuenta?estado=ninguna&para=borrar' : '/cuenta?estado=olvidada', cookies: [noTrip] };
 }
 
+/** Back to the ways to come in, for the same thing they came for. */
+export const againTo = (state: string, away?: Pick<Trip, 'forget'>) => `/cuenta?estado=${state}${away?.forget ? '&para=borrar' : ''}`;
+
 const EXPIRED = ['INVALID_OOB_CODE', 'EXPIRED_OOB_CODE', 'INVALID_EMAIL', 'EMAIL_NOT_FOUND', 'MISSING_OOB_CODE'];
 /** The word of `/cuenta?estado=` for what went wrong. */
 export function failureOf(error: unknown) {

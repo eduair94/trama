@@ -1,4 +1,4 @@
-import { noteVisit, type Account } from '@/lib/account';
+import type { Account } from '@/lib/account';
 import { answerForm, cameFrom, formOf, isOwnForm, tooMany } from '@/lib/requests';
 import { visitor } from '@/lib/visitor';
 
@@ -11,8 +11,6 @@ export const own =
     const reader = await visitor();
     if (!reader) return answerForm(request, '/cuenta?estado=entrar', false, { changed: true });
     if (tooMany(request, 'cuenta', 120)) return answerForm(request, '/cuenta?estado=limite');
-    // Whoever is choosing is here: what was already out when they followed something is not news to them later.
-    noteVisit(reader);
     return work(await formOf(request), reader, request);
   };
 /** The answer of one that did what was asked. */
