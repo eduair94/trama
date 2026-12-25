@@ -259,6 +259,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'libro',
   },
+  '/desarrolladores': {
+    title: 'API y MCP de salud mental en Uruguay',
+    description:
+      'Conectá Claude, ChatGPT o tu programa a los datos de Trama: servicios, beneficios, derechos, psiquiatras, investigación y noticias. Gratis y sin clave.',
+    headline: 'Conectá Trama a tu IA o a tu programa',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/contacto': {
     title: 'Contacto',
     description: 'Avisar un error, mandar una novedad o hacer una consulta sobre el sitio.',

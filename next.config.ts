@@ -18,7 +18,7 @@ const config: NextConfig = {
     return {
       beforeFiles: [
         {
-          source: '/((?!api|sw\\.js$|_next/static|_next/image|icon|.*\\.(?:png|svg|csv|xml|txt|webmanifest)$).*)',
+          source: '/((?!api|mcp$|sw\\.js$|_next/static|_next/image|icon|.*\\.(?:png|svg|csv|xml|txt|webmanifest)$).*)',
           has: [{ type: 'header', key: MISSING_HEADER, value: '1' }],
           destination: '/no-encontrada',
         },
