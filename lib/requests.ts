@@ -40,15 +40,30 @@ export function tooMany(request: Request, name: string, max: number, minutes = 1
 export const goTo = (path: string, headers: Record<string, string> = {}) =>
   new Response(null, { status: 303, headers: { Location: path, ...headers } });
 
-/** The same for a form sent by `PostForm`, which stays on the page: it is told where to go. `taken`: what was written was kept. */
-export const answerForm = (request: Request, to: string, taken = false) =>
-  request.headers.get('accept') === 'application/json' ? Response.json({ to, taken } satisfies FormAnswer) : goTo(to);
+/**
+ * The same for a form sent by `PostForm`, which stays on the page: it is told where to go. `taken`: what was written was
+ * kept. `changed`: pages seen a moment ago would now say something else, so they are asked for again.
+ */
+export const answerForm = (request: Request, to: string, taken = false, { changed, cookies = [] }: { changed?: boolean; cookies?: string[] } = {}) => {
+  const response =
+    request.headers.get('accept') === 'application/json' ? Response.json({ to, taken, changed } satisfies FormAnswer) : goTo(to);
+  for (const cookie of cookies) response.headers.append('Set-Cookie', cookie);
+  return response;
+};
 
 /** The page of this site a form was sent from, as a path: never an address of another site. */
 export function cameFrom(request: Request) {
   const page = URL.parse(request.headers.get('referer') ?? '');
   const ours = page && [SITE.url, new URL(request.url).origin].includes(page.origin);
   return ours && !page.pathname.startsWith('//') ? page.pathname + page.search : '/';
+}
+
+/** An address given by whoever asks, only when it is a page of this site. */
+export function ownPath(address: string) {
+  const url = address.startsWith('/') ? URL.parse(address, SITE.url) : null;
+  return url?.origin === new URL(SITE.url).origin && !url.pathname.startsWith('//') && !url.pathname.startsWith('/api/')
+    ? url.pathname + url.search
+    : undefined;
 }
 
 /** What a form sent. A body that is no form counts as an empty one: each endpoint already says what is missing. */

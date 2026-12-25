@@ -117,21 +117,79 @@ CREATE TABLE IF NOT EXISTS messages (
   created_at TEXT NOT NULL,
   done_at TEXT
 );
+
+-- Readers who signed in. Firebase says who they are (uid); here is only what they chose to keep.
+CREATE TABLE IF NOT EXISTS accounts (
+  id INTEGER PRIMARY KEY,
+  uid TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  seen_at TEXT NOT NULL,
+  seen_before TEXT NOT NULL,
+  notified_at TEXT
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  digest TEXT PRIMARY KEY,
+  account_id INTEGER NOT NULL REFERENCES accounts (id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_account ON sessions (account_id);
+CREATE TABLE IF NOT EXISTS follows (
+  account_id INTEGER NOT NULL REFERENCES accounts (id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  key TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (account_id, kind, key)
+);
+CREATE TABLE IF NOT EXISTS saved (
+  account_id INTEGER NOT NULL REFERENCES accounts (id) ON DELETE CASCADE,
+  story_id INTEGER NOT NULL REFERENCES stories (id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (account_id, story_id)
+);
+-- Browsers that asked for notices. They go with the session they were asked in.
+CREATE TABLE IF NOT EXISTS devices (
+  id INTEGER PRIMARY KEY,
+  account_id INTEGER NOT NULL REFERENCES accounts (id) ON DELETE CASCADE,
+  session TEXT NOT NULL REFERENCES sessions (digest) ON DELETE CASCADE,
+  endpoint TEXT NOT NULL UNIQUE,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS devices_account ON devices (account_id);
+CREATE INDEX IF NOT EXISTS devices_session ON devices (session);
+
+-- What the site makes once for itself: the keys that sign its notices.
+CREATE TABLE IF NOT EXISTS settings (
+  name TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
 `;
 
 /** Columns that came after the first release: a database that already exists gets them when it is opened. */
-const LATER_COLUMNS = [
+const LATER_COLUMNS: { table: string; name: string; type: string; fill?: string }[] = [
   { table: 'stories', name: 'treatment', type: 'TEXT' },
   // When the text came, for an item whose list did not bring it: until then nobody could sort it.
   { table: 'items', name: 'text_at', type: 'TEXT' },
+  // When readers could first see it: for whoever follows a subject, what came after their last visit is new.
+  {
+    table: 'stories',
+    name: 'published_at',
+    type: 'TEXT',
+    fill: "UPDATE stories SET published_at = created_at WHERE status IN ('published', 'hidden')",
+  },
 ];
 
 function addLaterColumns(file: DatabaseSync) {
   // The site and the jobs can open the file at the same moment: the second one waits, and finds the column there.
   file.exec('BEGIN IMMEDIATE');
-  for (const { table, name, type } of LATER_COLUMNS) {
+  for (const { table, name, type, fill } of LATER_COLUMNS) {
     const known = file.prepare('SELECT 1 FROM pragma_table_info(?) WHERE name = ?').get(table, name);
-    if (!known) file.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+    if (known) continue;
+    file.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+    if (fill) file.exec(fill);
   }
   file.exec('COMMIT');
 }

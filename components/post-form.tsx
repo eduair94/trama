@@ -8,6 +8,7 @@ import { Notice } from './ui';
 export interface FormAnswer {
   to: string;
   taken: boolean;
+  changed?: boolean;
 }
 
 /**
@@ -34,7 +35,13 @@ export function PostForm({ action, children, ...rest }: Omit<ComponentProps<'for
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const answer = (await response.json()) as FormAnswer;
       answered.current = answer;
-      startShowing(() => router.push(answer.to));
+      // A button that changes something of this same page leaves the reader where they are.
+      const stays = answer.to === location.pathname + location.search;
+      if (stays) answered.current = undefined;
+      startShowing(() => {
+        if (!stays) router.push(answer.to);
+        if (answer.changed || stays) router.refresh();
+      });
     } catch {
       setFailed(true);
     }

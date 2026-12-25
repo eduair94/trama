@@ -27,6 +27,20 @@ export const confirmSubscription = (token: string) =>
 /** Unsubscribing deletes the address: there is no list of people who left. */
 export const deleteSubscriber = (token: string) => Number(run('DELETE FROM subscribers WHERE token = ?', token).changes) > 0;
 
+/** The newsletter of somebody who signed in: their address is already proved, so there is nothing to confirm. */
+export const editionOf = (email: string) =>
+  get<{ edition: Edition }>('SELECT edition FROM subscribers WHERE email = ? AND confirmed_at IS NOT NULL', email)?.edition;
+export const subscribeProved = (email: string, edition: Edition) =>
+  void run(
+    `INSERT INTO subscribers (email, edition, token, created_at, confirmed_at) VALUES (?1, ?2, ?3, ?4, ?4)
+     ON CONFLICT (email) DO UPDATE SET edition = excluded.edition, confirmed_at = coalesce(confirmed_at, excluded.confirmed_at)`,
+    email,
+    edition,
+    randomBytes(24).toString('base64url'),
+    now(),
+  );
+export const deleteSubscription = (email: string) => void run('DELETE FROM subscribers WHERE email = ?', email);
+
 const UNCONFIRMED_DAYS = 7;
 export const forgetUnconfirmed = () =>
   Number(

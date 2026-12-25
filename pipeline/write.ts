@@ -3,7 +3,7 @@ import { addDays, dayOf, daysBetween, longDate, today } from '@/lib/dates';
 import { all, now, run, transaction } from '@/lib/db';
 import { treatmentKeys, type Treatment } from '@/lib/site';
 import { isLead, sourceName, sourceOf } from '@/lib/sources';
-import { freeSlug, MAX_ATTEMPTS } from '@/lib/stories';
+import { freeSlug, MAX_ATTEMPTS, notePublished } from '@/lib/stories';
 import { clip } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { isAboutSuicide, problemsOf, type Draft, type Evidence } from './check';
@@ -158,6 +158,7 @@ export function save(
       now(),
       id,
     );
+    notePublished(id);
     run('DELETE FROM claims WHERE story_id = ?', id);
     for (const claim of draft.claims) {
       const item = items[claim.source - 1];
@@ -216,6 +217,7 @@ export const joinStories = (kept: number, twin: number) =>
     run('UPDATE items SET story_id = ? WHERE story_id = ?', kept, twin);
     run('DELETE FROM stories_fts WHERE rowid = ?', twin);
     run("UPDATE stories SET status = 'hidden', hold_reason = ? WHERE id = ?", `Repetía la nota ${kept}`, twin);
+    run('UPDATE OR IGNORE saved SET story_id = ? WHERE story_id = ?', kept, twin);
     run('UPDATE aliases SET story_id = ? WHERE story_id = ?', kept, twin);
     run('INSERT OR REPLACE INTO aliases (slug, story_id) SELECT slug, ? FROM stories WHERE id = ?', kept, twin);
   });
