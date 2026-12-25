@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
+import type { TalkList } from '@/content/care-sources';
 import { NATIONAL_LINE, type Step } from '@/content/help';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
-import { Box, Bullets, Choices, Dialable, Inside, Mail, Outside, Phone, Section, Small } from './ui';
+import { Box, Bullets, Choices, Dialable, Inside, Mail, Outside, Phone, Row, Section, Small, Sources } from './ui';
 
 /* Blocks with their own words that more than one page shows. */
 
@@ -139,6 +140,29 @@ export const Emergency = ({ className, children }: { className?: string; childre
     </p>
     {children}
   </Box>
+);
+
+export const StepList = ({ steps }: { steps: Step[] }) => (
+  <ul>
+    {steps.map((step) => (
+      <Row key={step.title}>
+        <StepText step={step} />
+      </Row>
+    ))}
+  </ul>
+);
+
+/** What to say or ask in a visit, one list per subject. */
+export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
+  <ul>
+    {lists.map((list) => (
+      <Row key={list.title}>
+        <h3 className="text-h3">{list.title}</h3>
+        <Bullets items={list.items} />
+        <Sources sources={list.sources} />
+      </Row>
+    ))}
+  </ul>
 );
 
 /** The parts of a long page, by `id`. */

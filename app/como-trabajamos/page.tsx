@@ -136,6 +136,16 @@ export default function Method() {
         Los montos y los requisitos cambian. Cada página dice qué día se leyó, qué no encontramos y de dónde sale. Antes de hacer un
         trámite, confirmá en el organismo.
       </p>
+      <h2>Guías de consulta y apps</h2>
+      <p>
+        <Inside href="/consulta">Tu consulta con el psiquiatra</Inside> y la <Inside href="/familias">guía para familiares</Inside> resumen
+        leyes uruguayas y páginas de organismos de salud de otros países. Las listas de preguntas las armamos nosotros con esas fuentes. Las
+        prepara la inteligencia artificial y todavía no las revisa un profesional.
+      </p>
+      <p>
+        En <Inside href="/apps">Apps</Inside> leemos las tiendas, la página de cada app y los estudios publicados sobre ella. No las
+        instalamos. No entran las que hacen de terapeuta con inteligencia artificial.
+      </p>
       <h2>Errores</h2>
       <p>
         Podés <Inside href="/contacto">avisar un error</Inside>. Lo que corregimos queda anotado en{' '}

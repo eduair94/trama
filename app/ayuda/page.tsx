@@ -1,5 +1,5 @@
-import { LineTerms, Numbered, PageIndex, Report, StepText } from '@/components/blocks';
-import { Box, Card, Columns, Day, Heading, Inside, Outside, Phone, Row, Section, Small } from '@/components/ui';
+import { LineTerms, Numbered, PageIndex, Report, StepList, StepText } from '@/components/blocks';
+import { Box, Card, Columns, Day, Heading, Inside, Outside, Phone, Section, Small } from '@/components/ui';
 import { CARE_STEPS, CHECKED_ON, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES, type Step } from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
 
@@ -86,6 +86,9 @@ export default function Help() {
           </p>
           <Steps steps={CARE_STEPS} />
           <p className="mt-6 max-w-text">
+            <Inside href="/consulta">Tu consulta con el psiquiatra</Inside>: qué esperar, qué contarle y qué preguntarle.
+          </p>
+          <p className="max-w-text">
             <Inside href="/psiquiatras">Lista de psiquiatras</Inside>: dónde trabajan, en qué horarios y cuánto cuesta cuando se publica.
           </p>
           <p className="max-w-text">
@@ -106,16 +109,13 @@ export default function Help() {
           </Box>
         </Part>
         <Part id="cobertura">
-          <ul>
-            {COVERAGE.map((step) => (
-              <Row key={step.title}>
-                <StepText step={step} />
-              </Row>
-            ))}
-          </ul>
+          <StepList steps={COVERAGE} />
         </Part>
         <Part id="acompanar">
           <Steps steps={COMPANY} />
+          <p className="mt-6 max-w-text">
+            <Inside href="/familias">Guía para familiares</Inside>: cómo acompañar un trastorno mental y cómo hablar con su psiquiatra.
+          </p>
         </Part>
         <Part id="reclamar">
           <Steps steps={COMPLAINTS} />

@@ -32,6 +32,9 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
             Qué falta investigar: preguntas abiertas, qué estudio las respondería y quién tiene los datos
           </Inside>
         </p>
+        <p>
+          <Inside href="/apps">Apps para proponer a pacientes, con sus estudios</Inside>
+        </p>
       </Heading>
       <Body>
         <Choices
