@@ -22,7 +22,7 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Vilardebó: cierre como hospital psiquiátrico y plazos',
     symbol: 'casa',
     summary: 'El MSP le pidió a ASSE un plan para que deje de ser un hospital sólo psiquiátrico. La ley pone 2029 como límite.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     sensitive: true,
     plain: [
       'El 21 de diciembre de 2026 el Ministerio de Salud Pública le pidió a ASSE un plan para que el Hospital Vilardebó deje de funcionar como hospital exclusivamente psiquiátrico.',
@@ -89,6 +89,10 @@ export const PROCESSES: Process[] = [
           {
             name: 'UyPress, 23/12/2026',
             url: 'https://www.uypress.net/Secciones/FFSP-advierte-que-es-imposible-cerrar-el-Vilardebo-uc158847',
+          },
+          {
+            name: 'El Observador, 18/12/2026',
+            url: 'https://www.elobservador.com.uy/nacional/lustemberg-convoco-urgencia-al-directorio-asse-homicidio-el-vilardebo-que-advertencias-no-fueron-escuchadas-segun-el-sindicato-n6067683',
           },
         ],
       },
@@ -164,7 +168,7 @@ export const PROCESSES: Process[] = [
         owner: 'Poder Ejecutivo, MSP y ASSE',
         sources: [
           {
-            name: 'IMPO, Ley 19.529, artículo 38 vigente (consultado el 24/12/2026)',
+            name: 'IMPO, Ley 19.529, artículo 38 vigente (consultado el 25/12/2026)',
             url: 'https://www.impo.com.uy/bases/leyes/19529-2017',
           },
         ],
@@ -235,7 +239,7 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Estrategia Nacional de Salud Mental 2025-2030: plazos',
     symbol: 'ley',
     summary: 'El plan del MSP hasta 2030: qué se va a hacer, quién se encarga y en qué años.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     plain: [
       'Es el plan del Ministerio de Salud Pública para la salud mental hasta 2030. Dice qué se va a hacer, quién se encarga y en qué años. No pone números a alcanzar: para casi todo se puede comprobar si se hizo o no, pero no si se llegó a una cantidad prometida.',
     ],
@@ -336,7 +340,7 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Psicoterapia en Uruguay: cobertura, copago y plazos',
     symbol: 'persona',
     summary: 'El MSP anunció que en el segundo semestre de 2026 iba a llegar a más personas. No encontramos la norma que lo haga.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     plain: [
       'Hoy la psicoterapia está cubierta por los prestadores de salud hasta los 30 años inclusive, y después de esa edad solo para algunos grupos. En noviembre de 2025 el Ministerio de Salud Pública anunció que la iba a ampliar en el segundo semestre de 2026. Al 24 de diciembre de 2026 no encontramos ninguna norma que lo haga.',
     ],
@@ -376,6 +380,10 @@ export const PROCESSES: Process[] = [
             name: 'IMPO, Decreto 114/024 (promulgado el 23/04/2024, publicado el 03/05/2024)',
             url: 'https://www.impo.com.uy/bases/decretos/114-2024',
           },
+          {
+            name: 'MSP, Prestaciones en salud mental (consultado el 25/12/2026)',
+            url: 'https://www.gub.uy/ministerio-salud-publica/salud-mental',
+          },
         ],
       },
       {
@@ -388,6 +396,10 @@ export const PROCESSES: Process[] = [
           {
             name: 'IMPO, Decreto 114/024 (promulgado el 23/04/2024, publicado el 03/05/2024)',
             url: 'https://www.impo.com.uy/bases/decretos/114-2024',
+          },
+          {
+            name: 'Asociación Española, tasas moderadoras (consultado el 25/12/2026)',
+            url: 'https://www.asesp.com.uy/Socios/Tasas-Moderadoras-y-Precios-uc140',
           },
         ],
       },
@@ -462,7 +474,7 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Prevención del suicidio en Uruguay: compromisos y plazos',
     symbol: 'sol',
     summary: 'La estrategia anterior terminó en 2025. La de 2026 a 2030 todavía no está publicada.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     sensitive: true,
     plain: [
       'La estrategia nacional para prevenir el suicidio cubría de 2021 a 2025. La siguiente, de 2026 a 2030, se está diseñando y al 24 de diciembre de 2026 no la encontramos publicada.',
@@ -530,6 +542,10 @@ export const PROCESSES: Process[] = [
             name: 'Presidencia, 14/07/2026',
             url: 'https://www.gub.uy/presidencia/comunicacion/noticias/msp-financia-proyectos-comunitarios-para-abordaje-salud-mental-todo',
           },
+          {
+            name: 'MSP, acta de Acción País, etapa 2',
+            url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/comunicados/acta-proyectos-accion-pais-etapa-2',
+          },
         ],
       },
       {
@@ -542,6 +558,10 @@ export const PROCESSES: Process[] = [
           {
             name: 'MSP, 17/07/2026',
             url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias/encuentro-trabajo-dia-nacional-prevencion-del-suicidio',
+          },
+          {
+            name: 'MSP, presentación del 17/07/2025',
+            url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/noticias/PRENSA%20-%20Presentacio%CC%81n%20dia%20nacional%2017-7-25.pdf',
           },
         ],
       },
