@@ -27,7 +27,7 @@ test.describe('on a phone', () => {
     expect(await windowOf(page).boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 664 });
     for (const name of ['Artigas', 'Tacuarembó', 'Montevideo'])
       await expect(windowOf(page).locator('text', { hasText: name })).toBeInViewport();
-    await expect(windowOf(page).getByText('Mové el mapa con un dedo')).toBeVisible();
+    await expect(windowOf(page).getByText('Mové con un dedo')).toBeVisible();
     await windowOf(page).getByText('Cómo se usa el mapa').tap();
     await expect(windowOf(page).getByText('Dos dedos, o + y −:')).toBeVisible();
     await windowOf(page).getByText('Cómo se usa el mapa').tap();

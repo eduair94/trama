@@ -46,7 +46,7 @@ function Shape({ department }: { department: Coverage }) {
 const Legend = ({ short }: { short?: boolean }) => (
   <div className="text-small">
     <p className={short ? undefined : 'font-bold'}>
-      {short ? 'El color: cuántos cada 100.000 habitantes.' : 'Psiquiatras que sabemos que atienden, cada 100.000 habitantes'}
+      {short ? 'El color, cada 100.000 habitantes:' : 'Psiquiatras que sabemos que atienden, cada 100.000 habitantes'}
     </p>
     <ul className={cx('mt-2 flex flex-wrap gap-y-2', short ? 'gap-x-4' : 'gap-x-5')}>
       {[short ? 'Sin datos' : 'No encontramos a nadie', ...LEVELS].map((label, level) => (

@@ -207,10 +207,8 @@ const Gestures = ({ of, className }: { of: keyof typeof HELP; className: string 
 /** The most of it in one line, always in sight until a department takes its place. */
 const Hint = () => (
   <p className="text-small font-bold">
-    <span className="hidden pointer-coarse:inline">
-      Mové el mapa con un dedo y acercalo con dos. Tocá un departamento para ver quiénes atienden.
-    </span>
-    <span className="pointer-coarse:hidden">Mové el mapa y acercalo con la rueda. Elegí un departamento para ver quiénes atienden.</span>
+    <span className="hidden pointer-coarse:inline">Mové con un dedo, acercá con dos y tocá un departamento.</span>
+    <span className="pointer-coarse:hidden">Arrastrá, acercá con la rueda y elegí un departamento.</span>
   </p>
 );
 
@@ -355,7 +353,8 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
                 })}
               </svg>
             )}
-            <div className="absolute right-3 bottom-3 flex flex-col gap-2">
+            {/* In the corner where there is no map. */}
+            <div className="absolute top-3 right-3 flex flex-col gap-2">
               <Tool
                 label="Acercar"
                 d="M10 3v14M3 10h14"
