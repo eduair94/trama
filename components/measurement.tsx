@@ -11,6 +11,7 @@ import {
   withoutClickIds,
   type Tools,
 } from '@/lib/measurement';
+import { pressedLink, searchAddress } from '@/lib/pressed';
 
 type Call = (...args: unknown[]) => void;
 declare global {
@@ -121,18 +122,18 @@ export function Measurement({ gaId, clarityId }: Tools) {
     /** A left or a right click on a link: Clarity would note where it goes. */
     const onClick = (event: MouseEvent) => {
       stopUnlessAgreed();
-      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
+      const link = pressedLink(event);
       if (!link || !loaded()) return;
-      const web = link.protocol.startsWith('http');
-      if (web && link.origin !== origin) {
+      const { element, to, leaves } = link;
+      const web = to.protocol.startsWith('http');
+      if (web && to.origin !== origin) {
         // The other two sites of the family are not sources.
-        if (!running.current || event.type !== 'click' || link.closest('[data-family]')) return;
-        window.gtag?.('event', 'source_open', { link_domain: link.hostname });
+        if (!running.current || event.type !== 'click' || element.closest('[data-family]')) return;
+        window.gtag?.('event', 'source_open', { link_domain: to.hostname });
         window.clarity?.('event', 'source_open');
-      } else if (!mayMeasure(link.href, origin)) {
-        const staysHere = !web || event.type !== 'click' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+      } else if (!mayMeasure(to.href, origin)) {
         // The reader goes: nothing of theirs hears where. The reader stays: they go on, without hearing of this link.
-        if (!staysHere && !link.download && !link.target) close();
+        if (web && leaves) close();
         else event.stopPropagation();
       }
     };
@@ -143,8 +144,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') stop();
       const form = event.target as HTMLFormElement;
       if (form.method !== 'get' || !loaded()) return;
-      const asked = [...new FormData(form)].flatMap(([name, value]) => (typeof value === 'string' ? [[name, value]] : []));
-      if (mayMeasure(`${form.action}?${new URLSearchParams(asked)}`, origin)) return;
+      if (mayMeasure(searchAddress(form).href, origin)) return;
       // A search, like a link to a page that is not measured.
       close();
     };

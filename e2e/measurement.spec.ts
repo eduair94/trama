@@ -142,6 +142,30 @@ test('a search from a measured page: the tools never hear the words', async ({ p
   expect(outside).toEqual([]);
 });
 
+test('the back button to a page that is not measured closes the way out', async ({ page }) => {
+  const outside = await watch(page);
+  await page.goto('/privacidad');
+  await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
+  await expect(page.getByText('Hoy la medición está aceptada')).toBeVisible();
+  await page.goto('/ayuda');
+  await mark(page);
+  outside.length = 0;
+  await page.getByRole('link', { name: 'Trama', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/']]);
+  await expect.poll(() => outside.length).toBe(2);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await page.waitForTimeout(400);
+  expect([await isSame(page), await off(page), await refused(page), (await sent(page)).length, outside.length]).toEqual([
+    true,
+    true,
+    true,
+    1,
+    2,
+  ]);
+});
+
 test('a no in one tab stops the others at once', async ({ page, context }) => {
   await watch(page);
   await page.goto('/noticias');

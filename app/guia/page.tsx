@@ -8,16 +8,16 @@ export const metadata = staticMetadata('/guia');
 export default function Guide() {
   return (
     <>
-      <Heading title="Derechos y trámites en salud mental">
+      <Heading title="Derechos y trámites en salud mental" symbol="ley">
         <p>
           Qué dice la norma y dónde se hace cada trámite, para la persona, su familia y quienes trabajan en salud. Con enlace al texto
           oficial.
         </p>
       </Heading>
       <Columns
+        first={<PageIndex sections={AUDIENCES} />}
         aside={
           <>
-            <PageIndex sections={AUDIENCES} />
             <HelpBox />
             <Box title="Qué es esta guía" tone="wash">
               <p>

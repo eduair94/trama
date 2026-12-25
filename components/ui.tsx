@@ -5,6 +5,7 @@ import type { Tone } from '@/lib/pages';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
 import { cx } from './cx';
 import { FoldOnChoice } from './fold-on-choice';
+import { Drawing, type SymbolName } from './symbols';
 import { Waiting } from './waiting';
 
 export { cx };
@@ -41,11 +42,27 @@ export const Band = ({ tone, strip, className, children, ...rest }: ComponentPro
   </div>
 );
 
-/** The field every inner page opens with. */
-export const Heading = ({ title, tone = 'blue', children }: { title: string; tone?: Tone; children?: ReactNode }) => (
+/** The field every inner page opens with. `symbol`: what the section is about, cut large at its side where there is room. */
+export const Heading = ({
+  title,
+  tone = 'blue',
+  symbol,
+  children,
+}: {
+  title: string;
+  tone?: Tone;
+  symbol?: SymbolName;
+  children?: ReactNode;
+}) => (
   <header>
     <Band tone={tone} className="py-9 max-lg:pb-12 md:py-14">
-      <Page>
+      <Page className="relative">
+        {symbol && (
+          <Drawing
+            name={symbol}
+            className={cx('absolute top-1/2 right-5 hidden h-48 w-48 -translate-y-1/2 rounded-card p-7 lg:block', TONES[tone])}
+          />
+        )}
         <h1 className="max-w-[24ch] text-h1">{title}</h1>
         {children && <div className="stack mt-4 max-w-text text-lead">{children}</div>}
       </Page>
@@ -53,11 +70,15 @@ export const Heading = ({ title, tone = 'blue', children }: { title: string; ton
   </header>
 );
 
-/** Main column and side column; one under the other on a phone. The space between their blocks is set here, not in the pages. */
-export const Columns = ({ children, aside }: { children: ReactNode; aside: ReactNode }) => (
-  <Body className="grid gap-9 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-14">
-    <div className="min-w-0 [&>section+section]:mt-11">{children}</div>
-    <div className="min-w-0 space-y-8">{aside}</div>
+/**
+ * Main column and side column; one under the other on a phone. `first`: what heads the side column and on a phone goes
+ * before everything, because whoever needs it will not scroll that far. The space between their blocks is set here.
+ */
+export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside: ReactNode }) => (
+  <Body className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-14">
+    {first && <div className="min-w-0 space-y-5 md:col-start-2">{first}</div>}
+    <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1 [&>section+section]:mt-11">{children}</div>
+    <div className="min-w-0 space-y-8 md:col-start-2">{aside}</div>
   </Body>
 );
 
@@ -126,8 +147,8 @@ export const Entry = ({ className, ...rest }: ComponentProps<'li'>) => <li {...r
  * The link of an `Entry`, which covers all of it. `prefetch={false}` is for long lists: asking for every page in view
  * holds up what the reader asks for.
  */
-export const Cover = ({ href, prefetch, children }: { href: string; prefetch?: false; children: ReactNode }) => (
-  <Link href={href} prefetch={prefetch} className="cover py-2.5 font-display text-h3 font-bold">
+export const Cover = ({ href, prefetch, big, children }: { href: string; prefetch?: false; big?: boolean; children: ReactNode }) => (
+  <Link href={href} prefetch={prefetch} className={cx('cover font-display font-bold', big ? 'text-h2' : 'text-h3')}>
     {children}
   </Link>
 );
@@ -135,7 +156,7 @@ export const Cover = ({ href, prefetch, children }: { href: string; prefetch?: f
 export const TitleLink = ({ level = 2, ...rest }: ComponentProps<typeof Cover> & { level?: 2 | 3 }) => {
   const Title = `h${level}` as const;
   return (
-    <Title className="text-h3">
+    <Title>
       <Cover {...rest} />
     </Title>
   );
@@ -208,6 +229,8 @@ const button =
 const BUTTONS = {
   plain: 'border-line bg-surface text-ink hover:border-link',
   strong: 'border-transparent bg-blue text-cream',
+  /** The option in use: not one more thing to do, so not the colour of what is to be pressed. */
+  chosen: 'gap-2 border-link bg-tint text-link',
   /** On a field of colour. */
   cream: 'border-transparent bg-cream text-night',
 } as const;
@@ -227,8 +250,13 @@ export const Choices = ({ label, options }: { label: string; options: Option[] }
             href={option.href}
             scroll={false}
             aria-current={option.current ? 'true' : undefined}
-            className={cx(button, 'relative overflow-hidden', BUTTONS[option.current ? 'strong' : 'plain'])}
+            className={cx(button, 'relative overflow-hidden', BUTTONS[option.current ? 'chosen' : 'plain'])}
           >
+            {option.current && (
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
+                <path d="m2 8.5 4 4 8-9" />
+              </svg>
+            )}
             {option.label}
             <Waiting />
           </Link>
@@ -285,20 +313,25 @@ export const Filter = ({
 
 /**
  * A link to another page of the site. `alone`: it stands on a line of its own, so it is a button; `strong`: the one that
- * matters most around it. `way`: a full row, in a menu of links.
+ * matters most around it, one in each section. `back`: to the page above this one. `way`: a full row, in a menu of links.
  */
 export const Inside = ({
   href,
   alone,
   strong,
+  back,
   way,
   className,
   ...rest
-}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; way?: boolean }) => {
+}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; back?: boolean; way?: boolean }) => {
   // The router only knows pages: a file or a place in this page is an ordinary link.
   const Tag = /^#|\.(xml|csv)$/.test(href) ? 'a' : Link;
   return (
-    <Tag {...rest} href={href} className={cx(way ? 'way' : alone ? 'action' : 'link', alone && strong && 'action-strong', className)} />
+    <Tag
+      {...rest}
+      href={href}
+      className={cx(way ? 'way' : alone || back ? 'action' : 'link', alone && strong && 'action-strong', back && 'action-back', className)}
+    />
   );
 };
 
@@ -409,23 +442,27 @@ export const Phone = ({
   number,
   inline,
   strong,
+  yellow,
   className,
 }: {
   number: string;
   inline?: boolean;
   strong?: boolean;
+  yellow?: boolean;
   className?: string;
 }) => (
   <a
     href={`tel:${number.replace(/\s/g, '')}`}
     className={cx(
       'font-bold',
-      inline ? 'py-3 whitespace-nowrap link' : 'inline-flex min-h-11 items-center font-display',
-      !inline && (strong ? 'gap-3 rounded-card bg-night px-5 py-2.5 text-cream hover:underline' : 'link'),
+      inline
+        ? 'py-3 whitespace-nowrap link'
+        : 'inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-control px-4 py-1.5 font-display hover:underline',
+      !inline && (strong ? 'bg-night text-cream' : yellow ? 'bg-yellow text-night' : 'bg-tint text-link'),
       className,
     )}
   >
-    {strong && (
+    {!inline && (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-[0.8em] shrink-0">
         <path d="M6.6 2.5 9.9 3l1.5 4.6-2.3 2a13 13 0 0 0 5.3 5.3l2-2.3 4.6 1.5.5 3.3c.1 1.9-1.4 3.6-3.3 3.6A15.7 15.7 0 0 1 3 5.8c0-1.9 1.7-3.4 3.6-3.3Z" />
       </svg>
@@ -450,7 +487,7 @@ export const Notice = ({ children, tone = 'status', id }: { children: ReactNode;
   <p
     id={id}
     role={tone}
-    className={cx('rounded-card border-2 bg-surface p-4', tone === 'alert' ? 'border-alert font-bold' : 'border-link')}
+    className={cx('rounded-card border-2 bg-surface p-4 text-ink', tone === 'alert' ? 'border-alert font-bold' : 'border-link')}
   >
     {children}
   </p>

@@ -136,7 +136,7 @@ export default function Missing() {
             <Inside href="/investigacion/cruces" alone strong>
               Ver las cifras por edad, departamento y tema
             </Inside>{' '}
-            <Inside href="/investigacion/conclusiones" alone strong>
+            <Inside href="/investigacion/conclusiones" alone>
               Lo que aparece al cruzar los datos
             </Inside>
           </p>

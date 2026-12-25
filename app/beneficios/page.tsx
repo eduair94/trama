@@ -56,7 +56,7 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
   const chosen = Object.keys(filters).length > 0;
   return (
     <>
-      <Heading title={filters.tema ? AREAS[filters.tema] : 'Beneficios y ayudas por salud mental'}>
+      <Heading title={filters.tema ? AREAS[filters.tema] : 'Beneficios y ayudas por salud mental'} symbol="carta">
         <p>Boletos, subsidios, pensiones, trabajo, cuidados y más: quién los puede pedir, con qué papeles y dónde.</p>
         <p>
           Casi ninguno se da sólo por tener un diagnóstico. Suelen pedir un informe médico, una valoración de discapacidad o un tope de
@@ -87,9 +87,11 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
         {!chosen && (
           <>
             <Box title="Todo empieza con un informe" className="mb-9">
-              <p>
-                <Inside href="/beneficios/con-tu-psiquiatra">Cómo empezar el trámite con tu psiquiatra</Inside>: qué pedirle, qué tiene que
-                decir el informe, cómo es el examen del BPS y qué hacer si te lo niegan.
+              <p>Qué pedirle a tu psiquiatra, qué tiene que decir el informe, cómo es el examen del BPS y qué hacer si te lo niegan.</p>
+              <p className="mt-4">
+                <Inside href="/beneficios/con-tu-psiquiatra" alone strong>
+                  Cómo empezar el trámite con tu psiquiatra
+                </Inside>
               </p>
             </Box>
             <Section id="situacion" title="Según tu situación">

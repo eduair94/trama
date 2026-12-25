@@ -1,13 +1,12 @@
 import { Bars } from '@/components/bars';
-import { LineTerms } from '@/components/blocks';
+import { Doors, LineTerms } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
-import { SymbolTile } from '@/components/symbols';
 import {
   Band,
   Box,
   Columns,
-  Cover,
+  cx,
   Day,
   Entries,
   Entry,
@@ -34,12 +33,12 @@ export const metadata = staticMetadata('/');
 
 /** For whoever comes looking for help and not for news. */
 const DOORS = [
-  { href: '/adicciones', name: 'Adicciones y videojuegos', symbol: 'escalera' },
-  { href: '/trastornos', name: 'Ansiedad, depresión y otros trastornos', symbol: 'persona' },
-  { href: '/beneficios', name: 'Boletos, subsidios y otros beneficios', symbol: 'carta' },
-  { href: '/beneficios/con-tu-psiquiatra', name: 'Empezar un trámite con tu psiquiatra', symbol: 'libro' },
-  { href: '/servicios?tipo=apoyo', name: 'Grupos de apoyo', symbol: 'barco' },
-  { href: '/servicios', name: 'Dónde atenderse', symbol: 'casa' },
+  ['/trastornos', 'Ansiedad, depresión y otros trastornos', 'Por dónde empezar en cada tema, con o sin diagnóstico.'],
+  ['/adicciones', 'Adicciones y videojuegos', 'Alcohol, drogas, apuestas y pantallas: quién atiende.'],
+  ['/servicios', 'Dónde atenderse', 'Atención pública, clínicas, psicoterapia y rehabilitación.'],
+  ['/servicios?tipo=apoyo', 'Grupos de apoyo', 'Para hablar con gente que pasó por lo mismo.'],
+  ['/beneficios', 'Boletos, subsidios y otros beneficios', 'Quién los puede pedir, con qué papeles y dónde.'],
+  ['/beneficios/con-tu-psiquiatra', 'Empezar un trámite con tu psiquiatra', 'Qué pedirle y qué tiene que decir el informe.'],
 ] as const;
 
 export default function Home() {
@@ -57,32 +56,19 @@ export default function Home() {
     <>
       <JsonLd data={websiteData()} />
       <Band tone="blue">
-        <Page className="grid gap-8 py-8 max-lg:pb-12 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-center md:gap-14 md:py-16">
+        <Page
+          className={cx(
+            'grid grid-cols-1 gap-7 py-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-center md:gap-14 md:py-14',
+            lead ? 'max-md:pb-24 md:pb-32' : 'max-lg:pb-12',
+          )}
+        >
           <section className="stack">
-            {lead ? (
-              <>
-                <h1 className="text-h1">{lead.title}</h1>
-                <p className="max-w-text text-lead">{lead.summary}</p>
-                <Small>
-                  <Day day={lead.happened_on} long />
-                </Small>
-                <p className="mt-5">
-                  <Inside href={`/noticias/${lead.slug}`} alone className="action-cream">
-                    Leer la nota
-                  </Inside>
-                </p>
-              </>
-            ) : (
-              <>
-                <h1 className="text-h1">Qué pasa con la salud mental en Uruguay</h1>
-                <p className="max-w-text text-lead">
-                  Noticias con sus fuentes, y seguimiento de lo que se prometió: quién, qué y para cuándo.
-                </p>
-              </>
-            )}
+            <h1 className="text-h1">Qué pasa con la salud mental en Uruguay</h1>
+            <p className="max-w-text text-lead">
+              Dónde pedir ayuda, noticias con sus fuentes y seguimiento de lo que se prometió: quién, qué y para cuándo.
+            </p>
           </section>
-          {/* Before the news on a phone, where most of the people who need it are. */}
-          <Box tone="yellow" title="Si necesitás hablar ahora" className="max-md:order-first md:p-7">
+          <Box tone="yellow" title="Si necesitás hablar ahora" className="md:p-7">
             <Phone strong number={NATIONAL_LINE.number} className="text-h1" />
             <Small className="mt-4">
               <LineTerms />
@@ -95,18 +81,25 @@ export default function Home() {
           </Box>
         </Page>
       </Band>
+      {/* The news of the day, a sheet laid over the edge of the field. */}
+      {lead && (
+        <Page className="relative -mt-16 md:-mt-20">
+          <Entries>
+            <Entry className="md:p-8 md:before:top-9.5 md:before:right-8">
+              <TitleLink href={`/noticias/${lead.slug}`} big>
+                {lead.title}
+              </TitleLink>
+              <p className="max-w-text text-lead">{lead.summary}</p>
+              <Small muted>
+                <Day day={lead.happened_on} long />
+              </Small>
+            </Entry>
+          </Entries>
+        </Page>
+      )}
       <Page className="pt-10 md:pt-14">
         <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
-          <Entries className="sm:grid-cols-2 lg:grid-cols-3">
-            {DOORS.map(({ href, name, symbol }) => (
-              <Entry key={href} className="flex items-center gap-4 before:top-[calc(50%-0.5625rem)]">
-                <SymbolTile name={symbol} />
-                <div className="mt-0 min-w-0">
-                  <Cover href={href}>{name}</Cover>
-                </div>
-              </Entry>
-            ))}
-          </Entries>
+          <Doors doors={DOORS} className="sm:grid-cols-2 lg:grid-cols-3" />
         </Section>
       </Page>
       <Columns
@@ -117,8 +110,10 @@ export default function Home() {
                 {next.map(({ process, milestone }) => (
                   <Row key={`${process.slug}-${milestone.title}`} compact>
                     <Day day={milestone.date} className="block font-bold" />
-                    <Inside href={`/seguimiento/${process.slug}`}>{milestone.title}</Inside>
-                    {milestone.estimated && '. Fecha estimada'}
+                    <Inside href={`/seguimiento/${process.slug}`} way className="-mx-3">
+                      {milestone.title}
+                      {milestone.estimated && '. Fecha estimada'}
+                    </Inside>
                   </Row>
                 ))}
               </ul>
@@ -153,7 +148,7 @@ export default function Home() {
         </Section>
       </Columns>
       <Band tone="black" strip>
-        <Page className="grid gap-7 py-10 max-md:pb-12 md:grid-cols-2 md:items-center md:gap-14 md:py-14">
+        <Page className="grid grid-cols-1 gap-7 py-10 max-md:pb-12 md:grid-cols-2 md:items-center md:gap-14 md:py-14">
           <Section
             id="muertes"
             title={`Las muertes por suicidio ${last.deaths < before.deaths ? 'bajaron' : 'no bajaron'} en ${last.year}`}

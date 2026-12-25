@@ -11,7 +11,7 @@ export default function Tracking() {
   const day = today();
   return (
     <>
-      <Heading title="Seguimiento">
+      <Heading title="Seguimiento" symbol="reloj">
         <p>Las noticias duran un día y los plazos duran años. Acá queda anotado quién se comprometió a qué, para cuándo y qué lo prueba.</p>
       </Heading>
       <Body>
@@ -26,7 +26,7 @@ export default function Tracking() {
                     <TitleLink href={`/seguimiento/${process.slug}`}>{process.title}</TitleLink>
                   </div>
                 </div>
-                <p>{process.summary}</p>
+                <p className="pb-3">{process.summary}</p>
                 <div className="mt-auto border-t border-hair pt-3">
                   {next && (
                     <p className="mb-1">

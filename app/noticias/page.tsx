@@ -47,6 +47,11 @@ export default async function News({ searchParams }: { searchParams: Search }) {
     <>
       <Heading title="Noticias">
         <p>Un hecho, una nota, aunque lo cuenten varios medios. Siempre con sus fuentes.</p>
+        <Small>
+          <Inside href="/tratamientos" alone>
+            Qué se decidió sobre tratamientos
+          </Inside>
+        </Small>
       </Heading>
       <Body>
         <SearchForm action="/noticias" label="Buscar en las noticias" words={words} keep={{ tema: topic }} />
@@ -58,17 +63,12 @@ export default async function News({ searchParams }: { searchParams: Search }) {
             ...topicKeys.map((key) => ({ href: href(key, words), label: TOPICS[key].label, current: topic === key })),
           ]}
         />
-        <p className="mt-3">
-          <Inside href="/tratamientos" alone strong>
-            Qué se decidió sobre tratamientos
-          </Inside>
-        </p>
         <Small muted role="status" className="my-4">
           {plural(total, 'nota', 'notas')}
           {words && ` con «${words}»`}
         </Small>
         {stories.length ? (
-          <StoryList stories={stories} />
+          <StoryList stories={stories} className="lg:grid-cols-2" />
         ) : (
           <p className="max-w-text">
             No hay notas con ese filtro. <Inside href="/noticias">Ver todas</Inside>

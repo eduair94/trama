@@ -16,7 +16,7 @@ export const ServiceList = ({ services }: { services: Service[] }) => (
 );
 
 export const Phones = ({ phones }: { phones: ServicePhone[] }) => (
-  <ul>
+  <ul className="space-y-2">
     {phones.map(({ number, note }) => (
       <li key={number + note}>
         <Phone number={number} />

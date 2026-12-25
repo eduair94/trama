@@ -9,7 +9,7 @@ import { Menu } from './menu';
 import { NavLinks } from './nav-links';
 import { Field, input, Radios, Trap } from './forms';
 import { PostForm } from './post-form';
-import { Band, Button, Inside, Outside, Page, Phone, Small } from './ui';
+import { Band, Button, Details, Inside, Outside, Page, Phone, Small } from './ui';
 
 /** Pages with something to read that do not fit in the row of the header. */
 const MORE = [
@@ -30,7 +30,7 @@ const IN_MENU = 'flex min-h-11 w-full items-center rounded-control px-3 font-dis
 const HelpLink = () => (
   <Link
     href="/ayuda"
-    className="my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night hover:underline sm:px-5 lg:order-last lg:mr-5"
+    className="my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night hover:underline max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 sm:px-5 lg:order-last lg:mr-5"
   >
     Pedir ayuda
   </Link>
@@ -53,7 +53,7 @@ export const Header = () => (
       </Menu>
       <Link
         href="/"
-        className="flex flex-1 items-center gap-2 px-2 py-2.5 font-display text-h2 font-bold sm:gap-2.5 sm:px-5 lg:flex-none lg:px-0"
+        className="flex flex-1 items-center gap-2 px-2 py-2.5 font-display text-h2 font-bold max-[24rem]:px-1.5 sm:gap-2.5 sm:px-5 lg:flex-none lg:px-0"
       >
         <Mark className="size-8.5" />
         Trama
@@ -82,7 +82,7 @@ const FOOTER = {
     { href: '/psiquiatras', label: 'Psiquiatras' },
     { href: '/apps', label: 'Apps' },
   ],
-  'Derechos y trámites': [
+  'Beneficios y derechos': [
     { href: '/beneficios', label: 'Beneficios' },
     { href: '/guia', label: 'Derechos y trámites' },
     { href: '/ley-de-salud-mental', label: 'Ley de Salud Mental' },
@@ -108,6 +108,19 @@ const FOOTER = {
   ],
 };
 
+/** Whole rows of a list of links: they need no line under each one until it is pointed at. */
+const FooterLinks = ({ links }: { links: { href: string; label: string }[] }) => (
+  <ul>
+    {links.map(({ href, label }) => (
+      <li key={href}>
+        <Inside href={href} className="flex min-h-11 items-center no-underline hover:underline">
+          {label}
+        </Inside>
+      </li>
+    ))}
+  </ul>
+);
+
 export const Footer = ({ children }: { children?: ReactNode }) => (
   <footer data-chrome className="text-small">
     <Band tone="black" strip>
@@ -119,23 +132,23 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>Si necesitás hablar ahora, gratis y a toda hora:</span>
-            <Phone number={NATIONAL_LINE.number} className="rounded-control bg-yellow px-4 text-h3 text-night no-underline" />
+            <Phone yellow number={NATIONAL_LINE.number} className="text-h3" />
           </div>
         </div>
-        <nav aria-label="Todo el sitio" className="mt-9">
-          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))] gap-x-6 gap-y-8 lg:grid-cols-4">
+        <nav aria-label="Todo el sitio" className="mt-8">
+          {/* On a phone four lines that open: the whole list would be longer than most pages. */}
+          <div className="md:hidden">
+            {Object.entries(FOOTER).map(([title, links]) => (
+              <Details key={title} summary={title}>
+                <FooterLinks links={links} />
+              </Details>
+            ))}
+          </div>
+          <ul className="grid grid-cols-4 gap-x-8 max-md:hidden">
             {Object.entries(FOOTER).map(([title, links]) => (
               <li key={title}>
-                <h2 className="mb-1.5 font-display text-h3 font-bold">{title}</h2>
-                <ul>
-                  {links.map((link) => (
-                    <li key={link.href}>
-                      <Inside href={link.href} className="inline-flex min-h-11 items-center">
-                        {link.label}
-                      </Inside>
-                    </li>
-                  ))}
-                </ul>
+                <h2 className="mb-2 border-b border-hair pb-3 font-display text-h3 font-bold">{title}</h2>
+                <FooterLinks links={links} />
               </li>
             ))}
           </ul>

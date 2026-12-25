@@ -112,16 +112,20 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
       <Heading title={concern.name}>
         <p>{concern.summary}</p>
         <Small>
-          <Inside href={`/${section}`} alone>
+          <Inside href={`/${section}`} back>
             Todo sobre {label.toLowerCase()}
           </Inside>
         </Small>
       </Heading>
       <Columns
-        aside={
+        first={
           <>
             <PageIndex sections={parts} />
             <HelpBox />
+          </>
+        }
+        aside={
+          <>
             <MoreHelp />
             <NotDiagnosis about={path}>
               <p>

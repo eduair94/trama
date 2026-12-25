@@ -63,7 +63,7 @@ export const Radios = ({
             name={name}
             value={value}
             defaultChecked={value === checked}
-            className={cx('size-5', onBlue ? 'accent-yellow' : 'accent-blue')}
+            className={cx('size-5', onBlue ? 'accent-yellow scheme-light' : 'accent-blue')}
           />
           {label}
         </label>

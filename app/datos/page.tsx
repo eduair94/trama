@@ -145,7 +145,7 @@ export default async function Data({ searchParams }: { searchParams: Search }) {
             <Inside href="/investigacion/cruces" alone strong>
               Dónde se investiga y dónde hace falta
             </Inside>
-            <Inside href={themeAddress('suicidio')} alone strong>
+            <Inside href={themeAddress('suicidio')} alone>
               Los trabajos sobre suicidio
             </Inside>
           </p>

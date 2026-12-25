@@ -8,7 +8,7 @@ export const metadata = staticMetadata('/trastornos');
 export default function Disorders() {
   return (
     <>
-      <Heading title="Trastornos y momentos difíciles">
+      <Heading title="Trastornos y momentos difíciles" symbol="sol">
         <p>
           Elegí lo que te pasa, o lo que le pasa a alguien cercano. En cada tema: por dónde empezar en Uruguay, dónde atenderse, grupos de
           apoyo y recursos.
@@ -16,9 +16,9 @@ export default function Disorders() {
         <p>No hace falta tener un diagnóstico para consultar.</p>
       </Heading>
       <Columns
+        first={<HelpBox />}
         aside={
           <>
-            <HelpBox />
             <Emergency />
             <MoreHelp />
             <NotDiagnosis about="/trastornos" />

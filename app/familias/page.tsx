@@ -19,17 +19,21 @@ const SECTIONS = {
 export default function Families() {
   return (
     <>
-      <Heading title="Guía para familiares">
+      <Heading title="Guía para familiares" symbol="persona">
         <p>
           Cómo acompañar a alguien con un trastorno mental, y qué hacer cuando te toca hablar con su psiquiatra. También sirve si es tu
           pareja, tu amiga o alguien a quien cuidás.
         </p>
       </Heading>
       <Columns
-        aside={
+        first={
           <>
             <PageIndex sections={SECTIONS} />
             <HelpBox />
+          </>
+        }
+        aside={
+          <>
             <Box title="Qué es esta guía" tone="wash">
               <p>
                 Resume leyes uruguayas y guías de organismos de salud de Estados Unidos y el Reino Unido, leídas el{' '}

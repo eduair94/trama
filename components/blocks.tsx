@@ -6,6 +6,7 @@ import {
   Box,
   Bullets,
   Choices,
+  Details,
   Dialable,
   Entries,
   Entry,
@@ -153,13 +154,19 @@ export const Part = ({
     </Section>
   ) : null;
 
+/** Where to go when it cannot wait. */
+export const InDanger = () => (
+  <>
+    <p>Si hay peligro en este momento, llamá al</p>
+    <Phone strong number="911" className="text-h3" />
+    <p>o a la emergencia de tu prestador, o andá a la puerta de emergencia más cercana.</p>
+  </>
+);
+
 /** A page that somebody in danger may open says first where to go. */
 export const Emergency = ({ className, children }: { className?: string; children?: ReactNode }) => (
   <Box title="Si es urgente" className={className}>
-    <p>
-      Si hay peligro ahora, llamá al <Phone inline number="911" /> o a la emergencia de tu prestador, o andá a la puerta de emergencia más
-      cercana.
-    </p>
+    <InDanger />
     {children}
   </Box>
 );
@@ -187,27 +194,45 @@ export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
   </ul>
 );
 
+type WaysTo = readonly (readonly [href: string, name: string])[];
+/** Links one under the other, each one a full row. */
+export const WayList = ({ ways }: { ways: WaysTo }) => (
+  <ul className="-mx-3">
+    {ways.map(([href, name]) => (
+      <li key={href}>
+        <Inside href={href} way>
+          {name}
+        </Inside>
+      </li>
+    ))}
+  </ul>
+);
 /** A short menu of links, for the side column. */
-export const Ways = ({ title, ways }: { title: string; ways: readonly (readonly [href: string, name: string])[] }) => (
+export const Ways = ({ title, ways }: { title: string; ways: WaysTo }) => (
   <nav aria-label={title}>
     <Box title={title}>
-      <ul className="-mx-3">
-        {ways.map(([href, name]) => (
-          <li key={href}>
-            <Inside href={href} way>
-              {name}
-            </Inside>
-          </li>
-        ))}
-      </ul>
+      <WayList ways={ways} />
     </Box>
   </nav>
 );
 
-/** The parts of a long page, by `id`. */
-export const PageIndex = ({ sections }: { sections: Record<string, string> }) => (
-  <Ways title="En esta página" ways={Object.entries(sections).map(([id, label]) => [`#${id}`, label])} />
-);
+/** The parts of a long page, by `id`. On a phone it goes before the page, so there it is one line that opens. */
+export const PageIndex = ({ sections }: { sections: Record<string, string> }) => {
+  const title = 'En esta página';
+  const ways = Object.entries(sections).map(([id, label]) => [`#${id}`, label] as const);
+  return (
+    <>
+      <Details summary={title} className="md:hidden">
+        <nav aria-label={title}>
+          <WayList ways={ways} />
+        </nav>
+      </Details>
+      <div className="max-md:hidden">
+        <Ways title={title} ways={ways} />
+      </div>
+    </>
+  );
+};
 
 /** The options of a `Filter`, the one that chooses nothing first. Choosing one keeps the other filters. */
 export const optionsOf = <Filters extends object, Name extends keyof Filters & string>(
@@ -225,17 +250,19 @@ export const optionsOf = <Filters extends object, Name extends keyof Filters & s
 /** Other pages of the site and what each one is for. */
 export const Doors = ({
   doors,
+  level = 3,
   two,
   className,
 }: {
   doors: readonly (readonly [href: string, name: string, detail: string])[];
+  level?: 2 | 3;
   two?: boolean;
   className?: string;
 }) => (
   <Entries two={two} className={className}>
     {doors.map(([href, name, detail]) => (
       <Entry key={href}>
-        <TitleLink href={href} level={3}>
+        <TitleLink href={href} level={level}>
           {name}
         </TitleLink>
         <p>{detail}</p>

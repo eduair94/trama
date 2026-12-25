@@ -58,6 +58,8 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
   const startsDown = (column: number) => !columns[column]!.text;
   const nextOf = (column: number): Order => ({ column, down: order?.column === column ? !order.down : startsDown(column) });
   const side = (column: number) => (columns[column]!.text || !column ? 'text-left' : 'text-right');
+  /** A text needs more room than a figure: the one before it ends where the text begins. */
+  const before = (column: number) => column > 0 && (columns[column]!.text ? 'pl-6' : 'pl-2');
   const grow = columns[0]!.text ? 'w-2/5' : undefined;
   /** What the form sends besides the order: the rest of the address, which a GET form would lose. */
   const others = [...(params ?? [])].filter(([name]) => name !== field);
@@ -120,7 +122,7 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
                         event.preventDefault();
                         setOrder(nextOf(column));
                       }}
-                      className={cx('min-h-11 w-full cursor-pointer py-2 font-bold hover:underline', side(column), column > 0 && 'pl-2')}
+                      className={cx('min-h-11 w-full cursor-pointer py-2 font-bold hover:underline', side(column), before(column))}
                     >
                       {label}
                       <svg viewBox="0 0 10 12" aria-hidden="true" className="ml-1 inline-block h-3 w-2.5">
@@ -129,7 +131,7 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
                       </svg>
                     </button>
                   ) : (
-                    <span className={cx('block py-2 font-bold', column > 0 && 'pl-2')}>{label}</span>
+                    <span className={cx('block py-2 font-bold', before(column))}>{label}</span>
                   )}
                 </th>
               );
@@ -143,7 +145,8 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
               key={String(valueOf(name!))}
               role="row"
               className={cx(
-                cards && 'max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-2 max-sm:border-2 max-sm:border-hair max-sm:p-3',
+                cards &&
+                  'max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-2 max-sm:rounded-card max-sm:border max-sm:border-hair max-sm:bg-surface max-sm:p-4',
               )}
             >
               <th
@@ -163,7 +166,8 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
                     key={label}
                     role="cell"
                     className={cx(
-                      'border-b border-hair py-1.5 pl-2',
+                      'border-b border-hair py-1.5',
+                      before(index + 1),
                       side(index + 1),
                       isPlain(cell) && 'tabular-nums',
                       cards && 'max-sm:border-0 max-sm:p-0 max-sm:text-left',

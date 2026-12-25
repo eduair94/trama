@@ -22,7 +22,7 @@ test('a page on its way says so, to who looks and to who listens, and then goes 
   const go = await slow(page);
   await news(page).click();
   await expect(sheet(page).getByText('Cargando')).toBeVisible();
-  await expect(page.getByRole('status').filter({ hasText: 'Cargando la página' })).toHaveCount(1);
+  await expect(page.locator('[aria-live=polite]').filter({ hasText: 'Cargando la página' })).toHaveCount(1);
   // The header stays on top: whoever changes their mind can still ask for help.
   await expect(page.getByRole('banner').getByRole('link', { name: 'Pedir ayuda' })).toBeInViewport();
   go();
@@ -46,6 +46,21 @@ test('a search says so too, and what does not leave the page says nothing', asyn
   go();
   await expect(page).toHaveURL(/q=protocolo/);
   await expect(sheet(page)).toHaveCount(0);
+
+  // The same search again, which the address writes in another way.
+  await page.goto('/noticias?q=un%20plan');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await page.waitForTimeout(200);
+  await expect(sheet(page)).toHaveCount(0);
+});
+
+test('a department of the map is a link like any other', async ({ page }) => {
+  await page.goto('/psiquiatras/mapa');
+  await page.waitForLoadState('networkidle');
+  await slow(page);
+  await page.getByRole('link', { name: /^Colonia: \d+ psiquiatras/ }).click();
+  await expect(sheet(page)).toHaveCount(1);
 });
 
 test('an entry of a list is pressed anywhere', async ({ page }) => {

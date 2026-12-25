@@ -1,5 +1,5 @@
-import { Doors, LineTerms, Numbered, PageIndex, Report, StepList, StepText } from '@/components/blocks';
-import { Box, Card, Columns, Day, Heading, Outside, Phone, Section, Small } from '@/components/ui';
+import { Doors, InDanger, LineTerms, Numbered, PageIndex, Report, StepList, StepText } from '@/components/blocks';
+import { Box, Card, Columns, Day, Dialable, Heading, Outside, Phone, Section, Small } from '@/components/ui';
 import { CARE_STEPS, CHECKED_ON, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES, type Step } from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
 
@@ -44,15 +44,14 @@ export default function Help() {
         <p>
           <LineTerms>Atienden profesionales y podés llamar por vos o por otra persona.</LineTerms>
         </p>
-        <p className="mt-3 rounded-card border-2 border-night p-4">
-          <strong>Si hay peligro en este momento</strong>, llamá al <Phone inline number="911" /> o a la emergencia de tu prestador, o andá
-          a la puerta de emergencia más cercana.
-        </p>
+        <Box tone="yellow" className="mt-5 border-2 border-night text-body">
+          <InDanger />
+        </Box>
       </Heading>
       <Columns
+        first={<PageIndex sections={SECTIONS} />}
         aside={
           <>
-            <PageIndex sections={SECTIONS} />
             <Box title="Qué revisamos" tone="wash">
               <p>
                 Cada teléfono, plazo y dirección sale de la página oficial enlazada, leída el <Day day={CHECKED_ON} long />. No llamamos a
@@ -76,12 +75,15 @@ export default function Help() {
               <Card key={line.name} className="sm:last:odd:col-span-2">
                 <h3 className="text-h3">{line.name}</h3>
                 <p className="flex flex-wrap gap-3">
-                  {line.numbers.map((number) => (
-                    <Phone key={number} number={number} className="text-h2" />
+                  {line.numbers.map((number, index) => (
+                    // The dark one is the one to call at any hour.
+                    <Phone key={number} number={number} strong={!index && line.hours.startsWith('Las 24 horas')} className="text-h3" />
                   ))}
                 </p>
                 <Small className="font-bold">{line.hours}</Small>
-                <p className="mb-3">{line.detail}</p>
+                <p className="mb-3">
+                  <Dialable>{line.detail}</Dialable>
+                </p>
                 <Small className="mt-auto">
                   <Outside href={line.source.url}>{line.source.name}</Outside>
                 </Small>

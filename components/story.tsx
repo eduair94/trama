@@ -26,18 +26,23 @@ export const NotAdvice = ({ className, children }: { className?: string; childre
   </Box>
 );
 
-export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 | 3 }) {
+export function StoryList({ stories, level = 2, className }: { stories: Story[]; level?: 2 | 3; className?: string }) {
   const sources = sourcesOf(stories.map((story) => story.id));
   return (
-    <Entries>
+    <Entries className={className}>
       {stories.map((story) => (
         <Entry key={story.id}>
-          <article className="grid gap-x-4 gap-y-3 sm:grid-cols-[2.75rem_minmax(0,1fr)]">
-            <SymbolTile name={TOPICS[story.topic].symbol} />
-            <div className="stack">
+          {/* The drawing beside the title; with very big letters there is no room for it. */}
+          <article className="grid grid-cols-1 gap-x-4 gap-y-2 @min-[15rem]:grid-cols-[2.75rem_minmax(0,1fr)]">
+            <div className="@max-[15rem]:hidden @min-[30rem]:row-span-2">
+              <SymbolTile name={TOPICS[story.topic].symbol} />
+            </div>
+            <div className="self-center @min-[30rem]:self-start">
               <TitleLink href={`/noticias/${story.slug}`} level={level}>
                 {story.title}
               </TitleLink>
+            </div>
+            <div className="stack col-span-full @min-[30rem]:col-start-2">
               <p className="max-w-text">{story.summary}</p>
               <Small muted>
                 {kindOf(story)}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}

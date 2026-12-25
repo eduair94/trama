@@ -192,7 +192,7 @@ export default async function PsychiatristPage({ params }: Props) {
       <Heading title={person.name}>
         <p>{summaryOf(person)}</p>
         <Small>
-          <Inside href="/psiquiatras" alone>
+          <Inside href="/psiquiatras" back>
             Todos los psiquiatras
           </Inside>
         </Small>

@@ -274,6 +274,7 @@ export function Directory({ initial }: { initial: Listing }) {
             <a
               href={`${more}#${idOf(people.length)}`}
               className="action"
+              data-in-place
               onClick={(event: MouseEvent) => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();

@@ -3,8 +3,8 @@ import type { Gap } from '@/content/research-gaps';
 import { FORMATS, METHODS, THEMES, type ThemeKey } from '@/content/research-vocabulary';
 import { RECENT_FROM, RESEARCH, themeAddress, WORKS, type Work } from '@/lib/research';
 import { thousands } from '@/lib/text';
-import { Report } from './blocks';
-import { Box, Bullets, Cover, cx, Day, Entries, Entry, Inside, Outside, Row, Small } from './ui';
+import { Report, WayList } from './blocks';
+import { Box, Cover, cx, Day, Entries, Entry, Inside, Outside, Row, Small } from './ui';
 
 /** Works with a link to where each one can be read. `bare` leaves out the themes, for a page that is already about one. */
 export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 | 3 | 5; bare?: boolean }) => {
@@ -40,13 +40,7 @@ export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 
 
 /** What is missing, as links to where each one is explained. */
 export const GapLinks = ({ gaps }: { gaps: Gap[] }) => (
-  <Bullets
-    items={gaps.map((gap) => (
-      <Inside key={gap.id} href={`/investigacion/que-falta#${gap.id}`}>
-        {gap.title}
-      </Inside>
-    ))}
-  />
+  <WayList ways={gaps.map((gap) => [`/investigacion/que-falta#${gap.id}`, gap.title])} />
 );
 
 /** Themes with how many works each one has. The bar repeats the figure beside the name. */
@@ -89,7 +83,9 @@ export const CatalogBox = ({ children, className }: { children?: ReactNode; clas
     </p>
     {children}
     <p>
-      <Inside href="/como-trabajamos#investigacion">Cómo lo armamos</Inside>
+      <Inside href="/como-trabajamos#investigacion" alone>
+        Cómo lo armamos
+      </Inside>
     </p>
   </Box>
 );

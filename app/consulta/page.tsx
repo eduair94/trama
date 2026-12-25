@@ -19,17 +19,21 @@ const SECTIONS = {
 export default function Visit() {
   return (
     <>
-      <Heading title="Tu consulta con el psiquiatra">
+      <Heading title="Tu consulta con el psiquiatra" symbol="persona">
         <p>
           Qué esperar, qué contarle y qué preguntarle. Cuanto mejor sepa lo que te pasa, mejor puede orientar el diagnóstico y el
           tratamiento.
         </p>
       </Heading>
       <Columns
-        aside={
+        first={
           <>
             <PageIndex sections={SECTIONS} />
             <HelpBox />
+          </>
+        }
+        aside={
+          <>
             <Box title="Qué es esta guía" tone="wash">
               <p>
                 Resume leyes uruguayas y guías de organismos de salud de Estados Unidos y el Reino Unido, leídas el{' '}

@@ -2,10 +2,13 @@
 
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { pressedLink, searchAddress } from '@/lib/pressed';
 import { Mark } from './symbols';
 
 /** A page that never arrives must not leave its notice on the screen. */
 const PATIENCE = 20_000;
+/** The directory of psychiatrists answers without leaving the page, and says so by itself. */
+const IN_PLACE = '[data-in-place]';
 
 /**
  * Says that the page the reader asked for is on its way: the address and the page only change once it has arrived. It
@@ -22,22 +25,19 @@ export function Navigating() {
     return () => clearTimeout(timer);
   }, [waiting]);
   useEffect(() => {
-    const goTo = (address: string) => {
-      const { origin, pathname, search } = window.location;
-      const to = new URL(address, origin);
-      setWaiting(to.origin === origin && !/^\/api\/|\.\w+$/.test(to.pathname) && to.pathname + to.search !== pathname + search);
+    // A space can be written "+" or "%20", and it is the same page.
+    const placeOf = ({ pathname, search }: URL | Location) => `${pathname}?${new URLSearchParams(search)}`;
+    const goTo = (to: URL) => {
+      const here = window.location;
+      setWaiting(to.origin === here.origin && !/^\/api\/|\.\w+$/.test(to.pathname) && placeOf(to) !== placeOf(here));
     };
     const onClick = (event: MouseEvent) => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href]');
-      if (link && !link.download && !link.target) goTo(link.href);
+      const link = pressedLink(event);
+      if (link?.leaves && !link.element.closest(IN_PLACE)) goTo(link.to);
     };
     const onSubmit = (event: SubmitEvent) => {
       const form = event.target as HTMLFormElement;
-      // The directory of psychiatrists answers in place and says so by itself.
-      if (form.method !== 'get' || form.dataset.inPlace !== undefined) return;
-      const asked = [...new FormData(form)].flatMap(([name, value]) => (typeof value === 'string' ? [[name, value]] : []));
-      goTo(`${new URL(form.action).pathname}?${new URLSearchParams(asked)}`);
+      if (form.method === 'get' && !form.closest(IN_PLACE)) goTo(searchAddress(form));
     };
     // A page kept for the back button comes back as it was left.
     const onShow = () => setWaiting(false);
@@ -53,7 +53,8 @@ export function Navigating() {
 
   return (
     <div data-chrome>
-      <p role="status" className="sr-only">
+      {/* Not a `status`: that is for the answer to a form, and there is only one in a page. */}
+      <p aria-live="polite" className="sr-only">
         {waiting && 'Cargando la página'}
       </p>
       {waiting && (
