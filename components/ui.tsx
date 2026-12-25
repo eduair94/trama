@@ -2,8 +2,10 @@ import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { longDate, shortDate } from '@/lib/dates';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
+import { cx } from './cx';
+import { Waiting } from './waiting';
 
-export const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(' ');
+export { cx };
 
 export const Page = ({ className, ...rest }: ComponentProps<'div'>) => (
   <div {...rest} className={cx('mx-auto w-full max-w-page px-5', className)} />
@@ -129,9 +131,23 @@ export const Details = ({
   </details>
 );
 
-/** A framed entry of a grid. */
-export const Card = ({ as: Tag = 'article', className, children }: { as?: 'article' | 'li'; className?: string; children: ReactNode }) => (
-  <Tag className={cx('flex flex-col border-3 border-line p-5', className)}>{children}</Tag>
+/** A framed entry of a grid. `quiet`: there is little to say about it. */
+export const Card = ({
+  as: Tag = 'article',
+  id,
+  quiet,
+  className,
+  children,
+}: {
+  as?: 'article' | 'li';
+  id?: string;
+  quiet?: boolean;
+  className?: string;
+  children: ReactNode;
+}) => (
+  <Tag id={id} className={cx('flex flex-col border-3 p-5', quiet ? 'border-hair' : 'border-line', className)}>
+    {children}
+  </Tag>
 );
 
 export const Box = ({
@@ -177,9 +193,10 @@ export const Choices = ({ label, options }: { label: string; options: { href: st
             href={option.href}
             scroll={false}
             aria-current={option.current ? 'true' : undefined}
-            className={cx(button, option.current && 'bg-blue font-bold text-cream hover:bg-blue')}
+            className={cx(button, 'relative', option.current && 'bg-blue font-bold text-cream hover:bg-blue')}
           >
             {option.label}
+            <Waiting />
           </Link>
         </li>
       ))}
@@ -220,16 +237,18 @@ export const Pager = ({ page, pages, href }: { page: number; pages: number; href
   pages > 1 ? (
     <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4 border-t border-hair pt-5 font-sans">
       {page > 1 && (
-        <Inside rel="prev" href={href(page - 1)} alone strong>
+        <Inside rel="prev" href={href(page - 1)} alone strong className="relative">
           Más nuevas
+          <Waiting />
         </Inside>
       )}
       <span>
         Página {page} de {pages}
       </span>
       {page < pages && (
-        <Inside rel="next" href={href(page + 1)} alone strong>
+        <Inside rel="next" href={href(page + 1)} alone strong className="relative">
           Más antiguas
+          <Waiting />
         </Inside>
       )}
     </nav>

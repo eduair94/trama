@@ -34,9 +34,9 @@ const withChildren = (state: boolean | undefined) =>
       .map((row) => row.name)
       .sort((a, b) => a.localeCompare(b, 'es')),
   );
-const oneDecimal = (value: number) => value.toFixed(1).replace('.', ',');
+const oneDecimal = (value: number) => ({ show: value.toFixed(1).replace('.', ','), value });
 const kinds = Object.keys(KINDS_OF_ANSWER) as AnswerKind[];
-const orNone = (count: number, href: string) => (count ? <Inside href={href}>{count}</Inside> : 0);
+const orNone = (count: number, href: string) => ({ show: count ? <Inside href={href}>{count}</Inside> : 0, value: count });
 
 export default function Crosses() {
   return (
@@ -73,10 +73,14 @@ export default function Crosses() {
             adolescencia, con {young.share} de cada 100 muertes, hay {young.works}.
           </p>
           <Table
-            names
             caption={`Muertes por suicidio de ${from} a ${to} y trabajos sobre suicidio`}
-            head={['Edad', 'Muertes', 'De cada 100', 'Trabajos']}
-            rows={suicideByAge.map((row) => [row.label, thousands(row.deaths), row.share, row.works])}
+            columns={[{ label: 'Edad' }, { label: 'Muertes' }, { label: 'De cada 100' }, { label: 'Trabajos' }]}
+            rows={suicideByAge.map((row, order) => [
+              { show: row.label, value: order },
+              { show: thousands(row.deaths), value: row.deaths },
+              row.share,
+              row.works,
+            ])}
           />
           <Small muted className="mt-3 max-w-text">
             Son cantidades, no tasas. Un trabajo puede estudiar varias edades. Investigar sobre adolescentes también se justifica por los
@@ -98,9 +102,14 @@ export default function Crosses() {
             cambian mucho la de un año.
           </p>
           <Table
-            names
             caption="Tasa de suicidio cada 100.000 habitantes (promedio 2019-2024), horas de psiquiatra por mes cada 1.000 usuarios de 15 años o más, y trabajos que nombran el departamento"
-            head={['Depar\u00adtamento', 'Tasa', 'Horas', 'Tra\u00adbajos', 'Sobre sui\u00adcidio']}
+            columns={[
+              { label: 'Departamento', text: true },
+              { label: 'Tasa' },
+              { label: 'Horas' },
+              { label: 'Trabajos' },
+              { label: 'Sobre suicidio' },
+            ]}
             rows={byDepartment.map((row) => [
               row.name,
               oneDecimal(row.rate),
@@ -131,13 +140,10 @@ export default function Crosses() {
             funciona acá hacen falta estudios que sigan a las personas o que comparen. Son los más caros y los que menos hay.
           </p>
           <Table
-            names
             caption="Trabajos hechos en Uruguay, por tema y clase de estudio"
-            head={['Tema', ...kinds.map((kind) => KINDS_OF_ANSWER[kind].label)]}
+            columns={[{ label: 'Tema', text: true }, ...kinds.map((kind) => ({ label: KINDS_OF_ANSWER[kind].label }))]}
             rows={answersByTheme.map((row) => [
-              <Inside key={row.theme} href={themeAddress(row.theme)}>
-                {THEMES[row.theme].label}
-              </Inside>,
+              { show: <Inside href={themeAddress(row.theme)}>{THEMES[row.theme].label}</Inside>, value: THEMES[row.theme].label },
               ...kinds.map((kind) => row[kind]),
             ])}
           />

@@ -30,6 +30,6 @@ export const list = (json: string): string[] => JSON.parse(json) as string[];
 
 export const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
-/** 21.8 as "21,80" and 5704 as "5.704", whatever locale data the server has. */
-export const decimal = (value: number) => value.toFixed(2).replace('.', ',');
+/** 21.8 as "21,80" (or "21,8" with one digit) and 5704 as "5.704", whatever locale data the server has. */
+export const decimal = (value: number, digits = 2) => value.toFixed(digits).replace('.', ',');
 export const thousands = (value: number) => String(value).replace(/\B(?=(\d{3})+$)/g, '.');

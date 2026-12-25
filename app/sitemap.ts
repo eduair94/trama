@@ -3,7 +3,7 @@ import { PROCESSES } from '@/content/processes';
 import { all } from '@/lib/db';
 import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
-import { addressOf, DEPARTMENT_PAGES, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
 import { RESEARCH, THEME_COUNTS, themeAddress } from '@/lib/research';
 import { absolute, type Topic } from '@/lib/site';
 
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PROCESSES.map((process) => page(`/seguimiento/${process.slug}`, process.checkedOn)),
     ...THEME_COUNTS.map(({ theme }) => page(themeAddress(theme), RESEARCH.checkedOn)),
     ...DEPARTMENT_PAGES.map((depto) => page(addressOf({ depto }))),
-    ...PSYCHIATRISTS.map((person) => page(`/psiquiatras/${person.slug}`)),
+    ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
     ...issues.map(({ day, edition }) => page(issuePath(edition, day), day)),
     ...stories.map((story) => page(`/noticias/${story.slug}`, story.updated_at)),
   ];

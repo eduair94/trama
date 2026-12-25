@@ -5,6 +5,7 @@ import { mailReady } from '@/lib/settings';
 import { Mark } from './symbols';
 import { NavLinks } from './nav-links';
 import { Field, input, Radios, Trap } from './forms';
+import { PostForm } from './post-form';
 import { Button, Inside, Outside, Page, Small } from './ui';
 
 export const Header = () => (
@@ -85,7 +86,7 @@ export const Subscribe = ({ error, edition = 'general' }: { error?: string; edit
         Lo importante de la semana, los viernes
       </h2>
       {mailReady() ? (
-        <form action="/api/suscripcion" method="post" className="mt-4 grid max-w-text gap-4">
+        <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text gap-4">
           <Field label="Tu correo" error={error}>
             {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
           </Field>
@@ -100,7 +101,7 @@ export const Subscribe = ({ error, edition = 'general' }: { error?: string; edit
               Qué guardamos
             </Inside>
           </Small>
-        </form>
+        </PostForm>
       ) : (
         <p className="mt-3 max-w-text">
           El envío por correo todavía no está activo. Mientras tanto, cada edición se publica en{' '}
