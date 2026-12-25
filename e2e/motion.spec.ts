@@ -72,6 +72,7 @@ test('a press sends a wave from the finger, over the whole sheet of an entry, an
   expect(seen.length).toBeGreaterThan(5);
   expect(seen.at(-1)!.at).toBeGreaterThan(seen[0]!.at + 100);
   expect(left).toBe(0);
+  await expect(line).not.toHaveAttribute('style');
 
   const entry = page.locator('.entry').first();
   await entry.scrollIntoViewIfNeeded();
@@ -82,6 +83,39 @@ test('a press sends a wave from the finger, over the whole sheet of an entry, an
   await page.mouse.move(5, 5);
   await page.mouse.up();
 });
+
+/** What gives way shrinks under a pointer that stays still. */
+for (const [what, path, selector] of [
+  ['a button', '/servicios', 'main .action'],
+  ['a sheet', '/noticias', 'main .entry'],
+  ['the help button', '/noticias', 'header .press'],
+] as const)
+  for (const side of ['left', 'right', 'top', 'bottom'])
+    test(`${what} pressed at its ${side} edge is pressed`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(path);
+      await ready(page);
+      await page.evaluate(() => window.addEventListener('click', (event) => event.preventDefault(), { capture: true }));
+      const target = page.locator(selector).first();
+      await target.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = (await target.boundingBox())!;
+      const clicked = target.evaluate(
+        (node) =>
+          new Promise<boolean>((done) => {
+            window.addEventListener('click', (event) => done(node.contains(event.target as Node)), { once: true });
+            setTimeout(() => done(false), 3_000);
+          }),
+      );
+      const across = side === 'left' ? 1.5 : side === 'right' ? width - 1.5 : width / 2;
+      const down = side === 'top' ? 1.5 : side === 'bottom' ? height - 1.5 : height / 2;
+      await page.mouse.move(x + across, y + down);
+      await page.waitForTimeout(300);
+      await page.mouse.down();
+      await page.waitForTimeout(150);
+      await page.mouse.up();
+      expect(await clicked).toBe(true);
+    });
 
 test('neither a link inside a sentence, nor a finger that moves the page, nor reduced motion makes waves', async ({ page }) => {
   await page.goto('/accesibilidad');

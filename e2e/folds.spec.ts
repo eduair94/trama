@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-/** Every page where something folds on a phone. The footer folds in all of them. */
+/** Every public page where something folds on a phone; `story`, the first one of the news. The footer folds in all of them. */
 const PAGES = [
   '/',
   '/noticias',
+  'story',
   '/tratamientos',
   '/ayuda',
   '/servicios',
@@ -70,8 +71,10 @@ for (const width of [390, 1280])
   for (const path of PAGES)
     test(`what folds leaves the same space everywhere: ${path} at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto(path);
+      await page.goto(path === 'story' ? '/noticias' : path);
+      if (path === 'story') await page.goto((await page.locator('main .entry a').first().getAttribute('href'))!);
       const folds = await page.evaluate(measure);
+      if (path === 'story') expect(folds.map(({ name }) => name)).toContainEqual(expect.stringContaining('En qué se basa'));
       if (width === 390) expect(folds.length).toBeGreaterThanOrEqual(4);
       for (const { name, shared, line, isNextAFold, after, above, below, side } of folds) {
         expect.soft(shared, `${name}: made with Details`).toBe(true);

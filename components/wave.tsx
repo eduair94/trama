@@ -14,16 +14,18 @@ function surfaceOf(target: EventTarget | null) {
   return pressed.matches('a') && /^inline(-block)?$/.test(getComputedStyle(surface).display) ? null : surface;
 }
 
+const running = new WeakMap<HTMLElement, Animation>();
 function wave(surface: HTMLElement, place?: { clientX: number; clientY: number }) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const { left, top, width, height } = surface.getBoundingClientRect();
   const x = place ? place.clientX - left : width / 2;
   const y = place ? place.clientY - top : height / 2;
   const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
-  surface.getAnimations().forEach((running) => running.id === 'wave' && running.cancel());
+  running.get(surface)?.cancel();
   surface.style.setProperty('--wave-x', `${x}px`);
   surface.style.setProperty('--wave-y', `${y}px`);
   surface.dataset.wave = '';
+  const duration = Math.min(480 + reach * 0.6, 750);
   // The colour of the text, thin enough to read through it.
   const run = surface.animate(
     [
@@ -32,13 +34,18 @@ function wave(surface: HTMLElement, place?: { clientX: number; clientY: number }
       // Past the corner, so that the two crests leave.
       { '--wave-at': `calc(${reach}px + 3.5rem)`, '--wave-ink': '0%' },
     ],
-    { id: 'wave', duration: Math.min(480 + reach * 0.6, 750), easing: 'cubic-bezier(0.2, 0.5, 0.4, 1)' },
+    { duration, easing: 'cubic-bezier(0.2, 0.5, 0.4, 1)' },
   );
-  run.onfinish = () => {
+  running.set(surface, run);
+  // By the clock: an animation that gets hidden halfway, inside a line that closes, does not tell that it ended.
+  setTimeout(() => {
+    if (running.get(surface) !== run) return;
+    running.delete(surface);
     delete surface.dataset.wave;
     surface.style.removeProperty('--wave-x');
     surface.style.removeProperty('--wave-y');
-  };
+    if (!surface.style.length) surface.removeAttribute('style');
+  }, duration);
 }
 
 /** The wave that runs from the finger over whatever is pressed. One listener for the whole site: no button knows about it. */

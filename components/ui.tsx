@@ -278,7 +278,7 @@ export const Choices = ({ label, options }: { label: string; options: Option[] }
             href={option.href}
             scroll={false}
             aria-current={option.current ? 'true' : undefined}
-            className={cx(button, 'relative overflow-hidden', BUTTONS[option.current ? 'chosen' : 'plain'])}
+            className={cx(button, BUTTONS[option.current ? 'chosen' : 'plain'])}
           >
             {option.current && <Tick />}
             {option.label}
@@ -364,7 +364,7 @@ export const Pager = ({ page, pages, href }: { page: number; pages: number; href
   pages > 1 ? (
     <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4">
       {page > 1 && (
-        <Inside rel="prev" href={href(page - 1)} alone className="relative overflow-hidden">
+        <Inside rel="prev" href={href(page - 1)} alone>
           Más nuevas
           <Waiting />
         </Inside>
@@ -373,7 +373,7 @@ export const Pager = ({ page, pages, href }: { page: number; pages: number; href
         Página {page} de {pages}
       </span>
       {page < pages && (
-        <Inside rel="next" href={href(page + 1)} alone className="relative overflow-hidden">
+        <Inside rel="next" href={href(page + 1)} alone>
           Más antiguas
           <Waiting />
         </Inside>

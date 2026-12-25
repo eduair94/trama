@@ -76,7 +76,7 @@ sheet that says a page is loading. Never behind text.
 
 What is pressed answers. It gives way a little and springs back, and a wave runs from the place that was touched
 (`components/wave.tsx`, for every link, button and line that opens; a link inside a sentence is left alone). An arrow
-moves 3 px and a sheet lifts. The menu slides, its sections come in behind it and its three lines cross into an X. A line
+moves 3 px and a sheet lifts. What shrinks keeps the place it had for the pointer: a press at its very edge counts. The menu slides, its sections come in behind it and its three lines cross into an X. A line
 that opens grows to the height of what it holds. `components/navigating.tsx` tells that a page is on its way: a yellow
 line at once, a sheet after 0.6 s.
 
@@ -85,8 +85,8 @@ The wave is the longest, under 0.8 s. With reduced motion nothing travels: what 
 ## A line that opens
 
 `Details` is the only one. Its spaces are the same everywhere: 8 px between two of them, 12 px from the line to what it
-opens, 16 px at the sides and below, and 8 to 32 px to whatever comes next. `e2e/folds.spec.ts` measures them on every
-page that has one.
+opens, 16 px at the sides and below, and 8 to 32 px to whatever comes next. `e2e/folds.spec.ts` measures them on the
+public pages that have one.
 
 ## Limits
 

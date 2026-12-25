@@ -586,6 +586,9 @@
   :is(a:not(.link), button, summary) {
     -webkit-tap-highlight-color: transparent;
   }
+  :is(.action, .press) {
+    position: relative;
+  }
   @media (prefers-reduced-motion: no-preference) {
     :is(.action, .press) {
       transition:
@@ -596,6 +599,12 @@
       &:active {
         scale: 0.96;
         transition-duration: 0.18s, 0.18s, 0.18s, 0.08s;
+        /* It shrinks from under a pointer at its edge, and the press would be lost: this keeps the place it had. */
+        &::before {
+          content: '';
+          position: absolute;
+          inset: calc(-2.2% - 2px);
+        }
       }
     }
     .entry {
@@ -611,11 +620,21 @@
         scale: 0.985;
         transition-duration: 0.18s, 0.18s, 0.25s, 0.08s;
       }
+      /* The same here, and for the 2px it rises. */
+      @variant hover {
+        & .cover::after {
+          bottom: -3px;
+        }
+      }
+      &:active .cover::after {
+        inset: calc(-1% - 1px) calc(-1% - 1px) calc(-1% - 4px);
+      }
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    :is(.action, .press, .way, .entry, .fold > summary):active {
-      filter: brightness(0.92);
+  /* Whatever lost the mark a phone puts on what is pressed gets this one, where there is no wave. */
+  @media (prefers-reduced-motion: reduce) or (scripting: none) {
+    :is(a:not(.link, .cover), button, summary, .entry):active {
+      background-image: linear-gradient(color-mix(in srgb, currentColor 14%, transparent) 0 0);
     }
   }
 }
