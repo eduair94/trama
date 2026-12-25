@@ -63,7 +63,7 @@ export function Table({ caption, columns, rows }: { caption: string; columns: Co
               setOrder(column ? { column: Number(column), down: down === 'true' } : undefined);
             }}
           >
-            <option value="">Como viene</option>
+            <option value="">Sin ordenar</option>
             {columns.flatMap(({ label, text }, column) =>
               [startsDown(column), !startsDown(column)].map((down) => (
                 <option key={`${column} ${down}`} value={`${column} ${down}`}>
@@ -99,8 +99,8 @@ export function Table({ caption, columns, rows }: { caption: string; columns: Co
                   >
                     {label}
                     <svg viewBox="0 0 10 12" aria-hidden="true" className="ml-1 inline-block h-3 w-2.5 noscript:hidden">
-                      <path d="M5 0l4 5H1z" className={current && !order.down ? 'fill-current' : 'fill-hair'} />
-                      <path d="M5 12L1 7h8z" className={current && order.down ? 'fill-current' : 'fill-hair'} />
+                      <path d="M5 0l4 5H1z" className={current && !order.down ? 'fill-current' : 'fill-muted opacity-60'} />
+                      <path d="M5 12L1 7h8z" className={current && order.down ? 'fill-current' : 'fill-muted opacity-60'} />
                     </svg>
                   </button>
                 </th>

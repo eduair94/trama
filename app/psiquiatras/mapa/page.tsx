@@ -20,7 +20,7 @@ const SILENT = BY_DEPARTMENT.filter((department) => !department.people);
 const ATTENDING = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeaches(person));
 /** Their institution does not say in which department they attend. */
 const NOWHERE = ATTENDING.filter((person) => !departmentsOf(person).length).length;
-const READ_ON = Object.values(DIRECTORY.readOn).reduce((last, day) => (day > last ? day : last));
+const READ_ON = Object.values(DIRECTORY.readOn).reduce((last, day) => (day > last ? day : last), '');
 
 export default function PsychiatristsMap() {
   return (

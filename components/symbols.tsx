@@ -17,7 +17,7 @@ export type SymbolName = keyof typeof SYMBOLS;
 /** On a page the class sets the size; in a share image, where there are no classes, the numbers do. */
 type Size = Pick<SVGProps<SVGSVGElement>, 'className' | 'width' | 'height'>;
 
-export const Symbol = ({ name, className }: { name: SymbolName; className?: string }) => (
+export const Drawing = ({ name, className }: { name: SymbolName; className?: string }) => (
   <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true" className={className}>
     <path d={SYMBOLS[name]} />
   </svg>
@@ -35,7 +35,7 @@ export const PALETTE = {
 const { blue: BLUE, red: RED, yellow: YELLOW, black: NIGHT, stone: STONE, cream: CREAM } = PALETTE;
 
 /** A symbol in its frame, beside the title of a story or a commitment. */
-export const SymbolTile = ({ name }: { name: SymbolName }) => <Symbol name={name} className="size-11 shrink-0 border-2 border-line p-1" />;
+export const SymbolTile = ({ name }: { name: SymbolName }) => <Drawing name={name} className="size-11 shrink-0 border-2 border-line p-1" />;
 
 /** x, y, width, height, plane, symbol, stroke */
 const WALL: [number, number, number, number, string, SymbolName | null, string][] = [
