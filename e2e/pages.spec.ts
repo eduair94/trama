@@ -96,7 +96,7 @@ const overflowing = () => {
 };
 /** Titles that sit closer to their text than that text to the next one: the reader cannot tell what belongs together. */
 const crampedTitles = () =>
-  [...document.querySelectorAll('main :is(h2, h3, h4, h5)')]
+  [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5)')]
     .filter((title) => {
       const first = title.nextElementSibling;
       const second = first?.nextElementSibling;

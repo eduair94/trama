@@ -25,7 +25,7 @@ const TITLE = 'La salud mental de quienes trabajan en salud';
 export const metadata = staticMetadata(PATH);
 
 const Findings = ({ items }: { items: Finding[] }) => (
-  <div className="max-w-text space-y-4">
+  <div className="my-4 max-w-text space-y-4">
     {items.map((item) => (
       <div key={item.text} className="stack">
         <p>{item.text}</p>

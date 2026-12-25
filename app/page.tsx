@@ -35,7 +35,7 @@ export default function Home() {
         <Small>{SITE.description}</Small>
       </Page>
       <div className="flex flex-col gap-[3px] border-y-3 border-line bg-line md:grid md:grid-cols-12">
-        <section className="flex flex-col justify-end gap-3.5 bg-blue py-6 pr-5 pl-5 text-cream md:col-span-7 md:min-h-68 md:pr-7 md:bleed-left">
+        <section className="stack flex flex-col justify-end bg-blue py-6 pr-5 pl-5 text-cream md:col-span-7 md:min-h-68 md:pr-7 md:bleed-left">
           {lead ? (
             <>
               <h1 className="text-h1">
