@@ -174,7 +174,7 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
             ))}
           </ul>
         </nav>
-        <div className="mt-10 grid grid-cols-1 gap-x-14 gap-y-5 border-t border-hair pt-7 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-x-14 gap-y-5 border-t border-hair pt-7 md:mt-10 md:grid-cols-2">
           <div className="stack max-w-text">
             <p>
               Trama reúne información pública y enlaza siempre a la fuente. Los textos los escribe una IA con controles automáticos. Todavía

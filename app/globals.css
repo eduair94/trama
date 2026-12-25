@@ -401,6 +401,13 @@
     }
     & > .fold-in {
       padding: --spacing(3) --spacing(4) --spacing(4);
+      /* The space is of the fold: what it holds adds none of its own at the edges. */
+      & > :first-child {
+        margin-top: 0 !important;
+      }
+      & > :last-child {
+        margin-bottom: 0 !important;
+      }
     }
     /* It grows to the height of what it holds. A browser that cannot count up to `auto` only fades it in. */
     @media (prefers-reduced-motion: no-preference) {
@@ -532,9 +539,12 @@
     &:nth-child(3) {
       transform: rotate(-45deg) translateY(-6px);
     }
+    /* Where they come from, for the three: a rule of its own for each one would win over a common one. */
     @starting-style {
-      opacity: 1;
-      transform: rotate(0deg) translateY(0);
+      &:nth-child(n) {
+        opacity: 1;
+        transform: rotate(0deg) translateY(0);
+      }
     }
   }
 }
