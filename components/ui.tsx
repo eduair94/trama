@@ -76,8 +76,11 @@ export const Heading = ({
  */
 export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside: ReactNode }) => (
   <Body className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-14">
-    {first && <div className="min-w-0 space-y-5 md:col-start-2">{first}</div>}
-    <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1 [&>section+section]:mt-11">{children}</div>
+    {/* `gap`, not `space-y`: that one also counts what is hidden on a phone. */}
+    {first && <div className="flex min-w-0 flex-col gap-5 max-md:-mb-2 md:col-start-2">{first}</div>}
+    <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
+      {children}
+    </div>
     <div className="min-w-0 space-y-8 md:col-start-2">{aside}</div>
   </Body>
 );
@@ -170,6 +173,10 @@ export const Bullets = ({ items }: { items: ReactNode[] }) => (
   </ul>
 );
 
+/**
+ * A line that opens. The only one in the site: whatever folds uses it, so that all of them look, move and leave the same
+ * space. It works without JavaScript.
+ */
 export const Details = ({
   id,
   summary,
@@ -185,7 +192,7 @@ export const Details = ({
 }) => (
   <details id={id} open={open} className={cx('fold', className)}>
     <summary>{summary}</summary>
-    {children}
+    <div className="fold-in">{children}</div>
   </details>
 );
 
@@ -225,7 +232,7 @@ export const Box = ({
 };
 
 const button =
-  'inline-flex min-h-11 items-center justify-center rounded-control border-2 px-4 py-2 leading-tight font-bold transition-colors hover:underline hover:underline-offset-3';
+  'inline-flex min-h-11 items-center justify-center rounded-control border-2 px-4 py-2 leading-tight font-bold press hover:underline hover:underline-offset-3';
 const BUTTONS = {
   plain: 'border-line bg-surface text-ink hover:border-link',
   strong: 'border-transparent bg-blue text-cream',
@@ -316,7 +323,7 @@ export const Filter = ({
     <>
       <Details summary={`${title}: ${chosen ?? none}`} className={cx(!long && 'md:hidden')}>
         <FoldOnChoice chosen={chosen ?? ''} />
-        <div className="pt-1">{choices}</div>
+        {choices}
       </Details>
       {!long && (
         <div className="stack max-md:hidden">
@@ -474,7 +481,7 @@ export const Phone = ({
       'font-bold',
       inline
         ? 'py-3 whitespace-nowrap link'
-        : 'inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-control px-4 py-1.5 font-display hover:underline',
+        : 'press inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-control px-4 py-1.5 font-display hover:underline',
       !inline && (strong ? 'bg-night text-cream' : yellow ? 'bg-yellow text-night' : 'bg-tint text-link'),
       className,
     )}

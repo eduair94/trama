@@ -27,7 +27,8 @@ const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
 const CURRENT = 'bg-blue text-cream hover:bg-blue';
 /** One with enlarged text. */
 const TWO_COLUMNS = 'grid grid-cols-[repeat(auto-fit,minmax(min(7.5rem,100%),1fr))]';
-const IN_MENU = 'flex min-h-11 w-full items-center rounded-control px-3 font-display hover:bg-wash';
+/** Every section in the same letter. One that needs two lines still fits in the height of a finger. */
+const IN_MENU = 'flex min-h-11 w-full items-center rounded-control px-2 font-display text-body leading-[1.2] hover:bg-wash';
 
 /** A drawing beside the help button; where the header folds it is in the menu. */
 const AccountLink = () => (
@@ -47,7 +48,7 @@ const AccountLink = () => (
 const HelpLink = () => (
   <Link
     href="/ayuda"
-    className="my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night hover:underline max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 sm:px-5 lg:order-last lg:mr-5"
+    className="press my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night hover:underline max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 sm:px-5 lg:order-last lg:mr-5"
   >
     Pedir ayuda
   </Link>
@@ -61,14 +62,10 @@ export const Header = () => (
         <nav aria-label="Secciones">
           {/* As low as a finger allows, so that every section is in sight on a phone without moving the menu. */}
           <ul className={`${TWO_COLUMNS} px-2 py-0.5 not-low:block`}>
-            <NavLinks links={NAV} className={`${IN_MENU} text-body`} currentClassName={`${CURRENT} font-bold`} />
+            <NavLinks links={NAV} className={IN_MENU} currentClassName={`${CURRENT} font-bold`} />
           </ul>
           <ul className={`${TWO_COLUMNS} border-t border-hair px-2 py-0.5`}>
-            <NavLinks
-              links={accountsOpen() ? [...MORE, ACCOUNT] : MORE}
-              className={`${IN_MENU} text-small`}
-              currentClassName={`${CURRENT} font-bold`}
-            />
+            <NavLinks links={accountsOpen() ? [...MORE, ACCOUNT] : MORE} className={IN_MENU} currentClassName={`${CURRENT} font-bold`} />
           </ul>
         </nav>
       </Menu>

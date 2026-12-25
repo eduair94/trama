@@ -207,7 +207,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
           </>
         ) : (
           <>
-            <p className="mt-9">{plural(SERVICES.length, 'servicio', 'servicios')}, por tipo y en orden alfabético.</p>
+            <p className="mt-6">{plural(SERVICES.length, 'servicio', 'servicios')}, por tipo y en orden alfabético.</p>
             {kindKeys.map((kind) => (
               <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-9">
                 <p>{KINDS[kind].about}</p>

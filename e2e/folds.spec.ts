@@ -1,0 +1,89 @@
+import { expect, test } from '@playwright/test';
+
+/** Every page where something folds on a phone. The footer folds in all of them. */
+const PAGES = [
+  '/',
+  '/noticias',
+  '/tratamientos',
+  '/ayuda',
+  '/servicios',
+  '/guia',
+  '/ley-de-salud-mental',
+  '/adicciones/videojuegos',
+  '/trastornos/depresion',
+  '/beneficios',
+  '/beneficios/con-tu-psiquiatra',
+  '/consulta',
+  '/familias',
+  '/apps',
+  '/datos',
+  '/psiquiatras/mapa',
+  '/investigacion/trabajos',
+  '/profesionales',
+];
+/** The spaces of `Details`, in px. The same numbers are in app/globals.css, by `.fold`. */
+const STANDARD = { between: 8, above: 12, side: 16, below: 16, line: 44, after: [8, 32] } as const;
+
+/** Runs in the page. What each fold in sight leaves around it and, open, inside. */
+const measure = () => {
+  const box = (node: Element) => node.getBoundingClientRect();
+  const seen = (node: Element) => node.checkVisibility() && box(node).height > 0;
+  const next = (node: Element) => {
+    let found = node.nextElementSibling;
+    while (found && !seen(found)) found = found.nextElementSibling;
+    return found;
+  };
+  const sheet = (node: Element) => parseFloat(getComputedStyle(node).borderBottomWidth) > 0;
+  return [...document.querySelectorAll('details')].filter(seen).map((fold) => {
+    const name = fold.querySelector('summary')!.textContent!.trim().slice(0, 40);
+    fold.open = false;
+    const line = box(fold.querySelector('summary')!).height;
+    // Up to the block that has something under it. Inside a sheet, the space under the sheet is the one that counts.
+    let block: Element = fold;
+    let edge: Element = fold;
+    while (!next(block) && !block.matches('main, footer')) {
+      block = block.parentElement!;
+      if (sheet(block)) edge = block;
+    }
+    const under = next(block);
+    const after = under && !block.matches('main, footer') ? Math.round(box(under).top - box(edge).bottom) : undefined;
+    fold.open = true;
+    const inside = fold.querySelector(':scope > .fold-in')!;
+    const parts = [...inside.children].filter(seen);
+    const [first, last] = [box(parts[0]!), box(parts.at(-1)!)];
+    const measured = {
+      name,
+      shared: fold.matches('.fold'),
+      line,
+      isNextAFold: Boolean(under?.matches('details')),
+      after,
+      above: Math.round(first.top - box(fold.querySelector('summary')!).bottom),
+      below: Math.round(box(inside).bottom - last.bottom),
+      side: Math.round(parseFloat(getComputedStyle(inside).paddingLeft)),
+    };
+    fold.open = false;
+    return measured;
+  });
+};
+
+for (const width of [390, 1280])
+  for (const path of PAGES)
+    test(`what folds leaves the same space everywhere: ${path} at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(path);
+      const folds = await page.evaluate(measure);
+      if (width === 390) expect(folds.length).toBeGreaterThanOrEqual(4);
+      for (const { name, shared, line, isNextAFold, after, above, below, side } of folds) {
+        expect.soft(shared, `${name}: made with Details`).toBe(true);
+        expect.soft(line, `${name}: a target for a finger`).toBeGreaterThanOrEqual(STANDARD.line);
+        expect
+          .soft({ above, below, side }, `${name}: inside`)
+          .toEqual({ above: STANDARD.above, below: STANDARD.below, side: STANDARD.side });
+        if (after === undefined) continue;
+        if (isNextAFold) expect.soft(after, `${name}: to the next one`).toBe(STANDARD.between);
+        else if (width === 390) {
+          expect.soft(after, `${name}: to what comes next`).toBeGreaterThanOrEqual(STANDARD.after[0]);
+          expect.soft(after, `${name}: to what comes next`).toBeLessThanOrEqual(STANDARD.after[1]);
+        }
+      }
+    });
