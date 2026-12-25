@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { NATIONAL_LINE, type Step } from '@/content/help';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
-import { Box, Bullets, Choices, Inside, Outside, Phone, Section, Small } from './ui';
+import { Box, Bullets, Choices, Inside, Mail, Outside, Phone, Section, Small } from './ui';
 
 /* Blocks with their own words that more than one page shows. */
 
@@ -62,10 +62,7 @@ export const StepText = ({ step }: { step: Step }) => (
     <p className="mt-1 max-w-text">{step.detail}</p>
     {step.mail && (
       <p className="mt-1">
-        Correo:{' '}
-        <a href={`mailto:${step.mail}`} className="wrap-anywhere link">
-          {step.mail}
-        </a>
+        Correo: <Mail address={step.mail} />
       </p>
     )}
     <Small className="mt-1">

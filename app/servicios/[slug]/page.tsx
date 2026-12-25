@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HelpBox, Report } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Outside, Phone, Row, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Mail, Outside, Phone, Row, Section, Small, Sources } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { addressOf, findServices, KINDS, PEOPLE, RUN_BY, serviceBySlug, whereOf, type Service, type ServicePhone } from '@/lib/services';
 import { serviceData, trailData } from '@/lib/structured';
@@ -35,9 +35,7 @@ const Contact = ({ service }: { service: Service }) => (
     {service.hours && <p>{service.hours}</p>}
     {service.mail && (
       <p>
-        <a href={`mailto:${service.mail}`} className="wrap-anywhere link">
-          {service.mail}
-        </a>
+        <Mail address={service.mail} />
       </p>
     )}
     {service.site && (
@@ -124,6 +122,11 @@ export default async function ServicePage({ params }: Props) {
                   <p>{[place.address, place.city !== place.department && place.city, place.department].filter(Boolean).join(', ')}</p>
                   {place.hours && <Small>{place.hours}</Small>}
                   {place.phones && <Phones phones={place.phones} />}
+                  {place.mail && (
+                    <Small>
+                      <Mail address={place.mail} />
+                    </Small>
+                  )}
                 </Row>
               ))}
             </ul>

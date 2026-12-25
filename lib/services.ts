@@ -68,6 +68,7 @@ export interface ServicePlace {
   city?: string;
   department: string;
   phones?: ServicePhone[];
+  mail?: string;
   hours?: string;
 }
 export interface ServicePhone {
