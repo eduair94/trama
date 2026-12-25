@@ -29,9 +29,12 @@ export function useSheet(id: string, { onShow, onClosed }: { onShow?: () => void
     event.preventDefault();
     // Safari does not focus a button that is tapped, and the focus comes back to whoever had it.
     button.current!.focus({ preventScroll: true });
+    const [left, top] = [window.scrollX, window.scrollY];
     dialog.current!.showModal();
     setOpen(true);
     onShow?.();
+    // The browser brings into view what takes the focus, and the page would move behind the window.
+    window.scrollTo({ left, top, behavior: 'instant' });
   }
   function close() {
     if (dialog.current!.open) dialog.current!.close();

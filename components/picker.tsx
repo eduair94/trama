@@ -30,7 +30,7 @@ export function Picker({ question, chosen }: { question: Question; chosen: reado
     onShow: () => {
       taken.current = false;
       // On a phone the keyboard would cover the answers before they are read.
-      if (window.matchMedia('(hover: hover)').matches) search.current?.focus();
+      if (window.matchMedia('(hover: hover)').matches) search.current?.focus({ preventScroll: true });
     },
     onClosed: () => {
       setWords('');

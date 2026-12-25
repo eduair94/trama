@@ -196,6 +196,25 @@ test('a browser that does not know popovers opens the questions too', async ({ p
   await expect(sheet).toBeHidden();
 });
 
+test('wherever the question is in the window, its panel is whole and the page does not move', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto('/beneficios');
+  const opener = openerOf(page, 'Dónde');
+  const sheet = sheetOf(page, 'Dónde');
+  for (const place of [90, 250, 380, 440, 520, 700]) {
+    await opener.evaluate((node, y) => window.scrollBy({ top: node.getBoundingClientRect().top - y, behavior: 'instant' }), place);
+    const before = await page.evaluate(() => window.scrollY);
+    await opener.click();
+    await expect(sheet).toBeVisible();
+    const box = (await sheet.boundingBox())!;
+    expect(box.y, `the top, with the question at ${place}`).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height, `the bottom, with the question at ${place}`).toBeLessThanOrEqual(844);
+    expect(await page.evaluate(() => window.scrollY), `the page, with the question at ${place}`).toBe(before);
+    await sheet.getByRole('button', { name: 'Cerrar' }).click();
+    await expect(sheet).toBeHidden();
+  }
+});
+
 for (const colorScheme of ['light', 'dark'] as const)
   for (const width of [1280, 320])
     test(`an open question meets the accessibility rules, ${colorScheme} at ${width}`, async ({ page }) => {
