@@ -177,7 +177,7 @@ test.describe('nothing scrolls sideways or is cut on a phone', () => {
       for (const { text, ...size } of PHONES) {
         await page.setViewportSize(size);
         await page.evaluate((value) => (document.documentElement.style.fontSize = value), text ?? '');
-        expect.soft(await page.evaluate(sideways), `${size.width}x${size.height}${text ? `, text at ${text}` : ''}`).toEqual([]);
+        expect.soft(await page.evaluate(sideways, 'body'), `${size.width}x${size.height}${text ? `, text at ${text}` : ''}`).toEqual([]);
       }
     });
 });

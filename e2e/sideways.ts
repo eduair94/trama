@@ -1,15 +1,15 @@
 /**
  * Runs in the page. Everything that a narrow screen would cut or make the reader move sideways: the page itself, what
- * leaves the screen, a box that scrolls or hides part of itself, and content wider than its box.
+ * leaves the screen, a box that scrolls or hides part of itself, and content wider than its box. `inside` looks at one part.
  */
-export const sideways = () => {
+export const sideways = (inside: string) => {
   const width = document.documentElement.clientWidth;
   const found: string[] = [];
   const note = (what: string, node: Element, by: number) =>
     found.push(`${what} ${Math.round(by)}px: <${node.tagName.toLowerCase()}> ${(node.textContent || node.outerHTML).trim().slice(0, 60)}`);
   const page = document.documentElement.scrollWidth - width;
   if (page > 0) note('page', document.documentElement, page);
-  for (const node of document.querySelectorAll<HTMLElement>('body *')) {
+  for (const node of document.querySelectorAll<HTMLElement>(`${inside} *`)) {
     if (node.parentElement?.closest('svg') || !node.checkVisibility({ visibilityProperty: true })) continue;
     const { left, right } = node.getBoundingClientRect();
     if (right === left) continue;
