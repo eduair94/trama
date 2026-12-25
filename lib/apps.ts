@@ -20,13 +20,19 @@ export const NEEDS = {
 export type Need = keyof typeof NEEDS;
 export const needKeys = Object.keys(NEEDS) as Need[];
 
-/** What the published studies of that very app allow to say. A study of a similar app does not count. */
+/**
+ * What the published studies of that very app allow to say. A study of a similar app does not count. `improved` asks for a
+ * trial with a comparison group, in people like those the app is listed for: one done in people with another problem, or
+ * without the diagnosis, leaves it in `unclear` even when they improved.
+ */
 export const EVIDENCE = {
   improved: 'Un ensayo encontró mejoras',
   unclear: 'Estudiada, sin pruebas claras de que funcione',
   none: 'No encontramos estudios de esta app',
 } as const;
 export type Evidence = keyof typeof EVIDENCE;
+
+export const evidenceKeys = Object.keys(EVIDENCE) as Evidence[];
 
 /** `updated`: the day of the last version, by the page of that store. */
 interface StoreEntry {
@@ -78,3 +84,6 @@ export const addressOf = (filters: Filters) => withFilters('/apps', filters);
 
 export const findApps = ({ para, idioma }: Filters, from = APPS) =>
   from.filter((app) => fits(para, app.needs) && (!idioma || app.spanish)).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+export const withEvidence = (level: Evidence, from = APPS) =>
+  from.filter((app) => app.evidence.level === level).sort((a, b) => a.name.localeCompare(b.name, 'es'));
