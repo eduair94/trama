@@ -3,27 +3,22 @@ import { MAP_SIZE } from '@/content/departments';
 import { LEVELS, type Coverage, type Level } from '@/lib/coverage';
 import { addressOf } from '@/lib/directory';
 import { decimal, plural } from '@/lib/text';
-import { cx } from './ui';
+import { cx } from './cx';
+import { FILLS, HATCH, OUTSIDE, shapeOf, WORDS } from './map-parts';
+import { MapWindow } from './map-window';
 
-/** Fill of the shape and colour of the words on it, which has to be read in light and dark. */
-const FILLS: Record<Level, string> = { 0: '', 1: 'fill-scale-1', 2: 'fill-scale-2', 3: 'fill-scale-3' };
-const WORDS: Record<Level, string> = { 0: 'fill-ink', 1: 'fill-ink', 2: 'fill-paper', 3: 'fill-paper' };
-const HATCH = 'url(#sin-datos)';
-
-/** The capital is too small for its figure: it goes in the water, tied with a line. */
-const OUTSIDE: Record<string, [x: number, y: number]> = { Montevideo: [128, 455] };
-/** Room under the coast for that figure. */
-const HEIGHT = MAP_SIZE.height + 40;
+/** With room under the coast for the figure of the capital. */
+const SIZE = { width: MAP_SIZE.width, height: MAP_SIZE.height + 40 };
 
 function Shape({ department }: { department: Coverage }) {
-  const { name, people, level, path, at } = department;
+  const { name, people, level, at } = department;
   const [x, y] = OUTSIDE[name] ?? at;
   const away = name in OUTSIDE;
   const words = cx('', away ? 'fill-ink' : WORDS[level]);
   return (
     <>
-      <path
-        d={path}
+      <use
+        href={`#${shapeOf(name)}`}
         fill={level ? undefined : HATCH}
         className={cx(
           'stroke-2 group-hover:stroke-link group-focus-visible:stroke-link',
@@ -33,7 +28,7 @@ function Shape({ department }: { department: Coverage }) {
       />
       {away && <path d={`M${at[0]} ${at[1]}L${x + 22} ${y - 14}`} className="stroke-ink" />}
       <text x={x} y={y} textAnchor="middle" className={words}>
-        {/* On a phone there is room for the figure only; the names are in the table. */}
+        {/* On a phone there is room for the figure only; the names are in the full window and in the table. */}
         <tspan x={x} fontSize={away ? 12 : 9.5} className={away ? undefined : 'hidden md:inline'}>
           {name}
         </tspan>{' '}
@@ -47,14 +42,42 @@ function Shape({ department }: { department: Coverage }) {
   );
 }
 
-/** The departments by how many psychiatrists we know attend there. Each one with somebody opens its list. */
+const Legend = () => (
+  <div className="text-small">
+    <p className="font-bold">Psiquiatras que sabemos que atienden, cada 100.000 habitantes</p>
+    <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+      {['No encontramos a nadie', ...LEVELS].map((label, level) => (
+        <li key={label} className="flex items-center gap-2">
+          <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
+            <path d="M1 1h18v18H1z" fill={level ? undefined : HATCH} className={cx('stroke-muted', FILLS[level as Level])} />
+          </svg>
+          {label}
+        </li>
+      ))}
+    </ul>
+    <p className="mt-2">El número de cada departamento es la cantidad de personas.</p>
+  </div>
+);
+
+/**
+ * The departments by how many psychiatrists we know attend there. Each one with somebody opens its list. The same map
+ * opens in the full window, to come closer to it: `MapWindow`.
+ */
 export const DepartmentMap = ({ departments }: { departments: Coverage[] }) => (
   <figure>
-    <svg viewBox={`0 0 ${MAP_SIZE.width} ${HEIGHT}`} role="group" aria-label="Mapa por departamento" className="w-full max-w-text">
+    <MapWindow
+      size={SIZE}
+      legend={<Legend />}
+      places={departments.map(({ name, people, rate, level, publishers, at }) => ({ name, people, rate, level, publishers, at }))}
+    />
+    <svg viewBox={`0 0 ${SIZE.width} ${SIZE.height}`} role="group" aria-label="Mapa por departamento" className="w-full max-w-text">
       <defs>
         <pattern id="sin-datos" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <path d="M0 0v6" className="stroke-hair stroke-2" />
         </pattern>
+        {departments.map(({ name, path }) => (
+          <path key={name} id={shapeOf(name)} d={path} vectorEffect="non-scaling-stroke" />
+        ))}
       </defs>
       {departments.map((department) =>
         department.people ? (
@@ -76,19 +99,8 @@ export const DepartmentMap = ({ departments }: { departments: Coverage[] }) => (
         ),
       )}
     </svg>
-    <figcaption className="mt-4 text-small">
-      <p className="font-bold">Psiquiatras que sabemos que atienden, cada 100.000 habitantes</p>
-      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-        {['No encontramos a nadie', ...LEVELS].map((label, level) => (
-          <li key={label} className="flex items-center gap-2">
-            <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
-              <path d="M1 1h18v18H1z" fill={level ? undefined : HATCH} className={cx('stroke-muted', FILLS[level as Level])} />
-            </svg>
-            {label}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2">El número de cada departamento es la cantidad de personas.</p>
+    <figcaption className="mt-4">
+      <Legend />
     </figcaption>
   </figure>
 );
