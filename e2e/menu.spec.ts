@@ -356,7 +356,7 @@ test.describe('the sections of a wide header', () => {
   test('open under the pointer and with the keyboard, lead to a page, and close on the way', async ({ page }) => {
     await visit(page, '/noticias');
     await expect(section(page, 'Actualidad')).toHaveAttribute('aria-current', 'true');
-    await pointAt(page, 'Buscar atención');
+    await pointAt(page, 'Atención y apoyo');
     await expect(inPanel(page, /^Psiquiatras/)).toBeVisible();
     await pointAt(page, 'Derechos y beneficios');
     await expect(inPanel(page, /^Beneficios/)).toBeVisible();
@@ -388,7 +388,7 @@ test.describe('the sections of a wide header', () => {
         await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
         await page.setViewportSize({ width, height: 800 });
         await visit(page, '/servicios');
-        for (const name of ['Buscar atención', 'Derechos y beneficios', 'Actualidad']) {
+        for (const name of ['Atención y apoyo', 'Derechos y beneficios', 'Actualidad']) {
           await section(page, name).click();
           await expect(page.locator('.sections-panel a').first()).toBeVisible();
           await expect(page.locator('.sections-panel')).toBeInViewport({ ratio: 1 });
@@ -408,7 +408,7 @@ test.describe('the sections of a wide header', () => {
   test('never touch each other', async ({ page }) => {
     await visit(page, '/servicios');
     const boxes = await Promise.all(
-      ['Buscar atención', 'Derechos y beneficios', 'Actualidad'].map(async (name) => (await section(page, name).boundingBox())!),
+      ['Atención y apoyo', 'Derechos y beneficios', 'Actualidad'].map(async (name) => (await section(page, name).boundingBox())!),
     );
     boxes.slice(1).forEach((box, at) => expect(box.x - boxes[at]!.x - boxes[at]!.width).toBeGreaterThanOrEqual(4));
   });

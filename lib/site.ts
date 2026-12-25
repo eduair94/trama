@@ -28,7 +28,7 @@ export const FAMILY = {
 /** The pages of the site by what the reader comes for: the header, the menu and the footer list them from here. */
 export const SECTIONS = [
   {
-    title: 'Buscar atención',
+    title: 'Atención y apoyo',
     links: [
       { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
       { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },
