@@ -8,7 +8,7 @@ import { NotOnHelp } from '@/components/not-on-help';
 import { Measurement } from '@/components/measurement';
 import { Wave } from '@/components/wave';
 import { MeasurementQuestion } from '@/components/measurement-question';
-import { ANSWER_COOKIE, companies, hasAgreed, measurementTools, refusesSharing } from '@/lib/measurement';
+import { ANSWER_COOKIE, companies, hasAgreed, hasAnswered, measurementTools, refusesSharing } from '@/lib/measurement';
 import { PAGES } from '@/lib/pages';
 import { SITE } from '@/lib/site';
 import './globals.css';
@@ -48,7 +48,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const tools = measurementTools();
   const answer = (await cookies()).get(ANSWER_COOKIE)?.value;
   const asked = await headers();
-  const ask = companies(tools) && !answer && !refusesSharing(asked);
+  const ask = companies(tools) && !hasAnswered(answer) && !refusesSharing(asked);
   return (
     // The mark is for Next: a new page starts at its top at once, and only an #anchor inside a page moves smoothly.
     <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${atkinson.variable}`}>

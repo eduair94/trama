@@ -153,8 +153,8 @@ export default function Method() {
       </p>
       <h2>Fuentes que leemos</h2>
       <p>
-        De los medios tomamos los hechos, los contamos con palabras propias y enlazamos la nota original. Los diarios por suscripción sólo
-        se enlazan. De Instagram leemos cuentas de instituciones, nunca de personas.
+        De los medios tomamos los hechos, los contamos con palabras propias y enlazamos la nota original. Los diarios por suscripción y el
+        Observatorio del Sistema de Salud sólo se enlazan. De Instagram leemos cuentas de instituciones, nunca de personas.
       </p>
       <p>
         Del Parlamento buscamos lo que se decidió sobre salud mental en las sesiones de las dos cámaras. Las leemos en el subtitulado

@@ -175,6 +175,22 @@ export function parseAsse(html: string, seen = new Date().toISOString()): Found[
   return [...found.values()];
 }
 
+/** The Observatorio has no feed: each card of its search gives a section, a title and "Por OSS • 24 de diciembre de 2026". */
+export function parseObservatorio(html: string, base: string): Found[] {
+  const $ = cheerio.load(html);
+  return $('article a[href^="/articulo/"]')
+    .toArray()
+    .flatMap((node) => {
+      const [title = '', byline = ''] = $(node)
+        .find('p')
+        .toArray()
+        .slice(-2)
+        .map((line) => $(line).text().replace(/\s+/g, ' ').trim());
+      const published = spanishDate(byline);
+      return title && published ? [{ url: cleanUrl($(node).attr('href')!, base), title, excerpt: '', published }] : [];
+    });
+}
+
 export function parsePubmed(xml: string): Found[] {
   const $ = cheerio.load(xml, { xml: true });
   return $('PubmedArticle')
@@ -279,6 +295,8 @@ export async function readSource(source: SourceConfig, lastRead?: string): Promi
       return readNorms(source);
     case 'answers':
       return readAnswers(source, lastRead);
+    case 'observatorio':
+      return parseObservatorio(await fetchText(source.url), source.url);
     case 'push':
       return [];
   }
