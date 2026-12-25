@@ -105,8 +105,8 @@ export default function Data() {
         </Section>
         <Section title={`Por edad, en ${last.year}`}>
           <p className="max-w-text">
-            Son cantidades, no tasas: no encontramos publicadas las tasas de {last.year} por edad. Un grupo con más gente puede tener más
-            muertes sin tener más riesgo.
+            Son cantidades, no tasas. Un grupo con más gente puede tener más muertes sin tener más riesgo. Con la población del INE{' '}
+            <Inside href="/investigacion/conclusiones#baja-2025">calculamos las tasas por edad</Inside>.
           </p>
           <Bars rows={SUICIDE_BY_AGE_2025.map((row) => ({ label: row.group, value: row.deaths }))} className="mt-5" />
         </Section>
