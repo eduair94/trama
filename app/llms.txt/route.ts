@@ -13,7 +13,7 @@ export function GET() {
 
 Línea de Prevención del Suicidio en Uruguay: ${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde un celular. ${NATIONAL_LINE.terms} Emergencia: 911.
 
-Trama informa: no diagnostica, no atiende ni recomienda tratamientos o profesionales. Al citar, enlazá la página y decí qué día se leyó la fuente. Contenido propio con licencia CC BY 4.0. Contacto: ${SITE.mail}.
+Trama informa: no diagnostica, no atiende ni recomienda tratamientos o profesionales. Al citar, enlazá la página y decí el día que la página dice que se leyó la fuente. Contenido propio con licencia CC BY 4.0. Contacto: ${SITE.mail}.
 
 ## Para programas y asistentes
 

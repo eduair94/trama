@@ -2,6 +2,7 @@ import { load } from 'cheerio';
 import type { AnyNode } from 'domhandler';
 import type { Source } from '@/lib/processes';
 import { all, now, run, transaction } from '@/lib/db';
+import { today } from '@/lib/dates';
 import { SITE } from '@/lib/site';
 import { fetchText, mapLimit } from './http';
 
@@ -108,8 +109,10 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
   };
 }
 
-/** The pages worth reading: not the people, nor the lists that only narrow another one. */
-const isRead = (path: string) => !path.includes('?') && !/^\/(?:psiquiatras\/(?!mapa$)|buscar|cuenta)/.test(path);
+/** The pages worth reading: not the people, the lists that only narrow another one, nor the issues, which repeat the stories. */
+const isRead = (path: string) => !path.includes('?') && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|cuenta)/.test(path);
+/** What is due changes with the day, without anybody touching the page. */
+const DAILY = /^\/(?:$|seguimiento)/;
 
 const AT_ONCE = 3;
 type Get = (path: string) => Promise<string>;
@@ -126,7 +129,8 @@ export async function index(get: Get = ask) {
     .toArray()
     .map((entry) => {
       const { pathname, search } = new URL(map(entry).find('loc').text());
-      return { path: pathname + search, version: `${commit} ${map(entry).find('lastmod').text()}`.trim() };
+      const version = [commit, map(entry).find('lastmod').text(), DAILY.test(pathname) && today()].filter(Boolean).join(' ');
+      return { path: pathname + search, version };
     })
     .filter(({ path }) => isRead(path));
   // A sitemap without pages is a fault of the site, and no reason to forget what it says.
@@ -155,13 +159,13 @@ export async function index(get: Get = ask) {
     `índice: ${pages.length} páginas, ${changed.length - failed.length} leídas (${pieces} pasajes), ${gone.length} que ya no están`,
     ...failed.slice(0, 5),
   ];
-  // One page can fail while a story is being withdrawn; many is the site, or this reader.
   // Said by many pages, it would answer with any of them.
   run(
     `DELETE FROM passages_fts WHERE rowid IN (SELECT id FROM passages WHERE text IN
         (SELECT text FROM passages GROUP BY text HAVING count(DISTINCT path) > ?))`,
     TOO_MANY,
   );
+  // One page can fail while a story is being withdrawn; many is the site, or this reader.
   if (failed.length > Math.max(3, changed.length / 10)) throw new Error(lines.join('\n'));
   return lines;
 }

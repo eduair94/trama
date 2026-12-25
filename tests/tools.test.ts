@@ -8,7 +8,7 @@ const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 vi.stubEnv('SITE_URL', 'https://trama.invalid');
 const { db, run } = await import('@/lib/db');
-const { TOOLS, toolNamed, INSTRUCTIONS } = await import('@/lib/tools');
+const { TOOLS, toolNamed, INSTRUCTIONS, answerOf } = await import('@/lib/tools');
 const { keep } = await import('@/pipeline/passages');
 const { PSYCHIATRISTS } = await import('@/lib/psychiatrists');
 const api = await import('@/app/api/v1/[tool]/route');
@@ -25,6 +25,14 @@ beforeAll(() => {
     "INSERT INTO stories (slug, title, summary, plain, topic, status, happened_on, created_at, updated_at) VALUES ('nota', 'El plan empieza', 'Resumen.', '[\"Texto.\"]', 'normas', 'published', '2026-01-01', '', '2026-01-02')",
   );
   keep('/noticias/retirada', 'x', { title: 'Retirada', pieces: [{ heading: '', anchor: '', text: 'Algo que se retiró.', sources: [] }] });
+  run(
+    "INSERT INTO stories (slug, title, summary, plain, topic, status, happened_on, created_at, updated_at) VALUES ('vieja', 'Una nota', 'Resumen.', '[\"Ya corregido.\"]', 'normas', 'published', '2025-01-01', '', '2999-01-01')",
+  );
+  keep('/noticias/vieja', 'x', {
+    title: 'Una nota',
+    pieces: [{ heading: '', anchor: '', text: 'Pensamientos de muerte, equivocados.', sources: [] }],
+  });
+  keep('/datos', 'x', { title: 'Datos', pieces: [{ heading: '', anchor: '', text: 'Muertes por suicidio.', sources: [] }] });
   keep('/guia', 'x', {
     title: 'Derechos y trámites',
     pieces: [
@@ -42,7 +50,7 @@ beforeAll(() => {
 type Any = any;
 const ask = (name: string, input: object = {}): Any => {
   const tool = toolNamed(name)!;
-  return tool.run(tool.input.parse(input));
+  return answerOf(tool, tool.input.parse(input));
 };
 
 describe('every tool', () => {
@@ -84,7 +92,21 @@ describe('what they answer', () => {
   test('whoever may be in danger gets the line first', () => {
     expect(ask('search', { query: 'me quiero morir' }).help_first.lines[0].numbers).toContain('0800 0767');
     expect(ask('search', { query: 'pensión por invalidez' }).help_first).toBeUndefined();
+    // Wherever the site shows it: in a list, when nothing was found, and next to anything about suicide.
+    expect(ask('find_services', { query: 'me quiero morir' }).help_first).toBeDefined();
+    expect(ask('find_benefits', { query: 'xyzxyz' }).help_first).toBeDefined();
+    expect(ask('fetch', { id: '/datos' }).help_first).toBeDefined();
+    expect(ask('fetch', { id: '/guia' }).help_first).toBeUndefined();
     expect(INSTRUCTIONS).toContain('0800 0767');
+  });
+  test('and no news nor figures among what was found', () => {
+    const ids = ask('search', { query: 'pensamientos de muerte', limit: 20 }).results.map(({ id }: Any) => id);
+    expect(ids).not.toContain('/noticias/vieja');
+    expect(ids.length).toBeGreaterThan(0);
+  });
+  test('a story corrected after it was read is told as it is now', () => {
+    expect(ask('fetch', { id: '/noticias/vieja' }).text).toContain('Ya corregido.');
+    expect(ask('search', { query: 'pensamientos equivocados' }).results.map(({ id }: Any) => id)).not.toContain('/noticias/vieja');
   });
   test('a story withdrawn after it was read is not quoted, and one not read yet is', () => {
     expect(ask('search', { query: 'algo que se retiró' }).results.map(({ id }: Any) => id)).not.toContain('/noticias/retirada');
@@ -97,7 +119,8 @@ describe('what they answer', () => {
     expect(first.text).toContain('## Internación involuntaria');
     expect(ask('fetch', { id: '/guia', part: 2 }).text.length).toBeGreaterThan(100);
     expect(() => ask('fetch', { id: '/guia', part: 9 })).toThrow('2 part');
-    for (const id of ['https://otra.invalid/guia', '/no-existe', '//otra.invalid']) expect(() => ask('fetch', { id }), id).toThrow();
+    for (const id of ['https://otra.invalid/guia', '/no-existe', '//otra.invalid', '/servicios?tipo=drogas'])
+      expect(() => ask('fetch', { id }), id).toThrow();
   });
   test('people come with what is published of their work, and nothing else', () => {
     // Nobody publishes one there: that is the answer, and not that the question is wrong.
@@ -147,6 +170,8 @@ describe('the API', () => {
       ['/api/v1/services?tipo=drogas', 400, 'tipo'],
       ['/api/v1/services?page=0', 400, 'page'],
       ['/api/v1/fetch?id=/no-existe', 400, 'no page'],
+      ['/api/v1/services?constructor=1', 400, 'constructor'],
+      ['/api/v1/services?__proto__=1', 400, '__proto__'],
     ] as const) {
       const response = await http(path);
       expect(response.status, path).toBe(status);
@@ -191,6 +216,14 @@ describe('the MCP server', () => {
     expect(JSON.parse(found.result.content[0].text).results[0].id).toBe('/trastornos/depresion');
     const wrong = (await (await rpc('tools/call', { name: 'fetch', arguments: { id: '/no-existe' } })).json()) as Any;
     expect(wrong.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('no page') }] });
+  });
+  test('refuses a filter that a tool does not have, and many messages in one', async () => {
+    const wrong = (await (await rpc('tools/call', { name: 'find_services', arguments: { tipo: 'drogas' } })).json()) as Any;
+    expect(JSON.stringify(wrong)).toMatch(/tipo/);
+    expect(wrong.result?.isError ?? Boolean(wrong.error)).toBe(true);
+    const one = { jsonrpc: '2.0', id: 1, method: 'tools/list' };
+    const many = await mcp.POST(new Request('https://trama.invalid/mcp', { method: 'POST', body: JSON.stringify([one, one]) }));
+    expect(many.status).toBe(400);
   });
   test('whoever opens it in a browser is taken to how to use it', () => {
     const open = mcp.GET(new Request('https://trama.invalid/mcp', { headers: { Accept: 'text/html,*/*' } }));

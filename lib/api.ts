@@ -1,7 +1,7 @@
 import * as z from 'zod';
-import { tooMany } from './requests';
+import { bytesOf, tooMany } from './requests';
 import { absolute, SITE } from './site';
-import { HELP_FIRST, inputProblems, ToolError, TOOLS, type Tool } from './tools';
+import { answerOf, HELP_FIRST, inputProblems, ToolError, TOOLS, type Tool } from './tools';
 
 /* The public API: the tools of `lib/tools.ts` over plain HTTP. No key, nothing stored, and what was asked is written nowhere. */
 
@@ -9,7 +9,7 @@ import { HELP_FIRST, inputProblems, ToolError, TOOLS, type Tool } from './tools'
 export const OPEN = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id',
+  'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Mcp-Method, Mcp-Name, Last-Event-ID',
 };
 export const preflight = () => new Response(null, { status: 204, headers: { ...OPEN, 'Access-Control-Max-Age': '86400' } });
 
@@ -29,7 +29,7 @@ const kindOf = (schema: z.ZodType): string => {
 /** The words of an address are all text; the tool says which of them is a number or a yes. */
 export function fromAddress({ input }: Tool, query: URLSearchParams) {
   const read = (name: string, value: string) => {
-    const schema = input.shape[name] as z.ZodType | undefined;
+    const schema = Object.hasOwn(input.shape, name) ? (input.shape[name] as z.ZodType) : undefined;
     const kind = schema && kindOf(schema);
     if (kind === 'integer' && value.trim()) return Number(value);
     return kind === 'boolean' ? ({ true: true, '1': true, false: false, '0': false }[value] ?? value) : value;
@@ -39,8 +39,9 @@ export function fromAddress({ input }: Tool, query: URLSearchParams) {
 
 const MAX_BODY = 20_000;
 export async function bodyOf(request: Request, max = MAX_BODY): Promise<unknown> {
-  const text = await request.text();
-  if (text.length > max) throw new ToolError('The body is too long.');
+  const bytes = await bytesOf(request, max);
+  if (!bytes) throw new ToolError(`The body is too long: at most ${max} bytes.`);
+  const text = bytes.toString('utf8');
   try {
     return text ? JSON.parse(text) : {};
   } catch {
@@ -59,7 +60,7 @@ export async function call(tool: Tool | undefined, request: Request) {
     const given = request.method === 'POST' ? await bodyOf(request) : fromAddress(tool, new URL(request.url).searchParams);
     const input = tool.input.strict().safeParse(given);
     if (!input.success) return refuse(400, inputProblems(input.error));
-    return answer(tool.run(input.data));
+    return answer(answerOf(tool, input.data));
   } catch (error) {
     if (error instanceof ToolError) return refuse(400, error.message);
     throw error;

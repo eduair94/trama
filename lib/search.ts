@@ -212,7 +212,7 @@ function whoHelps(): Part[] {
 }
 
 /** What somebody in danger does not get: figures, news, commitments, or a person by name. */
-const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
+export const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
 
 export function searchSite(q: string): Answer {
   const { groups, total, nearly } = searchWords(q);

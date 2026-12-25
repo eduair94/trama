@@ -21,13 +21,14 @@ import { ATTEMPTS, SUICIDE_BY_DEPARTMENT, SUICIDE_DEATHS, VITAL_STATISTICS } fro
 import { EVIDENCE, findApps, NEEDS, needKeys, storesOf } from './apps';
 import { AREAS, areaKeys, benefitBySlug, findBenefits, whereOf as whereGiven } from './benefits';
 import { BY_DEPARTMENT, COUNTRY_RATE } from './coverage';
+import { isAboutSuicide } from './careful';
 import { today } from './dates';
 import { PAGES, type PagePath } from './pages';
-import { findPassages, readPage } from './passages';
+import { findPassages, isIndexed, readPage } from './passages';
 import { processStatus, statusOf, STATUSES, type Source } from './processes';
 import { CARES, caresOf, findPsychiatrists, hasWork, KINDS, PSYCHIATRISTS, titlesOf, type Care, type Kind } from './psychiatrists';
 import { findWorks, RESEARCH } from './research';
-import { searchSite } from './search';
+import { NOT_NOW, searchSite } from './search';
 import {
   departmentsOf,
   findServices,
@@ -45,7 +46,7 @@ import { absolute, SITE, topicKeys, TOPICS, TREATMENTS, treatmentKeys } from './
 import { sourceName } from './sources';
 import { findStories, storySources, storyBySlug, sourcesOf } from './stories';
 import { clip, plain } from './text';
-import { helpGoesFirst } from './words';
+import { helpGoesFirst, inDanger } from './words';
 
 /*
  * What a program can ask the site: the public API (`/api/v1`), the MCP server (`/mcp`) and the assistant use these same
@@ -126,7 +127,9 @@ export function searchAll(query: string, size: number): Hit[] {
       hit: { id: href, title: heading ? `${title}: ${heading}` : title, text: clip(said.replaceAll('\n', ' '), 500) },
     });
   });
+  const danger = inDanger(query);
   return [...votes.values()]
+    .filter(({ hit }) => !(danger && NOT_NOW.test(hit.id)))
     .sort((a, b) => b.worth - a.worth)
     .slice(0, size)
     .map(({ hit }) => ({ ...hit, url: absolute(hit.id) }));
@@ -183,6 +186,11 @@ const FETCH_SIZE = 12_000;
 function pathOf(id: string) {
   const url = URL.parse(id.trim(), SITE.url);
   if (!url || url.origin !== new URL(SITE.url).origin) throw new ToolError(`That is not a page of ${SITE.url}. Use an id from search.`);
+  // Read without its filter, a list would pass for the answer.
+  if (url.search)
+    throw new ToolError(
+      `${url.pathname}${url.search} is a filtered list, not a page: ask for the same with find_psychiatrists, find_services, find_benefits, find_research or latest_news.`,
+    );
   return url.pathname.length > 1 ? url.pathname.replace(/\/$/, '') : '/';
 }
 /** The whole text of a page, by its titles. */
@@ -191,7 +199,9 @@ export function pageText(path: string) {
   const listed = person && PSYCHIATRISTS.find(({ slug }) => slug === person);
   if (listed) return { title: listed.name, text: JSON.stringify(personCard(listed), null, 1), sources: [], readAt: undefined };
   const found = readPage(path);
-  if (found) {
+  // The pages are read every half an hour: a story can be newer than that, or corrected since.
+  const story = storyBySlug(/^\/noticias\/([^/]+)$/.exec(path)?.[1] ?? '');
+  if (found && !(story && story.updated_at > found.readAt)) {
     let heading = '';
     const parts = found.passages.map((passage) => {
       const head = passage.heading && passage.heading !== heading ? `## ${passage.heading}\n` : '';
@@ -201,8 +211,7 @@ export function pageText(path: string) {
     const sources = new Map(found.passages.flatMap((passage) => passage.sources).map((source) => [source.url, source]));
     return { title: found.title, text: parts.join('\n\n'), sources: [...sources.values()].slice(0, 40), readAt: found.readAt };
   }
-  // The pages are read every half an hour: a story can be newer than that.
-  const story = storyBySlug(/^\/noticias\/([^/]+)$/.exec(path)?.[1] ?? '');
+  if (!story && !isIndexed()) throw new ToolError('The pages are being read for the first time. Try again in half an hour.');
   if (!story) throw new ToolError(`There is no page at ${path}. Use search to find its address.`);
   return {
     title: story.title,
@@ -223,17 +232,14 @@ export const TOOLS: Tool[] = [
     title: 'Buscar en todo el sitio',
     description: `Searches everything ${SITE.name} publishes about mental health in Uruguay: how to get help, services, benefits and paperwork, rights, the mental health law, disorders and addictions, psychiatrists, apps, research, official commitments and news. Returns pages with the passage that answers, best first. Start here; then use fetch to read a page whole. Write the query in Spanish, with the few words that matter ("internación involuntaria", "pensión por invalidez requisitos").`,
     input: z.object({ query: text('What to look for, in Spanish.'), limit: limit(20, 8) }),
-    run: ({ query, limit: size }) => {
-      const results = searchAll(query, size);
-      return { ...(helpGoesFirst(query, !results.length) && { help_first: HELP_FIRST }), results };
-    },
+    run: ({ query, limit: size }) => ({ results: searchAll(query, size) }),
   }),
   tool({
     name: 'fetch',
     path: 'fetch',
     title: 'Leer una página entera',
     description:
-      'Reads one page of the site: its whole text by sections, the official sources it links and when it was read. Takes the id or url that any other tool returned. Long pages come in parts.',
+      'Reads one page of the site: its whole text by sections, and the official sources it links. The text says when those were read; indexed_at is only when this copy was made. Takes the id or url that any other tool returned. Long pages come in parts.',
     input: z.object({
       id: text('Address of the page, as returned in id or url: "/beneficios/pension-por-invalidez".'),
       part: z.number().int().min(1).max(50).default(1).describe('Part of a long page, from 1.'),
@@ -248,7 +254,7 @@ export const TOOLS: Tool[] = [
         title,
         url: absolute(path),
         text: whole.slice((part - 1) * FETCH_SIZE, part * FETCH_SIZE),
-        metadata: { part, parts, sources, ...(readAt && { read_at: readAt }), license: 'CC BY 4.0' },
+        metadata: { part, parts, sources, ...(readAt && { indexed_at: readAt }), license: 'CC BY 4.0' },
       };
     },
   }),
@@ -516,7 +522,6 @@ export const TOOLS: Tool[] = [
       since: z.number().int().min(1990).max(2100).optional().describe('First year to return.'),
     }),
     run: ({ since = 0 }) => ({
-      help_first: HELP_FIRST,
       how_to_write_about_it: RULES_FOR_FIGURES,
       deaths_by_year: SUICIDE_DEATHS.filter(({ year }) => year >= since).map(({ year, deaths, rate, men, women, menRate, womenRate }) => ({
         year,
@@ -572,6 +577,18 @@ export const TOOLS: Tool[] = [
 ];
 export const toolNamed = (name: string) => TOOLS.find((one) => one.name === name);
 export const toolAt = (path: string) => TOOLS.find((one) => one.path === path);
+
+/**
+ * What a tool answers, with who to call before it whenever the site would show it: to words that tell of somebody in
+ * trouble, when nothing was found for them, and to anything about suicide.
+ */
+export function answerOf({ run, name }: Tool, input: Record<string, unknown>): object {
+  const result = run(input) as { results?: unknown[] };
+  if (name === 'help_lines') return result;
+  const words = typeof input.query === 'string' ? input.query : undefined;
+  const first = helpGoesFirst(words, result.results?.length === 0) || isAboutSuicide(JSON.stringify(result));
+  return first ? { help_first: HELP_FIRST, ...result } : result;
+}
 
 /** What is wrong with what was asked, in one line. */
 export const inputProblems = (error: z.ZodError) =>

@@ -53,6 +53,13 @@ const shareOf = ({ title, heading, text }: Row, words: string[]) => {
   return words.filter((word) => [word.length > 3 ? root(word) : word, ...alsoCalled(word)].some(has)).length / words.length;
 };
 
+/** A story whose text changed after its page was read. */
+const isOld = (path: string) =>
+  path.startsWith('/noticias/') &&
+  Boolean(
+    get('SELECT 1 FROM stories JOIN pages_read ON path = ? WHERE slug = ? AND updated_at > read_at', path, path.slice('/noticias/'.length)),
+  );
+
 const CANDIDATES = 150;
 /** The pieces that answer best, at most `each` of one page. */
 export function findPassages(q: string, limit = 8, each = 2): Passage[] {
@@ -71,8 +78,8 @@ export function findPassages(q: string, limit = 8, each = 2): Passage[] {
     .sort((a, b) => a.rank - b.rank)
     .filter(({ path }) => {
       const before = taken.get(path) ?? 0;
-      // A story withdrawn since the pages were read is not quoted.
-      if (before >= each || (!before && isMissing(path))) return false;
+      // A story withdrawn or corrected since the pages were read is not quoted.
+      if (before >= each || (!before && (isMissing(path) || isOld(path)))) return false;
       taken.set(path, before + 1);
       return true;
     })
@@ -82,6 +89,9 @@ export function findPassages(q: string, limit = 8, each = 2): Passage[] {
 
 /** The addresses that were read, for whoever wants them all. */
 export const pagesRead = () => all<{ path: string }>('SELECT path FROM pages_read ORDER BY path').map(({ path }) => path);
+
+/** Whether the pages were ever read: not in a new database, until the job runs. */
+export const isIndexed = () => Boolean(get('SELECT 1 FROM pages_read LIMIT 1'));
 
 /** Everything one page says, in its order. */
 export function readPage(path: string): { title: string; readAt: string; passages: Passage[] } | undefined {

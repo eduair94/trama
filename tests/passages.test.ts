@@ -79,7 +79,7 @@ describe('the job that reads them', () => {
   const get = async (path: string) => {
     if (path === '/api/health') return JSON.stringify({ commit });
     if (path === '/sitemap.xml')
-      return `<urlset>${[...Object.keys(pages), '/psiquiatras/ana-perez', '/servicios?tipo=drogas']
+      return `<urlset>${[...Object.keys(pages), '/psiquiatras/ana-perez', '/servicios?tipo=drogas', '/boletin/2026-12-18']
         .map((one) => `<url><loc>https://trama.invalid${one.replaceAll('&', '&amp;')}</loc></url>`)
         .join('')}</urlset>`;
     asked.push(path);

@@ -15,6 +15,8 @@ export async function POST(request: Request) {
     if (error instanceof ToolError) return refuse(400, -32700, error.message);
     throw error;
   }
+  // The protocol no longer has them, and a hundred calls would count as one.
+  if (Array.isArray(body)) return refuse(400, -32600, 'Send one message in each request: batches are not supported.');
   const response = await handleMcp(request, body);
   for (const [name, value] of Object.entries(OPEN)) response.headers.set(name, value);
   return response;
