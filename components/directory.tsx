@@ -140,7 +140,7 @@ export function Directory({ initial }: { initial: Listing }) {
   const more = addressOf(listing.filters, page + 1);
   const idOf = (index: number) => `persona-${index + 1}`;
   return (
-    <div className="grid gap-8 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-10">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-10">
       <section aria-labelledby="buscar" className="min-w-0">
         <form
           action="/psiquiatras"
@@ -263,7 +263,10 @@ export function Directory({ initial }: { initial: Listing }) {
         <ul
           // A search still waiting for the next letter would take the reader back from the person they just chose.
           onClickCapture={() => clearTimeout(typing.current)}
-          className={cx('grid gap-3 transition-opacity sm:grid-cols-2 lg:grid-cols-3', state === 'asking' && 'opacity-60 delay-150')}
+          className={cx(
+            'grid grid-cols-1 gap-3 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
+            state === 'asking' && 'opacity-60 delay-150',
+          )}
         >
           {people.map((person, index) => (
             <Person key={person.slug} person={person} id={idOf(index)} />
