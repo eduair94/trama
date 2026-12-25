@@ -111,17 +111,18 @@ export function Measurement({ gaId, clarityId }: Tools) {
       stop();
       if (loaded()) lock();
     };
-    const stopBefore = (address?: string | URL | null) => {
-      if (address && !mayMeasure(String(address), origin)) close();
+    /** The router writes the address it knows each time the page is refreshed, with the marks it came with. */
+    const before = (address?: string | URL | null) => {
+      if (!address) return address;
+      if (!mayMeasure(String(address), origin)) close();
+      return withoutClickIds(new URL(address, window.location.href).href);
     };
     const { pushState, replaceState } = window.history;
-    window.history.pushState = function (...args) {
-      stopBefore(args[2]);
-      return pushState.apply(this, args);
+    window.history.pushState = function (state, unused, address) {
+      return pushState.call(this, state, unused, before(address));
     };
-    window.history.replaceState = function (...args) {
-      stopBefore(args[2]);
-      return replaceState.apply(this, args);
+    window.history.replaceState = function (state, unused, address) {
+      return replaceState.call(this, state, unused, before(address));
     };
     const onBack = () => {
       if (!mayMeasure(window.location.href, origin)) close();
@@ -178,14 +179,11 @@ export function Measurement({ gaId, clarityId }: Tools) {
   }, [gaId]);
 
   useEffect(() => {
-    const { href, origin } = window.location;
+    const { origin } = window.location;
+    const href = withoutClickIds(window.location.href);
     if (locked() || !stillAgrees() || !mayMeasure(href, origin) || cameFromPrivate(document.referrer, origin)) return;
-    const clean = withoutClickIds(href);
-    if (clean !== href) {
-      // Clarity reads the address by itself. This runs again with the clean one.
-      window.history.replaceState(null, '', clean);
-      return;
-    }
+    // Clarity reads the address by itself. The state goes along: the router needs it for the back button.
+    if (href !== window.location.href) window.history.replaceState(window.history.state, '', href);
     // The address stands in for the title: the document's own may still be that of the page before, which can be a search.
     const page = { page_location: href, page_title: path };
     if (gaId) {

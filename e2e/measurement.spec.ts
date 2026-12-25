@@ -198,6 +198,14 @@ test('Clarity comes without its cookie, and the marks of other sites leave the a
     'fbclid',
   );
   await expect(page.locator('script[src*="clarity.ms/tag/"]')).toHaveAttribute('crossorigin', 'anonymous');
+  // The router writes its own address again when it refreshes a page, and still knows the way back.
+  await page.evaluate(() => window.history.replaceState(window.history.state, '', '/noticias?tema=normas&fbclid=quien-es'));
+  await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
+  await page.locator('main h2 a, main h3 a').first().click();
+  await expect(page).toHaveURL(/\/noticias\/./);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
+  await expect(page.locator('main h1')).toHaveText(/noticias/i);
 });
 
 test('whoever said yes before Microsoft was named is asked again, and is not measured meanwhile', async ({ page, context }) => {
