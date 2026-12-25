@@ -18,6 +18,12 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
         <p className="mt-2">
           <Inside href="/tratamientos">Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo</Inside>
         </p>
+        <p className="mt-2">
+          <Inside href="/guia#profesional">Internación, recetas y registros: qué pide la norma</Inside>
+        </p>
+        <p className="mt-2">
+          <Inside href="/servicios">Servicios para derivar o coordinar</Inside>
+        </p>
       </Heading>
       <Body>
         <Choices

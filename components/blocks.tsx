@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { NATIONAL_LINE } from '@/content/help';
+import { NATIONAL_LINE, type Step } from '@/content/help';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
-import { Box, Bullets, Choices, Inside, Phone, Section, Small } from './ui';
+import { Box, Bullets, Choices, Inside, Outside, Phone, Section, Small } from './ui';
 
 /* Blocks with their own words that more than one page shows. */
 
@@ -54,6 +54,69 @@ export const Unknowns = ({ items }: { items: string[] }) =>
       <Bullets items={items} />
     </Section>
   );
+
+/** One right, step or procedure, with the page that says so. */
+export const StepText = ({ step }: { step: Step }) => (
+  <>
+    <h3 className="text-h3">{step.title}</h3>
+    <p className="mt-1 max-w-text">{step.detail}</p>
+    {step.mail && (
+      <p className="mt-1">
+        Correo:{' '}
+        <a href={`mailto:${step.mail}`} className="wrap-anywhere link">
+          {step.mail}
+        </a>
+      </p>
+    )}
+    <Small className="mt-1">
+      <Outside href={step.source.url}>{step.source.name}</Outside>
+    </Small>
+  </>
+);
+
+/** The parts of a long page, by `id`. */
+export const PageIndex = ({ sections }: { sections: Record<string, string> }) => (
+  <nav aria-label="En esta página">
+    <Box title="En esta página">
+      <ul>
+        {Object.entries(sections).map(([id, label]) => (
+          <li key={id}>
+            <Inside href={`#${id}`} alone>
+              {label}
+            </Inside>
+          </li>
+        ))}
+      </ul>
+    </Box>
+  </nav>
+);
+
+/** One row of links per question; choosing one keeps the others. */
+export const Filter = <Filters extends object, Name extends keyof Filters & string>({
+  title,
+  name,
+  filters,
+  addressOf,
+  options,
+}: {
+  title: string;
+  name: Name;
+  filters: Filters;
+  addressOf: (filters: Filters) => string;
+  options: [string, string][];
+}) => (
+  <div>
+    <h3 className="mb-2 text-h3">{title}</h3>
+    <Choices
+      label={title}
+      options={[['', 'Todo'], ...options].map(([value = '', label = '']) => ({
+        href: addressOf({ ...filters, [name]: value }),
+        label,
+        current: (filters[name] ?? '') === value,
+      }))}
+    />
+  </div>
+);
 
 /** Opens the contact form with the page it is about already written. */
 export const Report = ({ about, alone, children }: { about: string; alone?: boolean; children: ReactNode }) => (

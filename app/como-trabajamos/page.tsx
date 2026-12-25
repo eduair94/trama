@@ -74,6 +74,16 @@ export default function Method() {
         nombre puede ser de dos personas, no publica a ninguna. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien no
         quiera estar puede pedirlo desde <Inside href="/contacto">Contacto</Inside>.
       </p>
+      <h2>Servicios y guía de trámites</h2>
+      <p>
+        Las fichas de <Inside href="/servicios">Servicios</Inside> y la guía de <Inside href="/guia">Derechos y trámites</Inside> las
+        prepara la inteligencia artificial leyendo la página de cada servicio y textos oficiales. Un programa comprueba que cada teléfono y
+        cada frase en que se basan estén en esas páginas. No llamamos a los números ni visitamos los lugares.
+      </p>
+      <p>
+        No entra un servicio si su página no dice quién atiende, si promete curas o si la prensa o un organismo informan un hecho grave que
+        sigue sin aclararse. Lo que su página no dice figura como pregunta para hacer. Nadie paga por figurar.
+      </p>
       <h2>Errores</h2>
       <p>
         Podés <Inside href="/contacto">avisar un error</Inside>. Lo que corregimos queda anotado en{' '}

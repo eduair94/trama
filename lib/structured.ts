@@ -1,5 +1,6 @@
 import { PAGES, type PagePath } from './pages';
 import { shareImage } from './metadata';
+import type { Service } from './services';
 import { absolute, SITE } from './site';
 
 /* What the pages tell search engines about themselves (schema.org). Only what the page also shows. */
@@ -74,4 +75,27 @@ export const datasetData = (set: {
   temporalCoverage: `${set.from}/${set.to}`,
   spatialCoverage: 'Uruguay',
   distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute(set.file) },
+});
+
+/** What a service says about itself. The type stays general: only its pages say what each one is licensed for. */
+export const serviceData = (service: Service) => ({
+  ...CONTEXT,
+  '@type': 'Organization',
+  name: service.name,
+  description: service.summary,
+  ...(service.site && { url: service.site }),
+  ...(service.phones[0] && { telephone: service.phones[0].number }),
+  ...(service.mail && { email: service.mail }),
+  mainEntityOfPage: absolute(`/servicios/${service.slug}`),
+  location: service.places.map((place) => ({
+    '@type': 'Place',
+    ...(place.name && { name: place.name }),
+    address: {
+      '@type': 'PostalAddress',
+      ...(place.address && { streetAddress: place.address }),
+      ...(place.city && { addressLocality: place.city }),
+      addressRegion: place.department,
+      addressCountry: 'UY',
+    },
+  })),
 });

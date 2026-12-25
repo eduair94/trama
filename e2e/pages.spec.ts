@@ -24,6 +24,16 @@ const PAGES = [
   'psychiatrist?donde=particular',
   'psychiatrist?donde=mutualista',
   'psychiatrist?donde=publica',
+  '/servicios',
+  '/servicios?tipo=rehabilitacion',
+  '/servicios?tipo=drogas&donde=Montevideo&para=adultos',
+  '/servicios?donde=En+l%C3%ADnea',
+  '/servicios?q=nadaquever',
+  'service?tipo=rehabilitacion',
+  'service?tipo=drogas',
+  'service?tipo=publico',
+  'service?tipo=psicoterapia',
+  '/guia',
   '/datos',
   '/profesionales',
   '/boletin',
@@ -57,6 +67,7 @@ async function open(page: Page, path: string) {
   if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');
   // Whoever is first on the list: a person who asks to be removed must not break the tests.
   if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/');
+  if (path.startsWith('service')) real = await firstLink(page, `/servicios${path.slice(7)}`, '/servicios/');
   const response = await page.goto(real);
   expect(response!.status()).toBe(path === '/no-existe' ? 404 : 200);
   await page.evaluate(() => document.fonts.ready);
