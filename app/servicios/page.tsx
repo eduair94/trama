@@ -60,6 +60,8 @@ export default async function Services({ searchParams }: { searchParams: Search 
   const found = findServices(filters);
   const unsure = unsureServices(filters);
   const chosen = Object.keys(filters).length > 0;
+  /** Also when nothing fits what was typed: it may be a way to ask for help that nobody foresaw. */
+  const helpFirst = isCrisis(filters.q) || Boolean(filters.q && !found.length);
   const kind = isOwnPage(filters) ? lone(filters.tipo) : undefined;
   /** Before everything on a phone, until a list has been asked for: then the list goes first. */
   const start = (
@@ -92,7 +94,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
         first={!chosen && start}
         aside={
           <>
-            {!isCrisis(filters.q) && <HelpBox />}
+            {!helpFirst && <HelpBox />}
             {chosen && start}
             <div id="elegir" className="scroll-mt-4">
               <Box title="Qué preguntar antes de elegir">
@@ -128,7 +130,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
           </>
         }
       >
-        {isCrisis(filters.q) && <HelpBox className="mb-9" />}
+        {helpFirst && <HelpBox className="mb-9" />}
         <Section id="buscar" title="Buscar">
           <Narrow
             action="/servicios"

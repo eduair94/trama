@@ -66,8 +66,33 @@ test('on paper, what was folded can be read and the buttons are gone', async ({ 
     .evaluateAll((parts) => parts.map((part) => part.getBoundingClientRect().height));
   expect(folded.length).toBeGreaterThan(0);
   expect(Math.min(...folded)).toBeGreaterThan(20);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText('Compartir', { exact: true })).toBeHidden();
+  await page.goto('/servicios');
   const ink = await page.locator('h1').evaluate((title) => getComputedStyle(title).color);
   expect(ink).toBe('rgb(20, 26, 46)');
+});
+
+test('the window has left the page before it is printed', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.print = () => Object.assign(window, { onPaper: document.querySelectorAll('[role=dialog], .veil').length });
+  });
+  await visit(page, '/guia');
+  await opener(page).click();
+  await sheet(page).getByRole('button', { name: 'Imprimir' }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { onPaper?: number }).onPaper)).toBe(0);
+});
+
+test('without JavaScript there is no button that does nothing', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const path of ['/', '/servicios']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText('Compartir', { exact: true }), path).toBeHidden();
+  }
+  await context.close();
 });
 
 test.describe('on a phone', () => {

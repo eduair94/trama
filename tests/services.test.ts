@@ -186,7 +186,7 @@ describe('search', () => {
       ).toContain('ultimo-recurso');
     }
     for (const q of [undefined, '', 'talleres', 'Montevideo', 'corto plazo', 'Matarazzo', 'calidad de vida'])
-      expect(isCrisis(q)).toBe(false);
+      expect(isCrisis(q), q).toBe(false);
     const filtered = { q: 'suicidio', tipo: 'drogas', para: 'ninos', donde: 'Salto' } as const;
     expect(findServices(filtered)).toEqual(findServices({ q: 'suicidio' }));
     expect(unsureServices(filtered)).toEqual([]);

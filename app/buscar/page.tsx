@@ -7,11 +7,11 @@ import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
 import { GROUPS, searchSite, type Found } from '@/lib/search';
 import { plural } from '@/lib/text';
-import { isCrisis } from '@/lib/words';
+import { inDanger, isCrisis } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const q = wordsFrom((await searchParams).q);
-  return pageMetadata('/buscar', q ? { title: `«${q}» en Trama`, index: false } : {});
+  return pageMetadata('/buscar', q ? { ...(!inDanger(q) && { title: `«${q}» en Trama` }), index: false } : {});
 }
 
 /** The way in by section, for whoever has not typed anything or found nothing. */
@@ -42,24 +42,27 @@ const SHOWN = 4;
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
   const q = wordsFrom((await searchParams).q);
   const crisis = isCrisis(q);
+  const danger = inDanger(q);
   const { groups, total, nearly } = searchSite(q ?? '');
+  /** Also when nothing fits: it may be a way to ask for help that nobody foresaw. */
+  const helpFirst = crisis || Boolean(q && (!total || nearly));
   return (
     <>
-      <Heading title={q ? `«${q}»` : 'Buscar en Trama'}>
+      <Heading title={q && !danger ? `«${q}»` : 'Buscar en Trama'}>
         <SiteSearch words={q} onField />
       </Heading>
       <Columns
         first={
-          crisis ? (
+          helpFirst ? (
             <>
               <HelpBox />
-              <Emergency />
+              {crisis && <Emergency />}
             </>
           ) : undefined
         }
         aside={
           <>
-            {!crisis && <HelpBox />}
+            {!helpFirst && <HelpBox />}
             <Box title="Qué busca" tone="wash">
               <p>Temas, servicios, beneficios, psiquiatras, guías, apps, compromisos y noticias de este sitio. Trama no diagnostica.</p>
               <Small>
@@ -73,11 +76,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
         {q && (
           <div role="status" className="mb-6">
             <p>
-              {!total
-                ? `No encontramos nada con «${q}».`
-                : nearly
-                  ? 'Nada tiene todas esas palabras. Esto es lo que más se acerca:'
-                  : `${plural(total, 'resultado', 'resultados')} con «${q}».`}
+              {danger
+                ? 'No tenés que resolverlo a solas. Acá hay quien puede ayudar:'
+                : !total
+                  ? `No encontramos nada con «${q}».`
+                  : nearly
+                    ? 'Nada tiene todas esas palabras. Esto es lo que más se acerca:'
+                    : `${plural(total, 'resultado', 'resultados')} con «${q}».`}
             </p>
           </div>
         )}

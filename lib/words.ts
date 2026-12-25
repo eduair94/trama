@@ -24,17 +24,57 @@ const ALSO = new Map<string, string[]>(
 );
 export const alsoCalled = (word: string): readonly string[] => ALSO.get(word) ?? [];
 
-/** A search that may come from somebody in danger: the help line goes first, and any wording finds who works on this. */
-export const isCrisis = (q = '') =>
-  /suicid|autoles|autoelimin|\bmatar(me|se|te)?\b|\bmorir|\bquit\w* la vida|no quier[eo] vivir|(terminar|acabar) con (mi|su|la) vida|(lastimar|cortar)(me|se|te)\b|\bme (corto|lastimo|mato)\b|hacer(me|se) dano/.test(
-    plain(q),
-  );
+/** Letters and numbers with one space between words: what is typed in a hurry has signs anywhere. */
+const bare = (q: string) =>
+  plain(q)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+const HARM = '(matar|cortar|lastimar|ahorcar|colgar|tirar|envenenar)';
+const WISH = '(quiero|quisiera|quise|queria|voy a|iba a|intente|pienso|pense en|gustaria|dan? ganas de|trate de)';
+/** What people cut that is not themselves: this site is also about pensions and medicines. */
+const THINGS =
+  '(?! (la |el |los |las |mi |un )?(pension|jubilacion|subsidio|beneficio|medicacion|pastilla|remedio|tratamiento|luz|pelo|sueldo))';
+/** Ways to say that somebody is in danger, about oneself or about somebody close. */
+const DANGER = [
+  'sui[sc]id(a|ar|arme|arse|arte|as|andome)\\b',
+  '\\bme suicid|autoeliminar',
+  `\\b${HARM}(me|se|te|nos)\\b${THINGS}`,
+  `\\bme ${WISH} ${HARM}\\b${THINGS}`,
+  `\\bse (quiere|quiso|queria|intento|trato de) ${HARM}\\b${THINGS}`,
+  `\\bme (corto|corte|lastimo|lastime|mato|ahorco)\\b${THINGS}`,
+  '\\b(matar\\b|ahorc|envenen|sobredosis)',
+  '\\bmorir',
+  '\\b(estar|estuviera|estaria|mejor) muert[oa]\\b',
+  '\\bpeg\\w* un tiro',
+  '\\b(saltar|tirar\\w*) (de|del|desde) (un |una |el |la )?(puente|balcon|edificio|azotea|techo|ventana)',
+  '\\b(las|mis) venas\\b',
+  '\\btom\\w* (muchas|demasiadas|todas) (las |mis )?(pastillas|remedios)',
+  '\\bquit\\w* la vida',
+  '\\b(terminar|acabar) con (mi vida|su vida|la vida|todo)\\b',
+  '\\bno quier[eo] (seguir )?(vivir|viviendo|existir|despertar\\w*|estar (mas )?(viv[oa]|aca|aqui|en este mundo))',
+  '\\bno quier[eo] (vivir |seguir )?mas$',
+  '\\bno (aguanto|puedo|doy|soporto) mas$',
+  '\\b(dejar de|para que) (vivir|existir)\\b',
+  '\\bganas de (vivir|existir|desaparecer)',
+  '\\b(quiero|quisiera|gustaria) desaparecer',
+  '\\b(irme|ir) de este mundo',
+  '\\bno (vale la pena|tiene sentido) (vivir|seguir|la vida|mi vida)',
+  '\\b(vivir|vida|seguir|nada) (ya )?no (vale la pena|tiene sentido)|\\bnada tiene sentido',
+  '\\bsentido a (la|mi) vida',
+  '\\bhacer(me|se) dano|\\b(me|se) (quier[eo] |voy a |va a )?hacer dano|\\bme hago dano',
+];
+const IN_DANGER = new RegExp(DANGER.join('|'));
+/**
+ * A search that says that somebody is in danger. No list has every wording: a search with no good answer has the help line
+ * first too, and that is for the page to do.
+ */
+export const inDanger = (q = '') => IN_DANGER.test(bare(q));
+/** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
+export const isCrisis = (q = '') => inDanger(q) || /sui[sc]id|autoles|autoelimin/.test(bare(q));
 
 /** The word without its ending, so "psicólogo" finds "psicología" and "talleres" finds "taller". What is left keeps five letters. */
 export const stem = (word: string) => word.replace(/^(.{5,}?)(es|[aeo]s|[aeos])$/, '$1');
 
-/** What was typed, word by word. Whatever says that somebody is in danger looks for the same. */
-export const wordsOf = (q = '') =>
-  plain(isCrisis(q) ? 'suicidio' : q)
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
+/** What was typed, word by word. */
+export const wordsOf = (q = '') => bare(q).split(' ').filter(Boolean);

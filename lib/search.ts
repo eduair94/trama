@@ -19,7 +19,7 @@ import { addressOf as psychiatristsAt, DEPARTMENT_PAGES, PSYCHIATRISTS } from '.
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
 import { findStories } from './stories';
 import { plain } from './text';
-import { alsoCalled, stem, wordsOf } from './words';
+import { alsoCalled, inDanger, isCrisis, stem, wordsOf } from './words';
 
 /* One search over the whole site. What is written by hand is read once into memory; the news have their own index. */
 
@@ -134,6 +134,8 @@ const build = (): Entry[] => [
   ),
 ];
 let entries: Entry[] | undefined;
+const all = () => (entries ??= build());
+const shown = ({ href, title, text }: Entry): Found => ({ href, title, text });
 
 /** They are in almost every page, or say nothing about what is looked for. */
 const EMPTY = new Set(
@@ -192,14 +194,61 @@ function newsWith(words: string[]) {
   return { part, total, worth: words.length * WORTH[inTitle ? 0 : 2]! };
 }
 
+/** Who helps now goes before who helps later, such as the groups for whoever lost somebody. */
+const HELP_WORDS = ['suicidio', 'prevencion', 'crisis'];
+/** For somebody who may be in danger: where to get help and nothing else. Figures, commitments and news are not that. */
+function whoHelps(): Part[] {
+  const worth = (one: Entry) => HELP_WORDS.reduce((sum, word) => sum + worthOf(one, word), 0);
+  const about = all().filter((one) => worthOf(one, HELP_WORDS[0]!) > 0);
+  const best = (group: Group) =>
+    about
+      .filter((one) => one.group === group)
+      .sort((a, b) => worth(b) - worth(a))
+      .map(shown);
+  return [
+    {
+      group: 'paginas' as const,
+      found: all()
+        .filter(({ href }) => href === '/ayuda')
+        .map(shown),
+    },
+    { group: 'servicios' as const, found: best('servicios') },
+    { group: 'temas' as const, found: best('temas') },
+  ].filter(({ found }) => found.length);
+}
+
 export function searchSite(q: string): Answer {
+  if (!isCrisis(q)) return searchWords(q);
+  const [pages, ...people] = whoHelps();
+  const help = [pages!, ...people];
+  const count = (parts: Part[]) => parts.reduce((sum, { found }) => sum + found.length, 0);
+  if (inDanger(q)) return { groups: help, total: count(help), nearly: false };
+  // About suicide: who helps, and after it whatever the site says with those words.
+  const { groups, total, nearly } = searchWords(q);
+  const first = new Set(help.flatMap(({ found }) => found.map(({ href }) => href)));
+  const others = groups.map((part) => ({ ...part, found: part.found.filter(({ href }) => !first.has(href)) }));
+  return {
+    groups: [
+      // The pages go after the people here: next to the one with the numbers to call comes the one with the figures.
+      ...[...people, pages!].map((part) => ({
+        ...part,
+        found: [...part.found, ...(others.find(({ group }) => group === part.group)?.found ?? [])],
+      })),
+      ...others.filter(({ group, found }) => found.length && !help.some((part) => part.group === group)),
+    ],
+    total: total + count(help) - (count(groups) - count(others)),
+    nearly,
+  };
+}
+
+function searchWords(q: string): Answer {
   const typed = wordsOf(q);
   const telling = typed.filter((word) => !EMPTY.has(word));
   // Enough for any question; more words would only take time.
   const words = [...new Set(telling.length ? telling : typed)].slice(0, 8);
   if (!words.length) return { groups: [], total: 0, nearly: false };
 
-  const scored = (entries ??= build()).map((candidate) => {
+  const scored = all().map((candidate) => {
     const worth = words.map((word) => worthOf(candidate, word));
     const has = worth.filter(Boolean).length;
     return { ...candidate, has, worth: worth.reduce((sum, one) => sum + one, 0) + (has && WORTH[0]! * named(candidate, words)) };
@@ -214,9 +263,7 @@ export function searchSite(q: string): Answer {
   const parts = ORDER.flatMap((group): { part: Part; worth: number }[] => {
     if (group === 'noticias') return news.total ? [news] : [];
     const own = best.filter((one) => one.group === group);
-    return own.length
-      ? [{ worth: own[0]!.worth, part: { group, found: own.map(({ href, title, text }) => ({ href, title, text })) } }]
-      : [];
+    return own.length ? [{ worth: own[0]!.worth, part: { group, found: own.map(shown) } }] : [];
   });
   return {
     groups: parts.sort((a, b) => b.worth - a.worth).map(({ part }) => part),

@@ -8,6 +8,7 @@ const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
 const { searchSite } = await import('@/lib/search');
+const { inDanger } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -41,9 +42,72 @@ describe('what people type leads to its page', () => {
   ])('%s is among what is found', (q, href) => expect(all(q).some((found) => found.startsWith(href))).toBe(true));
 });
 
-test('whoever may be in danger gets who works on it, in any wording', () => {
-  expect(all('me quiero morir')).toEqual(all('suicidio'));
-  expect(all('me quiero morir').length).toBeGreaterThan(3);
+describe('whoever may be in danger gets who can help and nothing else', () => {
+  const help = all('me quiero morir');
+  test('first where to call, then who sees people in a crisis, then what to know', () => {
+    expect(searchSite('me quiero morir').groups.map(({ group }) => group)).toEqual(['paginas', 'servicios', 'temas']);
+    expect(help[0]).toBe('/ayuda');
+    expect(help[1]).toBe('/servicios/ultimo-recurso');
+    expect(help).toContain('/trastornos/autolesiones');
+    expect(help.filter((href) => /^\/(datos|noticias|seguimiento|psiquiatras)/.test(href))).toEqual([]);
+  });
+  test.each([
+    'me quiero ahorcar',
+    'me quiero envenenar',
+    'quiero desaparecer',
+    'sobredosis',
+    'me corté los brazos',
+    'Me quiero cortar!!',
+    'cortarme',
+    'me voy a matar',
+    'mi hija se quiere lastimar',
+    'quiero pegarme un tiro',
+    'quiero terminar con todo',
+    'no quiero seguir viviendo',
+    'no quiero vivir más',
+    'ya no quiero estar acá',
+    'no aguanto más...',
+    'no puedo más',
+    'no tengo ganas de vivir',
+    'mejor muerta',
+    'la vida no tiene sentido',
+    'no vale la pena seguir',
+    'tomé muchas pastillas',
+    'tirarme de un puente',
+    'dejar de existir',
+    'pienso en suicidarme',
+    'pensamientos suicidas',
+    'suisidarme',
+    'me hago daño',
+  ])('%s', (q) => {
+    expect(inDanger(q)).toBe(true);
+    expect(all(q)).toEqual(help);
+  });
+  test.each([
+    'depresión',
+    'me pueden cortar la pensión',
+    'cortarme la pensión',
+    'me quiero cortar el pelo',
+    'se puede cortar la medicación de golpe',
+    'no puedo más de la ansiedad',
+    'no quiero seguir en terapia',
+    'Ana María Menendez Corte',
+    'dolor en el pecho',
+    'calidad de vida',
+    'dejar de fumar',
+    'matrícula',
+  ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
+});
+
+test('about suicide, who helps goes first and what the site says of it comes after', () => {
+  const found = all('suicidio');
+  expect(found[0]).toBe('/servicios/ultimo-recurso');
+  for (const later of ['/datos', '/seguimiento/prevencion-suicidio'])
+    for (const help of ['/ayuda', '/trastornos/autolesiones']) expect(found.indexOf(help)).toBeLessThan(found.indexOf(later));
+  expect(found.some((href) => href.startsWith('/seguimiento/'))).toBe(true);
+  expect(new Set(found).size).toBe(found.length);
+  expect(searchSite('suicidio').total).toBe(found.length);
+  expect(all('cifras de suicidio')).toContain('/datos');
 });
 
 test('a short word is a word and not the start of another', () => {

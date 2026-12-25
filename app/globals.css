@@ -141,7 +141,8 @@
     :root {
       color-scheme: light;
     }
-    [data-chrome] {
+    /* Nor what is open over the page: the reader prints the page. */
+    :is([data-chrome], .veil, .sheet, .drawer) {
       display: none !important;
     }
     /* Printers leave out the colour of a surface, and light letters would go to white paper. */

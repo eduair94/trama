@@ -22,6 +22,8 @@ declare global {
   }
 }
 
+/** Where the reader sends a page is theirs alone: neither tool hears of those links. */
+const isToSend = (element: Element) => Boolean(element.closest('[data-share]'));
 const PRESSES = ['mousedown', 'mouseup', 'touchstart', 'touchend'];
 /** Whether this document holds a script of theirs, running or not. */
 const loaded = () => Boolean(window.gtag || window.clarity);
@@ -135,7 +137,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       const link = pressedLink(event);
       if (!link || !loaded()) return;
       const otherSite = link.to.protocol.startsWith('http') && link.to.origin !== origin;
-      if (!otherSite && !mayMeasure(link.to.href, origin)) event.stopPropagation();
+      if (isToSend(link.element) || (!otherSite && !mayMeasure(link.to.href, origin))) event.stopPropagation();
     };
     /** A left or a right click on a link: Clarity would note where it goes. */
     const onClick = (event: MouseEvent) => {
@@ -143,10 +145,11 @@ export function Measurement({ gaId, clarityId }: Tools) {
       const link = pressedLink(event);
       if (!link || !loaded()) return;
       const { element, to, leaves } = link;
+      if (isToSend(element)) return event.stopPropagation();
       const web = to.protocol.startsWith('http');
       if (web && to.origin !== origin) {
-        // The other two sites of the family are not sources, and neither is where the reader sends a page.
-        if (!running.current || event.type !== 'click' || element.closest('[data-family], [data-share]')) return;
+        // The other two sites of the family are not sources.
+        if (!running.current || event.type !== 'click' || element.closest('[data-family]')) return;
         window.gtag?.('event', 'source_open', { link_domain: to.hostname });
         window.clarity?.('event', 'source_open');
       } else if (!mayMeasure(to.href, origin)) {

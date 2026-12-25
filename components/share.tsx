@@ -49,6 +49,7 @@ export function Share() {
   const [open, setOpen] = useOpen();
   const [page, setPage] = useState({ title: '', address: '' });
   const [copied, setCopied] = useState<boolean>();
+  const toPaper = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   const address = useRef<HTMLInputElement>(null);
   if (isPrivate(path)) return null;
@@ -73,8 +74,20 @@ export function Share() {
   };
   const { whatsapp, mail } = waysToSend(page.title, page.address);
   return (
-    <Drawer.Root open={open} onOpenChange={change}>
-      <Drawer.Trigger className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3">
+    <Drawer.Root
+      open={open}
+      onOpenChange={change}
+      onOpenChangeComplete={(isOpen) => {
+        if (isOpen || !toPaper.current) return;
+        toPaper.current = false;
+        // Once this window has left the page: it would go to paper too.
+        requestAnimationFrame(() => window.print());
+      }}
+    >
+      <Drawer.Trigger
+        data-chrome
+        className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3 noscript:hidden"
+      >
         <Icon name="share" />
         Compartir
       </Drawer.Trigger>
@@ -132,9 +145,8 @@ export function Share() {
                   <button
                     type="button"
                     onClick={() => {
+                      toPaper.current = true;
                       setOpen(false);
-                      // Once this window has left: it would go to paper too.
-                      setTimeout(() => window.print(), 450);
                     }}
                     className={row}
                   >

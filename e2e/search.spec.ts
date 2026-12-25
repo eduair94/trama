@@ -20,6 +20,25 @@ test('whoever may be in danger sees the help line before any answer', async ({ p
   expect(line!.y).toBeLessThan(answer!.y);
 });
 
+test('with no good answer the help line goes first too: no list has every way to ask for help', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  for (const path of ['/buscar?q=xyzxyz', '/servicios?q=xyzxyz']) {
+    await page.goto(path);
+    const line = await page.locator('main a[href="tel:08000767"]').first().boundingBox();
+    const answer = await page.getByText(/^No encontramos nada/).boundingBox();
+    if (path.startsWith('/buscar')) expect(line!.y).toBeLessThan(answer!.y);
+    else expect(line!.y).toBeLessThan(1000);
+  }
+});
+
+test('to somebody in danger the page does not repeat their words nor count', async ({ page }) => {
+  await page.goto('/buscar?q=me+quiero+morir');
+  await expect(page).not.toHaveTitle(/morir/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Buscar en Trama');
+  await expect(page.locator('main [role=status]')).not.toContainText(/\d|resultado/);
+  await expect(page.locator('main .entry a').first()).toHaveAttribute('href', '/ayuda');
+});
+
 test('a search is not for search engines, and the box alone is', async ({ page }) => {
   await page.goto('/buscar?q=ansiedad');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);

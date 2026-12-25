@@ -170,7 +170,8 @@ const matches = (text: string, words: string[]) =>
 
 export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = SERVICES) => {
   const crisis = isCrisis(q);
-  const words = wordsOf(q);
+  // Whatever says that somebody is in danger looks for the same.
+  const words = wordsOf(crisis ? 'suicidio' : q);
   return from
     .filter(
       (service) =>
