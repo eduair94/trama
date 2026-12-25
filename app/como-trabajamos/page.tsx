@@ -2,8 +2,10 @@ import { Day, Inside, Outside, TextPage } from '@/components/ui';
 import { staticMetadata } from '@/lib/metadata';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
+import { RESEARCH, SECOND_READING, WORKS } from '@/lib/research';
 import { SITE } from '@/lib/site';
 import { SOURCES } from '@/lib/sources';
+import { plural, thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/como-trabajamos');
 
@@ -78,6 +80,33 @@ export default function Method() {
         Los enlaces a LinkedIn salen de una búsqueda abierta y sólo se apoyan en el nombre: no confirmamos que el perfil sea de la misma
         persona. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien no quiera estar puede pedirlo desde{' '}
         <Inside href="/contacto">Contacto</Inside>.
+      </p>
+      <h2 id="investigacion">Catálogo de investigación</h2>
+      <p>
+        En <Inside href="/investigacion">Investigación</Inside> juntamos tesis, artículos, libros e informes sobre salud mental en Uruguay
+        desde 2000. Un programa los busca en LA Referencia, que reúne los repositorios de las universidades del país, en PubMed, en OpenAlex
+        y en el archivo de la Revista de Psiquiatría del Uruguay. En la última lectura, del <Day day={RESEARCH.checkedOn} long />, separó{' '}
+        {thousands(RESEARCH.read.candidates)} trabajos que podían corresponder.
+      </p>
+      <p>
+        La inteligencia artificial leyó el título y el resumen de cada uno, descartó los que no tratan de salud mental o no estudian a
+        Uruguay, y ordenó los {thousands(WORKS.length)} que quedaron con una lista cerrada de temas, edades y métodos. La frase que describe
+        cada trabajo también es suya: dice qué se estudió y no los resultados. Un programa comprueba que esa frase no agregue cifras y que
+        cada departamento esté nombrado en la ficha. No leemos los trabajos enteros, y ninguna persona revisó uno por uno.
+      </p>
+      <p>
+        Para medir los errores, otro modelo leyó por separado {SECOND_READING.sample} fichas al azar. Coincidió en si el trabajo entraba o
+        no en {SECOND_READING.included}. De los {SECOND_READING.both} que los dos incluyeron, coincidió en algún tema en{' '}
+        {SECOND_READING.theme} y en algún método en {SECOND_READING.method}. Que dos modelos coincidan no prueba que acierten.
+      </p>
+      <p>
+        El <Inside href="/investigacion/que-falta">análisis de lo que falta</Inside> también lo escribió una inteligencia artificial, a
+        partir de ese catálogo y de documentos que se enlazan en cada punto. Ningún psiquiatra lo revisó todavía. Contar trabajos no dice si
+        son buenos. Que algo no figure quiere decir que no lo encontramos.
+        {RESEARCH.withheld > 0 &&
+          ` Hay ${plural(RESEARCH.withheld, 'trabajo que no listamos', 'trabajos que no listamos')} porque el título habla de suicidio de un modo que no repetimos.`}{' '}
+        Sacamos uno por uno los que encontramos repetidos en otro idioma, con el resumen de otro artículo o con el nombre de la persona
+        atendida en el título.
       </p>
       <h2>Errores</h2>
       <p>

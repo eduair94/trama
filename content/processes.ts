@@ -4,7 +4,7 @@ import type { Process } from '@/lib/processes';
  * What is being followed. Written by hand from the linked documents: the daily pipeline never edits it.
  * A promise becomes kept only with `kept: { on, source }`, the public document that proves it.
  */
-const STRATEGY =
+export const STRATEGY =
   'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/MSP_ESTRATEGIA_SALUD_MENTAL_BIENESTAR_2025_2030_16_04_2026.pdf';
 const ORDER_1436 =
   'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/noticias/Ordenanza%201436_2026.pdf';

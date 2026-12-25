@@ -3,7 +3,9 @@ import { HelpBox } from '@/components/blocks';
 import { Table } from '@/components/table';
 import { Box, Bullets, Columns, Details, Heading, Inside, JsonLd, Outside, Section } from '@/components/ui';
 import { ATTEMPTS, SUICIDE_BY_AGE_2025, SUICIDE_DEATHS, VITAL_STATISTICS } from '@/content/series';
+import { suicideWorks } from '@/lib/crosses';
 import { staticMetadata } from '@/lib/metadata';
+import { themeAddress } from '@/lib/research';
 import { datasetData } from '@/lib/structured';
 import { decimal, thousands } from '@/lib/text';
 
@@ -131,14 +133,29 @@ export default function Data() {
             ])}
           />
         </Section>
+        <Section title="Qué se investigó">
+          <p className="max-w-text">
+            Juntamos {suicideWorks.all} trabajos sobre suicidio en Uruguay y los pusimos al lado de estas cifras, por edad y por
+            departamento.
+          </p>
+          <p className="flex flex-wrap gap-x-6">
+            <Inside href="/investigacion/cruces" alone strong>
+              Dónde se investiga y dónde hace falta
+            </Inside>
+            <Inside href={themeAddress('suicidio')} alone strong>
+              Los trabajos sobre suicidio
+            </Inside>
+          </p>
+        </Section>
         <Section title="Lo que no se publica">
           <Bullets
             items={[
               'Intentos de años completos anteriores a 2023.',
               'Una serie anual de consultas en salud mental o de tiempos de espera.',
               <>
-                Cuántos profesionales de salud mental trabajan en cada departamento. Sobre psiquiatras,{' '}
-                <Inside href="/psiquiatras/mapa">juntamos lo que se puede saber en un mapa</Inside>.
+                Una serie de cuántos profesionales de salud mental trabajan en cada departamento. Sobre psiquiatras,{' '}
+                <Inside href="/psiquiatras/mapa">juntamos lo que se puede saber en un mapa</Inside>, y el MSP dio en un pedido de
+                información <Inside href="/investigacion/cruces#departamentos">las horas por departamento de 2024</Inside>.
               </>,
             ]}
           />
