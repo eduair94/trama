@@ -120,5 +120,5 @@ test('without what moves them, new cards and what is chosen are in sight all the
   expect(await all.evaluate((link) => Math.round(link.closest('ul')!.parentElement!.getBoundingClientRect().height))).toBeGreaterThan(44);
   await all.tap();
   await expect(cards).toHaveCount(24);
-  await expect(department(page)).toBeFocused();
+  await expect(page.locator('main .picker').first()).toBeFocused();
 });
