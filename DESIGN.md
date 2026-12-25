@@ -61,6 +61,9 @@ The text of the reader's phone can be twice as big: a word that does not fit bre
 
 A sheet holds one link. If it needs more things to press, it is a `Card`, which does not react as a whole.
 
+A window that takes the whole screen (`MapWindow`) says at its foot how it is used, with the gestures of what the reader
+has in the hand, fingers or mouse. "Cerrar", Esc and the back button leave it, and never the page.
+
 ## What goes first
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide
