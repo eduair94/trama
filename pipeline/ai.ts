@@ -7,6 +7,10 @@ import { withClaudeModel, type ClaudeTier } from './claudeModels';
 
 /** Claude did not take the request (no key, limit, outage). Not a fault of the story: it waits for the next run. */
 export class NoAnswer extends Error {}
+/** It took the request and will not answer it as it is (too big, an answer cut short): asking again gives the same. */
+export class Refused extends NoAnswer {}
+const isFinal = (error: unknown) =>
+  error instanceof Anthropic.APIError ? [400, 413, 422].includes(error.status ?? 0) : error instanceof Anthropic.AnthropicError;
 
 const CALLS_PER_RUN = 60;
 let calls = 0;
@@ -66,7 +70,7 @@ export async function ask<T>(
         output_config: { format: zodOutputFormat(schema) },
       });
     });
-    if (!response.parsed_output) throw new NoAnswer(`respuesta vacía (${response.stop_reason})`);
+    if (!response.parsed_output) throw new Refused(`respuesta vacía (${response.stop_reason})`);
     const { input_tokens, output_tokens } = response.usage;
     run(
       'INSERT OR REPLACE INTO answers (key, purpose, model, answer, input_tokens, output_tokens, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -81,6 +85,6 @@ export async function ask<T>(
     return response.parsed_output;
   } catch (error) {
     if (error instanceof NoAnswer) throw error;
-    throw new NoAnswer(`Claude no respondió: ${(error as Error).message.slice(0, 200)}`);
+    throw new (isFinal(error) ? Refused : NoAnswer)(`Claude no respondió: ${(error as Error).message.slice(0, 200)}`);
   }
 }

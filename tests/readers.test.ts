@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { NoAnswer } from '@/pipeline/ai';
+import { NoAnswer, Refused } from '@/pipeline/ai';
 import { giveUpOnText, isTimeToRead, keep, readPicturesOfOldAnswers, saveItem, withoutRepeats } from '@/pipeline/collect';
 import {
   articleText,
@@ -285,13 +285,29 @@ describe('answers of the ministry to requests for information', () => {
         'Paliperidona | 47224 | PRODUCTO SIN COMERCIALIZACIÓN',
         tier === 'opus' ? 'Otra | EN TRÁMITE' : 'Otra | APROBADA',
         'Va | [ilegible]',
+        'VISTO: la solicitud de una persona.',
+        'Autorízase el acceso.',
       ];
     };
     const body = await read(withPicture);
     expect(body).toMatch(
       /partes en imagen sin leer: 2\.\]\n\[Esto estaba en imagen.*\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\n\[Fin/,
     );
-    expect(body).not.toMatch(/Otra|ilegible|VISTO/);
+    expect(body).not.toMatch(/Otra|ilegible|VISTO|Autorízase/);
+  });
+  test('a picture that gives nothing, or that the model refuses, is said to be unread', async () => {
+    seen = () => [];
+    expect(await read(withPicture)).toMatch(/partes en imagen sin leer: 1\.\]/);
+    seen = () => {
+      throw new Refused('demasiado grande');
+    };
+    expect(await read(withPicture)).toMatch(/partes en imagen sin leer: 1\.\]/);
+  });
+  test('a long table leaves room for the report that comes after it', async () => {
+    seen = () => Array.from({ length: 400 }, (_, n) => `Producto ${n} | ${'a'.repeat(60)}`);
+    const body = await read(withPicture);
+    expect(body.indexOf('Informe del Departamento')).toBeLessThan(13_000);
+    expect(body).toMatch(/partes en imagen sin leer: \d{3}\.\]/);
   });
   test('without the model the text waits, and in the end goes on saying what is missing', async () => {
     seen = () => {
@@ -305,8 +321,12 @@ describe('answers of the ministry to requests for information', () => {
       saveItem(source.id, { url: `https://a.uy/${url}`, title: url, excerpt: '', body, published: '2026-07-06T12:00:00Z' });
     add('vieja', '[Páginas con tablas o texto en imagen, que no se pudieron leer: 3.]\nInforme');
     add('nueva', '[Quedaron partes en imagen sin leer: 1.]\nInforme');
-    run("UPDATE items SET state = 'off'");
+    run("UPDATE items SET state = 'off', seen_at = '2026-01-01T00:00:00Z'");
     readPicturesOfOldAnswers();
+    // It waits for its pictures as a new one does.
+    expect(Date.now() - Date.parse(get<{ seen_at: string }>("SELECT seen_at FROM items WHERE title = 'vieja'")!.seen_at)).toBeLessThan(
+      60_000,
+    );
     expect(all("SELECT title, state, body = '' AS bare FROM items ORDER BY title").map((row) => ({ ...(row as object) }))).toEqual([
       { title: 'nueva', state: 'off', bare: 0 },
       { title: 'vieja', state: 'new', bare: 1 },

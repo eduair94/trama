@@ -78,7 +78,10 @@ const waitsForPictures = (item: { seen_at: string }) => Date.now() - Date.parse(
  * these words. Exported for its test.
  */
 export const readPicturesOfOldAnswers = () =>
-  run("UPDATE items SET state = 'new', body = '', note = '' WHERE state = 'off' AND body LIKE '%en imagen, que no se pudieron leer: %'");
+  run(
+    "UPDATE items SET state = 'new', body = '', note = '', seen_at = ? WHERE state = 'off' AND body LIKE '%en imagen, que no se pudieron leer: %'",
+    now(),
+  );
 
 /** Whether to ask again for a text that did not come: on every run the first day, then in one hour of each day. */
 export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Date()) =>

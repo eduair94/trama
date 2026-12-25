@@ -30,6 +30,9 @@ export function compare(known: Record<string, string>, read: Record<string, stri
   });
 }
 
+/** The search, not a page that says it is being repaired. */
+export const isSearch = (html: string) => /<(?:input|select)\b/i.test(html) && /principio|medicamento|especialidad/i.test(html);
+
 const TRIES = 3;
 async function read(url: string) {
   for (let attempt = 1; attempt <= TRIES; attempt++) {
@@ -49,14 +52,14 @@ export async function references() {
     const html = await read(url);
     found[url] = html && articleInForce(html);
   }
-  const register = await fetchText(REGISTER.url).catch(() => '');
+  const register = await read(REGISTER.url);
   // An article that did not come keeps the text it had.
   writeFileSync(FILE, `${JSON.stringify(Object.fromEntries(ARTICLES.map((url) => [url, found[url] || known[url] || ''])), null, 2)}\n`);
   return [
     ...compare(known, found),
-    register
+    register && isSearch(register)
       ? `REVISAR ${REGISTER.url}: el buscador del MSP volvió a responder. Se puede leer como una fuente más (lib/sources.ts)`
-      : 'el buscador de medicamentos del MSP sigue sin responder',
+      : 'el buscador de medicamentos del MSP no responde desde esta máquina',
     `${ARTICLES.length} artículos leídos`,
   ];
 }
