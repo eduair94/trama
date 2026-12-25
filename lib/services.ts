@@ -70,6 +70,8 @@ export interface ServicePlace {
   phones?: ServicePhone[];
   mail?: string;
   hours?: string;
+  /** What to know before calling or going: another number, a condition. */
+  note?: string;
 }
 export interface ServicePhone {
   number: string;

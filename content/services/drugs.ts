@@ -1545,7 +1545,6 @@ export const DROGAS: Service[] = [
     mail: 'consultas@irutape.uy',
     site: 'https://irutape.uy/',
     hours: 'Lunes a viernes de 9 a 18.',
-    online: true,
     unknowns: ['Precio antes de la beca', 'Edad mínima'],
     caveat: 'A distancia es solo la entrevista inicial; el tratamiento es con alojamiento en Salto.',
     checkedOn: '2026-12-24',

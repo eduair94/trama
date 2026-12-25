@@ -122,6 +122,7 @@ export default async function ServicePage({ params }: Props) {
                   <p>{[place.address, place.city !== place.department && place.city, place.department].filter(Boolean).join(', ')}</p>
                   {place.hours && <Small>{place.hours}</Small>}
                   {place.phones && <Phones phones={place.phones} />}
+                  {place.note && <Small muted>{place.note}</Small>}
                   {place.mail && (
                     <Small>
                       <Mail address={place.mail} />

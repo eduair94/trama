@@ -111,6 +111,10 @@ export default async function Services({ searchParams }: { searchParams: Search 
             </div>
             <Box title="Qué es esta lista" tone="wash">
               <p>No es una recomendación. Nadie paga por figurar y no probamos los servicios ni llamamos a los teléfonos.</p>
+              <p>
+                El Hospital Vilardebó no tiene ficha: el Ministerio pidió en diciembre de 2026 un plan para cerrarlo.{' '}
+                <Inside href="/seguimiento/vilardebo">Qué se sabe del cierre</Inside>.
+              </p>
               <p>No están todos. Que un lugar no figure no dice nada sobre su calidad ni su habilitación.</p>
               <p>
                 <Report about="/servicios" alone>

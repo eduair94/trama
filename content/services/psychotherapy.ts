@@ -95,6 +95,66 @@ export const PSICOTERAPIA: Service[] = [
     ],
   },
   {
+    slug: 'facultad-de-psicologia-udelar',
+    name: 'Atención psicológica gratuita de la Facultad de Psicología',
+    kind: 'psicoterapia',
+    runBy: 'universidad',
+    people: ['ninos', 'adolescentes', 'adultos', 'familias'],
+    summary: 'Servicios psicológicos gratuitos de la Universidad de la República, atendidos por estudiantes avanzados con docentes.',
+    about: [
+      'Atienden estudiantes avanzados de la licenciatura, con apoyo de docentes.',
+      'Hay servicios distintos según la edad y el motivo. En la secretaría del Anexo te dicen cuál corresponde y te dan hora.',
+      'El servicio para crisis suicidas es desde los 15 años, con lugares limitados y por agenda. En una urgencia no esperes esa hora: llamá al 0800 0767 o *0767, a cualquier hora.',
+    ],
+    offers: [
+      'Clínica de infancias y adolescencias',
+      'Psicoterapia para niños, adolescentes, adultos, parejas y familias',
+      'Atención individual y en grupo para adultos de 21 a 60 años',
+      'Atención de crisis suicidas, desde los 15 años',
+      'Trauma y trastornos de ansiedad',
+      'Grupo para mujeres con bebés de hasta 6 meses',
+      'Diagnóstico para niños de 5 a 11 años',
+    ],
+    access: ['Pedir hora en la secretaría del Anexo, por teléfono, por correo o en persona.'],
+    cost: 'Gratis.',
+    free: true,
+    professionals: ['Son prácticas de formación con supervisión docente.'],
+    places: [
+      {
+        name: 'Anexo de la Facultad de Psicología',
+        address: 'Mercedes 1737 esquina Gaboto',
+        department: 'Montevideo',
+      },
+    ],
+    phones: [
+      {
+        number: '2409 2227',
+        note: 'Secretaría del Anexo',
+      },
+    ],
+    mail: 'anexo@psico.edu.uy',
+    site: 'https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+    hours: 'Secretaría: lunes a viernes de 10 a 16.',
+    unknowns: ['Cuánto se espera', 'Si atienden en enero y febrero', 'Cuánto dura cada tratamiento'],
+    caveat:
+      'La página de la Facultad no abría desde acá: se leyó la copia de Internet Archive del 16 de mayo de 2026. Confirmá cupos y horarios antes de ir.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'Facultad de Psicología, Udelar (copia de Internet Archive)',
+        url: 'https://web.archive.org/web/20260516021901id_/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
+      },
+      {
+        name: 'Intendencia de Montevideo: Espacio Contás',
+        url: 'https://montevideo.gub.uy/area-tematica/inclusion-social/infancia-adolescencia-y-juventud/acciones-para-la-ninez-y-adolescencias/espacio-contas',
+      },
+      {
+        name: 'MSP: prestaciones en salud mental',
+        url: 'https://www.gub.uy/ministerio-salud-publica/salud-mental',
+      },
+    ],
+  },
+  {
     slug: 'audepp',
     name: 'AUDEPP, Comisión de Derivaciones',
     kind: 'psicoterapia',
@@ -473,69 +533,6 @@ export const PSICOTERAPIA: Service[] = [
       {
         name: 'Equipo DBT Montevideo, Contacto',
         url: 'https://dbtmontevideo.com/contacto/',
-      },
-    ],
-  },
-  {
-    slug: 'facultad-psicologia-udelar-anexo',
-    name: 'Facultad de Psicología (Udelar), atención psicológica en el Edificio Anexo',
-    kind: 'psicoterapia',
-    runBy: 'universidad',
-    people: ['ninos', 'adolescentes', 'adultos', 'familias'],
-    summary: 'Atención psicológica gratuita de la universidad pública, a cargo de estudiantes avanzados con docentes.',
-    about: [
-      'Son las prácticas de estudiantes avanzados de la Licenciatura en Psicología, con apoyo de docentes de la Facultad.',
-      'Cada servicio tiene su público: niños y adolescentes, escolares de 5 a 11 años, adultos de 21 a 60, parejas y familias, trauma y ansiedad, mujeres con un bebé de hasta 6 meses.',
-      'Hay un servicio para crisis suicidas, para adultos y adolescentes mayores de 15 años. Se agenda día y hora, y los lugares son limitados: no reemplaza a una emergencia.',
-    ],
-    offers: [
-      'Psicoterapia individual',
-      'Atención en grupo',
-      'Psicoterapia de parejas y familias',
-      'Diagnóstico breve para escolares',
-      'Atención de trauma y ansiedad',
-      'Intervención en crisis suicidas, con agenda',
-      'Grupo para mujeres con un bebé de hasta 6 meses',
-    ],
-    access: [
-      'Pedí hora en la secretaría del Anexo: en persona, por teléfono o por correo.',
-      'El grupo para madres recientes se pide con el formulario de la página.',
-      'La Facultad también atiende a personas afrodescendientes del Municipio B, mayores de 10 años, por seadr@psico.edu.uy, y a funcionarios de ASSE y del MSP y sus familias, por sappa@psico.edu.uy.',
-    ],
-    cost: 'Gratis.',
-    free: true,
-    places: [
-      {
-        name: 'Edificio Anexo',
-        address: 'Mercedes 1737, entre Gaboto y Magallanes',
-        department: 'Montevideo',
-      },
-    ],
-    phones: [
-      {
-        number: '2409 2227',
-        note: 'secretaría del Anexo',
-      },
-    ],
-    mail: 'anexo@psico.edu.uy',
-    site: 'https://www.psico.edu.uy/servicios-a-la-comunidad',
-    hours: 'Lunes a viernes de 10 a 16 (secretaría)',
-    unknowns: ['Cuánto se espera por un lugar', 'Si atienden en enero y en otros recesos', 'Si hay consultas en línea'],
-    caveat:
-      'El sitio de la Facultad no respondió desde nuestra conexión: los datos salen de copias de archivo de sus páginas, de mayo a setiembre de 2026.',
-    checkedOn: '2026-12-24',
-    sources: [
-      {
-        name: 'Facultad de Psicología, Atención psicológica (copia de archivo)',
-        url: 'http://web.archive.org/web/20260516021901/https://psico.edu.uy/servicios-a-la-comunidad/atencion-psicologica',
-      },
-      {
-        name: 'Facultad de Psicología, Servicios a la comunidad (copia de archivo)',
-        url: 'http://web.archive.org/web/20260918223331/https://www.psico.edu.uy/servicios-a-la-comunidad',
-      },
-      {
-        name: 'Facultad de Psicología, Edificio Anexo (copia de archivo)',
-        url: 'http://web.archive.org/web/20260717055728/https://www.psico.edu.uy/institucional/anexo',
       },
     ],
   },

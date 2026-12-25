@@ -49,7 +49,7 @@ describe('entries', () => {
     for (const department of departmentsOf(service)) expect(DEPARTMENTS).toContain(department);
     // What a phone dials: a short line (*1020, 1934), or eight or nine digits with or without the country, or 0800.
     for (const { number } of phonesOf(service))
-      expect(number).toMatch(/^(\*?\d{3,4}|0800 \d{4}|2\d{3} \d{4}|4\d{3} \d{4}|09\d \d{3} \d{3}|\*\d{4})$/);
+      expect(number).toMatch(/^(\*?\d{3,4}|0800 \d{4}|1950 \d{4}|2\d{3} \d{4}|4\d{3} \d{4}|09\d \d{3} \d{3}|\*\d{4})$/);
     // Somebody who reads the page can reach the service.
     expect(phonesOf(service).length + (service.mail ? 1 : 0) + (service.site ? 1 : 0) + service.places.length).toBeGreaterThan(0);
     // Two places written the same would be one place twice (they are its keys).
