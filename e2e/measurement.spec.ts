@@ -243,6 +243,12 @@ test('Clarity comes without its cookie, and the marks of other sites leave the a
   await page.goBack();
   await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
   await expect(page.locator('main h1')).toHaveText(/noticias/i);
+  // Pressing the link to the page one is already on is not another visit.
+  await page.goto('/noticias?fbclid=quien-es');
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.locator('header').getByRole('link', { name: 'Noticias', exact: true }).first().click();
+  await page.waitForTimeout(400);
+  expect(await sent(page)).toHaveLength(1);
 });
 
 test('whoever said yes before Microsoft was named is asked again, and is not measured meanwhile', async ({ page, context }) => {
@@ -303,7 +309,7 @@ test('a phone link or a new tab does not end the measurement, and help does', as
   await page.evaluate(() => {
     const noCall = (event: Event) => (event.target as Element).closest('a[href^="tel:"]') && event.preventDefault();
     window.addEventListener('click', noCall, true);
-    for (const type of ['click', 'contextmenu', 'mousedown', 'mouseup'])
+    for (const type of ['click', 'contextmenu', 'mousedown', 'mouseup', 'touchstart', 'touchend'])
       window.addEventListener(type, () => document.body.classList.add('heard'));
   });
   await page.locator('main a[href^="tel:"]').first().dispatchEvent('click');
@@ -311,6 +317,7 @@ test('a phone link or a new tab does not end the measurement, and help does', as
   await help.click({ button: 'right' });
   const [tab] = await Promise.all([context.waitForEvent('page'), help.click({ modifiers: ['ControlOrMeta'] })]);
   await tab.close();
+  for (const type of ['touchstart', 'touchend']) await help.dispatchEvent(type);
   await expect(page.locator('body.heard')).toHaveCount(0);
   expect(await off(page)).toBe(false);
   await help.click();

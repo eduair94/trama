@@ -90,7 +90,8 @@ function lock() {
  */
 export function Measurement({ gaId, clarityId }: Tools) {
   const path = usePathname();
-  const query = useSearchParams().toString();
+  // Without the marks of other sites: the router learns later that they left the address, and that is not another visit.
+  const query = new URL(withoutClickIds(`https://trama.invalid/?${useSearchParams()}`)).search;
   const running = useRef(false);
   /** How many times the back button brought this same page back: each one is a visit. */
   const [returns, setReturns] = useState(0);
