@@ -203,6 +203,8 @@
     100% 100%,
     100% 100%;
   mask-composite: intersect;
+  /* Where its edge falls between two pixels, as on a screen at 150 %, Chrome paints a line that no mask covers. */
+  clip-path: inset(1px);
 }
 /* While the letters arrive, others that take the same room: the page does not move when they do. Measured on real text. */
 @font-face {
