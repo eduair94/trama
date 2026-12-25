@@ -68,15 +68,15 @@ const FOOTER = [
   { href: '/como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/correcciones', label: 'Correcciones' },
   { href: '/contacto', label: 'Contacto' },
+  { href: '/feed.xml', label: 'RSS' },
   { href: '/privacidad', label: 'Privacidad' },
   { href: '/accesibilidad', label: 'Accesibilidad' },
-  { href: '/feed.xml', label: 'RSS' },
 ];
 
 export const Footer = () => (
   <footer data-chrome className="border-t-3 border-line py-8 font-sans text-small">
     <Page className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
-      <div className="max-w-text space-y-2.5">
+      <div className="stack max-w-text">
         <p>
           Trama reúne información pública y enlaza siempre a la fuente. Los textos los escribe una IA con controles automáticos. Todavía no
           los revisa un profesional de la salud.
@@ -86,9 +86,11 @@ export const Footer = () => (
           Responsable: {SITE.responsible}. Código abierto en <Outside href={SITE.repo}>GitHub</Outside>. Textos y datos propios con licencia{' '}
           <Outside href={SITE.license}>CC BY 4.0</Outside>.
         </p>
+        <p className="text-muted">Hecho con amor pensando en T. Si algún día visitas este sitio, espero sepas que nunca dejé de amarte.</p>
       </div>
       <nav aria-label="Sobre el sitio">
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-x-6 md:grid-cols-1">
+        {/* The margin takes back the air of the 44 px targets, so the first link is level with the text. */}
+        <ul className="-my-3 columns-2 gap-x-8 lg:columns-3">
           {FOOTER.map((link) => (
             <li key={link.href}>
               <Inside href={link.href} alone>
@@ -98,9 +100,6 @@ export const Footer = () => (
           ))}
         </ul>
       </nav>
-      <p className="text-muted md:col-span-2">
-        Hecho con amor pensando en T. Si algún día visitas este sitio, espero sepas que nunca dejé de amarte.
-      </p>
     </Page>
   </footer>
 );
