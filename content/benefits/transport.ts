@@ -887,7 +887,7 @@ export const TRANSPORT: Benefit[] = [
       },
       {
         name: 'Intendencia de Maldonado, políticas para personas con discapacidad',
-        url: 'http://www.maldonado.gub.uy/noticias/maldonado-inclusivo-politicas-personas-discapacidad-que-mejoran-su-calidad-vida',
+        url: 'https://www.maldonado.gub.uy/noticias/maldonado-inclusivo-politicas-personas-discapacidad-que-mejoran-su-calidad-vida',
       },
     ],
   },
@@ -1149,14 +1149,14 @@ export const TRANSPORT: Benefit[] = [
       'Te evalúa el Servicio Médico Municipal.',
     ],
     phones: [],
-    link: 'http://www.impo.com.uy/bases/decretos-junta-depart-soriano/3957-2017',
+    link: 'https://www.impo.com.uy/bases/decretos-junta-depart-soriano/3957-2017',
     unknowns: ['La página del trámite, los papeles y un teléfono: no los encontramos.', 'Si la ordenanza cambió después de 2017.'],
     caveat: 'Sale del texto de la ordenanza de 2017, que usa un lenguaje viejo. Confirmá con la Intendencia antes de ir.',
     checkedOn: '2026-12-24',
     sources: [
       {
         name: 'IMPO, Decreto 3957/017 de Soriano, artículos 11.23 y 11.24',
-        url: 'http://www.impo.com.uy/bases/decretos-junta-depart-soriano/3957-2017',
+        url: 'https://www.impo.com.uy/bases/decretos-junta-depart-soriano/3957-2017',
       },
     ],
   },
