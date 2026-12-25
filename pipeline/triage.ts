@@ -7,9 +7,10 @@ import { topicKeys, TOPICS, type Topic } from '@/lib/site';
 import { freeSlug } from '@/lib/stories';
 import { clip } from '@/lib/text';
 import { ask } from './ai';
-import { aroundSubject } from './subject';
 
 const BATCH = 10;
+/** Whole norms are long: a batch closes before it passes this many characters. */
+const BATCH_TEXT = 80_000;
 const RECENT_DAYS = 21;
 
 const Triage = z.object({
@@ -33,7 +34,7 @@ const SYSTEM = `Sos editor de Trama, un sitio público uruguayo que reúne notic
 SE QUEDA (keep = true): hechos sobre salud mental EN URUGUAY: servicios y acceso a la atención, normas, decisiones oficiales sobre tratamientos de salud mental o de adicciones (qué medicamento o terapia se autoriza, qué tienen que cubrir los prestadores, quién lo puede indicar y por cuánto tiempo), presupuesto, planes y anuncios oficiales, prevención, datos oficiales, posiciones de instituciones y gremios de la salud, proyectos comunitarios, investigación hecha en Uruguay o con autores en Uruguay sobre salud mental, llamados laborales y cursos para profesionales de la salud mental.
 SE DESCARTA (keep = false): casos individuales (crimen, muerte, desaparición, enfermedad de una persona, famosos), salvo que la publicación trate de la respuesta de una institución; columnas de opinión, entrevistas de vida, consejos de bienestar, horóscopos, publicidad; noticias de otro país; notas donde la salud mental es una mención al pasar; reels o saludos institucionales sin información nueva; investigación sin relación con la salud mental.
 
-NORMATIVA DEL MSP: una ordenanza o un decreto se queda si cambia algo para la atención, los tratamientos o los derechos en salud mental, aunque también trate de otras cosas: por ejemplo, si uno de varios medicamentos es para la salud mental o para dejar una adicción. Un medicamento cuenta si la norma lo indica para la salud mental o una adicción, o si ése es su uso principal (antidepresivos, antipsicóticos, ansiolíticos, hipnóticos, estabilizadores del ánimo, los que se usan para el TDAH). Se descarta si sólo la nombra en los fundamentos o en una lista, y también las designaciones y renuncias. Las normas sobre eutanasia o muerte digna se descartan siempre, aunque hablen de aptitud psíquica: no tratan de la atención en salud mental.
+NORMATIVA DEL MSP: una ordenanza o un decreto se queda si cambia algo para la atención, los tratamientos o los derechos en salud mental, aunque también trate de otras cosas: por ejemplo, si uno de varios medicamentos es para la salud mental o para dejar una adicción. Un medicamento cuenta si la norma lo indica para la salud mental o una adicción, o si ése es su uso principal (antidepresivos, antipsicóticos, ansiolíticos, hipnóticos, estabilizadores del ánimo, los que se usan para el TDAH). Se descarta si sólo la nombra en los fundamentos o en una lista, si regula la atención de otra enfermedad y sólo suma a un especialista en salud mental al equipo, y también las designaciones y renuncias. Las normas sobre eutanasia o muerte digna se descartan siempre, aunque hablen de aptitud psíquica: no tratan de la atención en salud mental.
 
 RESPUESTAS DEL MSP A PEDIDOS DE INFORMACIÓN: se queda SÓLO la que informa que un medicamento de salud mental o de adicciones ya está registrado o aprobado en Uruguay, aunque todavía no se venda y aunque el pedido incluya otros. Todo lo demás se descarta, aunque trate de salud mental: solicitudes en trámite, que no hay registros o que no tiene la información, listados generales, reacciones adversas (que nadie las haya notificado no quiere decir que no existan), intentos de autoeliminación, estadísticas de recetas o de consumo, y la que sólo nombra el medicamento en la pregunta. Si ya hay una nota sobre el registro del mismo medicamento, es el mismo hecho.
 
@@ -54,12 +55,28 @@ interface Item {
 }
 
 const MAX_TEXT = 3_000;
-/** The first lines of a norm are its formalities, and what matters can be one line of a long list. */
-const MAX_NORM = 8_000;
+/** In a norm or an answer what matters can be one line of a long list, about a medicine with a name nobody here knows yet. */
 const textOf = (item: Item) =>
-  sourceOf(item.source)?.byText ? `${item.excerpt}\n${aroundSubject(item.body, MAX_NORM)}` : clip(item.excerpt || item.body, MAX_TEXT);
+  sourceOf(item.source)?.byText ? `${item.excerpt}\n${item.body}` : clip(item.excerpt || item.body, MAX_TEXT);
 const describe = (item: Item, n: number) =>
   `[${n}] ${sourceName(item.source)}, ${dayOf(item.published_at)}\nTítulo: ${item.title}\nTexto: ${textOf(item)}`;
+
+/** Splits the items in the batches each question carries, in the same order. */
+function inBatches(items: Item[]) {
+  const batches: Item[][] = [];
+  let size = 0;
+  for (const item of items) {
+    const length = textOf(item).length;
+    const last = batches.at(-1);
+    if (last && last.length < BATCH && size + length <= BATCH_TEXT) last.push(item);
+    else {
+      batches.push([item]);
+      size = 0;
+    }
+    size += length;
+  }
+  return batches;
+}
 
 function openStory(item: Item, verdict: Verdict, process: string | null) {
   const result = run(
@@ -109,8 +126,7 @@ export async function triage() {
   ).filter((item) => item.body || !sourceOf(item.source)?.byText);
   // Notes that can stand on their own go first, so a lead finds the story it belongs to.
   pending.sort((a, b) => Number(isLead(a.source)) - Number(isLead(b.source)));
-  for (let start = 0; start < pending.length; start += BATCH) {
-    const items = pending.slice(start, start + BATCH);
+  for (const items of inBatches(pending)) {
     // The ministry answers about the same medicine more than once, months apart, and a story has no
     // treatment until it is written.
     const recent = all<{ id: number; title: string; happened_on: string }>(

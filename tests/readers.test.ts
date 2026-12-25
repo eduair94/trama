@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { filterByText, isTimeToRead, keep, saveItem, withoutRepeats } from '@/pipeline/collect';
+import { giveUpOnText, isTimeToRead, keep, saveItem, withoutRepeats } from '@/pipeline/collect';
 import {
   articleText,
   cleanUrl,
@@ -13,7 +13,7 @@ import {
   readSource,
   spanishDate,
 } from '@/pipeline/readers';
-import { aroundSubject, mentionsSubject } from '@/pipeline/subject';
+import { mentionsSubject } from '@/pipeline/subject';
 import { fetchText } from '@/pipeline/http';
 import { get, run } from '@/lib/db';
 import { SOURCES } from '@/lib/sources';
@@ -123,7 +123,7 @@ describe('norms of the ministry', () => {
   });
 });
 
-describe('a source filtered by its whole text', () => {
+describe('a source read by its whole text', () => {
   const source = SOURCES.find((candidate) => candidate.reader === 'norms')!;
   const found = (title: string, day: string, url = title) => ({
     url: `https://a.uy/${url}`,
@@ -139,22 +139,9 @@ describe('a source filtered by its whole text', () => {
   const state = (id: number) => get<{ state: string }>('SELECT state FROM items WHERE id = ?', id)!.state;
   afterEach(() => void run('DELETE FROM items'));
 
-  test('goes on when the text names a treatment its title does not, or changes the formulary', () => {
-    const texts = [
-      'Autorízase la sertralina.',
-      'Modificación al Formulario Terapéutico de Medicamentos: litio, vía oral.',
-      'Apruébase el uso de bacitracina.',
-    ];
-    const states = texts.map((text, n) => {
-      const item = add(`Norma ${n}`);
-      filterByText(item, text);
-      return state(item.id);
-    });
-    expect(states).toEqual(['new', 'new', 'off']);
-  });
   test('waits for a text that is not printed yet, but not for ever', () => {
     const [recent, old] = [add('Decreto nuevo', '2026-12-10'), add('Decreto viejo', '2026-10-10')];
-    for (const item of [recent, old]) filterByText(item, '', '2026-12-24');
+    for (const item of [recent, old]) giveUpOnText(item, '2026-12-24');
     expect([state(recent.id), state(old.id)]).toEqual(['new', 'off']);
   });
   test('a norm listed twice is one, on the day it was signed, also when it is listed again later', () => {
@@ -177,13 +164,6 @@ describe('a source filtered by its whole text', () => {
     await readSource({ ...source, days: 400 }, new Date().toISOString());
     vi.unstubAllGlobals();
     expect(asked.map((url) => url.split('?')[1])).toEqual(['page=0', 'page=1', 'page=2']);
-  });
-  test('the model sees the part that names the subject', () => {
-    const text = `${'Visto lo dispuesto. '.repeat(400)}Incorporar clozapina.${' Comuníquese.'.repeat(400)}`;
-    const part = aroundSubject(text, 900);
-    expect(part).toContain('Incorporar clozapina');
-    expect(part.length).toBeLessThanOrEqual(902);
-    expect(aroundSubject('Salud mental, desde el principio.', 900)).toBe('Salud mental, desde el principio.');
   });
 });
 
@@ -236,14 +216,17 @@ describe('answers of the ministry to requests for information', () => {
     return asked;
   };
 
-  test('only those on medicines count', () => {
-    const at = (title: string, excerpt = '') => ({ url: `https://a.uy/${title}`, title, excerpt, published: '2026-07-06T12:00:00Z' });
-    const medicine = at('Productos en registro', 'Con el principio activo lisdexanfetamina');
-    const drug = at('Uso de Clozapina en Uruguay');
-    expect(keep(source, [medicine, drug, at('Farmacias de El Pinar'), at('Cantidad de suicidios')], '2026-12-24')).toEqual([
-      medicine,
-      drug,
-    ]);
+  test('every one inside the window goes on, whatever its title names: the model sorts them by their text', () => {
+    const at = (title: string, day = '2026-07-06') => ({
+      url: `https://a.uy/${title}`,
+      title,
+      excerpt: '',
+      published: `${day}T12:00:00Z`,
+    });
+    const inside = ['Uso de Clozapina en Uruguay', 'Unidades vendidas de zuranolona', 'Listado de productos', 'Cantidad de suicidios'].map(
+      (title) => at(title),
+    );
+    expect(keep(source, [...inside, at('Registro de zuranolona', '2025-07-06')], '2026-12-24')).toEqual(inside);
   });
   test('the first read goes back a year, across lists; the next ones stop where the last one was', async () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T12:00:00Z'), toFake: ['Date'] });
