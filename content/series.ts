@@ -189,3 +189,314 @@ export const ATTEMPTS: { year: number; records: number; note?: string; source: S
     },
   },
 ];
+
+/** Deaths and person-years (mid-year population of each year, added up) of one sex in one age group. */
+type Risk = [deaths: number, personYears: number];
+/**
+ * Deaths by suicide and population of the same years, by five-year age group (the last one is 90 and over), in three
+ * periods: 1997-2001, 2021-2024 and 2025. Deaths come from the yearly files of `VITAL_STATISTICS`; 1997 is the first year with
+ * the current classification of causes, and 2002 is left out because it was the year of the crisis. Deaths with no age on record
+ * (30 in the first period) are not here. Read on 2026-12-25.
+ */
+export const SUICIDE_RISK: { from: number; men: [Risk, Risk, Risk]; women: [Risk, Risk, Risk] }[] = [
+  {
+    from: 10,
+    men: [
+      [11, 672611],
+      [6, 484114],
+      [3, 122012],
+    ],
+    women: [
+      [7, 651898],
+      [6, 463979],
+      [4, 116631],
+    ],
+  },
+  {
+    from: 15,
+    men: [
+      [86, 663470],
+      [101, 487855],
+      [20, 120708],
+    ],
+    women: [
+      [28, 647967],
+      [51, 471568],
+      [11, 115824],
+    ],
+  },
+  {
+    from: 20,
+    men: [
+      [173, 679756],
+      [225, 495485],
+      [52, 121727],
+    ],
+    women: [
+      [33, 667458],
+      [74, 490529],
+      [11, 119741],
+    ],
+  },
+  {
+    from: 25,
+    men: [
+      [158, 620747],
+      [302, 513701],
+      [59, 125847],
+    ],
+    women: [
+      [35, 612301],
+      [52, 521602],
+      [13, 127273],
+    ],
+  },
+  {
+    from: 30,
+    men: [
+      [123, 557016],
+      [227, 496024],
+      [66, 125137],
+    ],
+    women: [
+      [31, 560085],
+      [50, 507690],
+      [13, 128085],
+    ],
+  },
+  {
+    from: 35,
+    men: [
+      [124, 541153],
+      [221, 480765],
+      [50, 122513],
+    ],
+    women: [
+      [40, 558016],
+      [43, 491737],
+      [13, 126144],
+    ],
+  },
+  {
+    from: 40,
+    men: [
+      [149, 503369],
+      [171, 469256],
+      [44, 116326],
+    ],
+    women: [
+      [35, 531851],
+      [64, 485948],
+      [14, 119810],
+    ],
+  },
+  {
+    from: 45,
+    men: [
+      [147, 445259],
+      [167, 462349],
+      [33, 118436],
+    ],
+    women: [
+      [48, 478166],
+      [56, 477878],
+      [10, 123404],
+    ],
+  },
+  {
+    from: 50,
+    men: [
+      [145, 402753],
+      [152, 408235],
+      [45, 106617],
+    ],
+    women: [
+      [41, 437978],
+      [60, 427897],
+      [10, 111070],
+    ],
+  },
+  {
+    from: 55,
+    men: [
+      [142, 366690],
+      [137, 378386],
+      [32, 94315],
+    ],
+    women: [
+      [44, 403414],
+      [57, 406019],
+      [5, 100717],
+    ],
+  },
+  {
+    from: 60,
+    men: [
+      [161, 330377],
+      [153, 358523],
+      [20, 91372],
+    ],
+    women: [
+      [25, 381619],
+      [38, 395646],
+      [14, 100380],
+    ],
+  },
+  {
+    from: 65,
+    men: [
+      [152, 302577],
+      [151, 303496],
+      [21, 79298],
+    ],
+    women: [
+      [34, 373885],
+      [52, 352442],
+      [2, 91652],
+    ],
+  },
+  {
+    from: 70,
+    men: [
+      [146, 243252],
+      [115, 229477],
+      [26, 60855],
+    ],
+    women: [
+      [29, 329547],
+      [25, 293078],
+      [8, 76422],
+    ],
+  },
+  {
+    from: 75,
+    men: [
+      [123, 165459],
+      [124, 168109],
+      [15, 43769],
+    ],
+    women: [
+      [18, 253316],
+      [23, 242395],
+      [9, 62271],
+    ],
+  },
+  {
+    from: 80,
+    men: [
+      [91, 94505],
+      [89, 108572],
+      [20, 27968],
+    ],
+    women: [
+      [20, 171361],
+      [17, 183976],
+      [3, 46775],
+    ],
+  },
+  {
+    from: 85,
+    men: [
+      [46, 46569],
+      [53, 56837],
+      [16, 14555],
+    ],
+    women: [
+      [11, 98350],
+      [14, 122698],
+      [1, 30599],
+    ],
+  },
+  {
+    from: 90,
+    men: [
+      [23, 20014],
+      [31, 26865],
+      [4, 6847],
+    ],
+    women: [
+      [5, 52001],
+      [8, 80404],
+      [1, 20327],
+    ],
+  },
+];
+/** Mid-year estimates (1996-2023) and projections (from 2024) made after the 2023 census. */
+export const POPULATION: Source = {
+  name: 'INE, estimaciones y proyecciones de población, revisión 2025',
+  url: 'https://www.gub.uy/instituto-nacional-estadistica/estimaciones_proyecciones',
+};
+/** Average population of 2019 to 2024, the years of `SUICIDE_BY_DEPARTMENT`, from `POPULATION`. */
+export const POPULATION_BY_DEPARTMENT: Record<string, number> = {
+  Artigas: 77499,
+  Canelones: 601002,
+  'Cerro Largo': 91079,
+  Colonia: 135213,
+  Durazno: 61710,
+  Flores: 26381,
+  Florida: 70314,
+  Lavalleja: 59378,
+  Maldonado: 208712,
+  Montevideo: 1320061,
+  Paysandú: 121639,
+  'Río Negro': 57417,
+  Rivera: 109273,
+  Rocha: 80039,
+  Salto: 135890,
+  'San José': 118760,
+  Soriano: 84057,
+  Tacuarembó: 96001,
+  'Treinta y Tres': 48250,
+};
+
+/** Records of attempts per 100,000 people in 2024, by five-year age group from 10-14 to 90 and over. Page 24 is a picture: read by eye. */
+export const ATTEMPT_RATES_2024: { source: Source; women: number[]; men: number[] } = {
+  source: { ...ATTEMPTS[1]!.source, name: 'MSP, 17/07/2025, pág. 24' },
+  women: [294.12, 708.15, 552.35, 330.28, 292.86, 234.43, 194.31, 218.06, 181.38, 120.64, 73.44, 71.59, 68.7, 35.8, 71.99, 49.83, 32.93],
+  men: [41.38, 184.09, 242.97, 191.4, 145.67, 141.24, 103.03, 71.77, 53.62, 42.9, 50.08, 35.1, 24.11, 57.25, 59.61, 76.69, 37.54],
+};
+/** Records of attempts and the people they belong to, in the years when both were published. */
+export const ATTEMPTS_AND_PEOPLE: { year: number; records: number; people: number; source: Source }[] = [
+  {
+    year: 2023,
+    records: 4723,
+    people: 4274,
+    source: { name: 'Rando y otros, Psychiatry International, 2025', url: 'https://www.mdpi.com/2673-5318/6/1/33' },
+  },
+  { year: 2025, records: 6140, people: 5144, source: ATTEMPTS.at(-1)!.source },
+];
+
+/** Students of 13 to 17 years who said they had attempted suicide in the last twelve months, in 100, with its margin. Page 2. */
+export const SCHOOL_SURVEY = {
+  year: 2019,
+  students: 3162,
+  women: { share: 14.3, low: 12.1, high: 16.8 },
+  men: { share: 8.9, low: 7.0, high: 11.4 },
+  source: {
+    name: 'OMS y MSP, Encuesta Mundial de Salud Escolar, Uruguay, 2019',
+    url: 'https://cdn.who.int/media/docs/default-source/ncds/ncd-surveillance/data-reporting/uruguay/2019-uruguay-gshs-fact-sheet.pdf?sfvrsn=4e4b70f9_1&download=true',
+  } satisfies Source,
+};
+
+/**
+ * Deaths of undetermined intent (Y10-Y34) and deaths with an ill-defined cause (R00-R99) beside all deaths, from the yearly
+ * files of `VITAL_STATISTICS`.
+ */
+export const UNCLEAR_DEATHS: { year: number; intent: number; cause: number; all: number }[] = [
+  { year: 2010, intent: 17, cause: 2807, all: 33156 },
+  { year: 2011, intent: 6, cause: 3011, all: 32724 },
+  { year: 2012, intent: 5, cause: 3310, all: 33354 },
+  { year: 2013, intent: 17, cause: 2959, all: 32698 },
+  { year: 2014, intent: 18, cause: 2821, all: 32122 },
+  { year: 2015, intent: 11, cause: 2721, all: 32967 },
+  { year: 2016, intent: 14, cause: 2856, all: 34273 },
+  { year: 2017, intent: 14, cause: 2729, all: 33173 },
+  { year: 2018, intent: 1, cause: 3150, all: 34128 },
+  { year: 2019, intent: 35, cause: 3479, all: 34807 },
+  { year: 2020, intent: 45, cause: 3466, all: 32638 },
+  { year: 2021, intent: 64, cause: 4458, all: 41168 },
+  { year: 2022, intent: 57, cause: 4894, all: 39322 },
+  { year: 2023, intent: 70, cause: 4683, all: 34678 },
+  { year: 2024, intent: 75, cause: 5058, all: 35958 },
+  { year: 2025, intent: 75, cause: 4435, all: 34860 },
+];

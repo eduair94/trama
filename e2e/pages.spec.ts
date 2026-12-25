@@ -42,6 +42,7 @@ const PAGES = [
   '/datos',
   '/investigacion',
   '/investigacion/que-falta',
+  '/investigacion/conclusiones',
   '/investigacion/cruces',
   '/investigacion/trabajos?tema=suicidio&edad=mayores',
   '/investigacion/trabajos?q=nadaquever',

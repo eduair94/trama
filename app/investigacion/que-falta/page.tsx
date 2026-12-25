@@ -132,9 +132,12 @@ export default function Missing() {
               'Muchos resultados quedan en jornadas y monografías que no llegan a un catálogo abierto. Publicarlos también llena un hueco.',
             ]}
           />
-          <p className="mt-3">
+          <p className="mt-3 flex flex-wrap gap-x-6">
             <Inside href="/investigacion/cruces" alone strong>
               Ver las cifras por edad, departamento y tema
+            </Inside>{' '}
+            <Inside href="/investigacion/conclusiones" alone strong>
+              Lo que aparece al cruzar los datos
             </Inside>
           </p>
         </Section>
