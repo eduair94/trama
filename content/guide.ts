@@ -11,8 +11,11 @@ export const AUDIENCES = {
 } as const;
 export type Audience = keyof typeof AUDIENCES;
 
-const MENTAL_HEALTH_LAW: Source = { name: 'IMPO, Ley 19.529 de Salud Mental', url: 'https://www.impo.com.uy/bases/leyes/19529-2017' };
-const PATIENTS_LAW: Source = {
+export const MENTAL_HEALTH_LAW: Source = {
+  name: 'IMPO, Ley 19.529 de Salud Mental',
+  url: 'https://www.impo.com.uy/bases/leyes/19529-2017',
+};
+export const PATIENTS_LAW: Source = {
   name: 'IMPO, Ley 18.335 de derechos de pacientes',
   url: 'https://www.impo.com.uy/bases/leyes/18335-2008',
 };

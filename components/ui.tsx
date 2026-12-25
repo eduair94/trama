@@ -315,19 +315,21 @@ export const whenOf = (milestone: Milestone) => (
   </>
 );
 
-/** Every outside link says it is one, and the address stays readable for people who cannot see the page. */
+/** Every outside link says it is one, and the address stays readable for people who cannot see the page. `alone`: as in `Inside`. */
 export const Outside = ({
   href,
   lang,
+  alone,
   children,
   className = 'link',
 }: {
   href: string;
   lang?: string;
+  alone?: boolean;
   children: ReactNode;
   className?: string;
 }) => (
-  <a href={href} lang={lang} rel="noopener external" className={className}>
+  <a href={href} lang={lang} rel="noopener external" className={cx(alone && 'inline-flex min-h-11 items-center', className)}>
     {children}
   </a>
 );
