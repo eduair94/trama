@@ -39,6 +39,11 @@ for (const width of [390, 320])
         await expect(nav).toBeHidden();
         await expect(line).toBeFocused();
         await expect(line).toBeInViewport();
+
+        // Choosing the same one again folds it too.
+        await line.click();
+        await nav.getByRole('link', { name: label, exact: true }).click();
+        await expect(nav).toBeHidden();
       });
   });
 

@@ -1,5 +1,5 @@
-import { LineTerms, Numbered, PageIndex, Report, StepList, StepText } from '@/components/blocks';
-import { Box, Card, Columns, Day, Heading, Inside, Outside, Phone, Section, Small } from '@/components/ui';
+import { Doors, LineTerms, Numbered, PageIndex, Report, StepList, StepText } from '@/components/blocks';
+import { Box, Card, Columns, Day, Heading, Outside, Phone, Section, Small } from '@/components/ui';
 import { CARE_STEPS, CHECKED_ON, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES, type Step } from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
 
@@ -12,6 +12,16 @@ const SECTIONS = {
   acompanar: 'Cómo acompañar a alguien',
   reclamar: 'Si no te atienden',
 };
+
+const DOORS = [
+  ['/consulta', 'Tu consulta con el psiquiatra', 'Qué esperar, qué contarle y qué preguntarle.'],
+  ['/psiquiatras', 'Lista de psiquiatras', 'Dónde trabajan, en qué horarios y cuánto cuesta cuando se publica.'],
+  ['/servicios', 'Servicios de salud mental', 'Rehabilitación, clínicas, atención pública, psicoterapia y grupos.'],
+  ['/guia', 'Derechos y trámites', 'Internación, historia clínica, licencias, pensiones y recetas.'],
+  ['/adicciones', 'Adicciones', 'Por dónde empezar en cada tema, grupos y recursos.'],
+  ['/trastornos', 'Trastornos', 'Por dónde empezar en cada tema, grupos y recursos.'],
+  ['/beneficios', 'Beneficios', 'Boletos, subsidios, pensiones y cómo empezar el trámite con tu psiquiatra.'],
+] as const;
 
 const Steps = ({ steps }: { steps: Step[] }) => (
   <div className="mt-4">
@@ -85,25 +95,7 @@ export default function Help() {
             andá directo a la emergencia.
           </p>
           <Steps steps={CARE_STEPS} />
-          <p className="mt-6 max-w-text">
-            <Inside href="/consulta">Tu consulta con el psiquiatra</Inside>: qué esperar, qué contarle y qué preguntarle.
-          </p>
-          <p className="max-w-text">
-            <Inside href="/psiquiatras">Lista de psiquiatras</Inside>: dónde trabajan, en qué horarios y cuánto cuesta cuando se publica.
-          </p>
-          <p className="max-w-text">
-            <Inside href="/servicios">Servicios de salud mental</Inside>: rehabilitación, clínicas, atención pública, psicoterapia y grupos.
-          </p>
-          <p className="max-w-text">
-            <Inside href="/guia">Derechos y trámites</Inside>: internación, historia clínica, licencias, pensiones y recetas.
-          </p>
-          <p className="max-w-text">
-            <Inside href="/adicciones">Adicciones</Inside> y <Inside href="/trastornos">trastornos</Inside>: por dónde empezar en cada tema,
-            grupos y recursos.
-          </p>
-          <p className="max-w-text">
-            <Inside href="/beneficios">Beneficios</Inside>: boletos, subsidios, pensiones y cómo empezar el trámite con tu psiquiatra.
-          </p>
+          <Doors two doors={DOORS} className="mt-6" />
           <Box tone="wash" className="mt-6">
             <StepText step={YOUTH_CENTRES} />
           </Box>
@@ -113,9 +105,10 @@ export default function Help() {
         </Part>
         <Part id="acompanar">
           <Steps steps={COMPANY} />
-          <p className="mt-6 max-w-text">
-            <Inside href="/familias">Guía para familiares</Inside>: cómo acompañar un trastorno mental y cómo hablar con su psiquiatra.
-          </p>
+          <Doors
+            className="mt-6"
+            doors={[['/familias', 'Guía para familiares', 'Cómo acompañar un trastorno mental y cómo hablar con su psiquiatra.']]}
+          />
         </Part>
         <Part id="reclamar">
           <Steps steps={COMPLAINTS} />

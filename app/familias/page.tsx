@@ -1,4 +1,4 @@
-import { HelpBox, PageIndex, Report, StepList, TalkLists } from '@/components/blocks';
+import { HelpBox, PageIndex, Report, StepList, TalkLists, Ways } from '@/components/blocks';
 import { Box, Columns, Day, Heading, Inside, Phone, Section } from '@/components/ui';
 import { CHECKED_ON } from '@/content/care-sources';
 import { ASK, CRISIS, START, TALKING, TELL, WITH_PSYCHIATRIST, YOURSELF } from '@/content/families';
@@ -42,23 +42,16 @@ export default function Families() {
                 </Report>
               </p>
             </Box>
-            <Box title="También puede servirte">
-              <p>
-                <Inside href="/consulta">Guía para quien va a la consulta</Inside>
-              </p>
-              <p>
-                <Inside href="/guia#familia">Internación, grupos gratis y ayuda del BPS</Inside>
-              </p>
-              <p>
-                <Inside href="/guia#persona">Licencias, pensiones e historia clínica</Inside>
-              </p>
-              <p>
-                <Inside href="/servicios?tipo=apoyo">Grupos y asociaciones de familias</Inside>
-              </p>
-              <p>
-                <Inside href="/apps">Apps de salud mental</Inside>
-              </p>
-            </Box>
+            <Ways
+              title="También puede servirte"
+              ways={[
+                ['/consulta', 'Guía para quien va a la consulta'],
+                ['/guia#familia', 'Internación, grupos gratis y ayuda del BPS'],
+                ['/guia#persona', 'Licencias, pensiones e historia clínica'],
+                ['/servicios?tipo=apoyo', 'Grupos y asociaciones de familias'],
+                ['/apps', 'Apps de salud mental'],
+              ]}
+            />
           </>
         }
       >

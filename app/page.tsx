@@ -15,6 +15,7 @@ import {
   JsonLd,
   Page,
   Phone,
+  Row,
   Section,
   Small,
   StatusMark,
@@ -114,11 +115,11 @@ export default function Home() {
             <Section id="plazos" title="Próximos plazos" className="rounded-card bg-red p-5 text-cream field">
               <ul>
                 {next.map(({ process, milestone }) => (
-                  <li key={`${process.slug}-${milestone.title}`} className="border-t border-hair py-3">
+                  <Row key={`${process.slug}-${milestone.title}`} compact>
                     <Day day={milestone.date} className="block font-bold" />
                     <Inside href={`/seguimiento/${process.slug}`}>{milestone.title}</Inside>
                     {milestone.estimated && '. Fecha estimada'}
-                  </li>
+                  </Row>
                 ))}
               </ul>
             </Section>

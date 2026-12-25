@@ -2,7 +2,23 @@ import type { ReactNode } from 'react';
 import type { TalkList } from '@/content/care-sources';
 import { NATIONAL_LINE, type Step } from '@/content/help';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
-import { Box, Bullets, Choices, Dialable, Inside, Mail, Outside, Phone, Row, Section, Small, Sources } from './ui';
+import {
+  Box,
+  Bullets,
+  Choices,
+  Dialable,
+  Entries,
+  Entry,
+  Inside,
+  Mail,
+  Outside,
+  Phone,
+  Row,
+  Section,
+  Small,
+  Sources,
+  TitleLink,
+} from './ui';
 
 /* Blocks with their own words that more than one page shows. */
 
@@ -171,21 +187,26 @@ export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
   </ul>
 );
 
-/** The parts of a long page, by `id`. */
-export const PageIndex = ({ sections }: { sections: Record<string, string> }) => (
-  <nav aria-label="En esta página">
-    <Box title="En esta página">
+/** A short menu of links, for the side column. */
+export const Ways = ({ title, ways }: { title: string; ways: readonly (readonly [href: string, name: string])[] }) => (
+  <nav aria-label={title}>
+    <Box title={title}>
       <ul className="-mx-3">
-        {Object.entries(sections).map(([id, label]) => (
-          <li key={id}>
-            <Inside href={`#${id}`} way>
-              {label}
+        {ways.map(([href, name]) => (
+          <li key={href}>
+            <Inside href={href} way>
+              {name}
             </Inside>
           </li>
         ))}
       </ul>
     </Box>
   </nav>
+);
+
+/** The parts of a long page, by `id`. */
+export const PageIndex = ({ sections }: { sections: Record<string, string> }) => (
+  <Ways title="En esta página" ways={Object.entries(sections).map(([id, label]) => [`#${id}`, label])} />
 );
 
 /** The options of a `Filter`, the one that chooses nothing first. Choosing one keeps the other filters. */
@@ -200,6 +221,28 @@ export const optionsOf = <Filters extends object, Name extends keyof Filters & s
     label,
     current: (filters[name] ?? '') === value,
   }));
+
+/** Other pages of the site and what each one is for. */
+export const Doors = ({
+  doors,
+  two,
+  className,
+}: {
+  doors: readonly (readonly [href: string, name: string, detail: string])[];
+  two?: boolean;
+  className?: string;
+}) => (
+  <Entries two={two} className={className}>
+    {doors.map(([href, name, detail]) => (
+      <Entry key={href}>
+        <TitleLink href={href} level={3}>
+          {name}
+        </TitleLink>
+        <p>{detail}</p>
+      </Entry>
+    ))}
+  </Entries>
+);
 
 /** Opens the contact form with the page it is about already written. */
 export const Report = ({ about, alone, children }: { about: string; alone?: boolean; children: ReactNode }) => (

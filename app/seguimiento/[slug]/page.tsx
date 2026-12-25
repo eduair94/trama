@@ -57,8 +57,7 @@ export default async function ProcessPage({ params, searchParams }: Props) {
                 <ul>
                   {process.positions.map((position) => (
                     <Row key={position.who} compact>
-                      <strong>{position.who}.</strong> {position.says}{' '}
-                      <Outside href={position.source.url}>{position.source.name}</Outside>
+                      <strong>{position.who}.</strong> {position.says} <Outside href={position.source.url}>{position.source.name}</Outside>
                     </Row>
                   ))}
                 </ul>

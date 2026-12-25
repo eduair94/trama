@@ -249,6 +249,7 @@ export const Filter = ({
   options,
   long,
   bare,
+  note,
 }: {
   title: string;
   /** How the line reads while nothing is chosen. The first option is the one that chooses nothing. */
@@ -256,9 +257,16 @@ export const Filter = ({
   options: Option[];
   long?: boolean;
   bare?: boolean;
+  /** What to know about the options, under them. */
+  note?: ReactNode;
 }) => {
   const chosen = options.slice(1).find((option) => option.current)?.label;
-  const choices = <Choices label={title} options={options} />;
+  const choices = (
+    <>
+      <Choices label={title} options={options} />
+      {note && <Small className="mt-3">{note}</Small>}
+    </>
+  );
   return (
     <>
       <Details summary={`${title}: ${chosen ?? none}`} className={cx(!long && 'md:hidden')}>

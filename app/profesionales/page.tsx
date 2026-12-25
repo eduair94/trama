@@ -1,9 +1,19 @@
+import { Doors } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { Body, Filter, Heading, Inside } from '@/components/ui';
 import { staticMetadata } from '@/lib/metadata';
 import { PROFESSIONAL_TOPICS, TOPICS } from '@/lib/site';
 import { findStories } from '@/lib/stories';
+
+const DOORS = [
+  ['/tratamientos', 'Tratamientos', 'Qué se autorizó, qué se cubre y quién puede indicarlo.'],
+  ['/guia#profesional', 'Qué pide la norma', 'Internación, recetas y registros.'],
+  ['/servicios', 'Servicios', 'Para derivar o coordinar.'],
+  ['/profesionales/salud-mental', 'La salud mental de quienes trabajan en salud', 'Cómo está, según los estudios.'],
+  ['/investigacion/que-falta', 'Qué falta investigar', 'Preguntas abiertas, qué estudio las respondería y quién tiene los datos.'],
+  ['/apps', 'Apps', 'Para proponer a pacientes, con sus estudios.'],
+] as const;
 
 export const metadata = staticMetadata('/profesionales');
 
@@ -15,28 +25,9 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
     <>
       <Heading title="Para profesionales">
         <p>Normativa, investigación con autores en Uruguay, llamados y cursos. Con enlace directo al documento.</p>
-        <p>
-          <Inside href="/tratamientos">Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo</Inside>
-        </p>
-        <p>
-          <Inside href="/profesionales/salud-mental">Cómo está la salud mental de quienes trabajan en salud</Inside>
-        </p>
-        <p>
-          <Inside href="/guia#profesional">Internación, recetas y registros: qué pide la norma</Inside>
-        </p>
-        <p>
-          <Inside href="/servicios">Servicios para derivar o coordinar</Inside>
-        </p>
-        <p>
-          <Inside href="/investigacion/que-falta">
-            Qué falta investigar: preguntas abiertas, qué estudio las respondería y quién tiene los datos
-          </Inside>
-        </p>
-        <p>
-          <Inside href="/apps">Apps para proponer a pacientes, con sus estudios</Inside>
-        </p>
       </Heading>
       <Body>
+        <Doors doors={DOORS} className="mb-10 sm:grid-cols-2 lg:grid-cols-3" />
         <Filter
           bare
           title="Tipo"

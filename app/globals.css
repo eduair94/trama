@@ -185,7 +185,9 @@
   mask: url('./cuts.svg') 0 0 / 22.5rem 15rem;
   pointer-events: none;
   @media (forced-colors: active) {
-    display: none;
+    & {
+      display: none;
+    }
   }
 }
 /* The same, coming in from nothing towards the side of the text. */

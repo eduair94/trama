@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/metadata';
 import type { PagePath } from '@/lib/pages';
 import { trailData } from '@/lib/structured';
 import { clip } from '@/lib/text';
-import { Emergency, HelpBox, PageIndex, Part, Report } from './blocks';
+import { Doors, Emergency, HelpBox, PageIndex, Part, Report } from './blocks';
 import { ServiceList } from './service';
 import {
   Box,
@@ -72,16 +72,7 @@ const DOORS = [
 ] as const;
 export const MoreHelp = () => (
   <Section title="También puede servirte">
-    <Entries>
-      {DOORS.map(([href, name, detail]) => (
-        <Entry key={href}>
-          <TitleLink href={href} level={3}>
-            {name}
-          </TitleLink>
-          <p>{detail}</p>
-        </Entry>
-      ))}
-    </Entries>
+    <Doors doors={DOORS} />
   </Section>
 );
 

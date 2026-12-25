@@ -1,5 +1,5 @@
-import { HelpBox, PageIndex, Report, StepList } from '@/components/blocks';
-import { Box, Columns, Day, Heading, Inside, Section } from '@/components/ui';
+import { HelpBox, PageIndex, Report, StepList, Ways } from '@/components/blocks';
+import { Box, Columns, Day, Heading, Section } from '@/components/ui';
 import { AUDIENCES, CHECKED_ON, GUIDE, type Audience } from '@/content/guide';
 import { staticMetadata } from '@/lib/metadata';
 
@@ -30,35 +30,20 @@ export default function Guide() {
                 </Report>
               </p>
             </Box>
-            <Box title="También puede servirte">
-              <p>
-                <Inside href="/ley-de-salud-mental">Qué dice la Ley de Salud Mental</Inside>
-              </p>
-              <p>
-                <Inside href="/ayuda#atenderte">Cómo atenderte con tu prestador</Inside>
-              </p>
-              <p>
-                <Inside href="/consulta">Qué contar y preguntar en la consulta</Inside>
-              </p>
-              <p>
-                <Inside href="/familias">Guía para familiares</Inside>
-              </p>
-              <p>
-                <Inside href="/ayuda#acompanar">Cómo acompañar a alguien</Inside>
-              </p>
-              <p>
-                <Inside href="/ayuda#reclamar">Cómo reclamar</Inside>
-              </p>
-              <p>
-                <Inside href="/beneficios">Boletos, subsidios y otros beneficios</Inside>
-              </p>
-              <p>
-                <Inside href="/beneficios/con-tu-psiquiatra">Cómo empezar un trámite con tu psiquiatra</Inside>
-              </p>
-              <p>
-                <Inside href="/servicios">Servicios y centros de rehabilitación</Inside>
-              </p>
-            </Box>
+            <Ways
+              title="También puede servirte"
+              ways={[
+                ['/ley-de-salud-mental', 'Qué dice la Ley de Salud Mental'],
+                ['/ayuda#atenderte', 'Cómo atenderte con tu prestador'],
+                ['/consulta', 'Qué contar y preguntar en la consulta'],
+                ['/familias', 'Guía para familiares'],
+                ['/ayuda#acompanar', 'Cómo acompañar a alguien'],
+                ['/ayuda#reclamar', 'Cómo reclamar'],
+                ['/beneficios', 'Boletos, subsidios y otros beneficios'],
+                ['/beneficios/con-tu-psiquiatra', 'Cómo empezar un trámite con tu psiquiatra'],
+                ['/servicios', 'Servicios y centros de rehabilitación'],
+              ]}
+            />
           </>
         }
       >
