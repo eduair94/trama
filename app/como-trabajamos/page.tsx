@@ -69,10 +69,15 @@ export default function Method() {
       </p>
       <h2>Lista de psiquiatras</h2>
       <p>
-        Una persona figura en la <Inside href="/psiquiatras">lista</Inside> cuando se cumplen dos cosas: una institución o su propia página
-        dice dónde atiende o enseña, y su título está en el registro del Ministerio de Salud Pública. Un programa junta los datos, la
-        mayoría cada semana, y, si el nombre puede ser de dos personas, no publica a ninguna. No hay puntajes, opiniones ni denuncias, y
-        nadie paga por figurar. Quien no quiera estar puede pedirlo desde <Inside href="/contacto">Contacto</Inside>.
+        En la <Inside href="/psiquiatras">lista</Inside> está cada persona con título de psiquiatría habilitado en el registro del
+        Ministerio de Salud Pública. El registro no dice dónde atiende ni si sigue trabajando. Un programa busca eso en las páginas de las
+        instituciones y en la de cada profesional, la mayoría cada semana, y las une por nombre y apellido. Si un nombre puede ser de dos
+        personas, no decimos que trabaje ahí. Cuando ninguna página dice dónde atiende, la ficha lo aclara.
+      </p>
+      <p>
+        Los enlaces a LinkedIn salen de una búsqueda abierta y sólo se apoyan en el nombre: no confirmamos que el perfil sea de la misma
+        persona. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien no quiera estar puede pedirlo desde{' '}
+        <Inside href="/contacto">Contacto</Inside>.
       </p>
       <h2>Servicios y guía de trámites</h2>
       <p>

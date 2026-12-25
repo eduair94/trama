@@ -1,7 +1,9 @@
+import Form from 'next/form';
 import type { ReactNode } from 'react';
+import { input, SearchInput } from './search-input';
 import { Button, cx } from './ui';
 
-export const input = 'block min-h-12 w-full border-2 border-line bg-paper px-3 py-2 text-body text-ink';
+export { input };
 
 export const Field = ({
   label,
@@ -79,7 +81,7 @@ export const Trap = () => (
   </div>
 );
 
-/** Looks for words in a list. `keep` holds the filters already chosen. */
+/** Looks for words in a list, without loading the site again. `keep` holds the filters already chosen. */
 export const SearchForm = ({
   action,
   label,
@@ -91,15 +93,13 @@ export const SearchForm = ({
   words?: string;
   keep?: Record<string, string | undefined>;
 }) => (
-  <form action={action} role="search" className="mb-5 flex max-w-text flex-wrap items-end gap-2">
+  <Form action={action} prefetch={false} scroll={false} role="search" className="mb-5 flex max-w-text flex-wrap items-end gap-2">
     <div className="min-w-0 grow">
-      <Field label={label}>
-        {(ids) => <input {...ids} type="search" name="q" defaultValue={words} maxLength={80} className={input} />}
-      </Field>
+      <Field label={label}>{(ids) => <SearchInput {...ids} words={words} />}</Field>
     </div>
     {Object.entries(keep).map(([name, value]) => value && <input key={name} type="hidden" name={name} value={value} />)}
     <Button strong className="min-h-12">
       Buscar
     </Button>
-  </form>
+  </Form>
 );

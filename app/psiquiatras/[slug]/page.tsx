@@ -18,15 +18,18 @@ import {
   Sources,
 } from '@/components/ui';
 import { CEILINGS, institution } from '@/content/institutions';
+import { LINKEDIN } from '@/content/linkedin';
 import type { PrivatePractice } from '@/content/private-practice';
 import {
   CARES,
   caresOf,
   departmentsOf,
   DIRECTORY,
+  hasWork,
   onlyTeaches,
   PSYCHIATRISTS,
   REGISTER,
+  titlesOf,
   type Care,
   type Place,
   type Practice,
@@ -45,11 +48,6 @@ const find = async (params: Props['params']) => {
   const { slug } = await params;
   return PSYCHIATRISTS.find((person) => person.slug === slug);
 };
-const SPECIALTY: Record<Care, string> = {
-  adultos: 'Psiquiatría',
-  ninos: 'Psiquiatría pediátrica',
-  adolescentes: 'Psiquiatría de adolescentes',
-};
 /** Whoever sees children sees adolescents too, so both together would repeat it. */
 const listOf = (cares: Care[]) =>
   cares
@@ -57,6 +55,7 @@ const listOf = (cares: Care[]) =>
     .map((care) => CARES[care].toLowerCase())
     .join(' y ');
 const summaryOf = (person: Psychiatrist) => {
+  if (!hasWork(person)) return `${titlesOf(person)}. Sólo figura en el registro del MSP: no sabemos dónde atiende.`;
   if (onlyTeaches(person)) return 'Psiquiatra. Enseña en la universidad; no sabemos dónde atiende.';
   const places = departmentsOf(person).join(', ');
   const cares = listOf(caresOf(person));
@@ -71,6 +70,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: `${summaryOf(person)} Lo que publican sus lugares de trabajo, título registrado en el MSP y fuentes.`,
         // No image with the name: the networks would keep it after somebody asks to be removed.
         card: '/psiquiatras',
+        // A page that only repeats the register is for whoever looks for it here, not for search engines.
+        index: hasWork(person),
       })
     : { title: 'No encontramos esa ficha' };
 }
@@ -154,6 +155,32 @@ const Private = ({ practice }: { practice: PrivatePractice }) => (
   </Row>
 );
 
+/** The name is the only link between both, so the page never says that it is the same person. */
+const LinkedIn = ({ person }: { person: Psychiatrist }) => {
+  const profile = LINKEDIN[person.slug];
+  const search = `https://www.linkedin.com/search/results/people/?${new URLSearchParams({ keywords: `${person.name} psiquiatra` })}`;
+  return (
+    <Section id="linkedin" title="LinkedIn">
+      {profile ? (
+        <>
+          <p>
+            <Outside href={profile}>Perfil de LinkedIn con el mismo nombre</Outside>
+          </p>
+          <p className="mt-2">
+            Lo encontramos por el nombre y porque dice que trabaja en psiquiatría. No confirmamos que sea la misma persona, y lo que dice
+            ese perfil no lo comprobó nadie. Si no es, <Report about={`/psiquiatras/${person.slug}`}>avisanos</Report>.
+          </p>
+        </>
+      ) : (
+        <p>
+          No encontramos un perfil que podamos unir con esta ficha. Podés <Outside href={search}>buscar el nombre en LinkedIn</Outside>, que
+          pide tener una cuenta. Puede haber otra gente que se llame igual.
+        </p>
+      )}
+    </Section>
+  );
+};
+
 export default async function PsychiatristPage({ params }: Props) {
   const person = await find(params);
   if (!person) notFound();
@@ -189,7 +216,7 @@ export default async function PsychiatristPage({ params }: Props) {
         aside={
           <>
             <Box title="Antes de ir" tone="wash">
-              <p>Los horarios y lugares cambian seguido. Confirmalos con la institución o el consultorio.</p>
+              {hasWork(person) && <p>Los horarios y lugares cambian seguido. Confirmalos con la institución o el consultorio.</p>}
               {care.some((practice) => practice.places.some((place) => place.hours?.some((hours) => hours.includes('(')))) && (
                 <p>Un número entre paréntesis en el horario, como (2°), suele ser la semana del mes.</p>
               )}
@@ -210,6 +237,17 @@ export default async function PsychiatristPage({ params }: Props) {
           </>
         }
       >
+        {!hasWork(person) && (
+          <Section id="atiende" title="Dónde atiende">
+            <p>
+              No lo sabemos. Ninguna de las páginas que leemos dice dónde trabaja. Puede atender en una institución que no publica sus
+              médicos, como ASSE, tener consulta particular o ya no ejercer: el registro no lo aclara.
+            </p>
+            <p className="mt-2">
+              Podés preguntar en tu prestador si atiende ahí, o <Inside href="/psiquiatras">buscar a quien sabemos dónde atiende</Inside>.
+            </p>
+          </Section>
+        )}
         {(care.length > 0 || person.own.length > 0) && (
           <Section id="atiende" title="Dónde atiende">
             <ul>
@@ -240,8 +278,7 @@ export default async function PsychiatristPage({ params }: Props) {
         )}
         <Section id="titulo" title="Título">
           <p>
-            Título habilitado de {person.titles.map((title) => SPECIALTY[title]).join(' y ')}. Figura en el registro como{' '}
-            <strong>{person.register}</strong>.
+            Título habilitado de {titlesOf(person).toLowerCase()}. Figura en el registro como <strong>{person.register}</strong>.
           </p>
           <Sources sources={[REGISTER]} className="mt-2" />
           <Footnote>
@@ -249,6 +286,7 @@ export default async function PsychiatristPage({ params }: Props) {
             apellido: si ves un error, avisanos.
           </Footnote>
         </Section>
+        <LinkedIn person={person} />
       </Columns>
     </>
   );

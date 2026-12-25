@@ -21,9 +21,12 @@ const PAGES = [
   '/psiquiatras',
   '/psiquiatras?donde=particular&edad=ninos&depto=Montevideo',
   '/psiquiatras?q=nadaquever',
+  '/psiquiatras?donde=registro&pagina=2',
+  '/psiquiatras/mapa',
   'psychiatrist?donde=particular',
   'psychiatrist?donde=mutualista',
   'psychiatrist?donde=publica',
+  'psychiatrist?donde=registro',
   '/servicios',
   '/servicios?tipo=rehabilitacion',
   '/servicios?tipo=drogas&donde=Montevideo&para=adultos',
@@ -58,9 +61,9 @@ const VIEWS = [
   { name: 'angosta', width: 320, height: 640 },
 ];
 
-const firstLink = async (page: Page, list: string, pattern: string) => {
+const firstLink = async (page: Page, list: string, pattern: string, inside = 'main ') => {
   await page.goto(list);
-  return (await page.locator(`main a[href^="${pattern}"]`).first().getAttribute('href'))!;
+  return (await page.locator(`${inside}a[href^="${pattern}"]`).first().getAttribute('href'))!;
 };
 async function open(page: Page, path: string) {
   let real = path;
@@ -68,7 +71,7 @@ async function open(page: Page, path: string) {
   if (path === 'treatment') real = await firstLink(page, '/tratamientos', '/noticias/');
   if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');
   // Whoever is first on the list: a person who asks to be removed must not break the tests.
-  if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/');
+  if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/', '#lista ~ ul ');
   if (path.startsWith('service')) real = await firstLink(page, `/servicios${path.slice(7)}`, '/servicios/');
   const response = await page.goto(real);
   expect(response!.status()).toBe(path === '/no-existe' ? 404 : 200);
@@ -96,7 +99,9 @@ for (const view of VIEWS)
           );
           page.on('pageerror', (error) => errors.push(error.message));
           await open(page, path);
-          for (const closed of await page.locator('details:not([open]) > summary').all()) await closed.click();
+          // One at a time: each one that opens leaves the list.
+          const closed = page.locator('details:not([open]) > summary');
+          while (await closed.count()) await closed.first().click();
           const name = `${view.name}-${scheme}-${path.replace(/[^a-z0-9]+/gi, '_')}`;
           await page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });
           const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
 import { Bars } from '@/components/bars';
 import { HelpBox } from '@/components/blocks';
+import { Table } from '@/components/table';
 import { Box, Bullets, Columns, Details, Heading, Inside, JsonLd, Outside, Section } from '@/components/ui';
 import { ATTEMPTS, SUICIDE_BY_AGE_2025, SUICIDE_DEATHS, VITAL_STATISTICS } from '@/content/series';
 import { staticMetadata } from '@/lib/metadata';
@@ -16,6 +16,8 @@ const FILE = '/datos/muertes-por-suicidio.csv';
 
 export const metadata = staticMetadata('/datos');
 
+const rate = (value: number) => ({ show: decimal(value), value });
+
 const SERIES = datasetData({
   path: '/datos',
   file: FILE,
@@ -26,35 +28,6 @@ const SERIES = datasetData({
   creator: 'Ministerio de Salud Pública de Uruguay',
   source: VITAL_STATISTICS.url,
 });
-
-const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) => (
-  <table className="mt-4 w-full table-fixed border-collapse font-sans text-small md:text-body">
-    <caption className="mb-2 text-left font-bold">{caption}</caption>
-    <thead>
-      <tr className="border-b-3 border-line">
-        {head.map((name, index) => (
-          <th key={name} scope="col" className={index ? 'py-2 pl-2 text-right align-bottom' : 'py-2 text-left align-bottom'}>
-            {name}
-          </th>
-        ))}
-      </tr>
-    </thead>
-    <tbody>
-      {rows.map(([name, ...cells], row) => (
-        <tr key={row} className="border-b border-hair">
-          <th scope="row" className="py-1.5 text-left font-bold">
-            {name}
-          </th>
-          {cells.map((cell, index) => (
-            <td key={index} className="py-1.5 pl-2 text-right tabular-nums">
-              {cell}
-            </td>
-          ))}
-        </tr>
-      ))}
-    </tbody>
-  </table>
-);
 
 export default function Data() {
   return (
@@ -105,13 +78,19 @@ export default function Data() {
           <Details className="mt-5" summary={`Ver la tabla completa, ${first.year}-${last.year}`}>
             <Table
               caption="Muertes por suicidio y tasa cada 100.000 habitantes"
-              head={['Año', 'Muertes', 'Tasa', 'Tasa en varones', 'Tasa en mujeres']}
+              columns={[
+                { label: 'Año' },
+                { label: 'Muertes' },
+                { label: 'Tasa' },
+                { label: 'Tasa en varones' },
+                { label: 'Tasa en mujeres' },
+              ]}
               rows={SUICIDE_DEATHS.toReversed().map((row) => [
                 row.year,
                 row.deaths,
-                decimal(row.rate),
-                decimal(row.menRate),
-                decimal(row.womenRate),
+                rate(row.rate),
+                rate(row.menRate),
+                rate(row.womenRate),
               ])}
             />
           </Details>
@@ -136,14 +115,19 @@ export default function Data() {
           </p>
           <Table
             caption="Registros de intentos de suicidio por año"
-            head={['Año', 'Registros', 'Fuente']}
+            columns={[{ label: 'Año' }, { label: 'Registros' }, { label: 'Fuente', text: true }]}
             rows={ATTEMPTS.map((row) => [
               row.year,
-              thousands(row.records),
-              <>
-                <Outside href={row.source.url}>{row.source.name}</Outside>
-                {row.note && ` ${row.note}`}
-              </>,
+              { show: thousands(row.records), value: row.records },
+              {
+                show: (
+                  <>
+                    <Outside href={row.source.url}>{row.source.name}</Outside>
+                    {row.note && ` ${row.note}`}
+                  </>
+                ),
+                value: row.source.name,
+              },
             ])}
           />
         </Section>
@@ -152,7 +136,10 @@ export default function Data() {
             items={[
               'Intentos de años completos anteriores a 2023.',
               'Una serie anual de consultas en salud mental o de tiempos de espera.',
-              'Cuántos profesionales de salud mental trabajan en cada departamento.',
+              <>
+                Cuántos profesionales de salud mental trabajan en cada departamento. Sobre psiquiatras,{' '}
+                <Inside href="/psiquiatras/mapa">juntamos lo que se puede saber en un mapa</Inside>.
+              </>,
             ]}
           />
         </Section>
