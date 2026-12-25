@@ -29,6 +29,7 @@ const TITLE = 'Servicios de salud mental en Uruguay';
 const titleOf = (filters: Filters) => {
   if (!isOwnPage(filters)) return TITLE;
   if (filters.tipo) return `${KINDS[filters.tipo].title} en Uruguay`;
+  if (filters.gratis) return 'Servicios de salud mental gratis en Uruguay';
   return filters.donde === ONLINE ? 'Salud mental en línea en Uruguay' : `Servicios de salud mental en ${filters.donde}`;
 };
 

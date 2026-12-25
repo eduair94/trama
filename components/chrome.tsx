@@ -12,6 +12,7 @@ import { Button, Inside, Outside, Page, Small } from './ui';
 /** Pages with something to read that do not fit in the row of the header. */
 const MORE = [
   { href: '/guia', label: 'Derechos y trámites' },
+  { href: '/ley-de-salud-mental', label: 'Ley de Salud Mental' },
   { href: '/tratamientos', label: 'Tratamientos' },
 ];
 const CURRENT = 'bg-blue text-cream hover:bg-blue';

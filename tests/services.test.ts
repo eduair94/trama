@@ -221,6 +221,8 @@ describe('search', () => {
   });
   test('only a list of one kind or one place is a page for search engines', () => {
     expect(isOwnPage({ tipo: 'drogas' })).toBe(true);
+    expect(isOwnPage({ gratis: 'si' })).toBe(true);
+    expect(isOwnPage({ gratis: 'si', donde: 'Montevideo' })).toBe(false);
     expect(isOwnPage({ tipo: 'drogas', donde: 'Montevideo' })).toBe(false);
     expect(isOwnPage({ q: 'x' })).toBe(false);
     expect(isOwnPage({})).toBe(false);

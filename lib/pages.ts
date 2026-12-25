@@ -84,6 +84,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'ley',
   },
+  '/ley-de-salud-mental': {
+    title: 'Ley de Salud Mental de Uruguay (19.529), en claro',
+    description:
+      'Qué dice la Ley 19.529 de Salud Mental de Uruguay: derechos, internación voluntaria e involuntaria, cierre de los hospitales psiquiátricos y quién controla.',
+    headline: 'Ley de Salud Mental: qué dice, en palabras simples',
+    tone: 'blue',
+    symbol: 'ley',
+  },
   '/psiquiatras/mapa': {
     title: 'Mapa de psiquiatras en Uruguay por departamento',
     description:

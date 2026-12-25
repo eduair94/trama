@@ -1,0 +1,195 @@
+import type { Step } from './help';
+import type { Source } from '@/lib/processes';
+
+/** The day the law and its decrees were read, whole, on the official site. */
+export const CHECKED_ON = '2026-12-25';
+
+const LAW_URL = 'https://www.impo.com.uy/bases/leyes/19529-2017';
+export const LAW: Source = { name: 'IMPO, Ley 19.529 de Salud Mental', url: LAW_URL };
+export const DECREE: Source = { name: 'IMPO, Decreto 226/018', url: 'https://www.impo.com.uy/bases/decretos/226-2018' };
+const COORDINATION: Source = { name: 'IMPO, Decreto 331/019', url: 'https://www.impo.com.uy/bases/decretos/331-2019' };
+const BUDGET: Source = { name: 'IMPO, Ley 20.446, artículo 381', url: 'https://www.impo.com.uy/bases/leyes/20446-2025/381' };
+/** The official site has one address per article. */
+const article = (number: number): Source => ({ name: `Ley 19.529, artículo ${number}`, url: `${LAW_URL}/${number}` });
+
+/** What the law says, in the order a reader asks. How each thing is done is in `content/guide.ts`. */
+export const LAW_PARTS = {
+  derechos: {
+    title: 'Qué derechos da',
+    steps: [
+      {
+        title: 'Decidir y estar informado',
+        detail:
+          'Tenés derecho a recibir información completa y que se entienda, a decidir sobre tu tratamiento, a cambiar de profesional o de equipo, a estar acompañado y a ver tu historia clínica.',
+        source: article(6),
+      },
+      {
+        title: 'El tratamiento que menos te limite',
+        detail:
+          'Entre las opciones indicadas para tu situación, corresponde la que menos restrinja tus derechos y libertades. También tenés derecho a que se cuiden tu intimidad y tu comunicación con otras personas.',
+        source: article(6),
+      },
+      {
+        title: 'Que un diagnóstico no se use en tu contra',
+        detail:
+          'Nadie puede diagnosticarte sólo por tu situación económica, tus ideas, tu religión, tu orientación sexual, tu identidad de género, un pedido de tu familia o de tu trabajo, o porque ya te trataste antes.',
+        source: article(4),
+      },
+      {
+        title: 'Dar tu consentimiento',
+        detail:
+          'Los tratamientos necesitan tu consentimiento informado, que queda en la historia clínica. Hay excepciones previstas en las normas. Para niñas, niños y adolescentes lo dan la madre, el padre o el tutor, y también se les pide a ellos según su edad y su estado.',
+        source: article(23),
+      },
+    ],
+  },
+  atencion: {
+    title: 'Cómo tiene que ser la atención',
+    steps: [
+      {
+        title: 'Cerca de donde vivís',
+        detail: 'La atención se hace preferentemente en la comunidad, y pasa a servicios más complejos cuando hace falta.',
+        source: article(17),
+      },
+      {
+        title: 'Con un equipo y no con una sola profesión',
+        detail:
+          'La atención está a cargo de equipos con distintas disciplinas, y el equipo básico del primer nivel es el primer contacto. Cuando falta personal, la ley deja el caso a la reglamentación.',
+        source: article(19),
+      },
+      {
+        title: 'También por consumo de drogas',
+        detail:
+          'El consumo problemático se trata como parte de la salud mental, con reducción de riesgos y daños y apoyo para estudiar y trabajar.',
+        source: article(5),
+      },
+      {
+        title: 'Rehabilitación accesible',
+        detail:
+          'Tiene que estar adaptada a cada etapa de la persona y buscar que gane autonomía para estudiar, trabajar y estar con otros.',
+        source: article(21),
+      },
+      {
+        title: 'Vivienda con apoyo',
+        detail: 'La ley manda crear programas de residencias con apoyo para personas con trastornos severos y persistentes.',
+        source: article(22),
+      },
+    ],
+  },
+  internacion: {
+    title: 'Qué dice sobre la internación',
+    steps: [
+      {
+        title: 'Sólo cuando ayuda más que otra cosa, y lo más breve posible',
+        detail:
+          'Se reserva sobre todo para situaciones agudas y se procura que sea en un hospital general. No se puede internar a nadie, ni alargar una internación, por problemas sociales o de vivienda.',
+        source: article(24),
+      },
+      {
+        title: 'Sin tope de días de cobertura',
+        detail: 'Tu prestador no puede cortar la internación por haber llegado a un límite de días, a ninguna edad.',
+        source: article(25),
+      },
+      {
+        title: 'Si es voluntaria, podés irte',
+        detail:
+          'Podés decidir irte en cualquier momento. Antes de que aceptes te tienen que avisar que pueden impedirlo si se cumplen las condiciones de una internación involuntaria.',
+        source: article(28),
+      },
+      {
+        title: 'Cuándo puede ser involuntaria',
+        detail:
+          'Sólo si hay riesgo inminente de vida para la persona o para otros, o si su capacidad de juicio está afectada y no internarla la empeoraría mucho o impediría un tratamiento que sólo se da internado.',
+        source: article(30),
+      },
+      {
+        title: 'Quién firma una involuntaria',
+        detail:
+          'El familiar más cercano, un allegado o el representante legal, y dos médicos sin vínculo con la persona, uno de ellos psiquiatra. Si no hay familia o se niega, alcanza con los dos médicos.',
+        source: article(31),
+      },
+      {
+        title: 'Quién controla una involuntaria',
+        detail:
+          'En 24 horas el prestador tiene que avisar a un juez, a la Comisión Nacional de Contralor y a la Institución Nacional de Derechos Humanos. El juez puede pedir más información u otro peritaje.',
+        source: article(32),
+      },
+      {
+        title: 'Si pasa de 45 días',
+        detail:
+          'El prestador tiene que avisarlo a la Comisión y a la Institución Nacional de Derechos Humanos dentro de las 72 horas, también cuando es voluntaria.',
+        source: article(29),
+      },
+    ],
+  },
+  cierre: {
+    title: 'Qué manda cerrar, y para cuándo',
+    steps: [
+      {
+        title: 'No se pueden abrir más hospitales sólo psiquiátricos',
+        detail:
+          'La ley los llama establecimientos asilares y monovalentes. Está prohibido crear nuevos, públicos o privados. Los que ya existen se tienen que adaptar a la ley hasta que otros servicios los reemplacen.',
+        source: article(38),
+      },
+      {
+        title: 'Qué tiene que haber en su lugar',
+        detail:
+          'Entre otros, centros de atención en la comunidad, viviendas con apoyo y centros de rehabilitación. No pueden repetir las prácticas de encierro.',
+        source: article(37),
+      },
+      {
+        title: 'El límite para cerrar los que quedan es el año 2029',
+        detail:
+          'El texto original de 2017 decía 2025. La Ley de Presupuesto, promulgada el 16 de diciembre de 2025, lo llevó a 2029. El Poder Ejecutivo tiene que fijar el cronograma.',
+        source: BUDGET,
+      },
+    ],
+  },
+  control: {
+    title: 'Quién controla que se cumpla',
+    steps: [
+      {
+        title: 'El Ministerio de Salud Pública',
+        detail: 'Aplica la ley. Los prestadores públicos y privados tienen que adaptarse a ella.',
+        source: article(7),
+      },
+      {
+        title: 'La Comisión Nacional de Contralor de la Atención en Salud Mental',
+        detail: 'Inspecciona los lugares de internación y recibe denuncias de usuarios, familiares y cualquier otra persona.',
+        source: article(40),
+      },
+      {
+        title: 'Quiénes integran la Comisión',
+        detail:
+          'El Ministerio, la Universidad de la República, trabajadores, sociedades científicas, usuarios, familiares y organizaciones sociales. Es honoraria.',
+        source: article(41),
+      },
+      {
+        title: 'Puede entrar sin avisar',
+        detail:
+          'Puede recorrer cualquier establecimiento, pedir historias clínicas y hablar a solas con las personas internadas. Si encuentra una falta, la eleva al Ministerio, que es quien sanciona.',
+        source: DECREE,
+      },
+      {
+        title: 'La Institución Nacional de Derechos Humanos',
+        detail: 'La ley le encarga en especial defender y promover los derechos de las personas usuarias.',
+        source: article(46),
+      },
+    ],
+  },
+} satisfies Record<string, { title: string; steps: Step[] }>;
+export type LawPart = keyof typeof LAW_PARTS;
+
+/** What people look for in this law and is not in it. */
+export const NOT_IN_LAW = [
+  'Cuántos días podés esperar una consulta. Esos plazos están en otras normas.',
+  'Cuántas sesiones de psicoterapia te cubren, ni cuánto cuestan.',
+  'Qué multa le toca a un prestador que no cumple. El decreto remite a la norma sanitaria general.',
+];
+
+export const LAW_HISTORY: { day: string; text: string; source: Source }[] = [
+  { day: '2017-08-24', text: 'Se promulga la ley. Deroga la anterior, que era de 1936.', source: article(47) },
+  { day: '2018-07-16', text: 'Un decreto define qué es riesgo inminente de vida y cómo trabaja la Comisión.', source: DECREE },
+  { day: '2019-11-04', text: 'Otro decreto crea la comisión que coordina a los ministerios.', source: COORDINATION },
+  { day: '2025-12-16', text: 'La Ley de Presupuesto cambia el artículo 38: el límite pasa de 2025 a 2029.', source: BUDGET },
+];
