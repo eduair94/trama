@@ -5,6 +5,8 @@ import { THEMES } from '@/content/research-vocabulary';
 import { longDate, shortDate, today } from './dates';
 import { EDITIONS, issueOf } from './newsletter';
 import { pageInfo, type Tone } from './pages';
+import { AREAS, benefitBySlug, whereOf as whereGiven } from './benefits';
+import { concernAt, SECTIONS, type SectionKey } from './concerns';
 import { deadlines } from './processes';
 import { KINDS, serviceBySlug, whereOf } from './services';
 import { isDelicateTheme, isTheme } from './research';
@@ -92,6 +94,25 @@ const service = (slug: string): Card | undefined => {
   );
 };
 
+const concern = (section: SectionKey, slug: string): Card | undefined => {
+  const found = concernAt(section, slug);
+  return (
+    found && {
+      kicker: SECTIONS[section].label,
+      title: found.name,
+      note: 'Por dónde empezar, dónde atenderse y qué grupos hay en Uruguay',
+      tone: 'blue',
+      symbol: 'persona',
+      sensitive: true,
+    }
+  );
+};
+
+const benefit = (slug: string): Card | undefined => {
+  const found = benefitBySlug(slug);
+  return found && { kicker: `Beneficios. ${AREAS[found.area]}`, title: found.name, note: whereGiven(found), tone: 'blue', symbol: 'ley' };
+};
+
 /** Subjects that never travel without the help line. */
 export const isDelicate = (subjects: string[]) => subjects.includes('suicidio') || subjects.includes('violencia');
 
@@ -116,6 +137,8 @@ function wordsOf(path: string): Card | undefined {
   if (section === 'noticias' && !edition) return story(slug);
   if (section === 'seguimiento' && !edition) return commitment(slug);
   if (section === 'servicios' && !edition) return service(slug);
+  if ((section === 'adicciones' || section === 'trastornos') && !edition) return concern(section, slug);
+  if (section === 'beneficios' && !edition) return benefit(slug);
   if (section === 'boletin') return issue(slug, edition);
   return undefined;
 }

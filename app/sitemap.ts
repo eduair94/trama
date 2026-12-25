@@ -1,7 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { BENEFITS } from '@/content/benefits';
+import { CONCERNS } from '@/content/concerns';
 import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
 import { all } from '@/lib/db';
+import { addressOf as benefitsAt, FILTER_PAGES as BENEFIT_PAGES } from '@/lib/benefits';
+import { pathOf } from '@/lib/concerns';
 import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
 import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
@@ -27,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
     ...FILTER_PAGES.map((filters) => page(servicesAt(filters))),
     ...SERVICES.map((service) => page(`/servicios/${service.slug}`, service.checkedOn)),
+    ...CONCERNS.map((concern) => page(pathOf(concern), concern.checkedOn)),
+    ...BENEFIT_PAGES.map((filters) => page(benefitsAt(filters))),
+    ...BENEFITS.map((benefit) => page(`/beneficios/${benefit.slug}`, benefit.checkedOn)),
     ...issues.map(({ day, edition }) => page(issuePath(edition, day), day)),
     ...stories.map((story) => page(`/noticias/${story.slug}`, story.updated_at)),
   ];

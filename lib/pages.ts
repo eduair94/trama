@@ -60,6 +60,40 @@ export const PAGES = {
     symbol: 'sol',
     sensitive: true,
   },
+  '/adicciones': {
+    title: 'Adicciones en Uruguay: ayuda, teléfonos y grupos',
+    description:
+      'Alcohol, drogas, apuestas, videojuegos y pantallas: por dónde empezar en Uruguay, a qué teléfono llamar, quién atiende y qué grupos hay.',
+    headline: 'Adicciones: dónde pedir ayuda en Uruguay',
+    tone: 'blue',
+    symbol: 'persona',
+    sensitive: true,
+  },
+  '/trastornos': {
+    title: 'Trastornos mentales: ayuda y grupos en Uruguay',
+    description:
+      'Ansiedad, depresión, trastorno bipolar, psicosis, TDAH, autismo, duelo y más: por dónde empezar en Uruguay, dónde atenderse y qué grupos hay.',
+    headline: 'Trastornos y momentos difíciles: por dónde empezar',
+    tone: 'blue',
+    symbol: 'persona',
+    sensitive: true,
+  },
+  '/beneficios': {
+    title: 'Beneficios por salud mental en Uruguay',
+    description:
+      'Boletos, subsidio por enfermedad, pensión por invalidez, trabajo, cuidados y estudio: quién los puede pedir, con qué papeles y dónde.',
+    headline: 'Beneficios y ayudas por salud mental: quién, cómo y dónde',
+    tone: 'blue',
+    symbol: 'ley',
+  },
+  '/beneficios/con-tu-psiquiatra': {
+    title: 'Pensión o subsidio: cómo empezar con tu psiquiatra',
+    description:
+      'Qué pedirle a tu psiquiatra para la licencia médica, la pensión por invalidez o la jubilación por incapacidad, cómo es el examen y cómo apelar.',
+    headline: 'Cómo empezar un trámite con tu psiquiatra',
+    tone: 'blue',
+    symbol: 'carta',
+  },
   '/psiquiatras': {
     title: 'Psiquiatras en Uruguay',
     description:

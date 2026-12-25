@@ -41,6 +41,12 @@ export default function Guide() {
                 <Inside href="/ayuda#reclamar">Cómo reclamar</Inside>
               </p>
               <p>
+                <Inside href="/beneficios">Boletos, subsidios y otros beneficios</Inside>
+              </p>
+              <p>
+                <Inside href="/beneficios/con-tu-psiquiatra">Cómo empezar un trámite con tu psiquiatra</Inside>
+              </p>
+              <p>
                 <Inside href="/servicios">Servicios y centros de rehabilitación</Inside>
               </p>
             </Box>

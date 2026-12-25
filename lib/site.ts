@@ -27,12 +27,13 @@ export const FAMILY = {
 export const NAV = [
   { href: '/noticias', label: 'Noticias' },
   { href: '/seguimiento', label: 'Seguimiento' },
+  { href: '/adicciones', label: 'Adicciones' },
+  { href: '/trastornos', label: 'Trastornos' },
+  { href: '/beneficios', label: 'Beneficios' },
   { href: '/servicios', label: 'Servicios' },
   { href: '/psiquiatras', label: 'Psiquiatras' },
   { href: '/datos', label: 'Datos' },
   { href: '/investigacion', label: 'Investigación' },
-  { href: '/profesionales', label: 'Profesionales' },
-  { href: '/boletin', label: 'Boletín' },
 ] as const;
 
 export const TOPICS = {
