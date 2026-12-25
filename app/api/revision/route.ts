@@ -1,6 +1,7 @@
 import { get, now, run, transaction } from '@/lib/db';
 import { field, formOf, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/requests';
 import { closedCookie, isReviewer, sessionCookie } from '@/lib/session';
+import { notePublished } from '@/lib/stories';
 import { list } from '@/lib/text';
 import { index } from '@/pipeline/write';
 
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
       now(),
       id,
     );
+    notePublished(id);
     index(id, { title, summary, plain: text, pro });
   });
   return goTo('/revision?estado=aprobada');

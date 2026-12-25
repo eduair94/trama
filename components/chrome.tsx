@@ -3,6 +3,7 @@ import { NATIONAL_LINE } from '@/content/help';
 import { NAV, SITE } from '@/lib/site';
 import type { ReactNode } from 'react';
 import type { Edition } from '@/lib/newsletter';
+import { accountsOpen } from '@/lib/identity';
 import { mailReady } from '@/lib/settings';
 import { Mark } from './symbols';
 import { Menu } from './menu';
@@ -22,10 +23,26 @@ const MORE = [
   { href: '/profesionales', label: 'Profesionales' },
   { href: '/boletin', label: 'Boletín' },
 ];
+const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
 const CURRENT = 'bg-blue text-cream hover:bg-blue';
 /** One with enlarged text. */
 const TWO_COLUMNS = 'grid grid-cols-[repeat(auto-fit,minmax(min(7.5rem,100%),1fr))]';
 const IN_MENU = 'flex min-h-11 w-full items-center rounded-control px-3 font-display hover:bg-wash';
+
+/** A drawing beside the help button; where the header folds it is in the menu. */
+const AccountLink = () => (
+  <Link
+    href="/cuenta"
+    prefetch={false}
+    aria-label="Mi cuenta"
+    title="Mi cuenta"
+    className="my-1.5 flex min-h-11 w-11 items-center justify-center rounded-control hover:bg-wash lg:order-last folded:hidden"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true" className="size-6">
+      <path d="M12 3.5a4.2 4.2 0 1 0 .1 0M4 21c.6-5 3.6-7.5 8-7.5s7.4 2.5 8 7.5" />
+    </svg>
+  </Link>
+);
 
 const HelpLink = () => (
   <Link
@@ -47,7 +64,11 @@ export const Header = () => (
             <NavLinks links={NAV} className={`${IN_MENU} text-body`} currentClassName={`${CURRENT} font-bold`} />
           </ul>
           <ul className={`${TWO_COLUMNS} border-t border-hair px-2 py-0.5`}>
-            <NavLinks links={MORE} className={`${IN_MENU} text-small`} currentClassName={`${CURRENT} font-bold`} />
+            <NavLinks
+              links={accountsOpen() ? [...MORE, ACCOUNT] : MORE}
+              className={`${IN_MENU} text-small`}
+              currentClassName={`${CURRENT} font-bold`}
+            />
           </ul>
         </nav>
       </Menu>
@@ -58,6 +79,7 @@ export const Header = () => (
         <Mark className="size-8.5" />
         Trama
       </Link>
+      {accountsOpen() && <AccountLink />}
       <HelpLink />
       <nav aria-label="Secciones" className="basis-full border-t border-hair lg:grow lg:basis-auto lg:border-0 folded:hidden">
         <ul className="flex h-full flex-wrap px-2.5 lg:px-0">
@@ -73,7 +95,7 @@ export const Header = () => (
 );
 
 /** Every page of the site by what the reader comes for, so that nobody reads one long list. */
-const FOOTER = {
+const footer = () => ({
   'Si necesitás ayuda': [
     { href: '/ayuda', label: 'Cómo pedir ayuda' },
     { href: '/adicciones', label: 'Adicciones' },
@@ -105,8 +127,9 @@ const FOOTER = {
     { href: '/privacidad', label: 'Privacidad' },
     { href: '/accesibilidad', label: 'Accesibilidad' },
     { href: '/feed.xml', label: 'RSS' },
+    ...(accountsOpen() ? [ACCOUNT] : []),
   ],
-};
+});
 
 /** Whole rows of a list of links: they need no line under each one until it is pointed at. */
 const FooterLinks = ({ links }: { links: { href: string; label: string }[] }) => (
@@ -138,14 +161,14 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
         <nav aria-label="Todo el sitio" className="mt-8">
           {/* On a phone four lines that open: the whole list would be longer than most pages. */}
           <div className="md:hidden">
-            {Object.entries(FOOTER).map(([title, links]) => (
+            {Object.entries(footer()).map(([title, links]) => (
               <Details key={title} summary={title}>
                 <FooterLinks links={links} />
               </Details>
             ))}
           </div>
           <ul className="grid grid-cols-4 gap-x-8 max-md:hidden">
-            {Object.entries(FOOTER).map(([title, links]) => (
+            {Object.entries(footer()).map(([title, links]) => (
               <li key={title}>
                 <h2 className="mb-2 border-b border-hair pb-3 font-display text-h3 font-bold">{title}</h2>
                 <FooterLinks links={links} />

@@ -46,6 +46,7 @@ A status always has a shape and words too.
 | a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                           |
 | the way back to where this page belongs  | `Inside back`                               | the same button with the arrow first          |
 | a question that narrows a list           | `Filter`, `Choices`                         | buttons; the chosen one has a tick and a tint |
+| something that is on or off              | `Button pressed`                            | a button; on, it has a tick and a tint        |
 | a number to call                         | `Phone`                                     | a tinted button with a phone                  |
 | a number to call now                     | `Phone strong`                              | a dark button with a phone                    |
 | something to read more of, in this place | `Details`                                   | a white line with a chevron                   |

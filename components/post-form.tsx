@@ -8,6 +8,10 @@ import { Notice } from './ui';
 export interface FormAnswer {
   to: string;
   taken: boolean;
+  /** Pages seen a moment ago would now say something else. */
+  changed?: boolean;
+  /** A button that is on or off: the reader stays where they are. */
+  stays?: boolean;
 }
 
 /**
@@ -33,8 +37,11 @@ export function PostForm({ action, children, ...rest }: Omit<ComponentProps<'for
       const response = await fetch(action, { method: 'POST', body, headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const answer = (await response.json()) as FormAnswer;
-      answered.current = answer;
-      startShowing(() => router.push(answer.to));
+      if (!answer.stays) answered.current = answer;
+      startShowing(() => {
+        if (!answer.stays) router.push(answer.to);
+        if (answer.changed) router.refresh();
+      });
     } catch {
       setFailed(true);
     }

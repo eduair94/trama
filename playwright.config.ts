@@ -6,6 +6,9 @@ const SECRET = 'solo-para-pruebas-0123456789';
 /** Another one when 3000 is taken: E2E_PORT=3177 npm run e2e. */
 const PORT = process.env.E2E_PORT ?? '3000';
 const ADDRESS = `http://127.0.0.1:${PORT}`;
+/** Stands for Firebase and Google (e2e/identity.ts): nobody of the tests is a person there. */
+const IDENTITY_PORT = String(Number(PORT) + 1);
+const IDENTITY = `http://127.0.0.1:${IDENTITY_PORT}`;
 export default defineConfig({
   testDir: 'e2e',
   outputDir: 'e2e/results',
@@ -14,23 +17,28 @@ export default defineConfig({
   reporter: [['list']],
   use: { baseURL: ADDRESS, locale: 'es-UY', timezoneId: 'America/Montevideo' },
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: 'npm start',
-    url: `${ADDRESS}/api/health`,
-    env: {
-      TRAMA_DATA: resolve(process.env.TRAMA_DATA ?? 'data/e2e'),
-      HOSTNAME: '127.0.0.1',
-      SITE_URL: ADDRESS,
-      PORT,
-      REVIEW_TOKEN: SECRET,
-      // Shows the subscription form; nothing listens there, so no mail can leave.
-      SMTP_URL: 'smtp://127.0.0.1:1',
-      MAIL_FROM: 'Trama <prueba@example.org>',
-      // The question shows; e2e/measurement.spec.ts answers for both companies, so nothing reaches them.
-      GA_ID: 'G-PRUEBA',
-      CLARITY_ID: 'prueba',
-      // Starts the error report as production does; nothing listens there.
-      SENTRY_DSN: 'http://prueba@127.0.0.1:1/1',
+  webServer: [
+    { command: 'node e2e/identity.ts', url: IDENTITY, env: { IDENTITY_PORT } },
+    {
+      command: 'npm start',
+      url: `${ADDRESS}/api/health`,
+      env: {
+        TRAMA_DATA: resolve(process.env.TRAMA_DATA ?? 'data/e2e'),
+        HOSTNAME: '127.0.0.1',
+        SITE_URL: ADDRESS,
+        PORT,
+        REVIEW_TOKEN: SECRET,
+        FIREBASE_API_KEY: 'prueba',
+        IDENTITY_URL: IDENTITY,
+        // Shows the subscription form; nothing listens there, so no mail can leave.
+        SMTP_URL: 'smtp://127.0.0.1:1',
+        MAIL_FROM: 'Trama <prueba@example.org>',
+        // The question shows; e2e/measurement.spec.ts answers for both companies, so nothing reaches them.
+        GA_ID: 'G-PRUEBA',
+        CLARITY_ID: 'prueba',
+        // Starts the error report as production does; nothing listens there.
+        SENTRY_DSN: 'http://prueba@127.0.0.1:1/1',
+      },
     },
-  },
+  ],
 });

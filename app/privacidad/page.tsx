@@ -1,6 +1,7 @@
 import { cookies, headers } from 'next/headers';
 import { MeasurementForm } from '@/components/measurement-question';
 import { Inside, Outside, TextPage } from '@/components/ui';
+import { accountsOpen } from '@/lib/identity';
 import { ANSWER_COOKIE, companies, measurementTools, refusesSharing } from '@/lib/measurement';
 import { staticMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
@@ -72,6 +73,35 @@ export default async function Privacy() {
         boletín. No medimos si lo abrís. Si no confirmás, lo borramos a los 7 días. Si te das de baja, lo borramos en el momento; puede
         quedar hasta 30 días en las copias de respaldo.
       </p>
+      {accountsOpen() && (
+        <>
+          <h2 id="cuenta">Si entrás con una cuenta</h2>
+          <p>
+            Es opcional: todo lo que publicamos se lee sin entrar. Guardamos tu correo, los temas y compromisos que seguís, las notas que
+            guardás, cuándo entraste a tu cuenta por última vez y, si pediste avisos, la dirección que da tu navegador para mandarlos. No
+            guardamos tu nombre, tu foto ni qué páginas leés.
+          </p>
+          <p>
+            Sólo se pueden seguir temas públicos, no un trastorno ni un servicio, para que la cuenta no diga nada sobre tu salud. Las notas
+            que guardás sí podrían decir algo de vos: las ves sólo vos y las podés sacar cuando quieras.
+          </p>
+          <p>
+            Quién entra lo comprueba Firebase, un servicio de Google que trabaja en Estados Unidos. Guarda tu correo, cuándo creaste la
+            cuenta y cuándo entraste. Si entrás con Google, tu navegador va a una página de Google, que sabe que usás Trama; no le pedimos
+            tu nombre ni tu foto. Si entrás con un enlace, el correo lo manda Google y el enlace pasa por una página suya antes de volver
+            acá. <Outside href="https://firebase.google.com/support/privacy">Privacidad de Firebase</Outside>.
+          </p>
+          <p>
+            Una cookie de este sitio mantiene la sesión abierta 180 días. Los avisos los entrega la empresa de tu navegador (Google,
+            Mozilla, Apple o Microsoft): van cifrados y sólo dicen cuántas novedades hay. Nada de la cuenta va a la medición.
+          </p>
+          <p>
+            Desde <Inside href="/cuenta">Tu cuenta</Inside> podés bajar todo lo que tenemos y borrarlo en el momento; puede quedar hasta 30
+            días en las copias de respaldo. Para borrar también tu correo de Firebase te pedimos entrar una última vez; Google dice que lo
+            saca de todas sus copias en 180 días como máximo.
+          </p>
+        </>
+      )}
       <h2>Si nos escribís</h2>
       <p>Guardamos el mensaje y, si lo dejaste, tu correo para responderte. Los borramos al año. No mandes datos de salud.</p>
       <h2>Si figurás en la lista de psiquiatras</h2>

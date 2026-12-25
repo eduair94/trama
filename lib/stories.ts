@@ -1,4 +1,4 @@
-import { all, get } from './db';
+import { all, get, run } from './db';
 import { PROFESSIONAL_TOPICS, type Topic, type Treatment } from './site';
 import { list, plain, slugify } from './text';
 
@@ -24,6 +24,7 @@ interface Row {
   hold_reason: string;
   happened_on: string;
   updated_at: string;
+  published_at: string | null;
   reviewed_at: string | null;
 }
 
@@ -112,6 +113,34 @@ export function findStories({ topics = [], words = '', process, treatment, since
   );
   return { total, pages: Math.max(1, Math.ceil(total / size)), stories: rows.map(read) };
 }
+
+/** In the order asked for. One that is no longer public is left out. */
+export function storiesById(ids: number[]) {
+  const rows = all<Row>("SELECT * FROM stories WHERE status = 'published' AND id IN (SELECT value FROM json_each(?))", JSON.stringify(ids));
+  const found = new Map(rows.map((row) => [row.id, read(row)]));
+  return ids.flatMap((id) => found.get(id) ?? []);
+}
+
+/** Notes when readers could first see a story. Whatever happens to it later, that day stays. */
+export const notePublished = (id: number) =>
+  run("UPDATE stories SET published_at = updated_at WHERE id = ? AND status = 'published' AND published_at IS NULL", id);
+
+/** Counting further tells a reader nothing. */
+export const NEWS_MAX = 99;
+/**
+ * Of the subjects somebody follows, what came out after a moment, the newest first. A release from before `published_at`
+ * leaves it empty, and one can still be at work, or come back: those count from the day they were noted.
+ */
+export const publishedSince = ({ tema, proceso }: { tema: string[]; proceso: string[] }, since: string, limit: number) =>
+  all<Row>(
+    `SELECT * FROM stories WHERE status = 'published' AND coalesce(published_at, created_at) > ?
+       AND (topic IN (SELECT value FROM json_each(?)) OR process IN (SELECT value FROM json_each(?)))
+     ORDER BY coalesce(published_at, created_at) DESC, id DESC LIMIT ?`,
+    since,
+    JSON.stringify(tema),
+    JSON.stringify(proceso),
+    limit,
+  ).map(read);
 
 /** The story that opens the front page: the weightiest of the last days, then the newest. */
 export function leadStory(since: string) {

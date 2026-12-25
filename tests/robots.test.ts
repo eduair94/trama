@@ -43,6 +43,8 @@ test('a crawler does not get lost in mixes of filters', () => {
     '/psiquiatras?depto=Salto&edad=ninos',
     '/contacto?sobre=%2Fservicios%3Ftipo%3Ddrogas',
     '/revision',
+    '/cuenta',
+    '/cuenta/enlace?oobCode=x',
   ])
     expect(crawlable(path), path).toBe(false);
   for (const path of [

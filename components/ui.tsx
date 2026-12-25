@@ -235,8 +235,29 @@ const BUTTONS = {
   cream: 'border-transparent bg-cream text-night',
 } as const;
 
-export const Button = ({ className, strong, onField, ...rest }: ComponentProps<'button'> & { strong?: boolean; onField?: boolean }) => (
-  <button {...rest} className={cx(button, 'cursor-pointer', BUTTONS[onField ? 'cream' : strong ? 'strong' : 'plain'], className)} />
+const Tick = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
+    <path d="m2 8.5 4 4 8-9" />
+  </svg>
+);
+
+/** `pressed`: it is on or off, and says so with a tick. Its words stay the same. */
+export const Button = ({
+  className,
+  strong,
+  onField,
+  pressed,
+  children,
+  ...rest
+}: ComponentProps<'button'> & { strong?: boolean; onField?: boolean; pressed?: boolean }) => (
+  <button
+    {...rest}
+    aria-pressed={pressed}
+    className={cx(button, 'cursor-pointer gap-2', BUTTONS[onField ? 'cream' : strong ? 'strong' : pressed ? 'chosen' : 'plain'], className)}
+  >
+    {pressed && <Tick />}
+    {children}
+  </button>
 );
 
 type Option = { href: string; label: string; current: boolean };
@@ -252,11 +273,7 @@ export const Choices = ({ label, options }: { label: string; options: Option[] }
             aria-current={option.current ? 'true' : undefined}
             className={cx(button, 'relative overflow-hidden', BUTTONS[option.current ? 'chosen' : 'plain'])}
           >
-            {option.current && (
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
-                <path d="m2 8.5 4 4 8-9" />
-              </svg>
-            )}
+            {option.current && <Tick />}
             {option.label}
             <Waiting />
           </Link>
@@ -324,8 +341,8 @@ export const Inside = ({
   className,
   ...rest
 }: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; back?: boolean; way?: boolean }) => {
-  // The router only knows pages: a file or a place in this page is an ordinary link.
-  const Tag = /^#|\.(xml|csv)$/.test(href) ? 'a' : Link;
+  // The router only knows pages: a file, a place in this page or an endpoint is an ordinary link, never asked for ahead.
+  const Tag = /^(#|\/api\/)|\.(xml|csv)$/.test(href) ? 'a' : Link;
   return (
     <Tag
       {...rest}

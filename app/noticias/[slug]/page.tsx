@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
+import { Save } from '@/components/account';
 import { HelpBox, ReadingLevel, Report, Unknowns, Ways } from '@/components/blocks';
 import { Claims, kindOf, NotAdvice, StoryList, StorySources } from '@/components/story';
 import { Body, Box, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Section, Small } from '@/components/ui';
@@ -98,6 +99,9 @@ export default async function StoryPage({ params, searchParams }: Props) {
           {(forPros ? story.pro : story.plain).map((text) => (
             <p key={text}>{text}</p>
           ))}
+        </div>
+        <div className="mt-6">
+          <Save story={story} path={path} />
         </div>
         {claims.length > 0 && (
           <Details className="mt-8 max-w-text" summary="En qué se basa cada afirmación">

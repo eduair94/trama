@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { forgetOldSessions } from '@/lib/account';
 import { all, db, get, run } from '@/lib/db';
 import { today } from '@/lib/dates';
 import { sourceName } from '@/lib/sources';
@@ -14,7 +15,12 @@ const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
 export async function clean() {
   const unconfirmed = forgetUnconfirmed();
   const messages = Number(run('DELETE FROM messages WHERE created_at < ?', ago(MESSAGE_DAYS)).changes);
-  return [`suscripciones sin confirmar borradas: ${unconfirmed}`, `mensajes de más de un año borrados: ${messages}`];
+  const sessions = forgetOldSessions();
+  return [
+    `sesiones vencidas borradas: ${sessions}`,
+    `suscripciones sin confirmar borradas: ${unconfirmed}`,
+    `mensajes de más de un año borrados: ${messages}`,
+  ];
 }
 
 const COPIES = 14;

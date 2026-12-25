@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Follow } from '@/components/account';
 import { HelpBox, ReadingLevel, Report, Unknowns } from '@/components/blocks';
 import { GapLinks } from '@/components/research';
 import { StoryList } from '@/components/story';
@@ -52,6 +53,9 @@ export default async function ProcessPage({ params, searchParams }: Props) {
             </p>
           )}
         </div>
+        <Follow kind="proceso" id={process.slug} path={path} onField>
+          Seguir este proceso
+        </Follow>
       </Heading>
       <Columns
         first={process.sensitive && <HelpBox />}

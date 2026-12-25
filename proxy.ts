@@ -20,6 +20,8 @@ export function proxy(request: NextRequest) {
     `img-src 'self' data:${measured}`,
     "font-src 'self'",
     `connect-src 'self'${dev ? ' ws:' : ''}${measured}`,
+    // The one that shows notices (app/sw.js). By default it would follow the rule of scripts, which asks for a nonce.
+    "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",
@@ -33,12 +35,17 @@ export function proxy(request: NextRequest) {
   else headers.delete(MISSING_HEADER);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set('Content-Security-Policy', policy);
-  // Pages can come back at once with the back button; the review panel is never stored.
-  response.headers.set('Cache-Control', request.nextUrl.pathname.startsWith('/revision') ? 'private, no-store' : 'private, no-cache');
+  // Pages can come back at once with the back button; the review panel and somebody's account are never stored.
+  response.headers.set(
+    'Cache-Control',
+    /^\/(?:revision|cuenta)(?:\/|$)/.test(request.nextUrl.pathname) ? 'private, no-store' : 'private, no-cache',
+  );
   // A yes from before the browser began to refuse: it becomes a no, and Analytics' cookies end.
   if (answer === 'si' && refusesSharing(request.headers))
     for (const cookie of answerCookies('no', measurementTools())) response.headers.append('Set-Cookie', cookie);
   return response;
 }
 
-export const config = { matcher: [{ source: '/((?!api|_next/static|_next/image|icon|.*\\.(?:png|svg|csv|xml|txt|webmanifest)$).*)' }] };
+export const config = {
+  matcher: [{ source: '/((?!api|sw\\.js$|_next/static|_next/image|icon|.*\\.(?:png|svg|csv|xml|txt|webmanifest)$).*)' }],
+};
