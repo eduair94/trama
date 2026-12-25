@@ -38,7 +38,7 @@ vi.mock('nodemailer', () => ({
     }),
   },
 }));
-const { sendIssues, renderIssue } = await import('@/pipeline/newsletter');
+const { sendIssues, renderConfirmation, renderIssue } = await import('@/pipeline/newsletter');
 
 const DAY = '2026-12-25';
 const add = (title: string, topic: string, weight = 1, day = '2026-12-22') =>
@@ -97,6 +97,14 @@ describe('an issue', () => {
       expect(text).toContain('Nadie lee las respuestas');
     }
     expect(mail.headers!['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
+  });
+  test('every mail shows the postal address of the mail secret, and nothing in its place without one', () => {
+    add('Nota', 'normas');
+    closeIssues(DAY);
+    const mails = () => [renderIssue(issueOf(DAY, 'general')!, 'abc'), renderConfirmation('abc')].flatMap((mail) => [mail.html, mail.text]);
+    for (const text of mails()) expect(text).toMatch(/Responsable: [^.]+\.(?: Recibís|<|\n|$)/);
+    vi.stubEnv('SMTP_URL', 'smtps://u:p@smtp.example.org:465?postal=Calle%20Peat%C3%B3n%201%2C%20Montevideo');
+    for (const text of mails()) expect(text).toMatch(/Responsable: [^.]+\. Calle Peatón 1, Montevideo\./);
   });
 });
 

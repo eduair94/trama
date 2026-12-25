@@ -28,6 +28,8 @@
 
 The newsletter goes out through Resend over SMTP: secret `SMTP_URL` = `smtps://resend:<key>@smtp.resend.com:465`, a key that only sends and only from `tramasalud.uy`. Without the secret the site offers no form and sends nothing.
 
+The secret ends in `?postal=<address, percent-encoded>`: the postal address every mail shows, which Resend asks of whoever writes to a list. It is there because this repository is public and the address is a person's.
+
 - Open and click tracking stay off for the domain: /privacidad says nobody is measured. That is why it is not Brevo, which rewrites every link, nor Cloudflare Email Sending, whose terms allow transactional mail only.
 - DNS, in Cloudflare: Resend's DKIM (`resend._domainkey`) and its two return addresses (`send` and `rsend`, CNAME without proxy, where Resend keeps their MX and SPF). The bare domain keeps `v=spf1 -all` and DMARC `p=reject`: no other server can send as Trama.
 - The free plan sends 100 mails a day. What is left on Friday goes out with the daily job, and `/api/health` counts who still waits (`waiting.unsent`).
