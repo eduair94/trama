@@ -9,11 +9,18 @@ const config: NextConfig = {
   agentRules: false,
   /**
    * A rewrite from `proxy.ts` itself would leave the server: behind the tunnel Next takes its own address for another
-   * site, calls it with https on a port that has none, and answers 500.
+   * site, calls it with https on a port that has none, and answers 500. Only for the addresses `proxy.ts` sees (its
+   * `matcher`): it takes the header away from whoever sends it, and a file kept by Cloudflare must not turn into a 404.
    */
   async rewrites() {
     return {
-      beforeFiles: [{ source: '/:path*', has: [{ type: 'header', key: MISSING_HEADER, value: '1' }], destination: '/no-encontrada' }],
+      beforeFiles: [
+        {
+          source: '/((?!api|_next/static|_next/image|icon|.*\\.(?:png|svg|csv|xml|txt|webmanifest)$).*)',
+          has: [{ type: 'header', key: MISSING_HEADER, value: '1' }],
+          destination: '/no-encontrada',
+        },
+      ],
       afterFiles: [],
       fallback: [],
     };

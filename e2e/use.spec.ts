@@ -157,6 +157,14 @@ test('a wrong address leads to the help line without JavaScript', async ({ brows
   await page.close();
 });
 
+test('nobody can ask for the page of a wrong address in place of another', async ({ request }) => {
+  const headers = { 'x-trama-missing': '1' };
+  for (const path of ['/ayuda', '/icon.svg', '/robots.txt', '/feed.xml', '/api/health'])
+    expect.soft((await request.get(path, { headers })).status(), path).toBe(200);
+  const script = (await (await request.get('/ayuda')).text()).match(/\/_next\/static\/[^"]+\.js/)![0];
+  expect((await request.get(script, { headers })).status(), script).toBe(200);
+});
+
 test('an address or a form written by hand is no error of the server', async ({ request }) => {
   for (const path of [
     '/boletin?estado=constructor',
