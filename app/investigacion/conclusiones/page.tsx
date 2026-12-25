@@ -174,9 +174,10 @@ export default function Conclusions() {
                 Ningún especialista los revisó, y no pasaron por una revista científica.
               </p>
               <p>
-                <strong>«No lo encontramos» no es «no existe».</strong> Buscamos en la web y en{' '}
-                <Inside href="/investigacion/trabajos">nuestro catálogo</Inside>, y leímos los trabajos más cercanos. Si ya está publicado,{' '}
-                <Report about="/investigacion/conclusiones">avisanos</Report> y lo ponemos.
+                <strong>«No lo encontramos» no es «no existe».</strong> Buscamos en Google Académico, OpenAlex, PubMed y{' '}
+                <Inside href="/investigacion/trabajos">nuestro catálogo</Inside>, y leímos los trabajos más cercanos, algunos sólo en
+                resumen. No es una revisión sistemática. Si ya está publicado, <Report about="/investigacion/conclusiones">avisanos</Report>{' '}
+                y lo ponemos.
               </p>
               <p>
                 <strong>Nada de esto dice por qué muere una persona.</strong> El suicidio no tiene una sola causa, y se puede prevenir.
