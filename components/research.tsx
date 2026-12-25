@@ -1,0 +1,95 @@
+import type { ReactNode } from 'react';
+import type { Gap } from '@/content/research-gaps';
+import { FORMATS, METHODS, THEMES, type ThemeKey } from '@/content/research-vocabulary';
+import { RECENT_FROM, RESEARCH, themeAddress, WORKS, type Work } from '@/lib/research';
+import { thousands } from '@/lib/text';
+import { Report } from './blocks';
+import { Box, Bullets, cx, Day, Inside, Outside, Row, Small } from './ui';
+
+/** Works with a link to where each one can be read. `bare` leaves out the themes, for a page that is already about one. */
+export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 | 3 | 5; bare?: boolean }) => {
+  const Title = `h${level}` as const;
+  return (
+    <ul>
+      {works.map((work) => (
+        <Row key={work.id}>
+          <article className="stack">
+            <Title className="text-h3">
+              <Outside href={work.url} lang={work.lang} className="hover:underline">
+                {work.title}
+              </Outside>
+            </Title>
+            {work.about && <p className="max-w-text">{work.about}</p>}
+            <div>
+              <Small muted>
+                {FORMATS[work.format]}, {work.year}. {work.where && `${work.where}. `}
+                {work.authors.join(', ')}
+              </Small>
+              <Small muted>
+                {!bare && `${work.themes.map((theme) => THEMES[theme].label).join(', ')}. `}
+                {work.methods.map((method) => METHODS[method]).join('. ')}
+                {work.shared && '. Estudió varios países, entre ellos Uruguay'}
+              </Small>
+            </div>
+          </article>
+        </Row>
+      ))}
+    </ul>
+  );
+};
+
+/** What is missing, as links to where each one is explained. */
+export const GapLinks = ({ gaps }: { gaps: Gap[] }) => (
+  <Bullets
+    items={gaps.map((gap) => (
+      <Inside key={gap.id} href={`/investigacion/que-falta#${gap.id}`}>
+        {gap.title}
+      </Inside>
+    ))}
+  />
+);
+
+/** Themes with how many works each one has. The bar repeats the figure beside the name. */
+export const ThemeCounts = ({ rows }: { rows: { theme: ThemeKey; all: number; recent: number }[] }) => {
+  const max = Math.max(...rows.map((row) => row.all));
+  return (
+    <ul className="grid gap-x-9 md:grid-cols-2">
+      {rows.map(({ theme, all, recent }) => (
+        <Row key={theme} compact>
+          <Inside href={themeAddress(theme)} alone strong>
+            {THEMES[theme].label}
+          </Inside>
+          <span aria-hidden="true" className="mt-0 flex h-3 bg-wash forced-color-adjust-none">
+            <span className="bg-ink" style={{ width: `${(recent / max) * 100}%` }} />
+            <span className="bg-stone" style={{ width: `${((all - recent) / max) * 100}%` }} />
+          </span>
+          <Small muted>
+            {all} {all === 1 ? 'trabajo' : 'trabajos'}, {recent} desde {RECENT_FROM}
+          </Small>
+        </Row>
+      ))}
+    </ul>
+  );
+};
+
+/** What the catalog is and is not, wherever its counts are shown. */
+export const CatalogBox = ({ children, className }: { children?: ReactNode; className?: string }) => (
+  <Box title="Qué cuenta este catálogo" tone="wash" className={cx(className)}>
+    <p>
+      {thousands(WORKS.length)} trabajos sobre Uruguay publicados desde 2000. Salen de los repositorios de las universidades, PubMed,
+      OpenAlex y la Revista de Psiquiatría del Uruguay, leídos el <Day day={RESEARCH.checkedOn} long />.
+    </p>
+    <p>
+      <strong>Que no figure no prueba que no exista.</strong> No entran los trabajos finales de grado, lo que no está en esos catálogos ni
+      las monografías de posgrado sin publicar.
+    </p>
+    <p>
+      Una inteligencia artificial ordenó cada trabajo por tema, edad y método a partir de su resumen. Puede equivocarse:{' '}
+      <Report about="/investigacion">avisanos</Report>.
+    </p>
+    {children}
+    <p>
+      <Inside href="/como-trabajamos#investigacion">Cómo lo armamos</Inside>
+    </p>
+  </Box>
+);

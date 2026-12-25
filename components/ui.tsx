@@ -2,13 +2,18 @@ import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { longDate, shortDate } from '@/lib/dates';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
-import { NATIONAL_LINE } from '@/content/help';
+import { cx } from './cx';
+import { Waiting } from './waiting';
 
-export const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(' ');
+export { cx };
 
 export const Page = ({ className, ...rest }: ComponentProps<'div'>) => (
   <div {...rest} className={cx('mx-auto w-full max-w-page px-5', className)} />
 );
+
+/** The space between the band of a page and its footer. */
+const BODY = 'py-8 md:py-11';
+export const Body = ({ className, ...rest }: ComponentProps<'div'>) => <Page {...rest} className={cx(BODY, className)} />;
 
 const TONES = {
   paper: '',
@@ -22,35 +27,167 @@ export const Heading = ({ title, tone = 'paper', children }: { title: string; to
   <header className={cx('border-b-3 border-line py-8 md:py-10', TONES[tone])}>
     <Page>
       <h1 className="max-w-[24ch] text-h1">{title}</h1>
-      {children && <div className="mt-3.5 max-w-text text-lead">{children}</div>}
+      {children && <div className="stack mt-3.5 max-w-text text-lead">{children}</div>}
     </Page>
   </header>
 );
 
-/** Main column and side column; one under the other on a phone. */
+/** Main column and side column; one under the other on a phone. The space between their blocks is set here, not in the pages. */
 export const Columns = ({ children, aside }: { children: ReactNode; aside: ReactNode }) => (
-  <Page className="grid gap-9 py-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-14 md:py-11">
-    <div className="min-w-0">{children}</div>
-    <div className="min-w-0">{aside}</div>
-  </Page>
+  <Body className="grid gap-9 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-14">
+    <div className="min-w-0 [&>section+section]:mt-11">{children}</div>
+    <div className="min-w-0 space-y-8">{aside}</div>
+  </Body>
+);
+
+/** A page that is only text: how we work, privacy, accessibility. */
+export const TextPage = ({ title, lead, children }: { title: string; lead: string; children: ReactNode }) => (
+  <>
+    <Heading title={title}>
+      <p>{lead}</p>
+    </Heading>
+    <Body>
+      <div className="prose">{children}</div>
+    </Body>
+  </>
+);
+
+/** A titled part of a page. With an `id` it is also a region that a screen reader lists and a link can point to. */
+export const Section = ({
+  id,
+  title,
+  level = 2,
+  className,
+  children,
+}: {
+  id?: string;
+  title: string;
+  level?: 2 | 3;
+  className?: string;
+  children: ReactNode;
+}) => {
+  const Title = `h${level}` as const;
+  return (
+    <section aria-labelledby={id} className={cx('stack', className)}>
+      <Title id={id} className={level === 2 ? 'text-h2' : 'text-h3'}>
+        {title}
+      </Title>
+      {children}
+    </section>
+  );
+};
+
+/** Small print: dates, sources, conditions. */
+export const Small = ({ muted, className, ...rest }: ComponentProps<'p'> & { muted?: boolean }) => (
+  <p {...rest} className={cx('font-sans text-small', muted && 'text-muted', className)} />
+);
+
+/** What a reader should know about the whole page, at its end. */
+export const Footnote = ({ children }: { children: ReactNode }) => (
+  <Small muted className="mt-8 max-w-text border-t border-hair pt-4">
+    {children}
+  </Small>
+);
+
+/** One entry of a list divided by thin lines. `compact` is for side columns and long directories. */
+export const Row = ({ compact, className, ...rest }: ComponentProps<'li'> & { compact?: boolean }) => (
+  <li {...rest} className={cx('stack border-t border-hair', compact ? 'py-3' : 'py-4', className)} />
+);
+
+/**
+ * The title of something that has its own page. The padding makes the target full size and moves nothing.
+ * `prefetch={false}` is for long lists: asking for every page in view holds up what the reader asks for.
+ */
+export const TitleLink = ({
+  href,
+  level = 2,
+  prefetch,
+  children,
+}: {
+  href: string;
+  level?: 2 | 3;
+  prefetch?: false;
+  children: ReactNode;
+}) => {
+  const Title = `h${level}` as const;
+  return (
+    <Title className="text-h3">
+      <Link href={href} prefetch={prefetch} className="py-2.5 hover:underline">
+        {children}
+      </Link>
+    </Title>
+  );
+};
+
+export const Bullets = ({ items }: { items: ReactNode[] }) => (
+  <ul className="max-w-text list-[square] space-y-1.5 pl-5">
+    {items.map((item, index) => (
+      <li key={typeof item === 'string' ? item : index}>{item}</li>
+    ))}
+  </ul>
+);
+
+export const Details = ({
+  id,
+  summary,
+  open,
+  className,
+  children,
+}: {
+  id?: string;
+  summary: ReactNode;
+  open?: boolean;
+  className?: string;
+  children: ReactNode;
+}) => (
+  <details id={id} open={open} className={cx('border-t border-hair py-2', className)}>
+    <summary className="min-h-11 py-2 font-sans font-bold">{summary}</summary>
+    {children}
+  </details>
+);
+
+/** A framed entry of a grid. `quiet`: there is little to say about it. */
+export const Card = ({
+  as: Tag = 'article',
+  id,
+  quiet,
+  className,
+  children,
+}: {
+  as?: 'article' | 'li';
+  id?: string;
+  quiet?: boolean;
+  className?: string;
+  children: ReactNode;
+}) => (
+  <Tag id={id} className={cx('flex flex-col border-3 p-5', quiet ? 'border-hair' : 'border-line', className)}>
+    {children}
+  </Tag>
 );
 
 export const Box = ({
   title,
   tone,
+  level = 2,
   children,
   className,
 }: {
   title?: string;
   tone?: 'wash' | 'yellow';
+  level?: 2 | 3 | 4;
   children: ReactNode;
   className?: string;
-}) => (
-  <section className={cx('border-3 border-line p-5', tone === 'wash' && 'bg-wash', tone === 'yellow' && 'bg-yellow text-night', className)}>
-    {title && <h2 className="mb-2 text-h3">{title}</h2>}
-    <div className="space-y-2.5">{children}</div>
-  </section>
-);
+}) => {
+  const Title = `h${level}` as const;
+  return (
+    <section
+      className={cx('stack border-3 border-line p-5', tone === 'wash' && 'bg-wash', tone === 'yellow' && 'bg-yellow text-night', className)}
+    >
+      {title && <Title className="font-sans text-h3 font-bold">{title}</Title>}
+      {children}
+    </section>
+  );
+};
 
 const button = 'inline-flex min-h-11 items-center justify-center border-2 border-line px-4 py-2 font-sans hover:bg-wash';
 
@@ -66,14 +203,15 @@ export const Choices = ({ label, options }: { label: string; options: { href: st
   <nav aria-label={label}>
     <ul className="flex flex-wrap gap-2">
       {options.map((option) => (
-        <li key={option.href}>
+        <li key={option.href} className="max-w-full wrap-anywhere">
           <Link
             href={option.href}
             scroll={false}
             aria-current={option.current ? 'true' : undefined}
-            className={cx(button, option.current && 'bg-blue font-bold text-cream hover:bg-blue')}
+            className={cx(button, 'relative', option.current && 'bg-blue font-bold text-cream hover:bg-blue')}
           >
             {option.label}
+            <Waiting />
           </Link>
         </li>
       ))}
@@ -81,27 +219,55 @@ export const Choices = ({ label, options }: { label: string; options: { href: st
   </nav>
 );
 
+/**
+ * A link to another page of the site. `alone`: it stands on a line of its own, so it gets a full-size target.
+ * `plain`: on a coloured surface, which decides the colour.
+ */
+export const Inside = ({
+  href,
+  alone,
+  strong,
+  plain,
+  className,
+  ...rest
+}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; plain?: boolean }) => {
+  // The router only knows pages: a file or a place in this page is an ordinary link.
+  const Tag = /^#|\.(xml|csv)$/.test(href) ? 'a' : Link;
+  return (
+    <Tag
+      {...rest}
+      href={href}
+      className={cx(
+        alone && 'inline-flex min-h-11 items-center',
+        strong && 'font-sans font-bold',
+        plain ? 'link-plain' : 'link',
+        className,
+      )}
+    />
+  );
+};
+
 /** Older and newer pages of a list; nothing when it fits in one. */
-export const Pager = ({ page, pages, href }: { page: number; pages: number; href: (page: number) => string }) => {
-  const step = 'inline-flex min-h-11 items-center font-bold link';
-  return pages > 1 ? (
+export const Pager = ({ page, pages, href }: { page: number; pages: number; href: (page: number) => string }) =>
+  pages > 1 ? (
     <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4 border-t border-hair pt-5 font-sans">
       {page > 1 && (
-        <Link rel="prev" href={href(page - 1)} className={step}>
+        <Inside rel="prev" href={href(page - 1)} alone strong className="relative">
           Más nuevas
-        </Link>
+          <Waiting />
+        </Inside>
       )}
       <span>
         Página {page} de {pages}
       </span>
       {page < pages && (
-        <Link rel="next" href={href(page + 1)} className={step}>
+        <Inside rel="next" href={href(page + 1)} alone strong className="relative">
           Más antiguas
-        </Link>
+          <Waiting />
+        </Inside>
       )}
     </nav>
   ) : null;
-};
 
 const MARKS: Record<Status, ReactNode> = {
   kept: <path d="M0 0h16v16H0z" fill="currentColor" />,
@@ -125,7 +291,7 @@ const MARKS: Record<Status, ReactNode> = {
 export const StatusMark = ({ status }: { status: Status }) => (
   <span
     className={cx(
-      'inline-flex items-center gap-2 font-sans text-small font-bold',
+      'inline-flex flex-wrap items-center gap-x-2 font-sans text-small font-bold',
       (status === 'late' || status === 'soon') && 'text-alert',
     )}
   >
@@ -167,7 +333,7 @@ export const Outside = ({
 );
 
 export const Sources = ({ sources, className }: { sources: Source[]; className?: string }) => (
-  <p className={cx('font-sans text-small text-muted', className)}>
+  <Small muted className={className}>
     {sources.length === 1 ? 'Fuente: ' : 'Fuentes: '}
     {sources.map((source, index) => (
       <span key={source.url}>
@@ -175,7 +341,7 @@ export const Sources = ({ sources, className }: { sources: Source[]; className?:
         <Outside href={source.url}>{source.name}</Outside>
       </span>
     ))}
-  </p>
+  </Small>
 );
 
 /** `inline` is for a number inside a sentence: the line keeps its height and the padding still gives a full-size target. */
@@ -192,16 +358,16 @@ export const Phone = ({ number, inline, className }: { number: string; inline?: 
   </a>
 );
 
-export const HelpBox = ({ className }: { className?: string }) => (
-  <Box tone="yellow" title="Si este tema te toca de cerca" className={className}>
-    <Phone number={NATIONAL_LINE.number} className="text-h2" />
-    <p className="font-sans text-small">
-      Desde el celular, <Phone inline number={NATIONAL_LINE.mobile} />. {NATIONAL_LINE.terms}{' '}
-      <Link href="/ayuda" className="link-plain">
-        Más formas de pedir ayuda
-      </Link>
-    </p>
-  </Box>
+/** Numbers with enough digits to be nothing but a phone. Short ones (1997, 1934) could be a year, so they stay as text, but for the emergency (911) and the poison centre (1722). */
+const DIALLED = /((?:\*|\b)(?:0800 \d{4,5}|1950 \d{4}|(?:2|4)\d{3} \d{4}|09\d \d{3} \d{3})\b|\*\d{4}\b|\b911\b|\b1722\b)/;
+/** Text whose phone numbers can be tapped. */
+export const Dialable = ({ children }: { children: string }) =>
+  children.split(DIALLED).map((part, index) => (index % 2 ? <Phone key={index} inline number={part} /> : part));
+
+export const Mail = ({ address }: { address: string }) => (
+  <a href={`mailto:${address}`} className="wrap-anywhere link">
+    {address}
+  </a>
 );
 
 export const Notice = ({ children, tone = 'status', id }: { children: ReactNode; tone?: 'status' | 'alert'; id?: string }) => (
@@ -209,40 +375,6 @@ export const Notice = ({ children, tone = 'status', id }: { children: ReactNode;
     {children}
   </p>
 );
-
-export const Field = ({
-  label,
-  hint,
-  error,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  error?: string;
-  children: (ids: Record<string, string | boolean | undefined>) => ReactNode;
-}) => {
-  const id = label.toLowerCase().replace(/[^a-z]+/g, '-');
-  const notes = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1 block font-bold">
-        {label}
-      </label>
-      {hint && (
-        <p id={`${id}-hint`} className="mb-1.5 text-small">
-          {hint}
-        </p>
-      )}
-      {children({ id, 'aria-describedby': notes || undefined, 'aria-invalid': error ? true : undefined })}
-      {error && (
-        <p id={`${id}-error`} className="mt-1 font-sans font-bold">
-          Error: {error}
-        </p>
-      )}
-    </div>
-  );
-};
-export const input = 'block min-h-12 w-full border-2 border-line bg-paper px-3 py-2 text-body text-ink';
 
 export function JsonLd({ data, nonce }: { data: object; nonce?: string }) {
   return (

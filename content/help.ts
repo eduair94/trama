@@ -23,6 +23,8 @@ export interface Step {
   /** An address to write to, shown as a link. */
   mail?: string;
   source: Source;
+  /** A page of the site that tells it in full. */
+  more?: { href: string; label: string };
 }
 
 const MSP_HELP: Source = {

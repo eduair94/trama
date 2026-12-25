@@ -4,18 +4,36 @@ export const SITE = {
   description: 'Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.',
   responsible: 'Eduardo Airaudo',
   repo: 'https://github.com/eduair94/trama',
+  license: 'https://creativecommons.org/licenses/by/4.0/deed.es',
 } as const;
 
 export const absolute = (path: string) => `${SITE.url}${path}`;
+
+/**
+ * The three sites of the same author. The repositories of Cambio Uruguay and Con la tuya keep the same list, with the
+ * same names and order: a change here goes there too. The one without an address is this site.
+ */
+export const FAMILY = {
+  name: 'Uruguay a la vista',
+  page: 'https://cambio-uruguay.com/proyectos',
+  sites: [
+    { name: 'Cambio Uruguay', href: 'https://cambio-uruguay.com/' },
+    { name: 'Con la tuya', href: 'https://conlatuya.checkleaked.cc/' },
+    { name: 'Trama', href: null },
+  ],
+} as const;
 
 /** Main sections, in the order of the header. */
 export const NAV = [
   { href: '/noticias', label: 'Noticias' },
   { href: '/seguimiento', label: 'Seguimiento' },
+  { href: '/adicciones', label: 'Adicciones' },
+  { href: '/trastornos', label: 'Trastornos' },
+  { href: '/beneficios', label: 'Beneficios' },
+  { href: '/servicios', label: 'Servicios' },
   { href: '/psiquiatras', label: 'Psiquiatras' },
   { href: '/datos', label: 'Datos' },
-  { href: '/profesionales', label: 'Profesionales' },
-  { href: '/boletin', label: 'Boletín' },
+  { href: '/investigacion', label: 'Investigación' },
 ] as const;
 
 export const TOPICS = {
@@ -30,7 +48,7 @@ export const TOPICS = {
 } as const;
 
 export type Topic = keyof typeof TOPICS;
-export const isTopic = (value: unknown): value is Topic => typeof value === 'string' && value in TOPICS;
+export const isTopic = (value: unknown): value is Topic => typeof value === 'string' && Object.hasOwn(TOPICS, value);
 export const topicKeys = Object.keys(TOPICS) as [Topic, ...Topic[]];
 /** What an official decision changes about a treatment. A story has one of these only when it tells such a decision. */
 export const TREATMENTS = {

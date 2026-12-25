@@ -1,12 +1,29 @@
 import { describe, expect, test } from 'vitest';
 import { SYMBOLS } from '@/components/symbols';
+import {
+  BURNOUT,
+  BURNOUT_IS,
+  DISCLAIMERS,
+  DISTRESS,
+  DOCTORS_CAVEAT,
+  LINKED_TO,
+  NARCISSISM,
+  SMALL_STUDIES,
+  SUPPORT,
+  SURVEY_2026,
+} from '@/content/health-workers';
 import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
+import { LAW_HISTORY, LAW_PARTS, NOT_IN_LAW } from '@/content/law';
+import { GAPS } from '@/content/research-gaps';
 import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
 import { SUICIDE_BY_AGE_2025, SUICIDE_DEATHS } from '@/content/series';
+import { FAMILY } from '@/lib/site';
 import { harmfulWords } from '@/pipeline/check';
 
-const steps = [...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
+const law = Object.values(LAW_PARTS).flatMap((part) => part.steps);
+const steps = [...law, ...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
+const findings = [BURNOUT_IS, DOCTORS_CAVEAT, ...LINKED_TO, ...DISTRESS, ...NARCISSISM, SUPPORT];
 const isLink = (url: string) => /^https:\/\/[^\s]+$/.test(url);
 
 describe('commitments', () => {
@@ -30,8 +47,18 @@ describe('commitments', () => {
   });
 });
 
+test('the three sites are named alike, and in the same order, in their three repositories', () => {
+  expect([FAMILY.name, FAMILY.page]).toEqual(['Uruguay a la vista', 'https://cambio-uruguay.com/proyectos']);
+  expect(FAMILY.sites.map(({ name, href }) => [name, href])).toEqual([
+    ['Cambio Uruguay', 'https://cambio-uruguay.com/'],
+    ['Con la tuya', 'https://conlatuya.checkleaked.cc/'],
+    ['Trama', null],
+  ]);
+});
+
 test('every help text names its official source and the national line is there', () => {
   for (const step of [...steps, ...LINES]) expect(isLink(step.source.url)).toBe(true);
+  for (const source of LAW_HISTORY.flatMap((change) => change.sources)) expect(isLink(source.url)).toBe(true);
   expect(LINES[0]!.numbers).toEqual([NATIONAL_LINE.number, NATIONAL_LINE.mobile]);
 });
 
@@ -39,6 +66,14 @@ test('what an approval means names its official source', () => {
   expect(CHECKED_ON).toMatch(/^\d{4}-\d\d-\d\d$/);
   for (const source of [REGISTER, REGISTER_COPY, ...Object.values(MEANINGS).flatMap((meaning) => meaning.sources)])
     expect(isLink(source.url)).toBe(true);
+});
+
+test('every finding about health workers names its study', () => {
+  const sources = [...findings.flatMap((finding) => finding.sources), ...BURNOUT.map((row) => row.source), ...SMALL_STUDIES, SURVEY_2026];
+  for (const source of sources) expect(isLink(source.url), source.name).toBe(true);
+  for (const finding of findings) expect(finding.sources.length, finding.text).toBeGreaterThan(0);
+  // From the most answers to the fewest: ordering by the share would make a ranking the studies do not allow.
+  expect(BURNOUT.map((row) => row.answers)).toEqual(BURNOUT.map((row) => row.answers).toSorted((a, b) => b - a));
 });
 
 test('hand-written texts follow the same rules as the generated ones', () => {
@@ -52,8 +87,23 @@ test('hand-written texts follow the same rules as the generated ones', () => {
       ...p.positions.map((x) => x.says),
     ]),
     ...steps.flatMap((step) => [step.title, step.detail]),
+    ...NOT_IN_LAW,
+    ...LAW_HISTORY.map((change) => change.text),
     ...LINES.map((line) => line.detail),
+    ...findings.map((finding) => finding.text),
+    ...DISCLAIMERS.flatMap(({ title, text }) => [title, text]),
     ...Object.values(MEANINGS).map((meaning) => meaning.means),
+    ...GAPS.flatMap((gap) => [
+      gap.title,
+      ...gap.why.map((fact) => fact.text),
+      ...gap.counts.map((count) => count.label),
+      gap.found,
+      gap.missing,
+      gap.decision?.text ?? '',
+      gap.question,
+      gap.design,
+      gap.data,
+    ]),
   ];
   expect(harmfulWords({ title: '', summary: '', plain: text, pro: [], unknowns: [], disagreement: '', claims: [] })).toEqual([]);
   expect(text.filter((line) => /[—–!¡]/.test(line))).toEqual([]);

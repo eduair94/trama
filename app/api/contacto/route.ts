@@ -1,5 +1,5 @@
 import { now, run } from '@/lib/db';
-import { field, goTo, isOwnForm, tooMany } from '@/lib/requests';
+import { answerForm, field, formOf, isOwnForm, tooMany } from '@/lib/requests';
 import { mailReady } from '@/lib/settings';
 import { isEmail } from '@/lib/subscribers';
 import { sendMail } from '@/pipeline/mail';
@@ -8,12 +8,13 @@ const KINDS = ['error', 'novedad', 'otro'];
 
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
-  const form = await request.formData();
+  const form = await formOf(request);
   const kind = field(form, 'tipo', 20);
   const about = field(form, 'sobre', 300);
   const body = field(form, 'mensaje', 4000);
   const replyTo = field(form, 'correo', 254);
-  const back = (state: string) => goTo(`/contacto?estado=${state}${about ? `&sobre=${encodeURIComponent(about)}` : ''}`);
+  const back = (state: string) =>
+    answerForm(request, `/contacto?estado=${state}${about ? `&sobre=${encodeURIComponent(about)}` : ''}`, state === 'enviado');
   if (field(form, 'sitio', 100)) return back('enviado');
   if (body.length < 10) return back('mensaje');
   if (replyTo && !isEmail(replyTo)) return back('correo');

@@ -1,10 +1,10 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { sourceName } from '@/lib/sources';
+import { dayOf } from '@/lib/dates';
+import { sourceName, sourceOf } from '@/lib/sources';
 import { TOPICS, TREATMENTS } from '@/lib/site';
-import { sourcesOf, type Story } from '@/lib/stories';
-import { Box, Day } from './ui';
-import { Symbol } from './symbols';
+import { sourcesOf, type Claim, type Story, type StorySource } from '@/lib/stories';
+import { SymbolTile } from './symbols';
+import { Box, Day, Outside, Row, Small, TitleLink } from './ui';
 
 const names = (ids: string[]) => {
   const list = [...new Set(ids.map(sourceName))];
@@ -28,25 +28,69 @@ export const NotAdvice = ({ className, children }: { className?: string; childre
 
 export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 | 3 }) {
   const sources = sourcesOf(stories.map((story) => story.id));
-  const Title = level === 2 ? 'h2' : 'h3';
   return (
     <ul>
       {stories.map((story) => (
-        <li key={story.id} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 border-t border-hair py-4.5">
-          <Symbol name={TOPICS[story.topic].symbol} className="size-11 border-2 border-line p-1" />
-          <article>
-            <Title className="text-h3">
-              <Link href={`/noticias/${story.slug}`} className="hover:underline">
+        <Row key={story.id}>
+          <article className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
+            <SymbolTile name={TOPICS[story.topic].symbol} />
+            <div className="stack">
+              <TitleLink href={`/noticias/${story.slug}`} level={level}>
                 {story.title}
-              </Link>
-            </Title>
-            <p className="mt-1.5 max-w-text">{story.summary}</p>
-            <p className="mt-1 font-sans text-small text-muted">
-              {kindOf(story)}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}
-            </p>
+              </TitleLink>
+              <p className="max-w-text">{story.summary}</p>
+              <Small muted>
+                {kindOf(story)}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}
+              </Small>
+            </div>
           </article>
-        </li>
+        </Row>
       ))}
     </ul>
+  );
+}
+
+/** The publications a story comes from. */
+export const StorySources = ({ sources }: { sources: StorySource[] }) => (
+  <ul>
+    {sources.map((source) => {
+      const from = sourceOf(source.source);
+      return (
+        <Row key={source.id} compact>
+          <Outside href={source.url} lang={from?.lang}>
+            {source.title}
+          </Outside>
+          <Small muted>
+            {sourceName(source.source)}, <Day day={dayOf(source.published_at)} />
+            {from?.caveat && <span className="block">{from.caveat}</span>}
+          </Small>
+        </Row>
+      );
+    })}
+  </ul>
+);
+
+/** Each statement of a story beside the sentence that backs it. */
+export function Claims({ claims, sources }: { claims: Claim[]; sources: StorySource[] }) {
+  const byId = new Map(sources.map((source) => [source.id, source]));
+  return (
+    <dl className="space-y-4">
+      {claims.map((claim) => {
+        const source = byId.get(claim.item_id);
+        return (
+          <div key={claim.text}>
+            <dt>{claim.text}</dt>
+            <dd className="mt-1 border-l-3 border-hair pl-3 text-muted">
+              «<span lang={source && sourceOf(source.source)?.lang}>{claim.quote}</span>»
+              {source && (
+                <>
+                  , <Outside href={source.url}>{sourceName(source.source)}</Outside>
+                </>
+              )}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
   );
 }

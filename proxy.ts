@@ -1,17 +1,25 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { ANSWER_COOKIE, answerCookies, hasAgreed, MEASUREMENT_HOSTS, measurementTools, refusesSharing } from '@/lib/measurement';
+import { isMissing } from '@/lib/missing';
+import { MISSING_HEADER } from '@/lib/missing-header';
 
-/** A Content-Security-Policy per request: only scripts carrying this request's nonce run. */
+/**
+ * A Content-Security-Policy per request: only scripts carrying this request's nonce run, and they reach no other
+ * site unless this reader agreed to be measured.
+ */
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const dev = process.env.NODE_ENV === 'development';
+  const answer = request.cookies.get(ANSWER_COOKIE)?.value;
+  const measured = hasAgreed(answer, request.headers) ? ` ${MEASUREMENT_HOSTS}` : '';
   const policy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     // React writes style attributes (bar widths); no inline <style> comes from content.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    `img-src 'self' data:${measured}`,
     "font-src 'self'",
-    `connect-src 'self'${dev ? ' ws:' : ''}`,
+    `connect-src 'self'${dev ? ' ws:' : ''}${measured}`,
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",
@@ -20,10 +28,16 @@ export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set('x-nonce', nonce);
   headers.set('Content-Security-Policy', policy);
+  // No page has that address, so next.config.ts gives it the whole «No encontramos esa página», readable without JavaScript.
+  if (isMissing(request.nextUrl.pathname, request.nextUrl.searchParams)) headers.set(MISSING_HEADER, '1');
+  else headers.delete(MISSING_HEADER);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set('Content-Security-Policy', policy);
   // Pages can come back at once with the back button; the review panel is never stored.
   response.headers.set('Cache-Control', request.nextUrl.pathname.startsWith('/revision') ? 'private, no-store' : 'private, no-cache');
+  // A yes from before the browser began to refuse: it becomes a no, and Analytics' cookies end.
+  if (answer === 'si' && refusesSharing(request.headers))
+    for (const cookie of answerCookies('no', measurementTools())) response.headers.append('Set-Cookie', cookie);
   return response;
 }
 

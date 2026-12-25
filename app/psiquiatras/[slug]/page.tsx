@@ -1,24 +1,29 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Box, Columns, Day, Heading, HelpBox, JsonLd, Outside, Phone, Sources } from '@/components/ui';
+import { HelpBox, Report } from '@/components/blocks';
+import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Outside, Phone, Row, Section, Small, Sources } from '@/components/ui';
 import { CEILINGS, institution } from '@/content/institutions';
+import { LINKEDIN } from '@/content/linkedin';
 import type { PrivatePractice } from '@/content/private-practice';
 import {
   CARES,
   caresOf,
   departmentsOf,
   DIRECTORY,
+  hasWork,
   onlyTeaches,
   PSYCHIATRISTS,
   REGISTER,
+  titlesOf,
   type Care,
   type Place,
   type Practice,
   type Psychiatrist,
 } from '@/lib/psychiatrists';
+import { pageMetadata } from '@/lib/metadata';
 import type { Source } from '@/lib/processes';
 import { absolute } from '@/lib/site';
+import { trailData } from '@/lib/structured';
 import { decimal, thousands } from '@/lib/text';
 
 interface Props {
@@ -28,11 +33,6 @@ const find = async (params: Props['params']) => {
   const { slug } = await params;
   return PSYCHIATRISTS.find((person) => person.slug === slug);
 };
-const SPECIALTY: Record<Care, string> = {
-  adultos: 'Psiquiatría',
-  ninos: 'Psiquiatría pediátrica',
-  adolescentes: 'Psiquiatría de adolescentes',
-};
 /** Whoever sees children sees adolescents too, so both together would repeat it. */
 const listOf = (cares: Care[]) =>
   cares
@@ -40,6 +40,7 @@ const listOf = (cares: Care[]) =>
     .map((care) => CARES[care].toLowerCase())
     .join(' y ');
 const summaryOf = (person: Psychiatrist) => {
+  if (!hasWork(person)) return `${titlesOf(person)}. Sólo figura en el registro del MSP: no sabemos dónde atiende.`;
   if (onlyTeaches(person)) return 'Psiquiatra. Enseña en la universidad; no sabemos dónde atiende.';
   const places = departmentsOf(person).join(', ');
   const cares = listOf(caresOf(person));
@@ -49,16 +50,19 @@ const summaryOf = (person: Psychiatrist) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const person = await find(params);
   return person
-    ? {
+    ? pageMetadata(`/psiquiatras/${person.slug}`, {
         title: `${person.name}, psiquiatra`,
         description: `${summaryOf(person)} Lo que publican sus lugares de trabajo, título registrado en el MSP y fuentes.`,
-        alternates: { canonical: `/psiquiatras/${person.slug}` },
-      }
+        // No image with the name: the networks would keep it after somebody asks to be removed.
+        card: '/psiquiatras',
+        // A page that only repeats the register is for whoever looks for it here, not for search engines.
+        index: hasWork(person),
+      })
     : { title: 'No encontramos esa ficha' };
 }
 
 const Places = ({ places }: { places: Place[] }) => (
-  <ul className="mt-2 space-y-3">
+  <ul className="space-y-2">
     {places.map((place) => (
       <li key={place.name + place.department + place.note}>
         <strong className="font-sans">{place.name}</strong>
@@ -79,46 +83,46 @@ const Places = ({ places }: { places: Place[] }) => (
 
 /** Where it comes from and the day it was read: pages change and some are read by hand. */
 const ReadOn = ({ source, day }: { source: Source; day: string }) => (
-  <div className="mt-2">
+  <div>
     <Sources sources={[source]} />
-    <p className="font-sans text-small text-muted">
+    <Small muted>
       Leída el <Day day={day} long />.
-    </p>
+    </Small>
   </div>
 );
 
 const AtInstitution = ({ practice }: { practice: Practice }) => {
   const place = institution(practice.institution);
   return (
-    <li className="border-t border-hair pt-4">
+    <Row>
       <h3 className="text-h3">{place.name}</h3>
       {practice.role ? <p>{practice.role}.</p> : <p>Atiende: {listOf(practice.care)}.</p>}
       {!practice.role && practice.places.length > 0 && <Places places={practice.places} />}
       {place.ceiling && (
-        <p className="mt-2">
+        <p>
           El tope para una consulta con especialista es de $ {decimal(place.ceiling)}, más IVA y timbres. La lista del ministerio no nombra
           a la psiquiatría aparte. <Outside href={CEILINGS.url}>Precios del MSP</Outside>
         </p>
       )}
-      {place.kind === 'seguro' && <p className="mt-2">Lo que se paga depende de tu plan. La página no publica precios.</p>}
-      {place.caveat && <p className="mt-2 text-muted">{place.caveat}</p>}
-      <ReadOn source={place.source} day={place.readOn ?? DIRECTORY.checkedOn} />
-    </li>
+      {place.kind === 'seguro' && <p>Lo que se paga depende de tu plan. La página no publica precios.</p>}
+      {place.caveat && <p className="text-muted">{place.caveat}</p>}
+      <ReadOn source={place.source} day={DIRECTORY.readOn[practice.institution]} />
+    </Row>
   );
 };
 
 const Private = ({ practice }: { practice: PrivatePractice }) => (
-  <li className="border-t border-hair pt-4">
+  <Row>
     <h3 className="text-h3">{practice.clinic ?? 'Consulta particular'}</h3>
     {practice.care.length > 0 && <p>Atiende: {listOf(practice.care)}.</p>}
     {practice.places.length > 0 && <Places places={practice.places} />}
     {(practice.online || practice.home) && (
-      <p className="mt-2">
+      <p>
         {practice.places.length > 0 ? 'También atiende' : 'Atiende'}{' '}
         {[practice.online && 'en línea', practice.home && 'a domicilio'].filter(Boolean).join(' y ')}.
       </p>
     )}
-    <p className="mt-2">
+    <p>
       {practice.price ? `Precio: $ ${thousands(practice.price.amount)}. ${practice.price.detail}` : 'No publica el precio de la consulta.'}
     </p>
     {practice.phone && (
@@ -133,8 +137,34 @@ const Private = ({ practice }: { practice: PrivatePractice }) => (
       </p>
     )}
     <ReadOn source={practice.source} day={practice.checkedOn} />
-  </li>
+  </Row>
 );
+
+/** The name is the only link between both, so the page never says that it is the same person. */
+const LinkedIn = ({ person }: { person: Psychiatrist }) => {
+  const profile = LINKEDIN[person.slug];
+  const search = `https://www.linkedin.com/search/results/people/?${new URLSearchParams({ keywords: `${person.name} psiquiatra` })}`;
+  return (
+    <Section id="linkedin" title="LinkedIn">
+      {profile ? (
+        <>
+          <p>
+            <Outside href={profile}>Perfil de LinkedIn con el mismo nombre</Outside>
+          </p>
+          <p>
+            Lo encontramos por el nombre y porque dice que trabaja en psiquiatría. No confirmamos que sea la misma persona, y lo que dice
+            ese perfil no lo comprobó nadie. Si no es, <Report about={`/psiquiatras/${person.slug}`}>avisanos</Report>.
+          </p>
+        </>
+      ) : (
+        <p>
+          No encontramos un perfil que podamos unir con esta ficha. Podés <Outside href={search}>buscar el nombre en LinkedIn</Outside>, que
+          pide tener una cuenta. Puede haber otra gente que se llame igual.
+        </p>
+      )}
+    </Section>
+  );
+};
 
 export default async function PsychiatristPage({ params }: Props) {
   const person = await find(params);
@@ -158,47 +188,57 @@ export default async function PsychiatristPage({ params }: Props) {
           ].map((name) => ({ '@type': 'Organization', name })),
         }}
       />
+      <JsonLd data={trailData('/psiquiatras', 'Psiquiatras', path, person.name)} />
       <Heading title={person.name}>
         <p>{summaryOf(person)}</p>
-        <p className="font-sans text-small">
-          <Link href="/psiquiatras" className="inline-flex min-h-11 items-center link">
+        <Small>
+          <Inside href="/psiquiatras" alone>
             Todos los psiquiatras
-          </Link>
-        </p>
+          </Inside>
+        </Small>
       </Heading>
       <Columns
         aside={
-          <div className="space-y-8">
+          <>
             <Box title="Antes de ir" tone="wash">
-              <p>Los horarios y lugares cambian seguido. Confirmalos con la institución o el consultorio.</p>
+              {hasWork(person) && <p>Los horarios y lugares cambian seguido. Confirmalos con la institución o el consultorio.</p>}
               {care.some((practice) => practice.places.some((place) => place.hours?.some((hours) => hours.includes('(')))) && (
                 <p>Un número entre paréntesis en el horario, como (2°), suele ser la semana del mes.</p>
               )}
               <p>
                 Trama no recomienda profesionales ni cobra por figurar.{' '}
-                <Link href="/ayuda#atenderte" className="link">
-                  Cómo atenderte en tu prestador
-                </Link>
+                <Inside href="/ayuda#atenderte">Cómo atenderte en tu prestador</Inside>
+              </p>
+              <p>
+                <Inside href="/beneficios/con-tu-psiquiatra">Qué pedirle para una licencia, una pensión u otro trámite</Inside>
               </p>
             </Box>
             <Box title="¿Es tu ficha?">
               <p>Podés pedir que la corrijamos o la quitemos, sin explicar por qué.</p>
               <p>
-                <Link href={`/contacto?sobre=${encodeURIComponent(path)}`} className="inline-flex min-h-11 items-center link">
+                <Report about={path} alone>
                   Corregir o quitar esta ficha
-                </Link>
+                </Report>
               </p>
             </Box>
             <HelpBox />
-          </div>
+          </>
         }
       >
+        {!hasWork(person) && (
+          <Section id="atiende" title="Dónde atiende">
+            <p>
+              No lo sabemos. Ninguna de las páginas que leemos dice dónde trabaja. Puede atender en una institución que no publica sus
+              médicos, como ASSE, tener consulta particular o ya no ejercer: el registro no lo aclara.
+            </p>
+            <p>
+              Podés preguntar en tu prestador si atiende ahí, o <Inside href="/psiquiatras">buscar a quien sabemos dónde atiende</Inside>.
+            </p>
+          </Section>
+        )}
         {(care.length > 0 || person.own.length > 0) && (
-          <section aria-labelledby="atiende" className="mb-10">
-            <h2 id="atiende" className="text-h2">
-              Dónde atiende
-            </h2>
-            <ul className="mt-4 space-y-5">
+          <Section id="atiende" title="Dónde atiende">
+            <ul>
               {person.own.map((practice) => (
                 <Private key={practice.source.url} practice={practice} />
               ))}
@@ -206,48 +246,35 @@ export default async function PsychiatristPage({ params }: Props) {
                 <AtInstitution key={practice.institution} practice={practice} />
               ))}
             </ul>
-          </section>
+          </Section>
         )}
         {teaching.length > 0 && (
-          <section aria-labelledby="docencia" className="mb-10">
-            <h2 id="docencia" className="text-h2">
-              Docencia
-            </h2>
-            <ul className="mt-4 space-y-5">
+          <Section id="docencia" title="Docencia">
+            <ul>
               {teaching.map((practice) => (
                 <AtInstitution key={practice.institution} practice={practice} />
               ))}
             </ul>
-          </section>
+          </Section>
         )}
         {about.length > 0 && (
-          <section aria-labelledby="formacion" className="mb-10">
-            <h2 id="formacion" className="text-h2">
-              Formación y trabajo
-            </h2>
-            <p className="mt-2">Es lo que dice su página. No lo comprobamos.</p>
-            <ul className="mt-2 list-[square] space-y-1.5 pl-5">
-              {about.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-            <Sources sources={person.own.map((own) => own.source)} className="mt-2" />
-          </section>
+          <Section id="formacion" title="Formación y trabajo">
+            <p>Es lo que dice su página. No lo comprobamos.</p>
+            <Bullets items={about} />
+            <Sources sources={person.own.map((own) => own.source)} />
+          </Section>
         )}
-        <section aria-labelledby="titulo">
-          <h2 id="titulo" className="text-h2">
-            Título
-          </h2>
-          <p className="mt-2">
-            Título habilitado de {person.titles.map((title) => SPECIALTY[title]).join(' y ')}. Figura en el registro como{' '}
-            <strong>{person.register}</strong>.
+        <Section id="titulo" title="Título">
+          <p>
+            Título habilitado de {titlesOf(person).toLowerCase()}. Figura en el registro como <strong>{person.register}</strong>.
           </p>
-          <Sources sources={[REGISTER]} className="mt-2" />
-          <p className="mt-6 border-t border-hair pt-4 font-sans text-small text-muted">
+          <Sources sources={[REGISTER]} />
+          <Small muted>
             El registro del MSP tiene datos al <Day day={DIRECTORY.registerOn} long />. Unimos cada página con el registro por nombre y
             apellido: si ves un error, avisanos.
-          </p>
-        </section>
+          </Small>
+        </Section>
+        <LinkedIn person={person} />
       </Columns>
     </>
   );

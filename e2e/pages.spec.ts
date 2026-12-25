@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { sideways } from './sideways';
 
 /** WCAG 2.2 A and AA plus axe's good practices: a page with one violation does not ship. */
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
@@ -21,11 +22,48 @@ const PAGES = [
   '/psiquiatras',
   '/psiquiatras?donde=particular&edad=ninos&depto=Montevideo',
   '/psiquiatras?q=nadaquever',
+  '/psiquiatras?donde=registro&pagina=2',
+  '/psiquiatras/mapa',
   'psychiatrist?donde=particular',
   'psychiatrist?donde=mutualista',
   'psychiatrist?donde=publica',
+  'psychiatrist?donde=registro',
+  '/servicios',
+  '/servicios?tipo=rehabilitacion',
+  '/servicios?gratis=si',
+  '/servicios?tipo=drogas&donde=Montevideo&para=adultos',
+  '/servicios?donde=En+l%C3%ADnea',
+  '/servicios?q=nadaquever',
+  '/servicios?q=suicidio',
+  '/servicios?tipo=apoyo&para=adultos',
+  'service?tipo=rehabilitacion',
+  'service?tipo=drogas',
+  'service?tipo=publico',
+  'service?tipo=psicoterapia',
+  '/guia',
+  '/ley-de-salud-mental',
+  '/adicciones',
+  '/adicciones/videojuegos',
+  '/adicciones/juego-y-apuestas',
+  '/trastornos',
+  '/trastornos/depresion',
+  '/trastornos/autolesiones',
+  '/beneficios',
+  '/beneficios?tema=transporte',
+  '/beneficios?donde=Montevideo&tema=vivienda',
+  '/beneficios/con-tu-psiquiatra',
+  '/beneficios/subsidio-por-enfermedad',
+  '/beneficios/pension-por-invalidez',
   '/datos',
+  '/investigacion',
+  '/investigacion/que-falta',
+  '/investigacion/conclusiones',
+  '/investigacion/cruces',
+  '/investigacion/trabajos?tema=suicidio&edad=mayores',
+  '/investigacion/trabajos?q=nadaquever',
+  '/investigacion/temas/medicacion',
   '/profesionales',
+  '/profesionales/salud-mental',
   '/boletin',
   'issue',
   '/boletin?estado=correo',
@@ -46,9 +84,9 @@ const VIEWS = [
   { name: 'angosta', width: 320, height: 640 },
 ];
 
-const firstLink = async (page: Page, list: string, pattern: string) => {
+const firstLink = async (page: Page, list: string, pattern: string, inside = 'main ') => {
   await page.goto(list);
-  return (await page.locator(`main a[href^="${pattern}"]`).first().getAttribute('href'))!;
+  return (await page.locator(`${inside}a[href^="${pattern}"]`).first().getAttribute('href'))!;
 };
 async function open(page: Page, path: string) {
   let real = path;
@@ -56,7 +94,8 @@ async function open(page: Page, path: string) {
   if (path === 'treatment') real = await firstLink(page, '/tratamientos', '/noticias/');
   if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');
   // Whoever is first on the list: a person who asks to be removed must not break the tests.
-  if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/');
+  if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/', '#lista ~ ul ');
+  if (path.startsWith('service')) real = await firstLink(page, `/servicios${path.slice(7)}`, '/servicios/');
   const response = await page.goto(real);
   expect(response!.status()).toBe(path === '/no-existe' ? 404 : 200);
   await page.evaluate(() => document.fonts.ready);
@@ -69,6 +108,17 @@ const overflowing = () => {
         .filter((node) => node.getBoundingClientRect().right > width + 1)
         .map((node) => node.outerHTML.slice(0, 120));
 };
+/** Titles that sit closer to their text than that text to the next one: the reader cannot tell what belongs together. */
+const crampedTitles = () =>
+  [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5)')]
+    .filter((title) => {
+      const first = title.nextElementSibling;
+      const second = first?.nextElementSibling;
+      if (!first?.matches('p') || !second?.matches('p')) return false;
+      const gap = (above: Element, below: Element) => below.getBoundingClientRect().top - above.getBoundingClientRect().bottom;
+      return gap(title, first) <= gap(first, second);
+    })
+    .map((title) => title.textContent);
 
 for (const view of VIEWS)
   for (const scheme of ['light', 'dark'] as const)
@@ -83,9 +133,13 @@ for (const view of VIEWS)
           );
           page.on('pageerror', (error) => errors.push(error.message));
           await open(page, path);
-          for (const closed of await page.locator('details:not([open]) > summary').all()) await closed.click();
+          // From the last one: each one that opens leaves the list, and the ones before keep their place.
+          for (const closed of (await page.locator('details:not([open]) > summary').all()).reverse()) await closed.click();
+          await expect(page.locator('details:not([open])')).toHaveCount(0);
           const name = `${view.name}-${scheme}-${path.replace(/[^a-z0-9]+/gi, '_')}`;
           await page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });
+          // From the top: axe takes whatever the header covers at that moment for a target that is too small.
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
           const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
           expect
             .soft(
@@ -93,6 +147,32 @@ for (const view of VIEWS)
             )
             .toEqual([]);
           expect.soft(await page.evaluate(overflowing)).toEqual([]);
+          expect.soft(await page.evaluate(crampedTitles)).toEqual([]);
           expect.soft(errors).toEqual([]);
+          // The strip of the three sites is everywhere but beside the phone numbers.
+          await expect.soft(page.getByRole('navigation', { name: 'Uruguay a la vista' })).toHaveCount(path === '/ayuda' ? 0 : 1);
         });
     });
+
+/** The widths of real phones, one of them lying down, and the letters at twice their size. */
+const PHONES = [
+  { width: 320, height: 640 },
+  { width: 360, height: 740 },
+  { width: 390, height: 844 },
+  { width: 430, height: 932 },
+  { width: 844, height: 390 },
+  { width: 390, height: 844, text: '200%' },
+];
+test.describe('nothing scrolls sideways or is cut on a phone', () => {
+  for (const path of PAGES)
+    test(path, async ({ page }) => {
+      await page.setViewportSize(PHONES[0]!);
+      await open(page, path);
+      await page.evaluate(() => document.querySelectorAll('details').forEach((closed) => (closed.open = true)));
+      for (const { text, ...size } of PHONES) {
+        await page.setViewportSize(size);
+        await page.evaluate((value) => (document.documentElement.style.fontSize = value), text ?? '');
+        expect.soft(await page.evaluate(sideways), `${size.width}x${size.height}${text ? `, text at ${text}` : ''}`).toEqual([]);
+      }
+    });
+});

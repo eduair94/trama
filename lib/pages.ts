@@ -1,0 +1,247 @@
+import type { SymbolName } from '@/components/symbols';
+import { NATIONAL_LINE } from '@/content/help';
+import { SUICIDE_DEATHS } from '@/content/series';
+import { SITE } from './site';
+
+/** The surface of a share image. Colour means the same as on the site: yellow help, red deadline, blue news, black data. */
+export type Tone = 'blue' | 'red' | 'yellow' | 'black';
+
+export interface PageInfo {
+  /** For search results: the words people look for (DataForSEO, Uruguay, December 2026). */
+  title: string;
+  description: string;
+  /** For the share image, where a shorter line reads better. */
+  headline: string;
+  tone: Tone;
+  symbol: SymbolName;
+  /** The image carries the help line. */
+  sensitive?: boolean;
+}
+
+const first = SUICIDE_DEATHS[0]!.year;
+const last = SUICIDE_DEATHS.at(-1)!.year;
+
+/** Every page with a fixed address. The sitemap, the metadata and the share images read it from here. */
+export const PAGES = {
+  '/': {
+    title: 'Trama: salud mental en Uruguay',
+    description: SITE.description,
+    headline: 'Salud mental en Uruguay: qué pasa, qué se prometió y para cuándo',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/noticias': {
+    title: 'Noticias de salud mental en Uruguay',
+    description: 'Hechos sobre salud mental en Uruguay, con enlaces a todas las fuentes.',
+    headline: 'Noticias de salud mental, con todas sus fuentes',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+  '/tratamientos': {
+    title: 'Tratamientos de salud mental aprobados en Uruguay',
+    description:
+      'Qué tratamientos de salud mental se autorizan en Uruguay, cuáles tienen que cubrir los prestadores y quién los puede indicar, con la norma oficial.',
+    headline: 'Tratamientos: qué se autoriza, qué se cubre y quién lo indica',
+    tone: 'blue',
+    symbol: 'ley',
+  },
+  '/seguimiento': {
+    title: 'Compromisos y plazos en salud mental en Uruguay',
+    description: 'Lo que se prometió sobre salud mental en Uruguay: quién, qué, para cuándo y qué lo prueba.',
+    headline: 'Lo que se prometió en salud mental: quién, qué y para cuándo',
+    tone: 'red',
+    symbol: 'reloj',
+  },
+  '/ayuda': {
+    title: 'Líneas de ayuda y apoyo emocional en Uruguay',
+    description: `Líneas de ayuda en Uruguay, cómo atenderte en salud mental con tu prestador y cómo reclamar. Si necesitás hablar ahora: ${NATIONAL_LINE.number}.`,
+    headline: 'Líneas de ayuda y cómo atenderte en Uruguay',
+    tone: 'yellow',
+    symbol: 'sol',
+    sensitive: true,
+  },
+  '/adicciones': {
+    title: 'Adicciones en Uruguay: ayuda, teléfonos y grupos',
+    description:
+      'Alcohol, drogas, apuestas, videojuegos y pantallas: por dónde empezar en Uruguay, a qué teléfono llamar, quién atiende y qué grupos hay.',
+    headline: 'Adicciones: dónde pedir ayuda en Uruguay',
+    tone: 'blue',
+    symbol: 'persona',
+    sensitive: true,
+  },
+  '/trastornos': {
+    title: 'Trastornos mentales: ayuda y grupos en Uruguay',
+    description:
+      'Ansiedad, depresión, trastorno bipolar, psicosis, TDAH, autismo, duelo y más: por dónde empezar en Uruguay, dónde atenderse y qué grupos hay.',
+    headline: 'Trastornos y momentos difíciles: por dónde empezar',
+    tone: 'blue',
+    symbol: 'persona',
+    sensitive: true,
+  },
+  '/beneficios': {
+    title: 'Beneficios por salud mental en Uruguay',
+    description:
+      'Boletos, subsidio por enfermedad, pensión por invalidez, trabajo, cuidados y estudio: quién los puede pedir, con qué papeles y dónde.',
+    headline: 'Beneficios y ayudas por salud mental: quién, cómo y dónde',
+    tone: 'blue',
+    symbol: 'ley',
+  },
+  '/beneficios/con-tu-psiquiatra': {
+    title: 'Pensión o subsidio: cómo empezar con tu psiquiatra',
+    description:
+      'Qué pedirle a tu psiquiatra para la licencia médica, la pensión por invalidez o la jubilación por incapacidad, cómo es el examen y cómo apelar.',
+    headline: 'Cómo empezar un trámite con tu psiquiatra',
+    tone: 'blue',
+    symbol: 'carta',
+  },
+  '/psiquiatras': {
+    title: 'Psiquiatras en Uruguay',
+    description:
+      'Psiquiatras con título registrado en el MSP: dónde trabajan, en qué horarios y cuánto cuesta la consulta cuando es público.',
+    headline: 'Psiquiatras en Uruguay: dónde atienden y cuánto cuesta',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+  '/servicios': {
+    title: 'Servicios de salud mental y rehabilitación en Uruguay',
+    description:
+      'Centros de rehabilitación, clínicas, atención pública, psicoterapia, grupos y webs de salud mental en Uruguay: cómo se entra, cuánto cuesta y dónde queda.',
+    headline: 'Servicios de salud mental y rehabilitación en Uruguay',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/guia': {
+    title: 'Derechos y trámites en salud mental en Uruguay',
+    description:
+      'Qué dice la ley sobre internación, consentimiento, historia clínica, licencias, pensiones y recetas, para la persona, la familia y los profesionales.',
+    headline: 'Salud mental: qué derechos hay y cómo se hace cada trámite',
+    tone: 'blue',
+    symbol: 'ley',
+  },
+  '/ley-de-salud-mental': {
+    title: 'Ley de Salud Mental de Uruguay (19.529), en claro',
+    description:
+      'Qué dice la Ley 19.529 de Salud Mental de Uruguay: derechos, internación voluntaria e involuntaria, cierre de los hospitales psiquiátricos y quién controla.',
+    headline: 'Ley de Salud Mental: qué dice, en palabras simples',
+    tone: 'blue',
+    symbol: 'ley',
+  },
+  '/psiquiatras/mapa': {
+    title: 'Mapa de psiquiatras en Uruguay por departamento',
+    description:
+      'Cuántos psiquiatras hay en Uruguay cada 100.000 habitantes, cómo se reparten entre Montevideo y el interior, y qué no se publica sobre la espera.',
+    headline: 'Psiquiatras en Uruguay: cuántos hay y cómo se reparten',
+    tone: 'black',
+    symbol: 'persona',
+  },
+  '/datos': {
+    title: `Suicidio en Uruguay: tasa y muertes por año, ${first}-${last}`,
+    description: `Muertes por suicidio en Uruguay de ${first} a ${last}, por sexo y edad, e intentos registrados. Con la fuente oficial y cómo leer cada cifra.`,
+    headline: `Suicidio en Uruguay: datos oficiales de ${first} a ${last} y cómo leerlos`,
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion': {
+    title: 'Investigación en salud mental en Uruguay',
+    description: 'Tesis, artículos e informes sobre salud mental en Uruguay, por tema, edad y método, con enlace a cada trabajo.',
+    headline: 'Qué se investigó sobre salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'libro',
+  },
+  '/investigacion/que-falta': {
+    title: 'Qué falta investigar en salud mental en Uruguay',
+    description:
+      'Los huecos de la investigación y de los datos oficiales en salud mental en Uruguay: qué se sabe, qué falta y qué estudio lo respondería.',
+    headline: 'Qué falta saber sobre salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion/conclusiones': {
+    title: 'Hipótesis y temas de tesis en salud mental de Uruguay',
+    description:
+      'Qué aparece al cruzar estudios y cifras oficiales de salud mental en Uruguay que estaban por separado, y qué tesis podría salir de cada hallazgo.',
+    headline: 'Lo que aparece al cruzar los datos de salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion/cruces': {
+    title: 'Dónde se investiga y dónde hace falta',
+    description:
+      'Las muertes por suicidio por edad y departamento frente a los trabajos que estudian cada grupo y lugar de Uruguay. Con las fuentes oficiales.',
+    headline: 'Dónde se investiga y dónde hace falta',
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion/trabajos': {
+    title: 'Tesis y artículos de salud mental en Uruguay',
+    description: 'Buscador de tesis, artículos e informes sobre salud mental en Uruguay por tema, edad, grupo, método y departamento.',
+    headline: 'Tesis y artículos sobre salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'libro',
+  },
+  '/profesionales': {
+    title: 'Llamados, cursos y normativa de salud mental',
+    description: 'Normativa, investigación, llamados y cursos de salud mental en Uruguay, con enlace al documento.',
+    headline: 'Para profesionales: normativa, investigación, llamados y cursos',
+    tone: 'blue',
+    symbol: 'libro',
+  },
+  '/profesionales/salud-mental': {
+    title: 'Burnout y salud mental del personal de salud en Uruguay',
+    description:
+      'Qué dicen los estudios sobre desgaste laboral, ansiedad, depresión y narcisismo entre quienes trabajan en salud, con la fuente de cada cifra y sus límites.',
+    headline: 'La salud mental de quienes trabajan en salud: qué se midió y qué no',
+    tone: 'black',
+    symbol: 'persona',
+    sensitive: true,
+  },
+  '/boletin': {
+    title: 'Boletín semanal de salud mental en Uruguay',
+    description: 'Lo importante de la semana sobre salud mental en Uruguay, los viernes, en dos ediciones.',
+    headline: 'Lo importante de la semana, los viernes',
+    tone: 'blue',
+    symbol: 'carta',
+  },
+  '/como-trabajamos': {
+    title: 'Cómo trabajamos',
+    description: 'De dónde salen las notas de Trama, qué hace la inteligencia artificial, qué controles hay y quién responde.',
+    headline: 'Cómo trabajamos: fuentes, controles y quién responde',
+    tone: 'blue',
+    symbol: 'libro',
+  },
+  '/correcciones': {
+    title: 'Correcciones',
+    description: 'Errores que publicamos y corregimos.',
+    headline: 'Correcciones: lo que estaba mal y arreglamos',
+    tone: 'blue',
+    symbol: 'carta',
+  },
+  '/contacto': {
+    title: 'Contacto',
+    description: 'Avisar un error, mandar una novedad o hacer una consulta sobre el sitio.',
+    headline: 'Avisar un error o mandar una novedad',
+    tone: 'blue',
+    symbol: 'carta',
+  },
+  '/privacidad': {
+    title: 'Privacidad',
+    description: 'Qué guarda Trama y qué no: sin publicidad, y sin medir a nadie que no haya aceptado.',
+    headline: 'Privacidad: no medimos a nadie sin su permiso',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/accesibilidad': {
+    title: 'Accesibilidad',
+    description: 'Qué hacemos para que cualquier persona pueda usar Trama, y qué falta probar.',
+    headline: 'Un sitio que le sirva a cualquier persona',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+} as const satisfies Record<string, PageInfo>;
+
+export type PagePath = keyof typeof PAGES;
+export const pageInfo = (path: string): PageInfo | undefined => (Object.hasOwn(PAGES, path) ? PAGES[path as PagePath] : undefined);

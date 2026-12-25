@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { filterByText, isTimeToRead, keep, saveItem, withoutRepeats } from '@/pipeline/collect';
+import { NoAnswer, NoRoom, Refused } from '@/pipeline/ai';
+import { giveUpOnText, isTimeToRead, keep, readPicturesOfOldAnswers, saveItem, withoutRepeats } from '@/pipeline/collect';
 import {
   articleText,
   cleanUrl,
@@ -13,10 +14,21 @@ import {
   readSource,
   spanishDate,
 } from '@/pipeline/readers';
-import { aroundSubject, mentionsSubject } from '@/pipeline/subject';
+import { mentionsSubject } from '@/pipeline/subject';
 import { fetchText } from '@/pipeline/http';
-import { get, run } from '@/lib/db';
+import { all, get, run } from '@/lib/db';
 import { SOURCES } from '@/lib/sources';
+
+/** What each model reads in each picture of a document. */
+let seen: (tier: string, picture: Uint8Array) => string[] = () => [];
+let isRoomLeft = true;
+vi.mock('@/pipeline/ai', async (original) => ({
+  ...(await original<typeof import('@/pipeline/ai')>()),
+  roomForPictures: () => isRoomLeft,
+  ask: async (_purpose: string, tier: string, _schema: unknown, _system: string, _prompt: string, pictures: Uint8Array[]) => ({
+    pictures: pictures.map((picture) => ({ rows: seen(tier, picture) })),
+  }),
+}));
 
 test('tracking parameters and anchors do not make a new address', () => {
   expect(cleanUrl('/nota?id=3&utm_source=x&fbclid=y#z', 'https://a.uy/')).toBe('https://a.uy/nota?id=3');
@@ -123,7 +135,7 @@ describe('norms of the ministry', () => {
   });
 });
 
-describe('a source filtered by its whole text', () => {
+describe('a source read by its whole text', () => {
   const source = SOURCES.find((candidate) => candidate.reader === 'norms')!;
   const found = (title: string, day: string, url = title) => ({
     url: `https://a.uy/${url}`,
@@ -139,22 +151,9 @@ describe('a source filtered by its whole text', () => {
   const state = (id: number) => get<{ state: string }>('SELECT state FROM items WHERE id = ?', id)!.state;
   afterEach(() => void run('DELETE FROM items'));
 
-  test('goes on when the text names a treatment its title does not, or changes the formulary', () => {
-    const texts = [
-      'Autorízase la sertralina.',
-      'Modificación al Formulario Terapéutico de Medicamentos: litio, vía oral.',
-      'Apruébase el uso de bacitracina.',
-    ];
-    const states = texts.map((text, n) => {
-      const item = add(`Norma ${n}`);
-      filterByText(item, text);
-      return state(item.id);
-    });
-    expect(states).toEqual(['new', 'new', 'off']);
-  });
   test('waits for a text that is not printed yet, but not for ever', () => {
     const [recent, old] = [add('Decreto nuevo', '2026-12-10'), add('Decreto viejo', '2026-10-10')];
-    for (const item of [recent, old]) filterByText(item, '', '2026-12-24');
+    for (const item of [recent, old]) giveUpOnText(item, '2026-12-24');
     expect([state(recent.id), state(old.id)]).toEqual(['new', 'off']);
   });
   test('a norm listed twice is one, on the day it was signed, also when it is listed again later', () => {
@@ -177,13 +176,6 @@ describe('a source filtered by its whole text', () => {
     await readSource({ ...source, days: 400 }, new Date().toISOString());
     vi.unstubAllGlobals();
     expect(asked.map((url) => url.split('?')[1])).toEqual(['page=0', 'page=1', 'page=2']);
-  });
-  test('the model sees the part that names the subject', () => {
-    const text = `${'Visto lo dispuesto. '.repeat(400)}Incorporar clozapina.${' Comuníquese.'.repeat(400)}`;
-    const part = aroundSubject(text, 900);
-    expect(part).toContain('Incorporar clozapina');
-    expect(part.length).toBeLessThanOrEqual(902);
-    expect(aroundSubject('Salud mental, desde el principio.', 900)).toBe('Salud mental, desde el principio.');
   });
 });
 
@@ -236,14 +228,17 @@ describe('answers of the ministry to requests for information', () => {
     return asked;
   };
 
-  test('only those on medicines count', () => {
-    const at = (title: string, excerpt = '') => ({ url: `https://a.uy/${title}`, title, excerpt, published: '2026-07-06T12:00:00Z' });
-    const medicine = at('Productos en registro', 'Con el principio activo lisdexanfetamina');
-    const drug = at('Uso de Clozapina en Uruguay');
-    expect(keep(source, [medicine, drug, at('Farmacias de El Pinar'), at('Cantidad de suicidios')], '2026-12-24')).toEqual([
-      medicine,
-      drug,
-    ]);
+  test('every one inside the window goes on, whatever its title names: the model sorts them by their text', () => {
+    const at = (title: string, day = '2026-07-06') => ({
+      url: `https://a.uy/${title}`,
+      title,
+      excerpt: '',
+      published: `${day}T12:00:00Z`,
+    });
+    const inside = ['Uso de Clozapina en Uruguay', 'Unidades vendidas de zuranolona', 'Listado de productos', 'Cantidad de suicidios'].map(
+      (title) => at(title),
+    );
+    expect(keep(source, [...inside, at('Registro de zuranolona', '2025-07-06')], '2026-12-24')).toEqual(inside);
   });
   test('the first read goes back a year, across lists; the next ones stop where the last one was', async () => {
     vi.useFakeTimers({ now: new Date('2026-01-10T12:00:00Z'), toFake: ['Date'] });
@@ -275,16 +270,109 @@ describe('answers of the ministry to requests for information', () => {
     expect(body).toMatch(/^Pedido: Si hay productos con lisdexanfetamina\n\nAprobadas sin lanzamiento: 47669\./);
     expect(body).not.toMatch(/VISTO|Autorizase|imagen|Documento largo/);
   });
-  test('says what it could not read, before the part that gets cut', async () => {
-    const read = (...pages: string[]) => {
-      site((url) => (url.endsWith('.pdf') ? pdf(...pages) : `<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>`));
-      return readBody('https://www.gub.uy/r/1', source);
+  const report = Array<string>(29).fill('Informe del Departamento.');
+  const read = (pages: string[], wait?: boolean) => {
+    site((url) => (url.endsWith('.pdf') ? pdf(...pages) : `<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>`));
+    return readBody('https://www.gub.uy/r/1', source, wait);
+  };
+  const withPicture = [...report.slice(0, 14), PICTURE, 'VISTO: la solicitud.'];
+  test('a long document says how much of it was read', async () => {
+    expect(await read([...report, 'Hoja 30', 'Hoja 31'])).toMatch(/se leyeron 30 de 31 páginas.*Hoja 30$/s);
+  });
+  test('of a table in a picture only the rows two models read alike count, and what is in doubt is said', async () => {
+    seen = (tier, picture) => {
+      expect([...picture.slice(1, 4)]).toEqual([...Buffer.from('PNG')]);
+      return [
+        'Paliperidona | 47224 | PRODUCTO SIN COMERCIALIZACIÓN',
+        tier === 'opus' ? 'Otra | 47225 | EN TRÁMITE' : 'Otra | 47225 | APROBADA',
+        'Va | 47226 | [ilegible]',
+        'Aprobados',
+        'VISTO: la solicitud de una persona.',
+        'Autorízase el acceso.',
+      ];
     };
-    const report = Array<string>(29).fill('Informe del Departamento.');
-    expect(await read(...report.slice(0, 14), PICTURE, 'VISTO: la solicitud.')).toMatch(
-      /en imagen, que no se pudieron leer: 1\.\]\n(?!.*VISTO)/s,
+    const body = await read(withPicture);
+    expect(body).toMatch(
+      /sin leer: 2\.\]\n\nInforme.*Tabla en imagen\n\[Imagen de la página 15, pasada a texto:\]\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\nAprobados\n\[Fin de la imagen\.\]$/s,
     );
-    expect(await read(...report, 'Hoja 30', 'Hoja 31')).toMatch(/se leyeron 30 de 31 páginas.*Hoja 30$/s);
+    expect(body).not.toMatch(/Otra|ilegible|VISTO|Autorízase/);
+  });
+  test('a picture that gives nothing, or that the model refuses, is said to be unread', async () => {
+    seen = () => [];
+    expect(await read(withPicture)).toMatch(/partes en imagen sin leer: 1\.\]/);
+    seen = () => {
+      throw new Refused('demasiado grande');
+    };
+    expect(await read(withPicture)).toMatch(/partes en imagen sin leer: 1\.\]/);
+  });
+  test('from a heading only one model saw, nothing that follows counts, in that picture or in the next ones', async () => {
+    let picture = 0;
+    seen = (tier) => {
+      const rows = [[`Litio | 1`, ...(tier === 'opus' ? [] : ['Solicitudes en trámite']), 'Zuranolona | 2'], ['Esketamina | 3']];
+      return rows[picture++ % 2]!;
+    };
+    const body = await read([...report.slice(0, 14), PICTURE, PICTURE]);
+    expect(body).toMatch(/sin leer: 3\.\]/);
+    expect(body).toMatch(/Litio \| 1/);
+    expect(body).not.toMatch(/Zuranolona|Esketamina/);
+  });
+  test('what was read before the model stopped answering stands, once the text waits no more', async () => {
+    let asked = 0;
+    seen = () => {
+      // Two readings of the first six pictures; then nothing.
+      if (asked++ < 12) return ['Litio | 1'];
+      throw new NoAnswer('sin respuesta');
+    };
+    const body = await read([...report.slice(0, 14), ...Array<string>(8).fill(PICTURE)], false);
+    expect(body.match(/Litio/g)).toHaveLength(6);
+    expect(body).toMatch(/sin leer: 2\.\]/);
+  });
+  test('a table after a scanned resolution is not read, and it is said', async () => {
+    seen = () => ['VISTO: la solicitud.'];
+    expect(await read([...report.slice(0, 14), PICTURE, PICTURE])).toMatch(/sin leer: 1\.\]/);
+  });
+  test('the pictures after the first one that is not read are left aside, and it is said', async () => {
+    seen = () => ['Litio | 1'];
+    const body = await read([...report.slice(0, 14), ...Array<string>(14).fill(PICTURE)]);
+    expect(body.match(/Litio/g)).toHaveLength(12);
+    expect(body).toMatch(/sin leer: 2\.\]/);
+  });
+  test('when a run has read all it may, the text waits for the next one, without downloading it', async () => {
+    isRoomLeft = false;
+    const asked = site(() => '<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>');
+    await expect(readBody('https://www.gub.uy/r/1', source, false)).rejects.toThrow(NoRoom);
+    expect(asked).toEqual(['1']);
+    isRoomLeft = true;
+  });
+  test('a long table leaves room for the report that comes after it', async () => {
+    seen = () => Array.from({ length: 400 }, (_, n) => `Producto ${n} | ${'a'.repeat(60)}`);
+    const body = await read([PICTURE, ...report]);
+    expect(body.indexOf('Informe del Departamento')).toBeLessThan(9_000);
+    expect(body).toMatch(/partes en imagen sin leer: \d{3}\.\]/);
+  });
+  test('without the model the text waits, and in the end goes on saying what is missing', async () => {
+    seen = () => {
+      throw new NoAnswer('sin respuesta');
+    };
+    await expect(read(withPicture)).rejects.toThrow(NoAnswer);
+    expect(await read(withPicture, false)).toMatch(/partes en imagen sin leer: 1\.\]\n\nInforme del Departamento/);
+  });
+  test('an answer set aside before its pictures could be read is read again, once', () => {
+    const add = (url: string, body: string) =>
+      saveItem(source.id, { url: `https://a.uy/${url}`, title: url, excerpt: '', body, published: '2026-07-06T12:00:00Z' });
+    add('vieja', '[Páginas con tablas o texto en imagen, que no se pudieron leer: 3.]\nInforme');
+    add('nueva', '[Quedaron partes en imagen sin leer: 1.]\nInforme');
+    run("UPDATE items SET state = 'off', seen_at = '2026-01-01T00:00:00Z'");
+    readPicturesOfOldAnswers();
+    // It waits for its pictures as a new one does.
+    expect(Date.now() - Date.parse(get<{ seen_at: string }>("SELECT seen_at FROM items WHERE title = 'vieja'")!.seen_at)).toBeLessThan(
+      60_000,
+    );
+    expect(all("SELECT title, state, body = '' AS bare FROM items ORDER BY title").map((row) => ({ ...(row as object) }))).toEqual([
+      { title: 'nueva', state: 'off', bare: 0 },
+      { title: 'vieja', state: 'new', bare: 1 },
+    ]);
+    run('DELETE FROM items');
   });
   test('a text that does not come is asked for on every run for a day, and then once a day', () => {
     const item = { id: 26, seen_at: '2026-12-20T10:00:00Z' };

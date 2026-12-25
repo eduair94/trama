@@ -1,16 +1,31 @@
 import Link from 'next/link';
 import { Bars } from '@/components/bars';
+import { LineTerms } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { Wall } from '@/components/symbols';
-import { Columns, Day, Page, Phone, StatusMark } from '@/components/ui';
+import { Choices, Columns, Day, Inside, JsonLd, Page, Phone, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
 import { SUICIDE_DEATHS } from '@/content/series';
 import { addDays, today } from '@/lib/dates';
+import { staticMetadata } from '@/lib/metadata';
 import { deadlines, processStatus } from '@/lib/processes';
 import { SITE } from '@/lib/site';
 import { findStories, leadStory } from '@/lib/stories';
+import { websiteData } from '@/lib/structured';
+
+export const metadata = staticMetadata('/');
+
+/** For whoever comes looking for help and not for news. */
+const DOORS = [
+  ['/adicciones', 'Adicciones y videojuegos'],
+  ['/trastornos', 'Ansiedad, depresión y otros trastornos'],
+  ['/beneficios', 'Boletos, subsidios y otros beneficios'],
+  ['/beneficios/con-tu-psiquiatra', 'Empezar un trámite con tu psiquiatra'],
+  ['/servicios?tipo=apoyo', 'Grupos de apoyo'],
+  ['/servicios', 'Dónde atenderse'],
+] as const;
 
 export default function Home() {
   const day = today();
@@ -25,11 +40,12 @@ export default function Home() {
   const [before, last] = series.slice(-2) as [(typeof series)[number], (typeof series)[number]];
   return (
     <>
+      <JsonLd data={websiteData()} />
       <Page className="border-hair py-2.5 max-md:border-t">
-        <p className="font-sans text-small">{SITE.description}</p>
+        <Small>{SITE.description}</Small>
       </Page>
       <div className="flex flex-col gap-[3px] border-y-3 border-line bg-line md:grid md:grid-cols-12">
-        <section className="flex flex-col justify-end gap-3.5 bg-blue py-6 pr-5 pl-5 text-cream md:col-span-7 md:min-h-68 md:pr-7 md:bleed-left">
+        <section className="stack flex flex-col justify-end bg-blue py-6 pr-5 pl-5 text-cream md:col-span-7 md:min-h-68 md:pr-7 md:bleed-left">
           {lead ? (
             <>
               <h1 className="text-h1">
@@ -38,9 +54,9 @@ export default function Home() {
                 </Link>
               </h1>
               <p className="max-w-text text-lead">{lead.summary}</p>
-              <p className="font-sans text-small">
+              <Small>
                 <Day day={lead.happened_on} long />
-              </p>
+              </Small>
             </>
           ) : (
             <>
@@ -54,9 +70,8 @@ export default function Home() {
         <div className="relative order-first min-h-28 md:order-none md:col-span-5">
           <Wall className="absolute inset-0 block size-full" />
         </div>
-        <section className="bg-red py-6 pr-5 pl-5 text-cream md:col-span-5 md:bleed-left">
-          <h2 className="text-h2">Próximos plazos</h2>
-          <ul className="mt-3">
+        <Section title="Próximos plazos" className="bg-red py-6 pr-5 pl-5 text-cream md:col-span-5 md:bleed-left">
+          <ul>
             {next.map(({ process, milestone }) => (
               <li
                 key={`${process.slug}-${milestone.title}`}
@@ -64,78 +79,74 @@ export default function Home() {
               >
                 <Day day={milestone.date} className="font-sans font-bold" />
                 <span>
-                  <Link href={`/seguimiento/${process.slug}`} className="link-plain">
+                  <Inside plain href={`/seguimiento/${process.slug}`}>
                     {milestone.title}
-                  </Link>
+                  </Inside>
                   {milestone.estimated && '. Fecha estimada'}
                 </span>
               </li>
             ))}
           </ul>
-        </section>
-        <section className="order-first bg-yellow px-5 py-6 text-night md:order-none md:col-span-3">
-          <h2 className="text-h2">Si necesitás hablar ahora</h2>
-          <Phone number={NATIONAL_LINE.number} className="mt-2 text-h1" />
-          <p className="font-sans text-small">
-            Desde el celular, <Phone inline number={NATIONAL_LINE.mobile} />. {NATIONAL_LINE.terms}
-          </p>
-          <p className="mt-2 font-sans text-small max-md:hidden">
-            <Link href="/ayuda" className="link-plain">
+        </Section>
+        <Section title="Si necesitás hablar ahora" className="order-first bg-yellow px-5 py-6 text-night md:order-none md:col-span-3">
+          <Phone number={NATIONAL_LINE.number} className="text-h1" />
+          <Small>
+            <LineTerms />
+          </Small>
+          <Small className="max-md:hidden">
+            <Inside plain href="/ayuda">
               Más formas de pedir ayuda
-            </Link>
-          </p>
-        </section>
-        <section className="bg-black px-5 py-6 text-cream md:col-span-4">
-          <h2 className="text-h2">
-            {last.deaths < before.deaths ? 'Las muertes por suicidio bajaron' : 'Las muertes por suicidio no bajaron'} en {last.year}
-          </h2>
-          <Bars rows={series} className="my-3.5" />
-          <p className="font-sans text-small">
+            </Inside>
+          </Small>
+        </Section>
+        <Section
+          title={`Las muertes por suicidio ${last.deaths < before.deaths ? 'bajaron' : 'no bajaron'} en ${last.year}`}
+          className="bg-black px-5 py-6 text-cream md:col-span-4"
+        >
+          <Bars rows={series} />
+          <Small>
             Fueron {last.deaths}, {Math.abs(before.deaths - last.deaths)} {last.deaths < before.deaths ? 'menos' : 'más'} que en{' '}
             {before.year}.{' '}
-            <Link href="/datos" className="link-plain">
+            <Inside plain href="/datos">
               Cómo leer este dato
-            </Link>
-          </p>
-        </section>
+            </Inside>
+          </Small>
+        </Section>
       </div>
+      <Page className="pt-8 md:pt-11">
+        <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
+          <Choices label="Encontrá ayuda por tema" options={DOORS.map(([href, label]) => ({ href, label, current: false }))} />
+        </Section>
+      </Page>
       <Columns
         aside={
-          <section aria-labelledby="en-seguimiento">
-            <h2 id="en-seguimiento" className="mb-3.5 text-h2">
-              En seguimiento
-            </h2>
+          <Section id="en-seguimiento" title="En seguimiento">
             <ul>
               {PROCESSES.map((process) => (
-                <li key={process.slug} className="border-t border-hair py-3.5">
-                  <h3 className="text-h3">
-                    <Link href={`/seguimiento/${process.slug}`} className="hover:underline">
-                      {process.title}
-                    </Link>
-                  </h3>
-                  <p className="my-1">{process.summary}</p>
+                <Row key={process.slug} compact>
+                  <TitleLink href={`/seguimiento/${process.slug}`} level={3}>
+                    {process.title}
+                  </TitleLink>
+                  <p>{process.summary}</p>
                   <StatusMark status={processStatus(process, day)} />
-                </li>
+                </Row>
               ))}
             </ul>
-          </section>
+          </Section>
         }
       >
-        <section aria-labelledby="lo-ultimo">
-          <h2 id="lo-ultimo" className="mb-3.5 text-h2">
-            Lo último
-          </h2>
+        <Section id="lo-ultimo" title="Lo último">
           {latest.length ? (
             <StoryList stories={latest} level={3} />
           ) : (
             <p>Todavía no hay notas publicadas. Las fuentes se leen cada media hora.</p>
           )}
           <p className="mt-4 border-t border-hair pt-4">
-            <Link href="/noticias" className="inline-flex min-h-11 items-center font-sans font-bold link">
+            <Inside href="/noticias" alone strong>
               Ver todas las noticias
-            </Link>
+            </Inside>
           </p>
-        </section>
+        </Section>
       </Columns>
       <Subscribe />
     </>

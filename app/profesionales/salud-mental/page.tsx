@@ -1,0 +1,154 @@
+import { HelpBox, Report } from '@/components/blocks';
+import { Table } from '@/components/table';
+import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, JsonLd, Outside, Section, Small, Sources } from '@/components/ui';
+import {
+  BURNOUT,
+  BURNOUT_IS,
+  CHECKED_ON,
+  DISCLAIMERS,
+  DISTRESS,
+  DOCTORS_CAVEAT,
+  LINKED_TO,
+  NARCISSISM,
+  SMALL_STUDIES,
+  SUPPORT,
+  SURVEY_2026,
+  type Finding,
+} from '@/content/health-workers';
+import { staticMetadata } from '@/lib/metadata';
+import { themeAddress } from '@/lib/research';
+import { trailData } from '@/lib/structured';
+import { thousands } from '@/lib/text';
+
+const PATH = '/profesionales/salud-mental';
+const TITLE = 'La salud mental de quienes trabajan en salud';
+
+export const metadata = staticMetadata(PATH);
+
+const Findings = ({ items }: { items: Finding[] }) => (
+  <div className="my-4 max-w-text space-y-4">
+    {items.map((item) => (
+      <div key={item.text} className="stack">
+        <p>{item.text}</p>
+        <Sources sources={item.sources} />
+      </div>
+    ))}
+  </div>
+);
+
+export default function HealthWorkers() {
+  return (
+    <>
+      <JsonLd data={trailData('/profesionales', 'Para profesionales', PATH, TITLE)} />
+      <Heading title={TITLE} tone="black">
+        <p>
+          En Uruguay está medido el desgaste, sobre todo en médicos. Sobre el narcisismo hay pocos estudios, y no prueban que sea más común
+          que en el resto de la gente.
+        </p>
+      </Heading>
+      <Columns
+        aside={
+          <>
+            <HelpBox />
+            <Box title="Si trabajás en salud">
+              <p>{SUPPORT.text}</p>
+              {SUPPORT.mails.map(({ who, address }) => (
+                <p key={address}>
+                  {who}:{' '}
+                  <a href={`mailto:${address}`} className="wrap-anywhere link">
+                    {address}
+                  </a>
+                </p>
+              ))}
+              <Sources sources={SUPPORT.sources} />
+              <p>
+                Para enfermería, psicología y otros trabajos de la salud no encontramos un programa parecido. Si conocés uno,{' '}
+                <Report about={PATH}>avisanos</Report>.
+              </p>
+            </Box>
+          </>
+        }
+      >
+        <Box title="Antes de leer" tone="wash">
+          <Bullets
+            items={DISCLAIMERS.map(({ title, text }) => (
+              <>
+                <strong>{title}</strong> {text}
+              </>
+            ))}
+          />
+        </Box>
+        <Section title="Desgaste laboral en Uruguay">
+          <Findings items={[BURNOUT_IS]} />
+          <Table
+            caption="Personas con desgaste laboral en cada estudio"
+            columns={[{ label: 'Quiénes', text: true }, { label: 'Con desgaste' }, { label: 'Respondieron' }]}
+            rows={BURNOUT.map(({ group, when, share, answers, source }) => [
+              {
+                show: (
+                  <Outside href={source.url}>
+                    {group}, {when}
+                  </Outside>
+                ),
+                value: group,
+              },
+              { show: `${String(share).replace('.', ',')}%`, value: share },
+              { show: thousands(answers), value: answers },
+            ])}
+          />
+          <p className="max-w-text">
+            Cada nombre lleva a su estudio. No sirven para armar un ranking: preguntaron a grupos distintos, en años distintos y con pocas
+            respuestas. En la encuesta más grande contestó el 7,4% de los médicos colegiados, y sus autores avisan que la muestra no fue al
+            azar.
+          </p>
+          <Findings items={[DOCTORS_CAVEAT]} />
+          <Small muted className="max-w-text">
+            Dejamos afuera dos estudios muy chicos, donde una persona cambia mucho el porcentaje.
+          </Small>
+          <Sources sources={SMALL_STUDIES} className="max-w-text" />
+        </Section>
+        <Section title="Con qué se relaciona">
+          <Findings items={LINKED_TO} />
+          <p className="max-w-text">Que dos cosas aparezcan juntas no prueba que una cause la otra.</p>
+        </Section>
+        <Section title="Ansiedad, depresión y psicofármacos">
+          <Findings items={DISTRESS} />
+        </Section>
+        <Section id="narcisismo" title="¿Hay más narcisismo entre los profesionales de la salud?">
+          <p className="max-w-text">
+            Es una idea que se repite, y los pocos datos que encontramos no alcanzan para sostenerla. Tampoco encontramos un estudio que
+            diga cuántos profesionales de la salud tienen un trastorno de la personalidad, en Uruguay ni en otro país.
+          </p>
+          <Findings items={NARCISSISM} />
+          <p className="max-w-text">
+            Tener rasgos narcisistas no es tener un trastorno. El diagnóstico lo hace un profesional que evalúa a la persona. No se puede
+            saber por cómo alguien se porta en una consulta o en el trabajo.
+          </p>
+          <p className="max-w-text">
+            Si alguien te trató mal, no hace falta ponerle un diagnóstico para reclamar. Acá está{' '}
+            <Inside href="/ayuda#reclamar">dónde y cómo hacerlo</Inside>.
+          </p>
+        </Section>
+        <Section title="Lo que no se sabe">
+          <Bullets
+            items={[
+              'Cuántos profesionales de la salud tienen un diagnóstico de salud mental en Uruguay.',
+              'Cómo están hoy enfermería, psicología, auxiliares y administrativos: lo que encontramos es viejo, chico o de una sola institución.',
+              <>
+                Cómo cambió con los años. El Colegio Médico hizo una <Outside href={SURVEY_2026.url}>encuesta nacional en 2026</Outside> y
+                todavía no encontramos los resultados.
+              </>,
+            ]}
+          />
+          <Inside href={themeAddress('trabajo')} alone strong>
+            Todos los trabajos que juntamos sobre trabajo y desgaste
+          </Inside>
+        </Section>
+        <Footnote>
+          Cada cifra se leyó en el estudio o en su resumen el <Day day={CHECKED_ON} long />. Si ves un error o falta un estudio,{' '}
+          <Report about={PATH}>avisanos</Report>.
+        </Footnote>
+      </Columns>
+    </>
+  );
+}

@@ -1,19 +1,13 @@
 import { addDays, today } from '@/lib/dates';
 import { all, get, now, run } from '@/lib/db';
-import { plain } from '@/lib/text';
 import { oldestDay, sourceOf, SOURCES, type SourceConfig } from '@/lib/sources';
 import { mapLimit } from './http';
 import { readBody, readSource, type Found } from './readers';
-import { mentionsSubject, namesTreatment } from './subject';
+import { mentionsSubject } from './subject';
 
 export function keep(source: SourceConfig, found: Found[], day = today()) {
   const oldest = oldestDay(source, day);
-  return found.filter(
-    (item) =>
-      item.published.slice(0, 10) >= oldest &&
-      (!source.about || source.about.test(plain(`${item.title} ${item.excerpt}`)) || namesTreatment(`${item.title} ${item.excerpt}`)) &&
-      (source.all || source.byText || mentionsSubject(item)),
-  );
+  return found.filter((item) => item.published.slice(0, 10) >= oldest && (source.all || source.byText || mentionsSubject(item)));
 }
 
 const INSERT = `INSERT INTO items (source, url, title, excerpt, body, published_at, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (url) DO NOTHING`;
@@ -69,18 +63,25 @@ export function withoutRepeats(source: SourceConfig, found: Found[]) {
 
 /** How long a text that is not there yet is asked for again: the gazette prints a decree weeks after it is signed. */
 const TEXT_DAYS = 45;
-/** Its drugs go by name, and no list of names is ever whole: the model looks at all of these, some ten a year. */
-const FORMULARY = 'formulario terapeutico';
-const setAside = (id: number, why: string) => run("UPDATE items SET state = 'off', note = ? WHERE id = ?", why, id);
-
-/** For a source filtered by its whole text: what does not name the subject, or got no text for long, goes no further. */
-export function filterByText(item: { id: number; source: string; title: string; seen_at: string }, body: string, day = today()) {
-  if (!sourceOf(item.source)?.byText) return;
-  if (body) {
-    if (!mentionsSubject({ title: item.title, excerpt: body }) && !plain(`${item.title} ${body}`).includes(FORMULARY))
-      setAside(item.id, 'su texto no nombra el tema');
-  } else if (item.seen_at.slice(0, 10) < addDays(day, -TEXT_DAYS)) setAside(item.id, 'sin un texto que se pueda leer');
+/** Sets aside an item that cannot be sorted without its text, once that text has been missing for long. */
+export function giveUpOnText(item: { id: number; source: string; seen_at: string }, day = today()) {
+  if (sourceOf(item.source)?.byText && item.seen_at.slice(0, 10) < addDays(day, -TEXT_DAYS))
+    run("UPDATE items SET state = 'off', note = 'sin un texto que se pueda leer' WHERE id = ?", item.id);
 }
+
+/** How long a text waits for its pictures to be read. After that it goes on without them, and says so. */
+const PICTURE_DAYS = 2;
+const waitsForPictures = (item: { seen_at: string }) => Date.now() - Date.parse(item.seen_at) < PICTURE_DAYS * 86_400_000;
+
+/**
+ * Answers set aside before the pictures were read (December 2026) are read again, once: the new text does not carry
+ * these words. Exported for its test.
+ */
+export const readPicturesOfOldAnswers = () =>
+  run(
+    "UPDATE items SET state = 'new', body = '', note = '', seen_at = ? WHERE state = 'off' AND body LIKE '%en imagen, que no se pudieron leer: %'",
+    now(),
+  );
 
 /** Whether to ask again for a text that did not come: on every run the first day, then in one hour of each day. */
 export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Date()) =>
@@ -88,23 +89,24 @@ export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Dat
 
 /** Reads every source that is due, then the text of the new items that came without one. */
 export async function collect() {
+  readPicturesOfOldAnswers();
   const lines = await mapLimit(
     SOURCES.filter((source) => isReadable(source) && isDue(source)),
     5,
     readOne,
   );
-  const bare = all<{ id: number; url: string; source: string; title: string; seen_at: string }>(
-    "SELECT id, url, source, title, seen_at FROM items WHERE state = 'new' AND body = '' ORDER BY id",
+  const bare = all<{ id: number; url: string; source: string; seen_at: string }>(
+    "SELECT id, url, source, seen_at FROM items WHERE state = 'new' AND body = '' ORDER BY id",
   )
     .filter((item) => !sourceOf(item.source)?.lead && isTimeToRead(item))
     .slice(0, 60);
   await mapLimit(bare, 3, async (item) => {
     try {
-      const body = await readBody(item.url, sourceOf(item.source));
+      const body = await readBody(item.url, sourceOf(item.source), waitsForPictures(item));
       if (body) run('UPDATE items SET body = ? WHERE id = ?', body.slice(0, 20_000), item.id);
-      filterByText(item, body);
+      else giveUpOnText(item);
     } catch (error) {
-      filterByText(item, '');
+      giveUpOnText(item);
       lines.push(`sin texto: ${item.url} (${(error as Error).message.slice(0, 80)})`);
     }
   });

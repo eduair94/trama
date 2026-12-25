@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { EditionChoices, HelpBox } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
-import { Choices, Day, Heading, HelpBox, Page, StatusMark } from '@/components/ui';
+import { Body, Day, Heading, Inside, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
 import { longDate } from '@/lib/dates';
-import { EDITIONS, isEdition, issueOf } from '@/lib/newsletter';
+import { pageMetadata } from '@/lib/metadata';
+import { EDITIONS, isEdition, issueOf, issuePath } from '@/lib/newsletter';
 
 interface Props {
   params: Promise<{ dia: string }>;
@@ -18,12 +19,12 @@ async function find({ params, searchParams }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const issue = await find(props);
   if (!issue) return { title: 'No encontramos ese boletín' };
-  const query = issue.edition === 'general' ? '' : `?edicion=${issue.edition}`;
-  return {
+  const path = issuePath(issue.edition, issue.day);
+  return pageMetadata(path, {
     title: `Boletín del ${longDate(issue.day)}, ${EDITIONS[issue.edition].toLowerCase()}`,
-    description: issue.subject,
-    alternates: { canonical: `/boletin/${issue.day}${query}` },
-  };
+    description: `${issue.subject}. Lo importante de la semana sobre salud mental en Uruguay.`,
+    card: `/boletin/${issue.day}${issue.edition === 'general' ? '' : `/${issue.edition}`}`,
+  });
 }
 
 export default async function IssuePage(props: Props) {
@@ -33,56 +34,42 @@ export default async function IssuePage(props: Props) {
   return (
     <>
       <Heading title={issue.subject} tone="blue">
-        <p className="font-sans text-small">
+        <Small>
           Boletín del <Day day={issue.day} long />. {EDITIONS[issue.edition]}
-        </p>
+        </Small>
       </Heading>
-      <Page className="space-y-9 py-8">
-        <Choices
-          label="Edición"
-          options={Object.entries(EDITIONS).map(([key, label]) => ({
-            href: `/boletin/${issue.day}${key === 'general' ? '' : `?edicion=${key}`}`,
-            label,
-            current: key === issue.edition,
-          }))}
-        />
+      <Body className="space-y-11">
+        <EditionChoices day={issue.day} current={issue.edition} />
         {sections.map((section) => (
-          <section key={section.title} className="max-w-text">
-            <h2 className="text-h2">{section.title}</h2>
+          <Section key={section.title} title={section.title} className="max-w-text">
             <ul>
               {section.stories.map((story) => (
-                <li key={story.slug} className="mt-3 border-t border-hair pt-3">
-                  <h3 className="text-h3">
-                    <Link href={`/noticias/${story.slug}`} className="link">
-                      {story.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1">{story.summary}</p>
-                </li>
+                <Row key={story.slug}>
+                  <TitleLink href={`/noticias/${story.slug}`} level={3}>
+                    {story.title}
+                  </TitleLink>
+                  <p>{story.summary}</p>
+                </Row>
               ))}
             </ul>
-          </section>
+          </Section>
         ))}
         {deadlines.length > 0 && (
-          <section className="max-w-text">
-            <h2 className="text-h2">Plazos que miramos</h2>
+          <Section title="Plazos que miramos" className="max-w-text">
             <ul>
               {deadlines.map((entry) => (
-                <li key={entry.title} className="mt-3 border-t border-hair pt-3">
+                <Row key={entry.title}>
                   <Day day={entry.date} className="font-sans font-bold" />
-                  {entry.estimated && ' (fecha estimada)'}:{' '}
-                  <Link href={`/seguimiento/${entry.process}`} className="link">
-                    {entry.title}
-                  </Link>
+                  {entry.estimated && ' (fecha estimada)'}: <Inside href={`/seguimiento/${entry.process}`}>{entry.title}</Inside>
                   <br />
                   <StatusMark status={entry.status} />
-                </li>
+                </Row>
               ))}
             </ul>
-          </section>
+          </Section>
         )}
         <HelpBox className="max-w-text" />
-      </Page>
+      </Body>
       <Subscribe edition={issue.edition} />
     </>
   );

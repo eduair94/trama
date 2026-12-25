@@ -7,6 +7,9 @@ import { findStories, type Story } from './stories';
 
 export type Edition = 'general' | 'profesional';
 export const EDITIONS: Record<Edition, string> = { general: 'Edición general', profesional: 'Edición profesional' };
+/** The address of an issue, or of the list of issues when there is no day. */
+export const issuePath = (edition: Edition, day?: string) =>
+  `/boletin${day ? `/${day}` : ''}${edition === 'general' ? '' : `?edicion=${edition}`}`;
 export const isEdition = (value: unknown): value is Edition => value === 'general' || value === 'profesional';
 
 export interface IssueContent {

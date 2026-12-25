@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { EditionChoices } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
-import { Choices, Day, Heading, Notice, Page } from '@/components/ui';
-import { EDITIONS, isEdition, issues } from '@/lib/newsletter';
+import { Body, Day, Heading, Notice, Row, Small, TitleLink } from '@/components/ui';
+import { pageMetadata } from '@/lib/metadata';
+import { isEdition, issuePath, issues } from '@/lib/newsletter';
+import { textFor } from '@/lib/requests';
 
 const DONE: Record<string, string> = {
   pendiente: 'Te mandamos un correo. Abrilo y confirmá para empezar a recibir el boletín.',
@@ -20,52 +22,38 @@ type Search = Promise<{ estado?: string; edicion?: string }>;
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const { estado = '' } = await searchParams;
-  return {
-    title: estado in FAILED ? 'Error: Boletín' : 'Boletín',
-    description: 'Lo importante de la semana sobre salud mental en Uruguay, los viernes, en dos ediciones.',
-    alternates: { canonical: '/boletin' },
-  };
+  return pageMetadata('/boletin', textFor(FAILED, estado) ? { title: 'Error: Boletín' } : {});
 }
 
 export default async function Newsletter({ searchParams }: { searchParams: Search }) {
   const { estado = '', edicion } = await searchParams;
   const edition = isEdition(edicion) ? edicion : 'general';
   const past = issues(edition);
+  const done = textFor(DONE, estado);
   return (
     <>
       <Heading title="El boletín del viernes">
         <p>Una sola lectura por semana, en dos ediciones: una para cualquier persona y otra para profesionales de la salud.</p>
       </Heading>
-      <Page className="space-y-6 py-8">
-        {DONE[estado] && <Notice>{DONE[estado]}</Notice>}
-        <Choices
-          label="Edición"
-          options={Object.entries(EDITIONS).map(([key, label]) => ({
-            href: key === 'general' ? '/boletin' : `/boletin?edicion=${key}`,
-            label,
-            current: key === edition,
-          }))}
-        />
+      <Body className="space-y-6">
+        {done && <Notice>{done}</Notice>}
+        <EditionChoices current={edition} />
         {past.length ? (
           <ul>
             {past.map((issue) => (
-              <li key={issue.id} className="border-t border-hair py-4">
-                <h2 className="text-h3">
-                  <Link href={`/boletin/${issue.day}${edition === 'general' ? '' : `?edicion=${edition}`}`} className="hover:underline">
-                    {issue.subject}
-                  </Link>
-                </h2>
-                <p className="mt-1 font-sans text-small text-muted">
+              <Row key={issue.id}>
+                <TitleLink href={issuePath(edition, issue.day)}>{issue.subject}</TitleLink>
+                <Small muted>
                   <Day day={issue.day} long />
-                </p>
-              </li>
+                </Small>
+              </Row>
             ))}
           </ul>
         ) : (
           <p>La primera edición sale el viernes.</p>
         )}
-      </Page>
-      <Subscribe error={FAILED[estado]} edition={edition} />
+      </Body>
+      <Subscribe error={textFor(FAILED, estado)} edition={edition} />
     </>
   );
 }

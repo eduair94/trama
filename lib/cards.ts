@@ -1,0 +1,157 @@
+import { createHash } from 'node:crypto';
+import type { SymbolName } from '@/components/symbols';
+import { PROCESSES } from '@/content/processes';
+import { THEMES } from '@/content/research-vocabulary';
+import { longDate, shortDate, today } from './dates';
+import { EDITIONS, issueOf } from './newsletter';
+import { pageInfo, type Tone } from './pages';
+import { AREAS, benefitBySlug, whereOf as whereGiven } from './benefits';
+import { concernAt, SECTIONS, type SectionKey } from './concerns';
+import { deadlines } from './processes';
+import { KINDS, serviceBySlug, whereOf } from './services';
+import { isDelicateTheme, isTheme } from './research';
+import { TOPICS } from './site';
+import { movedTo, storyBySlug } from './stories';
+import { clip } from './text';
+
+/** What the share image of a page says. */
+export interface Card {
+  /** What kind of page it is, when the title does not say it. */
+  kicker?: string;
+  title: string;
+  /** Only facts that stay true: whoever shares the link keeps the image for months. */
+  note?: string;
+  tone: Tone;
+  symbol: SymbolName;
+  sensitive?: boolean;
+}
+
+/** Raise it when the drawing changes, so the networks ask for the images again. */
+const DRAWING = 1;
+export const CARD_SIZE = { width: 1200, height: 630 };
+
+const story = (slug: string): Card | undefined => {
+  // A story joined to another one keeps showing the image wherever its old address was shared.
+  const found = storyBySlug(slug) ?? storyBySlug(movedTo(slug) ?? '');
+  return (
+    found && {
+      kicker: TOPICS[found.topic].label,
+      title: found.title,
+      note: longDate(found.happened_on),
+      tone: 'blue',
+      symbol: TOPICS[found.topic].symbol,
+      sensitive: isDelicate(found.sensitive),
+    }
+  );
+};
+
+const commitment = (slug: string): Card | undefined => {
+  const process = PROCESSES.find((candidate) => candidate.slug === slug);
+  if (!process) return undefined;
+  const next = deadlines([process], today()).find((entry) => entry.status !== 'late');
+  return {
+    kicker: 'Seguimiento',
+    title: process.title,
+    // Always with what is due: a date alone under "Cierre del Vilardebó" would read as the day it closes.
+    note: next && `${shortDate(next.milestone.date)}${next.milestone.estimated ? ' (estimada)' : ''}: ${clip(next.milestone.title, 90)}`,
+    tone: 'red',
+    symbol: process.symbol,
+    sensitive: process.sensitive,
+  };
+};
+
+const theme = (key: string): Card | undefined =>
+  isTheme(key)
+    ? {
+        kicker: 'Investigación en Uruguay',
+        title: THEMES[key].label,
+        note: THEMES[key].covers,
+        tone: 'black',
+        symbol: 'libro',
+        sensitive: isDelicateTheme(key),
+      }
+    : undefined;
+
+const issue = (day: string, edition: string): Card | undefined => {
+  const found = issueOf(day, edition === 'profesional' ? 'profesional' : 'general');
+  return (
+    found && {
+      kicker: `Boletín. ${EDITIONS[found.edition]}`,
+      title: found.subject,
+      note: longDate(found.day),
+      tone: 'blue',
+      symbol: 'carta',
+      // Its subject is the title of any story of the week, and the page of an issue always shows the help box.
+      sensitive: true,
+    }
+  );
+};
+
+const service = (slug: string): Card | undefined => {
+  const found = serviceBySlug(slug);
+  return (
+    found && { kicker: KINDS[found.kind].label, title: found.name, note: whereOf(found), tone: 'blue', symbol: 'casa', sensitive: true }
+  );
+};
+
+const concern = (section: SectionKey, slug: string): Card | undefined => {
+  const found = concernAt(section, slug);
+  return (
+    found && {
+      kicker: SECTIONS[section].label,
+      title: found.name,
+      note: 'Por dónde empezar, dónde atenderse y qué grupos hay en Uruguay',
+      tone: 'blue',
+      symbol: 'persona',
+      sensitive: true,
+    }
+  );
+};
+
+const benefit = (slug: string): Card | undefined => {
+  const found = benefitBySlug(slug);
+  return found && { kicker: `Beneficios. ${AREAS[found.area]}`, title: found.name, note: whereGiven(found), tone: 'blue', symbol: 'ley' };
+};
+
+/** Subjects that never travel without the help line. */
+export const isDelicate = (subjects: string[]) => subjects.includes('suicidio') || subjects.includes('violencia');
+
+/** What Rambla can write. For anything else `next/og` asks another company for a font in the middle of the drawing. */
+const DRAWABLE = /[\x20-\x7e\u00a0-\u00ffŒœŠšŽžŸ–—‘’‚“”„†‡•…‰‹›€™−]/;
+const WRITTEN: Record<string, string> = { '\u2010': '-', '\u2011': '-', '≥': '>=', '≤': '<=', α: 'alfa', β: 'beta', γ: 'gamma' };
+const inOurLetters = (letter: string) =>
+  DRAWABLE.test(letter) ? letter : (WRITTEN[letter] ?? [...letter.normalize('NFKD')].filter((part) => DRAWABLE.test(part)).join(''));
+export const drawable = (text: string) => [...text.normalize('NFC')].map(inOurLetters).join('').replace(/ {2,}/g, ' ').trim();
+
+/** The card of an address, or nothing when that page does not exist. Never takes words from the visitor. */
+export function cardOf(path: string): Card | undefined {
+  const card = wordsOf(path);
+  return card && { ...card, title: drawable(card.title), note: card.note && drawable(card.note) };
+}
+
+function wordsOf(path: string): Card | undefined {
+  const page = pageInfo(path);
+  if (page) return { title: page.headline, tone: page.tone, symbol: page.symbol, sensitive: page.sensitive };
+  const [, section, slug = '', edition = ''] = path.split('/');
+  if (section === 'investigacion' && slug === 'temas') return theme(edition);
+  if (section === 'noticias' && !edition) return story(slug);
+  if (section === 'seguimiento' && !edition) return commitment(slug);
+  if (section === 'servicios' && !edition) return service(slug);
+  if ((section === 'adicciones' || section === 'trastornos') && !edition) return concern(section, slug);
+  if (section === 'beneficios' && !edition) return benefit(slug);
+  if (section === 'boletin') return issue(slug, edition);
+  return undefined;
+}
+
+const HOME = 'inicio';
+export const cardPath = (file: string[]) => {
+  const path = file.join('/').replace(/\.png$/, '');
+  return path === HOME ? '/' : `/${path}`;
+};
+/** Changes with the words of the card: the networks and the cache then see a new image. */
+export const cardVersion = (card: Card) =>
+  createHash('sha256')
+    .update(JSON.stringify([DRAWING, card]))
+    .digest('hex')
+    .slice(0, 10);
+export const cardAddress = (path: string, card: Card) => `/og${path === '/' ? `/${HOME}` : path}.png?v=${cardVersion(card)}`;

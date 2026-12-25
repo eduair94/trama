@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
+import type { FormAnswer } from '@/components/post-form';
 import { SITE } from './site';
 
 /** Same-site form posts only: browsers always say where a cross-site post comes from. */
@@ -12,6 +13,9 @@ export function isOwnForm(request: Request) {
 export type Search = Promise<Record<string, string | string[] | undefined>>;
 export const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? '';
 export const pageOf = (value: string | string[] | undefined) => Math.min(500, Math.max(1, Math.floor(Number(one(value))) || 1));
+
+/** The text for a word of the address, only when the list has it: "constructor" is in every object and is no message. */
+export const textFor = (texts: Record<string, string>, word: string) => (Object.hasOwn(texts, word) ? texts[word] : undefined);
 
 const digest = (text: string) => createHash('sha256').update(text).digest();
 export const sameSecret = (given: string, expected: string | undefined) =>
@@ -35,6 +39,20 @@ export function tooMany(request: Request, name: string, max: number, minutes = 1
 /** After a form: 303, so a reload does not send it again. Relative, because the proxy hides the public host. */
 export const goTo = (path: string, headers: Record<string, string> = {}) =>
   new Response(null, { status: 303, headers: { Location: path, ...headers } });
+
+/** The same for a form sent by `PostForm`, which stays on the page: it is told where to go. `taken`: what was written was kept. */
+export const answerForm = (request: Request, to: string, taken = false) =>
+  request.headers.get('accept') === 'application/json' ? Response.json({ to, taken } satisfies FormAnswer) : goTo(to);
+
+/** The page of this site a form was sent from, as a path: never an address of another site. */
+export function cameFrom(request: Request) {
+  const page = URL.parse(request.headers.get('referer') ?? '');
+  const ours = page && [SITE.url, new URL(request.url).origin].includes(page.origin);
+  return ours && !page.pathname.startsWith('//') ? page.pathname + page.search : '/';
+}
+
+/** What a form sent. A body that is no form counts as an empty one: each endpoint already says what is missing. */
+export const formOf = (request: Request) => request.formData().catch(() => new FormData());
 
 export const field = (form: FormData, name: string, max: number) => {
   const value = form.get(name);

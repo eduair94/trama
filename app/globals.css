@@ -33,6 +33,10 @@
   --color-cream: #f5f8f8;
   --color-night: #1b1e22;
   --color-stone: #aab5ba;
+  /* From less to more on a map: one hue, always farther from the paper. Checked against it in light and dark. */
+  --color-scale-1: light-dark(#9eaab0, #56636c);
+  --color-scale-2: light-dark(#5f6c75, #94a1a8);
+  --color-scale-3: light-dark(#1b1e22, #e3ecf1);
 
   --font-sans: var(--font-rambla), 'Trebuchet MS', sans-serif;
   --font-serif: var(--font-faustina), Georgia, serif;
@@ -53,14 +57,65 @@
   --text-h1--line-height: 1.08;
   --text-phone: clamp(2.375rem, 1.6rem + 3.2vw, 3.75rem);
   --text-phone--line-height: 1.05;
+
+  /* What the header takes at the top of the window while it stays there: whatever else sticks goes under it. */
+  --spacing-header: 0rem;
+
+  --animate-drawer: drawer 0.18s ease-out;
+  @keyframes drawer {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+/* The sections do not fit in one row and the browser can open a menu without JavaScript (`popover`, 2023-2024 on). */
+@custom-variant folded {
+  @media (width < 75rem) {
+    @supports selector(:popover-open) {
+      @slot;
+    }
+  }
+}
+/*
+ * There is room for a header that stays: it takes less than a fifth of a phone lying down. With the page enlarged to
+ * 400 %, or with letters so big that it needs two rows, it goes up with the page.
+ */
+@custom-variant pinned {
+  @media screen and (min-width: 20rem) and (min-height: 20rem) {
+    @supports selector(:popover-open) {
+      @slot;
+    }
+  }
 }
 
 @layer base {
   :root {
     color-scheme: light dark;
+    @variant pinned {
+      --spacing-header: calc(3.5rem + 3px);
+    }
   }
   html {
-    scroll-padding-top: 1.5rem;
+    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
+  }
+  /* What is in the header is always in sight, so the page does not move when the keyboard gets there. */
+  header[data-chrome] :is(a, button):not(dialog *) {
+    scroll-margin-top: calc(-1 * (var(--spacing-header) + 1.5rem));
+  }
+  /* Behind an open menu the page keeps still, and the bar at its side keeps its place. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog:popover-open) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    /* Without JavaScript the menu is not modal. Where this is known, the page behind it takes no focus either. */
+    & body > :not(header),
+    & header a:not(dialog a) {
+      interactivity: inert;
+    }
   }
   body {
     @apply bg-paper font-serif text-body text-ink;
@@ -126,21 +181,39 @@
     text-decoration-thickness: 2px;
   }
 }
-/* Long-form text: spacing between blocks lives here and nowhere else. */
+/*
+ * The vertical rhythm of a block: its container sets it, not each child. Preflight already leaves every margin at zero.
+ * A title sits closer to its text than to what is above it, and never closer than two texts are to each other.
+ * A lone link is left out: its 44 px target already brings the space. Any `mt-*` on a child wins: utilities come later.
+ */
+@layer components {
+  .stack > * + :not(a) {
+    margin-top: 0.5rem;
+  }
+  .stack > * + :is(h3, h4, h5) {
+    margin-top: 1.25rem;
+  }
+  .stack > :is(h1, h2, h3, h4, h5, dt) + * {
+    margin-top: 0.75rem;
+  }
+}
+/* Long-form text: the same rhythm with more air. */
 @utility prose {
   max-width: var(--container-text);
   & > * + * {
-    margin-top: 0.85em;
+    margin-top: 0.75rem;
   }
   & > h2 {
     font-size: var(--text-h2);
     line-height: 1.1;
     margin-top: 2.25rem;
+    margin-bottom: 1rem;
   }
   & > h3 {
     font-size: var(--text-h3);
     line-height: 1.2;
     margin-top: 1.75rem;
+    margin-bottom: 1rem;
   }
   & > h2:first-child,
   & > h3:first-child {

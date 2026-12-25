@@ -1,0 +1,236 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Answers for Google and Microsoft with an empty script, and notes what the page asked of anybody outside. */
+async function watch(page: Page) {
+  const outside: string[] = [];
+  await page.route(
+    (url) => url.hostname !== '127.0.0.1',
+    (route) => {
+      outside.push(route.request().url());
+      return route.fulfill({ contentType: 'text/javascript', body: '' });
+    },
+  );
+  return outside;
+}
+/** What was handed to Analytics, in order. */
+const sent = (page: Page) =>
+  page.evaluate(() =>
+    (window.dataLayer ?? [])
+      .map((entry) => [...(entry as IArguments)] as [string, string, Record<string, string>?])
+      .filter(([kind]) => kind === 'event')
+      .map(([, name, data]) => [name, data?.page_location ? new URL(data.page_location).pathname : (data?.link_domain ?? '')]),
+  );
+const off = (page: Page) => page.evaluate(() => (window as unknown as Record<string, unknown>)['ga-disable-G-PRUEBA']);
+const clarity = (page: Page) => page.evaluate(() => (window.clarity?.q ?? []).map((call) => (call as string[])[0]));
+const question = (page: Page) => page.getByRole('complementary', { name: 'Medición' });
+
+test('nobody outside hears of a reader who has not answered, or said no', async ({ page }) => {
+  const outside = await watch(page);
+  await page.goto('/noticias');
+  await expect(question(page)).toBeVisible();
+  await question(page).getByRole('button', { name: 'No, gracias' }).click();
+  await expect(page).toHaveURL(/\/noticias$/);
+  await expect(question(page)).toHaveCount(0);
+  await page.goto('/');
+  await expect(question(page)).toHaveCount(0);
+  expect(outside).toEqual([]);
+});
+
+test('a yes measures the news and stops before the help page', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  const outside = await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
+  // The queue is filled before the browser asks for the scripts.
+  await expect
+    .poll(() => outside.map((address) => new URL(address).hostname).sort())
+    .toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
+  expect(await clarity(page)).toEqual(['consentv2']);
+  // Google's script acts on its own at 'js': what limits it has to be in the queue by then.
+  const before = await page.evaluate(() => {
+    const queue = (window.dataLayer ?? []).map((entry) => [...(entry as IArguments)] as [string, unknown, unknown?]);
+    return queue.slice(
+      0,
+      queue.findIndex(([kind]) => kind === 'js'),
+    );
+  });
+  expect(before[0]).toMatchObject(['consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]);
+  expect(before[1]).toMatchObject([
+    'set',
+    { send_page_view: false, allow_google_signals: false, cookie_domain: 'none', cookie_prefix: 'trama', page_title: '/noticias' },
+  ]);
+
+  await page.locator('main h2 a, main h3 a').first().click();
+  await expect.poll(async () => (await sent(page)).length).toBe(2);
+  expect((await sent(page))[1]![1]).toMatch(/^\/noticias\/./);
+
+  // The help page is loaded anew, so nothing of theirs is in it.
+  const heard = outside.length;
+  await page.getByRole('link', { name: 'Pedir ayuda', exact: true }).click();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await page.waitForTimeout(500);
+  expect([await sent(page), await clarity(page), outside.slice(heard)]).toEqual([[], [], []]);
+
+  await page.getByRole('link', { name: 'Trama', exact: true }).first().click();
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/']]);
+  expect(await off(page)).toBe(false);
+
+  // Back to it, from a page where they run.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await expect.poll(() => clarity(page)).toEqual([]);
+  expect(await sent(page)).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('a yes does not reach searches, help, or the answer changed in Privacidad', async ({ page }) => {
+  const outside = await watch(page);
+  await page.goto('/privacidad');
+  await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
+  await expect(page.getByText('Hoy la medición está aceptada')).toBeVisible();
+  // Privacidad itself is measured: its own visit has to be over before counting what the other pages ask for.
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/privacidad']]);
+  await expect.poll(() => outside.length).toBe(2);
+  outside.length = 0;
+  for (const path of ['/ayuda', '/psiquiatras', '/psiquiatras/mapa', '/tratamientos', '/noticias?q=protocolo']) {
+    await page.goto(path);
+    await page.waitForTimeout(400);
+    expect(await sent(page), path).toEqual([]);
+  }
+  expect(outside).toEqual([]);
+  await page.goto('/privacidad');
+  await page.locator('main').getByRole('button', { name: 'No, gracias' }).click();
+  await expect(page.getByText('Hoy la medición está rechazada')).toBeVisible();
+  outside.length = 0;
+  await page.goto('/');
+  expect(outside).toEqual([]);
+});
+
+test('a search from a measured page loads anew, so the tools never hear the words', async ({ page }) => {
+  const outside = await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await expect.poll(() => outside.length).toBe(2);
+  outside.length = 0;
+  await page.getByRole('searchbox').fill('protocolo');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page).toHaveURL(/q=protocolo/);
+  await expect(page.locator('main h2 a, main h3 a').first()).toContainText(/protocolo/i);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => Boolean(window.gtag || window.clarity))).toBe(false);
+  expect(outside).toEqual([]);
+});
+
+test('a no in one tab stops the others at once', async ({ page, context }) => {
+  await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  const other = await context.newPage();
+  await watch(other);
+  await other.goto('/privacidad');
+  await other.locator('main').getByRole('button', { name: 'No, gracias' }).click();
+  await expect(other.getByText('Hoy la medición está rechazada')).toBeVisible();
+  await expect.poll(() => off(page)).toBe(true);
+  await page.locator('main h2 a, main h3 a').first().click();
+  await expect(page).toHaveURL(/\/noticias\/./);
+  await page.waitForTimeout(400);
+  expect(await sent(page)).toHaveLength(1);
+  expect(await clarity(page)).toEqual(['consentv2', 'stop']);
+});
+
+test('the result of a newsletter link is not measured, and nothing is asked there', async ({ page }) => {
+  const outside = await watch(page);
+  await page.goto('/privacidad');
+  await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  outside.length = 0;
+  for (const state of ['confirmada', 'baja', 'vencida']) {
+    await page.goto(`/boletin?estado=${state}`);
+    await page.waitForTimeout(300);
+    expect(await sent(page), state).toEqual([]);
+  }
+  expect(outside).toEqual([]);
+  await page.context().clearCookies();
+  await page.goto('/boletin?estado=baja');
+  await expect(question(page)).toHaveCount(0);
+});
+
+test('a source that is opened counts, by its site only', async ({ page }) => {
+  await watch(page);
+  await page.goto('/como-trabajamos');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
+  await page.locator('main a[href^="https://iris.paho.org"]').click();
+  expect((await sent(page))[1]).toEqual(['source_open', 'iris.paho.org']);
+});
+
+test('going to another site of the family is not opening a source', async ({ page }) => {
+  await watch(page);
+  await page.goto('/como-trabajamos');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault()));
+  await page.locator('[data-family]').getByRole('link', { name: 'Con la tuya' }).click();
+  await page.locator('main a[href^="https://iris.paho.org"]').click();
+  expect((await sent(page)).slice(1)).toEqual([['source_open', 'iris.paho.org']]);
+});
+
+test('a phone link or a new tab does not end the measurement, and help still loads anew', async ({ page, context }) => {
+  await watch(page);
+  await page.goto('/');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.evaluate(() => {
+    const noCall = (event: Event) => (event.target as Element).closest('a[href^="tel:"]') && event.preventDefault();
+    window.addEventListener('click', noCall, true);
+    for (const type of ['click', 'contextmenu']) window.addEventListener(type, () => document.body.classList.add('heard'));
+  });
+  await page.locator('main a[href^="tel:"]').first().dispatchEvent('click');
+  const help = page.getByRole('link', { name: 'Pedir ayuda', exact: true });
+  await help.click({ button: 'right' });
+  const [tab] = await Promise.all([context.waitForEvent('page'), help.click({ modifiers: ['ControlOrMeta'] })]);
+  await tab.close();
+  await expect(page.locator('body.heard')).toHaveCount(0);
+  expect(await off(page)).toBe(false);
+  await help.click();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await expect.poll(() => clarity(page)).toEqual([]);
+  expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
+});
+
+test('nobody is asked for anything on the pages for asking for help, nor when the browser already said no', async ({ page, browser }) => {
+  for (const path of [
+    '/ayuda',
+    '/servicios',
+    '/guia',
+    '/adicciones/videojuegos',
+    '/trastornos',
+    '/beneficios',
+    '/psiquiatras',
+    '/tratamientos',
+    '/contacto',
+  ]) {
+    await page.goto(path);
+    await expect(question(page), path).toHaveCount(0);
+  }
+  const context = await browser.newContext({ extraHTTPHeaders: { 'Sec-GPC': '1' } });
+  const other = await context.newPage();
+  await other.goto('/');
+  await expect(question(other)).toHaveCount(0);
+  // Also when it was turned on after a yes.
+  const outside = await watch(other);
+  const { origin } = new URL(other.url());
+  await context.addCookies(['medicion', 'trama_ga', 'trama_ga_PRUEBA'].map((name) => ({ name, value: 'si', url: origin })));
+  await other.goto('/privacidad');
+  await expect(other.getByText('no te medimos, aunque hayas aceptado antes')).toBeVisible();
+  await expect(other.locator('main').getByRole('button', { name: 'Acepto' })).toHaveCount(0);
+  await other.waitForTimeout(300);
+  expect(outside).toEqual([]);
+  expect((await context.cookies()).map(({ name, value }) => [name, value])).toEqual([['medicion', 'no']]);
+  await context.close();
+});

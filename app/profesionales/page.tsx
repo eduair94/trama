@@ -1,16 +1,11 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
-import { Choices, Heading, Page } from '@/components/ui';
+import { Body, Choices, Heading, Inside } from '@/components/ui';
+import { staticMetadata } from '@/lib/metadata';
 import { PROFESSIONAL_TOPICS, TOPICS } from '@/lib/site';
 import { findStories } from '@/lib/stories';
 
-export const metadata: Metadata = {
-  title: 'Para profesionales',
-  description: 'Normativa, investigación, llamados y cursos de salud mental en Uruguay, con enlace al documento.',
-  alternates: { canonical: '/profesionales' },
-};
+export const metadata = staticMetadata('/profesionales');
 
 export default async function Professionals({ searchParams }: { searchParams: Promise<{ tipo?: string }> }) {
   const { tipo } = await searchParams;
@@ -20,13 +15,25 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
     <>
       <Heading title="Para profesionales">
         <p>Normativa, investigación con autores en Uruguay, llamados y cursos. Con enlace directo al documento.</p>
-        <p className="mt-2">
-          <Link href="/tratamientos" className="link">
-            Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo
-          </Link>
+        <p>
+          <Inside href="/tratamientos">Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo</Inside>
+        </p>
+        <p>
+          <Inside href="/profesionales/salud-mental">Cómo está la salud mental de quienes trabajan en salud</Inside>
+        </p>
+        <p>
+          <Inside href="/guia#profesional">Internación, recetas y registros: qué pide la norma</Inside>
+        </p>
+        <p>
+          <Inside href="/servicios">Servicios para derivar o coordinar</Inside>
+        </p>
+        <p>
+          <Inside href="/investigacion/que-falta">
+            Qué falta investigar: preguntas abiertas, qué estudio las respondería y quién tiene los datos
+          </Inside>
         </p>
       </Heading>
-      <Page className="py-8">
+      <Body>
         <Choices
           label="Filtrar por tipo"
           options={[
@@ -37,12 +44,12 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
         <div className="mt-5">
           {stories.length ? <StoryList stories={stories} /> : <p>Todavía no hay publicaciones de este tipo.</p>}
           {topic && total > stories.length && (
-            <Link href={`/noticias?tema=${topic}`} className="inline-flex min-h-11 items-center font-sans font-bold link">
+            <Inside href={`/noticias?tema=${topic}`} alone strong>
               Ver las {total}
-            </Link>
+            </Inside>
           )}
         </div>
-      </Page>
+      </Body>
       <Subscribe edition="profesional" />
     </>
   );

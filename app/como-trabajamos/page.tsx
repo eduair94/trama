@@ -1,127 +1,177 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Day, Heading, Outside, Page } from '@/components/ui';
+import { Day, Inside, Outside, TextPage } from '@/components/ui';
+import { staticMetadata } from '@/lib/metadata';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
+import { RESEARCH, SECOND_READING, WORKS } from '@/lib/research';
 import { SITE } from '@/lib/site';
 import { SOURCES } from '@/lib/sources';
+import { plural, thousands } from '@/lib/text';
 
-export const metadata: Metadata = {
-  title: 'Cómo trabajamos',
-  description: 'De dónde salen las notas de Trama, qué hace la inteligencia artificial, qué controles hay y quién responde.',
-  alternates: { canonical: '/como-trabajamos' },
-};
+export const metadata = staticMetadata('/como-trabajamos');
 
 export default function Method() {
   const reads = new Map(
     all<{ id: string; ok_at: string | null; failures: number }>('SELECT id, ok_at, failures FROM sources').map((row) => [row.id, row]),
   );
   return (
-    <>
-      <Heading title="Cómo trabajamos">
-        <p>De dónde salen las notas, qué hace la inteligencia artificial, qué controles hay y quién responde.</p>
-      </Heading>
-      <Page className="py-8 md:py-11">
-        <div className="prose">
-          <h2>Quién responde</h2>
-          <p>
-            El responsable del sitio es {SITE.responsible}. Trama no pertenece a ningún partido, institución de salud, laboratorio ni medio.
-            Hoy no recibe dinero de nadie y no tiene publicidad. Si eso cambia, se va a decir acá.
-          </p>
-          <h2>Todavía no hay revisión profesional</h2>
-          <p>
-            Ningún profesional de la salud revisa las notas antes de que salgan. Cada nota lo dice al final. Cuando una persona con
-            formación la revise, la nota va a mostrar la fecha de esa revisión.
-          </p>
-          <h2>Qué hace la inteligencia artificial</h2>
-          <ol>
-            <li>Un programa lee las fuentes cada media hora y separa lo que habla de salud mental en Uruguay.</li>
-            <li>
-              Un modelo de lenguaje, Claude, de Anthropic, descarta lo que no corresponde y junta las publicaciones que cuentan el mismo
-              hecho.
+    <TextPage
+      title="Cómo trabajamos"
+      lead="De dónde salen las notas, qué hace la inteligencia artificial, qué controles hay y quién responde."
+    >
+      <h2>Quién responde</h2>
+      <p>
+        El responsable del sitio es {SITE.responsible}. Trama no pertenece a ningún partido, institución de salud, laboratorio ni medio. Hoy
+        no recibe dinero de nadie y no tiene publicidad. Si eso cambia, se va a decir acá.
+      </p>
+      <h2>Todavía no hay revisión profesional</h2>
+      <p>
+        Ningún profesional de la salud revisa las notas antes de que salgan. Cada nota lo dice al final. Cuando una persona con formación la
+        revise, la nota va a mostrar la fecha de esa revisión.
+      </p>
+      <h2>Qué hace la inteligencia artificial</h2>
+      <ol>
+        <li>Un programa lee las fuentes cada media hora y separa lo que habla de salud mental en Uruguay.</li>
+        <li>
+          Un modelo de lenguaje, Claude, de Anthropic, descarta lo que no corresponde y junta las publicaciones que cuentan el mismo hecho.
+        </li>
+        <li>El modelo escribe la nota con esas fuentes a la vista, en dos versiones: en claro y para profesionales.</li>
+        <li>Un programa comprueba que cada cifra esté en alguna fuente y que cada cita sea textual.</li>
+        <li>Una segunda lectura del modelo busca afirmaciones sin respaldo y contenido que pueda hacer daño.</li>
+        <li>Si algo falla, la nota se corrige una vez. Si vuelve a fallar, no se publica.</li>
+      </ol>
+      <p>Estos controles reducen los errores y no los eliminan. Por eso cada nota muestra sus fuentes y las frases en que se basa.</p>
+      <h2>Cómo hablamos de suicidio</h2>
+      <p>
+        Seguimos las recomendaciones de la{' '}
+        <Outside href="https://iris.paho.org/items/1d1dc480-8575-4fd9-8aaa-8aa829a748ac">Organización Panamericana de la Salud</Outside>{' '}
+        para los medios. No contamos métodos, lugares ni notas, no lo explicamos por una sola causa y siempre mostramos dónde pedir ayuda.
+      </p>
+      <h2>Lo que no publicamos</h2>
+      <p>
+        No cubrimos casos de personas particulares ni nombramos a pacientes, familiares, víctimas o acusados. No recomendamos tratamientos,
+        medicamentos ni profesionales: la lista de psiquiatras sólo dice dónde trabajan. No hay comentarios abiertos, tests ni un chat de
+        apoyo.
+      </p>
+      <h2>Tratamientos</h2>
+      <p>
+        En <Inside href="/tratamientos">Tratamientos</Inside> juntamos las notas que cuentan una decisión oficial: un medicamento o una
+        terapia que se autoriza, que los prestadores tienen que cubrir o que cambia la forma en que se indica. Un programa lee la normativa
+        que publica el Ministerio de Salud Pública y toma el texto de los decretos de IMPO, el diario oficial. La inteligencia artificial
+        decide qué notas entran, con los mismos controles que las demás.
+      </p>
+      <p>
+        El registro de medicamentos del ministerio no publica sus novedades. Las buscamos en las respuestas que da a pedidos de acceso a la
+        información, donde dice qué medicamentos registró. Esas respuestas salen a veces meses después del informe, y sólo hablan de lo que
+        alguien preguntó: puede faltar alguna decisión.
+      </p>
+      <h2>Seguimiento de compromisos</h2>
+      <p>
+        Los plazos se cargan a mano, con el documento que los prueba. Un compromiso figura cumplido sólo cuando hay un documento público que
+        lo muestra. Cualquiera puede ver y discutir los cambios en el <Outside href={SITE.repo}>repositorio público</Outside>.
+      </p>
+      <h2>Lista de psiquiatras</h2>
+      <p>
+        En la <Inside href="/psiquiatras">lista</Inside> está cada persona con título de psiquiatría habilitado en el registro del
+        Ministerio de Salud Pública. El registro no dice dónde atiende ni si sigue trabajando. Un programa busca eso en las páginas de las
+        instituciones y en la de cada profesional, la mayoría cada semana, y las une por nombre y apellido. Si un nombre puede ser de dos
+        personas, no decimos que trabaje ahí. Cuando ninguna página dice dónde atiende, la ficha lo aclara.
+      </p>
+      <p>
+        Los enlaces a LinkedIn salen de una búsqueda abierta y sólo se apoyan en el nombre: no confirmamos que el perfil sea de la misma
+        persona. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien no quiera estar puede pedirlo desde{' '}
+        <Inside href="/contacto">Contacto</Inside>.
+      </p>
+      <h2>Servicios y guía de trámites</h2>
+      <p>
+        Las fichas de <Inside href="/servicios">Servicios</Inside> y la guía de <Inside href="/guia">Derechos y trámites</Inside> las
+        prepara la inteligencia artificial leyendo la página de cada servicio y textos oficiales. Antes de publicarlas comparamos los
+        teléfonos con esas páginas, y cada ficha dice qué día se leyó. No se actualizan solas. No llamamos a los números ni visitamos los
+        lugares.
+      </p>
+      <p>
+        No entra un servicio si no pudimos saber qué institución o qué profesionales responden por él, si promete curas o si la prensa o un
+        organismo informan un hecho grave en su atención que sigue sin aclararse. Que figure no quiere decir que esté habilitado. Lo que su
+        página no dice figura como pregunta para hacer. Nadie paga por figurar.
+      </p>
+      <h2 id="investigacion">Catálogo de investigación</h2>
+      <p>
+        En <Inside href="/investigacion">Investigación</Inside> juntamos tesis, artículos, libros e informes sobre salud mental en Uruguay
+        desde 2000. Un programa los busca en LA Referencia, que reúne los repositorios de las universidades del país, en PubMed, en OpenAlex
+        y en el archivo de la Revista de Psiquiatría del Uruguay. En la última lectura, del <Day day={RESEARCH.checkedOn} long />, separó{' '}
+        {thousands(RESEARCH.read.candidates)} trabajos que podían corresponder.
+      </p>
+      <p>
+        La inteligencia artificial leyó el título y el resumen de cada uno, descartó los que no tratan de salud mental o no estudian a
+        Uruguay, y ordenó los {thousands(WORKS.length)} que quedaron con una lista cerrada de temas, edades y métodos. La frase que describe
+        cada trabajo también es suya: dice qué se estudió y no los resultados. Un programa comprueba que esa frase no agregue cifras y que
+        cada departamento esté nombrado en la ficha. No leemos los trabajos enteros, y ninguna persona revisó uno por uno.
+      </p>
+      <p>
+        Para medir los errores, otro modelo leyó por separado {SECOND_READING.sample} fichas al azar. Coincidió en si el trabajo entraba o
+        no en {SECOND_READING.included}. De los {SECOND_READING.both} que los dos incluyeron, coincidió en algún tema en{' '}
+        {SECOND_READING.theme} y en algún método en {SECOND_READING.method}. Que dos modelos coincidan no prueba que acierten.
+      </p>
+      <p>
+        El <Inside href="/investigacion/que-falta">análisis de lo que falta</Inside> también lo escribió una inteligencia artificial, a
+        partir de ese catálogo y de documentos que se enlazan en cada punto. Ningún psiquiatra lo revisó todavía. Contar trabajos no dice si
+        son buenos. Que algo no figure quiere decir que no lo encontramos.
+        {RESEARCH.withheld > 0 &&
+          ` Hay ${plural(RESEARCH.withheld, 'trabajo que no listamos', 'trabajos que no listamos')} porque el título habla de suicidio de un modo que no repetimos.`}{' '}
+        Sacamos uno por uno los que encontramos repetidos en otro idioma, con el resumen de otro artículo o con el nombre de la persona
+        atendida en el título.
+      </p>
+      <p>
+        <Inside href="/investigacion/conclusiones">Las conclusiones</Inside> salen de poner juntas cifras oficiales y estudios publicados.
+        Las cuentas las hace un programa con código abierto, y el texto lo escribió una inteligencia artificial. Son hipótesis: ningún
+        especialista las revisó. En cada una decimos qué estaba publicado y por qué puede estar mal.
+      </p>
+      <h2>Adicciones, trastornos y beneficios</h2>
+      <p>
+        Las páginas de <Inside href="/adicciones">Adicciones</Inside>, <Inside href="/trastornos">Trastornos</Inside> y{' '}
+        <Inside href="/beneficios">Beneficios</Inside> se hacen igual: las prepara la inteligencia artificial leyendo organismos, leyes,
+        guías clínicas y la página de cada grupo, y, al prepararlas, un programa buscó ahí las frases en que se apoyan. No las revisó un
+        profesional de la salud. Orientan para pedir ayuda: no diagnostican ni recomiendan un tratamiento.
+      </p>
+      <p>
+        Los montos y los requisitos cambian. Cada página dice qué día se leyó, qué no encontramos y de dónde sale. Antes de hacer un
+        trámite, confirmá en el organismo.
+      </p>
+      <h2>Errores</h2>
+      <p>
+        Podés <Inside href="/contacto">avisar un error</Inside>. Lo que corregimos queda anotado en{' '}
+        <Inside href="/correcciones">Correcciones</Inside>.
+      </p>
+      <h2>Fuentes que leemos</h2>
+      <p>
+        De los medios tomamos los hechos, los contamos con palabras propias y enlazamos la nota original. Los diarios por suscripción sólo
+        se enlazan. De Instagram leemos cuentas de instituciones, nunca de personas.
+      </p>
+      <p>
+        Del Parlamento buscamos lo que se decidió sobre salud mental en las sesiones de las dos cámaras. Las leemos en el subtitulado
+        automático de sus videos oficiales, que reúne Con la tuya, otro sitio del mismo responsable. Ese texto puede oír mal un nombre o una
+        cifra: por eso el enlace lleva al momento exacto del video.
+      </p>
+      <ul>
+        {SOURCES.map((source) => {
+          const state = reads.get(source.id);
+          return (
+            <li key={source.id}>
+              <Outside href={source.home}>{source.name}</Outside>
+              {state?.ok_at && (
+                <>
+                  , última lectura el <Day day={dayOf(state.ok_at)} />
+                </>
+              )}
+              {(state?.failures ?? 0) >= 6 && ' (hoy no responde)'}
             </li>
-            <li>El modelo escribe la nota con esas fuentes a la vista, en dos versiones: en claro y para profesionales.</li>
-            <li>Un programa comprueba que cada cifra esté en alguna fuente y que cada cita sea textual.</li>
-            <li>Una segunda lectura del modelo busca afirmaciones sin respaldo y contenido que pueda hacer daño.</li>
-            <li>Si algo falla, la nota se corrige una vez. Si vuelve a fallar, no se publica.</li>
-          </ol>
-          <p>Estos controles reducen los errores y no los eliminan. Por eso cada nota muestra sus fuentes y las frases en que se basa.</p>
-          <h2>Cómo hablamos de suicidio</h2>
-          <p>
-            Seguimos las recomendaciones de la{' '}
-            <Outside href="https://iris.paho.org/items/1d1dc480-8575-4fd9-8aaa-8aa829a748ac">Organización Panamericana de la Salud</Outside>{' '}
-            para los medios. No contamos métodos, lugares ni notas, no lo explicamos por una sola causa y siempre mostramos dónde pedir
-            ayuda.
-          </p>
-          <h2>Lo que no publicamos</h2>
-          <p>
-            No cubrimos casos de personas particulares ni nombramos a pacientes, familiares, víctimas o acusados. No recomendamos
-            tratamientos, medicamentos ni profesionales: la lista de psiquiatras sólo dice dónde trabajan. No hay comentarios abiertos,
-            tests ni un chat de apoyo.
-          </p>
-          <h2>Tratamientos</h2>
-          <p>
-            En <Link href="/tratamientos">Tratamientos</Link> juntamos las notas que cuentan una decisión oficial: un medicamento o una
-            terapia que se autoriza, que los prestadores tienen que cubrir o que cambia la forma en que se indica. Un programa lee la
-            normativa que publica el Ministerio de Salud Pública y toma el texto de los decretos de IMPO, el diario oficial. La inteligencia
-            artificial decide qué notas entran, con los mismos controles que las demás.
-          </p>
-          <p>
-            El registro de medicamentos del ministerio no publica sus novedades. Las buscamos en las respuestas que da a pedidos de acceso a
-            la información, donde dice qué medicamentos registró. Esas respuestas salen a veces meses después del informe, y sólo hablan de
-            lo que alguien preguntó: puede faltar alguna decisión.
-          </p>
-          <h2>Seguimiento de compromisos</h2>
-          <p>
-            Los plazos se cargan a mano, con el documento que los prueba. Un compromiso figura cumplido sólo cuando hay un documento público
-            que lo muestra. Cualquiera puede ver y discutir los cambios en el <Outside href={SITE.repo}>repositorio público</Outside>.
-          </p>
-          <h2>Lista de psiquiatras</h2>
-          <p>
-            Una persona figura en la <Link href="/psiquiatras">lista</Link> cuando se cumplen dos cosas: una institución o su propia página
-            dice dónde atiende o enseña, y su título está en el registro del Ministerio de Salud Pública. Un programa junta los datos y, si
-            el nombre puede ser de dos personas, no publica a ninguna. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar.
-            Quien no quiera estar puede pedirlo desde <Link href="/contacto">Contacto</Link>.
-          </p>
-          <h2>Errores</h2>
-          <p>
-            Podés <Link href="/contacto">avisar un error</Link>. Lo que corregimos queda anotado en{' '}
-            <Link href="/correcciones">Correcciones</Link>.
-          </p>
-          <h2>Fuentes que leemos</h2>
-          <p>
-            De los medios tomamos los hechos, los contamos con palabras propias y enlazamos la nota original. Los diarios por suscripción
-            sólo se enlazan. De Instagram leemos cuentas de instituciones, nunca de personas.
-          </p>
-          <p>
-            Del Parlamento buscamos lo que se decidió sobre salud mental en las sesiones de las dos cámaras. Las leemos en el subtitulado
-            automático de sus videos oficiales, que reúne Con la tuya, otro sitio del mismo responsable. Ese texto puede oír mal un nombre o
-            una cifra: por eso el enlace lleva al momento exacto del video.
-          </p>
-          <ul>
-            {SOURCES.map((source) => {
-              const state = reads.get(source.id);
-              return (
-                <li key={source.id}>
-                  <Outside href={source.home}>{source.name}</Outside>
-                  {state?.ok_at && (
-                    <>
-                      , última lectura el <Day day={dayOf(state.ok_at)} />
-                    </>
-                  )}
-                  {(state?.failures ?? 0) >= 6 && ' (hoy no responde)'}
-                </li>
-              );
-            })}
-          </ul>
-          <h2>Usar lo que publicamos</h2>
-          <p>
-            Los textos y datos propios tienen licencia{' '}
-            <Outside href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</Outside>: podés usarlos citando a Trama y
-            enlazando la página. Las citas y los artículos originales son de sus autores.
-          </p>
-        </div>
-      </Page>
-    </>
+          );
+        })}
+      </ul>
+      <h2>Usar lo que publicamos</h2>
+      <p>
+        Los textos y datos propios tienen licencia <Outside href={SITE.license}>CC BY 4.0</Outside>: podés usarlos citando a Trama y
+        enlazando la página. Las citas y los artículos originales son de sus autores.
+      </p>
+    </TextPage>
   );
 }

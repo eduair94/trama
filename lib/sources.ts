@@ -14,10 +14,8 @@ export interface SourceConfig {
   official?: boolean;
   lead?: boolean;
   all?: boolean;
-  /** Its titles say little ("Modificación del Formulario"): the word filter reads the whole text, once it is here. */
+  /** Its titles say little ("Modificación del Formulario") and it brings few items: the model reads the text of every one, without the word filter. */
   byText?: boolean;
-  /** What its titles and first lines, without accents or capitals, must name for the item to be looked at, when they name no treatment. */
-  about?: RegExp;
   /** Language of its texts when it is not Spanish, so screen readers say titles and quotes right. */
   lang?: string;
   /** Minutes between reads (30 unless said). */
@@ -76,8 +74,7 @@ export const SOURCES: SourceConfig[] = [
     {
       reader: 'answers',
       byText: true,
-      // Of some 380 answers a year, about 40 are on medicines. This is where the ministry tells which ones it registered.
-      about: /medicament|especialidad(?:es)? farmac|principios? activos?|\bfarmacos?\b/,
+      // About one a day. This is where the ministry tells which medicines it registered, and a title may give only a new name.
       every: 180,
       days: 365,
       caveat:

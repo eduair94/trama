@@ -1,0 +1,172 @@
+import type { Metadata } from 'next';
+import { Filter, HelpBox, Report } from '@/components/blocks';
+import { Box, Columns, Day, Details, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { BENEFITS } from '@/content/benefits';
+import { CHECKED_ON, SITUATIONS } from '@/content/benefits/situations';
+import {
+  addressOf,
+  areaKeys,
+  AREAS,
+  benefitBySlug,
+  filtersFrom,
+  findBenefits,
+  isOwnPage,
+  PLACES,
+  whereOf,
+  type Benefit,
+} from '@/lib/benefits';
+import { pageMetadata } from '@/lib/metadata';
+import type { Search } from '@/lib/requests';
+import { plural } from '@/lib/text';
+
+export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
+  const filters = filtersFrom(await searchParams);
+  if (!isOwnPage(filters)) return pageMetadata('/beneficios', { index: !Object.keys(filters).length });
+  return pageMetadata('/beneficios', {
+    canonical: addressOf(filters),
+    title: `${AREAS[filters.tema!]} por salud mental en Uruguay`,
+    description: `${AREAS[filters.tema!]}: quién lo puede pedir por un problema de salud mental, qué papeles lleva y dónde se hace. ${plural(findBenefits(filters).length, 'ficha', 'fichas')} con fuente oficial.`,
+  });
+}
+
+const List = ({ benefits }: { benefits: Benefit[] }) => (
+  <ul>
+    {benefits.map((benefit) => (
+      <Row key={benefit.slug} compact>
+        <TitleLink href={`/beneficios/${benefit.slug}`} level={3} prefetch={false}>
+          {benefit.name}
+        </TitleLink>
+        <p>{benefit.summary}</p>
+        <Small muted>{whereOf(benefit)}</Small>
+      </Row>
+    ))}
+  </ul>
+);
+
+export default async function Benefits({ searchParams }: { searchParams: Search }) {
+  const filters = filtersFrom(await searchParams);
+  const found = findBenefits(filters);
+  const chosen = Object.keys(filters).length > 0;
+  return (
+    <>
+      <Heading title={filters.tema ? AREAS[filters.tema] : 'Beneficios y ayudas por salud mental'}>
+        <p>Boletos, subsidios, pensiones, trabajo, cuidados y más: quién los puede pedir, con qué papeles y dónde.</p>
+        <p>
+          Casi ninguno se da sólo por tener un diagnóstico. Suelen pedir un informe médico, una valoración de discapacidad o un tope de
+          ingresos.
+        </p>
+      </Heading>
+      <Columns
+        aside={
+          <>
+            <HelpBox />
+            <Box title="También puede servirte">
+              <p>
+                <Inside href="/guia">Derechos y trámites</Inside>: internación, historia clínica, recetas y libreta de conducir.
+              </p>
+              <p>
+                <Inside href="/ayuda#cobertura">Qué te tiene que cubrir tu prestador</Inside>
+              </p>
+              <p>
+                <Inside href="/trastornos">Trastornos</Inside> y <Inside href="/adicciones">adicciones</Inside>: por dónde empezar, grupos y
+                recursos.
+              </p>
+            </Box>
+            <Box title="Qué es esta lista" tone="wash">
+              <p>
+                Resume páginas oficiales que leímos el <Day day={CHECKED_ON} long />. No están todas las intendencias: si la tuya no figura,
+                preguntá en su oficina de discapacidad o de políticas sociales.
+              </p>
+              <p>
+                <Report about="/beneficios" alone>
+                  Avisar que falta o cambió algo
+                </Report>
+              </p>
+            </Box>
+          </>
+        }
+      >
+        {!chosen && (
+          <>
+            <Box title="Todo empieza con un informe" className="mb-9">
+              <p>
+                <Inside href="/beneficios/con-tu-psiquiatra">Cómo empezar el trámite con tu psiquiatra</Inside>: qué pedirle, qué tiene que
+                decir el informe, cómo es el examen del BPS y qué hacer si te lo niegan.
+              </p>
+            </Box>
+            <Section id="situacion" title="Según tu situación">
+              <ul>
+                {SITUATIONS.map(({ when, see, more }) => (
+                  <Row key={when} compact>
+                    <h3 className="text-h3">{when}</h3>
+                    <ul>
+                      {see.map((slug) => {
+                        const benefit = benefitBySlug(slug)!;
+                        return (
+                          <li key={slug}>
+                            <Inside href={`/beneficios/${slug}`} alone>
+                              {benefit.name}
+                            </Inside>
+                          </li>
+                        );
+                      })}
+                      {more && (
+                        <li>
+                          <Inside href={more.href} alone strong>
+                            {more.label}
+                          </Inside>
+                        </li>
+                      )}
+                    </ul>
+                  </Row>
+                ))}
+              </ul>
+            </Section>
+          </>
+        )}
+        <Section id="elegir" title="Elegir por tema o lugar">
+          <div className="space-y-5">
+            <Filter
+              title="Qué necesitás"
+              name="tema"
+              filters={filters}
+              addressOf={addressOf}
+              options={areaKeys.map((area) => [area, AREAS[area]])}
+            />
+            <Details summary={`Dónde: ${filters.donde ?? 'todo el país'}`}>
+              <Filter
+                title="Departamentos con algo propio"
+                name="donde"
+                filters={filters}
+                addressOf={addressOf}
+                options={PLACES.map((name) => [name, name])}
+              />
+            </Details>
+          </div>
+        </Section>
+        {chosen ? (
+          <Section id="lista" title={found.length ? plural(found.length, 'beneficio', 'beneficios') : 'Ninguno con esos filtros'}>
+            {found.length ? (
+              <List benefits={found} />
+            ) : (
+              <p>
+                Probá con menos filtros o <Inside href="/beneficios">mirá la lista completa</Inside>.
+              </p>
+            )}
+          </Section>
+        ) : (
+          <Section id="todos" title={`Los ${BENEFITS.length}, por tema`}>
+            {areaKeys.map((tema) => {
+              const benefits = findBenefits({ tema });
+              return (
+                <Details key={tema} id={tema} summary={`${AREAS[tema]} (${benefits.length})`}>
+                  <List benefits={benefits} />
+                </Details>
+              );
+            })}
+          </Section>
+        )}
+      </Columns>
+    </>
+  );
+}

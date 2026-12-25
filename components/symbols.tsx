@@ -1,3 +1,5 @@
+import type { SVGProps } from 'react';
+
 /** The symbols of the wall, on a 40 by 40 grid. Drawn for this site after the constructive tradition of the Escuela del Sur. */
 export const SYMBOLS = {
   casa: 'M6 20 20 8l14 12v14H6zM16 34V24h8v10',
@@ -12,18 +14,28 @@ export const SYMBOLS = {
 } as const;
 export type SymbolName = keyof typeof SYMBOLS;
 
-export const Symbol = ({ name, className }: { name: string; className?: string }) => (
+/** On a page the class sets the size; in a share image, where there are no classes, the numbers do. */
+type Size = Pick<SVGProps<SVGSVGElement>, 'className' | 'width' | 'height'>;
+
+export const Drawing = ({ name, className }: { name: SymbolName; className?: string }) => (
   <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true" className={className}>
-    <path d={SYMBOLS[name as SymbolName] ?? SYMBOLS.sol} />
+    <path d={SYMBOLS[name]} />
   </svg>
 );
 
-const BLUE = '#23457f';
-const RED = '#a5341d';
-const YELLOW = '#ecb42f';
-const NIGHT = '#1b1e22';
-const STONE = '#cfd7d8';
-const CREAM = '#f5f8f8';
+/** The colours of the wall, for drawings that cannot read the tokens of `globals.css`: they are the same in light and dark. */
+export const PALETTE = {
+  blue: '#23457f',
+  red: '#a5341d',
+  yellow: '#ecb42f',
+  black: '#1b1e22',
+  stone: '#cfd7d8',
+  cream: '#f5f8f8',
+} as const;
+const { blue: BLUE, red: RED, yellow: YELLOW, black: NIGHT, stone: STONE, cream: CREAM } = PALETTE;
+
+/** A symbol in its frame, beside the title of a story or a commitment. */
+export const SymbolTile = ({ name }: { name: SymbolName }) => <Drawing name={name} className="size-11 shrink-0 border-2 border-line p-1" />;
 
 /** x, y, width, height, plane, symbol, stroke */
 const WALL: [number, number, number, number, string, SymbolName | null, string][] = [
@@ -43,8 +55,8 @@ const WALL: [number, number, number, number, string, SymbolName | null, string][
 ];
 
 /** Decoration: the page says in words everything the wall suggests. */
-export const Wall = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 480 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={className}>
+export const Wall = (size: Size) => (
+  <svg {...size} viewBox="0 0 480 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     {WALL.map(([x, y, width, height, plane, symbol, stroke]) => {
       const scale = (Math.min(width, height) * 0.68) / 40;
       return (
@@ -65,8 +77,8 @@ export const Wall = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export const Mark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 34 34" aria-hidden="true" className={className}>
+export const Mark = (size: Size) => (
+  <svg {...size} viewBox="0 0 34 34" aria-hidden="true">
     <path fill={BLUE} d="M0 0h20v13H0z" />
     <path fill={YELLOW} d="M20 0h14v22H20z" />
     <path fill={RED} d="M0 13h11v21H0z" />

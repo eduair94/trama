@@ -1,0 +1,88 @@
+'use client';
+
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+
+const ID = 'menu';
+/** The button that opens and the one that closes: the same size in the same corner. */
+const toggle =
+  'min-h-14 min-w-13 cursor-pointer flex-col items-center justify-center gap-0.5 border-r-3 border-line px-1 font-sans text-small hover:bg-wash';
+
+const Lines = ({ path }: { path: string }) => (
+  <svg viewBox="0 0 20 16" aria-hidden="true" className="h-4 w-5 stroke-current stroke-3">
+    <path d={path} />
+  </svg>
+);
+
+/**
+ * The sections in a drawer, for a window where they do not fit in one row. The browser opens and closes it by itself
+ * (`popover`), so it works without JavaScript. With JavaScript the same drawer opens as a modal window, which is the
+ * only way to keep the focus inside it, and closes when the reader follows a link, because the header stays from one
+ * page to the next. A browser too old for `popover` shows the sections in the header (`folded`, in app/globals.css).
+ */
+export function Menu({ first, children }: { first: ReactNode; children: ReactNode }) {
+  const button = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  // A page kept for the back button comes back as it was left: without this, with the menu on top.
+  useEffect(() => {
+    window.addEventListener('pagehide', close);
+    return () => window.removeEventListener('pagehide', close);
+  }, []);
+
+  function show(event: MouseEvent) {
+    // Already open by the browser, before this code arrived: it closes it too.
+    if (drawer.current!.matches(':popover-open')) return;
+    event.preventDefault();
+    // Safari does not focus a button that is tapped, and the focus comes back to whoever had it.
+    button.current!.focus({ preventScroll: true });
+    drawer.current!.showModal();
+    setOpen(true);
+  }
+  function close() {
+    if (drawer.current!.open) drawer.current!.close();
+    else drawer.current!.hidePopover?.();
+  }
+
+  return (
+    <>
+      <button
+        ref={button}
+        type="button"
+        popoverTarget={ID}
+        aria-haspopup="dialog"
+        // Closed, or open without this code, the browser says it by itself.
+        aria-expanded={open || undefined}
+        onClick={show}
+        className={`hidden folded:flex ${toggle}`}
+      >
+        <Lines path="M0 2h20M0 8h20M0 14h20" />
+        Menú
+      </button>
+      <dialog
+        ref={drawer}
+        id={ID}
+        popover="auto"
+        aria-label="Menú"
+        onClose={() => setOpen(false)}
+        onClick={(event) => {
+          // The dialog itself is what is around the panel, which fills it.
+          const at = event.target as Element;
+          if (at === event.currentTarget || at.closest('a')) close();
+        }}
+        className="right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] scroll-pt-17 overflow-y-auto overscroll-contain border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70 motion-safe:animate-drawer"
+      >
+        <div className="min-h-full">
+          <div className="sticky top-0 z-10 flex justify-between border-b-3 border-line bg-paper">
+            <button type="button" autoFocus popoverTarget={ID} popoverTargetAction="hide" onClick={close} className={`flex ${toggle}`}>
+              <Lines path="M3 1l14 14M17 1L3 15" />
+              Cerrar
+            </button>
+            {first}
+          </div>
+          {children}
+        </div>
+      </dialog>
+    </>
+  );
+}
