@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Filter, HelpBox, Report } from '@/components/blocks';
 import { SearchForm } from '@/components/forms';
-import { Box, Bullets, Columns, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { Box, Bullets, Columns, Details, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
 import { SERVICES } from '@/content/services';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
@@ -136,6 +136,13 @@ export default async function Services({ searchParams }: { searchParams: Search 
             words={filters.q}
             keep={{ tipo: filters.tipo, donde: filters.donde, para: filters.para, gratis: filters.gratis }}
           />
+          {chosen && (
+            <p className="mb-5">
+              <Inside href="#lista" alone strong>
+                {found.length ? `Ver ${plural(found.length, 'servicio', 'servicios')}` : 'Ver el resultado'}
+              </Inside>
+            </p>
+          )}
           <div className="space-y-5">
             <Filter
               title="Qué buscás"
@@ -144,7 +151,16 @@ export default async function Services({ searchParams }: { searchParams: Search 
               addressOf={addressOf}
               options={kindKeys.map((kind) => [kind, KINDS[kind].label])}
             />
-            <Filter title="Dónde" name="donde" filters={filters} addressOf={addressOf} options={WHERE.map((name) => [name, name])} />
+            {/* Closed: its twenty buttons would push the results off a phone. */}
+            <Details summary={`Dónde: ${filters.donde ?? 'todo el país'}`}>
+              <Filter
+                title="Departamento"
+                name="donde"
+                filters={filters}
+                addressOf={addressOf}
+                options={WHERE.map((name) => [name, name])}
+              />
+            </Details>
             <Filter title="Para quién" name="para" filters={filters} addressOf={addressOf} options={Object.entries(PEOPLE)} />
             <Filter
               title="Costo"

@@ -30,7 +30,7 @@ const Phones = ({ phones }: { phones: ServicePhone[] }) => (
 );
 
 const Contact = ({ service }: { service: Service }) => (
-  <Box title="Contacto">
+  <Box title="Contacto" className="mb-9">
     {service.phones.length > 0 && <Phones phones={service.phones} />}
     {service.hours && <p>{service.hours}</p>}
     {service.mail && (
@@ -92,7 +92,6 @@ export default async function ServicePage({ params }: Props) {
       <Columns
         aside={
           <>
-            <Contact service={service} />
             <Box title="Si es urgente">
               <p>
                 No esperes una respuesta de esta página. Si hay peligro ahora, llamá al <Phone inline number="911" /> o a la emergencia de
@@ -114,6 +113,8 @@ export default async function ServicePage({ params }: Props) {
           </>
         }
       >
+        {/* First, not in the side column: on a phone that column comes last, and most people come for the number. */}
+        <Contact service={service} />
         {service.caveat && (
           <Box title="Para tener en cuenta" tone="wash" className="mb-9">
             <p>{service.caveat}</p>
