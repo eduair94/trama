@@ -5,25 +5,22 @@ import { cx, Day, Outside, Sources, StatusMark, whenOf } from './ui';
 const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string; children: ReactNode; highlight?: boolean }) => (
   <li
     className={cx(
-      // With very big letters the day goes above its text instead of beside it.
-      'grid grid-cols-[5.25rem_--spacing(5)_minmax(0,1fr)] gap-2.5 md:grid-cols-[8rem_--spacing(5)_minmax(0,1fr)] md:gap-3.5 @max-[14rem]:grid-cols-[--spacing(5)_minmax(0,1fr)]',
-      highlight && 'mb-5 bg-wash py-2',
+      // On a phone, and with very big letters, the day goes above its text: beside it, it would take a third of the width.
+      'grid grid-cols-[--spacing(5)_minmax(0,1fr)] gap-x-3 gap-y-0.5 @min-[26rem]:grid-cols-[7rem_--spacing(5)_minmax(0,1fr)] @min-[26rem]:gap-3.5',
+      highlight && 'mb-5 rounded-control bg-wash py-2',
     )}
   >
-    <div className="pt-0.5 text-right font-sans text-small font-bold md:text-body @max-[14rem]:col-start-2 @max-[14rem]:text-left">
-      {when}
-    </div>
+    <div className="col-start-2 pt-0.5 text-small font-bold md:text-body @min-[26rem]:col-start-1 @min-[26rem]:text-right">{when}</div>
     <div
       aria-hidden="true"
       className={cx(
-        'relative before:absolute before:top-0 before:left-2 before:w-1 before:bg-line @max-[14rem]:col-start-1 @max-[14rem]:row-span-2 @max-[14rem]:row-start-1',
+        'relative col-start-1 row-span-2 row-start-1 before:absolute before:top-0 before:left-2 before:w-1 before:bg-line @min-[26rem]:col-start-2 @min-[26rem]:row-span-1',
         highlight ? 'before:-bottom-7' : 'before:bottom-0',
       )}
     >
-      {/* Level with the day at its side, whatever the size of the letters. */}
-      <span className={cx('absolute top-[calc(0.75rem-8px)] left-0 size-5 border-3 border-line', dot)} />
+      <span className={cx('absolute top-1 left-0 size-5 rounded-full border-3 border-line', dot)} />
     </div>
-    <div className={cx('stack', !highlight && 'pb-7')}>{children}</div>
+    <div className={cx('stack col-start-2 @min-[26rem]:col-start-3', !highlight && 'pb-7')}>{children}</div>
   </li>
 );
 
@@ -56,7 +53,7 @@ export function Timeline({ process, day }: { process: Process; day: string }) {
         <Entry key={milestone.title} milestone={milestone} day={day} />
       ))}
       <Row when={<Day day={day} />} dot="bg-ink" highlight>
-        <p className="font-sans font-bold">Hoy</p>
+        <p className="font-bold">Hoy</p>
       </Row>
       {[...next, ...undated].map((milestone) => (
         <Entry key={milestone.title} milestone={milestone} day={day} />

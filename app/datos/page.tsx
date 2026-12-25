@@ -141,11 +141,11 @@ export default async function Data({ searchParams }: { searchParams: Search }) {
             Juntamos {suicideWorks.all} trabajos sobre suicidio en Uruguay y los pusimos al lado de estas cifras, por edad y por
             departamento.
           </p>
-          <p className="flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-3">
             <Inside href="/investigacion/cruces" alone strong>
               Dónde se investiga y dónde hace falta
             </Inside>
-            <Inside href={themeAddress('suicidio')} alone strong>
+            <Inside href={themeAddress('suicidio')} alone>
               Los trabajos sobre suicidio
             </Inside>
           </p>

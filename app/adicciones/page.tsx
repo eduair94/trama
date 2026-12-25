@@ -9,37 +9,38 @@ export const metadata = staticMetadata('/adicciones');
 export default function Addictions() {
   return (
     <>
-      <Heading title="Adicciones: dónde pedir ayuda">
+      <Heading title="Adicciones: dónde pedir ayuda" symbol="barco">
         <p>
           Con o sin sustancias: alcohol, drogas, apuestas, videojuegos, pantallas. Elegí un tema y vas a ver por dónde empezar, quién
           atiende y qué grupos hay.
         </p>
       </Heading>
       <Columns
+        first={<HelpBox />}
         aside={
           <>
-            <HelpBox />
             <MoreHelp />
             <NotDiagnosis about="/adicciones" />
           </>
         }
       >
         <Box title="Para hablar con alguien ahora" className="mb-9">
-          <p>
-            Alcohol y otras drogas: <Phone inline number="*1020" /> desde el celular o <Phone inline number="2309 1020" />, las 24 horas.
-            También puede llamar la familia.
-          </p>
-          <p>
-            Problemas con el juego: <Phone inline number="0800 8631" />, gratis, de 10 a 14 y de 17 a 19, salvo feriados. También orienta a
-            familiares.
-          </p>
-          <Small>
-            <Inside href={addressOf({ tipo: 'drogas' })} alone>
-              Todos los centros y grupos, por departamento
-            </Inside>
-          </Small>
+          <h3 className="font-bold">Alcohol y otras drogas, las 24 horas</h3>
+          <div className="flex flex-wrap gap-2">
+            <Phone strong number="*1020" className="text-h3" />
+            <Phone number="2309 1020" className="text-h3" />
+          </div>
+          <Small>El *1020 es desde el celular. También puede llamar la familia.</Small>
+          <h3 className="font-bold">Problemas con el juego, gratis</h3>
+          <Phone number="0800 8631" className="text-h3" />
+          <Small>De 10 a 14 y de 17 a 19, salvo feriados. También orienta a familiares.</Small>
         </Box>
         <Emergency className="mb-9" />
+        <p className="mb-9">
+          <Inside href={addressOf({ tipo: 'drogas' })} alone strong>
+            Todos los centros y grupos, por departamento
+          </Inside>
+        </p>
         <ConcernShelves section="adicciones" />
         <p className="mt-6">
           Si lo que cuesta es la comida o los atracones, mirá{' '}

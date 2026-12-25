@@ -26,6 +26,8 @@ for (const width of [1440, 390])
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const path of ['/', '/contacto', '/ayuda']) {
       await page.goto(path);
+      // On a phone the footer folds: open, so that its links are looked at too.
+      await page.evaluate(() => document.querySelectorAll<HTMLDetailsElement>('footer details').forEach((fold) => (fold.open = true)));
       // One stop per group of options, and none for the spam trap, which the keyboard skips on purpose.
       const stops = await page
         .locator('a[href], button, input:not([type=radio]), input[type=radio]:checked, select, textarea, summary')

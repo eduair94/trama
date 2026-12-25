@@ -25,9 +25,9 @@ export default function WithPsychiatrist() {
         </Small>
       </Heading>
       <Columns
+        first={<PageIndex sections={Object.fromEntries(PARTS.map((part) => [part.id, part.title]))} />}
         aside={
           <>
-            <PageIndex sections={Object.fromEntries(PARTS.map((part) => [part.id, part.title]))} />
             <HelpBox />
             <Box title="Qué es esta guía" tone="wash">
               <p>

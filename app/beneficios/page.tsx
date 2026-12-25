@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { HelpBox, optionsOf, Report } from '@/components/blocks';
-import { Box, Columns, Day, Details, Filter, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { Doors, HelpBox, optionsOf, Report } from '@/components/blocks';
+import { Box, Columns, Day, Details, Entries, Entry, Filter, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
 import { BENEFITS } from '@/content/benefits';
 import { CHECKED_ON, SITUATIONS } from '@/content/benefits/situations';
 import {
@@ -29,18 +29,25 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   });
 }
 
+const DOORS = [
+  ['/guia', 'Derechos y trámites', 'Internación, historia clínica, recetas y libreta de conducir.'],
+  ['/ayuda#cobertura', 'Qué te corresponde', 'Lo que te tiene que cubrir tu prestador.'],
+  ['/trastornos', 'Trastornos', 'Por dónde empezar, grupos y recursos.'],
+  ['/adicciones', 'Adicciones', 'Por dónde empezar, grupos y recursos.'],
+] as const;
+
 const List = ({ benefits }: { benefits: Benefit[] }) => (
-  <ul>
+  <Entries two>
     {benefits.map((benefit) => (
-      <Row key={benefit.slug} compact>
+      <Entry key={benefit.slug}>
         <TitleLink href={`/beneficios/${benefit.slug}`} level={3} prefetch={false}>
           {benefit.name}
         </TitleLink>
         <p>{benefit.summary}</p>
         <Small muted>{whereOf(benefit)}</Small>
-      </Row>
+      </Entry>
     ))}
-  </ul>
+  </Entries>
 );
 
 export default async function Benefits({ searchParams }: { searchParams: Search }) {
@@ -49,7 +56,7 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
   const chosen = Object.keys(filters).length > 0;
   return (
     <>
-      <Heading title={filters.tema ? AREAS[filters.tema] : 'Beneficios y ayudas por salud mental'}>
+      <Heading title={filters.tema ? AREAS[filters.tema] : 'Beneficios y ayudas por salud mental'} symbol="carta">
         <p>Boletos, subsidios, pensiones, trabajo, cuidados y más: quién los puede pedir, con qué papeles y dónde.</p>
         <p>
           Casi ninguno se da sólo por tener un diagnóstico. Suelen pedir un informe médico, una valoración de discapacidad o un tope de
@@ -60,18 +67,9 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
         aside={
           <>
             <HelpBox />
-            <Box title="También puede servirte">
-              <p>
-                <Inside href="/guia">Derechos y trámites</Inside>: internación, historia clínica, recetas y libreta de conducir.
-              </p>
-              <p>
-                <Inside href="/ayuda#cobertura">Qué te tiene que cubrir tu prestador</Inside>
-              </p>
-              <p>
-                <Inside href="/trastornos">Trastornos</Inside> y <Inside href="/adicciones">adicciones</Inside>: por dónde empezar, grupos y
-                recursos.
-              </p>
-            </Box>
+            <Section title="También puede servirte">
+              <Doors doors={DOORS} />
+            </Section>
             <Box title="Qué es esta lista" tone="wash">
               <p>
                 Resume páginas oficiales que leímos el <Day day={CHECKED_ON} long />. No están todas las intendencias: si la tuya no figura,
@@ -89,9 +87,11 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
         {!chosen && (
           <>
             <Box title="Todo empieza con un informe" className="mb-9">
+              <p>Qué pedirle a tu psiquiatra, qué tiene que decir el informe, cómo es el examen del BPS y qué hacer si te lo niegan.</p>
               <p>
-                <Inside href="/beneficios/con-tu-psiquiatra">Cómo empezar el trámite con tu psiquiatra</Inside>: qué pedirle, qué tiene que
-                decir el informe, cómo es el examen del BPS y qué hacer si te lo niegan.
+                <Inside href="/beneficios/con-tu-psiquiatra" alone strong>
+                  Cómo empezar el trámite con tu psiquiatra
+                </Inside>
               </p>
             </Box>
             <Section id="situacion" title="Según tu situación">
@@ -99,12 +99,12 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
                 {SITUATIONS.map(({ when, see, more }) => (
                   <Row key={when} compact>
                     <h3 className="text-h3">{when}</h3>
-                    <ul>
+                    <ul className="flex flex-wrap gap-2">
                       {see.map((slug) => {
                         const benefit = benefitBySlug(slug)!;
                         return (
                           <li key={slug}>
-                            <Inside href={`/beneficios/${slug}`} alone className="wrap-anywhere">
+                            <Inside href={`/beneficios/${slug}`} alone>
                               {benefit.name}
                             </Inside>
                           </li>
@@ -135,11 +135,11 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
                 areaKeys.map((area) => [area, AREAS[area]]),
               )}
             />
-            {/* The list holds only the departments with something of their own. */}
             <Filter
               long
               title="Dónde"
               none="todo el país"
+              note="Solo aparecen los departamentos con algo propio."
               options={optionsOf(
                 filters,
                 'donde',

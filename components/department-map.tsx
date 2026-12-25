@@ -19,7 +19,7 @@ function Shape({ department }: { department: Coverage }) {
   const { name, people, level, path, at } = department;
   const [x, y] = OUTSIDE[name] ?? at;
   const away = name in OUTSIDE;
-  const words = cx('font-sans', away ? 'fill-ink' : WORDS[level]);
+  const words = cx('', away ? 'fill-ink' : WORDS[level]);
   return (
     <>
       <path
@@ -76,7 +76,7 @@ export const DepartmentMap = ({ departments }: { departments: Coverage[] }) => (
         ),
       )}
     </svg>
-    <figcaption className="mt-4 font-sans text-small">
+    <figcaption className="mt-4 text-small">
       <p className="font-bold">Psiquiatras que sabemos que atienden, cada 100.000 habitantes</p>
       <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
         {['No encontramos a nadie', ...LEVELS].map((label, level) => (

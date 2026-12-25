@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { HelpBox, optionsOf, Report } from '@/components/blocks';
+import { HelpBox, optionsOf, Report, WayList } from '@/components/blocks';
 import { SearchForm } from '@/components/forms';
 import { ServiceList } from '@/components/service';
 import { Box, Bullets, Columns, Filter, Heading, Inside, Section, Small } from '@/components/ui';
@@ -41,21 +41,53 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   });
 }
 
+/** All of them together made a page of forty screens: some of each kind, and the way to the rest. */
+const SHOWN = 4;
+const SomeOf = ({ kind }: { kind: (typeof kindKeys)[number] }) => {
+  const all = findServices({ tipo: kind });
+  // One left over is shown too: a button for it would take the same room.
+  const some = all.length > SHOWN + 1 ? all.slice(0, SHOWN) : all;
+  return (
+    <>
+      <ServiceList services={some} />
+      {some.length < all.length && (
+        <p className="mt-4">
+          <Inside href={addressOf({ tipo: kind })} alone strong>
+            Ver los {all.length}
+          </Inside>
+        </p>
+      )}
+    </>
+  );
+};
+
 export default async function Services({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(await searchParams);
   const found = findServices(filters);
   const unsure = unsureServices(filters);
   const chosen = Object.keys(filters).length > 0;
+  /** Before everything on a phone, until a list has been asked for: then the list goes first. */
+  const start = (
+    <Box title="Por dónde empezar">
+      <p>Tu mutualista o ASSE tiene que darte atención en salud mental.</p>
+      <WayList
+        ways={[
+          ['/ayuda#atenderte', 'Cómo pedirla y en cuánto tiempo'],
+          ['/psiquiatras', 'Lista de psiquiatras, con título comprobado'],
+        ]}
+      />
+    </Box>
+  );
   return (
     <>
-      <Heading title={titleOf(filters)}>
+      <Heading title={titleOf(filters)} symbol="casa">
         <p>
           {isOwnPage(filters) && filters.tipo
             ? KINDS[filters.tipo].about
             : 'Dónde atenderse, rehabilitarse, encontrar un grupo o informarse.'}
         </p>
         <p>Cada ficha dice cómo se entra, cuánto cuesta, dónde queda y qué falta preguntar. Todo sale de páginas enlazadas.</p>
-        <Small className="flex flex-wrap gap-x-6">
+        <Small className="flex flex-wrap gap-3">
           <Inside href="#elegir" alone>
             Qué preguntar antes de elegir
           </Inside>
@@ -65,18 +97,11 @@ export default async function Services({ searchParams }: { searchParams: Search 
         </Small>
       </Heading>
       <Columns
+        first={!chosen && start}
         aside={
           <>
             {!isCrisis(filters.q) && <HelpBox />}
-            <Box title="Por dónde empezar">
-              <p>
-                Tu mutualista o ASSE tiene que darte atención en salud mental.{' '}
-                <Inside href="/ayuda#atenderte">Cómo pedirla y en cuánto tiempo</Inside>.
-              </p>
-              <p>
-                <Inside href="/psiquiatras">Lista de psiquiatras</Inside>, con título comprobado.
-              </p>
-            </Box>
+            {chosen && start}
             <div id="elegir" className="scroll-mt-4">
               <Box title="Qué preguntar antes de elegir">
                 <Bullets
@@ -185,7 +210,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
             {kindKeys.map((kind) => (
               <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-9">
                 <p>{KINDS[kind].about}</p>
-                <ServiceList services={findServices({ tipo: kind })} />
+                <SomeOf kind={kind} />
               </Section>
             ))}
           </>

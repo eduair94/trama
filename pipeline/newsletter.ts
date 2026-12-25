@@ -16,19 +16,19 @@ const DISCLAIMER =
 /** The outer frame every mail shares. */
 function frame(title: string, preview: string, body: string, foot: string) {
   return `<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"><title>${escape(title)}</title></head>
-<body style="margin:0;background:#f1f4f4;color:#1b1e22;font:17px/1.55 Georgia,serif"><div style="display:none">${escape(preview)}</div>
-<div style="max-width:640px;margin:0 auto;padding:20px 12px"><div style="border:3px solid #1b1e22;background:#ffffff">${body}
-<div style="background:#ecb42f;border-top:3px solid #1b1e22;padding:18px 24px"><h2 style="${SANS};font-size:20px;margin:0 0 6px">Si necesitás hablar</h2><p style="margin:0">${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}</p></div></div>
-<div style="${SANS};font-size:14px;color:#4b545b;padding:16px 4px">${foot}</div></div></body></html>`;
+<body style="margin:0;background:#f1f5fb;color:#141a2e;font:17px/1.55 Georgia,serif"><div style="display:none">${escape(preview)}</div>
+<div style="max-width:640px;margin:0 auto;padding:20px 12px"><div style="border:3px solid #141a2e;background:#ffffff">${body}
+<div style="background:#ffc933;border-top:3px solid #141a2e;padding:18px 24px"><h2 style="${SANS};font-size:20px;margin:0 0 6px">Si necesitás hablar</h2><p style="margin:0">${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}</p></div></div>
+<div style="${SANS};font-size:14px;color:#475069;padding:16px 4px">${foot}</div></div></body></html>`;
 }
 
 const unsubscribePage = (token: string) => absolute(`/boletin/baja?t=${token}`);
 
 export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
-  const link = (path: string, text: string) => `<a href="${absolute(path)}" style="color:#23457f">${escape(text)}</a>`;
+  const link = (path: string, text: string) => `<a href="${absolute(path)}" style="color:#1443ad">${escape(text)}</a>`;
   const { sections, deadlines } = issue.content;
   const html = [
-    `<div style="background:#23457f;color:#f5f8f8;padding:22px 24px"><p style="${SANS};font-size:15px;margin:0 0 8px">Trama, ${longDate(issue.day)}. ${EDITIONS[issue.edition]}</p><h1 style="${SANS};font-size:27px;line-height:1.15;margin:0">${escape(issue.subject)}</h1></div><div style="padding:8px 24px 20px">`,
+    `<div style="background:#1443ad;color:#f7faff;padding:22px 24px"><p style="${SANS};font-size:15px;margin:0 0 8px">Trama, ${longDate(issue.day)}. ${EDITIONS[issue.edition]}</p><h1 style="${SANS};font-size:27px;line-height:1.15;margin:0">${escape(issue.subject)}</h1></div><div style="padding:8px 24px 20px">`,
     ...sections.map(
       (section) =>
         `<h2 style="${SANS};font-size:22px;margin:22px 0 4px">${escape(section.title)}</h2>` +
@@ -62,7 +62,7 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
     DISCLAIMER,
     `Darme de baja: ${unsubscribePage(token)}`,
   ].join('\n');
-  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} <a href="${absolute('/contacto')}" style="color:#23457f">Avisar un error</a>.</p><p style="margin:0">Responsable: ${SITE.responsible}. Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#23457f">Darme de baja</a>.</p>`;
+  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} <a href="${absolute('/contacto')}" style="color:#1443ad">Avisar un error</a>.</p><p style="margin:0">Responsable: ${SITE.responsible}. Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#1443ad">Darme de baja</a>.</p>`;
   return {
     subject: issue.subject,
     html: frame(issue.subject, sections[0]?.stories[0]?.summary ?? '', html, foot),
@@ -73,7 +73,7 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
 
 export function renderConfirmation(token: string): Omit<Mail, 'to'> {
   const url = absolute(`/boletin/confirmar?t=${token}`);
-  const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">Confirmá tu suscripción</h1><p>Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#23457f;color:#ffffff;padding:12px 20px;font-weight:bold">Confirmar suscripción</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
+  const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">Confirmá tu suscripción</h1><p>Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">Confirmar suscripción</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
   return {
     subject: 'Confirmá tu suscripción a Trama',
     html: frame('Confirmá tu suscripción', 'Un paso y listo.', body, `Responsable: ${SITE.responsible}.`),

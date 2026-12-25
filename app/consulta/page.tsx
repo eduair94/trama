@@ -1,5 +1,5 @@
-import { HelpBox, PageIndex, Report, StepList, TalkLists } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Heading, Inside, Phone, Section } from '@/components/ui';
+import { HelpBox, PageIndex, Report, StepList, TalkLists, Ways } from '@/components/blocks';
+import { Box, Bullets, Columns, Day, Heading, Phone, Section } from '@/components/ui';
 import { CHECKED_ON } from '@/content/care-sources';
 import { NATIONAL_LINE } from '@/content/help';
 import { AFTER, ASK, BEFORE, DURING, SHEET, TELL } from '@/content/visit';
@@ -19,17 +19,21 @@ const SECTIONS = {
 export default function Visit() {
   return (
     <>
-      <Heading title="Tu consulta con el psiquiatra">
+      <Heading title="Tu consulta con el psiquiatra" symbol="persona">
         <p>
           Qué esperar, qué contarle y qué preguntarle. Cuanto mejor sepa lo que te pasa, mejor puede orientar el diagnóstico y el
           tratamiento.
         </p>
       </Heading>
       <Columns
-        aside={
+        first={
           <>
             <PageIndex sections={SECTIONS} />
             <HelpBox />
+          </>
+        }
+        aside={
+          <>
             <Box title="Qué es esta guía" tone="wash">
               <p>
                 Resume leyes uruguayas y guías de organismos de salud de Estados Unidos y el Reino Unido, leídas el{' '}
@@ -41,23 +45,16 @@ export default function Visit() {
                 </Report>
               </p>
             </Box>
-            <Box title="También puede servirte">
-              <p>
-                <Inside href="/ayuda#atenderte">Cómo pedir la consulta y en cuánto tiempo</Inside>
-              </p>
-              <p>
-                <Inside href="/psiquiatras">Lista de psiquiatras</Inside>
-              </p>
-              <p>
-                <Inside href="/guia#persona">Tus derechos y trámites</Inside>
-              </p>
-              <p>
-                <Inside href="/familias">Guía para familiares</Inside>
-              </p>
-              <p>
-                <Inside href="/apps">Apps para llevar un registro</Inside>
-              </p>
-            </Box>
+            <Ways
+              title="También puede servirte"
+              ways={[
+                ['/ayuda#atenderte', 'Cómo pedir la consulta y en cuánto tiempo'],
+                ['/psiquiatras', 'Lista de psiquiatras'],
+                ['/guia#persona', 'Tus derechos y trámites'],
+                ['/familias', 'Guía para familiares'],
+                ['/apps', 'Apps para llevar un registro'],
+              ]}
+            />
           </>
         }
       >

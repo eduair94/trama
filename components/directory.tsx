@@ -7,7 +7,7 @@ import { plural } from '@/lib/text';
 import { cx } from './cx';
 import { Field } from './forms';
 import { input } from './search-input';
-import { Button, Card, Inside, Notice, Small, TitleLink } from './ui';
+import { Button, Entry, Inside, Notice, Small, TitleLink } from './ui';
 
 /*
  * The search and the cards of the directory. It works without JavaScript: a GET form and a link to more cards. With it,
@@ -42,7 +42,7 @@ async function ask({ filters, page }: Wanted, from: number, signal: AbortSignal)
 }
 
 const Person = ({ person, id }: { person: PersonCard; id: string }) => (
-  <Card as="li" id={id} quiet={!person.works.length} className="stack">
+  <Entry id={id}>
     <TitleLink href={`/psiquiatras/${person.slug}`} level={3} prefetch={false}>
       {person.name}
     </TitleLink>
@@ -54,7 +54,7 @@ const Person = ({ person, id }: { person: PersonCard; id: string }) => (
     )}
     <Small muted>{person.detail}</Small>
     {person.days && <Small>{person.days}</Small>}
-  </Card>
+  </Entry>
 );
 
 const Options = ({ options }: { options: Choice[] }) =>
@@ -140,11 +140,12 @@ export function Directory({ initial }: { initial: Listing }) {
   const more = addressOf(listing.filters, page + 1);
   const idOf = (index: number) => `persona-${index + 1}`;
   return (
-    <div className="grid gap-8 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-10">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-10">
       <section aria-labelledby="buscar" className="min-w-0">
         <form
           action="/psiquiatras"
           role="search"
+          data-in-place
           aria-labelledby="buscar"
           className="space-y-4 md:sticky md:top-[calc(var(--spacing-header)+1.5rem)]"
           onSubmit={(event: FormEvent) => {
@@ -152,7 +153,7 @@ export function Directory({ initial }: { initial: Listing }) {
             choose({});
           }}
         >
-          <h2 id="buscar" className="text-h2">
+          <h2 id="buscar" className="text-h2 max-md:hidden">
             Buscar
           </h2>
           <Field label="Nombre o apellido">
@@ -192,34 +193,36 @@ export function Directory({ initial }: { initial: Listing }) {
               </select>
             )}
           </Field>
-          <Field label="A quién atiende">
-            {(ids) => (
-              <select
-                {...ids}
-                name="edad"
-                value={filters.edad ?? ''}
-                className={input}
-                onChange={(event) => choose({ edad: (event.target.value || undefined) as Filters['edad'] })}
-              >
-                <option value="">Cualquier edad</option>
-                <Options options={choices.edad} />
-              </select>
-            )}
-          </Field>
-          <Field label="Departamento">
-            {(ids) => (
-              <select
-                {...ids}
-                name="depto"
-                value={filters.depto ?? ''}
-                className={input}
-                onChange={(event) => choose({ depto: event.target.value || undefined })}
-              >
-                <option value="">Todo el país</option>
-                <Options options={choices.depto} />
-              </select>
-            )}
-          </Field>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-1">
+            <Field label="A quién atiende">
+              {(ids) => (
+                <select
+                  {...ids}
+                  name="edad"
+                  value={filters.edad ?? ''}
+                  className={input}
+                  onChange={(event) => choose({ edad: (event.target.value || undefined) as Filters['edad'] })}
+                >
+                  <option value="">Cualquier edad</option>
+                  <Options options={choices.edad} />
+                </select>
+              )}
+            </Field>
+            <Field label="Departamento">
+              {(ids) => (
+                <select
+                  {...ids}
+                  name="depto"
+                  value={filters.depto ?? ''}
+                  className={input}
+                  onChange={(event) => choose({ depto: event.target.value || undefined })}
+                >
+                  <option value="">Todo el país</option>
+                  <Options options={choices.depto} />
+                </select>
+              )}
+            </Field>
+          </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Button strong>Buscar</Button>
             {isFiltered && (
@@ -244,7 +247,7 @@ export function Directory({ initial }: { initial: Listing }) {
             ? plural(total, 'psiquiatra', 'psiquiatras') + (listing.filters.depto ? ` en ${listing.filters.depto}` : '')
             : 'Nadie con esos filtros'}
         </h2>
-        <p role="status" className="mt-3 mb-4 font-sans text-small text-muted">
+        <p role="status" className="mt-3 mb-4 text-small text-muted">
           {state === 'asking' ? 'Buscando.' : total > 0 ? `Mostramos ${people.length} de ${total}.` : 'Probá con menos filtros.'}
         </p>
         {state === 'failed' && (
@@ -261,7 +264,7 @@ export function Directory({ initial }: { initial: Listing }) {
           // A search still waiting for the next letter would take the reader back from the person they just chose.
           onClickCapture={() => clearTimeout(typing.current)}
           className={cx(
-            'grid grid-cols-1 gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
+            'grid grid-cols-1 gap-3 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
             state === 'asking' && 'opacity-60 delay-150',
           )}
         >
@@ -273,7 +276,8 @@ export function Directory({ initial }: { initial: Listing }) {
           <p className="mt-6">
             <a
               href={`${more}#${idOf(people.length)}`}
-              className="inline-flex min-h-12 items-center border-2 border-line px-5 py-2 font-sans font-bold hover:bg-wash"
+              className="action"
+              data-in-place
               onClick={(event: MouseEvent) => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();

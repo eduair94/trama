@@ -1,6 +1,7 @@
+import { WayList } from '@/components/blocks';
 import { CatalogBox, GapLinks, ThemeCounts, WorkList } from '@/components/research';
 import { SearchForm } from '@/components/forms';
-import { Box, Bullets, Columns, Heading, Inside, Section } from '@/components/ui';
+import { Box, Columns, Heading, Inside, Section } from '@/components/ui';
 import { CONCLUSIONS } from '@/content/conclusions';
 import { GAPS } from '@/content/research-gaps';
 import { staticMetadata } from '@/lib/metadata';
@@ -14,7 +15,7 @@ const theses = WORKS.filter((work) => ['doctorado', 'maestria', 'tesis'].include
 export default function Research() {
   return (
     <>
-      <Heading title="Qué se investigó sobre salud mental en Uruguay" tone="black">
+      <Heading title="Qué se investigó sobre salud mental en Uruguay" symbol="libro" tone="black">
         <p>
           {thousands(WORKS.length)} trabajos desde 2000, entre ellos {theses} tesis. {thousands(recent(WORKS).length)} son de {RECENT_FROM}{' '}
           en adelante. Los juntamos para ver qué se sabe y, sobre todo, qué falta.
@@ -41,11 +42,11 @@ export default function Research() {
             respuesta local. Estas son las que tienen una decisión más cerca:
           </p>
           <GapLinks gaps={GAPS.slice(0, 5)} />
-          <p className="flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-3">
             <Inside href="/investigacion/que-falta" alone strong>
               Ver el análisis completo
             </Inside>
-            <Inside href="/investigacion/cruces" alone strong>
+            <Inside href="/investigacion/cruces" alone>
               Dónde se investiga y dónde hace falta
             </Inside>
           </p>
@@ -55,25 +56,19 @@ export default function Research() {
             Pusimos juntos estudios y cifras oficiales que estaban por separado. Salieron {CONCLUSIONS.length} conclusiones que no
             encontramos publicadas, cada una con sus límites y una tesis posible. Por ejemplo:
           </p>
-          <Bullets
-            items={CONCLUSIONS.slice(0, 3).map(({ id, title }) => (
-              <Inside key={id} href={`/investigacion/conclusiones#${id}`}>
-                {title}
-              </Inside>
-            ))}
-          />
-          <p className="flex flex-wrap gap-x-6">
+          <WayList ways={CONCLUSIONS.slice(0, 3).map(({ id, title }) => [`/investigacion/conclusiones#${id}`, title])} />
+          <p className="flex flex-wrap gap-3">
             <Inside href="/investigacion/conclusiones" alone strong>
               Ver las conclusiones
             </Inside>
-            <Inside href="/investigacion/conclusiones#temas-de-tesis" alone strong>
+            <Inside href="/investigacion/conclusiones#temas-de-tesis" alone>
               Temas de tesis
             </Inside>
           </p>
         </Section>
         <Section title="Buscar un trabajo">
           <SearchForm action="/investigacion/trabajos" label="Buscar por título, autor o revista" />
-          <Inside href="/investigacion/trabajos" alone strong>
+          <Inside href="/investigacion/trabajos" alone>
             Ver todos, con filtros por edad, método y departamento
           </Inside>
         </Section>

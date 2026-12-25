@@ -65,12 +65,12 @@ const Places = ({ places }: { places: Place[] }) => (
   <ul className="space-y-2">
     {places.map((place) => (
       <li key={place.name + place.department + place.note}>
-        <strong className="font-sans">{place.name}</strong>
+        <strong>{place.name}</strong>
         {place.name !== place.department && `, ${place.department}`}
         {place.note && <span className="block font-bold">{place.note}</span>}
         {place.address && <span className="block">{place.address}</span>}
         {place.hours && (
-          <ul className="font-sans text-small">
+          <ul className="text-small">
             {place.hours.map((hours) => (
               <li key={hours}>{hours}</li>
             ))}
@@ -192,7 +192,7 @@ export default async function PsychiatristPage({ params }: Props) {
       <Heading title={person.name}>
         <p>{summaryOf(person)}</p>
         <Small>
-          <Inside href="/psiquiatras" alone>
+          <Inside href="/psiquiatras" back>
             Todos los psiquiatras
           </Inside>
         </Small>

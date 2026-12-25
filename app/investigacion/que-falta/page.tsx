@@ -60,7 +60,7 @@ const Entry = ({ gap }: { gap: Gap }) => (
     </div>
     <h4 className="font-bold">Los trabajos más cercanos</h4>
     <WorkList works={WORKS.filter((work) => gap.works.includes(work.id))} level={5} bare />
-    <Small className="flex flex-wrap gap-x-5">
+    <Small className="flex flex-wrap gap-3">
       {gap.themes.map((theme) => (
         <Inside key={theme} href={themeAddress(theme)} alone>
           Todo sobre {THEMES[theme].label.toLowerCase()}
@@ -132,11 +132,11 @@ export default function Missing() {
               'Muchos resultados quedan en jornadas y monografías que no llegan a un catálogo abierto. Publicarlos también llena un hueco.',
             ]}
           />
-          <p className="flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-3">
             <Inside href="/investigacion/cruces" alone strong>
               Ver las cifras por edad, departamento y tema
             </Inside>{' '}
-            <Inside href="/investigacion/conclusiones" alone strong>
+            <Inside href="/investigacion/conclusiones" alone>
               Lo que aparece al cruzar los datos
             </Inside>
           </p>

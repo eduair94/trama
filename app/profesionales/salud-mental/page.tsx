@@ -1,6 +1,6 @@
 import { HelpBox, Report } from '@/components/blocks';
 import { Table } from '@/components/table';
-import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, JsonLd, Outside, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, JsonLd, Mail, Outside, Section, Small, Sources } from '@/components/ui';
 import {
   BURNOUT,
   BURNOUT_IS,
@@ -54,10 +54,7 @@ export default function HealthWorkers() {
               <p>{SUPPORT.text}</p>
               {SUPPORT.mails.map(({ who, address }) => (
                 <p key={address}>
-                  {who}:{' '}
-                  <a href={`mailto:${address}`} className="wrap-anywhere link">
-                    {address}
-                  </a>
+                  {who}: <Mail address={address} />
                 </p>
               ))}
               <Sources sources={SUPPORT.sources} />

@@ -29,11 +29,11 @@ describe('pages', () => {
 
   /** What `components/` already has. A page that writes it again is how pages start to look different. */
   const SHARED = {
-    Inside: /className="(link|link-plain)"|items-center[^"]* link"/,
-    Small: /className="[^"]*font-sans text-small text-muted/,
+    Inside: /className="(link|way)"|<(a|Link)\b[^>]*className="[^"]*\b(link|action|way)\b|items-center[^"]* link"/,
+    Small: /className="[^"]*text-small text-muted/,
     Bullets: /list-\[square\]/,
     Row: /<li[^>]*border-t border-hair/,
-    Box: /<(section|div)[^>]*border-3 border-line/,
+    Box: /<(section|div)[^>]*rounded-card/,
     pageMetadata: /openGraph:|alternates:/,
   };
   test.each(files)('%s uses the shared pieces', (file) => {

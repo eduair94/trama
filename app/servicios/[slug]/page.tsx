@@ -111,7 +111,7 @@ export default async function ServicePage({ params }: Props) {
             <ul>
               {service.places.map((place) => (
                 <Row key={[place.name, place.address, place.city, place.department].join()} compact>
-                  {place.name && <strong className="block font-sans">{place.name}</strong>}
+                  {place.name && <strong className="block">{place.name}</strong>}
                   <p>{[place.address, place.city !== place.department && place.city, place.department].filter(Boolean).join(', ')}</p>
                   {place.hours && <Small>{place.hours}</Small>}
                   {place.phones && <Phones phones={place.phones} />}

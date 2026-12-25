@@ -25,7 +25,7 @@ export function Bars({
   );
   const max = Math.max(...bars.map((bar) => bar.value));
   return (
-    <ul className={cx('font-sans text-small', wide ? 'space-y-3 sm:space-y-1.5' : 'space-y-1.5', className)}>
+    <ul className={cx('text-small', wide ? 'space-y-3 sm:space-y-1.5' : 'space-y-1.5', className)}>
       {bars.map((bar) => (
         <li
           key={bar.label}

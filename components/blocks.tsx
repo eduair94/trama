@@ -2,7 +2,24 @@ import type { ReactNode } from 'react';
 import type { TalkList } from '@/content/care-sources';
 import { NATIONAL_LINE, type Step } from '@/content/help';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
-import { Box, Bullets, Choices, Dialable, Inside, Mail, Outside, Phone, Row, Section, Small, Sources } from './ui';
+import {
+  Box,
+  Bullets,
+  Choices,
+  Details,
+  Dialable,
+  Entries,
+  Entry,
+  Inside,
+  Mail,
+  Outside,
+  Phone,
+  Row,
+  Section,
+  Small,
+  Sources,
+  TitleLink,
+} from './ui';
 
 /* Blocks with their own words that more than one page shows. */
 
@@ -16,12 +33,10 @@ export const LineTerms = ({ children }: { children?: ReactNode }) => (
 
 export const HelpBox = ({ className }: { className?: string }) => (
   <Box tone="yellow" title="Si este tema te toca de cerca" className={className}>
-    <Phone number={NATIONAL_LINE.number} className="text-h2" />
+    <Phone strong number={NATIONAL_LINE.number} className="text-h2" />
     <Small>
       <LineTerms>
-        <Inside plain href="/ayuda">
-          Más formas de pedir ayuda
-        </Inside>
+        <Inside href="/ayuda">Más formas de pedir ayuda</Inside>
       </LineTerms>
     </Small>
   </Box>
@@ -76,7 +91,7 @@ export const StepText = ({ step }: { step: Step }) => (
     </Small>
     {step.more && (
       <p>
-        <Inside href={step.more.href} alone strong>
+        <Inside href={step.more.href} alone>
           {step.more.label}
         </Inside>
       </p>
@@ -88,10 +103,10 @@ export const StepText = ({ step }: { step: Step }) => (
 export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] }) => (
   <ol className="space-y-5">
     {items.map(({ key, body }, index) => (
-      <li key={key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3.5">
+      <li key={key} className="grid grid-cols-[min(2.5rem,48px)_minmax(0,1fr)] gap-3.5">
         <span
           aria-hidden="true"
-          className="flex size-[2.5rem] items-center justify-center border-3 border-line font-sans text-h3 font-bold"
+          className="flex size-[min(2.5rem,48px)] items-center justify-center rounded-full bg-blue font-display text-h3 font-bold text-cream"
         >
           {index + 1}
         </span>
@@ -139,13 +154,19 @@ export const Part = ({
     </Section>
   ) : null;
 
+/** Where to go when it cannot wait. */
+export const InDanger = () => (
+  <>
+    <p>Si hay peligro en este momento, llamá al</p>
+    <Phone strong number="911" className="text-h3" />
+    <p>o a la emergencia de tu prestador, o andá a la puerta de emergencia más cercana.</p>
+  </>
+);
+
 /** A page that somebody in danger may open says first where to go. */
 export const Emergency = ({ className, children }: { className?: string; children?: ReactNode }) => (
   <Box title="Si es urgente" className={className}>
-    <p>
-      Si hay peligro ahora, llamá al <Phone inline number="911" /> o a la emergencia de tu prestador, o andá a la puerta de emergencia más
-      cercana.
-    </p>
+    <InDanger />
     {children}
   </Box>
 );
@@ -173,22 +194,45 @@ export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
   </ul>
 );
 
-/** The parts of a long page, by `id`. */
-export const PageIndex = ({ sections }: { sections: Record<string, string> }) => (
-  <nav aria-label="En esta página">
-    <Box title="En esta página">
-      <ul>
-        {Object.entries(sections).map(([id, label]) => (
-          <li key={id}>
-            <Inside href={`#${id}`} alone>
-              {label}
-            </Inside>
-          </li>
-        ))}
-      </ul>
+type WaysTo = readonly (readonly [href: string, name: string])[];
+/** Links one under the other, each one a full row. */
+export const WayList = ({ ways }: { ways: WaysTo }) => (
+  <ul className="-ml-3">
+    {ways.map(([href, name]) => (
+      <li key={href}>
+        <Inside href={href} way>
+          {name}
+        </Inside>
+      </li>
+    ))}
+  </ul>
+);
+/** A short menu of links, for the side column. */
+export const Ways = ({ title, ways }: { title: string; ways: WaysTo }) => (
+  <nav aria-label={title}>
+    <Box title={title}>
+      <WayList ways={ways} />
     </Box>
   </nav>
 );
+
+/** The parts of a long page, by `id`. On a phone it goes before the page, so there it is one line that opens. */
+export const PageIndex = ({ sections }: { sections: Record<string, string> }) => {
+  const title = 'En esta página';
+  const ways = Object.entries(sections).map(([id, label]) => [`#${id}`, label] as const);
+  return (
+    <>
+      <Details summary={title} className="md:hidden">
+        <nav aria-label={title}>
+          <WayList ways={ways} />
+        </nav>
+      </Details>
+      <div className="max-md:hidden">
+        <Ways title={title} ways={ways} />
+      </div>
+    </>
+  );
+};
 
 /** The options of a `Filter`, the one that chooses nothing first. Choosing one keeps the other filters. */
 export const optionsOf = <Filters extends object, Name extends keyof Filters & string>(
@@ -202,6 +246,30 @@ export const optionsOf = <Filters extends object, Name extends keyof Filters & s
     label,
     current: (filters[name] ?? '') === value,
   }));
+
+/** Other pages of the site and what each one is for. */
+export const Doors = ({
+  doors,
+  level = 3,
+  two,
+  className,
+}: {
+  doors: readonly (readonly [href: string, name: string, detail: string])[];
+  level?: 2 | 3;
+  two?: boolean;
+  className?: string;
+}) => (
+  <Entries two={two} className={className}>
+    {doors.map(([href, name, detail]) => (
+      <Entry key={href}>
+        <TitleLink href={href} level={level}>
+          {name}
+        </TitleLink>
+        <p>{detail}</p>
+      </Entry>
+    ))}
+  </Entries>
+);
 
 /** Opens the contact form with the page it is about already written. */
 export const Report = ({ about, alone, children }: { about: string; alone?: boolean; children: ReactNode }) => (

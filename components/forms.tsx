@@ -30,7 +30,7 @@ export const Field = ({
       )}
       {children({ id, 'aria-describedby': notes || undefined, 'aria-invalid': error ? true : undefined })}
       {error && (
-        <p id={`${id}-error`} className="mt-1 font-sans font-bold">
+        <p id={`${id}-error`} className="mt-1 font-bold">
           Error: {error}
         </p>
       )}
@@ -63,7 +63,7 @@ export const Radios = ({
             name={name}
             value={value}
             defaultChecked={value === checked}
-            className={cx('size-5', onBlue ? 'accent-yellow' : 'accent-blue')}
+            className={cx('size-5', onBlue ? 'accent-yellow scheme-light' : 'accent-blue')}
           />
           {label}
         </label>

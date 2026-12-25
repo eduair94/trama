@@ -55,7 +55,7 @@ function Review({ story }: { story: Story }) {
         </>
       }
     >
-      <div className="grid gap-8 py-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 py-4 md:grid-cols-2">
         <form action="/api/revision" method="post" className="space-y-4">
           <input type="hidden" name="id" value={story.id} />
           {text('Título', 'titulo', story.title, 2)}

@@ -1,4 +1,4 @@
-import { HelpBox, PageIndex, Report, StepList, TalkLists } from '@/components/blocks';
+import { HelpBox, PageIndex, Report, StepList, TalkLists, Ways } from '@/components/blocks';
 import { Box, Columns, Day, Heading, Inside, Phone, Section } from '@/components/ui';
 import { CHECKED_ON } from '@/content/care-sources';
 import { ASK, CRISIS, START, TALKING, TELL, WITH_PSYCHIATRIST, YOURSELF } from '@/content/families';
@@ -19,17 +19,21 @@ const SECTIONS = {
 export default function Families() {
   return (
     <>
-      <Heading title="Guía para familiares">
+      <Heading title="Guía para familiares" symbol="persona">
         <p>
           Cómo acompañar a alguien con un trastorno mental, y qué hacer cuando te toca hablar con su psiquiatra. También sirve si es tu
           pareja, tu amiga o alguien a quien cuidás.
         </p>
       </Heading>
       <Columns
-        aside={
+        first={
           <>
             <PageIndex sections={SECTIONS} />
             <HelpBox />
+          </>
+        }
+        aside={
+          <>
             <Box title="Qué es esta guía" tone="wash">
               <p>
                 Resume leyes uruguayas y guías de organismos de salud de Estados Unidos y el Reino Unido, leídas el{' '}
@@ -42,23 +46,16 @@ export default function Families() {
                 </Report>
               </p>
             </Box>
-            <Box title="También puede servirte">
-              <p>
-                <Inside href="/consulta">Guía para quien va a la consulta</Inside>
-              </p>
-              <p>
-                <Inside href="/guia#familia">Internación, grupos gratis y ayuda del BPS</Inside>
-              </p>
-              <p>
-                <Inside href="/guia#persona">Licencias, pensiones e historia clínica</Inside>
-              </p>
-              <p>
-                <Inside href="/servicios?tipo=apoyo">Grupos y asociaciones de familias</Inside>
-              </p>
-              <p>
-                <Inside href="/apps">Apps de salud mental</Inside>
-              </p>
-            </Box>
+            <Ways
+              title="También puede servirte"
+              ways={[
+                ['/consulta', 'Guía para quien va a la consulta'],
+                ['/guia#familia', 'Internación, grupos gratis y ayuda del BPS'],
+                ['/guia#persona', 'Licencias, pensiones e historia clínica'],
+                ['/servicios?tipo=apoyo', 'Grupos y asociaciones de familias'],
+                ['/apps', 'Apps de salud mental'],
+              ]}
+            />
           </>
         }
       >

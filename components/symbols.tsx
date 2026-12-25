@@ -25,17 +25,19 @@ export const Drawing = ({ name, className }: { name: SymbolName; className?: str
 
 /** The colours of the wall, for drawings that cannot read the tokens of `globals.css`: they are the same in light and dark. */
 export const PALETTE = {
-  blue: '#23457f',
-  red: '#a5341d',
-  yellow: '#ecb42f',
-  black: '#1b1e22',
-  stone: '#cfd7d8',
-  cream: '#f5f8f8',
+  blue: '#1443ad',
+  red: '#a92c17',
+  yellow: '#ffc933',
+  black: '#141a2e',
+  stone: '#cdd7e8',
+  cream: '#f7faff',
 } as const;
 const { blue: BLUE, red: RED, yellow: YELLOW, black: NIGHT, stone: STONE, cream: CREAM } = PALETTE;
 
 /** A symbol in its frame, beside the title of a story or a commitment. */
-export const SymbolTile = ({ name }: { name: SymbolName }) => <Drawing name={name} className="size-11 shrink-0 border-2 border-line p-1" />;
+export const SymbolTile = ({ name }: { name: SymbolName }) => (
+  <Drawing name={name} className="size-11 shrink-0 rounded-control bg-tint p-1.5 text-link" />
+);
 
 /** x, y, width, height, plane, symbol, stroke */
 const WALL: [number, number, number, number, string, SymbolName | null, string][] = [

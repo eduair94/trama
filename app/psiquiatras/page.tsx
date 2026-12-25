@@ -49,7 +49,7 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
           Están las {PSYCHIATRISTS.length} personas con título de psiquiatría en el registro del Ministerio de Salud Pública. De {WORKING}{' '}
           sabemos dónde atienden, porque lo publica su institución o su propia página.
         </p>
-        <Small className="flex flex-wrap gap-x-6">
+        <Small className="flex flex-wrap gap-3">
           <Inside href="/psiquiatras/mapa" alone>
             Mapa: cuántos hay en cada departamento
           </Inside>
@@ -66,7 +66,7 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
         <div className="mt-12 grid grid-cols-1 items-start gap-8 md:grid-cols-2">
           <div id="costos" className="scroll-mt-4">
             <Box title="Cuánto cuesta">
-              <h3 className="font-sans font-bold">Mutualistas</h3>
+              <h3 className="font-bold">Mutualistas</h3>
               <Table
                 caption="Lo máximo que pueden cobrar por una consulta con especialista en el consultorio, sin IVA ni timbres"
                 sortable="topes"
@@ -78,11 +78,11 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
                 a la psiquiatría: usamos «otras especialidades». También tiene filas de «consulta salud mental», de hasta unos $ 532, que
                 entendemos que son para psicoterapia. Preguntá cuál te corresponde. Con FONASA o un convenio podés pagar menos.
               </Small>
-              <h3 className="font-sans font-bold">ASSE</h3>
+              <h3 className="font-bold">ASSE</h3>
               <p>
                 No se pagan órdenes ni tickets. <Outside href="https://www.gub.uy/tramites/afiliacion-asse">ASSE, afiliación</Outside>
               </p>
-              <h3 className="font-sans font-bold">Particulares y seguros</h3>
+              <h3 className="font-bold">Particulares y seguros</h3>
               <p>Ninguna de las páginas que leímos publica el precio de la consulta. Preguntalo antes de agendar.</p>
             </Box>
           </div>

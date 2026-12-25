@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { EditionChoices, HelpBox } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
-import { Body, Day, Heading, Inside, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
+import { Body, Day, Entries, Entry, Heading, Inside, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
 import { longDate } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
 import { EDITIONS, isEdition, issueOf, issuePath } from '@/lib/newsletter';
@@ -42,16 +42,16 @@ export default async function IssuePage(props: Props) {
         <EditionChoices day={issue.day} current={issue.edition} />
         {sections.map((section) => (
           <Section key={section.title} title={section.title} className="max-w-text">
-            <ul>
+            <Entries>
               {section.stories.map((story) => (
-                <Row key={story.slug}>
+                <Entry key={story.slug}>
                   <TitleLink href={`/noticias/${story.slug}`} level={3}>
                     {story.title}
                   </TitleLink>
                   <p>{story.summary}</p>
-                </Row>
+                </Entry>
               ))}
-            </ul>
+            </Entries>
           </Section>
         ))}
         {deadlines.length > 0 && (
@@ -59,7 +59,7 @@ export default async function IssuePage(props: Props) {
             <ul>
               {deadlines.map((entry) => (
                 <Row key={entry.title}>
-                  <Day day={entry.date} className="font-sans font-bold" />
+                  <Day day={entry.date} className="font-bold" />
                   {entry.estimated && ' (fecha estimada)'}: <Inside href={`/seguimiento/${entry.process}`}>{entry.title}</Inside>
                   <br />
                   <StatusMark status={entry.status} />

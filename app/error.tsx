@@ -7,11 +7,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
       <h1 className="text-h1">Algo falló de nuestro lado</h1>
       <p>No es un problema de tu conexión. Probá de nuevo en un momento.</p>
       <p>
-        <button
-          type="button"
-          onClick={reset}
-          className="min-h-11 cursor-pointer border-2 border-line bg-blue px-4 py-2 font-sans font-bold text-cream hover:underline"
-        >
+        <button type="button" onClick={reset} className="action action-strong cursor-pointer">
           Probar de nuevo
         </button>
       </p>

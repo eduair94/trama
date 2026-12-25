@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { HelpBox, ReadingLevel, Report, Unknowns } from '@/components/blocks';
-import { Claims, kindOf, NotAdvice, StorySources } from '@/components/story';
-import { Box, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Section, Small } from '@/components/ui';
+import { HelpBox, ReadingLevel, Report, Unknowns, Ways } from '@/components/blocks';
+import { Claims, kindOf, NotAdvice, StoryList, StorySources } from '@/components/story';
+import { Body, Box, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Section, Small } from '@/components/ui';
 import { PROCESSES } from '@/content/processes';
 import { isDelicate } from '@/lib/cards';
 import { dayOf } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
-import { movedTo, storyBySlug, storyClaims, storySources } from '@/lib/stories';
+import { TOPICS } from '@/lib/site';
+import { findStories, movedTo, storyBySlug, storyClaims, storySources } from '@/lib/stories';
 import { articleData, trailData } from '@/lib/structured';
 import { clip } from '@/lib/text';
 
@@ -39,6 +40,8 @@ export default async function StoryPage({ params, searchParams }: Props) {
   const sources = storySources(story.id);
   const claims = storyClaims(story.id);
   const process = PROCESSES.find((candidate) => candidate.slug === story.process);
+  const { label } = TOPICS[story.topic];
+  const others = findStories({ topics: [story.topic], size: 4 }).stories.filter((other) => other.id !== story.id);
   return (
     <>
       <JsonLd
@@ -65,12 +68,15 @@ export default async function StoryPage({ params, searchParams }: Props) {
         </Small>
       </Heading>
       <Columns
+        first={isDelicate(story.sensitive) && <HelpBox />}
         aside={
           <>
             {story.treatment && (
               <NotAdvice>
                 <p>
-                  <Inside href="/tratamientos">Otras decisiones sobre tratamientos</Inside>
+                  <Inside href="/tratamientos" alone>
+                    Otras decisiones sobre tratamientos
+                  </Inside>
                 </p>
               </NotAdvice>
             )}
@@ -83,14 +89,7 @@ export default async function StoryPage({ params, searchParams }: Props) {
             <Section title="Fuentes">
               <StorySources sources={sources} />
             </Section>
-            {process && (
-              <Box title="Es parte de un proceso que seguimos">
-                <p>
-                  <Inside href={`/seguimiento/${process.slug}`}>{process.title}</Inside>
-                </p>
-              </Box>
-            )}
-            {isDelicate(story.sensitive) && <HelpBox />}
+            {process && <Ways title="Es parte de un proceso que seguimos" ways={[[`/seguimiento/${process.slug}`, process.title]]} />}
           </>
         }
       >
@@ -117,6 +116,18 @@ export default async function StoryPage({ params, searchParams }: Props) {
           <Report about={path}>¿Ves un error? Avisanos</Report>
         </Footnote>
       </Columns>
+      {others.length > 0 && (
+        <Body className="pt-0 md:pt-0">
+          <Section title={`Más sobre ${label.toLowerCase()}`}>
+            <StoryList stories={others.slice(0, 3)} level={3} className="lg:grid-cols-3" />
+            <p className="mt-5">
+              <Inside href={`/noticias?tema=${story.topic}`} alone>
+                Todas las noticias de este tema
+              </Inside>
+            </p>
+          </Section>
+        </Body>
+      )}
     </>
   );
 }

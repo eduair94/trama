@@ -18,7 +18,7 @@ export default function Law() {
   return (
     <>
       <JsonLd data={trailData('/guia', 'Derechos y trámites', '/ley-de-salud-mental', TITLE)} />
-      <Heading title={TITLE}>
+      <Heading title={TITLE} symbol="ley">
         <p>
           Es la ley que protege los derechos de quienes usan servicios de salud mental en Uruguay. Qué dice, en palabras simples y con el
           enlace a cada artículo.
@@ -28,9 +28,9 @@ export default function Law() {
         </Small>
       </Heading>
       <Columns
+        first={<PageIndex sections={SECTIONS} />}
         aside={
           <>
-            <PageIndex sections={SECTIONS} />
             <HelpBox />
             <Box title="Para usarla" tone="wash">
               <p>

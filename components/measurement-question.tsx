@@ -17,7 +17,7 @@ export const MeasurementForm = () => (
 /** Part of the page, not on top of it, and never on a page that is not measured: nobody has to answer to get help. */
 export const MeasurementQuestion = ({ tools }: { tools: Tools }) => (
   <OnMeasuredPages>
-    <aside aria-label="Medición" data-chrome className="border-b border-hair py-3 font-sans text-small">
+    <aside aria-label="Medición" data-chrome className="border-b border-hair py-3 text-small">
       <Page className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2.5">
         <p className="max-w-text">
           ¿Nos ayudás a mejorar Trama? Si aceptás, le contamos a {companies(tools)} qué noticias y secciones leés. Nunca lo que buscás, ni

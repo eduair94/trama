@@ -1,4 +1,4 @@
-import { Body, Day, Heading, Inside, Row, Small, TitleLink } from '@/components/ui';
+import { Body, Day, Entries, Entry, Heading, Inside, Small, TitleLink } from '@/components/ui';
 import { CORRECTIONS } from '@/content/corrections';
 import { staticMetadata } from '@/lib/metadata';
 
@@ -12,17 +12,17 @@ export default function Corrections() {
       </Heading>
       <Body>
         {CORRECTIONS.length ? (
-          <ul className="max-w-text">
+          <Entries className="max-w-text">
             {CORRECTIONS.map((correction) => (
-              <Row key={`${correction.day}-${correction.page}`}>
+              <Entry key={`${correction.day}-${correction.page}`}>
                 <TitleLink href={correction.page}>{correction.title}</TitleLink>
                 <p>{correction.detail}</p>
                 <Small muted>
                   <Day day={correction.day} long />
                 </Small>
-              </Row>
+              </Entry>
             ))}
-          </ul>
+          </Entries>
         ) : (
           <p>Todavía no hubo correcciones.</p>
         )}
