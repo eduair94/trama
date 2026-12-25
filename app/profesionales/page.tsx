@@ -13,6 +13,7 @@ const DOORS = [
   ['/profesionales/salud-mental', 'La salud mental de quienes trabajan en salud', 'Cómo está, según los estudios.'],
   ['/investigacion/que-falta', 'Qué falta investigar', 'Preguntas abiertas, qué estudio las respondería y quién tiene los datos.'],
   ['/apps', 'Apps', 'Para proponer a pacientes, con sus estudios.'],
+  ['/recursos', 'Webs y recursos', 'Páginas oficiales, observatorios, estudios y redes.'],
 ] as const;
 
 export const metadata = staticMetadata('/profesionales');

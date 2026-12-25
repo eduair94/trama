@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 /** Every page with filters, and one of its questions. */
 const PAGES = {
   '/apps': 'Para qué',
+  '/recursos': 'Para qué',
   '/beneficios': 'Qué necesitás',
   '/servicios': 'Para quién',
   '/noticias': 'Tema',

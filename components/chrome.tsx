@@ -103,6 +103,7 @@ const footer = () => ({
     { href: '/servicios', label: 'Servicios' },
     { href: '/psiquiatras', label: 'Psiquiatras' },
     { href: '/apps', label: 'Apps' },
+    { href: '/recursos', label: 'Webs y recursos' },
   ],
   'Beneficios y derechos': [
     { href: '/beneficios', label: 'Beneficios' },

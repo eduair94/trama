@@ -150,6 +150,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'libro',
   },
+  '/recursos': {
+    title: 'Webs y recursos de salud mental: oficiales y confiables',
+    description:
+      'Directorio de webs de salud mental: páginas oficiales de Uruguay, observatorios, medios y fuentes confiables en español y en inglés. Quién hace cada una.',
+    headline: 'Webs de salud mental: las oficiales de Uruguay y otras confiables',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/psiquiatras/mapa': {
     title: 'Mapa de psiquiatras en Uruguay por departamento',
     description:
