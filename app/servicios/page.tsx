@@ -74,6 +74,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
         ways={[
           ['/ayuda#atenderte', 'Cómo pedirla y en cuánto tiempo'],
           ['/psiquiatras', 'Lista de psiquiatras, con título comprobado'],
+          ['/recursos', 'Webs oficiales y otras para informarse'],
         ]}
       />
     </Box>

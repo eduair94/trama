@@ -60,6 +60,8 @@ const PAGES = [
   '/apps',
   '/apps?para=crisis',
   '/apps?para=sueno&idioma=es',
+  '/recursos',
+  '/recursos?para=datos&cuales=ingles',
   '/datos',
   '/investigacion',
   '/investigacion/que-falta',
