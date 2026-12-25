@@ -489,6 +489,7 @@ export const PUBLICO: Service[] = [
   {
     slug: 'equipos-salud-mental-asse',
     name: 'Equipos de Salud Mental de ASSE',
+    searchTitle: 'Salud mental en ASSE: teléfonos por departamento',
     kind: 'publico',
     runBy: 'publico',
     people: [],
