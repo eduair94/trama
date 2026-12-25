@@ -7,6 +7,7 @@ import {
   FILTER_PAGES,
   filtersFrom,
   findServices,
+  isCrisis,
   isOwnPage,
   kindKeys,
   ONLINE,
@@ -132,8 +133,32 @@ describe('search', () => {
     expect(find('Anorexia')).toEqual(['ta']);
     expect(find('psicólogo gratis')).toEqual(['ps']);
     expect(find('constructor')).toEqual([]);
-    for (const q of ['alcoholismo', 'esquizofrenia', 'anorexia', 'bulimia', 'psicologo gratis', 'ludopatia', 'adicciones', 'talleres'])
+    for (const q of [
+      ...['alcoholismo', 'adicciones', 'cocaina', 'marihuana', 'pasta base', 'crack', 'ludopatia', 'apuestas', 'tabaquismo'],
+      ...['esquizofrenia', 'bipolar', 'anorexia', 'bulimia', 'pánico', 'insomnio', 'angustia', 'estrés', 'autolesión', 'conducta suicida'],
+      ...[
+        'psicólogo gratis',
+        'psiquiatra',
+        'talleres',
+        'online',
+        'terapia online',
+        'rehabilitación',
+        'internación',
+        'autismo',
+        'violencia',
+      ],
+    ])
       expect(findServices({ q }).length, q).toBeGreaterThan(0);
+  });
+  test('a search that may come from somebody in danger puts the help line first', () => {
+    for (const q of ['suicidio', 'Autolesión', 'quiero morir']) {
+      expect(isCrisis(q), q).toBe(true);
+      expect(
+        findServices({ q }).map((found) => found.slug),
+        q,
+      ).toContain('ultimo-recurso');
+    }
+    for (const q of [undefined, '', 'talleres', 'Montevideo']) expect(isCrisis(q)).toBe(false);
   });
   test('who a page does not name is shown apart, not hidden', () => {
     const silent = [
@@ -143,7 +168,8 @@ describe('search', () => {
     ];
     const unsure = (filters: Parameters<typeof findServices>[0]) => unsureServices(filters, silent).map((found) => found.slug);
     expect(unsure({ para: 'adultos' })).toEqual(['f', 's']);
-    expect(unsure({ para: 'familias' })).toEqual(['s']);
+    expect(unsure({ para: 'familias' })).toEqual(['a', 'b', 's', 'z']);
+    expect(unsureServices({ para: 'ninos' }).filter(({ kind }) => kind === 'informacion')).toEqual([]);
     expect(unsure({ para: 'adultos', tipo: 'psicoterapia' })).toEqual([]);
     expect(unsure({ tipo: 'rehabilitacion' })).toEqual([]);
     // The lines anybody can call are never missing for an adult who looks for help with drugs.

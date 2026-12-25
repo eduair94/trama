@@ -255,7 +255,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Clínica Psicoanalítica de la Unión (Udelar)',
     kind: 'psicoterapia',
     runBy: 'universidad',
-    people: [],
+    people: ['ninos', 'adolescentes', 'adultos'],
     summary: 'Clínica de la Facultad de Psicología pensada sobre todo para gente del barrio La Unión.',
     about: [
       'La ofrece la Facultad de Psicología de la Udelar.',
@@ -596,7 +596,7 @@ export const PSICOTERAPIA: Service[] = [
     people: ['ninos', 'adolescentes', 'adultos', 'mayores', 'familias'],
     summary: 'Asociación civil que conecta con psicólogos en seis zonas de Montevideo o en línea.',
     about: [
-      'Según su página, reúne psicólogos habilitados por el MSP y asociados a la Coordinadora de Psicólogos del Uruguay. Publica los nombres de su comisión directiva, no el listado de quienes atienden.',
+      'Según su página, reúne psicólogos asociados a la Coordinadora de Psicólogos del Uruguay. Publica los nombres de su comisión directiva, no el listado de quienes atienden.',
       'Un operador recibe el pedido y te pone en contacto con un profesional de la zona que elijas.',
       'Tiene convenios con sindicatos, cajas, empresas y organismos.',
     ],
@@ -751,7 +751,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Tu Terapia',
     kind: 'psicoterapia',
     runBy: 'privado',
-    people: ['adultos', 'mayores'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Plataforma para elegir psicólogo y hacer terapia en línea o en persona, con precio publicado.',
     about: [
       'Es un intermediario: conecta con psicólogos que figuran con nombre, y ellos responden por la terapia. La plataforma dice que no garantiza resultados.',

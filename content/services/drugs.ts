@@ -530,6 +530,7 @@ export const DROGAS: Service[] = [
       'Son centros de información, orientación, diagnóstico y derivación.',
       'Es el primer lugar donde contar lo que pasa: evalúan la situación y buscan con vos el tratamiento que corresponde.',
       'También reciben a familiares y personas cercanas.',
+      'El de Montevideo atiende a personas de todas las edades, según la guía de la Intendencia de 2022. De los demás no lo encontramos publicado.',
       'Algunos, como los de Salto y Mercedes, suman un centro diurno o talleres.',
       'Parte de los centros los gestionan organizaciones sociales por convenio con la Junta Nacional de Drogas.',
     ],

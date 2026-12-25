@@ -9,6 +9,7 @@ import {
   addressOf,
   filtersFrom,
   findServices,
+  isCrisis,
   isOwnPage,
   kindKeys,
   KINDS,
@@ -83,7 +84,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
       <Columns
         aside={
           <>
-            <HelpBox />
+            {!isCrisis(filters.q) && <HelpBox />}
             <Box title="Por dónde empezar">
               <p>
                 Tu mutualista o ASSE tiene que darte atención en salud mental.{' '}
@@ -127,6 +128,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
           </>
         }
       >
+        {isCrisis(filters.q) && <HelpBox className="mb-9" />}
         <Section id="buscar" title="Buscar">
           <SearchForm
             action="/servicios"
@@ -168,10 +170,14 @@ export default async function Services({ searchParams }: { searchParams: Search 
             {unsure.length > 0 && (
               <Section
                 id="sin-dato"
-                title={`${plural(unsure.length, 'servicio que no aclara', 'servicios que no aclaran')} a quién atiende${unsure.length === 1 ? '' : 'n'}`}
+                title={plural(
+                  unsure.length,
+                  'servicio que no aclara si atiende a ese grupo',
+                  'servicios que no aclaran si atienden a ese grupo',
+                )}
               >
                 <p className="mb-3">
-                  Coinciden con lo demás que elegiste, pero su página no dice si atienden a ese grupo. Preguntá antes de ir.
+                  Coinciden con lo demás que elegiste. Su página no lo dice, o lo dice sólo de alguno de sus lugares. Preguntá antes de ir.
                 </p>
                 <List services={unsure} />
               </Section>

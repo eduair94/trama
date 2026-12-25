@@ -968,14 +968,15 @@ export const REHABILITACION: Service[] = [
     ],
     mail: 'info@residencialcasa.com.uy',
     site: 'https://residencialcasa.com.uy/',
-    unknowns: [
-      'Cuánto sale por mes',
-      'Si tiene convenio con prestadores o con el BPS',
-      'Qué horario tiene la estadía de día',
-      'Situación de su habilitación',
-    ],
+    unknowns: ['Cuánto sale por mes', 'Si tiene convenio con prestadores o con el BPS', 'Qué horario tiene la estadía de día'],
+    caveat:
+      'Una lista del Ministerio de Salud Pública de marzo de 2023 nombra un «Centro de medio camino Casa» con la habilitación pedida, todavía no otorgada. No da la dirección, así que no sabemos si es este lugar: pedí que te muestren la habilitación.',
     checkedOn: '2026-12-24',
     sources: [
+      {
+        name: 'MSP, listado de establecimientos psiquiátricos habilitados y en trámite',
+        url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-03/Res%20238%202023_removed%20(1).pdf',
+      },
       {
         name: 'Residencial Casa',
         url: 'https://residencialcasa.com.uy/',
@@ -1010,6 +1011,7 @@ export const REHABILITACION: Service[] = [
       {
         number: '2400 0302',
         note: 'central del MIDES',
+        other: true,
       },
     ],
     mail: 'saludmentaldnps@mides.gub.uy',

@@ -1795,7 +1795,7 @@ export const PUBLICO: Service[] = [
     name: 'SAPPA: atención psicológica para trabajadores de ASSE y MSP',
     kind: 'publico',
     runBy: 'universidad',
-    people: ['familias'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores', 'familias'],
     summary: 'Atención psicológica para quienes trabajan o se jubilaron en ASSE o el MSP, y para su familia directa.',
     about: [
       'Es un convenio entre la Facultad de Psicología, ASSE y el MSP.',
