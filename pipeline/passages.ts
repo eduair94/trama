@@ -58,8 +58,8 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
   const main = $('main').first();
   const title = main.find('h1').first().text().trim();
   main.find(NOT_TEXT).remove();
-  main.find('section').each((_, section) => {
-    if (REPEATED.has($(section).children('h2, h3').first().text().trim())) $(section).remove();
+  main.find('section, details').each((_, box) => {
+    if (REPEATED.has($(box).children('h2, h3, summary').first().text().trim())) $(box).remove();
   });
   main.find('h1').remove();
 

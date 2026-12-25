@@ -17,6 +17,7 @@ afterAll(() => {
 const page = (title: string, body: string) => `<html><body>
   <header data-chrome><a href="/x">Menú</a></header>
   <main id="contenido"><header><nav>Inicio</nav><h1>${title}</h1><p>De qué trata.</p></header>
+  <details><summary>En esta página</summary><nav>Índice</nav></details>
   ${body}
   <section><h2>Si este tema te toca de cerca</h2><p>0800 0767</p></section></main>
   <footer data-chrome>Pie</footer></body></html>`;
@@ -46,7 +47,7 @@ describe('what is read of a page', () => {
     });
   });
   test('neither menus, forms, cards of other pages nor what every page repeats', () =>
-    expect(all).not.toMatch(/Menú|Inicio|Pie|Buscar|Otra página|0800/));
+    expect(all).not.toMatch(/Menú|Inicio|Pie|En esta página|Índice|Buscar|Otra página|0800/));
   test('a table keeps its cells apart', () => {
     expect(all).toContain('Año | Plazo');
     expect(all).toContain('2025 | Plazo 24 horas');

@@ -39,7 +39,6 @@ beforeAll(() => {
   });
 });
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
 const ask = (name: string, input: object = {}): Any => {
   const tool = toolNamed(name)!;
