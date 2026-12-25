@@ -24,7 +24,8 @@ jobs:
   site:
     if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Three tries at a gateway that hangs take 13: cut before the end, the same mail would go out again.
+    timeout-minutes: 20
     # Two at once would tell the same thing twice.
     concurrency:
       group: watch-site
@@ -71,7 +72,7 @@ jobs:
       github.event_name == 'workflow_run' && github.event.workflow_run.event != 'pull_request' &&
       contains(fromJSON('["failure", "timed_out", "cancelled"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       actions: read

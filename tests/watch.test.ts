@@ -47,10 +47,11 @@ test('a problem is told once, again when there is twice as much, and when it is 
 });
 
 test('each new message is told with the address of the panel, also when it takes the place of one just closed', () => {
-  const says = (count: number) => `Mensajes sin leer: ${count}. Panel: https://trama.cambio-uruguay.com/revision`;
-  expect(told(messages(1, 5), messages(1, 5), messages(1, 6), messages(3, 8), messages(2, 7), {})).toEqual([
+  const says = (count: number) => `Mensajes sin leer: ${count}. Panel: https://tramasalud.uy/revision`;
+  expect(told(messages(1, 5), messages(1, 5), messages(1, 6), messages(1, 3), messages(3, 8), messages(2, 7), {})).toEqual([
     says(1),
     undefined,
+    says(1),
     says(1),
     says(3),
     undefined,

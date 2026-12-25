@@ -5,8 +5,8 @@ import { pathToFileURL } from 'node:url';
  * Looks at the live site from outside, because a server that is down cannot say so. `.github/workflows/watch.yml` runs it
  * with plain Node, so it imports nothing of the project. It only writes what a person should be told: the workflow sends it.
  */
-const HEALTH_URL = 'https://trama.cambio-uruguay.com/api/health';
-const PANEL = 'https://trama.cambio-uruguay.com/revision';
+const HEALTH_URL = 'https://tramasalud.uy/api/health';
+const PANEL = 'https://tramasalud.uy/revision';
 
 type Waiting = 'messages' | 'held' | 'unwritten';
 /** What `app/api/health` answers, as far as this needs it. */
@@ -46,7 +46,8 @@ const SAYS: Record<Name, (count: number) => string> = {
   reading: () => `Hace más de ${HOURS_WITHOUT_READING} horas que no se leen las fuentes: no entran novedades.`,
   sources: (count) => `Fuentes que dejaron de responder: ${count}.`,
   unsorted: (count) => `Publicaciones que esperan hace más de un día que el modelo las clasifique: ${count}.`,
-  unwritten: (count) => `Notas que no se pudieron escribir después de varios intentos: ${count}.`,
+  unwritten: (count) =>
+    `Notas que no se pudieron escribir y no se vuelven a intentar solas: ${count}. El motivo está en el registro de «write», en el servidor.`,
   held: (count) => `Notas frenadas por los controles, para que las mires: ${count}.`,
   messages: (count) => `Mensajes sin leer: ${count}.`,
 };
@@ -64,7 +65,8 @@ const IN_PANEL: Name[] = ['held', 'messages'];
 function isNews(name: Name, before: Problems, now: Problems) {
   const [told, seen] = [before[name], now[name]];
   if (!seen || !told) return Boolean(seen);
-  return name in NOW_FINE ? seen.count >= told.count * 2 : seen.count > told.count || (seen.last ?? 0) > (told.last ?? 0);
+  if (name in NOW_FINE) return seen.count >= told.count * 2;
+  return seen.count > told.count || (seen.count === told.count && seen.last !== told.last);
 }
 
 /** What to tell of what changed since the last time, or nothing: the same problem is told once. */
