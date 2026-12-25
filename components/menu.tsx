@@ -70,7 +70,7 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
           const at = event.target as Element;
           if (at === event.currentTarget || at.closest('a')) close();
         }}
-        className="right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] drawer overflow-hidden border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70"
+        className="drawer right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] overflow-hidden border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70"
       >
         <div className="flex h-full flex-col">
           <div className="flex shrink-0 justify-between border-b-3 border-line">
