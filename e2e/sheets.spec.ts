@@ -79,6 +79,8 @@ test('a finger takes the menu away to its side', async ({ page }) => {
 
 test('what is chosen comes in and goes out little by little', async ({ page }) => {
   await visit(page, '/psiquiatras?depto=Colonia&depto=Montevideo');
+  // What moves them comes after the page.
+  await page.waitForLoadState('networkidle');
   const list = page.getByRole('list', { name: 'Elegido' });
   await expect(list.getByRole('listitem')).toHaveCount(3);
   const heights = await list.evaluate(async (node) => {
