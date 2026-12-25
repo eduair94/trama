@@ -125,6 +125,17 @@ export default function Method() {
         Las cuentas las hace un programa con código abierto, y el texto lo escribió una inteligencia artificial. Son hipótesis: ningún
         especialista las revisó. En cada una decimos qué estaba publicado y por qué puede estar mal.
       </p>
+      <h2>Adicciones, trastornos y beneficios</h2>
+      <p>
+        Las páginas de <Inside href="/adicciones">Adicciones</Inside>, <Inside href="/trastornos">Trastornos</Inside> y{' '}
+        <Inside href="/beneficios">Beneficios</Inside> se hacen igual: las prepara la inteligencia artificial leyendo organismos, leyes,
+        guías clínicas y la página de cada grupo, y, al prepararlas, un programa buscó ahí las frases en que se apoyan. No las revisó un
+        profesional de la salud. Orientan para pedir ayuda: no diagnostican ni recomiendan un tratamiento.
+      </p>
+      <p>
+        Los montos y los requisitos cambian. Cada página dice qué día se leyó, qué no encontramos y de dónde sale. Antes de hacer un
+        trámite, confirmá en el organismo.
+      </p>
       <h2>Errores</h2>
       <p>
         Podés <Inside href="/contacto">avisar un error</Inside>. Lo que corregimos queda anotado en{' '}

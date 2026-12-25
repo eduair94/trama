@@ -358,6 +358,12 @@ export const Phone = ({ number, inline, className }: { number: string; inline?: 
   </a>
 );
 
+/** Numbers with enough digits to be nothing but a phone. Short ones (1997, 1934) could be a year, so they stay as text, but for the emergency (911) and the poison centre (1722). */
+const DIALLED = /((?:\*|\b)(?:0800 \d{4,5}|1950 \d{4}|(?:2|4)\d{3} \d{4}|09\d \d{3} \d{3})\b|\*\d{4}\b|\b911\b|\b1722\b)/;
+/** Text whose phone numbers can be tapped. */
+export const Dialable = ({ children }: { children: string }) =>
+  children.split(DIALLED).map((part, index) => (index % 2 ? <Phone key={index} inline number={part} /> : part));
+
 export const Mail = ({ address }: { address: string }) => (
   <a href={`mailto:${address}`} className="wrap-anywhere link">
     {address}

@@ -209,6 +209,9 @@ export default async function PsychiatristPage({ params }: Props) {
                 Trama no recomienda profesionales ni cobra por figurar.{' '}
                 <Inside href="/ayuda#atenderte">Cómo atenderte en tu prestador</Inside>
               </p>
+              <p>
+                <Inside href="/beneficios/con-tu-psiquiatra">Qué pedirle para una licencia, una pensión u otro trámite</Inside>
+              </p>
             </Box>
             <Box title="¿Es tu ficha?">
               <p>Podés pedir que la corrijamos o la quitemos, sin explicar por qué.</p>

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { HelpBox, Report } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Mail, Outside, Phone, Row, Section, Small, Sources } from '@/components/ui';
+import { Emergency, HelpBox, Part, Report } from '@/components/blocks';
+import { Phones } from '@/components/service';
+import { Box, Columns, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
-import { addressOf, findServices, KINDS, PEOPLE, RUN_BY, serviceBySlug, whereOf, type Service, type ServicePhone } from '@/lib/services';
+import { addressOf, findServices, KINDS, PEOPLE, RUN_BY, serviceBySlug, whereOf, type Service } from '@/lib/services';
 import { serviceData, trailData } from '@/lib/structured';
 import { clip } from '@/lib/text';
 
@@ -17,17 +18,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? pageMetadata(`/servicios/${service.slug}`, { title: service.name, description: clip(`${service.summary} ${whereOf(service)}.`, 170) })
     : { title: 'No encontramos ese servicio' };
 }
-
-const Phones = ({ phones }: { phones: ServicePhone[] }) => (
-  <ul>
-    {phones.map(({ number, note }) => (
-      <li key={number + note}>
-        <Phone number={number} className="text-link underline" />
-        {note && <span className="font-sans text-small"> {note}</span>}
-      </li>
-    ))}
-  </ul>
-);
 
 const Contact = ({ service }: { service: Service }) => (
   <Box title="Contacto" className="mb-9">
@@ -48,14 +38,6 @@ const Contact = ({ service }: { service: Service }) => (
     </Small>
   </Box>
 );
-
-/** Two parts of the page in the same shape: a title and what its pages say. */
-const Part = ({ id, title, items }: { id: string; title: string; items?: string[] }) =>
-  items?.length ? (
-    <Section id={id} title={title}>
-      <Bullets items={items} />
-    </Section>
-  ) : null;
 
 export default async function ServicePage({ params }: Props) {
   const service = serviceBySlug((await params).slug);
@@ -92,12 +74,7 @@ export default async function ServicePage({ params }: Props) {
       <Columns
         aside={
           <>
-            <Box title="Si es urgente">
-              <p>
-                No esperes una respuesta de esta página. Si hay peligro ahora, llamá al <Phone inline number="911" /> o a la emergencia de
-                tu prestador, o andá a la puerta de emergencia más cercana.
-              </p>
-            </Box>
+            <Emergency />
             <HelpBox />
             <Box title="Antes de elegir" tone="wash">
               <p>Trama no recomienda servicios ni cobra por figurar. No probamos lo que cuenta su página.</p>

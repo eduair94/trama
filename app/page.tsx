@@ -4,7 +4,7 @@ import { LineTerms } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { Wall } from '@/components/symbols';
-import { Columns, Day, Inside, JsonLd, Page, Phone, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
+import { Choices, Columns, Day, Inside, JsonLd, Page, Phone, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
 import { SUICIDE_DEATHS } from '@/content/series';
@@ -16,6 +16,16 @@ import { findStories, leadStory } from '@/lib/stories';
 import { websiteData } from '@/lib/structured';
 
 export const metadata = staticMetadata('/');
+
+/** For whoever comes looking for help and not for news. */
+const DOORS = [
+  ['/adicciones', 'Adicciones y videojuegos'],
+  ['/trastornos', 'Ansiedad, depresión y otros trastornos'],
+  ['/beneficios', 'Boletos, subsidios y otros beneficios'],
+  ['/beneficios/con-tu-psiquiatra', 'Empezar un trámite con tu psiquiatra'],
+  ['/servicios?tipo=apoyo', 'Grupos de apoyo'],
+  ['/servicios', 'Dónde atenderse'],
+] as const;
 
 export default function Home() {
   const day = today();
@@ -103,6 +113,11 @@ export default function Home() {
           </Small>
         </Section>
       </div>
+      <Page className="pt-8 md:pt-11">
+        <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
+          <Choices label="Encontrá ayuda por tema" options={DOORS.map(([href, label]) => ({ href, label, current: false }))} />
+        </Section>
+      </Page>
       <Columns
         aside={
           <Section id="en-seguimiento" title="En seguimiento">
