@@ -9,6 +9,12 @@ export const STRATEGY =
 const ORDER_1436 =
   'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/noticias/Ordenanza%201436_2026.pdf';
 
+/** The ministry's own account of 2020 to 2025, signed in April 2026 and published on 23 December. */
+const REPLY_1846 = {
+  name: 'MSP, respuesta 3/1846/2026 a un pedido de información (abril de 2026, publicada el 23/12/2026)',
+  url: 'https://www.gub.uy/ministerio-salud-publica/institucional/informacion-gestion/informes-sobre-solicitudes-acceso-informacion-publica-2026-375',
+};
+
 export const PROCESSES: Process[] = [
   {
     slug: 'vilardebo',
@@ -53,7 +59,7 @@ export const PROCESSES: Process[] = [
         kind: 'fact',
         title: 'El Parlamento aprueba reponer la prohibición de internar en los asilos existentes',
         detail:
-          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. No encontramos su número de ley ni la promulgación.',
+          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. Al 25 de diciembre de 2026 no está en la lista de leyes promulgadas del Parlamento.',
         sources: [
           {
             name: 'Cámara de Representantes, video de la sesión del 15/12/2026, desde 5:56:23',
@@ -66,6 +72,10 @@ export const PROCESSES: Process[] = [
           {
             name: 'Parlamento, Repartido 736 de la Cámara de Representantes (2026)',
             url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',
+          },
+          {
+            name: 'Parlamento, leyes promulgadas (consultado el 25/12/2026)',
+            url: 'https://parlamento.gub.uy/index.php/actividad-parlamentaria/documentos/leyes-promulgadas',
           },
         ],
       },
@@ -239,9 +249,9 @@ export const PROCESSES: Process[] = [
         kind: 'promise',
         title: 'Diagnóstico nacional de dispositivos alternativos',
         detail:
-          'Línea 3.2, prevista solo para 2025 (cronograma, pág. 61). Es saber qué lugares hay en el país para atender fuera del hospital psiquiátrico. No encontramos el diagnóstico publicado.',
+          'Línea 3.2, prevista solo para 2025 (cronograma, pág. 61). Es saber qué lugares hay en el país para atender fuera del hospital psiquiátrico. En abril de 2026 el MSP respondió que todavía estaba relevando los que existen. No encontramos el diagnóstico publicado.',
         owner: 'MSP',
-        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 34', url: STRATEGY }],
+        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 34', url: STRATEGY }, REPLY_1846],
       },
       {
         date: '2026-04-20',
@@ -411,13 +421,14 @@ export const PROCESSES: Process[] = [
         kind: 'promise',
         title: 'Vence el plazo anunciado para ampliar la psicoterapia',
         detail:
-          'El anuncio habló del segundo semestre, sin un día. La Estrategia 2025-2030 también pone 2026 como último año de esta línea (3.3, pág. 61).',
+          'El anuncio habló del segundo semestre, sin un día. La Estrategia 2025-2030 también pone 2026 como último año de esta línea (3.3, pág. 61). El MSP dice que en 2025 elaboró un plan para cambiar las prestaciones de salud mental, pero la respuesta donde lo cuenta no trae el plan.',
         owner: 'MSP y Junta Nacional de Salud (JUNASA)',
         sources: [
           {
             name: 'Presidencia, 14/11/2025',
             url: 'https://www.gub.uy/presidencia/comunicacion/noticias/salud-mental-mejora-respuesta-policlinicas-ultimo-trimestre-acorta-listas',
           },
+          REPLY_1846,
         ],
       },
     ],
@@ -551,9 +562,10 @@ export const PROCESSES: Process[] = [
         date: '2026',
         kind: 'promise',
         title: 'Publicar la evaluación final de la estrategia 2021-2025',
-        detail: 'Línea 7.1 de la Estrategia de Salud Mental 2025-2030 (cronograma, pág. 65). No encontramos la evaluación publicada.',
+        detail:
+          'Línea 7.1 de la Estrategia de Salud Mental 2025-2030 (cronograma, pág. 65). El MSP la anota entre lo que hizo en 2025, pero la respuesta donde lo cuenta no la trae. No encontramos la evaluación publicada.',
         owner: 'Comisión Nacional Honoraria de Prevención del Suicidio',
-        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 53', url: STRATEGY }],
+        sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 53', url: STRATEGY }, REPLY_1846],
       },
       {
         date: '2026',
