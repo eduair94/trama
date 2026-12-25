@@ -13,6 +13,7 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 | `components/`   | The only place with style. `ui.tsx` has the pieces every page is made of                                 |
 | `app/`          | Pages and form endpoints: they read `lib/` and compose `components/`                                     |
 | `tests/`        | Offline tests (vitest)                                                                                   |
+| `assets/`       | The font of the share images                                                                             |
 | `e2e/`          | The real build in a browser with made-up stories: accessibility, narrow screens, keyboard, no JavaScript |
 | `deploy/box13/` | Server units, timers and the deploy gate                                                                 |
 
@@ -30,7 +31,8 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 
 - `app/globals.css` turns off Tailwind's default theme: only the tokens named there exist. A new colour or size is a new token, not a value in a component.
 - Colour means something: yellow = help, red = deadline, blue = news, black = data. Status always has a shape and words too.
-- Use `ui.tsx` (`Page`, `Heading`, `Columns`, `Box`, `Button`, `Choices`, `Field`, `Notice`, `Phone`, `Outside`, `Sources`) before writing markup.
+- Look in `components/` before writing markup: `ui.tsx` (layout, `Section`, `Row`, `TitleLink`, `Inside`/`Outside` links, `Small`, `Bullets`, `Box`), `forms.tsx` (fields, radios, search), `blocks.tsx` (help box, reading level, editions, "avisar"), `story.tsx` (lists, sources, claims). What two pages show is one component; `tests/pages.test.ts` stops a page that writes it again.
+- The space between blocks belongs to `Body`, `Columns`, `Section` and `Row`, not to the page.
 - Rows wrap; nothing scrolls sideways. Targets are at least 44 px high (`min-h-11`).
 - Pages work without JavaScript: filters are links, forms are plain POST followed by a 303. A client component needs a reason.
 - Accessibility floor: WCAG 2.2 AA in light and dark at 1440, 390 and 320 px. `npm run e2e` fails on one violation.
@@ -41,7 +43,8 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 - **A treatment decision:** nobody writes it by hand. The `norms` reader brings the ministry's norms, `answers` its replies to requests for information (the only place that tells which medicines were registered; the online register gives no news), the word filter reads their whole text (`byText`), and the second reading in `pipeline/write.ts` sets `treatment` when a story tells a decision already taken. `/tratamientos` lists those. A new drug name goes in `TREATMENT` of `pipeline/subject.ts`; what each kind means is in `content/treatments.ts`.
 - **A database column:** `LATER_COLUMNS` in `lib/db.ts`, so the file in production gets it too.
 - **A commitment:** an entry in `content/processes.ts`. Dates may be a year or a month when nobody published a day.
-- **A page:** add it to `PAGES` in `e2e/pages.spec.ts` and to `app/sitemap.ts`. It is not measured unless you add it to `lib/measurement.ts`; leave it out when opening it says something about the reader's health.
+- **A page:** an entry in `lib/pages.ts` (title for search engines, description, share image; the sitemap reads it too), `staticMetadata` or `pageMetadata` in the page, never a hand-made `metadata`, and its path in `PAGES` of `e2e/pages.spec.ts`. If its address changes with the content, also `lib/cards.ts` and `app/sitemap.ts`. It is not measured unless you add it to `lib/measurement.ts`; leave it out when opening it says something about the reader's health.
+- **A share image:** nothing to do: `/og/<path>.png` is drawn on request from the page's own words, and its address changes with them. It never takes words from the address and never names a psychiatrist.
 - **An event to measure:** only one that answers a question about the site, in `components/measurement.tsx`. Today: `page_view`, `source_open` (the site's domain, not the address) and `newsletter_signup`.
 - **A psychiatrist:** never by hand in `content/psychiatrists.json`: `npm run jobs -- psychiatrists` writes it from the pages of the institutions and the register of the Ministry. `directory.yml` runs it every Monday, commits to `main` and starts CI; a red run lists what a person has to look at (lines with REVISAR). MP needs copies of its pages saved from a browser in `data/mp`. An institution is an entry in `content/institutions.ts` and a reader in `pipeline/psychiatrists.ts`; a private practice, an entry in `content/private-practice.ts`. The names the job rejects are for you, not for publishing.
 - **A setting:** `.env.example`; in production, `deploy/box13/production.env` when it is not a secret. A secret goes in `SECRET_KEYS` of the deploy gate, `ci.yml` and the repository secret.

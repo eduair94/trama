@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { Button, Day, Field, Heading, input, Notice, Outside, Page } from '@/components/ui';
+import { Field, input } from '@/components/forms';
+import { Claims, StorySources } from '@/components/story';
+import { Body, Bullets, Button, Day, Details, Heading, Notice, Row, Section, Small } from '@/components/ui';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
 import { isReviewer, reviewOpen } from '@/lib/session';
@@ -33,8 +35,6 @@ const Login = ({ error }: { error?: string }) => (
 
 function Review({ story }: { story: Story }) {
   const sources = storySources(story.id);
-  const claims = storyClaims(story.id);
-  const name = new Map(sources.map((source) => [source.id, source]));
   const text = (label: string, field: string, value: string, rows: number) => (
     <label className="block">
       <span className="mb-1 block font-bold">{label}</span>
@@ -42,14 +42,18 @@ function Review({ story }: { story: Story }) {
     </label>
   );
   return (
-    <details id={`n${story.id}`} className="border-t border-hair py-2">
-      <summary className="min-h-11 py-2">
-        <span className="font-sans text-h3 font-bold">{story.title}</span>{' '}
-        <span className="font-sans text-small text-muted">
-          {story.status === 'held' ? 'Frenada' : 'Publicada'}, <Day day={story.happened_on} />
-          {story.sensitive.length > 0 && `. Toca: ${story.sensitive.join(', ')}`}
-        </span>
-      </summary>
+    <Details
+      id={`n${story.id}`}
+      summary={
+        <>
+          <span className="text-h3">{story.title}</span>{' '}
+          <span className="text-small font-normal text-muted">
+            {story.status === 'held' ? 'Frenada' : 'Publicada'}, <Day day={story.happened_on} />
+            {story.sensitive.length > 0 && `. Toca: ${story.sensitive.join(', ')}`}
+          </span>
+        </>
+      }
+    >
       <div className="grid gap-8 py-4 md:grid-cols-2">
         <form action="/api/revision" method="post" className="space-y-4">
           <input type="hidden" name="id" value={story.id} />
@@ -68,41 +72,19 @@ function Review({ story }: { story: Story }) {
         </form>
         <div className="space-y-5">
           {story.hold_reason && (
-            <section>
-              <h3 className="text-h3">Por qué se frenó</h3>
-              <ul className="mt-1 list-[square] space-y-1 pl-5">
-                {story.hold_reason.split('\n').map((reason) => (
-                  <li key={reason}>{reason}</li>
-                ))}
-              </ul>
-            </section>
+            <Section title="Por qué se frenó" level={3}>
+              <Bullets items={story.hold_reason.split('\n')} />
+            </Section>
           )}
-          <section>
-            <h3 className="text-h3">Afirmaciones y su respaldo</h3>
-            <dl className="mt-1 space-y-3">
-              {claims.map((claim) => (
-                <div key={claim.text}>
-                  <dt>{claim.text}</dt>
-                  <dd className="border-l-3 border-hair pl-3 text-muted">
-                    «{claim.quote}», {sourceName(name.get(claim.item_id)?.source ?? '')}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-          <section>
-            <h3 className="text-h3">Fuentes</h3>
-            <ul className="mt-1 space-y-1.5">
-              {sources.map((source) => (
-                <li key={source.id}>
-                  <Outside href={source.url}>{source.title}</Outside>, {sourceName(source.source)}
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Section title="Afirmaciones y su respaldo" level={3}>
+            <Claims claims={storyClaims(story.id)} sources={sources} />
+          </Section>
+          <Section title="Fuentes" level={3}>
+            <StorySources sources={sources} />
+          </Section>
         </div>
       </div>
-    </details>
+    </Details>
   );
 }
 
@@ -126,24 +108,21 @@ function Panel() {
   const subscribers = subscriberCounts();
   return (
     <div className="space-y-11">
-      <section>
-        <h2 className="mb-2 text-h2">Frenadas ({held.length})</h2>
+      <Section title={`Frenadas (${held.length})`}>
         {held.length ? held.map((story) => <Review key={story.id} story={story} />) : <p>Ninguna.</p>}
-      </section>
-      <section>
-        <h2 className="mb-2 text-h2">Publicadas sin revisar ({live.length})</h2>
+      </Section>
+      <Section title={`Publicadas sin revisar (${live.length})`}>
         {live.length ? live.map((story) => <Review key={story.id} story={story} />) : <p>Ninguna.</p>}
-      </section>
-      <section>
-        <h2 className="mb-2 text-h2">Mensajes ({messages.length})</h2>
+      </Section>
+      <Section title={`Mensajes (${messages.length})`}>
         <ul>
           {messages.map((message) => (
-            <li key={message.id} className="max-w-text border-t border-hair py-4">
-              <p className="font-sans text-small text-muted">
+            <Row key={message.id} className="max-w-text">
+              <Small muted>
                 {message.kind}, <Day day={dayOf(message.created_at)} />
                 {message.about && `, sobre ${message.about}`}
                 {message.reply_to && `, responder a ${message.reply_to}`}
-              </p>
+              </Small>
               <p className="my-2 whitespace-pre-wrap">{message.body}</p>
               <form action="/api/revision" method="post">
                 <input type="hidden" name="id" value={message.id} />
@@ -151,25 +130,20 @@ function Panel() {
                   Marcar como atendido
                 </Button>
               </form>
-            </li>
+            </Row>
           ))}
         </ul>
-      </section>
-      <section>
-        <h2 className="mb-2 text-h2">Estado</h2>
-        <ul className="list-[square] space-y-1 pl-5">
-          <li>Suscriptores confirmados: {subscribers.map((row) => `${row.edition} ${row.n}`).join(', ') || 'ninguno'}.</li>
-          {failing.length ? (
-            failing.map((source) => (
-              <li key={source.id}>
-                {sourceName(source.id)} falla hace {source.failures} lecturas: {source.error}
-              </li>
-            ))
-          ) : (
-            <li>Todas las fuentes responden.</li>
-          )}
-        </ul>
-      </section>
+      </Section>
+      <Section title="Estado">
+        <Bullets
+          items={[
+            `Suscriptores confirmados: ${subscribers.map((row) => `${row.edition} ${row.n}`).join(', ') || 'ninguno'}.`,
+            ...(failing.length
+              ? failing.map((source) => `${sourceName(source.id)} falla hace ${source.failures} lecturas: ${source.error}`)
+              : ['Todas las fuentes responden.']),
+          ]}
+        />
+      </Section>
       <form action="/api/revision" method="post">
         <Button name="accion" value="salir">
           Salir
@@ -187,11 +161,11 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
       <Heading title="Panel de revisión">
         <p>Para quien revisa las notas. Cada afirmación aparece junto a la frase que la respalda.</p>
       </Heading>
-      <Page className="space-y-6 py-8">
+      <Body className="space-y-6">
         {STATES[estado] && <Notice>{STATES[estado]}</Notice>}
         {inside && ERRORS[estado] && <Notice tone="alert">Error: {ERRORS[estado]}</Notice>}
         {inside ? <Panel /> : reviewOpen() ? <Login error={ERRORS[estado]} /> : <p>El panel está cerrado: falta configurar su clave.</p>}
-      </Page>
+      </Body>
     </>
   );
 }

@@ -87,6 +87,9 @@ test('a yes does not reach searches, help, or the answer changed in Privacidad',
   await page.goto('/privacidad');
   await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
   await expect(page.getByText('Hoy la medición está aceptada')).toBeVisible();
+  // Privacidad itself is measured: its own visit has to be over before counting what the other pages ask for.
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/privacidad']]);
+  await expect.poll(() => outside.length).toBe(2);
   outside.length = 0;
   for (const path of ['/ayuda', '/psiquiatras', '/tratamientos', '/noticias?q=protocolo']) {
     await page.goto(path);

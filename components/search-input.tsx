@@ -1,0 +1,14 @@
+'use client';
+
+import { useEffect, useRef, type ComponentProps } from 'react';
+
+export const input = 'block min-h-12 w-full border-2 border-line bg-paper px-3 py-2 text-body text-ink';
+
+/** The page no longer loads again after a search, so the box has to follow the address when a link changes it. */
+export function SearchInput({ words, ...rest }: ComponentProps<'input'> & { words: string }) {
+  const box = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (box.current && box.current !== document.activeElement) box.current.value = words;
+  }, [words]);
+  return <input {...rest} ref={box} type="search" name="q" defaultValue={words} maxLength={80} className={input} />;
+}

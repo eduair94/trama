@@ -1,13 +1,8 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Day, Heading, Page } from '@/components/ui';
+import { Body, Day, Heading, Inside, Row, Small, TitleLink } from '@/components/ui';
 import { CORRECTIONS } from '@/content/corrections';
+import { staticMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Correcciones',
-  description: 'Errores que publicamos y corregimos.',
-  alternates: { canonical: '/correcciones' },
-};
+export const metadata = staticMetadata('/correcciones');
 
 export default function Corrections() {
   return (
@@ -15,32 +10,26 @@ export default function Corrections() {
       <Heading title="Correcciones">
         <p>Cuando un dato publicado estaba mal, lo arreglamos y lo contamos acá.</p>
       </Heading>
-      <Page className="py-8">
+      <Body>
         {CORRECTIONS.length ? (
           <ul className="max-w-text">
             {CORRECTIONS.map((correction) => (
-              <li key={`${correction.day}-${correction.page}`} className="border-t border-hair py-4">
-                <h2 className="text-h3">
-                  <Link href={correction.page} className="link">
-                    {correction.title}
-                  </Link>
-                </h2>
-                <p className="mt-1">{correction.detail}</p>
-                <p className="mt-1 font-sans text-small text-muted">
+              <Row key={`${correction.day}-${correction.page}`}>
+                <TitleLink href={correction.page}>{correction.title}</TitleLink>
+                <p className="mt-1.5">{correction.detail}</p>
+                <Small muted className="mt-1">
                   <Day day={correction.day} long />
-                </p>
-              </li>
+                </Small>
+              </Row>
             ))}
           </ul>
         ) : (
           <p>Todavía no hubo correcciones.</p>
         )}
         <p className="mt-6">
-          <Link href="/contacto" className="link">
-            Avisar un error
-          </Link>
+          <Inside href="/contacto">Avisar un error</Inside>
         </p>
-      </Page>
+      </Body>
     </>
   );
 }
