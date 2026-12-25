@@ -22,6 +22,8 @@ Next.js, TypeScript, Tailwind con tokens propios y SQLite. Un solo servidor, bú
 
 Hub público de noticias y seguimiento de la salud mental en Uruguay. Reúne medios, organismos, sociedades científicas, investigación y redes sociales; la IA ayuda a clasificar, resumir y armar un boletín semanal. Éxito: que profesionales y público lo usen como referencia y que quien busca ayuda llegue a un canal real en segundos.
 
+Incluye un directorio de servicios de salud mental y rehabilitación, y una guía de derechos y trámites para la persona, la familia y los profesionales. Informa: no recomienda ni puntúa.
+
 ## Positioning
 
 Sigue los compromisos en el tiempo (qué se prometió, quién, para cuándo, qué pasó), no solo la noticia del día _(inferido)_.

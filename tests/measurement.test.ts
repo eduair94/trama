@@ -25,9 +25,13 @@ test('the news and the sections are measured, with their filters', () => {
 test('what tells something about a person is not', () => {
   for (const address of [
     '/ayuda',
+    '/servicios',
+    '/servicios/alguno',
+    '/guia',
     '/psiquiatras',
     '/psiquiatras/alguien',
     '/tratamientos',
+    '/profesionales/salud-mental',
     '/contacto?sobre=/ayuda',
     '/revision',
     '/noticias?q=depresion',

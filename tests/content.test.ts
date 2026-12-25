@@ -1,5 +1,16 @@
 import { describe, expect, test } from 'vitest';
 import { SYMBOLS } from '@/components/symbols';
+import {
+  BURNOUT,
+  BURNOUT_IS,
+  DISTRESS,
+  DOCTORS_CAVEAT,
+  LINKED_TO,
+  NARCISSISM,
+  SMALL_STUDIES,
+  SUPPORT,
+  SURVEY_2026,
+} from '@/content/health-workers';
 import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
 import { GAPS } from '@/content/research-gaps';
@@ -9,6 +20,7 @@ import { FAMILY } from '@/lib/site';
 import { harmfulWords } from '@/pipeline/check';
 
 const steps = [...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
+const findings = [BURNOUT_IS, DOCTORS_CAVEAT, ...LINKED_TO, ...DISTRESS, ...NARCISSISM, SUPPORT];
 const isLink = (url: string) => /^https:\/\/[^\s]+$/.test(url);
 
 describe('commitments', () => {
@@ -52,6 +64,14 @@ test('what an approval means names its official source', () => {
     expect(isLink(source.url)).toBe(true);
 });
 
+test('every finding about health workers names its study', () => {
+  const sources = [...findings.flatMap((finding) => finding.sources), ...BURNOUT.map((row) => row.source), ...SMALL_STUDIES, SURVEY_2026];
+  for (const source of sources) expect(isLink(source.url), source.name).toBe(true);
+  for (const finding of findings) expect(finding.sources.length, finding.text).toBeGreaterThan(0);
+  // From the most answers to the fewest: ordering by the share would make a ranking the studies do not allow.
+  expect(BURNOUT.map((row) => row.answers)).toEqual(BURNOUT.map((row) => row.answers).toSorted((a, b) => b - a));
+});
+
 test('hand-written texts follow the same rules as the generated ones', () => {
   const text = [
     ...PROCESSES.flatMap((p) => [
@@ -64,6 +84,7 @@ test('hand-written texts follow the same rules as the generated ones', () => {
     ]),
     ...steps.flatMap((step) => [step.title, step.detail]),
     ...LINES.map((line) => line.detail),
+    ...findings.map((finding) => finding.text),
     ...Object.values(MEANINGS).map((meaning) => meaning.means),
     ...GAPS.flatMap((gap) => [
       gap.title,

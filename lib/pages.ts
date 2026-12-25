@@ -68,6 +68,22 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'persona',
   },
+  '/servicios': {
+    title: 'Servicios de salud mental y rehabilitación en Uruguay',
+    description:
+      'Centros de rehabilitación, clínicas, atención pública, psicoterapia, grupos y webs de salud mental en Uruguay: cómo se entra, cuánto cuesta y dónde queda.',
+    headline: 'Servicios de salud mental y rehabilitación en Uruguay',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/guia': {
+    title: 'Derechos y trámites en salud mental en Uruguay',
+    description:
+      'Qué dice la ley sobre internación, consentimiento, historia clínica, licencias, pensiones y recetas, para la persona, la familia y los profesionales.',
+    headline: 'Salud mental: qué derechos hay y cómo se hace cada trámite',
+    tone: 'blue',
+    symbol: 'ley',
+  },
   '/psiquiatras/mapa': {
     title: 'Mapa de psiquiatras en Uruguay por departamento',
     description:
@@ -122,6 +138,15 @@ export const PAGES = {
     headline: 'Para profesionales: normativa, investigación, llamados y cursos',
     tone: 'blue',
     symbol: 'libro',
+  },
+  '/profesionales/salud-mental': {
+    title: 'Burnout y salud mental del personal de salud en Uruguay',
+    description:
+      'Qué dicen los estudios sobre desgaste laboral, ansiedad, depresión y narcisismo entre quienes trabajan en salud, con la fuente de cada cifra y sus límites.',
+    headline: 'La salud mental de quienes trabajan en salud: qué se midió y qué no',
+    tone: 'black',
+    symbol: 'persona',
+    sensitive: true,
   },
   '/boletin': {
     title: 'Boletín semanal de salud mental en Uruguay',

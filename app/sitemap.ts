@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { PROCESSES } from '@/content/processes';
+import { SERVICES } from '@/content/services';
 import { all } from '@/lib/db';
 import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
 import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import { addressOf as servicesAt, FILTER_PAGES } from '@/lib/services';
 import { RESEARCH, THEME_COUNTS, themeAddress } from '@/lib/research';
 import { absolute, type Topic } from '@/lib/site';
 
@@ -23,6 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...THEME_COUNTS.map(({ theme }) => page(themeAddress(theme), RESEARCH.checkedOn)),
     ...DEPARTMENT_PAGES.map((depto) => page(addressOf({ depto }))),
     ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
+    ...FILTER_PAGES.map((filters) => page(servicesAt(filters))),
+    ...SERVICES.map((service) => page(`/servicios/${service.slug}`, service.checkedOn)),
     ...issues.map(({ day, edition }) => page(issuePath(edition, day), day)),
     ...stories.map((story) => page(`/noticias/${story.slug}`, story.updated_at)),
   ];
