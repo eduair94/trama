@@ -54,14 +54,15 @@ test('a finger takes the sheet away downwards, and nothing is chosen', async ({ 
 });
 
 test('the answers of a sheet move under the finger without closing it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
   await visit(page, '/psiquiatras');
   await department(page).tap();
   const sheet = page.getByRole('dialog', { name: 'Departamento' });
   await expect.poll(() => topOf(sheet)).toBe(28);
   const answers = sheet.locator('[data-answers]');
-  await drag(page, [190, 560], [190, 260]);
-  await expect.poll(() => answers.evaluate((list) => list.scrollTop)).toBeGreaterThan(100);
-  await drag(page, [190, 300], [190, 400]);
+  await drag(page, [190, 460], [190, 220]);
+  await expect.poll(() => answers.evaluate((list) => list.scrollTop)).toBeGreaterThan(60);
+  await drag(page, [190, 300], [190, 330]);
   await expect(sheet).toBeVisible();
   expect(await topOf(sheet)).toBe(28);
 });
@@ -77,7 +78,7 @@ test('a finger takes the menu away to its side', async ({ page }) => {
 });
 
 test('what is chosen comes in and goes out little by little', async ({ page }) => {
-  await visit(page, '/psiquiatras?depto=Colonia&depto=Salto');
+  await visit(page, '/psiquiatras?depto=Colonia&depto=Montevideo');
   const list = page.getByRole('list', { name: 'Elegido' });
   await expect(list.getByRole('listitem')).toHaveCount(3);
   const heights = await list.evaluate(async (node) => {

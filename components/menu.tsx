@@ -1,7 +1,7 @@
 'use client';
 
 import { Drawer } from '@base-ui/react/drawer';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { useOpen } from './sheet';
 
 /** The button that opens and the one that closes: the same size in the same corner. */
@@ -23,6 +23,7 @@ const Lines = () => (
  */
 export function Menu({ first, children }: { first: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useOpen();
+  const box = useRef<HTMLDivElement>(null);
   return (
     <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="left">
       <Drawer.Trigger className={`hidden folded:flex ${toggle}`}>
@@ -33,7 +34,10 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
         <Drawer.Backdrop className="veil" />
         <Drawer.Viewport className="fixed inset-0 z-40 flex">
           <Drawer.Popup
+            ref={box}
             aria-label="Menú"
+            // The keyboard starts at its first button. A finger needs no ring around one.
+            initialFocus={(by) => by === 'keyboard' || box.current}
             onClick={(event) => (event.target as Element).closest('a') && setOpen(false)}
             // In px: the strip left at its side is for a finger, and must not take room from enlarged letters.
             className="drawer flex h-full w-[21.5rem] max-w-[calc(100%-48px)] flex-col border-r border-hair bg-surface text-ink"

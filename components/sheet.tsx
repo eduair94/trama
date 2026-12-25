@@ -2,7 +2,7 @@
 
 import { Drawer } from '@base-ui/react/drawer';
 import { Popover } from '@base-ui/react/popover';
-import { useEffect, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import { cx } from './cx';
 import { Cross } from './symbols';
 
@@ -54,11 +54,14 @@ export function Sheet({
   children: ReactNode;
 }) {
   const wide = useWide();
+  const box = useRef<HTMLDivElement>(null);
   // The parts used here have the same names and take the same in both.
   const Kit = (wide ? Popover : Drawer) as typeof Drawer;
   const popup = (
     <Kit.Popup
-      initialFocus={(by) => (by !== 'touch' && first?.current) || true}
+      ref={box}
+      // With a finger, the sheet itself: no keyboard over the answers, and no ring around a button.
+      initialFocus={(by) => (by === 'touch' ? box.current : (first?.current ?? true))}
       className={cx(wide ? 'panel' : 'sheet', tall && !wide && 'sheet-tall', 'flex flex-col border border-hair bg-surface text-ink')}
     >
       {!wide && <span aria-hidden="true" className="mx-auto mt-2 h-1.5 w-11 shrink-0 rounded-full bg-line" />}
