@@ -6,6 +6,12 @@ const PAGE = '/psiquiatras/mapa';
 const windowOf = (page: Page) => page.getByRole('dialog', { name: 'Mapa de psiquiatras por departamento' });
 const shape = (page: Page, name: string) => windowOf(page).locator(`use[data-place="${name}"]`);
 const boxOf = async (page: Page, name: string) => (await shape(page, name).boundingBox())!;
+const list = (page: Page) => windowOf(page).getByLabel('Departamento', { exact: true });
+/** Where its shape is: over it there are its letters, which answer too. */
+const tap = async (page: Page, name: string) => {
+  const box = await boxOf(page, name);
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+};
 async function open(page: Page) {
   await page.goto(PAGE);
   await page.waitForLoadState('networkidle');
@@ -21,7 +27,10 @@ test.describe('on a phone', () => {
     expect(await windowOf(page).boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 664 });
     for (const name of ['Artigas', 'Tacuarembó', 'Montevideo'])
       await expect(windowOf(page).locator('text', { hasText: name })).toBeInViewport();
+    await expect(windowOf(page).getByText('Mové el mapa con un dedo')).toBeVisible();
+    await windowOf(page).getByText('Cómo se usa el mapa').tap();
     await expect(windowOf(page).getByText('Dos dedos, o + y −:')).toBeVisible();
+    await windowOf(page).getByText('Cómo se usa el mapa').tap();
     await expect(windowOf(page).getByText('La rueda, o + y −:')).toBeHidden();
     // The whole country is in sight, over the panel.
     const [north, east] = [await boxOf(page, 'Artigas'), await boxOf(page, 'Rocha')];
@@ -31,12 +40,15 @@ test.describe('on a phone', () => {
 
   test('a tap says what we know of a department, and its list opens', async ({ page }) => {
     await open(page);
-    await shape(page, 'Flores').tap();
+    await tap(page, 'Flores');
     await expect(windowOf(page).getByRole('heading', { name: 'Flores' })).toBeVisible();
     await expect(windowOf(page).getByText('No quiere decir que no haya psiquiatras')).toBeVisible();
-    await shape(page, 'Colonia').tap();
+    const before = await boxOf(page, 'Colonia');
+    await tap(page, 'Colonia');
     await expect(windowOf(page).getByText(/^\d+ psiquiatras, [\d,]+ cada 100\.000 habitantes/)).toBeVisible();
-    await expect(windowOf(page).getByLabel('Departamento')).toHaveValue('Colonia');
+    await expect(list(page)).toHaveValue('Colonia');
+    // The map does not jump under the finger.
+    expect(Math.abs((await boxOf(page, 'Colonia')).y - before.y)).toBeLessThan(25);
     await windowOf(page).getByRole('link', { name: 'Ver quiénes son' }).tap();
     await expect(page).toHaveURL(/\/psiquiatras\?depto=Colonia$/);
     await expect(page.getByRole('heading', { name: /en Colonia$/ })).toBeVisible();
@@ -93,7 +105,7 @@ test.describe('on a phone', () => {
     for (const by of [15, 30, 45]) await touch('touchMove', [[x + by, y]]);
     await touch('touchEnd', []);
     await expect.poll(async () => Math.round((await boxOf(page, 'Durazno')).x - closer.x)).toBe(45);
-    await expect(windowOf(page).getByLabel('Departamento')).toHaveValue('');
+    await expect(list(page)).toHaveValue('');
   });
 });
 
@@ -103,7 +115,7 @@ test('with the keyboard: a department by its name, closer, farther and out', asy
   await expect(sheet.getByText('La rueda, o + y −:')).toBeVisible();
   await expect(sheet.getByRole('button', { name: 'Alejar' })).toHaveAttribute('aria-disabled', 'true');
   const before = await boxOf(page, 'Rocha');
-  await sheet.getByLabel('Departamento').selectOption('Rocha');
+  await list(page).selectOption('Rocha');
   await expect(sheet.getByRole('heading', { name: 'Rocha' })).toBeVisible();
   expect((await boxOf(page, 'Rocha')).width).toBeGreaterThan(before.width * 2);
   await sheet.getByRole('button', { name: 'Ver todo el país' }).press('Enter');
@@ -138,7 +150,7 @@ for (const [name, [width, height]] of Object.entries(SIZES))
       await page.setViewportSize({ width, height });
       await open(page);
       for (const step of ['open', 'chosen']) {
-        if (step === 'chosen') await windowOf(page).getByLabel('Departamento').selectOption('Canelones');
+        if (step === 'chosen') await list(page).selectOption('Canelones');
         const { violations } = await new AxeBuilder({ page })
           .include('#mapa-completo')
           .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -147,7 +159,7 @@ for (const [name, [width, height]] of Object.entries(SIZES))
         expect(await page.evaluate(sideways, '#mapa-completo')).toEqual([]);
         // Whatever the panel says, there is a map to look at.
         const stage = await windowOf(page).locator('svg[role="img"]').boundingBox();
-        expect(stage!.height).toBeGreaterThan(height * 0.35);
+        expect(stage!.height).toBeGreaterThan(height * 0.45);
         await page.screenshot({ path: `e2e/shots/map-${name}-${colorScheme}-${step}.png` });
       }
     });

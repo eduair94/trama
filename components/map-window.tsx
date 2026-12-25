@@ -19,6 +19,8 @@ const STILL = 8;
 /** One press of the buttons, and how close a department chosen by its name comes. */
 const STEP = 1.6;
 const NEAR = 2.5;
+/** The same as `sm:landscape:`, which puts the panel at the side of the map. */
+const BESIDE = '(width >= 30rem) and (orientation: landscape)';
 
 const middle = (a: Point, b: Point): Point => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1]];
@@ -132,7 +134,7 @@ function useStep(close: () => void) {
 /** The letters keep their size on the screen while the map grows, and grow a little with it. */
 function Label({ place, at: [x, y], scale, away }: { place: Place; at: Point; scale: number; away: boolean }) {
   const { name, people, level } = place;
-  const size = Math.min(Math.max(12 * scale, 12), 18);
+  const size = Math.min(Math.max(14 * scale, 11), 18);
   // Without room for the names, the figures stay; the list has them.
   const [first, ...rest] = name.split(' ');
   const lines = scale < 0.6 ? [] : [first!, rest.join(' ')].filter(Boolean);
@@ -147,7 +149,7 @@ function Label({ place, at: [x, y], scale, away }: { place: Place; at: Point; sc
       className={cx('[paint-order:stroke]', away ? 'fill-ink stroke-paper' : `${WORDS[level]} ${EDGES[level]}`)}
     >
       {lines.map((line, index) => (
-        <tspan key={line} x={x} dy={index && size * 1.05} fontSize={size}>
+        <tspan key={line} x={x} dy={index ? size * 1.05 : 0} fontSize={size}>
           {line}
         </tspan>
       ))}
@@ -202,6 +204,16 @@ const Gestures = ({ of, className }: { of: keyof typeof HELP; className: string 
   </ul>
 );
 
+/** The most of it in one line, always in sight until a department takes its place. */
+const Hint = () => (
+  <p className="text-small font-bold">
+    <span className="hidden pointer-coarse:inline">
+      Mové el mapa con un dedo y acercalo con dos. Tocá un departamento para ver quiénes atienden.
+    </span>
+    <span className="pointer-coarse:hidden">Mové el mapa y acercalo con la rueda. Elegí un departamento para ver quiénes atienden.</span>
+  </p>
+);
+
 /** What we know of the department that was chosen, and the way to its list. */
 const Found = ({ place: { name, people, rate, publishers }, onLeave }: { place: Place; onLeave: () => void }) => (
   <>
@@ -234,9 +246,17 @@ const Found = ({ place: { name, people, rate, publishers }, onLeave }: { place: 
  */
 export function MapWindow({ places, size, legend }: { places: Place[]; size: Size; legend: ReactNode }) {
   const [chosen, setChosen] = useState('');
-  const [isHelpOpen, setHelpOpen] = useState(true);
+  const [isHelpOpen, setHelpOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
   const { stage, box, view, setView, dragged, hands } = useCamera(size);
-  const { opener, sheet, closer, close } = useSheet('mapa-completo', { onShow: () => step.take(), onClosed: () => step.giveBack() });
+  const { opener, sheet, closer, close } = useSheet('mapa-completo', {
+    onShow: () => {
+      step.take();
+      // At the side of the map there is room for it; under the map, a line says the most of it.
+      setHelpOpen(window.matchMedia(BESIDE).matches);
+    },
+    onClosed: () => step.giveBack(),
+  });
   const step = useStep(close);
 
   const scale = scaleOf(view, size, box);
@@ -249,8 +269,7 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
     setChosen(name);
     const at = places.find((other) => other.name === name)?.at;
     if (!at) return;
-    setHelpOpen(false);
-    // What the panel says of it takes room from the map: it stays in the middle of what is left.
+    panel.current!.scrollTo(0, 0);
     setView((now) => (Math.max(now.zoom, zoom) > 1 ? { zoom: Math.max(now.zoom, zoom), center: at } : now));
   }
   function onTap(event: MouseEvent) {
@@ -279,7 +298,7 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
               onChange={(event) => choose(event.target.value, NEAR)}
               className={cx(input, 'min-w-0 flex-1')}
             >
-              <option value="">Elegí un departamento</option>
+              <option value="">Departamento</option>
               {places
                 .toSorted((a, b) => a.name.localeCompare(b.name, 'es'))
                 .map(({ name, people }) => (
@@ -346,17 +365,21 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
               <Tool label="Alejar" d="M3 10h14" off={view.zoom <= 1} onPress={() => setView((now) => zoomed(now, 1 / STEP, size, box))} />
               <Tool
                 label="Ver todo el país"
-                d="M3 10 10 3l7 7M5 9v8h10V9"
+                d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5M7 7h6v6H7z"
                 off={view.zoom === 1 && view.center[0] === size.width / 2 && view.center[1] === size.height / 2}
                 onPress={() => setView(wholeOf(size))}
               />
             </div>
           </div>
-          <div className="max-h-[45dvh] space-y-3 overflow-y-auto overscroll-contain border-t border-hair bg-surface px-4 pt-3 pb-[max(--spacing(3),env(safe-area-inset-bottom))] sm:landscape:col-start-2 sm:landscape:max-h-none sm:landscape:border-t-0 sm:landscape:border-l">
+          <div
+            ref={panel}
+            className="max-h-[45dvh] space-y-3 overflow-y-auto overscroll-contain border-t border-hair bg-surface px-4 pt-3 pb-[max(--spacing(3),env(safe-area-inset-bottom))] sm:landscape:col-start-2 sm:landscape:max-h-none sm:landscape:border-t-0 sm:landscape:border-l"
+          >
             <div aria-live="polite" className="stack">
-              {place && <Found place={place} onLeave={step.left} />}
+              {place ? <Found place={place} onLeave={step.left} /> : <Hint />}
             </div>
-            {legend}
+            {/* Under the map it gives its place to the department, so the map keeps its size. */}
+            <div className={place && 'hidden sm:landscape:block'}>{legend}</div>
             <Details open={isHelpOpen} summary="Cómo se usa el mapa">
               <Gestures of="fingers" className="hidden pointer-coarse:block" />
               <Gestures of="mouse" className="pointer-coarse:hidden" />

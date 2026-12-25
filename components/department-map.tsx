@@ -42,11 +42,14 @@ function Shape({ department }: { department: Coverage }) {
   );
 }
 
-const Legend = () => (
+/** `short` is for the full window, where every line takes room from the map. */
+const Legend = ({ short }: { short?: boolean }) => (
   <div className="text-small">
-    <p className="font-bold">Psiquiatras que sabemos que atienden, cada 100.000 habitantes</p>
-    <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-      {['No encontramos a nadie', ...LEVELS].map((label, level) => (
+    <p className={short ? undefined : 'font-bold'}>
+      {short ? 'El color: cuántos cada 100.000 habitantes.' : 'Psiquiatras que sabemos que atienden, cada 100.000 habitantes'}
+    </p>
+    <ul className={cx('mt-2 flex flex-wrap gap-y-2', short ? 'gap-x-4' : 'gap-x-5')}>
+      {[short ? 'Sin datos' : 'No encontramos a nadie', ...LEVELS].map((label, level) => (
         <li key={label} className="flex items-center gap-2">
           <svg viewBox="0 0 20 20" aria-hidden="true" className="size-5">
             <path d="M1 1h18v18H1z" fill={level ? undefined : HATCH} className={cx('stroke-muted', FILLS[level as Level])} />
@@ -55,7 +58,7 @@ const Legend = () => (
         </li>
       ))}
     </ul>
-    <p className="mt-2">El número de cada departamento es la cantidad de personas.</p>
+    {!short && <p className="mt-2">El número de cada departamento es la cantidad de personas.</p>}
   </div>
 );
 
@@ -67,7 +70,7 @@ export const DepartmentMap = ({ departments }: { departments: Coverage[] }) => (
   <figure>
     <MapWindow
       size={SIZE}
-      legend={<Legend />}
+      legend={<Legend short />}
       places={departments.map(({ name, people, rate, level, publishers, at }) => ({ name, people, rate, level, publishers, at }))}
     />
     <svg viewBox={`0 0 ${SIZE.width} ${SIZE.height}`} role="group" aria-label="Mapa por departamento" className="w-full max-w-text">
