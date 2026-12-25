@@ -35,14 +35,14 @@ export const PSICOTERAPIA: Service[] = [
       },
     ],
     mail: 'asociaciongestalticadeluruguay@gmail.com',
-    site: 'http://www.asociaciongestalticadeluruguay.org/departamentos/atencion-psicologica-y-servicio-social/',
+    site: 'https://www.asociaciongestalticadeluruguay.org/departamentos/atencion-psicologica-y-servicio-social/',
     online: true,
     unknowns: ['Cuánto cuesta la entrevista y cada sesión', 'Qué papeles piden para el arancel especial', 'Horario de la secretaría'],
     checkedOn: '2026-12-24',
     sources: [
       {
         name: 'AGU, Atención psicológica y Servicio Social',
-        url: 'http://www.asociaciongestalticadeluruguay.org/departamentos/atencion-psicologica-y-servicio-social/',
+        url: 'https://www.asociaciongestalticadeluruguay.org/departamentos/atencion-psicologica-y-servicio-social/',
       },
     ],
   },
