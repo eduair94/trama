@@ -121,7 +121,7 @@ export const Subscribe = ({ error, edition = 'general' }: { error?: string; edit
         Lo importante de la semana, los viernes
       </h2>
       {mailReady() ? (
-        <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text gap-4">
+        <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text grid-cols-1 gap-4">
           <Field label="Tu correo" error={error}>
             {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
           </Field>

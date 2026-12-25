@@ -20,7 +20,8 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
         highlight ? 'before:-bottom-7' : 'before:bottom-0',
       )}
     >
-      <span className={cx('absolute top-1 left-0 size-5 border-3 border-line', dot)} />
+      {/* Level with the day at its side, whatever the size of the letters. */}
+      <span className={cx('absolute top-[calc(0.75rem-8px)] left-0 size-5 border-3 border-line', dot)} />
     </div>
     <div className={cx('stack', !highlight && 'pb-7')}>{children}</div>
   </li>
