@@ -4,7 +4,7 @@ import { oldestDay, type SourceConfig } from '@/lib/sources';
 import { clip } from '@/lib/text';
 import { fetchBytes, fetchJson, fetchText } from './http';
 import { readParliament } from './parliament';
-import { NoAnswer, NoRoom, roomForPictures, startPictures } from './ai';
+import { NoRoom, roomForPictures, startPictures } from './ai';
 import { readPdf, type PdfContent } from './pdf';
 import { readPictures } from './pictures';
 
@@ -323,15 +323,10 @@ const withoutResolution = (answer: string) => {
 const MAX_ROWS_TEXT = 8_000;
 /** The text of a PDF, with what its pictures say at the end of their page, and how much was left unread. */
 async function reportText({ pages, lost }: PdfContent, wait: boolean) {
-  const pictures = pages.flatMap((page) => page.pictures);
-  let read: Awaited<ReturnType<typeof readPictures>> = { rows: [], unread: 0 };
-  try {
-    if (pictures.length) read = await readPictures(pictures);
-  } catch (error) {
-    // `wait`: while the model does not answer, the whole text waits.
-    if (wait || !(error instanceof NoAnswer)) throw error;
-    read.unread = pictures.length;
-  }
+  const read = await readPictures(
+    pages.flatMap((page) => page.pictures),
+    wait,
+  );
   let unread = lost + read.unread;
   let room = MAX_ROWS_TEXT;
   let next = 0;

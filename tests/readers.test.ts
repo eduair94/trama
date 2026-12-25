@@ -284,8 +284,8 @@ describe('answers of the ministry to requests for information', () => {
       expect([...picture.slice(1, 4)]).toEqual([...Buffer.from('PNG')]);
       return [
         'Paliperidona | 47224 | PRODUCTO SIN COMERCIALIZACIÓN',
-        tier === 'opus' ? 'Otra | EN TRÁMITE' : 'Otra | APROBADA',
-        'Va | [ilegible]',
+        tier === 'opus' ? 'Otra | 47225 | EN TRÁMITE' : 'Otra | 47225 | APROBADA',
+        'Va | 47226 | [ilegible]',
         'Aprobados',
         'VISTO: la solicitud de una persona.',
         'Autorízase el acceso.',
@@ -315,6 +315,21 @@ describe('answers of the ministry to requests for information', () => {
     expect(body).toMatch(/sin leer: 3\.\]/);
     expect(body).toMatch(/Litio \| 1/);
     expect(body).not.toMatch(/Zuranolona|Esketamina/);
+  });
+  test('what was read before the model stopped answering stands, once the text waits no more', async () => {
+    let asked = 0;
+    seen = () => {
+      // Two readings of the first six pictures; then nothing.
+      if (asked++ < 12) return ['Litio | 1'];
+      throw new NoAnswer('sin respuesta');
+    };
+    const body = await read([...report.slice(0, 14), ...Array<string>(8).fill(PICTURE)], false);
+    expect(body.match(/Litio/g)).toHaveLength(6);
+    expect(body).toMatch(/sin leer: 2\.\]/);
+  });
+  test('a table after a scanned resolution is not read, and it is said', async () => {
+    seen = () => ['VISTO: la solicitud.'];
+    expect(await read([...report.slice(0, 14), PICTURE, PICTURE])).toMatch(/sin leer: 1\.\]/);
   });
   test('the pictures after the first one that is not read are left aside, and it is said', async () => {
     seen = () => ['Litio | 1'];

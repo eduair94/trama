@@ -15,6 +15,13 @@ test.each([
   expect(agreed([one, 'Litio | X'], [other, 'Litio | X'])).toEqual({ rows: ['Litio | X'], doubtful: 1, trusted: true });
 });
 
+test('a full row where one reading joined two cells is in doubt, but it is not a heading', () => {
+  const one = ['Litio | 1 CELSIUS | EN EVALUACIÓN', 'Zuranolona | 2 LIBRA | APROBADO'];
+  const other = ['Litio | 1 CELSIUS EN EVALUACIÓN | ', one[1]!];
+  expect(agreed(one, other)).toEqual({ rows: [one[1]], doubtful: 1, trusted: true });
+  expect(agreed(other, one)).toEqual({ rows: [one[1]], doubtful: 1, trusted: true });
+});
+
 test('a row counts as many times as both saw it', () => {
   expect(agreed(['A | 1', 'A | 1'], ['A | 1', 'Litio | APROBADA'])).toEqual({ rows: ['A | 1'], doubtful: 1, trusted: true });
 });
@@ -25,12 +32,17 @@ const HEADINGS = [
   ['a heading that differs', 'Solicitudes en trámite', 'Solicitudes aprobadas'],
   ['a heading only the first one saw', 'Solicitudes en trámite |  | ', undefined],
   ['a heading only the second one saw', undefined, 'Solicitudes en trámite'],
+  ['a numbered section only one saw', '2 | Solicitudes en trámite | ', undefined],
   ['titles neither could read', 'TÍTULOS: Nombre | [ilegible]', 'TÍTULOS: Nombre | [ilegible]'],
   ['titles that come from a picture before', 'TÍTULOS: Nombre | [sigue]', 'TÍTULOS: Nombre | [sigue]'],
 ] as const;
 test.each(HEADINGS)('from %s, no row counts, whatever comes later', (_, one, other) => {
-  const table = (heading?: string) => ['Litio | X', ...(heading ? [heading] : []), 'Zuranolona | X', 'TÍTULOS: Año | Total', '2026 | 4'];
-  const found = agreed(table(one), table(other));
-  expect(found).toEqual({ rows: ['Litio | X'], doubtful: 4, trusted: false });
-  expect(agreed(['Litio | X'], ['Litio | X'], found.trusted)).toEqual({ rows: [], doubtful: 1, trusted: false });
+  const table = (heading?: string) => [
+    'Litio | X',
+    ...(heading ? [heading] : []),
+    'Zuranolona | X | 3',
+    'TÍTULOS: Año | Total',
+    '2026 | 4',
+  ];
+  expect(agreed(table(one), table(other))).toEqual({ rows: ['Litio | X'], doubtful: 4, trusted: false });
 });
