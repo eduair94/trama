@@ -27,8 +27,9 @@ const ERRORS: Record<string, string> = {
   'no-esta': 'esa nota ya no existe.',
   'ya-atendido': 'ese mensaje ya estaba atendido, o no dejó un correo.',
   'sin-respuesta': 'la respuesta estaba vacía.',
-  'no-salio': 'la respuesta no salió. Volvé atrás para recuperar el texto y probá de nuevo.',
-  dudosa: 'no sabemos si la respuesta salió. Fijate en Resend antes de mandarla otra vez.',
+  enviandose: 'esa respuesta ya se está enviando. Si en quince minutos el mensaje sigue acá, no sabemos si salió.',
+  'no-salio': 'la respuesta no salió. Quedó guardada en el mensaje: probá de nuevo.',
+  dudosa: 'no sabemos si la respuesta salió. Quedó guardada en el mensaje.',
 };
 
 const Login = ({ error }: { error?: string }) => (
@@ -103,6 +104,8 @@ interface Message {
   body: string;
   reply_to: string;
   created_at: string;
+  answer: string;
+  sending_at: string | null;
 }
 
 function Panel() {
@@ -135,8 +138,21 @@ function Panel() {
               {message.reply_to && mailReady() && (
                 <form action="/api/revision" method="post" className="space-y-3">
                   <input type="hidden" name="id" value={message.id} />
+                  {message.sending_at && (
+                    <Small>Esta respuesta empezó a enviarse y no sabemos si salió. Fijate en Resend antes de mandarla otra vez.</Small>
+                  )}
                   <Field label={`Respuesta al mensaje ${message.id}`} hint={`Sale de ${SITE.mail}. Si te contestan, llega a esa casilla.`}>
-                    {(ids) => <textarea {...ids} name="respuesta" required maxLength={8000} rows={6} className={input} />}
+                    {(ids) => (
+                      <textarea
+                        {...ids}
+                        name="respuesta"
+                        defaultValue={message.answer}
+                        required
+                        maxLength={8000}
+                        rows={6}
+                        className={input}
+                      />
+                    )}
                   </Field>
                   <Button strong name="accion" value="responder">
                     Enviar respuesta

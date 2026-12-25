@@ -15,7 +15,7 @@ export const Field = ({
   error?: string;
   children: (ids: Record<string, string | boolean | undefined>) => ReactNode;
 }) => {
-  const id = label.toLowerCase().replace(/[^a-z]+/g, '-');
+  const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const notes = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
   return (
     <div>

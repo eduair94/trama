@@ -187,6 +187,9 @@ const LATER_COLUMNS: { table: string; name: string; type: string; fill?: string 
     type: 'TEXT',
     fill: "UPDATE stories SET published_at = created_at WHERE status IN ('published', 'hidden')",
   },
+  // What the reviewer answers to a message, and since when it is on its way: kept before sending, so a cut loses nothing.
+  { table: 'messages', name: 'answer', type: "TEXT NOT NULL DEFAULT ''" },
+  { table: 'messages', name: 'sending_at', type: 'TEXT' },
 ];
 
 function addLaterColumns(file: DatabaseSync) {

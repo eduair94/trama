@@ -22,9 +22,10 @@ declare global {
   }
 }
 
+const PRESSES = ['mousedown', 'mouseup', 'touchstart', 'touchend'];
 /** Whether this document holds a script of theirs, running or not. */
 const loaded = () => Boolean(window.gtag || window.clarity);
-const load = (src: string) => document.head.append(Object.assign(document.createElement('script'), { src, async: true }));
+const load = (src: string, how = {}) => document.head.append(Object.assign(document.createElement('script'), { src, async: true, ...how }));
 
 function startAnalytics(id: string, page: Record<string, string>) {
   if (window.gtag) return;
@@ -55,13 +56,17 @@ function startAnalytics(id: string, page: Record<string, string>) {
   load(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
 }
 
-/** Clarity without cookies: it cannot tell that two visits are the same person. The text is masked in app/layout.tsx. */
+/**
+ * Clarity without cookies: it cannot tell that two visits are the same person. Its project has them off, which is what
+ * counts before 'consentv2' is read, and 'anonymous' leaves out the one that comes with the script. The text is masked
+ * in app/layout.tsx.
+ */
 function startClarity(id: string) {
   if (window.clarity) window.clarity('start');
   else {
     const queue: unknown[] = [];
     window.clarity = Object.assign((...args: unknown[]) => void queue.push(args), { q: queue });
-    load(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`);
+    load(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`, { crossOrigin: 'anonymous' });
   }
   window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
 }
@@ -81,11 +86,12 @@ function lock() {
 
 /**
  * Runs only for a reader who said yes, and only on the pages lib/measurement.ts names. On the way to any other page the
- * tools are stopped and the document is locked, both before the address changes.
+ * document is locked and the tools are stopped, both before the address changes.
  */
 export function Measurement({ gaId, clarityId }: Tools) {
   const path = usePathname();
-  const query = useSearchParams().toString();
+  // Without the marks of other sites: the router learns later that they left the address, and that is not another visit.
+  const query = new URL(withoutClickIds(`https://trama.invalid/?${useSearchParams()}`)).search;
   const running = useRef(false);
   /** How many times the back button brought this same page back: each one is a visit. */
   const [returns, setReturns] = useState(0);
@@ -97,27 +103,39 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (running.current) window.clarity?.('stop');
       running.current = false;
     };
-    const stopUnlessAgreed = () => {
-      if (!stillAgrees()) stop();
-    };
+    /**
+     * The way out goes first: Clarity answers 'stop' with a last message that carries the address of that moment, which
+     * after the back button is already the private one. It also wakes up by itself after a rest, deaf to an earlier 'stop'.
+     */
     const close = () => {
-      stop();
       if (loaded()) lock();
+      stop();
     };
-    const stopBefore = (address?: string | URL | null) => {
-      if (address && !mayMeasure(String(address), origin)) close();
+    const stopUnlessAgreed = () => {
+      if (!stillAgrees()) close();
+    };
+    /** The router writes the address it knows each time the page is refreshed, with the marks it came with. */
+    const before = (address?: string | URL | null) => {
+      if (!address) return address;
+      if (!mayMeasure(String(address), origin)) close();
+      return withoutClickIds(new URL(address, window.location.href).href);
     };
     const { pushState, replaceState } = window.history;
-    window.history.pushState = function (...args) {
-      stopBefore(args[2]);
-      return pushState.apply(this, args);
+    window.history.pushState = function (state, unused, address) {
+      return pushState.call(this, state, unused, before(address));
     };
-    window.history.replaceState = function (...args) {
-      stopBefore(args[2]);
-      return replaceState.apply(this, args);
+    window.history.replaceState = function (state, unused, address) {
+      return replaceState.call(this, state, unused, before(address));
     };
     const onBack = () => {
       if (!mayMeasure(window.location.href, origin)) close();
+    };
+    /** Clarity notes what is pressed before the click comes: not when it is a link to a page that is not measured, or a phone. */
+    const onPress = (event: Event) => {
+      const link = pressedLink(event);
+      if (!link || !loaded()) return;
+      const otherSite = link.to.protocol.startsWith('http') && link.to.origin !== origin;
+      if (!otherSite && !mayMeasure(link.to.href, origin)) event.stopPropagation();
     };
     /** A left or a right click on a link: Clarity would note where it goes. */
     const onClick = (event: MouseEvent) => {
@@ -141,7 +159,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (event.persisted) setReturns((times) => times + 1);
     };
     const onSubmit = (event: SubmitEvent) => {
-      if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') stop();
+      if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') close();
       const form = event.target as HTMLFormElement;
       if (form.method !== 'get' || !loaded()) return;
       if (mayMeasure(searchAddress(form).href, origin)) return;
@@ -154,6 +172,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
     for (const name of ['pageshow', 'focus', 'visibilitychange']) window.addEventListener(name, stopUnlessAgreed, true);
     window.addEventListener('popstate', onBack, true);
     window.addEventListener('pageshow', onShow);
+    for (const name of PRESSES) window.addEventListener(name, onPress, true);
     window.addEventListener('click', onClick, true);
     window.addEventListener('contextmenu', onClick, true);
     window.addEventListener('submit', onSubmit, true);
@@ -164,6 +183,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       for (const name of ['pageshow', 'focus', 'visibilitychange']) window.removeEventListener(name, stopUnlessAgreed, true);
       window.removeEventListener('popstate', onBack, true);
       window.removeEventListener('pageshow', onShow);
+      for (const name of PRESSES) window.removeEventListener(name, onPress, true);
       window.removeEventListener('click', onClick, true);
       window.removeEventListener('contextmenu', onClick, true);
       window.removeEventListener('submit', onSubmit, true);
@@ -171,10 +191,13 @@ export function Measurement({ gaId, clarityId }: Tools) {
   }, [gaId]);
 
   useEffect(() => {
-    const { href, origin } = window.location;
+    const { origin } = window.location;
+    const href = withoutClickIds(window.location.href);
     if (locked() || !stillAgrees() || !mayMeasure(href, origin) || cameFromPrivate(document.referrer, origin)) return;
+    // Clarity reads the address by itself. The state goes along: the router needs it for the back button.
+    if (href !== window.location.href) window.history.replaceState(window.history.state, '', href);
     // The address stands in for the title: the document's own may still be that of the page before, which can be a search.
-    const page = { page_location: withoutClickIds(href), page_title: path };
+    const page = { page_location: href, page_title: path };
     if (gaId) {
       Object.assign(window, { [`ga-disable-${gaId}`]: false });
       startAnalytics(gaId, page);
