@@ -23,7 +23,7 @@ export default function Law() {
           Es la ley que protege los derechos de quienes usan servicios de salud mental en Uruguay. Qué dice, en palabras simples y con el
           enlace a cada artículo.
         </p>
-        <Small className="mt-2">
+        <Small>
           <Outside href={LAW.url}>Texto oficial completo</Outside>
         </Small>
       </Heading>
@@ -67,7 +67,7 @@ export default function Law() {
               ))}
             </ul>
             {part === 'cierre' && (
-              <p className="mt-3 max-w-text">
+              <p className="max-w-text">
                 Hasta 2025 la ley también prohibía internar en los asilos existentes. En diciembre de 2026 el Parlamento aprobó volver a
                 poner esa prohibición en el artículo 38, pero todavía no encontramos su promulgación.{' '}
                 <Inside href="/seguimiento/vilardebo">El detalle, y qué pasa con el Hospital Vilardebó</Inside>.
@@ -77,7 +77,7 @@ export default function Law() {
         ))}
         <Section id="no-dice" title={SECTIONS['no-dice']}>
           <Bullets items={NOT_IN_LAW} />
-          <p className="mt-3 max-w-text">
+          <p className="max-w-text">
             Los plazos y lo que tiene que cubrir tu prestador están en <Inside href="/ayuda#atenderte">Pedir ayuda</Inside>.
           </p>
         </Section>
@@ -88,8 +88,8 @@ export default function Law() {
                 <h3 className="text-h3">
                   <Day day={day} long />
                 </h3>
-                <p className="mt-1 max-w-text">{text}</p>
-                <Sources sources={sources} className="mt-1" />
+                <p className="max-w-text">{text}</p>
+                <Sources sources={sources} />
               </Row>
             ))}
           </ul>
