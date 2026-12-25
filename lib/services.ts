@@ -145,9 +145,9 @@ export const addressOf = (filters: Filters) => {
   return `/servicios${query && `?${query}`}`;
 };
 
-const DRUGS = 'cocaina marihuana cannabis pasta base crack drogadiccion drogadicto';
+const DRUGS = 'cocaina heroina marihuana cannabis pasta base crack drogadiccion drogadicto';
 const DISORDERS = 'esquizofrenia psicosis psicotico bipolar bipolaridad';
-const DISTRESS = 'panico angustia insomnio ansiedad depresion estres';
+const DISTRESS = 'panico fobia toc tristeza soledad angustia insomnio ansiedad depresion estres';
 /** What people type, and the words the pages use for it. */
 const ALSO = new Map<string, string[]>(
   (
@@ -157,6 +157,7 @@ const ALSO = new Map<string, string[]>(
       [DRUGS, ['droga']],
       ['ludopatia apuestas casino', ['jugar', 'problemas de juego', 'juego patologico']],
       ['tabaquismo tabaco cigarrillo', ['fumar']],
+      ['anciano ancianos ancianas', ['personas mayores']],
       ['anorexia bulimia atracones', ['trastornos alimentarios']],
       [DISORDERS, ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
       [DISTRESS, ['psicoterapia', 'atencion psicologica']],
@@ -165,13 +166,16 @@ const ALSO = new Map<string, string[]>(
   ).flatMap(([typed, used]) => typed.split(' ').map((word): [string, string[]] => [word, [...used]])),
 );
 /** A search that may come from somebody in danger: the help line goes first, and any wording finds who works on this. */
-export const isCrisis = (q = '') => /suicid|autoles|matarme|morir|cortarme|quitarme la vida/.test(plain(q));
+export const isCrisis = (q = '') =>
+  /suicid|autoles|autoelimin|\bmatar(me|se|te)?\b|\bmorir|\bquit\w* la vida|no quier[eo] vivir|(terminar|acabar) con (mi|su|la) vida|(lastimar|cortar)(me|se|te)\b|\bme (corto|lastimo|mato)\b|hacer(me|se) dano/.test(
+    plain(q),
+  );
 
 /** The word without its ending, so "psicólogo" finds "psicología" and "talleres" finds "taller". What is left keeps five letters. */
 const stem = (word: string) => word.replace(/^(.{5,}?)(es|[aeo]s|[aeos])$/, '$1');
 
-const wordsIn = (service: Service) =>
-  plain(
+const wordsIn = (service: Service) => {
+  const text = plain(
     [
       service.name,
       service.summary,
@@ -183,20 +187,29 @@ const wordsIn = (service: Service) =>
       ...service.places.flatMap((place) => [place.name, place.city, place.department]),
     ].join(' '),
   );
+  // The words of its kind. Gambling and tobacco are filed with drugs, and are neither.
+  if (service.kind === 'rehabilitacion') return `${text} rehabilitacion centro`;
+  return service.kind === 'drogas' && /droga|alcohol|sustancias|adiccion/.test(text)
+    ? `${text} drogas alcohol adicciones rehabilitacion centro`
+    : text;
+};
 const matches = (text: string, words: string[]) =>
   words.every((word) => [stem(word), ...(ALSO.get(word) ?? [])].some((option) => text.includes(option)));
 
 export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = SERVICES) => {
-  const words = plain(isCrisis(q) ? 'suicidio' : (q ?? ''))
+  const crisis = isCrisis(q);
+  const words = plain(crisis ? 'suicidio' : (q ?? ''))
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
   return from
     .filter(
       (service) =>
-        (!tipo || service.kind === tipo) &&
-        (!donde || (donde === ONLINE ? service.online : service.places.some((place) => place.department === donde))) &&
-        (!para || service.people.includes(para)) &&
-        (!gratis || service.free) &&
+        // In a crisis no other filter hides who can help. Places to read or complain see nobody, so no age hides them.
+        (crisis ||
+          ((!tipo || service.kind === tipo) &&
+            (!donde || (donde === ONLINE ? service.online : service.places.some((place) => place.department === donde))) &&
+            (!para || tipo === 'informacion' || service.people.includes(para)) &&
+            (!gratis || service.free))) &&
         (!words.length || matches(wordsIn(service), words)),
     )
     .sort((a, b) => byName(a.name, b.name));
@@ -209,7 +222,11 @@ export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = S
 export const unsureServices = ({ para, ...rest }: Filters, from = SERVICES) =>
   findServices(rest, from).filter(
     ({ kind, people }) =>
-      para && kind !== 'informacion' && !people.includes(para) && (para === 'familias' || people.every((person) => person === 'familias')),
+      para &&
+      !isCrisis(rest.q) &&
+      kind !== 'informacion' &&
+      !people.includes(para) &&
+      (para === 'familias' || people.every((person) => person === 'familias')),
   );
 
 /** Filters that are a page of their own for search engines: one kind, or one department with enough in it. */

@@ -134,8 +134,21 @@ describe('search', () => {
     expect(find('psicólogo gratis')).toEqual(['ps']);
     expect(find('constructor')).toEqual([]);
     for (const q of [
-      ...['alcoholismo', 'adicciones', 'cocaina', 'marihuana', 'pasta base', 'crack', 'ludopatia', 'apuestas', 'tabaquismo'],
-      ...['esquizofrenia', 'bipolar', 'anorexia', 'bulimia', 'pánico', 'insomnio', 'angustia', 'estrés', 'autolesión', 'conducta suicida'],
+      ...['alcoholismo', 'adicciones', 'cocaina', 'heroina', 'marihuana', 'pasta base', 'crack', 'ludopatia', 'apuestas', 'tabaquismo'],
+      ...[
+        'esquizofrenia',
+        'bipolar',
+        'anorexia',
+        'bulimia',
+        'pánico',
+        'soledad',
+        'ancianos',
+        'insomnio',
+        'angustia',
+        'estrés',
+        'autolesión',
+        'conducta suicida',
+      ],
       ...[
         'psicólogo gratis',
         'psiquiatra',
@@ -150,15 +163,38 @@ describe('search', () => {
     ])
       expect(findServices({ q }).length, q).toBeGreaterThan(0);
   });
+  test('the kind counts in a search, except gambling and tobacco under drugs', () => {
+    const found = (q: string) => findServices({ q }).map(({ slug }) => slug);
+    for (const { slug } of findServices({ tipo: 'rehabilitacion' })) expect(found('centro de rehabilitacion')).toContain(slug);
+    expect(found('centro de rehabilitacion de drogas')).toContain('portal-amarillo');
+    for (const slug of ['ciudadela', 'portal-amarillo', 'alcoholicos-anonimos']) expect(found('alcoholismo')).toContain(slug);
+    for (const slug of ['jugadores-anonimos', 'jug-anon', 'programa-tabaquismo-fnr']) expect(found('alcohol')).not.toContain(slug);
+    expect(findServices({ tipo: 'informacion', para: 'adultos' })).toEqual(findServices({ tipo: 'informacion' }));
+  });
   test('a search that may come from somebody in danger puts the help line first', () => {
-    for (const q of ['suicidio', 'Autolesión', 'quiero morir']) {
+    for (const q of [
+      ...[
+        'suicidio',
+        'Autolesión',
+        'quiero morir',
+        'me quiero matar',
+        'mi hijo se quiere matar',
+        'no quiero vivir más',
+        'quitarse la vida',
+      ],
+      ...['terminar con mi vida', 'lastimarme', 'cortarse', 'me corto', 'hacerme daño', 'autoeliminación'],
+    ]) {
       expect(isCrisis(q), q).toBe(true);
       expect(
         findServices({ q }).map((found) => found.slug),
         q,
       ).toContain('ultimo-recurso');
     }
-    for (const q of [undefined, '', 'talleres', 'Montevideo']) expect(isCrisis(q)).toBe(false);
+    for (const q of [undefined, '', 'talleres', 'Montevideo', 'corto plazo', 'Matarazzo', 'calidad de vida'])
+      expect(isCrisis(q)).toBe(false);
+    const filtered = { q: 'suicidio', tipo: 'drogas', para: 'ninos', donde: 'Salto' } as const;
+    expect(findServices(filtered)).toEqual(findServices({ q: 'suicidio' }));
+    expect(unsureServices(filtered)).toEqual([]);
   });
   test('who a page does not name is shown apart, not hidden', () => {
     const silent = [

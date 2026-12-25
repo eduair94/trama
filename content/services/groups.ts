@@ -305,7 +305,7 @@ export const APOYO: Service[] = [
     name: 'Último Recurso',
     kind: 'apoyo',
     runBy: 'sociedad-civil',
-    people: [],
+    people: ['familias'],
     summary: 'Organización dedicada a la prevención del suicidio desde 1989, con atención en crisis y apoyo a quienes perdieron a alguien.',
     about: [
       'Atiende en persona y en línea.',

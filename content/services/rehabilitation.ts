@@ -323,7 +323,7 @@ export const REHABILITACION: Service[] = [
     name: 'Centro Nacional de Rehabilitación Psíquica Dr. Alberto Martínez Visca',
     kind: 'rehabilitacion',
     runBy: 'publico',
-    people: ['adultos', 'mayores'],
+    people: ['adultos', 'mayores', 'familias'],
     summary:
       'Centro público y gratuito de rehabilitación en Montevideo para personas con trastornos de salud mental, con centro diurno, apoyo para trabajar y viviendas transitorias.',
     about: [

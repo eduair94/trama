@@ -29,6 +29,8 @@ const PAGES = [
   '/servicios?tipo=drogas&donde=Montevideo&para=adultos',
   '/servicios?donde=En+l%C3%ADnea',
   '/servicios?q=nadaquever',
+  '/servicios?q=suicidio',
+  '/servicios?tipo=apoyo&para=adultos',
   'service?tipo=rehabilitacion',
   'service?tipo=drogas',
   'service?tipo=publico',

@@ -255,7 +255,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Clínica Psicoanalítica de la Unión (Udelar)',
     kind: 'psicoterapia',
     runBy: 'universidad',
-    people: ['ninos', 'adolescentes', 'adultos'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Clínica de la Facultad de Psicología pensada sobre todo para gente del barrio La Unión.',
     about: [
       'La ofrece la Facultad de Psicología de la Udelar.',
@@ -427,7 +427,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'DBT Uruguay',
     kind: 'psicoterapia',
     runBy: 'privado',
-    people: [],
+    people: ['familias'],
     summary: 'Programa de terapia dialéctico comportamental (DBT) para trastorno límite de la personalidad y desregulación emocional.',
     about: [
       'El tratamiento dura un año. Puede ser en grupo, o en grupo y también individual.',

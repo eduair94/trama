@@ -1175,6 +1175,10 @@ export const DROGAS: Service[] = [
     checkedOn: '2026-12-24',
     sources: [
       {
+        name: 'Junta Departamental de Drogas de Montevideo, Guía de recursos',
+        url: 'https://montevideo.gub.uy/sites/default/files/documentos/jddguiaderecursosmontevideo.pdf',
+      },
+      {
         name: 'Junta Nacional de Drogas, Centros de Atención',
         url: 'https://www.gub.uy/junta-nacional-drogas/tramites-y-servicios/servicios/centros-atencion',
       },
