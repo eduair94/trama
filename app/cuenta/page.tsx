@@ -113,9 +113,6 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
                 </ul>
               </Box>
             )}
-            <Box title="Avisos">
-              <Notices publicKey={noticeKeys().publicKey} known={devicesOf(reader.id).map((device) => device.endpoint)} />
-            </Box>
             <Box title="Boletín de los viernes">
               <PostForm action="/api/cuenta/boletin" className="stack">
                 <Radios legend="A tu correo" name="edicion" options={{ no: 'No recibirlo', ...EDITIONS }} checked={edition ?? 'no'} />
@@ -147,6 +144,10 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
                   <Button strong>Borrar todo</Button>
                 </PostForm>
               </Details>
+            </Box>
+            {/* The last one: it grows when the browser says whether it takes notices, and would move what is about to be pressed. */}
+            <Box title="Avisos">
+              <Notices publicKey={noticeKeys().publicKey} known={devicesOf(reader.id).map((device) => device.endpoint)} />
             </Box>
           </>
         }

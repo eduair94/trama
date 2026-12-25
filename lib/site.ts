@@ -25,18 +25,43 @@ export const FAMILY = {
   ],
 } as const;
 
-/** Main sections, in the order of the header. */
-export const NAV = [
-  { href: '/noticias', label: 'Noticias' },
-  { href: '/seguimiento', label: 'Seguimiento' },
-  { href: '/adicciones', label: 'Adicciones' },
-  { href: '/trastornos', label: 'Trastornos' },
-  { href: '/beneficios', label: 'Beneficios' },
-  { href: '/servicios', label: 'Servicios' },
-  { href: '/psiquiatras', label: 'Psiquiatras' },
-  { href: '/datos', label: 'Datos' },
-  { href: '/investigacion', label: 'Investigación' },
+/** The pages of the site by what the reader comes for: the header, the menu and the footer list them from here. */
+export const SECTIONS = [
+  {
+    title: 'Atención y apoyo',
+    links: [
+      { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
+      { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },
+      { href: '/adicciones', label: 'Adicciones', about: 'Por dónde empezar, teléfonos y grupos' },
+      { href: '/trastornos', label: 'Trastornos', about: 'Por dónde empezar y qué grupos hay' },
+      { href: '/consulta', label: 'Tu consulta', about: 'Qué contar y qué preguntar al psiquiatra' },
+      { href: '/familias', label: 'Para familiares', about: 'Cómo acompañar y cómo cuidarte' },
+      { href: '/apps', label: 'Apps', about: 'Qué dicen los estudios y cuánto cuestan' },
+      { href: '/recursos', label: 'Webs y recursos', about: 'Páginas oficiales y fuentes confiables' },
+    ],
+  },
+  {
+    title: 'Derechos y beneficios',
+    links: [
+      { href: '/beneficios', label: 'Beneficios', about: 'Boletos, subsidios, pensiones y cuidados' },
+      { href: '/guia', label: 'Derechos y trámites', about: 'Internación, historia clínica, licencias y recetas' },
+      { href: '/ley-de-salud-mental', label: 'Ley de Salud Mental', about: 'Qué dice, en palabras simples' },
+    ],
+  },
+  {
+    title: 'Actualidad',
+    links: [
+      { href: '/noticias', label: 'Noticias', about: 'Qué pasó, con todas las fuentes' },
+      { href: '/seguimiento', label: 'Seguimiento', about: 'Qué se prometió y para cuándo' },
+      { href: '/tratamientos', label: 'Tratamientos', about: 'Qué se autoriza, qué se cubre y quién lo indica' },
+      { href: '/datos', label: 'Datos', about: 'Cifras oficiales y cómo leerlas' },
+      { href: '/investigacion', label: 'Investigación', about: 'Tesis, artículos y qué falta estudiar' },
+      { href: '/profesionales', label: 'Profesionales', about: 'Normativa, llamados y cursos' },
+      { href: '/boletin', label: 'Boletín', about: 'Lo importante de la semana, los viernes' },
+    ],
+  },
 ] as const;
+export type SectionGroup = (typeof SECTIONS)[number];
 
 export const TOPICS = {
   atencion: { label: 'Atención', symbol: 'casa' },
