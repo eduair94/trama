@@ -5,6 +5,7 @@ import {
   ATTEMPT_RATES_2024,
   ATTEMPTS,
   ATTEMPTS_AND_PEOPLE,
+  DEATHS_WITHOUT_AGE_1997_2001,
   POPULATION,
   SCHOOL_SURVEY,
   SUICIDE_BY_DEPARTMENT,
@@ -57,6 +58,7 @@ const older = rise.bands.at(-1)!;
 const ratioOf = (sex: 'men' | 'women', age: string) => attemptsPerDeath.find((row) => row.sex === sex && row.age === age)!;
 const olderMen = ratioOf('men', '65 o más');
 const girls = ratioOf('women', '10 a 19');
+const allRecords = attemptsPerDeath.reduce((total, row) => total + row.records, 0);
 const [firstYear, lastYear] = [repeats[0]!, repeats.at(-1)!];
 const [rocha, montevideo] = [departmentsNoise.rows[0]!, departmentsNoise.rows.at(-1)!];
 const intentIn = (year: number) => UNCLEAR_DEATHS.find((row) => row.year === year)!.intent;
@@ -81,7 +83,7 @@ export const DEPRESSION_STUDIES: {
   {
     who: 'Estudiantes de medicina, por formulario web',
     year: 2022,
-    people: 2215,
+    people: 2147,
     scale: 'Beck II',
     any: 64.2,
     strict: 43.9,
@@ -140,8 +142,8 @@ export const CONCLUSIONS: Conclusion[] = [
     id: 'encuesta-y-registro',
     title: 'En la adolescencia, el registro ve una parte chica de los intentos',
     finding: [
-      `En la encuesta escolar de ${SCHOOL_SURVEY.year}, ${one(SCHOOL_SURVEY.women.share)} de cada 100 alumnas de 13 a 17 años dijeron que habían intentado suicidarse en el último año. El registro oficial anotó en 2024 menos de 1 intento cada 100 mujeres de 15 a 19, la edad con la tasa más alta.`,
-      `La encuesta da unas ${whole(schoolAndRegister.women.times)} veces más en mujeres y unas ${whole(schoolAndRegister.men.times)} en varones. Con el extremo más bajo de su margen de error, la diferencia sigue siendo de ${whole(schoolAndRegister.women.atLeast)} y ${whole(schoolAndRegister.men.atLeast)} veces. La distancia es mayor en los varones: el registro los ve todavía menos.`,
+      `En la encuesta escolar de ${SCHOOL_SURVEY.year}, ${one(SCHOOL_SURVEY.women.share)} de cada 100 alumnas de 13 a 17 años dijeron que habían intentado suicidarse en el último año. El registro oficial anotó en 2024 menos de 1 intento cada 100 mujeres de 15 a 19, y todavía menos en varones.`,
+      `Comparada con esa tasa de 15 a 19 años, la encuesta da unas ${whole(schoolAndRegister.women.times)} veces más en mujeres y unas ${whole(schoolAndRegister.men.times)} en varones. Con el extremo más bajo de su margen de error, la diferencia sigue siendo de ${whole(schoolAndRegister.women.atLeast)} y ${whole(schoolAndRegister.men.atLeast)} veces. La distancia es mayor en los varones.`,
     ],
     sources: [SCHOOL_SURVEY.source, ATTEMPT_RATES_2024.source],
     known: {
@@ -169,11 +171,11 @@ export const CONCLUSIONS: Conclusion[] = [
     title: 'En los varones mayores hay menos intentos registrados que muertes',
     finding: [
       `En varones de 65 años o más hay ${decimal(olderMen.ratio)} intentos registrados por cada muerte. En mujeres de 10 a 19 hay unos ${whole(girls.ratio)}.`,
-      'Una prevención que empieza cuando alguien llega a la emergencia por un intento alcanza sobre todo a mujeres jóvenes. Para los varones mayores tendría que empezar antes, en otra consulta.',
+      `Una prevención que empieza cuando alguien llega a la emergencia por un intento casi no los alcanza: son ${percent(olderMen.records / allRecords)} de cada 100 registros. Para ellos tendría que empezar antes, en otra consulta.`,
     ],
     sources: [ATTEMPT_RATES_2024.source, VITAL_STATISTICS, POPULATION],
     known: {
-      text: 'Está publicada la relación para todo el país (6,4 intentos registrados por muerte en 2023) y que los intentos son más en mujeres y las muertes más en varones. No encontramos la relación por edad y sexo a la vez.',
+      text: 'Está publicada la relación para todo el país (unos 6 intentos registrados por muerte en 2023) y que los intentos son más en mujeres y las muertes más en varones. No encontramos la relación por edad y sexo a la vez.',
       sources: [REGISTER_ARTICLE],
     },
     limits: [
@@ -196,17 +198,18 @@ export const CONCLUSIONS: Conclusion[] = [
     title: 'La suba desde fines de los 90 no es de todas las edades',
     finding: [
       `Entre 1997-2001 y 2021-2025, la tasa de 20 a 34 años se duplicó: de ${one(young!.before)} a ${one(young!.now)} cada 100.000. La de 65 o más no subió: pasó de ${one(older.before)} a ${one(older.now)}.`,
-      `Si cada edad hubiera mantenido la tasa de antes, en los últimos cinco años habrían muerto unas ${whole(rise.extra)} personas menos. ${percent(young!.share)} de cada 100 de esa diferencia tenían de 20 a 34 años. Que la población envejeciera explica poco: sola, habría llevado la tasa de ${one(rise.before)} a ${one(rise.byAgeing)}, y es de ${one(rise.now)}.`,
+      `Si cada edad hubiera mantenido la tasa de antes, en los últimos cinco años habrían muerto unas ${whole(rise.extra)} personas menos. La suba está en las personas menores de 65. De las muertes que agregó, ${percent(young!.share)} de cada 100 fueron de personas de 20 a 34. Que la población envejeciera explica poco: sola, habría llevado la tasa de ${one(rise.before)} a ${one(rise.byAgeing)}, y es de ${one(rise.now)}.`,
       `Los varones mayores siguen teniendo la tasa más alta: ${one(rise.olderMen.now)}.`,
     ],
     sources: [VITAL_STATISTICS, POPULATION],
     known: {
-      text: 'La suba entre los 10 y los 29 años está publicada hasta 2021. No encontramos la comparación de todas las edades hasta 2025 ni cuánto aporta cada una a la diferencia.',
-      sources: [YOUTH_ARTICLE],
+      text: 'La suba entre los 10 y los 29 años está publicada hasta 2021. También, que entre 2005 y 2015 la tasa de los varones mayores de Uruguay estaba entre las más altas de ocho países. No encontramos la comparación de todas las edades hasta 2025 ni cuánto aporta cada una a la diferencia.',
+      sources: [YOUTH_ARTICLE, { name: 'Cárdenas, 2021', url: 'https://doi.org/10.31406/relap2021.v15.i2.n29.1' }],
     },
     limits: [
       'Compara dos períodos y no lo que pasó en el medio. Dejamos afuera 2002, que tuvo una tasa mucho más alta que los años de al lado.',
       'Muestra quiénes, y no por qué. El suicidio no tiene una sola causa.',
+      `Quedaron afuera ${DEATHS_WITHOUT_AGE_1997_2001.men + DEATHS_WITHOUT_AGE_1997_2001.women} muertes de 1997 a 2001 sin edad registrada. Si se repartieran como las demás, las ${whole(rise.extra)} serían unas ${whole(rise.withoutAge)} menos.`,
       'Las tasas son sobre la población de 10 años o más, por eso no coinciden con las que publica el MSP.',
     ],
     study: {
@@ -222,18 +225,18 @@ export const CONCLUSIONS: Conclusion[] = [
   },
   {
     id: 'baja-2025',
-    title: 'La baja de 2025 se nota sobre todo en las personas mayores',
+    title: 'La tasa de 2025 bajó más en las personas mayores',
     finding: [
-      `En las personas de 65 años o más, la tasa de 2025 fue ${percent(drop.over65.change)} % más baja que la de 2021 a 2024. En las menores de 65, ${percent(drop.under65.change)} %.`,
+      `En las personas de 65 años o más, la tasa de 2025 fue ${percent(drop.over65.change)} % más baja que la de 2021 a 2024. En las menores de 65, ${percent(drop.under65.change)} %. En cantidad de muertes la baja se reparte: unas ${whole(drop.over65.fewer)} menos en las mayores y ${whole(drop.under65.fewer)} en el resto.`,
       `De 20 a 34 años, donde se concentra la suba de las últimas décadas, bajó ${percent(drop.bands[1]!.change)} %: una diferencia que puede ser azar.`,
     ],
     sources: [VITAL_STATISTICS, POPULATION],
     known: {
-      text: 'El MSP informó la baja total y pidió interpretarla con cautela. No encontramos publicado en qué edades se concentra.',
+      text: 'El MSP informó la baja total y pidió interpretarla con cautela. No encontramos la comparación por edades con los años anteriores.',
       sources: [ATTEMPTS.at(-1)!.source],
     },
     limits: [
-      'Es un solo año. En 1999 hubo una baja parecida, y en 2000 la tasa volvió a subir.',
+      'Es un solo año, y la tasa del país sube y baja de un año a otro.',
       'Miramos los grupos después de conocer los datos: es una pista para seguir y no una prueba.',
       `No parece que las muertes hayan pasado a otra categoría: las de intención no determinada fueron ${intentIn(2024)} en 2024 y ${intentIn(2025)} en 2025.`,
     ],

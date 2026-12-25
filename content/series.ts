@@ -190,13 +190,16 @@ export const ATTEMPTS: { year: number; records: number; note?: string; source: S
   },
 ];
 
+/** Deaths by suicide with no age on record in the first period of `SUICIDE_RISK`, from the same files. */
+export const DEATHS_WITHOUT_AGE_1997_2001 = { men: 29, women: 1 };
+
 /** Deaths and person-years (mid-year population of each year, added up) of one sex in one age group. */
 type Risk = [deaths: number, personYears: number];
 /**
  * Deaths by suicide and population of the same years, by five-year age group (the last one is 90 and over), in three
  * periods: 1997-2001, 2021-2024 and 2025. Deaths come from the yearly files of `VITAL_STATISTICS`; 1997 is the first year with
  * the current classification of causes, and 2002 is left out because it was the year of the crisis. Deaths with no age on record
- * (30 in the first period) are not here. Read on 2026-12-25.
+ * (`DEATHS_WITHOUT_AGE_1997_2001`) are not here. Read on 2026-12-25.
  */
 export const SUICIDE_RISK: { from: number; men: [Risk, Risk, Risk]; women: [Risk, Risk, Risk] }[] = [
   {

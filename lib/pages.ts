@@ -117,7 +117,7 @@ export const PAGES = {
     sensitive: true,
   },
   '/investigacion/conclusiones': {
-    title: 'Conclusiones nuevas y temas de tesis en salud mental',
+    title: 'Hipótesis y temas de tesis en salud mental de Uruguay',
     description:
       'Qué aparece al cruzar estudios y cifras oficiales de salud mental en Uruguay que estaban por separado, y qué tesis podría salir de cada hallazgo.',
     headline: 'Lo que aparece al cruzar los datos de salud mental en Uruguay',

@@ -1,6 +1,7 @@
 import {
   ATTEMPT_RATES_2024,
   ATTEMPTS_AND_PEOPLE,
+  DEATHS_WITHOUT_AGE_1997_2001,
   POPULATION_BY_DEPARTMENT,
   SCHOOL_SURVEY,
   SUICIDE_BY_DEPARTMENT,
@@ -35,10 +36,10 @@ const yearsIn = (ages: Ages, periods: Period[], sexes = BOTH) =>
 const rateIn = (ages: Ages, periods: Period[], sexes = BOTH) => (deathsIn(ages, periods, sexes) / yearsIn(ages, periods, sexes)) * 100_000;
 
 /** Deaths there would have been in `now` if each age and sex had kept the rate it had in `before`. */
-const expectedIn = (ages: Ages, now: Period[], before: Period[]) =>
+const expectedIn = (ages: Ages, now: Period[], before: Period[], sexes = BOTH) =>
   sum(
     groupsOf(ages).flatMap((group) =>
-      BOTH.map((sex) => {
+      sexes.map((sex) => {
         const total = (periods: Period[], index: 0 | 1) => sum(periods.map((period) => group[sex][period][index]));
         return (total(before, 0) / total(before, 1)) * total(now, 1);
       }),
@@ -59,8 +60,16 @@ export const rise = {
     before: rateIn(band, [OLD]),
     now: rateIn(band, FIVE_YEARS),
     extra: extraIn(band),
-    share: extraIn(band) / extraIn(EVERYONE),
+    /** Of the deaths added by the groups whose rate rose; the others take some away from the total. */
+    share: Math.max(0, extraIn(band)) / sum(BANDS.map((one) => Math.max(0, extraIn(one)))),
   })),
+  /** What `extra` would lose if the first period's deaths without an age were spread like the rest. */
+  withoutAge: sum(
+    BOTH.map(
+      (sex) => (expectedIn(EVERYONE, FIVE_YEARS, [OLD], [sex]) * DEATHS_WITHOUT_AGE_1997_2001[sex]) / deathsIn(EVERYONE, [OLD], [sex]),
+    ),
+  ),
+  youngMen: rateIn(BANDS[1]!, FIVE_YEARS, ['men']),
   olderMen: { before: rateIn(BANDS[3]!, [OLD], ['men']), now: rateIn(BANDS[3]!, FIVE_YEARS, ['men']) },
 };
 
@@ -68,7 +77,7 @@ export const rise = {
 const dropOf = (ages: Ages) => {
   const before = rateIn(ages, [RECENT]);
   const now = rateIn(ages, [LAST]);
-  return { before, now, change: now / before - 1 };
+  return { before, now, change: now / before - 1, fewer: (before * yearsIn(ages, [LAST])) / 100_000 - deathsIn(ages, [LAST]) };
 };
 export const drop = {
   bands: BANDS.map((band) => ({ label: band.label, deaths: deathsIn(band, [LAST]), ...dropOf(band) })),
@@ -120,7 +129,7 @@ export const attemptsPerDeath = BANDS.flatMap((band) =>
   }),
 );
 
-/** How many times higher the share of the school survey is than the highest rate of the register for the same sex, with the low end of its margin. */
+/** How many times higher the survey's share (13 to 17 years) is than the register's rate from 15 to 19, which is higher than from 10 to 14. */
 const adolescents = (sex: Sex) => {
   const registered = ATTEMPT_RATES_2024[sex][1]! / 1000;
   return {

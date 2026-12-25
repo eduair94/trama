@@ -8,6 +8,7 @@ import { attemptsPerDeath, departmentsNoise, drop, rise } from '@/lib/conclusion
 import { staticMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
 import { trailData } from '@/lib/structured';
+import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion/conclusiones');
 
@@ -99,7 +100,7 @@ const TABLES: Record<string, ReactNode> = {
           value: study.who,
         },
         study.scale,
-        study.people,
+        { show: thousands(study.people), value: study.people },
         share(study.any),
         share(study.strict),
       ])}
@@ -129,7 +130,7 @@ const Entry = ({ conclusion }: { conclusion: Conclusion }) => {
           <h3 className="mb-1 font-bold">Por qué puede estar mal</h3>
           <Bullets items={limits} />
         </div>
-        <Box title="Una tesis posible" tone="wash">
+        <Box title="Una tesis posible" tone="wash" level={3}>
           <p>
             <strong>{study.question}</strong>
           </p>
@@ -160,6 +161,7 @@ export default function Conclusions() {
           Pusimos juntos estudios y cifras oficiales que estaban por separado. Salieron {CONCLUSIONS.length} conclusiones que no encontramos
           publicadas, y de cada una, una tesis posible.
         </p>
+        <p>Son hipótesis: las calculó una inteligencia artificial y ningún especialista las revisó.</p>
       </Heading>
       <Columns
         aside={

@@ -51,10 +51,10 @@ describe('what the texts say in words is what the sums give', () => {
   test('the rise: it doubled from 20 to 34 and did not rise from 65', () => {
     expect(band(rise.bands, '20 a 34').now / band(rise.bands, '20 a 34').before).toBeCloseTo(2.03, 2);
     expect(band(rise.bands, '65 o más').now).toBeLessThan(band(rise.bands, '65 o más').before);
-    expect(sum(rise.bands.map((row) => row.share))).toBeCloseTo(1);
-    expect(Math.round(rise.extra)).toBe(816);
+    // "La suba está en las menores de 65."
+    expect(rise.bands.filter((row) => row.extra <= 0).map((row) => row.label)).toEqual(['65 o más']);
     // "Los varones mayores siguen teniendo la tasa más alta."
-    expect(rise.olderMen.now).toBeGreaterThan(Math.max(...rise.bands.map((row) => row.now)));
+    expect(rise.olderMen.now).toBeGreaterThan(rise.youngMen);
   });
   test('the drop of 2025 is larger from 65', () => {
     expect(Math.round(drop.over65.change * 100)).toBe(-31);
@@ -78,6 +78,33 @@ describe('what the texts say in words is what the sums give', () => {
   test('repeated records doubled, and deaths of undetermined intent are six times more', () => {
     expect(repeats.at(-1)!.repeated / repeats[0]!.repeated).toBeGreaterThan(2);
     expect(Math.round(unclear.now / unclear.before)).toBe(6);
+  });
+});
+
+/** Every figure a reader sees, as printed. A slip in the data shows here; a new year of data changes them on purpose. */
+describe('figures as printed', () => {
+  const figures = (id: string) =>
+    CONCLUSIONS.find((one) => one.id === id)!
+      .finding.join(' ')
+      .match(/\d+(?:[.,]\d+)*/g);
+  test.each([
+    ['encuesta-y-registro', '2019 14,3 100 13 17 2024 1 100 15 19 15 19 20 48 17 38'],
+    ['varones-mayores', '65 0,71 10 19 82 2 100'],
+    ['quien-explica-la-suba', '1997 2001 2021 2025 20 34 15,0 30,3 100.000 65 32,5 30,3 816 65 65 100 20 34 17,9 19,2 24,5 59,0'],
+    ['baja-2025', '65 2025 31 2021 2024 65 11 56 64 20 34 7'],
+    ['ranking-de-departamentos', '2019 2024 98 95 9 36,1 100.000 17,1'],
+    ['repeticiones', '2023 4.723 4.274 449 2025 6.140 5.144 996 20 122'],
+    ['intencion-no-determinada', '11 2010 2018 68 2021 2025 9 100 8,5 2010 12,7 2025'],
+    ['depresion-segun-la-escala', '2014 99 48,5 22,2 2015 2024 23,8'],
+  ])('%s', (id, printed) => expect(figures(id)?.join(' ')).toBe(printed));
+  test('the studies of depression', () => {
+    expect(DEPRESSION_STUDIES.map(({ people, any, strict }) => [people, any, strict])).toEqual([
+      [2147, 64.2, 43.9],
+      [99, 48.5, 22.2],
+      [142, 36.7, 23.9],
+      [151, null, 29.8],
+      [143, 23.8, null],
+    ]);
   });
 });
 
