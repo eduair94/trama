@@ -11,15 +11,15 @@ export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const dev = process.env.NODE_ENV === 'development';
   const answer = request.cookies.get(ANSWER_COOKIE)?.value;
-  const measured = hasAgreed(answer, request.headers) ? ` ${MEASUREMENT_HOSTS}` : '';
+  const agreed = hasAgreed(answer, request.headers);
   const policy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     // React writes style attributes (bar widths); no inline <style> comes from content.
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data:${measured}`,
+    `img-src 'self' data:${agreed ? ` ${MEASUREMENT_HOSTS.image}` : ''}`,
     "font-src 'self'",
-    `connect-src 'self'${dev ? ' ws:' : ''}${measured}`,
+    `connect-src 'self'${dev ? ' ws:' : ''}${agreed ? ` ${MEASUREMENT_HOSTS.connect}` : ''}`,
     // The one that shows notices (app/sw.js). By default it would follow the rule of scripts, which asks for a nonce.
     "worker-src 'self'",
     "object-src 'none'",
@@ -41,7 +41,7 @@ export function proxy(request: NextRequest) {
     /^\/(?:revision|cuenta)(?:\/|$)/.test(request.nextUrl.pathname) ? 'private, no-store' : 'private, no-cache',
   );
   // A yes from before the browser began to refuse: it becomes a no, and Analytics' cookies end.
-  if (answer === 'si' && refusesSharing(request.headers))
+  if (answer && answer !== 'no' && refusesSharing(request.headers))
     for (const cookie of answerCookies('no', measurementTools())) response.headers.append('Set-Cookie', cookie);
   return response;
 }

@@ -8,7 +8,7 @@ import { addDays, today } from './dates';
 export interface SourceConfig {
   id: string;
   name: string;
-  reader: 'rss' | 'gub' | 'wordpress' | 'asse' | 'pubmed' | 'instagram' | 'parliament' | 'norms' | 'answers' | 'push';
+  reader: 'rss' | 'gub' | 'wordpress' | 'asse' | 'pubmed' | 'instagram' | 'parliament' | 'norms' | 'answers' | 'observatorio' | 'push';
   url: string;
   home: string;
   official?: boolean;
@@ -123,6 +123,18 @@ export const SOURCES: SourceConfig[] = [
   rss('carasycaretas', 'Caras y Caretas', 'https://www.carasycaretas.com.uy/rss/pages/home.xml', 'https://www.carasycaretas.com.uy/'),
   // A subscription newspaper that turns bots away: titles and links arrive through /api/pistas, and never carry a story.
   { id: 'elpais', name: 'El País', reader: 'push', url: '', home: 'https://www.elpais.com.uy/', lead: true },
+  {
+    id: 'observatorio-salud',
+    name: 'Observatorio del Sistema de Salud',
+    reader: 'observatorio',
+    url: 'https://observatoriosalud.org.uy/buscar?q=salud+mental',
+    home: 'https://observatoriosalud.org.uy/',
+    // Its robots.txt says `use=reference`: index and link, not summarize. Its news also retell newspapers read above.
+    lead: true,
+    // The search reads whole texts, and a title may not name the subject.
+    all: true,
+    every: 180,
+  },
   {
     id: 'pubmed',
     name: 'PubMed',

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { NextRequest } from 'next/server';
-import { answerCookies, cameFromPrivate, companies, mayMeasure, withoutClickIds } from '@/lib/measurement';
+import { answerCookies, cameFromPrivate, companies, hasAnswered, mayMeasure, withoutClickIds } from '@/lib/measurement';
 import { cameFrom } from '@/lib/requests';
 import { SITE } from '@/lib/site';
 import { proxy } from '@/proxy';
@@ -90,10 +90,11 @@ test('a visit that comes from one of those pages is not measured either', () => 
 });
 test('the marks other sites add to a link are not passed on', () => {
   expect(withoutClickIds(`${HERE}/?utm_source=x&fbclid=abc&gclid=d`)).toBe(`${HERE}/?utm_source=x`);
+  expect(withoutClickIds(`${HERE}/noticias?tema=a%20b`)).toBe(`${HERE}/noticias?tema=a%20b`);
 });
 test('a no also ends the cookies a yes had left', () => {
   const tools = { gaId: 'G-ABC123' };
-  expect(answerCookies('si', tools)).toEqual(['medicion=si; Path=/; Secure; SameSite=Lax; Max-Age=15552000']);
+  expect(answerCookies('si', tools)).toEqual(['medicion=si-2; Path=/; Secure; SameSite=Lax; Max-Age=15552000']);
   expect(answerCookies('no', tools).slice(1)).toEqual(['trama_ga=; Path=/; Max-Age=0', 'trama_ga_ABC123=; Path=/; Max-Age=0']);
 });
 test('the question names only the companies in use', () => {
@@ -106,12 +107,18 @@ test('the question names only the companies in use', () => {
 test('pages may reach another site only for a reader who agreed', () => {
   const refusing = new NextRequest(`${HERE}/`, { headers: { cookie: 'medicion=si', 'sec-gpc': '1' } });
   expect(proxy(refusing).headers.getSetCookie()[0]).toMatch(/^medicion=no;/);
-  expect(proxy(new NextRequest(`${HERE}/`, { headers: { cookie: 'medicion=si' } })).headers.getSetCookie()).toEqual([]);
+  expect(proxy(new NextRequest(`${HERE}/`, { headers: { cookie: 'medicion=si-2' } })).headers.getSetCookie()).toEqual([]);
   const policy = (cookie?: string, more = {}) =>
     proxy(new NextRequest(`${HERE}/`, { headers: { ...(cookie && { cookie }), ...more } })).headers.get('Content-Security-Policy')!;
-  for (const cookie of [undefined, 'medicion=no', 'medicion=otra']) expect(policy(cookie)).not.toContain('https:');
-  expect(policy('medicion=si', { 'sec-gpc': '1' })).not.toContain('https:');
-  expect(policy('medicion=si')).toMatch(/connect-src 'self' https:\/\/www\.googletagmanager\.com/);
+  for (const cookie of [undefined, 'medicion=no', 'medicion=otra', 'medicion=si']) expect(policy(cookie)).not.toContain('https:');
+  expect(policy('medicion=si-2', { 'sec-gpc': '1' })).not.toContain('https:');
+  const agreed = policy('medicion=si-2');
+  expect(agreed).toMatch(/connect-src 'self' https:\/\/www\.googletagmanager\.com.*clarity\.ms/);
+  // Clarity's image leaves Microsoft's advertising cookie.
+  expect(agreed.match(/img-src[^;]*/)![0]).not.toContain('clarity');
+});
+test('a yes given before Microsoft was named is asked again, and a no is not', () => {
+  expect([undefined, 'si', 'si-2', 'no'].map(hasAnswered)).toEqual([false, false, true, true]);
 });
 test('an answer goes back to the page it was given on, never to another site', () => {
   const from = (referer?: string) => cameFrom(new Request('https://interno.local/api/medicion', { headers: referer ? { referer } : {} }));

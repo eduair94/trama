@@ -147,8 +147,8 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [SCHOOL_SURVEY.source, ATTEMPT_RATES_2024.source],
     known: {
-      text: 'El MSP ya avisa que el registro cuenta sólo lo que llega a una emergencia. No encontramos que alguien lo haya comparado con la encuesta escolar para saber cuánto falta.',
-      sources: [MSP_2025, REGISTER_ARTICLE],
+      text: 'El MSP ya avisa que el registro cuenta sólo lo que llega a una emergencia. Otro trabajo analizó la misma encuesta para ver qué se asocia con los intentos, sin compararla con el registro. No encontramos que alguien lo haya comparado con la encuesta escolar para saber cuánto falta.',
+      sources: [MSP_2025, REGISTER_ARTICLE, { name: 'Santillán y otros, 2025', url: 'https://doi.org/10.18004/rspp.2025.abr.03' }],
     },
     limits: [
       'Son años distintos: 2019 y 2024.',
@@ -203,8 +203,13 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [VITAL_STATISTICS, POPULATION],
     known: {
-      text: 'La suba entre los 10 y los 29 años está publicada hasta 2021. También, que entre 2005 y 2015 la tasa de los varones mayores de Uruguay estaba entre las más altas de ocho países. No encontramos la comparación de todas las edades hasta 2025 ni cuánto aporta cada una a la diferencia.',
-      sources: [YOUTH_ARTICLE, { name: 'Cárdenas, 2021', url: 'https://doi.org/10.31406/relap2021.v15.i2.n29.1' }],
+      text: 'La suba entre los 10 y los 29 años está publicada hasta 2021. También, que entre 2005 y 2015 la tasa de los varones mayores de Uruguay estaba entre las más altas de ocho países, y que entre 2002 y 2019 la tasa de 65 o más no bajó. Un estudio de 1887 a 2010 encontró subas tanto de 15 a 34 años como en mayores de 65, sobre todo en 2002 y 2010. No encontramos la comparación de todas las edades hasta 2025 ni cuánto aporta cada una a la diferencia.',
+      sources: [
+        YOUTH_ARTICLE,
+        { name: 'Cárdenas, 2021', url: 'https://doi.org/10.31406/relap2021.v15.i2.n29.1' },
+        { name: 'Rojas Cabrera y otros, 2025', url: 'https://pubmed.ncbi.nlm.nih.gov/40239422/' },
+        { name: 'Vignolo y otros, 2013', url: 'https://doaj.org/article/0023c957c92d4acda8a12938a8d3734d' },
+      ],
     },
     limits: [
       'Compara dos períodos y no lo que pasó en el medio. Dejamos afuera 2002, que tuvo una tasa mucho más alta que los años de al lado.',
@@ -259,8 +264,12 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [SUICIDE_BY_DEPARTMENT.source, POPULATION],
     known: {
-      text: 'El MSP advierte que las tasas de los departamentos chicos oscilan mucho. No encontramos que alguien haya medido cuánto de esa oscilación es azar.',
-      sources: [{ ...SUICIDE_BY_DEPARTMENT.source, name: 'MSP, 17/07/2025, pág. 15' }],
+      text: 'El MSP advierte que las tasas de los departamentos chicos oscilan mucho. También está publicado que los departamentos se diferencian entre sí: de 2001 a 2010, Rocha ya tenía la tasa más alta. Una tesis buscó zonas con más muertes que las esperadas entre 2016 y 2018. No encontramos que alguien haya medido cuánto del cambio de un año a otro es azar.',
+      sources: [
+        { ...SUICIDE_BY_DEPARTMENT.source, name: 'MSP, 17/07/2025, pág. 15' },
+        { name: 'Vignolo y otros, 2015', url: 'https://doaj.org/article/a444652beae24d4cb7b56f17ad736de2' },
+        { name: 'Méndez Pizzo, 2021', url: 'https://arca.fiocruz.br/handle/icict/47595' },
+      ],
     },
     limits: [
       'Reconstruimos las muertes a partir de las tasas publicadas y la población del INE: es una aproximación.',
@@ -313,8 +322,9 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [VITAL_STATISTICS],
     known: {
-      text: 'El aumento de las muertes sin causa clara ya se discute, y el MSP inició una auditoría. No encontramos que se haya mirado qué significa para la cifra de suicidios.',
+      text: 'El aumento de las muertes sin causa clara ya se discute, y el MSP inició una auditoría. En 2008, un trabajo comparó 18 países de América Latina para buscar suicidios ocultos entre las muertes de intención no determinada: Uruguay era de los que menos tenían, con datos de 1998 a 2000. No encontramos que se haya vuelto a mirar desde que aumentaron.',
       sources: [
+        { name: 'Pritchard y Hean, 2008', url: 'https://eprints.bournemouth.ac.uk/6070/' },
         {
           name: 'El Observador, 2025',
           url: 'https://www.elobservador.com.uy/nacional/en-uruguay-se-desconoce-que-se-muere-la-quinta-parte-los-mas-adultos-msp-inicio-auditoria-n6007689',
@@ -345,7 +355,7 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [DEPRESSION_STUDIES[1]!.source, INPATIENTS_2015, DEPRESSION_STUDIES[4]!.source],
     known: {
-      text: 'Cada estudio explica su escala y sus límites. No encontramos una comparación entre ellos, ni un trabajo que diga qué puntaje conviene usar en Uruguay.',
+      text: 'Cada estudio explica su escala y sus límites. No encontramos una comparación entre ellos, ni un trabajo que las compare con una entrevista diagnóstica en Uruguay.',
       sources: DEPRESSION_STUDIES.map((study) => study.source),
     },
     limits: [

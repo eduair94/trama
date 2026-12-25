@@ -8,6 +8,7 @@ import {
   parseGub,
   parseInstagram,
   parseNorms,
+  parseObservatorio,
   parseRss,
   parseWordPress,
   readBody,
@@ -60,6 +61,19 @@ test('a gub.uy list gives title, day and first lines', () => {
 test('ASSE: menu pages are not news', () => {
   const html = `<a href="/contenido/Historia-de-la-institucion-120">Historia de la institución</a><a href="/contenido/Nueva-unidad-de-salud-mental-15900">Nueva unidad de salud mental</a>`;
   expect(parseAsse(html, '2026-12-24T00:00:00.000Z').map((item) => item.title)).toEqual(['Nueva unidad de salud mental']);
+});
+test('the Observatorio gives title and day of each card, and a card without a day is left out', () => {
+  const card = (slug: string, title: string, byline: string) =>
+    `<article><a href="/articulo/${slug}"><div></div><div><p>Noticias</p><p>${title}</p><p>${byline}</p></div></a></article>`;
+  const html = `<a href="/articulo/menu">Destacado</a>${card('plan', 'Marcha del 13 de octubre de 2026 ', 'Por OSS • 24 de diciembre de 2026')}${card('sin-dia', 'Sin día', 'Por OSS')}`;
+  expect(parseObservatorio(html, 'https://observatoriosalud.org.uy/buscar?q=salud+mental')).toEqual([
+    {
+      url: 'https://observatoriosalud.org.uy/articulo/plan',
+      title: 'Marcha del 13 de octubre de 2026',
+      excerpt: '',
+      published: '2026-12-24T12:00:00.000Z',
+    },
+  ]);
 });
 test('WordPress brings the whole text, Instagram skips empty captions', () => {
   const [post] = parseWordPress([
