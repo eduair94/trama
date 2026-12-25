@@ -3,6 +3,7 @@ import { SYMBOLS } from '@/components/symbols';
 import {
   BURNOUT,
   BURNOUT_IS,
+  DISCLAIMERS,
   DISTRESS,
   DOCTORS_CAVEAT,
   LINKED_TO,
@@ -85,6 +86,7 @@ test('hand-written texts follow the same rules as the generated ones', () => {
     ...steps.flatMap((step) => [step.title, step.detail]),
     ...LINES.map((line) => line.detail),
     ...findings.map((finding) => finding.text),
+    ...DISCLAIMERS.flatMap(({ title, text }) => [title, text]),
     ...Object.values(MEANINGS).map((meaning) => meaning.means),
     ...GAPS.flatMap((gap) => [
       gap.title,
