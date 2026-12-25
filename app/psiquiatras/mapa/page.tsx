@@ -24,9 +24,9 @@ export default function PsychiatristsMap() {
     <>
       <Heading title="¿Alcanzan los psiquiatras en Uruguay?" tone="black">
         <p>
-          Para todo el país, el número no es bajo comparado con otros. Lo que falla es el reparto: en Montevideo trabajan{' '}
+          Para todo el país, el número no es bajo comparado con otros. Lo muy desigual es el reparto: en Montevideo trabajan{' '}
           {Math.round(capital)} cada 100.000 habitantes y en la región con menos, {Math.round(lowest)}. Si eso alcanza para atender a tiempo
-          no se puede saber: nadie publica cuántas horas atienden ni cuánto se espera.
+          no se puede saber: no encontramos publicado cuántas horas atienden ni cuánto se espera.
         </p>
       </Heading>
       <Columns
@@ -37,7 +37,10 @@ export default function PsychiatristsMap() {
                 El comité de recepción en salud mental de tu prestador te tiene que recibir en 15 días como máximo. Si te derivan a un
                 especialista, la fecha no puede pasar de 30 días.
               </p>
-              <p>Son plazos que se pueden reclamar, vivas donde vivas.</p>
+              <p>
+                El segundo plazo habla de especialidades médicas en general: entendemos que incluye a la psiquiatría. Los dos valen en todo
+                el país y se pueden reclamar.
+              </p>
               <p>
                 <Inside href="/ayuda" alone>
                   Cómo pedirlo y cómo reclamar
@@ -65,24 +68,32 @@ export default function PsychiatristsMap() {
           {SILENT.length > 0 && (
             <p className="mt-5 max-w-text">
               En {SILENT.length} departamentos no encontramos ninguna página que diga quién atiende:{' '}
-              {SILENT.map((department) => department.name).join(', ')}. No quiere decir que no haya psiquiatras. Quiere decir que quien vive
-              ahí no lo puede averiguar en internet.
+              {SILENT.map((department) => department.name).join(', ')}. No quiere decir que no haya psiquiatras, sino que no encontramos
+              dónde lo dicen.
             </p>
           )}
           <Details className="mt-5" summary="Ver la tabla por departamento">
             <Table
+              named
               caption="Psiquiatras que encontramos atendiendo"
-              head={['Lugar', 'Personas', 'Cada 100.000', 'Páginas que publican']}
-              rows={BY_DEPARTMENT.map(({ name, people, rate, publishers }) => [
-                people ? <Inside href={addressOf({ depto: name })}>{name}</Inside> : name,
-                people,
-                one(rate),
-                publishers,
-              ])}
+              head={['Lugar', 'Personas', 'Cada 100.000', 'Páginas']}
+              rows={BY_DEPARTMENT.map(({ name, people, rate, publishers }) =>
+                people
+                  ? [
+                      <Inside key={name} href={addressOf({ depto: name })}>
+                        {name}
+                      </Inside>,
+                      people,
+                      one(rate),
+                      publishers,
+                    ]
+                  : [name, 'Sin datos', '', ''],
+              )}
             />
           </Details>
           <Small muted className="mt-3">
-            Leído hasta el <Day day={READ_ON} long />. Quien trabaja en dos departamentos cuenta en los dos.
+            Leído hasta el <Day day={READ_ON} long />. Quien trabaja en dos departamentos cuenta en los dos. «Páginas» es cuántas
+            instituciones o consultorios publican a alguien ahí: con una sola, la cifra dice poco.
           </Small>
         </Section>
         <Section id="reparto" title="Cómo se reparten">
@@ -99,6 +110,7 @@ export default function PsychiatristsMap() {
           />
           <Details className="mt-5" summary="Ver personas y departamentos de cada región">
             <Table
+              named
               caption={`Psiquiatras que trabajan en cada región, ${SURVEY.year}`}
               head={['Región', 'Personas', 'Cada 100.000']}
               rows={BY_REGION.map((region) => [

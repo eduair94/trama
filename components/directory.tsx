@@ -240,7 +240,9 @@ export function Directory({ initial }: { initial: Listing }) {
       </section>
       <section aria-labelledby="lista" aria-busy={state === 'asking'} className="min-w-0">
         <h2 id="lista" className="text-h2">
-          {total ? plural(total, 'psiquiatra', 'psiquiatras') + (filters.depto ? ` en ${filters.depto}` : '') : 'Nadie con esos filtros'}
+          {total
+            ? plural(total, 'psiquiatra', 'psiquiatras') + (listing.filters.depto ? ` en ${listing.filters.depto}` : '')
+            : 'Nadie con esos filtros'}
         </h2>
         <p role="status" className="mt-1 mb-4 font-sans text-small text-muted">
           {state === 'asking' ? 'Buscando.' : total > 0 ? `Mostramos ${people.length} de ${total}.` : 'Probá con menos filtros.'}

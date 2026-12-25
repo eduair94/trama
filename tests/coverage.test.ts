@@ -30,7 +30,7 @@ test('the regions of the survey cover the country once', () => {
 test('the figures are what the page says about them', () => {
   const rate = (name: string) => BY_REGION.find((region) => region.name === name)!.rate;
   expect(rate('Montevideo')).toBeCloseTo((256 / 1_302_954) * 100_000, 0);
-  // "Lo que falla es el reparto": the capital first and by far.
+  // "Lo muy desigual es el reparto": the capital first and by far.
   for (const region of BY_REGION.slice(1)) expect(rate('Montevideo') / region.rate, region.name).toBeGreaterThan(3);
   // "Más que las Américas, parecido a Europa según la OMS y la mitad de la mayoría de Eurostat."
   const [eurostat, europe, americas] = ABROAD.map((row) => row.value) as [number, number, number];
