@@ -38,7 +38,7 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
             aria-label="Menú"
             // The keyboard starts at its first button. A finger needs no ring around one.
             initialFocus={(by) => by === 'keyboard' || box.current}
-            onClick={(event) => (event.target as Element).closest('a') && setOpen(false)}
+            onClick={(event) => (event.target as Element).closest('a, [role=menuitem]') && setOpen(false)}
             // In px: the strip left at its side is for a finger, and must not take room from enlarged letters.
             className="drawer flex h-full w-[21.5rem] max-w-[calc(100%-48px)] flex-col border-r border-hair bg-surface text-ink"
           >

@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { asSomebodyElse, enter } from './enter';
+import { ready } from './ready';
 
 const pressed = (page: Page, name: string | RegExp) => page.getByRole('button', { name, pressed: true });
 /** A part of the page, by the `id` of its title. */
@@ -153,6 +155,46 @@ test('what goes wrong is said', async ({ page }) => {
   await expect(page.getByText('hoy ya salieron todos los correos')).toBeVisible();
 });
 
+for (const width of [1280, 390, 320])
+  test(`the menu of the account goes to it and signs out from any page, ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await enter(page, '/datos');
+    await ready(page);
+    // On a narrow phone it is inside the menu.
+    const open = async () => {
+      if (width < 384) await page.getByRole('button', { name: 'Menú' }).click();
+      await page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true }).click();
+    };
+    await open();
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect.soft(violations.map((found) => `${found.id}: ${found.nodes.map((node) => node.target).join(' | ')}`)).toEqual([]);
+    for (const item of await page.getByRole('menuitem').all()) expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await page.screenshot({ path: `e2e/shots/account-menu-${width}.png` });
+    await page.getByRole('menuitem', { name: 'Ir a mi cuenta' }).click();
+    await expect(page).toHaveURL(/\/cuenta$/);
+    await expect(page.getByRole('menu')).toBeHidden();
+    await expect(page.getByRole('dialog', { name: 'Menú' })).toBeHidden();
+
+    await page.goto('/noticias');
+    await ready(page);
+    await open();
+    await page.getByRole('menuitem', { name: 'Cerrar sesión' }).click();
+    await expect(page.getByText('Cerraste la sesión.')).toBeFocused();
+    if (width < 384) await page.getByRole('button', { name: 'Menú' }).click();
+    // The header knows it without loading the site again.
+    await expect(page.getByRole('link', { name: 'Entrar', exact: true }).filter({ visible: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true })).toBeHidden();
+  });
+
+test('when signing out from the menu fails, it is said', async ({ page }) => {
+  await enter(page, '/datos');
+  await ready(page);
+  await page.route('**/api/cuenta/salir', (route) => route.abort());
+  await page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true }).click();
+  await page.getByRole('menuitem', { name: 'Cerrar sesión' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'No se pudo enviar' })).toBeInViewport();
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('they come in, follow, save and leave', async ({ page }) => {
@@ -219,13 +261,18 @@ test('the site can be put on the home screen, and has no page of an account for 
 
 test('the way to the account fits in the header at every width', async ({ page }) => {
   await page.goto('/');
-  for (const width of [864, 1000, 1200, 1280, 1440]) {
+  for (const width of [390, 864, 1023, 1024, 1200, 1280, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     const { height, wide } = await page
       .locator('header')
       .first()
       .evaluate((node) => ({ height: node.clientHeight, wide: node.scrollWidth }));
     expect(wide, `${width}`).toBeLessThanOrEqual(width);
-    expect(height, `${width}`).toBeLessThan(130);
+    expect(height, `${width}`).toBeLessThan(60);
+    const way = page.getByRole('banner').getByRole('link', { name: 'Entrar' });
+    const help = page.getByRole('banner').getByRole('link', { name: 'Pedir ayuda' });
+    const [a, b] = [(await way.boundingBox())!, (await help.boundingBox())!];
+    expect([a.y, a.height], `${width}`).toEqual([b.y, b.height]);
+    expect(b.x - a.x - a.width, `${width}`).toBeGreaterThanOrEqual(4);
   }
 });

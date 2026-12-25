@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { ready } from './ready';
+import { ready, visit } from './ready';
 import { sideways } from './sideways';
 
 const PHONE = { width: 390, height: 844 };
@@ -273,8 +273,8 @@ test.describe('the header', () => {
       // What sticks under it, and where an #anchor stops, count on this height.
       expect(await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))).toBe(box.height + 24);
       await expect(header.getByRole('link', { name: 'Pedir ayuda' })).toBeInViewport({ ratio: 1 });
-      await expect(opener(page)).toBeVisible({ visible: width < 1200 });
-      await expect(header.getByRole('link', { name: 'Investigación' })).toBeVisible({ visible: width >= 1200 });
+      await expect(opener(page)).toBeVisible({ visible: width < 1024 });
+      await expect(header.getByRole('button', { name: 'Actualidad' })).toBeVisible({ visible: width >= 1024 });
     });
 
   test('needs one row even with a scrollbar on a 320 px window', async ({ page }) => {
@@ -340,4 +340,86 @@ test.describe('the header', () => {
     await expect(page.getByRole('dialog')).toBeHidden();
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('24px');
   });
+});
+
+test.describe('the sections of a wide header', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  const section = (page: Page, name: string) => page.getByRole('banner').getByRole('button', { name });
+  /** The panel is drawn outside the header. */
+  /** As a hand does it: the panel stays while the pointer is on its way to it. */
+  const pointAt = async (page: Page, name: string) => {
+    const { x, y, width, height } = (await section(page, name).boundingBox())!;
+    await page.mouse.move(x + width / 2, y + height / 2, { steps: 12 });
+  };
+  const inPanel = (page: Page, name: string | RegExp) => page.locator('.sections-panel').getByRole('link', { name });
+
+  test('open under the pointer and with the keyboard, lead to a page, and close on the way', async ({ page }) => {
+    await visit(page, '/noticias');
+    await expect(section(page, 'Actualidad')).toHaveAttribute('aria-current', 'true');
+    await pointAt(page, 'Buscar atención');
+    await expect(inPanel(page, /^Psiquiatras/)).toBeVisible();
+    await pointAt(page, 'Derechos y beneficios');
+    await expect(inPanel(page, /^Beneficios/)).toBeVisible();
+    await expect(inPanel(page, /^Psiquiatras/)).toBeHidden();
+    await inPanel(page, /^Beneficios/).click();
+    await expect(page).toHaveURL(/\/beneficios$/);
+    await expect(page.locator('.sections-panel')).toBeHidden();
+    await expect(section(page, 'Derechos y beneficios')).toHaveAttribute('aria-current', 'true');
+
+    await section(page, 'Actualidad').press('Enter');
+    await expect(inPanel(page, /^Datos/)).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(inPanel(page, /^Noticias/)).toBeFocused();
+    // Base UI has hidden stops that pass the focus on: it never stays in one, inside the panel nor on the way out.
+    for (let stop = 0; stop < 9; stop++) {
+      await page.keyboard.press('Tab');
+      await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('[aria-hidden=true], body:focus')))).toBe(false);
+    }
+    await section(page, 'Actualidad').press('Enter');
+    await expect(inPanel(page, /^Datos/)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.sections-panel')).toBeHidden();
+    await expect(section(page, 'Actualidad')).toBeFocused();
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const)
+    for (const width of [1024, 1440])
+      test(`are accessible and fit, ${colorScheme}, ${width} px`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        await page.setViewportSize({ width, height: 800 });
+        await visit(page, '/servicios');
+        for (const name of ['Buscar atención', 'Derechos y beneficios', 'Actualidad']) {
+          await section(page, name).click();
+          await expect(page.locator('.sections-panel a').first()).toBeVisible();
+          await expect(page.locator('.sections-panel')).toBeInViewport({ ratio: 1 });
+          for (const link of await page.locator('.sections-panel a').all()) await expect(link).toBeInViewport({ ratio: 1 });
+          expect(await page.evaluate(sideways, 'body'), name).toEqual([]);
+          const { violations } = await new AxeBuilder({ page })
+            // They only pass the focus on; the test above checks that it never stays in them.
+            .exclude('[data-base-ui-focus-guard]')
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+            .analyze();
+          expect.soft(violations.map((found) => `${found.id}: ${found.nodes.map((node) => node.target).join(' | ')}`)).toEqual([]);
+          await page.screenshot({ path: `e2e/shots/sections-${colorScheme}-${width}-${name.replace(/\W+/g, '_')}.png` });
+          await page.keyboard.press('Escape');
+        }
+      });
+
+  test('never touch each other', async ({ page }) => {
+    await visit(page, '/servicios');
+    const boxes = await Promise.all(
+      ['Buscar atención', 'Derechos y beneficios', 'Actualidad'].map(async (name) => (await section(page, name).boundingBox())!),
+    );
+    boxes.slice(1).forEach((box, at) => expect(box.x - boxes[at]!.x - boxes[at]!.width).toBeGreaterThanOrEqual(4));
+  });
+});
+
+test('nothing of what is hidden above the page shows on a screen with a fractional scale', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 });
+  await page.goto('/noticias');
+  const skip = page.getByRole('link', { name: 'Saltar al contenido' });
+  expect(await skip.evaluate((link) => link.getBoundingClientRect().bottom)).toBeLessThanOrEqual(-4);
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeInViewport({ ratio: 1 });
+  await page.close();
 });

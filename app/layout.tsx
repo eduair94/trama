@@ -55,9 +55,10 @@ export default async function Layout({ children }: { children: React.ReactNode }
       {/* The mark is for Clarity: it records shapes and movement, never the words. */}
       <body data-clarity-mask="true" className="flex min-h-dvh flex-col">
         <AsWritten mark="email_off" />
+        {/* Above the edge and not at it: on a screen with a fractional scale a line of it showed. */}
         <a
           href="#contenido"
-          className="absolute left-2 z-30 -translate-y-full rounded-control bg-yellow px-4 py-3 font-bold text-night focus:top-2 focus:translate-y-0"
+          className="absolute -top-2 left-2 z-30 -translate-y-full rounded-control bg-yellow px-4 py-3 font-bold text-night focus:top-2 focus:translate-y-0"
         >
           Saltar al contenido
         </a>

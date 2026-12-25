@@ -82,7 +82,8 @@ test('back from a person, the list is as it was left', async ({ page }) => {
   await expect(department(page)).toHaveText('Departamento Montevideo');
   expect(await isSame(page)).toBe(true);
   // A link to the page without filters, from the header, clears them.
-  await page.getByRole('banner').getByRole('link', { name: 'Psiquiatras', exact: true }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Buscar atención' }).click();
+  await page.getByRole('link', { name: /^Psiquiatras Dónde/ }).click();
   await expect(cards(page)).toHaveCount(24);
   await expect(department(page)).toHaveText('Departamento Todo el país');
 });

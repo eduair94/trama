@@ -1,0 +1,50 @@
+'use client';
+
+import { Menu } from '@base-ui/react/menu';
+import Link from 'next/link';
+import { ACCOUNT_BUTTON, Person } from './account-button';
+import { cx } from './cx';
+import { PostForm } from './post-form';
+
+const PLACES = [
+  { href: '/cuenta', label: 'Ir a mi cuenta' },
+  { href: '/cuenta#seguir', label: 'Qué sigo' },
+  { href: '/cuenta#guardadas', label: 'Notas guardadas' },
+];
+const ITEM = 'flex min-h-11 w-full cursor-pointer items-center rounded-control px-3 text-left outline-none data-highlighted:bg-wash';
+const SIGN_OUT = 'salir';
+
+/**
+ * The form that `AccountMenu` sends. It is not in the menu, which is gone as soon as something in it is chosen: from here it
+ * can still say that it failed, and take the reader to the answer.
+ */
+export const SignOut = () => (
+  <PostForm id={SIGN_OUT} action="/api/cuenta/salir" className="absolute inset-x-2 top-full mx-auto max-w-text">
+    {null}
+  </PostForm>
+);
+
+/** What whoever signed in can do from any page. It does not say which address they came in with: others may be looking. */
+export const AccountMenu = ({ className }: { className?: string }) => (
+  <Menu.Root>
+    <Menu.Trigger aria-label="Mi cuenta" className={cx(ACCOUNT_BUTTON, 'bg-tint hover:bg-wash data-popup-open:bg-wash', className)}>
+      <Person inside />
+      <span className="folded:hidden">Mi cuenta</span>
+    </Menu.Trigger>
+    <Menu.Portal>
+      <Menu.Positioner align="end" sideOffset={12} collisionPadding={8} className="z-50">
+        <Menu.Popup className="panel w-60 overflow-y-auto border border-hair bg-surface p-1.5 font-display text-ink">
+          {PLACES.map(({ href, label }) => (
+            <Menu.LinkItem key={href} closeOnClick render={<Link href={href} prefetch={false} />} className={ITEM}>
+              {label}
+            </Menu.LinkItem>
+          ))}
+          <Menu.Separator className="mx-3 my-1.5 border-t border-hair" />
+          <Menu.Item className={ITEM} onClick={() => (document.getElementById(SIGN_OUT) as HTMLFormElement).requestSubmit()}>
+            Cerrar sesión
+          </Menu.Item>
+        </Menu.Popup>
+      </Menu.Positioner>
+    </Menu.Portal>
+  </Menu.Root>
+);
