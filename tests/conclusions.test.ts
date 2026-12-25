@@ -81,7 +81,7 @@ describe('what the texts say in words is what the sums give', () => {
   });
 });
 
-/** Every figure a reader sees, as printed. A slip in the data shows here; a new year of data changes them on purpose. */
+/** The figures of the findings and of two tables, as printed. A slip in the data shows here; a new year of data changes them on purpose. */
 describe('figures as printed', () => {
   const figures = (id: string) =>
     CONCLUSIONS.find((one) => one.id === id)!
@@ -97,6 +97,12 @@ describe('figures as printed', () => {
     ['intencion-no-determinada', '11 2010 2018 68 2021 2025 9 100 8,5 2010 12,7 2025'],
     ['depresion-segun-la-escala', '2014 99 48,5 22,2 2015 2024 23,8'],
   ])('%s', (id, printed) => expect(figures(id)?.join(' ')).toBe(printed));
+  test('the table of attempts for each death, and the deaths without an age', () => {
+    expect(attemptsPerDeath.map(({ ratio }) => ratio.toFixed(1))).toEqual(['81.7', '10.6', '34.7', '3.9', '15.3', '2.1', '5.8', '0.7']);
+    expect(CONCLUSIONS.flatMap(({ limits }) => limits).find((text) => text.startsWith('Quedaron afuera'))).toBe(
+      'Quedaron afuera 30 muertes de 1997 a 2001 sin edad registrada. Si se repartieran como las demás, las 816 serían unas 36 menos.',
+    );
+  });
   test('the studies of depression', () => {
     expect(DEPRESSION_STUDIES.map(({ people, any, strict }) => [people, any, strict])).toEqual([
       [2147, 64.2, 43.9],
