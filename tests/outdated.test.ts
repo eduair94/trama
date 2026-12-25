@@ -2,11 +2,15 @@ import { beforeEach, expect, test, vi } from 'vitest';
 import { today } from '@/lib/dates';
 import { get, run } from '@/lib/db';
 import { saveItem } from '@/pipeline/collect';
-import { reopenCorrected, write } from '@/pipeline/write';
+import { uncorrected } from '@/lib/stories';
+import { write } from '@/pipeline/write';
 
 const BAN = 'La ley eliminó la prohibición de internar.';
 const RESTORED = 'La ley eliminó la prohibición de internar y Diputados votó restituirla.';
 const body = `El presupuesto eliminó la prohibición de internar en esos hospitales. Diputados votó restituirla días después. ${'El plan sigue. '.repeat(20)}`;
+
+const corrections = vi.hoisted(() => [] as { day: string; page: string; title: string; detail: string; rewrite?: string }[]);
+vi.mock('@/content/corrections', () => ({ CORRECTIONS: corrections }));
 
 const questions: string[] = [];
 /** What the writer does once it is told what is missing. */
@@ -55,6 +59,7 @@ function addStory(status = 'draft', updated = '2026-12-20T22:00:00.000Z') {
 
 beforeEach(() => {
   questions.length = 0;
+  corrections.length = 0;
   corrects = true;
   for (const table of ['claims', 'stories_fts', 'items', 'stories']) run(`DELETE FROM ${table}`);
 });
@@ -74,16 +79,40 @@ test('a story that still leaves the change out is not published', async () => {
   expect(note().hold_reason).toContain('Cambió después y no lo dice');
 });
 
-const correction = { day: '2026-12-25', page: '/noticias/la-nota', title: 'La nota', detail: '' };
-test('a correction has its story written again, once', async () => {
+const correction = { day: '2026-12-25', page: '/noticias/la-nota', title: 'La nota', detail: 'Son 48 los asilos que siguen.' };
+const rewrite = '2026-12-21T00:00:00.000Z';
+test('a correction has its story written again, once, by a writer who knows what was wrong', async () => {
   addStory('published');
   await write();
   expect(questions).toHaveLength(0);
-  reopenCorrected([{ ...correction, rewrite: '2026-12-21T00:00:00.000Z' }]);
+  corrections.push({ ...correction, rewrite });
   await write();
+  expect(questions[0]).toContain('CORRECCIÓN DE TRAMA: Son 48 los asilos que siguen.');
   expect(note().summary).toBe(RESTORED);
   questions.length = 0;
-  reopenCorrected([{ ...correction, rewrite: '2026-12-21T00:00:00.000Z' }, correction]);
+  corrections.push(correction);
   await write();
   expect(questions).toHaveLength(0);
+});
+test('only the corrected story is written again, and only while it is public', async () => {
+  corrections.push({ ...correction, page: '/noticias/otra', rewrite });
+  addStory('published');
+  await write();
+  corrections.push({ ...correction, rewrite });
+  run("UPDATE stories SET status = 'hidden'");
+  await write();
+  expect(questions).toHaveLength(0);
+  expect(get('SELECT written_from FROM stories')).toEqual({ written_from: 1 });
+});
+test('a correction that does not pass the checks keeps the old text, and is told', async () => {
+  corrects = false;
+  corrections.push({ ...correction, rewrite });
+  addStory('published');
+  const hoursLater = (hours: number) => uncorrected(new Date(Date.parse(rewrite) + hours * 3_600_000));
+  expect(await write()).toEqual([expect.stringContaining('no pasó el control')]);
+  expect(note()).toMatchObject({ status: 'published', summary: 'Versión publicada' });
+  expect([hoursLater(1), hoursLater(3)]).toEqual([0, 1]);
+  corrects = true;
+  await write();
+  expect(hoursLater(3)).toBe(0);
 });

@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { CORRECTIONS } from '@/content/corrections';
+import { CORRECTIONS, type Correction } from '@/content/corrections';
 import { addDays, dayOf, daysBetween, longDate, today } from '@/lib/dates';
 import { all, now, run, transaction } from '@/lib/db';
 import { treatmentKeys, type Treatment } from '@/lib/site';
 import { isLead, sourceName, sourceOf } from '@/lib/sources';
-import { freeSlug, MAX_ATTEMPTS, notePublished } from '@/lib/stories';
+import { correctionsOf, freeSlug, MAX_ATTEMPTS, notePublished, slugOf } from '@/lib/stories';
 import { clip } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { isAboutSuicide, problemsOf, type Draft, type Evidence } from './check';
@@ -70,7 +70,9 @@ const RULES = `Reglas de Trama:
 - Si un solo medio lo informa, atribuilo ("según Búsqueda").
 - Nombrá a personas sólo por su cargo público o su rol institucional. Nunca a pacientes, familiares, víctimas o acusados, ni datos que permitan reconocerlos.
 - Si se habla de suicidio: "muerte por suicidio" o "intento de suicidio". Nunca el método, el lugar, notas ni detalles; nunca una sola causa; nunca como solución, éxito o epidemia. No pongas la palabra en el título, salvo que sea un dato, una norma o un plan de prevención.
-- Una sesión del Parlamento: contá qué se decidió o se informó, en qué cámara y con qué votación, si la fuente la dice. Lo que afirma un legislador es su opinión: atribuilo ("un diputado sostuvo") y no lo des como dato. Que una cámara apruebe un proyecto no lo hace ley, salvo que la fuente lo diga. No escribas nombres propios que salgan sólo del subtitulado automático.
+- Una sesión del Parlamento: contá qué se decidió o se informó, en qué cámara y con qué votación, si la fuente la dice. Lo que afirma un legislador es su opinión: atribuilo ("un diputado sostuvo") y no lo des como dato. No escribas nombres propios que salgan sólo del subtitulado automático.
+- Un proyecto de ley: que lo apruebe una cámara es un paso; que lo aprueben las dos quiere decir que quedó sancionado, no que ya rige: falta que se promulgue y se publique. Decí "el Parlamento sancionó un proyecto que prohíbe…" y contá como futuro lo que va a cambiar. "Es ley", "rige", "vuelve a estar prohibido" o "ya se puede" van sólo si una fuente dice que se promulgó, tampoco en el título.
+- Una "CORRECCIÓN DE TRAMA" dice qué estaba mal en una versión anterior y cómo es. Está verificada en el documento oficial: vale más que las fuentes. No repitas el error, no la menciones y no la uses para "quote".
 - Un editorial o un análisis del Observatorio del Sistema de Salud (su "Sección" dice qué es): el hecho es que esa institución fijó su posición. Nombrala en el título y en el resumen, contá qué sostiene y qué propone, y atribuile cada juicio y cada propuesta ("el Observatorio sostiene", "según el editorial"). También sus datos, si no dice de dónde salen. No los des como hechos ni como posición de Trama. Contá lo principal y dejá el resto para quien abra el original.
 - Un tratamiento: contá qué se decidió, con qué norma, desde cuándo rige y a quién alcanza. Que algo se autorice o se cubra no quiere decir que sea mejor ni que le sirva a quien lee: no digas que funciona ni que es seguro. Nombrá el principio activo, nunca una marca, y no des dosis. No invites a pedir, empezar, cambiar ni dejar una medicación. Si la norma también trata de otras áreas de la salud, contá sólo lo que toca a la salud mental y decí que incluye otras cosas.
 - Una respuesta del MSP a un pedido de información: el hecho es lo que el MSP informó, con la fecha del informe ("al 28 de octubre de 2025"), no la de su publicación. "Aprobado sin lanzamiento" o "sin comercialización" quiere decir que tiene registro y que a esa fecha no se vendía. Eso vale para los productos del informe: puede haber otros con el mismo principio activo. Decí "cuatro productos con X, registrados y sin comercialización", también en el título, y no que X no se vende. Una solicitud en trámite no es una aprobación. Escribí sólo de los medicamentos de salud mental que figuran registrados o aprobados: de los que ahí sólo tienen solicitudes, o no tienen registro, no digas nada, tampoco en "unknowns", porque el informe puede no contar otros registros que ya tienen. No nombres marcas, laboratorios ni a quien hizo el pedido, tampoco en "quote". Lo que estaba en una imagen va entre "[Imagen de la página…]" y "[Fin de la imagen.]": si un medicamento está registrado o en trámite lo tiene que decir su propia fila, o los títulos de esa misma imagen; un encabezado de afuera no alcanza, y ante la duda no lo cuentes. Si dice que quedaron partes en imagen sin leer, aclaralo en "unknowns".
@@ -80,6 +82,8 @@ const RULES = `Reglas de Trama:
 
 const WRITER = `Sos redactor de Trama, un sitio público uruguayo sobre salud mental, para profesionales y para cualquier persona. Escribís una nota a partir de fuentes numeradas.\n\n${RULES}`;
 export const JUDGE = `Sos verificador de Trama, un sitio público uruguayo sobre salud mental. Comparás un borrador con sus fuentes y con las reglas. Marcá sólo problemas reales y concretos; una paráfrasis fiel no es un problema. "persona_identificable" no incluye a autoridades ni voceros por su cargo. "lugar" es el sitio exacto de un suicidio, no el nombre de un hospital en una noticia sobre el hospital. "consejo_medico" incluye prometer que un tratamiento funciona, nombrar una marca comercial o dar una dosis; contar hasta cuántos días puede valer una receta no lo es.
+
+unsupported: anotá también, en cualquier parte y en el título, un proyecto de ley contado como ley vigente cuando ninguna fuente dice que se promulgó. Lo que dice una "CORRECCIÓN DE TRAMA" tiene respaldo.
 
 outdated: tomá cada norma, plazo, cifra, medida y decisión que cuenta el borrador y buscá en todas las fuentes si después se corrigió, se revirtió, se prorrogó, se suspendió o se reemplazó. Si una fuente lo dice y esa parte del borrador no, anotá qué parte es, qué cuenta y qué falta. Cada parte se lee sola: título y resumen, "plain", "pro", y cada afirmación de "claims" con su texto. Que otra parte lo aclare no alcanza. No anotes lo que ninguna fuente dice que cambió, ni un cambio que el borrador omite sin contar tampoco lo anterior.
 
@@ -91,6 +95,7 @@ Es null en todo lo demás: anuncios, proyectos, pedidos y reclamos, estudios, de
 
 interface Pending {
   id: number;
+  slug: string;
   status: string;
   attempts: number;
   sources: number;
@@ -117,8 +122,9 @@ export const evidenceText = (items: Item[]) =>
     .join('\n\n');
 
 /** Asks for a draft, checks it with code and with a second reading, and allows one correction. */
-async function compose(items: Item[]) {
-  const sources = evidenceText(items);
+async function compose(items: Item[], corrections: Correction[]) {
+  const sources = [evidenceText(items), ...corrections.map(({ detail }) => `CORRECCIÓN DE TRAMA: ${detail}`)].join('\n\n');
+  const known = [...items, ...corrections.map(({ title, detail, day }) => ({ title, body: detail, published: day }))];
   let feedback = '';
   let problems: string[] = [];
   let draft: Draft | undefined;
@@ -130,7 +136,7 @@ async function compose(items: Item[]) {
     sensitive = [...new Set(judged.sensitive)];
     treatment = judged.treatment;
     problems = [
-      ...problemsOf(draft, items),
+      ...problemsOf(draft, known),
       ...judged.unsupported.map((text) => `Sin respaldo: ${text}`),
       ...judged.outdated.map((text) => `Cambió después y no lo dice: ${text}`),
       ...judged.harms.map((harm) => `${harm.kind}: ${harm.detail}`),
@@ -203,7 +209,7 @@ async function writeOne(story: Pending) {
     run('UPDATE stories SET written_from = ? WHERE id = ?', story.sources, story.id);
     return `#${story.id}: sin una fuente que se pueda leer, espera`;
   }
-  const { draft, problems, sensitive, treatment } = await compose(items);
+  const { draft, problems, sensitive, treatment } = await compose(items, correctionsOf(story.slug));
   if (isAboutSuicide(JSON.stringify(draft)) && !sensitive.includes('suicidio')) sensitive.push('suicidio');
   if (problems.length && story.status === 'published') {
     // The text that is live passed its checks; a worse one does not replace it.
@@ -260,15 +266,15 @@ export async function mergeTwins() {
 }
 
 /**
- * A published correction with `rewrite` has its story written again, once: until it is saved after that moment. A
- * version that does not pass the checks is not saved, and the next run says so again.
+ * A correction with `rewrite` has its story written again, once: until it is saved after that moment. A version that
+ * does not pass the checks is not saved, and `uncorrected` tells the health page.
  */
-export function reopenCorrected(corrections = CORRECTIONS) {
-  for (const { page, rewrite } of corrections)
+function reopenCorrected() {
+  for (const { page, rewrite } of CORRECTIONS)
     if (rewrite)
       run(
         "UPDATE stories SET written_from = 0, attempts = 0 WHERE slug = ? AND status = 'published' AND updated_at < ?",
-        page.replace('/noticias/', ''),
+        slugOf(page),
         rewrite,
       );
 }
@@ -286,7 +292,7 @@ export async function write() {
 
 async function writePending() {
   const pending = all<Pending>(
-    `SELECT s.id, s.status, s.attempts, count(i.id) AS sources FROM stories s JOIN items i ON i.story_id = s.id
+    `SELECT s.id, s.slug, s.status, s.attempts, count(i.id) AS sources FROM stories s JOIN items i ON i.story_id = s.id
      WHERE s.status IN ('draft', 'published') AND s.attempts < ? GROUP BY s.id HAVING sources > s.written_from
      ORDER BY s.weight DESC, s.happened_on DESC LIMIT ?`,
     MAX_ATTEMPTS,
