@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
+import { GET } from '@/app/api/psiquiatras/route';
 import { INSTITUTIONS } from '@/content/institutions';
+import { LINKEDIN } from '@/content/linkedin';
 import { PRIVATE_PRACTICE } from '@/content/private-practice';
 import { REMOVED } from '@/content/removed-psychiatrists';
 import {
@@ -10,12 +12,18 @@ import {
   filtersFrom,
   findPsychiatrists,
   fingerprint,
+  hasWork,
+  KINDS,
+  type Listing,
+  listingOf,
   onlyTeaches,
+  PAGE_SIZE,
   PSYCHIATRISTS,
   type Care,
   type Psychiatrist,
   withoutRemoved,
 } from '@/lib/psychiatrists';
+import { plain } from '@/lib/text';
 import { harmfulWords } from '@/pipeline/check';
 import {
   accentsFrom,
@@ -28,15 +36,22 @@ import {
   matchName,
   missingFrom,
   nextPrices,
+  parseAgenda,
+  parseAmedrin,
   parseBritanico,
+  parseCamedur,
   parseCamoc,
   parseCasmu,
   parseCosem,
   parseEvangelico,
   parseFolded,
+  parseGremeda,
+  parseIac,
+  parseMedicare,
   parseMp,
   parseRegister,
   parseSummum,
+  restOf,
   shrank,
   withComma,
   type Registered,
@@ -162,6 +177,85 @@ describe('pages of the institutions', () => {
     ];
     expect(parseSummum(JSON.stringify({ data: { results } })).map((found) => found.family)).toEqual(['PRUEBA']);
   });
+  describe('the agenda three mutualistas share', () => {
+    const HEAD = ['Médico', 'Especialidad', 'Policlínica', 'Dependencia', 'Lun.', 'Mar.', 'Mié.', 'Jue.', 'Vie.', 'Sáb.', 'Frecuencia'];
+    const agenda = (lines: string[][], last = '') =>
+      `<table id="listado">${[HEAD, ...lines].map((cells) => `<tr>${cells.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</table>
+      <div class="paginado"><a href="acasasadheridas.aspx?0,0,35,2">2</a>${last}</div>`;
+    const line = (name: string, clinic: string, branch = '', specialty = 'PSIQUIATRIA', when = '') => [
+      name,
+      specialty,
+      clinic,
+      branch,
+      '08:00 a 10:00, 15:00 a 16:00',
+      '',
+      '',
+      '09:00 a 11:00',
+      '',
+      '',
+      when,
+    ];
+    test('gives name, place, hours and how many pages there are', () => {
+      const { rows, pages } = parseAgenda(
+        agenda(
+          [
+            line('PRUEBA MU?OZ, ANA', 'CLINICA DEL PRADO'),
+            line('EJEMPLO, BRUNO', 'Sede Central', 'Anexo 3', 'PSIQUIATRIA INFANTIL', 'Quincenal'),
+          ],
+          '<a href="acasasadheridas.aspx?0,0,35,4">Última</a>',
+        ),
+        'asesp',
+      );
+      expect(pages).toBe(4);
+      expect(rows[0]).toMatchObject({ family: 'PRUEBA MUÑOZ', given: 'ANA', care: 'adultos' });
+      expect(rows[0]!.place).toMatchObject({ name: 'Clínica del Prado', department: 'Montevideo', address: '19 de Abril 3322' });
+      expect(rows[0]!.place!.hours).toEqual(['Lunes 08:00 a 10:00 y 15:00 a 16:00', 'Jueves 09:00 a 11:00']);
+      expect(rows[1]).toMatchObject({ care: 'ninos', place: { name: 'Sede Central, anexo 3' } });
+      expect(rows[1]!.place!.address).toBeUndefined();
+      expect(rows[1]!.place!.hours![1]).toContain('(Quincenal)');
+    });
+    test('a clinic nobody has placed, or other columns, stop it', () => {
+      expect(() => parseAgenda(agenda([line('PRUEBA, ANA', 'SEDE NUEVA')]), 'asesp')).toThrow('SEDE NUEVA');
+      expect(() => parseAgenda(agenda([]).replace('Policlínica', 'Lugar'), 'asesp')).toThrow('columnas');
+    });
+  });
+  test('small institutions: only what is under psychiatry', () => {
+    const two = [
+      { family: 'Prueba', given: 'Ana', care: 'adultos' },
+      { family: 'Ejemplo', given: 'Bruno', care: 'ninos' },
+    ];
+    expect(
+      parseMedicare(
+        '<p><b>PSIQUIATRÍA</b><br>Dra. Ana Prueba</p><p><b>PEDIATRÍA</b><br>Dra. Carla Inventada</p><p><b>PSIQUIATRÍA INFANTIL</b><br>Dr. Bruno Ejemplo.</p>',
+      ),
+    ).toMatchObject(two);
+    const box = (title: string, name: string) =>
+      `<div class="qodef-e-title-holder"><span class="qodef-e-title">${title}</span></div><div class="qodef-e-content"><p>${name}</p></div>`;
+    expect(
+      parseCamedur(
+        box('Psiquiatría', 'Dra. Ana Prueba') + box('Cirugía', 'Dra. Carla Inventada') + box('Psiquiatría infantil', 'Dr. Bruno Ejemplo'),
+      ),
+    ).toMatchObject(two.map((one) => ({ ...one, place: { department: 'Durazno' } })));
+    const toggle = (title: string, name: string) =>
+      `<div class="toggle"><h3 class="toggle-title">${title}</h3><div class="inner-toggle-wrap"><p>${name}</p></div></div>`;
+    expect(
+      parseAmedrin(
+        toggle('Psiquiatría', 'Dra. Ana Prueba') +
+          toggle('Cirugía', 'Dra. Carla Inventada') +
+          toggle('Psiquiatría infantil', 'Dr. Bruno Ejemplo'),
+      ),
+    ).toMatchObject(two.map((one) => ({ ...one, place: { department: 'Río Negro' } })));
+    expect(
+      parseIac(
+        '<ul><li>Psiquiatría: Dra. Ana Prueba</li><li>Cirugía: Dra. Carla Inventada</li><li>Psiquiatría infantil: Dr. Bruno Ejemplo</li></ul>',
+      ),
+    ).toMatchObject(two.map((one) => ({ ...one, place: { department: 'Treinta y Tres' } })));
+    const card = (name: string) => `<div class="especialista-card"><h3>${name}</h3></div>`;
+    expect(parseGremeda(card('Jefa Médica Dra. Ana Prueba') + card('Dr. Bruno Ejemplo – Bella Unión'), 'ninos')).toMatchObject([
+      { family: 'Prueba', given: 'Ana', care: 'ninos', place: { name: 'Artigas' } },
+      { family: 'Ejemplo', given: 'Bruno', place: { name: 'Bella Unión', department: 'Artigas' } },
+    ]);
+  });
   test('a clinic is where its institution says, and an unknown one stops the job', () => {
     expect(['Policlínico Colonia', 'Golf', 'Horneros'].map(departmentOf)).toEqual(['Montevideo', 'Montevideo', 'Canelones']);
     expect(() => departmentOf('Nueva')).toThrow('Nueva');
@@ -210,6 +304,30 @@ describe('the list', () => {
     // The Ministry added a surname: same person, same address.
     const renamed = [person('1', 'ANA LAURA PRUEBA MODELO NUEVO')];
     expect(assemble([], renamed, before, { kept: ['cosem'] }).people[0]).toMatchObject({ slug: 'ana-prueba', register: renamed[0]!.name });
+  });
+  test('the rest of the register is listed too, without the identity number, and an address never changes', () => {
+    const { people } = assemble([found('cosem')], REGISTERED, []);
+    const others = restOf(REGISTERED, people, { people: [], others: [] });
+    expect(others).toHaveLength(REGISTERED.length - 1);
+    expect(others.map((one) => one.register)).not.toContain('ANA LAURA PRUEBA MODELO');
+    for (const one of others) expect(Object.keys(one).toSorted()).toEqual(['name', 'register', 'slug', 'titles']);
+    const slugOf = (list: { register: string; slug: string }[], name: string) => list.find((one) => one.register === name)?.slug;
+    // An institution begins to name somebody, and stops later.
+    const waiting = slugOf(others, 'DARDO TIPO MUESTRA')!;
+    const now = assemble([found('mp', 'Dr. Dardo Tipo')], REGISTERED, people, { others }).people;
+    expect(slugOf(now, 'DARDO TIPO MUESTRA')).toBe(waiting);
+    expect(slugOf(restOf(REGISTERED, [], { people: now, others: [] }), 'DARDO TIPO MUESTRA')).toBe(waiting);
+    // Two different people never share an address.
+    const both = restOf([...REGISTERED, person('9', 'DARDO TIPO MUESTRA OTRO')], [], { people: [], others }).map((one) => one.slug);
+    expect(new Set(both).size).toBe(both.length);
+  });
+  test('whoever asked to leave does not come back through the register', () => {
+    REMOVED.push(fingerprint('ANA LAURA PRUEBA MODELO'));
+    try {
+      expect(restOf(REGISTERED, [], { people: [], others: [] }).map((one) => one.register)).not.toContain('ANA LAURA PRUEBA MODELO');
+    } finally {
+      REMOVED.pop();
+    }
   });
   test('a name that could be two people stays out when one of them leaves the register', () => {
     const row = [found('mp', 'Dr. Bruno Ejemplo')];
@@ -299,25 +417,88 @@ describe('filters', () => {
   });
 });
 
+describe('the list that comes in parts', () => {
+  test('page by page it is the same list, and whoever is only in the register goes last', () => {
+    const { pages, total } = listingOf({});
+    expect([pages, total]).toEqual([Math.ceil(PSYCHIATRISTS.length / PAGE_SIZE), PSYCHIATRISTS.length]);
+    const byPart = Array.from({ length: pages }, (_, n) => listingOf({ pagina: String(n + 1) }, n + 1).people).flat();
+    expect(byPart).toEqual(listingOf({ pagina: String(pages) }).people);
+    expect(byPart.map((one) => one.slug)).toEqual(PSYCHIATRISTS.map((one) => one.slug));
+    const known = PSYCHIATRISTS.map(hasWork);
+    expect(known.lastIndexOf(true)).toBeLessThan(known.indexOf(false));
+  });
+  test('every option says how many people it leaves', () => {
+    for (const search of [{}, { depto: 'Montevideo' }, { donde: 'mutualista', edad: 'ninos' }, { q: 'garcia' }]) {
+      const { filters, choices } = listingOf(search);
+      const options = { donde: choices.donde.flatMap((group) => group.options), edad: choices.edad, depto: choices.depto };
+      for (const [name, list] of Object.entries(options))
+        for (const { value, count } of list)
+          expect(findPsychiatrists({ ...filters, [name]: value }), `${JSON.stringify(search)} ${value}`).toHaveLength(count);
+    }
+  });
+  test('the choice of the reader stays on the menu when it leaves nobody', () => {
+    const { total, choices } = listingOf({ depto: 'Colonia', q: 'nadaquever' });
+    expect([total, choices.depto]).toEqual([0, [{ value: 'Colonia', label: 'Colonia', count: 0 }]]);
+  });
+  test('whoever is only in the register is not found by age or place, which nobody published', () => {
+    const only = findPsychiatrists({ donde: 'registro' });
+    expect(only.length).toBe(PSYCHIATRISTS.filter((one) => !hasWork(one)).length);
+    expect(findPsychiatrists({ donde: 'registro', edad: 'adultos' })).toEqual([]);
+  });
+  test('the endpoint answers the same as the page, brings only what is missing and leaves no shared copy', async () => {
+    const response = GET(new Request('https://trama.invalid/api/psiquiatras?depto=Montevideo&pagina=3&desde=3'));
+    expect(response.headers.get('cache-control')).toContain('private');
+    const listing = (await response.json()) as Listing;
+    expect(listing).toEqual(JSON.parse(JSON.stringify(listingOf({ depto: 'Montevideo', pagina: '3' }, 3))));
+    expect(listing.people.length).toBeLessThanOrEqual(PAGE_SIZE);
+    const odd = GET(new Request('https://trama.invalid/api/psiquiatras?pagina=-4&desde=hola&donde=constructor'));
+    expect((await odd.json()) as Listing).toMatchObject({ page: 1, filters: {} });
+  });
+  test('the code of an institution is not also the name of a kind', () => {
+    const codes = Object.keys(INSTITUTIONS);
+    expect(codes.filter((code) => code === 'registro' || Object.hasOwn(KINDS, code))).toEqual([]);
+  });
+});
+
 describe('what is published', () => {
-  test('addresses are unique, everybody has a title and a place of work, and every private practice has its page', () => {
+  test('addresses are unique, everybody has a title, whoever is known has a place of work, and every private practice has its page', () => {
     const slugs = PSYCHIATRISTS.map((one) => one.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const slug of slugs) expect(slug).toMatch(/^[a-z]+(-[a-z]+)+$/);
-    for (const one of PSYCHIATRISTS) {
-      expect(one.titles.length).toBeGreaterThan(0);
-      expect(one.practices.length + one.own.length).toBeGreaterThan(0);
-    }
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z]+(-[a-z]+)+(-\d)?$/);
+    for (const one of PSYCHIATRISTS) expect(one.titles.length).toBeGreaterThan(0);
+    // The two lists of the file say different things on the page: a person in the wrong one would be told as unknown.
+    for (const one of DIRECTORY.people)
+      expect(one.practices.length + PRIVATE_PRACTICE.filter((own) => own.slug === one.slug).length).toBeGreaterThan(0);
+    expect(DIRECTORY.people.length + DIRECTORY.others.length).toBeLessThanOrEqual(DIRECTORY.registered);
+    const registers = new Set(DIRECTORY.people.map((one) => one.register));
+    expect(DIRECTORY.others.filter((one) => registers.has(one.register))).toEqual([]);
     const listed = DIRECTORY.people.map((one) => one.slug);
     for (const place of PSYCHIATRISTS.flatMap((one) => [...one.practices, ...one.own].flatMap((job) => job.places)))
       expect([place.name, place.department].every(Boolean)).toBe(true);
     for (const practice of PRIVATE_PRACTICE) expect(listed).toContain(practice.slug);
   });
   test('no identity numbers, phones or mail addresses come from the institutions', () => {
-    const text = JSON.stringify(DIRECTORY.people);
+    const text = JSON.stringify([DIRECTORY.people, DIRECTORY.others]);
     expect(text).not.toMatch(/\d{6,}|\d\.\d{3}\.\d{3}/);
     expect(text).not.toContain('@');
     for (const one of DIRECTORY.people) expect(Object.keys(one).toSorted()).toEqual(['name', 'practices', 'register', 'slug', 'titles']);
+    for (const one of DIRECTORY.others) expect(Object.keys(one).toSorted()).toEqual(['name', 'register', 'slug', 'titles']);
+  });
+  test('a LinkedIn profile is a personal one and shares a surname with the person it is linked from', () => {
+    expect(new Set(Object.values(LINKEDIN)).size).toBe(Object.keys(LINKEDIN).length);
+    for (const [slug, url] of Object.entries(LINKEDIN)) {
+      expect(url).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[^/?#]+$/);
+      const listed = PSYCHIATRISTS.find((one) => one.slug === slug);
+      if (!listed) continue; // Left the register: the link goes nowhere.
+      const profile = plain(decodeURIComponent(url));
+      expect(
+        plain(listed.register)
+          .split(' ')
+          .slice(1)
+          .some((word) => word.length > 3 && profile.includes(word)),
+        slug,
+      ).toBe(true);
+    }
   });
   test('sources are links and hand-written texts follow the rules', () => {
     const sources = [...Object.values(INSTITUTIONS), ...PRIVATE_PRACTICE].map((entry) => entry.source.url);

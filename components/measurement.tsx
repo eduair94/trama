@@ -126,6 +126,13 @@ export function Measurement({ gaId, clarityId }: Tools) {
     };
     const onSubmit = (event: SubmitEvent) => {
       if (event.submitter instanceof HTMLButtonElement && event.submitter.name === 'respuesta' && event.submitter.value === 'no') stop();
+      const form = event.target as HTMLFormElement;
+      if (form.method !== 'get' || !loaded()) return;
+      const asked = [...new FormData(form)].flatMap(([name, value]) => (typeof value === 'string' ? [[name, value]] : []));
+      if (mayMeasure(`${form.action}?${new URLSearchParams(asked)}`, origin)) return;
+      // A search, like a link to a page that is not measured: the browser sends it by itself and loads a new document.
+      event.stopPropagation();
+      stop();
     };
     const store = (window as { cookieStore?: EventTarget }).cookieStore;
     store?.addEventListener('change', stopUnlessAgreed);

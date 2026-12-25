@@ -21,9 +21,12 @@ const PAGES = [
   '/psiquiatras',
   '/psiquiatras?donde=particular&edad=ninos&depto=Montevideo',
   '/psiquiatras?q=nadaquever',
+  '/psiquiatras?donde=registro&pagina=2',
+  '/psiquiatras/mapa',
   'psychiatrist?donde=particular',
   'psychiatrist?donde=mutualista',
   'psychiatrist?donde=publica',
+  'psychiatrist?donde=registro',
   '/datos',
   '/profesionales',
   '/boletin',
@@ -46,9 +49,9 @@ const VIEWS = [
   { name: 'angosta', width: 320, height: 640 },
 ];
 
-const firstLink = async (page: Page, list: string, pattern: string) => {
+const firstLink = async (page: Page, list: string, pattern: string, inside = 'main ') => {
   await page.goto(list);
-  return (await page.locator(`main a[href^="${pattern}"]`).first().getAttribute('href'))!;
+  return (await page.locator(`${inside}a[href^="${pattern}"]`).first().getAttribute('href'))!;
 };
 async function open(page: Page, path: string) {
   let real = path;
@@ -56,7 +59,7 @@ async function open(page: Page, path: string) {
   if (path === 'treatment') real = await firstLink(page, '/tratamientos', '/noticias/');
   if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');
   // Whoever is first on the list: a person who asks to be removed must not break the tests.
-  if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/');
+  if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/', '#lista ~ ul ');
   const response = await page.goto(real);
   expect(response!.status()).toBe(path === '/no-existe' ? 404 : 200);
   await page.evaluate(() => document.fonts.ready);

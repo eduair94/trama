@@ -68,6 +68,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'persona',
   },
+  '/psiquiatras/mapa': {
+    title: 'Mapa de psiquiatras en Uruguay por departamento',
+    description:
+      'Cuántos psiquiatras hay en Uruguay cada 100.000 habitantes, cómo se reparten entre Montevideo y el interior, y qué no se publica sobre la espera.',
+    headline: 'Psiquiatras en Uruguay: cuántos hay y dónde faltan',
+    tone: 'black',
+    symbol: 'persona',
+  },
   '/datos': {
     title: `Suicidio en Uruguay: tasa y muertes por año, ${first}-${last}`,
     description: `Muertes por suicidio en Uruguay de ${first} a ${last}, por sexo y edad, e intentos registrados. Con la fuente oficial y cómo leer cada cifra.`,

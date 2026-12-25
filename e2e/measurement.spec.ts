@@ -91,7 +91,7 @@ test('a yes does not reach searches, help, or the answer changed in Privacidad',
   await expect.poll(() => sent(page)).toEqual([['page_view', '/privacidad']]);
   await expect.poll(() => outside.length).toBe(2);
   outside.length = 0;
-  for (const path of ['/ayuda', '/psiquiatras', '/tratamientos', '/noticias?q=protocolo']) {
+  for (const path of ['/ayuda', '/psiquiatras', '/psiquiatras/mapa', '/tratamientos', '/noticias?q=protocolo']) {
     await page.goto(path);
     await page.waitForTimeout(400);
     expect(await sent(page), path).toEqual([]);
@@ -102,6 +102,22 @@ test('a yes does not reach searches, help, or the answer changed in Privacidad',
   await expect(page.getByText('Hoy la medición está rechazada')).toBeVisible();
   outside.length = 0;
   await page.goto('/');
+  expect(outside).toEqual([]);
+});
+
+test('a search from a measured page loads anew, so the tools never hear the words', async ({ page }) => {
+  const outside = await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await expect.poll(() => outside.length).toBe(2);
+  outside.length = 0;
+  await page.getByRole('searchbox').fill('protocolo');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page).toHaveURL(/q=protocolo/);
+  await expect(page.locator('main h2 a, main h3 a').first()).toContainText(/protocolo/i);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => Boolean(window.gtag || window.clarity))).toBe(false);
   expect(outside).toEqual([]);
 });
 

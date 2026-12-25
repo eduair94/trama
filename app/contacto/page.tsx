@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Field, input, Radios, Trap } from '@/components/forms';
+import { PostForm } from '@/components/post-form';
 import { Box, Button, Columns, Heading, Notice, Outside } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { pageMetadata } from '@/lib/metadata';
@@ -51,7 +52,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
         <div className="max-w-text space-y-5">
           {estado === 'enviado' && <Notice>Recibimos tu mensaje. Gracias.</Notice>}
           {ERRORS[estado] && <Notice tone="alert">No se envió: {ERRORS[estado]}</Notice>}
-          <form action="/api/contacto" method="post" className="space-y-5">
+          <PostForm action="/api/contacto" className="space-y-5">
             <Radios legend="¿Qué querés hacer?" name="tipo" options={KINDS} checked="error" />
             <Field label="Página" hint="Si es sobre una página del sitio, su dirección. Podés dejarlo vacío.">
               {(ids) => <input {...ids} name="sobre" defaultValue={about} maxLength={300} className={input} />}
@@ -79,7 +80,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
             </Field>
             <Trap />
             <Button strong>Enviar</Button>
-          </form>
+          </PostForm>
         </div>
       </Columns>
     </>
