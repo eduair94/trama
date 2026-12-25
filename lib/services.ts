@@ -84,6 +84,8 @@ export interface ServicePhone {
 export interface Service {
   slug: string;
   name: string;
+  /** Title for search results, when people look for it with other words. */
+  searchTitle?: string;
   kind: Kind;
   runBy: RunBy;
   /** Who it sees, only when its page says it. Adults include older people unless the page sets an upper age: then name both. */
@@ -229,12 +231,16 @@ export const unsureServices = ({ para, ...rest }: Filters, from = SERVICES) =>
       (para === 'familias' || people.every((person) => person === 'familias')),
   );
 
-/** Filters that are a page of their own for search engines: one kind, or one department with enough in it. */
+/** Filters that are a page of their own for search engines: one kind, what costs nothing, or one department with enough in it. */
 export const isOwnPage = (filters: Filters) => {
   const [only, ...more] = Object.keys(filters);
-  return !more.length && (only === 'tipo' || (only === 'donde' && findServices(filters).length >= 3));
+  return !more.length && (only === 'tipo' || only === 'gratis' || (only === 'donde' && findServices(filters).length >= 3));
 };
-export const FILTER_PAGES: Filters[] = [...kindKeys.map((tipo) => ({ tipo })), ...WHERE.map((donde) => ({ donde }))].filter(isOwnPage);
+export const FILTER_PAGES: Filters[] = [
+  ...kindKeys.map((tipo) => ({ tipo })),
+  { gratis: 'si' as const },
+  ...WHERE.map((donde) => ({ donde })),
+].filter(isOwnPage);
 
 export const serviceBySlug = (slug: string) => SERVICES.find((service) => service.slug === slug);
 /** "Montevideo, Salto y en línea"; a network with places in many departments says how many. */
