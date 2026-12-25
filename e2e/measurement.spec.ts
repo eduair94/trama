@@ -22,6 +22,19 @@ const sent = (page: Page) =>
   );
 const off = (page: Page) => page.evaluate(() => (window as unknown as Record<string, unknown>)['ga-disable-G-PRUEBA']);
 const clarity = (page: Page) => page.evaluate(() => (window.clarity?.q ?? []).map((call) => (call as string[])[0]));
+/** Whether the browser itself refuses to send anything to them from this document. */
+const refused = (page: Page) =>
+  page.evaluate(async () => {
+    const tries = ['https://www.google-analytics.com/g/collect', 'https://www.clarity.ms/collect'].map((address) =>
+      fetch(address, { mode: 'no-cors' }).then(
+        () => false,
+        () => true,
+      ),
+    );
+    return (await Promise.all(tries)).every(Boolean);
+  });
+const mark = (page: Page) => page.evaluate(() => void Object.assign(window, { sameDocument: true }));
+const isSame = (page: Page) => page.evaluate(() => 'sameDocument' in window);
 const question = (page: Page) => page.getByRole('complementary', { name: 'Medición' });
 
 test('nobody outside hears of a reader who has not answered, or said no', async ({ page }) => {
@@ -66,23 +79,27 @@ test('a yes measures the news and stops before the help page', async ({ page }) 
   await expect.poll(async () => (await sent(page)).length).toBe(2);
   expect((await sent(page))[1]![1]).toMatch(/^\/noticias\/./);
 
-  // The help page is loaded anew, so nothing of theirs is in it.
+  // The help page opens without loading the site again, and from then on the browser lets nothing out to them.
+  await mark(page);
+  expect(await refused(page)).toBe(false);
   const heard = outside.length;
   await page.getByRole('link', { name: 'Pedir ayuda', exact: true }).click();
   await expect(page).toHaveURL(/\/ayuda$/);
   await page.waitForTimeout(500);
-  expect([await sent(page), await clarity(page), outside.slice(heard)]).toEqual([[], [], []]);
+  expect(await isSame(page)).toBe(true);
+  expect([await off(page), await clarity(page), (await sent(page)).length]).toEqual([true, ['consentv2', 'stop'], 2]);
+  expect(errors).toEqual([]);
+  expect(await refused(page)).toBe(true);
+  expect(outside.slice(heard)).toEqual([]);
 
+  // Nor in the pages after it, until the site is loaded again.
   await page.getByRole('link', { name: 'Trama', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/$/);
+  await page.waitForTimeout(300);
+  expect([await isSame(page), (await sent(page)).length, outside.slice(heard)]).toEqual([true, 2, []]);
+  await page.goto('/');
   await expect.poll(() => sent(page)).toEqual([['page_view', '/']]);
   expect(await off(page)).toBe(false);
-
-  // Back to it, from a page where they run.
-  await page.goBack();
-  await expect(page).toHaveURL(/\/ayuda$/);
-  await expect.poll(() => clarity(page)).toEqual([]);
-  expect(await sent(page)).toEqual([]);
-  expect(errors).toEqual([]);
 });
 
 test('a yes does not reach searches, help, or the answer changed in Privacidad', async ({ page }) => {
@@ -108,7 +125,7 @@ test('a yes does not reach searches, help, or the answer changed in Privacidad',
   expect(outside).toEqual([]);
 });
 
-test('a search from a measured page loads anew, so the tools never hear the words', async ({ page }) => {
+test('a search from a measured page: the tools never hear the words', async ({ page }) => {
   const outside = await watch(page);
   await page.goto('/noticias');
   await question(page).getByRole('button', { name: 'Acepto' }).click();
@@ -120,7 +137,8 @@ test('a search from a measured page loads anew, so the tools never hear the word
   await expect(page).toHaveURL(/q=protocolo/);
   await expect(page.locator('main h2 a, main h3 a').first()).toContainText(/protocolo/i);
   await page.waitForTimeout(400);
-  expect(await page.evaluate(() => Boolean(window.gtag || window.clarity))).toBe(false);
+  expect([await off(page), (await sent(page)).length, await clarity(page)]).toEqual([true, 1, ['consentv2', 'stop']]);
+  expect(await refused(page)).toBe(true);
   expect(outside).toEqual([]);
 });
 
@@ -180,7 +198,7 @@ test('going to another site of the family is not opening a source', async ({ pag
   expect((await sent(page)).slice(1)).toEqual([['source_open', 'iris.paho.org']]);
 });
 
-test('a phone link or a new tab does not end the measurement, and help still loads anew', async ({ page, context }) => {
+test('a phone link or a new tab does not end the measurement, and help does', async ({ page, context }) => {
   await watch(page);
   await page.goto('/');
   await question(page).getByRole('button', { name: 'Acepto' }).click();
@@ -199,8 +217,8 @@ test('a phone link or a new tab does not end the measurement, and help still loa
   expect(await off(page)).toBe(false);
   await help.click();
   await expect(page).toHaveURL(/\/ayuda$/);
-  await expect.poll(() => clarity(page)).toEqual([]);
-  expect(await page.evaluate(() => Boolean(window.gtag))).toBe(false);
+  await expect.poll(() => clarity(page)).toEqual(['consentv2', 'stop']);
+  expect([await off(page), await refused(page)]).toEqual([true, true]);
 });
 
 test('nobody is asked for anything on the pages for asking for help, nor when the browser already said no', async ({ page, browser }) => {

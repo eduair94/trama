@@ -47,7 +47,7 @@
   --color-scale-3: light-dark(#141a2e, #e3ecfb);
 
   /* Drawn for the Braille Institute so that no letter is taken for another. */
-  --font-sans: var(--font-atkinson), Verdana, sans-serif;
+  --font-sans: var(--font-atkinson), 'Atkinson fallback', Verdana, sans-serif;
   /* Rambla, by the Uruguayan Martín Sommaruga: titles, numbers to call and the sections of the site. */
   --font-display: var(--font-rambla), 'Trebuchet MS', sans-serif;
   --font-weight-normal: 400;
@@ -187,6 +187,23 @@
   @media (forced-colors: active) {
     display: none;
   }
+}
+/* The same, coming in from nothing towards the side of the text. */
+@utility cuts-fade {
+  mask-image: url('./cuts.svg'), linear-gradient(to right, transparent, #000 55%);
+  mask-size:
+    22.5rem 15rem,
+    100% 100%;
+  mask-composite: intersect;
+}
+/* While the letters arrive, others that take the same room: the page does not move when they do. Measured on real text. */
+@font-face {
+  font-family: 'Atkinson fallback';
+  src: local('Arial');
+  size-adjust: 97.7%;
+  ascent-override: 100.3%;
+  descent-override: 32.8%;
+  line-gap-override: 0%;
 }
 
 @layer components {

@@ -24,12 +24,18 @@ const TONES = {
   black: 'bg-black text-cream',
 } as const;
 
-/** A field of colour from side to side, with the marks of the gouge where there is no text. Its links take its colour. */
-export const Band = ({ tone, className, children, ...rest }: ComponentProps<'div'> & { tone: Tone }) => (
+/**
+ * A field of colour from side to side. Its links take its colour. The marks of the gouge go where there is no text: at
+ * its side on a wide screen, or always along its lower edge (`strip`) when the text takes all of it.
+ */
+export const Band = ({ tone, strip, className, children, ...rest }: ComponentProps<'div'> & { tone: Tone; strip?: boolean }) => (
   <div {...rest} className={cx('relative isolate overflow-hidden field', TONES[tone], className)}>
     <span
       aria-hidden="true"
-      className="cuts absolute inset-y-0 right-0 -z-10 w-[38%] opacity-25 max-md:inset-y-auto max-md:bottom-0 max-md:h-3 max-md:w-full max-md:opacity-50"
+      className={cx(
+        'cuts absolute inset-x-0 bottom-0 -z-10 h-3 opacity-50',
+        !strip && 'lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[40%] lg:cuts-fade lg:opacity-30',
+      )}
     />
     {children}
   </div>
@@ -38,7 +44,7 @@ export const Band = ({ tone, className, children, ...rest }: ComponentProps<'div
 /** The field every inner page opens with. */
 export const Heading = ({ title, tone = 'blue', children }: { title: string; tone?: Tone; children?: ReactNode }) => (
   <header>
-    <Band tone={tone} className="py-9 max-md:pb-11 md:py-14">
+    <Band tone={tone} className="py-9 max-lg:pb-12 md:py-14">
       <Page>
         <h1 className="max-w-[24ch] text-h1">{title}</h1>
         {children && <div className="stack mt-4 max-w-text text-lead">{children}</div>}
@@ -186,7 +192,7 @@ export const Box = ({
       className={cx(
         'stack rounded-card p-5',
         !tone && 'border border-hair bg-surface',
-        tone === 'wash' && 'bg-wash',
+        tone === 'wash' && 'bg-wash [--color-tint:var(--color-surface)]',
         tone === 'yellow' && 'bg-yellow text-night field',
         className,
       )}
@@ -406,7 +412,7 @@ export const Phone = ({
     href={`tel:${number.replace(/\s/g, '')}`}
     className={cx(
       'font-bold',
-      inline ? 'py-3 whitespace-nowrap underline' : 'inline-flex min-h-11 items-center font-display',
+      inline ? 'py-3 whitespace-nowrap link' : 'inline-flex min-h-11 items-center font-display',
       !inline && (strong ? 'gap-3 rounded-card bg-night px-5 py-2.5 text-cream hover:underline' : 'link'),
       className,
     )}

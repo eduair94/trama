@@ -75,7 +75,7 @@ export const Header = () => (
 /** Every page of the site by what the reader comes for, so that nobody reads one long list. */
 const FOOTER = {
   'Si necesitás ayuda': [
-    { href: '/ayuda', label: 'Pedir ayuda' },
+    { href: '/ayuda', label: 'Cómo pedir ayuda' },
     { href: '/adicciones', label: 'Adicciones' },
     { href: '/trastornos', label: 'Trastornos' },
     { href: '/servicios', label: 'Servicios' },
@@ -110,7 +110,7 @@ const FOOTER = {
 
 export const Footer = ({ children }: { children?: ReactNode }) => (
   <footer data-chrome className="text-small">
-    <Band tone="black" className="max-md:pb-3">
+    <Band tone="black" strip>
       <Page className="py-10 md:py-14">
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
           <p className="flex items-center gap-3 font-display text-h2 font-bold">
@@ -167,7 +167,7 @@ const SUBSCRIBE_TO: Record<Edition, string> = { general: 'General', profesional:
 /** The newsletter form, or how to follow the site while mail is not set up. */
 export const Subscribe = ({ error, edition = 'general' }: { error?: string; edition?: Edition }) => (
   <section aria-labelledby="suscribirse" id="boletin">
-    <Band tone="blue" className="py-10 max-md:pb-12 md:py-14">
+    <Band tone="blue" className="py-10 max-lg:pb-14 md:py-14">
       <Page>
         <h2 id="suscribirse" className="text-h2">
           Lo importante de la semana, los viernes

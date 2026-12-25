@@ -56,7 +56,7 @@ export default function Home() {
     <>
       <JsonLd data={websiteData()} />
       <Band tone="blue">
-        <Page className="grid gap-8 py-8 max-md:pb-11 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-center md:gap-14 md:py-16">
+        <Page className="grid gap-8 py-8 max-lg:pb-12 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-center md:gap-14 md:py-16">
           <section className="stack">
             {lead ? (
               <>
@@ -98,7 +98,7 @@ export default function Home() {
         <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
           <Entries className="sm:grid-cols-2 lg:grid-cols-3">
             {DOORS.map(({ href, name, symbol }) => (
-              <Entry key={href} className="flex items-center gap-4">
+              <Entry key={href} className="flex items-center gap-4 before:top-[calc(50%-0.5625rem)]">
                 <SymbolTile name={symbol} />
                 <div className="mt-0 min-w-0">
                   <Cover href={href}>{name}</Cover>
@@ -151,7 +151,7 @@ export default function Home() {
           </p>
         </Section>
       </Columns>
-      <Band tone="black">
+      <Band tone="black" strip>
         <Page className="grid gap-7 py-10 max-md:pb-12 md:grid-cols-2 md:items-center md:gap-14 md:py-14">
           <Section
             id="muertes"

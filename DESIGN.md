@@ -1,0 +1,71 @@
+---
+name: Trama
+world: Almanaques del Club de Grabado de Montevideo
+colors:
+  paper: 'light-dark(#f1f5fb, #0f1526)'
+  surface: 'light-dark(#ffffff, #19223a)'
+  ink: 'light-dark(#141a2e, #eef2fb)'
+  link: 'light-dark(#0b45bf, #a3c4ff)'
+  blue: 'light-dark(#1443ad, #1f4bb5)'
+  yellow: 'light-dark(#ffc933, #f5bd2b)'
+  red: 'light-dark(#a92c17, #a5301b)'
+  black: 'light-dark(#141a2e, #080c18)'
+typography:
+  display: Rambla
+  text: Atkinson Hyperlegible Next
+rounded:
+  control: 0.625rem
+  card: 1rem
+---
+
+# Design
+
+Flat ink and cut wood, after the almanacs that the Club de Grabado printed for the whole country: one field of colour
+opens the page, the marks of the gouge close it, and the reading is calm in between. The values live in
+`app/globals.css`; this file says what they are for.
+
+## Colour means something
+
+| Field  | For                                                       |
+| ------ | --------------------------------------------------------- |
+| yellow | help: a number to call, the way to `/ayuda`. Nothing else |
+| red    | a deadline                                                |
+| black  | data, research and the footer                             |
+| blue   | every other opening, and whatever can be pressed          |
+
+On a field (`Band`, `Box tone="yellow"`) links, lines and buttons take the colour of the text: the `field` utility does it.
+A status always has a shape and words too.
+
+## What can be pressed looks like it
+
+| It is                                    | Piece                                       | Looks                                        |
+| ---------------------------------------- | ------------------------------------------- | -------------------------------------------- |
+| an entry with a page of its own          | `Entries` > `Entry` > `TitleLink` / `Cover` | a white sheet with a blue title and an arrow |
+| a link on a line of its own              | `Inside alone`, and `strong` for the main   | a button with an arrow: across, down, out    |
+| a row in a menu of links                 | `Inside way`                                | a full row with an arrow                     |
+| a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                          |
+| a question that narrows a list           | `Filter`                                    | buttons; on a phone, one line that opens     |
+| a number to call now                     | `Phone strong`                              | a dark button with a phone                   |
+| something to read more of, in this place | `Details`                                   | a white line with a chevron                  |
+
+A sheet holds one link. If it needs more things to press, it is a `Card`, which does not react as a whole.
+
+## Type
+
+Rambla (Martín Sommaruga, Uruguay) for titles, big numbers and the sections of the site. Atkinson Hyperlegible Next for
+everything that is read: it was drawn so that no letter is taken for another. Lines of text stop at 42rem.
+
+## The marks of the gouge
+
+`app/cuts.svg`, one seamless tile. At the side of a field on a wide screen, along its lower edge on a phone, and in the
+sheet that says a page is loading. Never behind text.
+
+## Movement
+
+An arrow moves 3 px, a sheet lifts, the menu slides. `components/navigating.tsx` tells that a page is on its way: a yellow
+line at once, a sheet after 0.6 s. With reduced motion nothing travels.
+
+## Limits
+
+WCAG 2.2 AA in light and dark at 1440, 390 and 320 px; targets of 44 px; nothing scrolls sideways; every page works
+without JavaScript.
