@@ -9,6 +9,20 @@ export const SITE = {
 
 export const absolute = (path: string) => `${SITE.url}${path}`;
 
+/**
+ * The three sites of the same author. The repositories of Cambio Uruguay and Con la tuya keep the same list, with the
+ * same names and order: a change here goes there too. The one without an address is this site.
+ */
+export const FAMILY = {
+  name: 'Uruguay a la vista',
+  page: 'https://cambio-uruguay.com/proyectos',
+  sites: [
+    { name: 'Cambio Uruguay', href: 'https://cambio-uruguay.com/' },
+    { name: 'Con la tuya', href: 'https://conlatuya.checkleaked.cc/' },
+    { name: 'Trama', href: null },
+  ],
+} as const;
+
 /** Main sections, in the order of the header. */
 export const NAV = [
   { href: '/noticias', label: 'Noticias' },
