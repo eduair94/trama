@@ -68,16 +68,16 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
             <Section title="Qué quiere decir «aprobado»">
               <dl>
                 {treatmentKeys.map((key) => (
-                  <div key={key} className="border-t border-hair py-3">
+                  <div key={key} className="stack border-t border-hair py-3">
                     <dt className="font-bold">{TREATMENTS[key]}</dt>
-                    <dd className="mt-1">
+                    <dd>
                       {MEANINGS[key].means}
-                      <Sources sources={MEANINGS[key].sources} className="mt-1" />
+                      <Sources sources={MEANINGS[key].sources} className="mt-2" />
                     </dd>
                   </div>
                 ))}
               </dl>
-              <Small muted className="border-t border-hair pt-3">
+              <Small muted className="mt-0 border-t border-hair pt-3">
                 Consultado el <Day day={CHECKED_ON} />. Para saber si un medicamento está registrado:{' '}
                 <Outside href={REGISTER.url}>{REGISTER.name}</Outside>. Si no abre, está la{' '}
                 <Outside href={REGISTER_COPY.url}>{REGISTER_COPY.name}</Outside>, del <Day day={REGISTER_COPY.day} />.

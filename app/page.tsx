@@ -83,7 +83,7 @@ export default function Home() {
           <Small>
             <LineTerms />
           </Small>
-          <Small className="mt-2 max-md:hidden">
+          <Small className="max-md:hidden">
             <Inside plain href="/ayuda">
               Más formas de pedir ayuda
             </Inside>
@@ -93,7 +93,7 @@ export default function Home() {
           title={`Las muertes por suicidio ${last.deaths < before.deaths ? 'bajaron' : 'no bajaron'} en ${last.year}`}
           className="bg-black px-5 py-6 text-cream md:col-span-4"
         >
-          <Bars rows={series} className="mb-3" />
+          <Bars rows={series} />
           <Small>
             Fueron {last.deaths}, {Math.abs(before.deaths - last.deaths)} {last.deaths < before.deaths ? 'menos' : 'más'} que en{' '}
             {before.year}.{' '}
@@ -112,7 +112,7 @@ export default function Home() {
                   <TitleLink href={`/seguimiento/${process.slug}`} level={3}>
                     {process.title}
                   </TitleLink>
-                  <p className="my-1">{process.summary}</p>
+                  <p>{process.summary}</p>
                   <StatusMark status={processStatus(process, day)} />
                 </Row>
               ))}

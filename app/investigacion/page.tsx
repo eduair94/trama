@@ -36,12 +36,12 @@ export default function Research() {
         }
       >
         <Section title="Qué falta">
-          <p className="mb-3 max-w-text">
+          <p className="max-w-text">
             Comparamos el catálogo con las cifras oficiales y los plazos de la Estrategia 2025-2030. Encontramos {GAPS.length} preguntas sin
             respuesta local. Estas son las que tienen una decisión más cerca:
           </p>
           <GapLinks gaps={GAPS.slice(0, 5)} />
-          <p className="mt-3 flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-x-6">
             <Inside href="/investigacion/que-falta" alone strong>
               Ver el análisis completo
             </Inside>
@@ -51,7 +51,7 @@ export default function Research() {
           </p>
         </Section>
         <Section title="Qué aparece al cruzar los datos">
-          <p className="mb-3 max-w-text">
+          <p className="max-w-text">
             Pusimos juntos estudios y cifras oficiales que estaban por separado. Salieron {CONCLUSIONS.length} conclusiones que no
             encontramos publicadas, cada una con sus límites y una tesis posible. Por ejemplo:
           </p>
@@ -62,7 +62,7 @@ export default function Research() {
               </Inside>
             ))}
           />
-          <p className="mt-3 flex flex-wrap gap-x-6">
+          <p className="flex flex-wrap gap-x-6">
             <Inside href="/investigacion/conclusiones" alone strong>
               Ver las conclusiones
             </Inside>
@@ -78,7 +78,7 @@ export default function Research() {
           </Inside>
         </Section>
         <Section title="Por tema">
-          <p className="mb-3 max-w-text">
+          <p className="max-w-text">
             Un trabajo puede estar en más de un tema. La parte oscura de la barra es de {RECENT_FROM} en adelante.
           </p>
           <ThemeCounts rows={THEME_COUNTS} />

@@ -71,7 +71,7 @@ export default async function ServicePage({ params }: Props) {
       <JsonLd data={trailData('/servicios', 'Servicios', path, service.name)} />
       <Heading title={service.name}>
         <p>{service.summary}</p>
-        <Small className="mt-2">{[kind.label, RUN_BY[service.runBy], whereOf(service)].filter(Boolean).join('. ')}.</Small>
+        <Small>{[kind.label, RUN_BY[service.runBy], whereOf(service)].filter(Boolean).join('. ')}.</Small>
         {(ages.length > 0 || families) && (
           <Small>
             {[
@@ -151,7 +151,7 @@ export default async function ServicePage({ params }: Props) {
         <Section id="fuentes" title="De dónde sale">
           <Sources sources={service.sources} />
           {others > 0 && (
-            <p className="mt-6">
+            <p>
               <Inside href={addressOf({ tipo: service.kind })} alone strong>
                 {others === 1 ? 'Otro servicio' : `Otros ${others} servicios`} de «{kind.label}»
               </Inside>

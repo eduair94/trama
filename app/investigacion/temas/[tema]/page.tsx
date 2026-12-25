@@ -57,7 +57,7 @@ export default async function ThemePage({ params }: Props) {
                 )}
               />
               {works.length > local.length && (
-                <Small muted className="mt-3">
+                <Small muted>
                   {plural(works.length - local.length, 'trabajo estudió', 'trabajos estudiaron')} varios países a la vez, y Uruguay es uno
                   de ellos.
                 </Small>
@@ -70,7 +70,7 @@ export default async function ThemePage({ params }: Props) {
                   AGES,
                 )}
               />
-              <Small muted className="mt-3">
+              <Small muted>
                 Sólo cuando el resumen lo dice:{' '}
                 {plural(works.filter((work) => !work.ages.length).length, 'trabajo no la nombra', 'trabajos no la nombran')}.
               </Small>

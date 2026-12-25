@@ -49,7 +49,7 @@ const List = ({ services }: { services: Service[] }) => (
         <TitleLink href={`/servicios/${service.slug}`} level={3} prefetch={false}>
           {service.name}
         </TitleLink>
-        <p className="mt-1">{service.summary}</p>
+        <p>{service.summary}</p>
         <Small muted>{[whereOf(service), RUN_BY[service.runBy], service.free && 'Gratis'].filter(Boolean).join('. ')}.</Small>
       </Row>
     ))}
@@ -69,9 +69,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
             ? KINDS[filters.tipo].about
             : 'Dónde atenderse, rehabilitarse, encontrar un grupo o informarse.'}
         </p>
-        <p className="mt-2">
-          Cada ficha dice cómo se entra, cuánto cuesta, dónde queda y qué falta preguntar. Todo sale de páginas enlazadas.
-        </p>
+        <p>Cada ficha dice cómo se entra, cuánto cuesta, dónde queda y qué falta preguntar. Todo sale de páginas enlazadas.</p>
         <Small className="flex flex-wrap gap-x-6">
           <Inside href="#elegir" alone>
             Qué preguntar antes de elegir
@@ -192,7 +190,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
                   'servicios que no aclaran si atienden a ese grupo',
                 )}
               >
-                <p className="mb-3">
+                <p>
                   Coinciden con lo demás que elegiste. Su página no lo dice, o lo dice sólo de alguno de sus lugares. Preguntá antes de ir.
                 </p>
                 <List services={unsure} />
@@ -204,7 +202,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
             <p className="mt-9">{plural(SERVICES.length, 'servicio', 'servicios')}, por tipo y en orden alfabético.</p>
             {kindKeys.map((kind) => (
               <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-9">
-                <p className="mb-3">{KINDS[kind].about}</p>
+                <p>{KINDS[kind].about}</p>
                 <List services={findServices({ tipo: kind })} />
               </Section>
             ))}

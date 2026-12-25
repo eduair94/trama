@@ -1,22 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HelpBox, Report } from '@/components/blocks';
-import {
-  Box,
-  Bullets,
-  Columns,
-  Day,
-  Footnote,
-  Heading,
-  Inside,
-  JsonLd,
-  Outside,
-  Phone,
-  Row,
-  Section,
-  Small,
-  Sources,
-} from '@/components/ui';
+import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Outside, Phone, Row, Section, Small, Sources } from '@/components/ui';
 import { CEILINGS, institution } from '@/content/institutions';
 import { LINKEDIN } from '@/content/linkedin';
 import type { PrivatePractice } from '@/content/private-practice';
@@ -77,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const Places = ({ places }: { places: Place[] }) => (
-  <ul className="mt-2 space-y-3">
+  <ul className="space-y-2">
     {places.map((place) => (
       <li key={place.name + place.department + place.note}>
         <strong className="font-sans">{place.name}</strong>
@@ -98,7 +83,7 @@ const Places = ({ places }: { places: Place[] }) => (
 
 /** Where it comes from and the day it was read: pages change and some are read by hand. */
 const ReadOn = ({ source, day }: { source: Source; day: string }) => (
-  <div className="mt-2">
+  <div>
     <Sources sources={[source]} />
     <Small muted>
       Leída el <Day day={day} long />.
@@ -114,13 +99,13 @@ const AtInstitution = ({ practice }: { practice: Practice }) => {
       {practice.role ? <p>{practice.role}.</p> : <p>Atiende: {listOf(practice.care)}.</p>}
       {!practice.role && practice.places.length > 0 && <Places places={practice.places} />}
       {place.ceiling && (
-        <p className="mt-2">
+        <p>
           El tope para una consulta con especialista es de $ {decimal(place.ceiling)}, más IVA y timbres. La lista del ministerio no nombra
           a la psiquiatría aparte. <Outside href={CEILINGS.url}>Precios del MSP</Outside>
         </p>
       )}
-      {place.kind === 'seguro' && <p className="mt-2">Lo que se paga depende de tu plan. La página no publica precios.</p>}
-      {place.caveat && <p className="mt-2 text-muted">{place.caveat}</p>}
+      {place.kind === 'seguro' && <p>Lo que se paga depende de tu plan. La página no publica precios.</p>}
+      {place.caveat && <p className="text-muted">{place.caveat}</p>}
       <ReadOn source={place.source} day={DIRECTORY.readOn[practice.institution]} />
     </Row>
   );
@@ -132,12 +117,12 @@ const Private = ({ practice }: { practice: PrivatePractice }) => (
     {practice.care.length > 0 && <p>Atiende: {listOf(practice.care)}.</p>}
     {practice.places.length > 0 && <Places places={practice.places} />}
     {(practice.online || practice.home) && (
-      <p className="mt-2">
+      <p>
         {practice.places.length > 0 ? 'También atiende' : 'Atiende'}{' '}
         {[practice.online && 'en línea', practice.home && 'a domicilio'].filter(Boolean).join(' y ')}.
       </p>
     )}
-    <p className="mt-2">
+    <p>
       {practice.price ? `Precio: $ ${thousands(practice.price.amount)}. ${practice.price.detail}` : 'No publica el precio de la consulta.'}
     </p>
     {practice.phone && (
@@ -166,7 +151,7 @@ const LinkedIn = ({ person }: { person: Psychiatrist }) => {
           <p>
             <Outside href={profile}>Perfil de LinkedIn con el mismo nombre</Outside>
           </p>
-          <p className="mt-2">
+          <p>
             Lo encontramos por el nombre y porque dice que trabaja en psiquiatría. No confirmamos que sea la misma persona, y lo que dice
             ese perfil no lo comprobó nadie. Si no es, <Report about={`/psiquiatras/${person.slug}`}>avisanos</Report>.
           </p>
@@ -243,7 +228,7 @@ export default async function PsychiatristPage({ params }: Props) {
               No lo sabemos. Ninguna de las páginas que leemos dice dónde trabaja. Puede atender en una institución que no publica sus
               médicos, como ASSE, tener consulta particular o ya no ejercer: el registro no lo aclara.
             </p>
-            <p className="mt-2">
+            <p>
               Podés preguntar en tu prestador si atiende ahí, o <Inside href="/psiquiatras">buscar a quien sabemos dónde atiende</Inside>.
             </p>
           </Section>
@@ -271,20 +256,20 @@ export default async function PsychiatristPage({ params }: Props) {
         )}
         {about.length > 0 && (
           <Section id="formacion" title="Formación y trabajo">
-            <p className="mb-2">Es lo que dice su página. No lo comprobamos.</p>
+            <p>Es lo que dice su página. No lo comprobamos.</p>
             <Bullets items={about} />
-            <Sources sources={person.own.map((own) => own.source)} className="mt-2" />
+            <Sources sources={person.own.map((own) => own.source)} />
           </Section>
         )}
         <Section id="titulo" title="Título">
           <p>
             Título habilitado de {titlesOf(person).toLowerCase()}. Figura en el registro como <strong>{person.register}</strong>.
           </p>
-          <Sources sources={[REGISTER]} className="mt-2" />
-          <Footnote>
+          <Sources sources={[REGISTER]} />
+          <Small muted>
             El registro del MSP tiene datos al <Day day={DIRECTORY.registerOn} long />. Unimos cada página con el registro por nombre y
             apellido: si ves un error, avisanos.
-          </Footnote>
+          </Small>
         </Section>
         <LinkedIn person={person} />
       </Columns>

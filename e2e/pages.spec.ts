@@ -94,6 +94,17 @@ const overflowing = () => {
         .filter((node) => node.getBoundingClientRect().right > width + 1)
         .map((node) => node.outerHTML.slice(0, 120));
 };
+/** Titles that sit closer to their text than that text to the next one: the reader cannot tell what belongs together. */
+const crampedTitles = () =>
+  [...document.querySelectorAll('main :is(h2, h3, h4, h5)')]
+    .filter((title) => {
+      const first = title.nextElementSibling;
+      const second = first?.nextElementSibling;
+      if (!first?.matches('p') || !second?.matches('p')) return false;
+      const gap = (above: Element, below: Element) => below.getBoundingClientRect().top - above.getBoundingClientRect().bottom;
+      return gap(title, first) <= gap(first, second);
+    })
+    .map((title) => title.textContent);
 
 for (const view of VIEWS)
   for (const scheme of ['light', 'dark'] as const)
@@ -122,6 +133,7 @@ for (const view of VIEWS)
             )
             .toEqual([]);
           expect.soft(await page.evaluate(overflowing)).toEqual([]);
+          expect.soft(await page.evaluate(crampedTitles)).toEqual([]);
           expect.soft(errors).toEqual([]);
           // The strip of the three sites is everywhere but beside the phone numbers.
           await expect.soft(page.getByRole('navigation', { name: 'Uruguay a la vista' })).toHaveCount(path === '/ayuda' ? 0 : 1);
