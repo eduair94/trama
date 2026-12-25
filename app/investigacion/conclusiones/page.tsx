@@ -114,21 +114,21 @@ const Entry = ({ conclusion }: { conclusion: Conclusion }) => {
   const gap = GAPS.find((one) => one.id === conclusion.gap);
   return (
     <Section id={id} title={title} className="border-t-3 border-line pt-5">
-      <div className="max-w-text space-y-3">
+      <div className="stack max-w-text">
         {finding.map((text) => (
           <p key={text}>{text}</p>
         ))}
       </div>
       {TABLES[id]}
-      <Sources sources={sources} className="mt-3" />
+      <Sources sources={sources} />
       <div className="mt-5 max-w-text space-y-4">
-        <div>
+        <div className="stack">
           <h3 className="font-bold">Qué estaba publicado</h3>
           <p>{known.text}</p>
           <Sources sources={known.sources} />
         </div>
-        <div>
-          <h3 className="mb-1 font-bold">Por qué puede estar mal</h3>
+        <div className="stack">
+          <h3 className="font-bold">Por qué puede estar mal</h3>
           <Bullets items={limits} />
         </div>
         <Box title="Una tesis posible" tone="wash" level={3}>

@@ -27,7 +27,7 @@ export const Heading = ({ title, tone = 'paper', children }: { title: string; to
   <header className={cx('border-b-3 border-line py-8 md:py-10', TONES[tone])}>
     <Page>
       <h1 className="max-w-[24ch] text-h1">{title}</h1>
-      {children && <div className="mt-3.5 max-w-text text-lead">{children}</div>}
+      {children && <div className="stack mt-3.5 max-w-text text-lead">{children}</div>}
     </Page>
   </header>
 );
@@ -68,8 +68,8 @@ export const Section = ({
 }) => {
   const Title = `h${level}` as const;
   return (
-    <section aria-labelledby={id} className={className}>
-      <Title id={id} className={cx('mb-3', level === 2 ? 'text-h2' : 'text-h3')}>
+    <section aria-labelledby={id} className={cx('stack', className)}>
+      <Title id={id} className={level === 2 ? 'text-h2' : 'text-h3'}>
         {title}
       </Title>
       {children}
@@ -91,7 +91,7 @@ export const Footnote = ({ children }: { children: ReactNode }) => (
 
 /** One entry of a list divided by thin lines. `compact` is for side columns and long directories. */
 export const Row = ({ compact, className, ...rest }: ComponentProps<'li'> & { compact?: boolean }) => (
-  <li {...rest} className={cx('border-t border-hair', compact ? 'py-3' : 'py-4', className)} />
+  <li {...rest} className={cx('stack border-t border-hair', compact ? 'py-3' : 'py-4', className)} />
 );
 
 /**
@@ -181,10 +181,10 @@ export const Box = ({
   const Title = `h${level}` as const;
   return (
     <section
-      className={cx('border-3 border-line p-5', tone === 'wash' && 'bg-wash', tone === 'yellow' && 'bg-yellow text-night', className)}
+      className={cx('stack border-3 border-line p-5', tone === 'wash' && 'bg-wash', tone === 'yellow' && 'bg-yellow text-night', className)}
     >
-      {title && <Title className="mb-2 font-sans text-h3 font-bold">{title}</Title>}
-      <div className="space-y-2.5">{children}</div>
+      {title && <Title className="font-sans text-h3 font-bold">{title}</Title>}
+      {children}
     </section>
   );
 };

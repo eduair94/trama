@@ -46,7 +46,7 @@ export default function WithPsychiatrist() {
         {PARTS.map(({ benefits = [], ...part }) => (
           <Part key={part.id} {...part}>
             {benefits.map((slug) => (
-              <p key={slug} className="mt-4">
+              <p key={slug}>
                 <Inside href={`/beneficios/${slug}`} alone strong>
                   Requisitos y papeles: {benefitBySlug(slug)!.name}
                 </Inside>

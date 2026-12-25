@@ -13,22 +13,24 @@ export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 
     <ul>
       {works.map((work) => (
         <Row key={work.id}>
-          <article>
+          <article className="stack">
             <Title className="text-h3">
               <Outside href={work.url} lang={work.lang} className="hover:underline">
                 {work.title}
               </Outside>
             </Title>
-            {work.about && <p className="mt-1.5 max-w-text">{work.about}</p>}
-            <Small muted className="mt-1">
-              {FORMATS[work.format]}, {work.year}. {work.where && `${work.where}. `}
-              {work.authors.join(', ')}
-            </Small>
-            <Small muted>
-              {!bare && `${work.themes.map((theme) => THEMES[theme].label).join(', ')}. `}
-              {work.methods.map((method) => METHODS[method]).join('. ')}
-              {work.shared && '. Estudió varios países, entre ellos Uruguay'}
-            </Small>
+            {work.about && <p className="max-w-text">{work.about}</p>}
+            <div>
+              <Small muted>
+                {FORMATS[work.format]}, {work.year}. {work.where && `${work.where}. `}
+                {work.authors.join(', ')}
+              </Small>
+              <Small muted>
+                {!bare && `${work.themes.map((theme) => THEMES[theme].label).join(', ')}. `}
+                {work.methods.map((method) => METHODS[method]).join('. ')}
+                {work.shared && '. Estudió varios países, entre ellos Uruguay'}
+              </Small>
+            </div>
           </article>
         </Row>
       ))}
@@ -57,11 +59,11 @@ export const ThemeCounts = ({ rows }: { rows: { theme: ThemeKey; all: number; re
           <Inside href={themeAddress(theme)} alone strong>
             {THEMES[theme].label}
           </Inside>
-          <span aria-hidden="true" className="flex h-3 bg-wash forced-color-adjust-none">
+          <span aria-hidden="true" className="mt-0 flex h-3 bg-wash forced-color-adjust-none">
             <span className="bg-ink" style={{ width: `${(recent / max) * 100}%` }} />
             <span className="bg-stone" style={{ width: `${((all - recent) / max) * 100}%` }} />
           </span>
-          <Small muted className="mt-1">
+          <Small muted>
             {all} {all === 1 ? 'trabajo' : 'trabajos'}, {recent} desde {RECENT_FROM}
           </Small>
         </Row>

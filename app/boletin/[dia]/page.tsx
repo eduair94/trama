@@ -48,7 +48,7 @@ export default async function IssuePage(props: Props) {
                   <TitleLink href={`/noticias/${story.slug}`} level={3}>
                     {story.title}
                   </TitleLink>
-                  <p className="mt-1.5">{story.summary}</p>
+                  <p>{story.summary}</p>
                 </Row>
               ))}
             </ul>

@@ -32,7 +32,7 @@ export default async function BenefitPage({ params }: Props) {
       <JsonLd data={trailData('/beneficios', 'Beneficios', path, benefit.name)} />
       <Heading title={benefit.name}>
         <p>{benefit.summary}</p>
-        <Small className="mt-2">
+        <Small>
           {AREAS[benefit.area]}. {whereOf(benefit)}.
         </Small>
         <Small>
@@ -102,7 +102,7 @@ export default async function BenefitPage({ params }: Props) {
         <Part id="falta" title="Qué no dice la página oficial" items={benefit.unknowns} />
         <Section id="fuentes" title="De dónde sale">
           <Sources sources={benefit.sources} />
-          <p className="mt-6">
+          <p>
             <Inside href={addressOf({ tema: benefit.area })} alone strong>
               Más sobre «{AREAS[benefit.area]}»
             </Inside>

@@ -54,7 +54,7 @@ export default async function StoryPage({ params, searchParams }: Props) {
       <JsonLd data={trailData('/noticias', 'Noticias', path, story.title)} />
       <Heading title={story.title} tone="blue">
         <p>{story.summary}</p>
-        <Small className="mt-3">
+        <Small>
           {kindOf(story)}. <Day day={story.happened_on} long />.
           {dayOf(story.updated_at) !== story.happened_on && (
             <>

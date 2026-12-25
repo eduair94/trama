@@ -13,7 +13,7 @@ export default function Disorders() {
           Elegí lo que te pasa, o lo que le pasa a alguien cercano. En cada tema: por dónde empezar en Uruguay, dónde atenderse, grupos de
           apoyo y recursos.
         </p>
-        <p className="mt-2">No hace falta tener un diagnóstico para consultar.</p>
+        <p>No hace falta tener un diagnóstico para consultar.</p>
       </Heading>
       <Columns
         aside={

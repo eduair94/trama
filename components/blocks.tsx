@@ -59,17 +59,17 @@ export const Unknowns = ({ items }: { items: string[] }) =>
 export const StepText = ({ step }: { step: Step }) => (
   <>
     <h3 className="text-h3">{step.title}</h3>
-    <p className="mt-1 max-w-text">{step.detail}</p>
+    <p className="max-w-text">{step.detail}</p>
     {step.mail && (
-      <p className="mt-1">
+      <p>
         Correo: <Mail address={step.mail} />
       </p>
     )}
-    <Small className="mt-1">
+    <Small>
       <Outside href={step.source.url}>{step.source.name}</Outside>
     </Small>
     {step.more && (
-      <p className="mt-2">
+      <p>
         <Inside href={step.more.href} alone strong>
           {step.more.label}
         </Inside>
@@ -86,7 +86,7 @@ export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] 
         <span aria-hidden="true" className="flex size-10 items-center justify-center border-3 border-line font-sans text-h3 font-bold">
           {index + 1}
         </span>
-        <div className="self-center">{body}</div>
+        <div className="stack self-center">{body}</div>
       </li>
     ))}
   </ol>
@@ -172,8 +172,8 @@ export const Filter = <Filters extends object, Name extends keyof Filters & stri
   addressOf: (filters: Filters) => string;
   options: [string, string][];
 }) => (
-  <div>
-    <h3 className="mb-2 text-h3">{title}</h3>
+  <div className="stack">
+    <h3 className="text-h3">{title}</h3>
     <Choices
       label={title}
       options={[['', 'Todo'], ...options].map(([value = '', label = '']) => ({

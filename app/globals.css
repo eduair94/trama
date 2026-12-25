@@ -181,21 +181,39 @@
     text-decoration-thickness: 2px;
   }
 }
-/* Long-form text: spacing between blocks lives here and nowhere else. */
+/*
+ * The vertical rhythm of a block: its container sets it, not each child. Preflight already leaves every margin at zero.
+ * A title sits closer to its text than to what is above it, and never closer than two texts are to each other.
+ * A lone link is left out: its 44 px target already brings the space. Any `mt-*` on a child wins: utilities come later.
+ */
+@layer components {
+  .stack > * + :not(a) {
+    margin-top: 0.5rem;
+  }
+  .stack > * + :is(h3, h4, h5) {
+    margin-top: 1.25rem;
+  }
+  .stack > :is(h1, h2, h3, h4, h5, dt) + * {
+    margin-top: 0.75rem;
+  }
+}
+/* Long-form text: the same rhythm with more air. */
 @utility prose {
   max-width: var(--container-text);
   & > * + * {
-    margin-top: 0.85em;
+    margin-top: 0.75rem;
   }
   & > h2 {
     font-size: var(--text-h2);
     line-height: 1.1;
     margin-top: 2.25rem;
+    margin-bottom: 1rem;
   }
   & > h3 {
     font-size: var(--text-h3);
     line-height: 1.2;
     margin-top: 1.75rem;
+    margin-bottom: 1rem;
   }
   & > h2:first-child,
   & > h3:first-child {

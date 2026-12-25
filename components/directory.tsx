@@ -42,7 +42,7 @@ async function ask({ filters, page }: Wanted, from: number, signal: AbortSignal)
 }
 
 const Person = ({ person, id }: { person: PersonCard; id: string }) => (
-  <Card as="li" id={id} quiet={!person.works.length} className="gap-1.5">
+  <Card as="li" id={id} quiet={!person.works.length} className="stack">
     <TitleLink href={`/psiquiatras/${person.slug}`} level={3} prefetch={false}>
       {person.name}
     </TitleLink>
@@ -244,7 +244,7 @@ export function Directory({ initial }: { initial: Listing }) {
             ? plural(total, 'psiquiatra', 'psiquiatras') + (listing.filters.depto ? ` en ${listing.filters.depto}` : '')
             : 'Nadie con esos filtros'}
         </h2>
-        <p role="status" className="mt-1 mb-4 font-sans text-small text-muted">
+        <p role="status" className="mt-3 mb-4 font-sans text-small text-muted">
           {state === 'asking' ? 'Buscando.' : total > 0 ? `Mostramos ${people.length} de ${total}.` : 'Probá con menos filtros.'}
         </p>
         {state === 'failed' && (

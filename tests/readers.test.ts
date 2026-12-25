@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { giveUpOnText, isTimeToRead, keep, saveItem, withoutRepeats } from '@/pipeline/collect';
+import { NoAnswer, NoRoom, Refused } from '@/pipeline/ai';
+import { giveUpOnText, isTimeToRead, keep, readPicturesOfOldAnswers, saveItem, withoutRepeats } from '@/pipeline/collect';
 import {
   articleText,
   cleanUrl,
@@ -15,8 +16,19 @@ import {
 } from '@/pipeline/readers';
 import { mentionsSubject } from '@/pipeline/subject';
 import { fetchText } from '@/pipeline/http';
-import { get, run } from '@/lib/db';
+import { all, get, run } from '@/lib/db';
 import { SOURCES } from '@/lib/sources';
+
+/** What each model reads in each picture of a document. */
+let seen: (tier: string, picture: Uint8Array) => string[] = () => [];
+let isRoomLeft = true;
+vi.mock('@/pipeline/ai', async (original) => ({
+  ...(await original<typeof import('@/pipeline/ai')>()),
+  roomForPictures: () => isRoomLeft,
+  ask: async (_purpose: string, tier: string, _schema: unknown, _system: string, _prompt: string, pictures: Uint8Array[]) => ({
+    pictures: pictures.map((picture) => ({ rows: seen(tier, picture) })),
+  }),
+}));
 
 test('tracking parameters and anchors do not make a new address', () => {
   expect(cleanUrl('/nota?id=3&utm_source=x&fbclid=y#z', 'https://a.uy/')).toBe('https://a.uy/nota?id=3');
@@ -258,16 +270,109 @@ describe('answers of the ministry to requests for information', () => {
     expect(body).toMatch(/^Pedido: Si hay productos con lisdexanfetamina\n\nAprobadas sin lanzamiento: 47669\./);
     expect(body).not.toMatch(/VISTO|Autorizase|imagen|Documento largo/);
   });
-  test('says what it could not read, before the part that gets cut', async () => {
-    const read = (...pages: string[]) => {
-      site((url) => (url.endsWith('.pdf') ? pdf(...pages) : `<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>`));
-      return readBody('https://www.gub.uy/r/1', source);
+  const report = Array<string>(29).fill('Informe del Departamento.');
+  const read = (pages: string[], wait?: boolean) => {
+    site((url) => (url.endsWith('.pdf') ? pdf(...pages) : `<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>`));
+    return readBody('https://www.gub.uy/r/1', source, wait);
+  };
+  const withPicture = [...report.slice(0, 14), PICTURE, 'VISTO: la solicitud.'];
+  test('a long document says how much of it was read', async () => {
+    expect(await read([...report, 'Hoja 30', 'Hoja 31'])).toMatch(/se leyeron 30 de 31 páginas.*Hoja 30$/s);
+  });
+  test('of a table in a picture only the rows two models read alike count, and what is in doubt is said', async () => {
+    seen = (tier, picture) => {
+      expect([...picture.slice(1, 4)]).toEqual([...Buffer.from('PNG')]);
+      return [
+        'Paliperidona | 47224 | PRODUCTO SIN COMERCIALIZACIÓN',
+        tier === 'opus' ? 'Otra | 47225 | EN TRÁMITE' : 'Otra | 47225 | APROBADA',
+        'Va | 47226 | [ilegible]',
+        'Aprobados',
+        'VISTO: la solicitud de una persona.',
+        'Autorízase el acceso.',
+      ];
     };
-    const report = Array<string>(29).fill('Informe del Departamento.');
-    expect(await read(...report.slice(0, 14), PICTURE, 'VISTO: la solicitud.')).toMatch(
-      /en imagen, que no se pudieron leer: 1\.\]\n(?!.*VISTO)/s,
+    const body = await read(withPicture);
+    expect(body).toMatch(
+      /sin leer: 2\.\]\n\nInforme.*Tabla en imagen\n\[Imagen de la página 15, pasada a texto:\]\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\nAprobados\n\[Fin de la imagen\.\]$/s,
     );
-    expect(await read(...report, 'Hoja 30', 'Hoja 31')).toMatch(/se leyeron 30 de 31 páginas.*Hoja 30$/s);
+    expect(body).not.toMatch(/Otra|ilegible|VISTO|Autorízase/);
+  });
+  test('a picture that gives nothing, or that the model refuses, is said to be unread', async () => {
+    seen = () => [];
+    expect(await read(withPicture)).toMatch(/partes en imagen sin leer: 1\.\]/);
+    seen = () => {
+      throw new Refused('demasiado grande');
+    };
+    expect(await read(withPicture)).toMatch(/partes en imagen sin leer: 1\.\]/);
+  });
+  test('from a heading only one model saw, nothing that follows counts, in that picture or in the next ones', async () => {
+    let picture = 0;
+    seen = (tier) => {
+      const rows = [[`Litio | 1`, ...(tier === 'opus' ? [] : ['Solicitudes en trámite']), 'Zuranolona | 2'], ['Esketamina | 3']];
+      return rows[picture++ % 2]!;
+    };
+    const body = await read([...report.slice(0, 14), PICTURE, PICTURE]);
+    expect(body).toMatch(/sin leer: 3\.\]/);
+    expect(body).toMatch(/Litio \| 1/);
+    expect(body).not.toMatch(/Zuranolona|Esketamina/);
+  });
+  test('what was read before the model stopped answering stands, once the text waits no more', async () => {
+    let asked = 0;
+    seen = () => {
+      // Two readings of the first six pictures; then nothing.
+      if (asked++ < 12) return ['Litio | 1'];
+      throw new NoAnswer('sin respuesta');
+    };
+    const body = await read([...report.slice(0, 14), ...Array<string>(8).fill(PICTURE)], false);
+    expect(body.match(/Litio/g)).toHaveLength(6);
+    expect(body).toMatch(/sin leer: 2\.\]/);
+  });
+  test('a table after a scanned resolution is not read, and it is said', async () => {
+    seen = () => ['VISTO: la solicitud.'];
+    expect(await read([...report.slice(0, 14), PICTURE, PICTURE])).toMatch(/sin leer: 1\.\]/);
+  });
+  test('the pictures after the first one that is not read are left aside, and it is said', async () => {
+    seen = () => ['Litio | 1'];
+    const body = await read([...report.slice(0, 14), ...Array<string>(14).fill(PICTURE)]);
+    expect(body.match(/Litio/g)).toHaveLength(12);
+    expect(body).toMatch(/sin leer: 2\.\]/);
+  });
+  test('when a run has read all it may, the text waits for the next one, without downloading it', async () => {
+    isRoomLeft = false;
+    const asked = site(() => '<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>');
+    await expect(readBody('https://www.gub.uy/r/1', source, false)).rejects.toThrow(NoRoom);
+    expect(asked).toEqual(['1']);
+    isRoomLeft = true;
+  });
+  test('a long table leaves room for the report that comes after it', async () => {
+    seen = () => Array.from({ length: 400 }, (_, n) => `Producto ${n} | ${'a'.repeat(60)}`);
+    const body = await read([PICTURE, ...report]);
+    expect(body.indexOf('Informe del Departamento')).toBeLessThan(9_000);
+    expect(body).toMatch(/partes en imagen sin leer: \d{3}\.\]/);
+  });
+  test('without the model the text waits, and in the end goes on saying what is missing', async () => {
+    seen = () => {
+      throw new NoAnswer('sin respuesta');
+    };
+    await expect(read(withPicture)).rejects.toThrow(NoAnswer);
+    expect(await read(withPicture, false)).toMatch(/partes en imagen sin leer: 1\.\]\n\nInforme del Departamento/);
+  });
+  test('an answer set aside before its pictures could be read is read again, once', () => {
+    const add = (url: string, body: string) =>
+      saveItem(source.id, { url: `https://a.uy/${url}`, title: url, excerpt: '', body, published: '2026-07-06T12:00:00Z' });
+    add('vieja', '[Páginas con tablas o texto en imagen, que no se pudieron leer: 3.]\nInforme');
+    add('nueva', '[Quedaron partes en imagen sin leer: 1.]\nInforme');
+    run("UPDATE items SET state = 'off', seen_at = '2026-01-01T00:00:00Z'");
+    readPicturesOfOldAnswers();
+    // It waits for its pictures as a new one does.
+    expect(Date.now() - Date.parse(get<{ seen_at: string }>("SELECT seen_at FROM items WHERE title = 'vieja'")!.seen_at)).toBeLessThan(
+      60_000,
+    );
+    expect(all("SELECT title, state, body = '' AS bare FROM items ORDER BY title").map((row) => ({ ...(row as object) }))).toEqual([
+      { title: 'nueva', state: 'off', bare: 0 },
+      { title: 'vieja', state: 'new', bare: 1 },
+    ]);
+    run('DELETE FROM items');
   });
   test('a text that does not come is asked for on every run for a day, and then once a day', () => {
     const item = { id: 26, seen_at: '2026-12-20T10:00:00Z' };
