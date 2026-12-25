@@ -32,6 +32,9 @@ export default function Guide() {
             </Box>
             <Box title="También puede servirte">
               <p>
+                <Inside href="/ley-de-salud-mental">Qué dice la Ley de Salud Mental</Inside>
+              </p>
+              <p>
                 <Inside href="/ayuda#atenderte">Cómo atenderte con tu prestador</Inside>
               </p>
               <p>
