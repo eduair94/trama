@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { Filter, HelpBox, Report } from '@/components/blocks';
+import { HelpBox, optionsOf, Report } from '@/components/blocks';
 import { SearchForm } from '@/components/forms';
 import { ServiceList } from '@/components/service';
-import { Box, Bullets, Columns, Details, Heading, Inside, Section, Small } from '@/components/ui';
+import { Box, Bullets, Columns, Filter, Heading, Inside, Section, Small } from '@/components/ui';
 import { SERVICES } from '@/content/services';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
@@ -126,32 +126,29 @@ export default async function Services({ searchParams }: { searchParams: Search 
               </Inside>
             </p>
           )}
-          <div className="space-y-5">
+          <div className="md:space-y-5">
             <Filter
               title="Qué buscás"
-              name="tipo"
-              filters={filters}
-              addressOf={addressOf}
-              options={kindKeys.map((kind) => [kind, KINDS[kind].label])}
+              options={optionsOf(
+                filters,
+                'tipo',
+                addressOf,
+                kindKeys.map((kind) => [kind, KINDS[kind].label]),
+              )}
             />
-            {/* Closed: its twenty buttons would push the results off a phone. */}
-            <Details summary={`Dónde: ${filters.donde ?? 'todo el país'}`}>
-              <Filter
-                title="Departamento"
-                name="donde"
-                filters={filters}
-                addressOf={addressOf}
-                options={WHERE.map((name) => [name, name])}
-              />
-            </Details>
-            <Filter title="Para quién" name="para" filters={filters} addressOf={addressOf} options={Object.entries(PEOPLE)} />
             <Filter
-              title="Costo"
-              name="gratis"
-              filters={filters}
-              addressOf={addressOf}
-              options={[['si', 'Su página dice que es gratis']]}
+              long
+              title="Dónde"
+              none="todo el país"
+              options={optionsOf(
+                filters,
+                'donde',
+                addressOf,
+                WHERE.map((name) => [name, name]),
+              )}
             />
+            <Filter title="Para quién" options={optionsOf(filters, 'para', addressOf, Object.entries(PEOPLE))} />
+            <Filter title="Costo" options={optionsOf(filters, 'gratis', addressOf, [['si', 'Su página dice que es gratis']])} />
           </div>
         </Section>
         {chosen ? (

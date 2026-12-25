@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { optionsOf } from '@/components/blocks';
 import { SearchForm } from '@/components/forms';
 import { CatalogBox, WorkList } from '@/components/research';
-import { Choices, Columns, Details, Heading, Inside, Pager, Small } from '@/components/ui';
+import { Columns, Filter, Heading, Inside, Pager, Small } from '@/components/ui';
 import { AGES, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
 import { pageMetadata } from '@/lib/metadata';
 import { pageOf, type Search } from '@/lib/requests';
@@ -47,21 +48,9 @@ export default async function Works({ searchParams }: { searchParams: Search }) 
       </Heading>
       <Columns aside={<CatalogBox />}>
         <SearchForm action="/investigacion/trabajos" label="Buscar por título, autor o revista" words={q} keep={chosen} />
-        {QUESTIONS.map(({ name, title, options }) => {
-          const value = filters[name];
-          return (
-            <Details key={name} summary={value ? `${title}: ${options[value]}` : title}>
-              <Choices
-                label={title}
-                options={[['', 'Todo'], ...Object.entries(options)].map(([key = '', label = '']) => ({
-                  href: worksAddress({ ...filters, [name]: key }),
-                  label,
-                  current: (value ?? '') === key,
-                }))}
-              />
-            </Details>
-          );
-        })}
+        {QUESTIONS.map(({ name, title, options }) => (
+          <Filter key={name} long title={title} options={optionsOf(filters, name, worksAddress, Object.entries(options))} />
+        ))}
         <Small muted role="status" className="my-4 border-t border-hair pt-4">
           {plural(works.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.{' '}
           {Object.keys(filters).length > 0 && <Inside href="/investigacion/trabajos">Quitar los filtros</Inside>}

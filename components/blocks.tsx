@@ -187,32 +187,18 @@ export const PageIndex = ({ sections }: { sections: Record<string, string> }) =>
   </nav>
 );
 
-/** One row of links per question; choosing one keeps the others. */
-export const Filter = <Filters extends object, Name extends keyof Filters & string>({
-  title,
-  name,
-  filters,
-  addressOf,
-  options,
-}: {
-  title: string;
-  name: Name;
-  filters: Filters;
-  addressOf: (filters: Filters) => string;
-  options: [string, string][];
-}) => (
-  <div className="stack">
-    <h3 className="text-h3">{title}</h3>
-    <Choices
-      label={title}
-      options={[['', 'Todo'], ...options].map(([value = '', label = '']) => ({
-        href: addressOf({ ...filters, [name]: value }),
-        label,
-        current: (filters[name] ?? '') === value,
-      }))}
-    />
-  </div>
-);
+/** The options of a `Filter`, the one that chooses nothing first. Choosing one keeps the other filters. */
+export const optionsOf = <Filters extends object, Name extends keyof Filters & string>(
+  filters: Filters,
+  name: Name,
+  addressOf: (filters: Filters) => string,
+  options: [string, string][],
+) =>
+  [['', 'Todo'], ...options].map(([value = '', label = '']) => ({
+    href: addressOf({ ...filters, [name]: value }),
+    label,
+    current: (filters[name] ?? '') === value,
+  }));
 
 /** Opens the contact form with the page it is about already written. */
 export const Report = ({ about, alone, children }: { about: string; alone?: boolean; children: ReactNode }) => (
