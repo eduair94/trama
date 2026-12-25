@@ -128,3 +128,6 @@ export function findPsychiatrists({ donde, depto, edad, q }: Filters, from = PSY
       ) && words.every((word) => plain(`${person.name} ${person.register}`).includes(word)),
   );
 }
+
+/** People look for a psychiatrist by department. With fewer than three, the filter works but is not a page for search engines. */
+export const DEPARTMENT_PAGES = DEPARTMENTS.filter((depto) => findPsychiatrists({ depto }).length >= 3);
