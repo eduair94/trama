@@ -199,8 +199,10 @@ function detailOf(person: Psychiatrist) {
   const online = person.own.some((own) => own.online);
   const where = departmentsOf(person).join(', ') || (online ? 'En línea' : 'Lugar sin publicar');
   const sees = caresOf(person);
-  const cares = sees.filter((care) => care !== 'adolescentes' || !sees.includes('ninos')).map((care) => CARES[care]);
-  return `${where}.${cares.length ? ` ${cares.join(' y ')}.` : ''}`;
+  const cares = sees
+    .filter((care) => care !== 'adolescentes' || !sees.includes('ninos'))
+    .map((care, n) => (n ? CARES[care].toLowerCase() : CARES[care]));
+  return `${where}.${cares.length ? ` ${cares.join(', ')}.` : ''}`;
 }
 
 /**

@@ -775,14 +775,14 @@ export function restOf(register: Registered[], people: Listed[], before: { peopl
   const others = [...new Map(register.map((person) => [person.name, person])).values()]
     .filter((person) => !listed.has(person.name) && !REMOVED.includes(fingerprint(person.name)))
     .map((person): OnlyRegistered => {
-      const name = displayName({ given: person.name.replace(/\s*[,']\s*/g, "'"), family: '' }, accents);
+      const name = displayName({ given: person.name.replace(/ ?[,'] ?/g, "'"), family: '' }, accents);
       let slug = slugs.get(person.name);
       if (!slug) {
         slug = slugify(name);
         for (let n = 2; taken.has(slug); n++) slug = `${slugify(name)}-${n}`;
         taken.add(slug);
       }
-      return { slug, name, register: person.name, titles: person.titles.toSorted() };
+      return { slug, name, register: person.name, titles: person.titles.toSorted((a, b) => a.localeCompare(b)) };
     });
   return others.sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }

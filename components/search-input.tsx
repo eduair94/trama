@@ -7,8 +7,12 @@ export const input = 'block min-h-12 w-full border-2 border-line bg-paper px-3 p
 /** The page no longer loads again after a search, so the box has to follow the address when a link changes it. */
 export function SearchInput({ words, ...rest }: ComponentProps<'input'> & { words: string }) {
   const box = useRef<HTMLInputElement>(null);
+  const before = useRef(words);
   useEffect(() => {
-    if (box.current && box.current !== document.activeElement) box.current.value = words;
+    const node = box.current!;
+    // Whoever went on typing while the page arrived keeps what they wrote.
+    if (node !== document.activeElement || node.value === before.current) node.value = words;
+    before.current = words;
   }, [words]);
   return <input {...rest} ref={box} type="search" name="q" defaultValue={words} maxLength={80} className={input} />;
 }

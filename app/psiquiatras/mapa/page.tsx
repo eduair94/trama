@@ -17,7 +17,7 @@ const rates = BY_REGION.map((region) => region.rate).sort((a, b) => b - a);
 const [capital, lowest] = [rates[0]!, rates.at(-1)!];
 const SILENT = BY_DEPARTMENT.filter((department) => !department.people);
 const FOUND = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeaches(person)).length;
-const READ_ON = Object.values(DIRECTORY.readOn).sort().at(-1)!;
+const READ_ON = Object.values(DIRECTORY.readOn).reduce((last, day) => (day > last ? day : last));
 
 export default function PsychiatristsMap() {
   return (

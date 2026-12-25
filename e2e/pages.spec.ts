@@ -86,7 +86,9 @@ for (const view of VIEWS)
           );
           page.on('pageerror', (error) => errors.push(error.message));
           await open(page, path);
-          for (const closed of await page.locator('details:not([open]) > summary').all()) await closed.click();
+          // One at a time: each one that opens leaves the list.
+          const closed = page.locator('details:not([open]) > summary');
+          while (await closed.count()) await closed.first().click();
           const name = `${view.name}-${scheme}-${path.replace(/[^a-z0-9]+/gi, '_')}`;
           await page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });
           const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();

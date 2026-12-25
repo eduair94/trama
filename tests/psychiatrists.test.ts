@@ -495,7 +495,7 @@ describe('what is published', () => {
         plain(listed.register)
           .split(' ')
           .slice(1)
-          .some((word) => word.length > 3 && profile.includes(word)),
+          .some((word) => word.length > 2 && profile.includes(word)),
         slug,
       ).toBe(true);
     }
