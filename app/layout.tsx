@@ -44,7 +44,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const asked = await headers();
   const ask = companies(tools) && !answer && !refusesSharing(asked);
   return (
-    <html lang="es-UY" className={`${rambla.variable} ${faustina.variable}`}>
+    // The mark is for Next: a new page starts at its top at once, and only an #anchor inside a page moves smoothly.
+    <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${faustina.variable}`}>
       {/* The mark is for Clarity: it records shapes and movement, never the words. */}
       <body data-clarity-mask="true" className="flex min-h-dvh flex-col">
         <AsWritten mark="email_off" />

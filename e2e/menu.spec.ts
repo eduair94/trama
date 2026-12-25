@@ -148,12 +148,101 @@ test.describe('the menu on a phone', () => {
     }
   });
 
-  test('it slides in only for who has not asked for less movement', async ({ page }) => {
-    await page.goto('/noticias');
-    const movement = () => page.evaluate(() => getComputedStyle(document.querySelector('dialog')!).animationName);
-    expect(await movement()).toBe('none');
+  test('every section is in sight on a phone, and only the sections move when they do not fit', async ({ page }) => {
+    // What a browser leaves free on an iPhone SE, on a common Android phone and on an iPhone 15.
+    for (const [width, height] of [
+      [375, 553],
+      [360, 640],
+      [393, 659],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/noticias');
+      await ready(page);
+      await opener(page).click();
+      for (const link of await drawer(page).getByRole('link').all())
+        await expect.soft(link, `${width}x${height}`).toBeInViewport({ ratio: 1 });
+      const hidden = await drawer(page)
+        .getByRole('navigation')
+        .evaluate((nav) => nav.parentElement!.scrollHeight - nav.parentElement!.clientHeight);
+      expect.soft(hidden, `${width}x${height}`).toBe(0);
+    }
+    await page.setViewportSize({ width: 740, height: 340 });
+    const last = drawer(page).getByRole('link', { name: 'Boletín' });
+    await expect(last).not.toBeInViewport();
+    await page.mouse.move(100, 200);
+    await page.mouse.wheel(0, 900);
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Cerrar' })).toBeInViewport({ ratio: 1 });
+  });
+
+  /** Where the menu and the page are in each frame, from a tap on a section until the new page has settled. */
+  const follow = (page: Page, href: string) =>
+    page.evaluate(async (to) => {
+      const menu = document.querySelector('dialog')!;
+      const frames: { shown: boolean; left: number; scroll: number; path: string }[] = [];
+      menu.querySelector<HTMLElement>(`a[href="${to}"]`)!.click();
+      const look = () =>
+        frames.push({
+          shown: getComputedStyle(menu).display !== 'none',
+          left: Math.round(menu.getBoundingClientRect().left),
+          scroll: Math.round(window.scrollY),
+          path: location.pathname,
+        });
+      look();
+      for (let settled = 0; settled < 40 && frames.length < 1000;) {
+        await new Promise(requestAnimationFrame);
+        look();
+        if (location.pathname === to) settled++;
+      }
+      return frames;
+    }, href);
+
+  for (const reducedMotion of ['no-preference', 'reduce'] as const)
+    test(`it ${reducedMotion === 'reduce' ? 'closes at once' : 'slides out'} on the way to a section, reduced motion: ${reducedMotion}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('/noticias');
+      await ready(page);
+      await opener(page).click();
+      await expect.poll(() => drawer(page).evaluate((menu) => menu.getBoundingClientRect().left)).toBe(0);
+      const frames = await follow(page, '/servicios');
+      const between = frames.filter((frame) => frame.shown && frame.left < 0 && frame.left > -320);
+      if (reducedMotion === 'reduce') expect(frames[0]!.shown).toBe(false);
+      else expect(between.length).toBeGreaterThan(2);
+      expect(frames.at(-1)!.shown).toBe(false);
+      // It is gone for who listens or uses the keyboard from the first moment.
+      await expect(opener(page)).toBeFocused();
+    });
+
+  test('the page it leads to starts at its top, without travelling there', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    expect(await movement()).toBe('drawer');
+    await page.goto('/noticias');
+    await ready(page);
+    // Some machines have smooth movement off, and there this test would prove nothing: the page says what it was asked for.
+    await page.evaluate(() => {
+      const asked: string[] = [];
+      Object.assign(window, { asked });
+      const top = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop')!;
+      Object.defineProperty(document.documentElement, 'scrollTop', {
+        get() {
+          return top.get!.call(this);
+        },
+        set(value) {
+          asked.push(getComputedStyle(document.documentElement).scrollBehavior);
+          top.set!.call(this, value);
+        },
+      });
+      window.scrollTo({ top: 600, behavior: 'instant' });
+    });
+    expect(await scrolled(page)).toBeGreaterThan(300);
+    const from = await scrolled(page);
+    await opener(page).click();
+    const frames = await follow(page, '/servicios');
+    expect([...new Set(frames.map((frame) => frame.scroll))].filter((place) => place !== from)).toEqual([0]);
+    expect(await page.evaluate(() => (window as unknown as { asked: string[] }).asked)).toEqual(['auto']);
+    // An #anchor inside the page still moves smoothly.
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
   });
 });
 

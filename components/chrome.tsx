@@ -17,6 +17,7 @@ const MORE = [
   { href: '/boletin', label: 'Boletín' },
 ];
 const CURRENT = 'bg-blue text-cream hover:bg-blue';
+const IN_MENU = 'flex min-h-11 w-full items-center px-3 font-sans hover:bg-wash';
 
 const HelpLink = () => (
   <Link
@@ -33,12 +34,12 @@ export const Header = () => (
     <div className="mx-auto flex max-w-page flex-wrap items-stretch lg:flex-nowrap lg:gap-5 lg:pl-5">
       <Menu first={<HelpLink />}>
         <nav aria-label="Secciones">
-          <ul className="p-3">
-            <NavLinks
-              links={[...NAV, ...MORE]}
-              className="flex min-h-12 w-full items-center px-3 font-sans hover:bg-wash"
-              currentClassName={`${CURRENT} font-bold`}
-            />
+          {/* As low as a finger allows, so that every section is in sight on a phone without moving the menu. */}
+          <ul className="px-2 py-1">
+            <NavLinks links={NAV} className={`${IN_MENU} text-body`} currentClassName={`${CURRENT} font-bold`} />
+          </ul>
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] border-t border-hair px-2 py-1">
+            <NavLinks links={MORE} className={`${IN_MENU} text-small`} currentClassName={`${CURRENT} font-bold`} />
           </ul>
         </nav>
       </Menu>

@@ -70,17 +70,18 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
           const at = event.target as Element;
           if (at === event.currentTarget || at.closest('a')) close();
         }}
-        className="right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] scroll-pt-17 overflow-y-auto overscroll-contain border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70 motion-safe:animate-drawer"
+        className="right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] drawer overflow-hidden border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70"
       >
-        <div className="min-h-full">
-          <div className="sticky top-0 z-10 flex justify-between border-b-3 border-line bg-paper">
+        <div className="flex h-full flex-col">
+          <div className="flex shrink-0 justify-between border-b-3 border-line">
             <button type="button" autoFocus popoverTarget={ID} popoverTargetAction="hide" onClick={close} className={`flex ${toggle}`}>
               <Lines path="M3 1l14 14M17 1L3 15" />
               Cerrar
             </button>
             {first}
           </div>
-          {children}
+          {/* Only the sections move, and only in a window too short for them. */}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
         </div>
       </dialog>
     </>
