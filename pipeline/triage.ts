@@ -40,6 +40,8 @@ RESPUESTAS DEL MSP A PEDIDOS DE INFORMACIÓN: se queda SÓLO la que informa que 
 
 SESIONES DEL PARLAMENTO (subtitulado automático de un tramo del video): se quedan las decisiones (una ley o moción sobre salud mental que se votó, un proyecto que se presentó, una comisión que se creó) y lo que informa una autoridad del gobierno citada a sala. Se descartan los discursos, homenajes y pedidos de un legislador que no anuncian un hecho nuevo, y los debates sobre otro asunto que sólo nombran la salud mental.
 
+OBSERVATORIO DEL SISTEMA DE SALUD (centro de estudios de CINVE): sus editoriales, análisis y datos sobre la salud mental en Uruguay SE QUEDAN aunque sean opinión, porque son la posición de una institución: cada uno es una nota aparte, con weight 1. Sus noticias siguen las reglas generales: si cuentan lo que ya informó otro medio, son el mismo hecho. Se descartan las columnas de un autor invitado, los anuncios de su revista y lo que trata de otras áreas de la salud.
+
 topic: ${topicKeys.map((key) => `${key} = ${TOPICS[key].label}`).join('; ')}.
 weight: 3 = cambia la atención de mucha gente o fija un compromiso nacional; 2 = noticia relevante del sector; 1 = el resto.
 Mismo hecho = el mismo anuncio, decisión o episodio, aunque lo cuente otro medio, con otro ángulo, con contexto o con declaraciones de autoridades y funcionarios sobre él: va a la nota que ya existe. Es una nota aparte sólo si trae un hecho nuevo (otra decisión, otra fecha, otra norma) o el comunicado propio de una institución que toma posición.

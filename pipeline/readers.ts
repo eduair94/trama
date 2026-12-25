@@ -175,20 +175,28 @@ export function parseAsse(html: string, seen = new Date().toISOString()): Found[
   return [...found.values()];
 }
 
+/** A card that links to a note of the Observatorio: in its lists, and under "Seguir leyendo" at the end of every note. */
+const OBSERVATORIO_CARD = 'article a[href^="/articulo/"]';
+
 /** The Observatorio has no feed: each card of its search gives a section, a title and "Por OSS • 24 de diciembre de 2026". */
 export function parseObservatorio(html: string, base: string): Found[] {
   const $ = cheerio.load(html);
-  return $('article a[href^="/articulo/"]')
+  return $(OBSERVATORIO_CARD)
     .toArray()
     .flatMap((node) => {
-      const [title = '', byline = ''] = $(node)
+      const [section, title, byline = ''] = $(node)
         .find('p')
         .toArray()
-        .slice(-2)
         .map((line) => $(line).text().replace(/\s+/g, ' ').trim());
       const published = spanishDate(byline);
-      return title && published ? [{ url: cleanUrl($(node).attr('href')!, base), title, excerpt: '', published }] : [];
+      return title && published ? [{ url: cleanUrl($(node).attr('href')!, base), title, excerpt: `Sección: ${section}`, published }] : [];
     });
+}
+
+function observatorioText(html: string) {
+  const $ = cheerio.load(html);
+  $(OBSERVATORIO_CARD).remove();
+  return articleText($.html());
 }
 
 export function parsePubmed(xml: string): Found[] {
@@ -394,5 +402,12 @@ async function answerText(html: string, base: string, wait: boolean) {
 /** The text of an item whose list did not bring it. With `wait` it fails, to be asked again, while its pictures cannot be read. */
 export async function readBody(url: string, source?: SourceConfig, wait = true) {
   const html = await fetchText(url);
-  return source?.reader === 'answers' ? answerText(html, url, wait) : articleText(html);
+  switch (source?.reader) {
+    case 'answers':
+      return answerText(html, url, wait);
+    case 'observatorio':
+      return observatorioText(html);
+    default:
+      return articleText(html);
+  }
 }
