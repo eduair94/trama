@@ -3,7 +3,7 @@ import { addDays, dayOf, daysBetween, longDate, today } from '@/lib/dates';
 import { all, now, run, transaction } from '@/lib/db';
 import { treatmentKeys, type Treatment } from '@/lib/site';
 import { isLead, sourceName, sourceOf } from '@/lib/sources';
-import { freeSlug } from '@/lib/stories';
+import { freeSlug, MAX_ATTEMPTS } from '@/lib/stories';
 import { clip } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { isAboutSuicide, problemsOf, type Draft, type Evidence } from './check';
@@ -14,7 +14,6 @@ const MAX_SOURCES = 6;
 const MAX_BODY = 7_000;
 const MAX_TEXT = 18_000;
 const STORIES_PER_RUN = 25;
-const MAX_ATTEMPTS = 3;
 
 const Written = z.object({
   title: z.string().describe('Título informativo, hasta 95 caracteres, sin sensacionalismo'),

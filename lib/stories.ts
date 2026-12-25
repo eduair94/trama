@@ -2,6 +2,9 @@ import { all, get } from './db';
 import { PROFESSIONAL_TOPICS, type Topic, type Treatment } from './site';
 import { list, plain, slugify } from './text';
 
+/** How many times a story that fails is written again before it is left for a person. */
+export const MAX_ATTEMPTS = 3;
+
 interface Row {
   id: number;
   slug: string;
