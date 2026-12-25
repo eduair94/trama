@@ -37,7 +37,7 @@ export const Header = () => (
 const FOOTER = [
   { href: '/guia', label: 'Derechos y trámites' },
   { href: '/tratamientos', label: 'Tratamientos' },
-  { href: '/profesionales', label: 'Para profesionales' },
+  { href: '/profesionales', label: 'Profesionales' },
   { href: '/boletin', label: 'Boletín' },
   { href: '/como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/correcciones', label: 'Correcciones' },
