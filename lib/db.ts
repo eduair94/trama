@@ -160,6 +160,14 @@ CREATE TABLE IF NOT EXISTS devices (
 CREATE INDEX IF NOT EXISTS devices_account ON devices (account_id);
 CREATE INDEX IF NOT EXISTS devices_session ON devices (session);
 
+-- How many times something was done in a day, for what has a daily limit. Never by whom.
+CREATE TABLE IF NOT EXISTS day_counts (
+  name TEXT NOT NULL,
+  day TEXT NOT NULL,
+  n INTEGER NOT NULL,
+  PRIMARY KEY (name, day)
+);
+
 -- What the site makes once for itself: the keys that sign its notices.
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY,

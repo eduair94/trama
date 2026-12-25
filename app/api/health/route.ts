@@ -1,6 +1,6 @@
 import { get } from '@/lib/db';
 import { today } from '@/lib/dates';
-import { fridayOf, undelivered } from '@/lib/newsletter';
+import { fridayOf, waitingFor } from '@/lib/newsletter';
 import { mailReady } from '@/lib/settings';
 import { MAX_ATTEMPTS } from '@/lib/stories';
 
@@ -22,7 +22,7 @@ export function GET() {
   );
   // The issue goes out on its Friday; the day after, whoever is still waiting for it is a problem.
   const friday = fridayOf(today());
-  const unsent = mailReady() && today() > friday ? undelivered(friday).length : 0;
+  const unsent = mailReady() && today() > friday ? waitingFor(friday) : 0;
   // A new one can take the place of one just closed: the count alone would not show it.
   const newest = get<{ messages: number | null; held: number | null; unwritten: number | null }>(
     `SELECT (SELECT max(id) FROM messages WHERE done_at IS NULL) messages,

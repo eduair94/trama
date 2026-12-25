@@ -18,3 +18,12 @@ export async function sendMail(mail: Mail) {
   transport ??= nodemailer.createTransport(process.env.SMTP_URL);
   await transport.sendMail({ from: process.env.MAIL_FROM, ...mail });
 }
+
+/** Whether the mail certainly did not go out: the server said no, or nobody answered. A connection cut half way proves nothing. */
+export function wasRefused(error: unknown) {
+  const { responseCode = 0, code, syscall } = error as { responseCode?: number; code?: string; syscall?: string };
+  return responseCode >= 400 || code === 'EDNS' || code === 'EAUTH' || syscall === 'connect';
+}
+
+/** Why a mail did not go out, for the log: servers repeat the address in their answer, and the log keeps none. */
+export const reasonOf = (error: unknown) => (error as Error).message.replace(/[^\s<>"]+@[^\s<>"]+/g, '[correo]').slice(0, 200);

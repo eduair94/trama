@@ -5,7 +5,7 @@ import { EDITIONS, fridayOf, issueOf, undelivered, type Issue } from '@/lib/news
 import { STATUSES } from '@/lib/processes';
 import { absolute, SITE } from '@/lib/site';
 import { mapLimit } from './http';
-import { mailReady, sendMail, type Mail } from './mail';
+import { mailReady, reasonOf, sendMail, wasRefused, type Mail } from './mail';
 
 export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -90,25 +90,30 @@ export function renderConfirmation(token: string): Omit<Mail, 'to'> {
   };
 }
 
-/** Why a mail did not go out, for the log: servers repeat the address in their answer, and the log keeps none. */
-const reasonOf = (error: unknown) => (error as Error).message.replace(/[^\s<>"]+@[^\s<>"]+/g, '[correo]').slice(0, 200);
-
 /**
- * Sends this week's issue to whoever has not had it. Each delivery is written down as it happens, so a rerun never repeats one.
- * The provider's free plan stops at 100 mails a day: the daily job runs this again for the rest.
+ * Sends this week's issue to whoever has not had it. The provider's free plan stops at 100 mails a day: the daily job runs
+ * this again for the rest. Each delivery is noted before it is sent, so neither two jobs at once nor one cut half way
+ * repeat a mail; the note goes away only when the mail certainly did not go out.
  */
 export async function sendIssues(day = fridayOf(today())) {
   if (!mailReady()) return ['sin correo configurado, no se envía'];
   const due = undelivered(day);
-  const reasons: string[] = [];
+  const count = { sent: 0, refused: 0, unknown: 0 };
+  const reasons = new Set<string>();
   await mapLimit(due, 3, async (person) => {
     const issue = issueOf(day, person.edition)!;
+    const noted = run('INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) VALUES (?, ?, ?)', issue.id, person.id, now());
+    if (!noted.changes) return;
     try {
       await sendMail({ to: person.email, ...renderIssue(issue, person.token) });
-      run('INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) VALUES (?, ?, ?)', issue.id, person.id, now());
+      count.sent++;
     } catch (error) {
-      reasons.push(reasonOf(error));
+      reasons.add(reasonOf(error));
+      if (!wasRefused(error)) return void count.unknown++;
+      count.refused++;
+      run('DELETE FROM deliveries WHERE issue_id = ? AND subscriber_id = ?', issue.id, person.id);
     }
   });
-  return [`boletín ${day}: ${due.length - reasons.length} enviados, ${reasons.length} fallaron`, ...new Set(reasons)];
+  const unknown = count.unknown ? `, ${count.unknown} sin saber si salieron (no se repiten)` : '';
+  return [`boletín ${day}: ${count.sent} enviados, ${count.refused} fallaron${unknown}`, ...reasons];
 }

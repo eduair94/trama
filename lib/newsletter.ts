@@ -98,6 +98,15 @@ export const undelivered = (day: string) =>
     day,
   );
 
+/** How many still wait for the issue of `day`, also when it was never made although the week had stories for it. */
+export function waitingFor(day: string) {
+  const unmade = (Object.keys(EDITIONS) as Edition[]).filter((edition) => !issueOf(day, edition) && composeIssue(edition, day));
+  const without = unmade.map(
+    (edition) => get<{ n: number }>('SELECT count(*) n FROM subscribers WHERE edition = ? AND confirmed_at < ?', edition, day)!.n,
+  );
+  return without.reduce((sum, n) => sum + n, undelivered(day).length);
+}
+
 /** Closes this week's issue of each edition, once. */
 export function closeIssues(day = fridayOf(today())) {
   return (Object.keys(EDITIONS) as Edition[]).map((edition) => {

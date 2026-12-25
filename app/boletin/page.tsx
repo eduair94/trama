@@ -7,7 +7,8 @@ import { isEdition, issuePath, issues } from '@/lib/newsletter';
 import { textFor } from '@/lib/requests';
 
 const DONE: Record<string, string> = {
-  pendiente: 'Te mandamos un correo. Abrilo y confirmá para empezar a recibir el boletín.',
+  pendiente:
+    'Si ese correo no estaba suscripto, en unos minutos le llega un enlace para confirmar. Si no aparece, mirá en correo no deseado.',
   confirmada: 'Listo, tu suscripción quedó confirmada. El próximo viernes te llega el boletín.',
   baja: 'Listo, te diste de baja y borramos tu correo.',
 };
@@ -15,8 +16,7 @@ const FAILED: Record<string, string> = {
   correo: 'revisá la dirección, por ejemplo nombre@correo.com.',
   limite: 'hubo demasiados intentos seguidos. Probá de nuevo en diez minutos.',
   repetido: 'ya pidieron varias veces la confirmación para ese correo. Buscala en correo no deseado o probá mañana.',
-  lleno: 'hoy ya mandamos todas las confirmaciones que podemos. Probá mañana.',
-  envio: 'no pudimos mandar el correo de confirmación. Probá de nuevo en un rato.',
+  lleno: 'hoy no podemos mandar más confirmaciones. Probá mañana.',
   'sin-correo': 'el envío por correo todavía no está activo.',
   vencida: 'ese enlace ya no sirve. Volvé a suscribirte y te mandamos otro.',
 };

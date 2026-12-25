@@ -2,10 +2,11 @@ import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { forgetOldSessions } from '@/lib/account';
 import { all, db, get, run } from '@/lib/db';
+import { forgetOldTurns } from '@/lib/daily';
 import { today } from '@/lib/dates';
 import { sourceName } from '@/lib/sources';
 import { forgetUnconfirmed } from '@/lib/subscribers';
-import { mailReady, sendMail } from './mail';
+import { mailReady, reasonOf, sendMail } from './mail';
 
 const DAY = 86_400_000;
 const MESSAGE_DAYS = 365;
@@ -16,6 +17,7 @@ export async function clean() {
   const unconfirmed = forgetUnconfirmed();
   const messages = Number(run('DELETE FROM messages WHERE created_at < ?', ago(MESSAGE_DAYS)).changes);
   const sessions = forgetOldSessions();
+  forgetOldTurns();
   return [
     `sesiones vencidas borradas: ${sessions}`,
     `suscripciones sin confirmar borradas: ${unconfirmed}`,
@@ -58,13 +60,16 @@ export async function alert() {
   const to = process.env.ALERT_MAIL_TO;
   if (lines.length && to && mailReady()) {
     const text = `${lines.join('\n')}\n\nPanel: ${process.env.SITE_URL}/revision`;
-    await sendMail({
+    const told = await sendMail({
       to,
       subject: `Trama: ${lines.length} cosas para mirar`,
       text,
       html: `<pre style="font:16px/1.5 sans-serif;white-space:pre-wrap">${text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`,
-    });
-    lines.push('avisado por correo');
+    }).then(
+      () => 'avisado por correo',
+      (error) => `no salió el correo: ${reasonOf(error)}`,
+    );
+    lines.push(told);
   }
   return lines.length ? lines : ['nada pendiente'];
 }

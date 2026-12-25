@@ -1,17 +1,33 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { GET as health } from '@/app/api/health/route';
 import { POST as askFor } from '@/app/api/suscripcion/route';
+import { forgetOldTurns } from '@/lib/daily';
 import { all, get, run } from '@/lib/db';
 import { closeIssues, composeIssue, issueOf } from '@/lib/newsletter';
-import { confirmSubscription, deleteSubscriber, forgetUnconfirmed, isEmail, requestSubscription, subscribeProved } from '@/lib/subscribers';
+import {
+  confirmSubscription,
+  deleteSubscriber,
+  forgetUnconfirmed,
+  inboxOf,
+  isEmail,
+  requestSubscription,
+  subscribeProved,
+} from '@/lib/subscribers';
 
-const sent = vi.hoisted(() => ({ mails: [] as { to: string; html: string; text: string; headers?: Record<string, string> }[], fail: '' }));
+const sent = vi.hoisted(() => ({
+  mails: [] as { to: string; html: string; text: string; headers?: Record<string, string> }[],
+  fail: '',
+  cut: false,
+}));
 vi.mock('nodemailer', () => ({
   default: {
     createTransport: () => ({
       sendMail: async (mail: (typeof sent.mails)[number]) => {
-        if (mail.to === sent.fail) throw new Error(`550 <${mail.to}> rechazado`);
+        // As nodemailer tells a server that says no.
+        if (mail.to === sent.fail) throw Object.assign(new Error(`450 <${mail.to}> rechazado`), { responseCode: 450 });
         sent.mails.push(mail);
+        // The server took it and the connection went down before its answer.
+        if (sent.cut) throw Object.assign(new Error('Connection closed unexpectedly'), { code: 'ECONNECTION' });
       },
     }),
   },
@@ -29,9 +45,10 @@ const add = (title: string, topic: string, weight = 1, day = '2026-12-22') =>
     day,
   );
 beforeEach(() => {
-  for (const table of ['deliveries', 'subscribers', 'issues', 'stories']) run(`DELETE FROM ${table}`);
+  for (const table of ['deliveries', 'subscribers', 'issues', 'stories', 'day_counts']) run(`DELETE FROM ${table}`);
   sent.mails.length = 0;
   sent.fail = '';
+  sent.cut = false;
   vi.stubEnv('SMTP_URL', 'smtp://127.0.0.1:2525');
   vi.stubEnv('MAIL_FROM', 'Trama <boletin@example.org>');
 });
@@ -85,11 +102,25 @@ describe('sending', () => {
     closeIssues(DAY);
     sent.fail = 'b@example.org';
     // The log keeps the reason, not the address.
-    expect(await sendIssues(DAY)).toEqual([`boletín ${DAY}: 1 enviados, 1 fallaron`, '550 <[correo]> rechazado']);
+    expect(await sendIssues(DAY)).toEqual([`boletín ${DAY}: 1 enviados, 1 fallaron`, '450 <[correo]> rechazado']);
     sent.fail = '';
     await sendIssues(DAY);
     await sendIssues(DAY);
     expect(sent.mails.map((mail) => mail.to)).toEqual(['a@example.org', 'b@example.org']);
+  });
+  test('nobody gets it twice: with two jobs at once, or when the answer of the server is lost', async () => {
+    add('Nota', 'normas');
+    for (const name of ['a', 'b', 'c']) subscribe(`${name}@example.org`);
+    closeIssues(DAY);
+    sent.cut = true;
+    const [first] = await sendIssues(DAY);
+    expect(first).toBe(`boletín ${DAY}: 0 enviados, 0 fallaron, 3 sin saber si salieron (no se repiten)`);
+    sent.cut = false;
+    await sendIssues(DAY);
+    expect(sent.mails).toHaveLength(3);
+    run('DELETE FROM deliveries');
+    await Promise.all([sendIssues(DAY), sendIssues(DAY)]);
+    expect(sent.mails).toHaveLength(6);
   });
   test('on later days it reaches who was left out, not who came after it closed nor who changed edition', async () => {
     add('Nota', 'normas');
@@ -122,6 +153,12 @@ describe('sending', () => {
       expect(await unsent('2026-12-26T15:00:00Z')).toBe(1);
       await sendIssues(DAY);
       expect(await unsent('2026-12-26T15:00:00Z')).toBe(0);
+      // An issue that was never made, in a week that had stories for it.
+      run('DELETE FROM deliveries');
+      run('DELETE FROM issues');
+      expect(await unsent('2026-12-26T15:00:00Z')).toBe(1);
+      run('DELETE FROM stories');
+      expect(await unsent('2026-12-26T15:00:00Z')).toBe(0);
     } finally {
       vi.useRealTimers();
     }
@@ -140,21 +177,38 @@ describe('asking to subscribe', () => {
     );
     return new URL(response.headers.get('location')!, 'https://interno.local').searchParams.get('estado');
   };
-  // The counts live as long as the process: the order of these two matters.
-  test('one address gets few confirmations however many visitors ask, and the answer is the same when it is subscribed', async () => {
+  test('one inbox gets few confirmations however it is written, and the answer is the same when it is subscribed', async () => {
     confirmSubscription(requestSubscription('esta@example.org', 'general')!);
-    for (const email of ['ana@example.org', 'esta@example.org']) {
+    for (const name of ['ana', 'esta']) {
       const states = [];
-      for (const n of [1, 2, 3, 4]) states.push(await ask(n % 2 ? email : email.toUpperCase(), `${email}-${n}`));
-      expect(states, email).toEqual(['pendiente', 'pendiente', 'pendiente', 'repetido']);
+      for (const [n, tag] of ['', '+1', '+dos', '+tres'].entries()) states.push(await ask(`${name}${tag}@example.org`, `${name}-${n}`));
+      expect(states, name).toEqual(['pendiente', 'pendiente', 'pendiente', 'repetido']);
     }
-    expect(sent.mails.map((mail) => mail.to.toLowerCase())).toEqual(Array(3).fill('ana@example.org'));
+    expect(sent.mails.filter((mail) => mail.to === 'esta@example.org')).toEqual([]);
+    expect(['An.A+x@gmail.com', 'ana@googlemail.com', 'an.a@example.org'].map(inboxOf)).toEqual([
+      'ana@gmail.com',
+      'ana@gmail.com',
+      'an.a@example.org',
+    ]);
+  });
+  test('a mail that fails changes nothing in the answer, and the log keeps no address', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    sent.fail = 'falla@example.org';
+    expect(await ask('falla@example.org', 'visita-falla')).toBe('pendiente');
+    await vi.waitFor(() => expect(log).toHaveBeenCalledOnce());
+    expect(log.mock.calls[0]!.join(' ')).toBe('[suscripcion] no salió el correo: 450 <[correo]> rechazado');
+    log.mockRestore();
   });
   test('confirmations leave room for the newsletter in what can be sent in a day', async () => {
     const states = [];
-    for (let n = 0; n < 50; n++) states.push(await ask(`persona${n}@example.org`, `visita-${n}`));
-    expect(states.filter((state) => state === 'pendiente')).toHaveLength(44);
+    for (let n = 0; n < 51; n++) states.push(await ask(`persona${n}@example.org`, `visita-${n}`));
+    expect(states.filter((state) => state === 'pendiente')).toHaveLength(50);
     expect(states.at(-1)).toBe('lleno');
+    // Tomorrow there is room again, and what was counted is forgotten.
+    run("UPDATE day_counts SET day = '2026-01-01'");
+    expect(await ask('persona51@example.org', 'visita-51')).toBe('pendiente');
+    forgetOldTurns();
+    expect(all('SELECT n FROM day_counts')).toEqual([{ n: 1 }]);
   });
 });
 
