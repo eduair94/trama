@@ -1,9 +1,10 @@
 import { beforeEach, expect, test, vi } from 'vitest';
+import { PROCESSES } from '@/content/processes';
 import { today } from '@/lib/dates';
 import { get, run } from '@/lib/db';
 import { saveItem } from '@/pipeline/collect';
 import { uncorrected } from '@/lib/stories';
-import { write } from '@/pipeline/write';
+import { factsFor, write } from '@/pipeline/write';
 
 const BAN = 'La ley eliminó la prohibición de internar.';
 const RESTORED = 'La ley eliminó la prohibición de internar y Diputados votó restituirla.';
@@ -15,6 +16,8 @@ vi.mock('@/content/corrections', () => ({ CORRECTIONS: corrections }));
 const questions: string[] = [];
 /** What the writer does once it is told what is missing. */
 let corrects = true;
+/** Whether the judge finds a title that does not match the verified facts. */
+let wrongTitle = false;
 /** Stands for the model: a writer that leaves the change out the first time, and a judge that notices. */
 vi.mock('@/pipeline/ai', async (original) => ({
   ...(await original<typeof import('@/pipeline/ai')>()),
@@ -22,7 +25,8 @@ vi.mock('@/pipeline/ai', async (original) => ({
     if (purpose === 'twins') return { groups: [] };
     if (purpose === 'judge') {
       const outdated = prompt.includes(RESTORED) ? [] : ['claims: falta que se votó restituirla'];
-      return { unsupported: [], outdated, harms: [], sensitive: [], treatment: null };
+      const contradicts = wrongTitle ? ['título: la prohibición es para los asilos'] : [];
+      return { unsupported: [], outdated, contradicts, harms: [], sensitive: [], treatment: null };
     }
     questions.push(prompt);
     const text = corrects && prompt.includes('falta que se votó restituirla') ? RESTORED : BAN;
@@ -61,6 +65,7 @@ beforeEach(() => {
   questions.length = 0;
   corrections.length = 0;
   corrects = true;
+  wrongTitle = false;
   for (const table of ['claims', 'stories_fts', 'items', 'stories']) run(`DELETE FROM ${table}`);
 });
 
@@ -87,7 +92,7 @@ test('a correction has its story written again, once, by a writer who knows what
   expect(questions).toHaveLength(0);
   corrections.push({ ...correction, rewrite });
   await write();
-  expect(questions[0]).toContain('CORRECCIÓN DE TRAMA: Son 48 los asilos que siguen.');
+  expect(questions[0]).toContain('HECHOS VERIFICADOS\n- Corrección: Son 48 los asilos que siguen.');
   expect(note().summary).toBe(RESTORED);
   questions.length = 0;
   corrections.push(correction);
@@ -115,4 +120,23 @@ test('a correction that does not pass the checks keeps the old text, and is told
   corrects = true;
   await write();
   expect(hoursLater(3)).toBe(0);
+});
+
+test('the writer gets what was verified on the commitment a story follows, and not what is only promised', async () => {
+  const { milestones } = PROCESSES.find((process) => process.slug === 'vilardebo')!;
+  const facts = factsFor({ slug: 'la-nota', process: 'vilardebo' });
+  expect(facts).toHaveLength(milestones.filter((milestone) => milestone.kind === 'fact').length);
+  expect(facts.join()).toContain('asilos existentes');
+  expect(factsFor({ slug: 'la-nota', process: null })).toEqual([]);
+  addStory();
+  run("UPDATE stories SET process = 'vilardebo'");
+  await write();
+  expect(questions[0]).toContain(`HECHOS VERIFICADOS\n- ${facts[0]}`);
+});
+test('a story that tells a verified fact in another way is not published', async () => {
+  wrongTitle = true;
+  addStory();
+  await write();
+  expect(questions[1]).toContain('No coincide con los hechos verificados: título');
+  expect(note().status).toBe('held');
 });
