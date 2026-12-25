@@ -43,6 +43,7 @@ What each piece is for and why it looks like that: [DESIGN.md](DESIGN.md).
 - The space around text is in px (`--spacing`), so letters at 200 % still fit at 320 px. A width that holds text is in `rem`.
 - A table is `Table` (`components/table.tsx`): on a phone each row is a card. Give it `sortable` when it has enough rows to look for one: readers then put it in order from its headings. A value we do not have is `null`, never 0.
 - The header, the menu and the footer list the pages of `SECTIONS` (`lib/site.ts`): a new page for readers gets its line there, with a few words about what it holds.
+- What the header asks the database never takes a page down (`isSomebodyIn`), and without JavaScript (`scriptless`) a link to the list of the footer takes the place of its menus.
 - The header stays on top. What sticks below it uses `--spacing-header` (`top-header`), never `top-0`.
 - No `loading.tsx`: without JavaScript a reader would never see the page. `components/navigating.tsx` says that a page is on its way.
 - A list is narrowed with `Filters`: every question takes several answers, and `lib/filters.ts` reads and writes them in the address.

@@ -192,7 +192,16 @@ test('when signing out from the menu fails, it is said', async ({ page }) => {
   await page.route('**/api/cuenta/salir', (route) => route.abort());
   await page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true }).click();
   await page.getByRole('menuitem', { name: 'Cerrar sesión' }).click();
-  await expect(page.getByRole('alert').filter({ hasText: 'No se pudo enviar' })).toBeInViewport();
+  await expect(page.getByRole('alert').filter({ hasText: 'No se pudo cerrar la sesión' })).toBeInViewport();
+  await page.getByRole('button', { name: 'Cerrar aviso' }).click();
+  await expect(page.getByText('No se pudo cerrar la sesión')).toBeHidden();
+  // It does not follow the reader to the next page either.
+  await page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true }).click();
+  await page.getByRole('menuitem', { name: 'Cerrar sesión' }).click();
+  await expect(page.getByText('No se pudo cerrar la sesión')).toBeVisible();
+  await page.getByRole('banner').getByRole('link', { name: 'Pedir ayuda' }).click();
+  await expect(page).toHaveURL(/\/ayuda$/);
+  await expect(page.getByText('No se pudo cerrar la sesión')).toBeHidden();
 });
 
 test.describe('without JavaScript', () => {
@@ -202,7 +211,7 @@ test.describe('without JavaScript', () => {
     await loose(page, /^Seguir/).click();
     await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
     await expect(pressed(page, /^Seguir/)).toBeVisible();
-    await page.goto('/cuenta');
+    await page.getByRole('banner').getByRole('link', { name: 'Mi cuenta' }).filter({ visible: true }).click();
     await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(1);
     await page.getByRole('button', { name: 'Cerrar sesión' }).click();
     await expect(page.getByText('Cerraste la sesión.')).toBeVisible();

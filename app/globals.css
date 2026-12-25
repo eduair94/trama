@@ -75,6 +75,8 @@
 
 /* No room for the buttons of the sections: they are in the menu. */
 @custom-variant folded (@media (width < 64rem));
+/* Without JavaScript no menu opens: a link takes its place. */
+@custom-variant scriptless (@media (scripting: none));
 /*
  * There is room for a header that stays: it takes less than a fifth of a phone lying down. With the page enlarged to
  * 400 %, or with letters so big that it needs two rows, it goes up with the page.

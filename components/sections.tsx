@@ -11,7 +11,7 @@ import { currentOf } from './nav-links';
 export function Sections({ groups }: { groups: readonly SectionGroup[] }) {
   const path = usePathname();
   return (
-    <NavigationMenu.Root aria-label="Secciones" className="grow folded:hidden">
+    <NavigationMenu.Root aria-label="Secciones" className="grow folded:hidden scriptless:hidden">
       <NavigationMenu.List className="flex h-full gap-1">
         {groups.map(({ title, links }) => {
           const here = links.some(({ href }) => currentOf(path, href));
@@ -32,7 +32,12 @@ export function Sections({ groups }: { groups: readonly SectionGroup[] }) {
                 </NavigationMenu.Icon>
               </NavigationMenu.Trigger>
               <NavigationMenu.Content className="max-h-[calc(100dvh-var(--spacing-header)-1.5rem)] overflow-y-auto p-2">
-                <ul className={cx('grid gap-1', links.length > 4 ? 'w-[40rem] grid-cols-2' : 'w-[22rem]')}>
+                <ul
+                  className={cx(
+                    'grid gap-1',
+                    links.length > 4 ? 'w-[min(40rem,calc(100vw-2rem))] grid-cols-2' : 'w-[min(22rem,calc(100vw-2rem))]',
+                  )}
+                >
                   {links.map(({ href, label, about }) => {
                     const current = currentOf(path, href);
                     return (

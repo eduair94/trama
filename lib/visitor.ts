@@ -1,3 +1,4 @@
+import { captureException } from '@sentry/nextjs';
 import { cookies } from 'next/headers';
 import { cache } from 'react';
 import { z } from 'zod';
@@ -17,6 +18,16 @@ export const visitor = cache(async () => {
   const token = accountsOpen() && (await cookies()).get(SESSION)?.value;
   return token ? accountBy(token) : undefined;
 });
+
+/** For what is on every page: if this cannot be told, the page still comes, as for whoever is not in. Help never waits for it. */
+export async function isSomebodyIn() {
+  try {
+    return Boolean(await visitor());
+  } catch (error) {
+    captureException(error);
+    return false;
+  }
+}
 
 /**
  * What this browser needs to remember while its owner is away signing in: at Google, or looking for the mail. `state`

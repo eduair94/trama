@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import type { Edition } from '@/lib/newsletter';
 import { accountsOpen } from '@/lib/identity';
 import { mailReady } from '@/lib/settings';
-import { visitor } from '@/lib/visitor';
+import { isSomebodyIn } from '@/lib/visitor';
 import { ACCOUNT_BUTTON, Person } from './account-button';
 import { AccountMenu, SignOut } from './account-menu';
 import { cx } from './cx';
@@ -17,6 +17,8 @@ import { Field, input, Radios, Trap } from './forms';
 import { PostForm } from './post-form';
 import { Band, Button, Details, Inside, Outside, Page, Phone, Small } from './ui';
 
+/** The list of the footer: where the menus of the header lead when there is no JavaScript to open them. */
+const ALL_PAGES = 'paginas';
 const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
 /** One with enlarged text. */
 const TWO_COLUMNS = 'grid grid-cols-[repeat(auto-fit,minmax(min(7.5rem,100%),1fr))]';
@@ -35,7 +37,17 @@ const HelpLink = () => (
 /** The way in, or the menu of whoever is in. */
 const Account = ({ reader, className }: { reader: boolean; className?: string }) =>
   reader ? (
-    <AccountMenu className={className} />
+    <>
+      <AccountMenu className={cx('scriptless:hidden', className)} />
+      <Link
+        href={ACCOUNT.href}
+        prefetch={false}
+        aria-label={ACCOUNT.label}
+        className={cx(ACCOUNT_BUTTON, 'not-scriptless:hidden', className)}
+      >
+        <Person inside />
+      </Link>
+    </>
   ) : (
     <Link href="/cuenta" prefetch={false} aria-label="Entrar" className={cx(ACCOUNT_BUTTON, 'hover:bg-wash', className)}>
       <Person />
@@ -46,7 +58,7 @@ const Account = ({ reader, className }: { reader: boolean; className?: string })
 /** It stays in sight while the page moves, so that help is always one tap away. When it does not, see `pinned`. */
 export async function Header() {
   const accounts = accountsOpen();
-  const reader = Boolean(await visitor());
+  const reader = await isSomebodyIn();
   return (
     <header data-chrome className="relative top-0 z-20 border-b-3 border-transparent bg-surface shadow-lift pinned:sticky">
       <div className="mx-auto flex max-w-page flex-wrap items-stretch not-folded:flex-nowrap not-folded:gap-2 not-folded:pl-5">
@@ -78,6 +90,9 @@ export async function Header() {
           Trama
         </Link>
         <Sections groups={SECTIONS} />
+        <a href={`#${ALL_PAGES}`} className="mr-auto flex min-h-11 items-center px-2 font-display underline not-scriptless:hidden">
+          Páginas
+        </a>
         {/* A narrow phone has no room for it here: it is in the menu. */}
         {accounts && <Account reader={reader} className="max-[24rem]:hidden" />}
         <HelpLink />
@@ -130,7 +145,7 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
             <Phone yellow number={NATIONAL_LINE.number} className="text-h3" />
           </div>
         </div>
-        <nav aria-label="Todo el sitio" className="mt-8">
+        <nav id={ALL_PAGES} aria-label="Todo el sitio" className="mt-8">
           {/* On a phone four lines that open: the whole list would be longer than most pages. */}
           <div className="md:hidden">
             {Object.entries(footer()).map(([title, links]) => (

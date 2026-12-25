@@ -423,3 +423,22 @@ test('nothing of what is hidden above the page shows on a screen with a fraction
   await expect(skip).toBeInViewport({ ratio: 1 });
   await page.close();
 });
+
+test.describe('the header without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const width of [320, 390, 1280])
+    test(`has no button that does nothing, and leads to every page, ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/datos');
+      const header = page.getByRole('banner');
+      expect((await header.boundingBox())!.height).toBe(59);
+      expect(await page.evaluate(sideways, 'header')).toEqual([]);
+      await expect(header.getByRole('button').filter({ visible: true })).toHaveCount(0);
+      await header.getByRole('link', { name: 'Páginas' }).click();
+      const pages = page.getByRole('navigation', { name: 'Todo el sitio' });
+      await expect(pages).toBeInViewport();
+      if (width < 864) await pages.getByText('Actualidad').first().click();
+      await pages.getByRole('link', { name: 'Noticias' }).filter({ visible: true }).click();
+      await expect(page).toHaveURL(/\/noticias$/);
+    });
+});

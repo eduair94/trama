@@ -26,7 +26,7 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
   const box = useRef<HTMLDivElement>(null);
   return (
     <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="left">
-      <Drawer.Trigger className={`hidden folded:flex ${toggle}`}>
+      <Drawer.Trigger className={`hidden folded:flex scriptless:hidden ${toggle}`}>
         <Lines />
         Menú
       </Drawer.Trigger>

@@ -19,7 +19,19 @@ const SIGN_OUT = 'salir';
  * can still say that it failed, and take the reader to the answer.
  */
 export const SignOut = () => (
-  <PostForm id={SIGN_OUT} action="/api/cuenta/salir" className="absolute inset-x-2 top-full mx-auto max-w-text">
+  <PostForm
+    id={SIGN_OUT}
+    action="/api/cuenta/salir"
+    className="absolute inset-x-2 top-full mx-auto max-w-text"
+    failure={
+      <>
+        No se pudo cerrar la sesión: seguís adentro. Revisá la conexión y probá de nuevo.{' '}
+        <button type="reset" className="press ml-1 inline-flex min-h-11 cursor-pointer items-center underline">
+          Cerrar aviso
+        </button>
+      </>
+    }
+  >
     {null}
   </PostForm>
 );
