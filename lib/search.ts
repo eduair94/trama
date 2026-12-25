@@ -137,7 +137,7 @@ let entries: Entry[] | undefined;
 
 /** They are in almost every page, or say nothing about what is looked for. */
 const EMPTY = new Set(
-  'a al ante con cual cuales como cuando de del desde donde e el ella en es esta este hay la las le lo los me mi mis o para pero por que quien se si sin sobre soy su sus te tengo tu tus un una uruguay y ya yo'.split(
+  'a al ante busco buscar con cual cuales como cuando de del desde donde e el ella en es esta este hay la las le lo los me mi mis o para pero pedir pido por puedo que quien quiero necesito solicitar tramitar se si sin sobre soy su sus te tengo tu tus un una uruguay y ya yo'.split(
     ' ',
   ),
 );
@@ -157,6 +157,20 @@ interface Part {
   /** Where the rest is, when it does not come here. */
   more?: { href: string; total: number };
 }
+/**
+ * How much of its name was typed, from 0 to 1: with every word in two titles, the one that says nothing else goes first.
+ * The address counts as a name: it is shorter than a title made for search engines.
+ */
+const named = ({ href, title }: Entry, words: string[]) =>
+  Math.max(
+    ...[title, href.slice(href.lastIndexOf('/'))].map((name) => {
+      const parts = comparable(name)
+        .split(' ')
+        .filter((part) => part && !EMPTY.has(part));
+      return parts.filter((part) => words.some((word) => inside(` ${part} `, stem(word)))).length / Math.max(1, parts.length);
+    }),
+  );
+
 export interface Answer {
   /** The parts with something in them, the one that fits best first. */
   groups: Part[];
@@ -187,7 +201,8 @@ export function searchSite(q: string): Answer {
 
   const scored = (entries ??= build()).map((candidate) => {
     const worth = words.map((word) => worthOf(candidate, word));
-    return { ...candidate, has: worth.filter(Boolean).length, worth: worth.reduce((sum, one) => sum + one, 0) };
+    const has = worth.filter(Boolean).length;
+    return { ...candidate, has, worth: worth.reduce((sum, one) => sum + one, 0) + (has && WORTH[0]! * named(candidate, words)) };
   });
   const news = newsWith(words);
   const most = Math.max(...scored.map(({ has }) => has));

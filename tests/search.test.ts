@@ -26,10 +26,11 @@ describe('what people type leads to its page', () => {
     ['toc', '/trastornos/toc'],
     ['cocaina', '/adicciones/cocaina-y-pasta-base'],
     ['pensión por invalidez', '/beneficios/pension-por-invalidez'],
+    ['quiero solicitar una pensión por invalidez', '/beneficios/pension-por-invalidez'],
     ['como pido la pensión por invalidez', '/beneficios/pension-por-invalidez'],
     ['subsidio por enfermedad', '/beneficios/subsidio-por-enfermedad'],
     ['ley de salud mental', '/ley-de-salud-mental'],
-    ['psiquiatras en salto', '/psiquiatras?depto=Salto'],
+    ['psiquiatras en paysandú', '/psiquiatras?depto=Paysand%C3%BA'],
   ])('%s', (q, href) => expect(first(q)).toBe(href));
 
   test.each([
@@ -46,8 +47,9 @@ test('whoever may be in danger gets who works on it, in any wording', () => {
 });
 
 test('a short word is a word and not the start of another', () => {
-  expect(all('toc').some((href) => href.includes('tocar'))).toBe(false);
-  expect(searchSite('toc').total).toBeLessThan(40);
+  // "sol" is in "solo" and "solución", which are in most pages.
+  expect(searchSite('sol').total).toBeLessThan(10);
+  expect(searchSite('solo').total).toBeGreaterThan(20);
 });
 
 test('with a word that nothing has, what has the others is shown and said', () => {

@@ -142,7 +142,7 @@
       color-scheme: light;
     }
     [data-chrome] {
-      display: none;
+      display: none !important;
     }
     /* Printers leave out the colour of a surface, and light letters would go to white paper. */
     .field {
