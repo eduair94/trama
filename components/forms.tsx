@@ -42,21 +42,14 @@ interface Options {
   name: string;
   options: Record<string, string>;
   inline?: boolean;
-  onBlue?: boolean;
 }
-const Ticks = ({ legend, name, options, checked, inline, onBlue, type }: Options & { checked: string[]; type: 'radio' | 'checkbox' }) => (
+const Ticks = ({ legend, name, options, checked, inline, type }: Options & { checked: string[]; type: 'radio' | 'checkbox' }) => (
   <fieldset>
     <legend className="font-bold">{legend}</legend>
     <div className={cx(inline && 'flex flex-wrap gap-x-6')}>
       {Object.entries(options).map(([value, label]) => (
         <label key={value} className="flex min-h-11 items-center gap-2.5">
-          <input
-            type={type}
-            name={name}
-            value={value}
-            defaultChecked={checked.includes(value)}
-            className={cx('size-5', onBlue ? 'accent-yellow scheme-light' : 'accent-blue')}
-          />
+          <input type={type} name={name} value={value} defaultChecked={checked.includes(value)} className="tick" />
           {label}
         </label>
       ))}

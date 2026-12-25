@@ -1,5 +1,6 @@
 'use client';
 
+import { Dialog } from '@base-ui/react/dialog';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { MOST, moved, scaleOf, wholeOf, zoomed, type Point, type Size, type View } from '@/lib/camera';
@@ -9,8 +10,8 @@ import { decimal, plural } from '@/lib/text';
 import { cx } from './cx';
 import { EDGES, FILLS, HATCH, OUTSIDE, shapeOf, WORDS } from './map-parts';
 import { input } from './search-input';
+import { useOpen } from './sheet';
 import { Button, Details } from './ui';
-import { useSheet } from './use-sheet';
 
 type Place = Omit<Coverage, 'path' | 'population'>;
 
@@ -242,20 +243,47 @@ const Found = ({ place: { name, people, rate, publishers }, onLeave }: { place: 
  * of each one and how it is used. Whoever cannot drag or pinch has the list and the buttons, which reach the same.
  * Without JavaScript its button is not there: the map of the page is made of links.
  */
-export function MapWindow({ places, size, legend }: { places: Place[]; size: Size; legend: ReactNode }) {
+export function MapWindow(map: { places: Place[]; size: Size; legend: ReactNode }) {
+  const [open, setOpen] = useOpen();
+  const whole = useRef<HTMLDivElement>(null);
+  const step = useStep(() => setOpen(false));
+  const onOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (next) step.take();
+    else step.giveBack();
+  };
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Trigger render={<Button className="mb-4 noscript:hidden" />}>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
+          <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" />
+        </svg>
+        Ver el mapa en pantalla completa
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Popup
+          ref={whole}
+          id="mapa-completo"
+          aria-label="Mapa de psiquiatras por departamento"
+          // With a finger, no ring around the first control.
+          initialFocus={(by) => (by === 'touch' ? whole.current : true)}
+          onClick={(event) => (event.target as Element).closest('a') && onOpenChange(false)}
+          className="fixed inset-0 z-40 h-dvh overflow-hidden bg-paper text-ink transition-opacity duration-200 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+        >
+          <Whole {...map} onLeave={step.left} />
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+/** What the window holds. `onLeave`: the reader follows the link to a list. */
+function Whole({ places, size, legend, onLeave }: { places: Place[]; size: Size; legend: ReactNode; onLeave: () => void }) {
   const [chosen, setChosen] = useState('');
-  const [isHelpOpen, setHelpOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const { stage, box, view, setView, dragged, hands } = useCamera(size);
-  const { opener, sheet, closer, close } = useSheet('mapa-completo', {
-    onShow: () => {
-      step.take();
-      // At the side of the map there is room for it; under the map, a line says the most of it.
-      setHelpOpen(window.matchMedia(BESIDE).matches);
-    },
-    onClosed: () => step.giveBack(),
-  });
-  const step = useStep(close);
+  // At the side of the map there is room for it; under the map, a line says the most of it.
+  const [isHelpOpen] = useState(() => window.matchMedia(BESIDE).matches);
 
   const scale = scaleOf(view, size, box);
   const toBox = ([x, y]: Point): Point => [box.width / 2 + (x - view.center[0]) * scale, box.height / 2 + (y - view.center[1]) * scale];
@@ -274,118 +302,104 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
     if (!dragged.current) choose((event.target as Element).closest<SVGElement>('[data-place]')?.dataset.place ?? '', 1);
   }
 
+  // Standing, one thing under the other; lying down and on a wide screen, the map at the side of the rest.
   return (
-    <>
-      <Button {...opener} className="mb-4 noscript:hidden">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
-          <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" />
-        </svg>
-        Ver el mapa en pantalla completa
-      </Button>
-      <dialog
-        {...sheet}
-        aria-label="Mapa de psiquiatras por departamento"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-paper p-0 text-ink"
+    <div className="grid h-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] sm:landscape:grid-cols-[minmax(0,1fr)_21rem] sm:landscape:grid-rows-[auto_minmax(0,1fr)]">
+      <div className="flex gap-2 border-b border-hair bg-surface p-2 sm:landscape:col-start-2 sm:landscape:border-l">
+        <select
+          aria-label="Departamento"
+          value={chosen}
+          onChange={(event) => choose(event.target.value, NEAR)}
+          className={cx(input, 'min-w-0 flex-1')}
+        >
+          <option value="">Departamento</option>
+          {places
+            .toSorted((a, b) => a.name.localeCompare(b.name, 'es'))
+            .map(({ name, people }) => (
+              <option key={name} value={name}>
+                {name} ({people || 'sin datos'})
+              </option>
+            ))}
+        </select>
+        <Dialog.Close render={<Button />}>Cerrar</Dialog.Close>
+      </div>
+      <div
+        ref={stage}
+        className="relative min-h-0 min-w-0 overflow-hidden sm:landscape:col-start-1 sm:landscape:row-span-2 sm:landscape:row-start-1"
       >
-        {/* Standing, one thing under the other; lying down and on a wide screen, the map at the side of the rest. */}
-        <div className="grid h-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] sm:landscape:grid-cols-[minmax(0,1fr)_21rem] sm:landscape:grid-rows-[auto_minmax(0,1fr)]">
-          <div className="flex gap-2 border-b border-hair bg-surface p-2 sm:landscape:col-start-2 sm:landscape:border-l">
-            <select
-              aria-label="Departamento"
-              value={chosen}
-              onChange={(event) => choose(event.target.value, NEAR)}
-              className={cx(input, 'min-w-0 flex-1')}
-            >
-              <option value="">Departamento</option>
-              {places
-                .toSorted((a, b) => a.name.localeCompare(b.name, 'es'))
-                .map(({ name, people }) => (
-                  <option key={name} value={name}>
-                    {name} ({people || 'sin datos'})
-                  </option>
-                ))}
-            </select>
-            <Button {...closer}>Cerrar</Button>
-          </div>
-          <div
-            ref={stage}
-            className="relative min-h-0 min-w-0 overflow-hidden sm:landscape:col-start-1 sm:landscape:row-span-2 sm:landscape:row-start-1"
+        {scale > 0 && (
+          <svg
+            {...hands}
+            onClick={onTap}
+            width={box.width}
+            height={box.height}
+            role="img"
+            aria-label="Mapa. Para elegir un departamento con el teclado, usá la lista de arriba."
+            className="block cursor-grab touch-none select-none active:cursor-grabbing"
           >
-            {scale > 0 && (
-              <svg
-                {...hands}
-                onClick={onTap}
-                width={box.width}
-                height={box.height}
-                role="img"
-                aria-label="Mapa. Para elegir un departamento con el teclado, usá la lista de arriba."
-                className="block cursor-grab touch-none select-none active:cursor-grabbing"
-              >
-                {places.map(({ name, level }) => (
-                  <use
-                    key={name}
-                    href={`#${shapeOf(name)}`}
-                    data-place={name}
-                    transform={`translate(${left} ${top}) scale(${scale})`}
-                    fill={level ? undefined : HATCH}
-                    className={cx('cursor-pointer stroke-2', level ? 'stroke-paper' : 'stroke-hair', FILLS[level])}
-                  />
-                ))}
-                {place && (
-                  <use
-                    href={`#${shapeOf(place.name)}`}
-                    transform={`translate(${left} ${top}) scale(${scale})`}
-                    className="pointer-events-none fill-none stroke-link stroke-4"
-                  />
-                )}
-                {places.map((other) => {
-                  const outside = OUTSIDE[other.name];
-                  // Close enough, its figure fits inside like the others.
-                  const away = Boolean(outside) && scale < 3;
-                  const at = toBox(away ? outside! : other.at);
-                  const [x, y] = toBox(other.at);
-                  return (
-                    <g key={other.name} data-place={other.name} className="cursor-pointer">
-                      {away && <path d={`M${x} ${y}L${at[0] + 26} ${at[1] - 14}`} className="stroke-ink" />}
-                      <Label place={other} at={at} scale={scale} away={away} />
-                    </g>
-                  );
-                })}
-              </svg>
+            {places.map(({ name, level }) => (
+              <use
+                key={name}
+                href={`#${shapeOf(name)}`}
+                data-place={name}
+                transform={`translate(${left} ${top}) scale(${scale})`}
+                fill={level ? undefined : HATCH}
+                className={cx('cursor-pointer stroke-2', level ? 'stroke-paper' : 'stroke-hair', FILLS[level])}
+              />
+            ))}
+            {place && (
+              <use
+                href={`#${shapeOf(place.name)}`}
+                transform={`translate(${left} ${top}) scale(${scale})`}
+                className="pointer-events-none fill-none stroke-link stroke-4"
+              />
             )}
-            {/* In the corner where there is no map. */}
-            <div className="absolute top-3 right-3 flex flex-col gap-2">
-              <Tool
-                label="Acercar"
-                d="M10 3v14M3 10h14"
-                off={view.zoom >= MOST}
-                onPress={() => setView((now) => zoomed(now, STEP, size, box))}
-              />
-              <Tool label="Alejar" d="M3 10h14" off={view.zoom <= 1} onPress={() => setView((now) => zoomed(now, 1 / STEP, size, box))} />
-              <Tool
-                label="Ver todo el país"
-                d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5M7 7h6v6H7z"
-                off={view.zoom === 1 && view.center[0] === size.width / 2 && view.center[1] === size.height / 2}
-                onPress={() => setView(wholeOf(size))}
-              />
-            </div>
-          </div>
-          <div
-            ref={panel}
-            className="max-h-[45dvh] space-y-3 overflow-y-auto overscroll-contain border-t border-hair bg-surface px-4 pt-3 pb-[max(--spacing(3),env(safe-area-inset-bottom))] sm:landscape:col-start-2 sm:landscape:max-h-none sm:landscape:border-t-0 sm:landscape:border-l"
-          >
-            <div aria-live="polite" className="stack">
-              {place ? <Found place={place} onLeave={step.left} /> : <Hint />}
-            </div>
-            {/* Under the map it gives its place to the department, so the map keeps its size. */}
-            <div className={place && 'hidden sm:landscape:block'}>{legend}</div>
-            <Details open={isHelpOpen} summary="Cómo se usa el mapa">
-              <Gestures of="fingers" className="hidden pointer-coarse:block" />
-              <Gestures of="mouse" className="pointer-coarse:hidden" />
-            </Details>
-          </div>
+            {places.map((other) => {
+              const outside = OUTSIDE[other.name];
+              // Close enough, its figure fits inside like the others.
+              const away = Boolean(outside) && scale < 3;
+              const at = toBox(away ? outside! : other.at);
+              const [x, y] = toBox(other.at);
+              return (
+                <g key={other.name} data-place={other.name} className="cursor-pointer">
+                  {away && <path d={`M${x} ${y}L${at[0] + 26} ${at[1] - 14}`} className="stroke-ink" />}
+                  <Label place={other} at={at} scale={scale} away={away} />
+                </g>
+              );
+            })}
+          </svg>
+        )}
+        {/* In the corner where there is no map. */}
+        <div className="absolute top-3 right-3 flex flex-col gap-2">
+          <Tool
+            label="Acercar"
+            d="M10 3v14M3 10h14"
+            off={view.zoom >= MOST}
+            onPress={() => setView((now) => zoomed(now, STEP, size, box))}
+          />
+          <Tool label="Alejar" d="M3 10h14" off={view.zoom <= 1} onPress={() => setView((now) => zoomed(now, 1 / STEP, size, box))} />
+          <Tool
+            label="Ver todo el país"
+            d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5M7 7h6v6H7z"
+            off={view.zoom === 1 && view.center[0] === size.width / 2 && view.center[1] === size.height / 2}
+            onPress={() => setView(wholeOf(size))}
+          />
         </div>
-      </dialog>
-    </>
+      </div>
+      <div
+        ref={panel}
+        className="max-h-[45dvh] space-y-3 overflow-y-auto overscroll-contain border-t border-hair bg-surface px-4 pt-3 pb-[max(--spacing(3),env(safe-area-inset-bottom))] sm:landscape:col-start-2 sm:landscape:max-h-none sm:landscape:border-t-0 sm:landscape:border-l"
+      >
+        <div aria-live="polite" className="stack">
+          {place ? <Found place={place} onLeave={onLeave} /> : <Hint />}
+        </div>
+        {/* Under the map it gives its place to the department, so the map keeps its size. */}
+        <div className={place && 'hidden sm:landscape:block'}>{legend}</div>
+        <Details open={isHelpOpen} summary="Cómo se usa el mapa">
+          <Gestures of="fingers" className="hidden pointer-coarse:block" />
+          <Gestures of="mouse" className="pointer-coarse:hidden" />
+        </Details>
+      </div>
+    </div>
   );
 }

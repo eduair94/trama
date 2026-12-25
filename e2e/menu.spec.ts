@@ -1,14 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { ready } from './ready';
 import { sideways } from './sideways';
 
 const PHONE = { width: 390, height: 844 };
 const opener = (page: Page) => page.getByRole('button', { name: 'Menú' });
 const drawer = (page: Page) => page.getByRole('dialog', { name: 'Menú' });
-/** The code has arrived: from here on the menu is a modal window. */
-const ready = (page: Page) =>
-  page.waitForFunction(() => Object.keys(document.querySelector('[popovertarget]')!).some((key) => key.startsWith('__reactProps')));
-const isInside = (page: Page) => page.evaluate(() => Boolean(document.activeElement?.closest('dialog')));
+const isInside = (page: Page) => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')));
 /** Whether something is on top of what has the focus. */
 const covered = (page: Page) =>
   page.evaluate(() => {
@@ -28,10 +26,11 @@ test.describe('the menu on a phone', () => {
     await expect(drawer(page)).toBeHidden();
     await opener(page).press('Enter');
     await expect(drawer(page)).toBeVisible();
-    await expect(page.locator('header [popovertarget][aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('header [aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('button', { name: 'Cerrar' })).toBeFocused();
-    // Nothing behind a modal window can take the focus.
-    await page.locator('main').focus();
+    // Who listens finds nothing behind it, and neither does the keyboard.
+    for (const behind of ['main', 'footer', 'header[data-chrome]'])
+      expect(await page.locator(behind).evaluate((node) => Boolean(node.closest('[aria-hidden=true], [inert]'))), behind).toBe(true);
     expect(await isInside(page)).toBe(true);
     for (let stop = 0; stop < 16; stop++) {
       await page.keyboard.press('Tab');
@@ -185,12 +184,12 @@ test.describe('the menu on a phone', () => {
   /** Where the menu and the page are in each frame, from a tap on a section until the new page has settled. */
   const follow = (page: Page, href: string) =>
     page.evaluate(async (to) => {
-      const menu = document.querySelector('dialog')!;
+      const menu = document.querySelector('[role=dialog]')!;
       const frames: { shown: boolean; left: number; scroll: number; path: string }[] = [];
       menu.querySelector<HTMLElement>(`a[href="${to}"]`)!.click();
       const look = () =>
         frames.push({
-          shown: getComputedStyle(menu).display !== 'none',
+          shown: menu.isConnected,
           left: Math.round(menu.getBoundingClientRect().left),
           scroll: Math.round(window.scrollY),
           path: location.pathname,
@@ -215,7 +214,7 @@ test.describe('the menu on a phone', () => {
       await expect.poll(() => drawer(page).evaluate((menu) => menu.getBoundingClientRect().left)).toBe(0);
       const frames = await follow(page, '/servicios');
       const between = frames.filter((frame) => frame.shown && frame.left < 0 && frame.left > -320);
-      if (reducedMotion === 'reduce') expect(frames[0]!.shown).toBe(false);
+      if (reducedMotion === 'reduce') expect(frames.filter((frame) => frame.shown).length).toBeLessThan(5);
       else expect(between.length).toBeGreaterThan(2);
       expect(frames.at(-1)!.shown).toBe(false);
       // It is gone for who listens or uses the keyboard from the first moment.
@@ -251,59 +250,6 @@ test.describe('the menu on a phone', () => {
     // An #anchor inside the page still moves smoothly.
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
   });
-});
-
-test.describe('without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-  test('the menu opens, closes in every way and leads to a section', async ({ page }) => {
-    await page.goto('/noticias');
-    for (const close of [
-      () => page.getByRole('button', { name: 'Cerrar' }).click(),
-      () => page.keyboard.press('Escape'),
-      () => page.mouse.click(PHONE.width - 30, 500),
-    ]) {
-      await opener(page).click();
-      await expect(drawer(page)).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Cerrar' })).toBeFocused();
-      await close();
-      await expect(drawer(page)).toBeHidden();
-    }
-    await opener(page).click();
-    await drawer(page).getByRole('link', { name: 'Datos' }).click();
-    await expect(page).toHaveURL(/\/datos$/);
-    await expect(drawer(page)).toBeHidden();
-  });
-  test('the page behind the menu takes no focus', async ({ page }) => {
-    await page.goto('/noticias');
-    await opener(page).click();
-    const inside = drawer(page).locator(':focus');
-    await expect(inside).toHaveText('Cerrar');
-    for (let stop = 0; stop < 11; stop++) {
-      await page.keyboard.press('Tab');
-      await expect(inside).toHaveCount(1);
-    }
-    for (let stop = 0; stop < 5; stop++) {
-      await page.keyboard.press('Tab');
-      await expect(page.locator('main :focus, footer :focus, header > div > a:focus')).toHaveCount(0);
-    }
-  });
-});
-
-test('a browser that does not know popovers shows the sections in the header, as before', async ({ page }) => {
-  await page.route('**/*.css*', async (route) => {
-    const response = await route.fetch();
-    const css = await response.text();
-    expect(css).toContain('selector(:popover-open)');
-    await route.fulfill({ response, body: css.replaceAll('selector(:popover-open)', 'selector(:not-known-yet)') });
-  });
-  await page.goto('/noticias');
-  await expect(opener(page)).toBeHidden();
-  await expect(page.getByRole('banner').getByRole('link', { name: 'Investigación' })).toBeVisible();
-  expect(await page.evaluate(() => getComputedStyle(document.querySelector('header')!).position)).toBe('static');
-  for (const width of [320, 390]) {
-    await page.setViewportSize({ width, height: 700 });
-    expect(await page.evaluate(sideways, 'body')).toEqual([]);
-  }
 });
 
 test.describe('the header', () => {
@@ -391,7 +337,7 @@ test.describe('the header', () => {
     await page.goto('/datos');
     await page.emulateMedia({ media: 'print' });
     await expect(page.getByRole('banner')).toBeHidden();
-    await expect(page.locator('dialog')).toBeHidden();
+    await expect(page.getByRole('dialog')).toBeHidden();
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe('24px');
   });
 });

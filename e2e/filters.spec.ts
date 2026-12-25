@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { visit } from './ready';
 
 /** Every page with a list to narrow, and one of its questions. */
 const PAGES = {
@@ -22,7 +23,7 @@ for (const width of [1280, 390, 320])
   for (const [path, title] of Object.entries(PAGES))
     test(`${path} at ${width}: several answers at once, in the address and one by one out`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto(path);
+      await visit(page, path);
       const opener = openerOf(page, title);
       const sheet = sheetOf(page, title);
       const none = await opener.innerText();
@@ -76,7 +77,7 @@ for (const [path, title] of [
   for (const width of [1280, 390])
     test(`${path} at ${width}: the answers are looked for by their letters, and leaving changes nothing`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto(path);
+      await visit(page, path);
       const opener = openerOf(page, title);
       const sheet = sheetOf(page, title);
       await opener.click();
@@ -108,7 +109,7 @@ for (const [path, title] of [
     });
 
 test('what was chosen in one question stays while another one changes, and so do the words', async ({ page }) => {
-  await page.goto('/servicios?tipo=drogas&gratis=si&q=grupo');
+  await visit(page, '/servicios?tipo=drogas&gratis=si&q=grupo');
   await openerOf(page, 'Dónde').click();
   await sheetOf(page, 'Dónde').getByRole('checkbox', { name: 'Montevideo' }).check();
   await apply(sheetOf(page, 'Dónde'));
@@ -121,7 +122,7 @@ test('what was chosen in one question stays while another one changes, and so do
 });
 
 test('the keyboard opens, chooses, applies and stays inside', async ({ page }) => {
-  await page.goto('/servicios');
+  await visit(page, '/servicios');
   const opener = openerOf(page, 'Para quién');
   const sheet = sheetOf(page, 'Para quién');
   await opener.focus();
@@ -132,7 +133,9 @@ test('the keyboard opens, chooses, applies and stays inside', async ({ page }) =
   await expect(sheet.getByRole('checkbox').first()).toBeChecked();
   for (let step = 0; step < 14; step++) {
     await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest('dialog'))).toBe(true);
+    expect(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest('[role=dialog]'))).toBe(
+      true,
+    );
   }
   await sheet.getByRole('button', { name: 'Ver resultados' }).focus();
   await page.keyboard.press('Enter');
@@ -141,7 +144,7 @@ test('the keyboard opens, chooses, applies and stays inside', async ({ page }) =
 });
 
 test('Enter on an answer sends this question, and closes it', async ({ page }) => {
-  await page.goto('/servicios');
+  await visit(page, '/servicios');
   await openerOf(page, 'Para quién').click();
   const sheet = sheetOf(page, 'Para quién');
   await sheet.getByRole('checkbox').first().check();
@@ -151,7 +154,7 @@ test('Enter on an answer sends this question, and closes it', async ({ page }) =
 });
 
 test('a press that begins inside and ends outside does not close it', async ({ page }) => {
-  await page.goto('/servicios');
+  await visit(page, '/servicios');
   await openerOf(page, 'Dónde').click();
   const sheet = sheetOf(page, 'Dónde');
   const box = (await sheet.getByRole('searchbox').boundingBox())!;
@@ -164,7 +167,7 @@ test('a press that begins inside and ends outside does not close it', async ({ p
 });
 
 test('a choice whose page never came is not left written in the question', async ({ page }) => {
-  await page.goto('/servicios?tipo=drogas');
+  await visit(page, '/servicios?tipo=drogas');
   // The page with Montevideo stays on its way.
   await page.route(/donde=Montevideo/, () => {});
   await openerOf(page, 'Dónde').click();
@@ -176,29 +179,9 @@ test('a choice whose page never came is not left written in the question', async
   await expect(openerOf(page, 'Dónde')).toHaveText('Dónde Todo el país');
 });
 
-test('a browser that does not know popovers opens the questions too', async ({ page }) => {
-  await page.addInitScript(() => {
-    for (const name of ['popover', 'showPopover', 'hidePopover', 'togglePopover'])
-      delete (HTMLElement.prototype as unknown as Record<string, unknown>)[name];
-    const { matches } = Element.prototype;
-    Element.prototype.matches = function (selector) {
-      if (selector.includes(':popover-open')) throw new SyntaxError(selector);
-      return matches.call(this, selector);
-    };
-  });
-  await page.goto('/noticias');
-  await openerOf(page, 'Tema').click();
-  const sheet = sheetOf(page, 'Tema');
-  await expect(sheet).toHaveJSProperty('open', true);
-  await sheet.getByRole('checkbox').first().check();
-  await apply(sheet);
-  await expect(page).toHaveURL(/tema=/);
-  await expect(sheet).toBeHidden();
-});
-
 test('wherever the question is in the window, its panel is whole and the page does not move', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 844 });
-  await page.goto('/beneficios');
+  await visit(page, '/beneficios');
   const opener = openerOf(page, 'Dónde');
   const sheet = sheetOf(page, 'Dónde');
   for (const place of [90, 250, 380, 440, 520, 700]) {
@@ -220,7 +203,7 @@ for (const colorScheme of ['light', 'dark'] as const)
     test(`an open question meets the accessibility rules, ${colorScheme} at ${width}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.setViewportSize({ width, height: 844 });
-      await page.goto('/psiquiatras?depto=Montevideo&depto=Salto');
+      await visit(page, '/psiquiatras?depto=Montevideo&depto=Salto');
       await openerOf(page, 'Departamento').click();
       await expect(sheetOf(page, 'Departamento')).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
@@ -234,38 +217,15 @@ for (const colorScheme of ['light', 'dark'] as const)
 
 test('with letters twice as big on a small phone, the answers and the button still fit', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto('/servicios');
+  await visit(page, '/servicios');
   await page.addStyleTag({ content: 'html { font-size: 200% }' });
   await openerOf(page, 'Dónde').click();
   const sheet = sheetOf(page, 'Dónde');
   await expect(sheet.getByRole('button', { name: 'Ver resultados' })).toBeInViewport({ ratio: 1 });
   const seen = await sheet.evaluate((dialog) => {
-    const list = dialog.querySelector('fieldset')!.parentElement!;
+    const list = dialog.querySelector('[data-answers]')!;
     return { room: list.clientHeight, wide: dialog.scrollWidth - dialog.clientWidth, list: list.scrollWidth - list.clientWidth };
   });
   expect(seen.room).toBeGreaterThanOrEqual(88);
   expect([seen.wide, seen.list]).toEqual([0, 0]);
-});
-
-test.describe('without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-  for (const width of [1280, 390])
-    test(`the questions open, take several answers and send them, at ${width}`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 844 });
-      await page.goto('/servicios');
-      await openerOf(page, 'Dónde').click();
-      const sheet = page.locator('#elegir-donde');
-      await expect(sheet).toBeVisible();
-      await expect(sheet.getByRole('searchbox')).toBeHidden();
-      // The browser may move the page as it opens: it can be moved back.
-      const { scrollY } = await page.evaluate(() => ({ scrollY: window.scrollY }));
-      await page.mouse.move(width - 40, 100);
-      await page.mouse.wheel(0, 60);
-      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrollY);
-      await sheet.getByRole('checkbox', { name: 'Montevideo' }).check();
-      await sheet.getByRole('checkbox', { name: 'Salto' }).check();
-      await apply(sheet);
-      await expect(page).toHaveURL(/donde=Montevideo&donde=Salto/);
-      await expect(openerOf(page, 'Dónde')).toHaveText('Dónde Montevideo y Salto');
-    });
 });
