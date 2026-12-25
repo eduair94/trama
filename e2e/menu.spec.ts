@@ -29,7 +29,7 @@ test.describe('the menu on a phone', () => {
     await expect(page.locator('header [aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('button', { name: 'Cerrar' })).toBeFocused();
     // Who listens finds nothing behind it, and neither does the keyboard.
-    for (const behind of ['main', 'footer', 'header'])
+    for (const behind of ['main', 'footer', 'header[data-chrome]'])
       expect(await page.locator(behind).evaluate((node) => Boolean(node.closest('[aria-hidden=true], [inert]'))), behind).toBe(true);
     expect(await isInside(page)).toBe(true);
     for (let stop = 0; stop < 16; stop++) {

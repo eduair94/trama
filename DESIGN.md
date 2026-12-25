@@ -91,7 +91,7 @@ The wave is the longest, under 0.8 s. With reduced motion nothing travels: what 
 
 `Menu` and `Sheet`, made with Base UI. The page behind goes dark and out of focus. On a phone a finger takes them away: the
 menu to its side, a sheet downwards; a sheet with many answers goes over the header, never right under it. On a wide screen
-a `Sheet` is a panel that grows from its button. Opened with a finger, they bring neither the keyboard nor a focus ring.
+with room below the header (640 px of height) a `Sheet` is a panel that grows from its button. Opened with a finger, they bring neither the keyboard nor a focus ring.
 
 What is chosen and the cards of the directory come in, go out and make room for each other with Motion (`Moving`).
 

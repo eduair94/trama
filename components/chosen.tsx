@@ -4,7 +4,7 @@ import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import Link from 'next/link';
 import { useEffect, useRef, type MouseEvent } from 'react';
-import { Moving } from './moving';
+import { from, Moving } from './moving';
 import { Cross } from './symbols';
 
 interface Way {
@@ -27,7 +27,10 @@ export function Chosen({ chosen, all }: { chosen: (Way & { label: string })[]; a
     if (!form || (!form.contains(document.activeElement) && document.activeElement !== document.body)) return;
     const chips = [...form.querySelectorAll<HTMLElement>('.chip')];
     const stays = chips.find((chip) => chosen.some(({ label }) => label === chip.dataset.label));
-    (stays ?? form.querySelector<HTMLElement>('.picker, input:not([type=hidden])'))?.focus({ preventScroll: true });
+    // Before the box for words, which on a phone would bring the keyboard up.
+    (stays ?? form.querySelector<HTMLElement>('.picker') ?? form.querySelector<HTMLElement>('input:not([type=hidden])'))?.focus({
+      preventScroll: true,
+    });
   }, [now]);
   const press = (onPress: Way['onPress']) => (event: MouseEvent) => {
     // Another tab is asked for: this list stays as it is.
@@ -44,7 +47,7 @@ export function Chosen({ chosen, all }: { chosen: (Way & { label: string })[]; a
         <AnimatePresence initial={false}>
           {all && (
             <m.div
-              initial={{ height: 0, opacity: 0 }}
+              initial={from({ height: 0, opacity: 0 })}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               className="overflow-clip [overflow-clip-margin:8px]"
@@ -52,7 +55,7 @@ export function Chosen({ chosen, all }: { chosen: (Way & { label: string })[]; a
               <ul aria-label="Elegido" className="relative flex flex-wrap items-center gap-2 pt-3">
                 <AnimatePresence initial={false} mode="popLayout">
                   {chosen.map(({ label, href, onPress }) => (
-                    <m.li key={label} layout initial={GONE} animate={HERE} exit={GONE} className="max-w-full wrap-anywhere">
+                    <m.li key={label} layout initial={from(GONE)} animate={HERE} exit={GONE} className="max-w-full wrap-anywhere">
                       <Link
                         href={href}
                         scroll={false}

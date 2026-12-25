@@ -94,3 +94,31 @@ test('what is chosen comes in and goes out little by little', async ({ page }) =
   expect(heights.length).toBeGreaterThan(4);
   await expect(list).toHaveCount(0);
 });
+
+test('without what moves them, new cards and what is chosen are in sight all the same', async ({ page }) => {
+  // Whatever the page asks for by itself later on, as the engine of the movement.
+  const html = await (await page.request.get('/psiquiatras')).text();
+  let blocked = 0;
+  await page.route('**/_next/static/**/*.js*', (route) => {
+    const file = new URL(route.request().url()).pathname.split('/').at(-1)!;
+    if (html.includes(file)) return route.continue();
+    blocked++;
+    return route.abort();
+  });
+  await visit(page, '/psiquiatras');
+  await department(page).tap();
+  const sheet = page.getByRole('dialog', { name: 'Departamento' });
+  await sheet.getByRole('checkbox', { name: /Colonia/ }).tap();
+  await sheet.getByRole('button', { name: 'Ver resultados' }).tap();
+  await expect(page.getByRole('heading', { name: '12 psiquiatras en Colonia' })).toBeVisible();
+  expect(blocked).toBeGreaterThan(0);
+  const cards = page.locator('#lista ~ ul > li');
+  await expect(cards).toHaveCount(12);
+  expect(new Set(await cards.evaluateAll((all) => all.map((card) => getComputedStyle(card).opacity)))).toEqual(new Set(['1']));
+  const all = page.getByRole('link', { name: 'Quitar filtros' });
+  await expect(all).toBeVisible();
+  expect(await all.evaluate((link) => Math.round(link.closest('ul')!.parentElement!.getBoundingClientRect().height))).toBeGreaterThan(44);
+  await all.tap();
+  await expect(cards).toHaveCount(24);
+  await expect(department(page)).toBeFocused();
+});

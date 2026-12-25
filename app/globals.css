@@ -639,8 +639,12 @@
         transition: none;
       }
     }
+    /* The browser draws its own, with the colours the reader chose. */
     @media (forced-colors: active) {
       appearance: auto;
+      &::before {
+        content: none;
+      }
     }
   }
   .chip {

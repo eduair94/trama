@@ -10,7 +10,7 @@ import { plural } from '@/lib/text';
 import { Chosen } from './chosen';
 import { cx } from './cx';
 import { Field } from './forms';
-import { Moving } from './moving';
+import { from, Moving } from './moving';
 import { Picker } from './picker';
 import { input } from './search-input';
 import { Button, Notice, Small, TitleLink } from './ui';
@@ -62,7 +62,7 @@ const Person = ({ person, id, list, ref }: { person: PersonCard; id: string; lis
     layout="position"
     // Only a new list moves them: they are not measured for each letter of the search.
     layoutDependency={list}
-    initial={{ opacity: 0, y: 16 }}
+    initial={from({ opacity: 0, y: 16 })}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0 }}
   >

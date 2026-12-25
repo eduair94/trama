@@ -33,6 +33,9 @@ test('the directory filters, searches and grows in place, and the address can be
   await page.getByLabel('Nombre o apellido').pressSequentially(surname!, { delay: 20 });
   await expect(page).toHaveURL(new RegExp(`depto=Colonia&q=`));
   await expect(cards(page).first()).toContainText(surname!);
+  // Fewer than before, and as many as it says: the others have finished going out.
+  await expect(page.locator('#lista')).not.toHaveText(new RegExp(`^${total} `));
+  await expect(cards(page)).toHaveCount(Number((await page.locator('#lista').innerText()).match(/\d+/)![0]));
   expect(await isSame(page)).toBe(true);
 
   // The same address, opened anew, says the same.

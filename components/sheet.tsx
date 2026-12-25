@@ -3,6 +3,7 @@
 import { Drawer } from '@base-ui/react/drawer';
 import { Popover } from '@base-ui/react/popover';
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { cx } from './cx';
 import { Cross } from './symbols';
 
@@ -24,7 +25,8 @@ const useWide = () =>
 export function useOpen() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const close = () => setOpen(false);
+    // At once: the page is put away as it is right after this.
+    const close = () => flushSync(() => setOpen(false));
     window.addEventListener('pagehide', close);
     return () => window.removeEventListener('pagehide', close);
   }, []);
