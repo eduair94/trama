@@ -5,6 +5,7 @@ import { Box, Bullets, Columns, Details, Heading, Inside, JsonLd, Outside, Secti
 import { ATTEMPTS, SUICIDE_BY_AGE_2025, SUICIDE_DEATHS, VITAL_STATISTICS } from '@/content/series';
 import { suicideWorks } from '@/lib/crosses';
 import { staticMetadata } from '@/lib/metadata';
+import type { Search } from '@/lib/requests';
 import { themeAddress } from '@/lib/research';
 import { datasetData } from '@/lib/structured';
 import { decimal, thousands } from '@/lib/text';
@@ -31,7 +32,8 @@ const SERIES = datasetData({
   source: VITAL_STATISTICS.url,
 });
 
-export default function Data() {
+export default async function Data({ searchParams }: { searchParams: Search }) {
+  const search = await searchParams;
   return (
     <>
       <JsonLd data={SERIES} />
@@ -77,9 +79,10 @@ export default function Data() {
             {highest.deaths} muertes.
           </p>
           <Bars rows={SUICIDE_DEATHS.slice(-10)} className="mt-5" />
-          <Details className="mt-5" summary={`Ver la tabla completa, ${first.year}-${last.year}`}>
+          <Details className="mt-5" open={'orden-serie' in search} summary={`Ver la tabla completa, ${first.year}-${last.year}`}>
             <Table
               caption="Muertes por suicidio y tasa cada 100.000 habitantes"
+              sortable="serie"
               columns={[
                 { label: 'Año' },
                 { label: 'Muertes' },

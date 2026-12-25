@@ -70,7 +70,7 @@ export default function Help() {
         }
       >
         <Part id="lineas">
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {LINES.slice(1).map((line) => (
               <Card as="li" key={line.name} className="sm:last:odd:col-span-2">
                 <h3 className="text-h3">{line.name}</h3>

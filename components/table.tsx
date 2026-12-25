@@ -1,8 +1,10 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useId, useState, type ReactNode } from 'react';
 import { cx } from './cx';
 import { input } from './search-input';
+import { Button } from './ui';
 
 export type Value = string | number | null;
 /** What a cell shows and, when that is not enough to put the rows in order, the value behind it. `null`: no data, always last. */
@@ -30,49 +32,70 @@ export function sorted(rows: Cell[][], { column, down }: Order) {
   });
 }
 
-/** With few rows everything is in sight and there is nothing to look for. */
-const FEW = 6;
+const written = ({ column, down }: Order) => `${column}-${down ? 'desc' : 'asc'}`;
+/** The order that an address asks for, when this table can give it. */
+export function orderFrom(text: string | null | undefined, columns: Column[]): Order | undefined {
+  const [, column, way] = /^(\d{1,2})-(asc|desc)$/.exec(text ?? '') ?? [];
+  return way && columns[Number(column)] ? { column: Number(column), down: way === 'desc' } : undefined;
+}
 
 /**
- * A table that the reader puts in order from its headings. On a phone each row is a card with its labels, and the order
- * is chosen from a list; with two columns it fits as it is. The first column names the row. The roles are written out
- * because a browser forgets that something is a table once it is drawn as cards. Without JavaScript it is a plain table.
+ * A table that fits every screen: on a phone each row is a card with its labels, and with two columns it fits as it is.
+ * The first column names the row. The roles are written out because a browser forgets that something is a table once it
+ * is drawn as cards.
+ *
+ * `sortable` is for a table with enough rows to look for something in: its name in the address. The reader orders it
+ * from its headings, or from a list on a phone. Without JavaScript the same buttons send a form, and the page comes back
+ * in that order.
  */
-export function Table({ caption, columns, rows }: { caption: string; columns: Column[]; rows: Cell[][] }) {
-  const [order, setOrder] = useState<Order>();
+export function Table({ caption, columns, rows, sortable }: { caption: string; columns: Column[]; rows: Cell[][]; sortable?: string }) {
+  const params = useSearchParams();
+  const field = `orden-${sortable}`;
+  const [order, setOrder] = useState(() => (sortable ? orderFrom(params?.get(field), columns) : undefined));
   const id = useId();
   const cards = columns.length > 2;
   /** Names start at A and years or figures at the highest. */
   const startsDown = (column: number) => !columns[column]!.text;
-  const choose = (column: number) => setOrder({ column, down: order?.column === column ? !order.down : startsDown(column) });
+  const nextOf = (column: number): Order => ({ column, down: order?.column === column ? !order.down : startsDown(column) });
   const side = (column: number) => (columns[column]!.text || !column ? 'text-left' : 'text-right');
   const grow = columns[0]!.text ? 'w-2/5' : undefined;
+  /** What the form sends besides the order: the rest of the address, which a GET form would lose. */
+  const others = [...(params ?? [])].filter(([name]) => name !== field);
+  const form = {
+    action: `#${sortable}`,
+    children: others.map(([name, value], index) => <input key={index} type="hidden" name={name} value={value} />),
+  };
   return (
-    <div className="mt-4 font-sans text-small md:text-body">
-      {cards && rows.length > FEW && (
-        <div className="mb-3 sm:hidden noscript:hidden">
-          <label htmlFor={id} className="mb-1 block font-bold">
+    <div id={sortable} className="mt-4 font-sans text-small md:text-body">
+      {sortable && <form id={id} {...form} />}
+      {sortable && cards && (
+        <form action={form.action} className="mb-3 sm:hidden">
+          {form.children}
+          <label htmlFor={`${id}-orden`} className="mb-1 block font-bold">
             Ordenar por
           </label>
-          <select
-            id={id}
-            className={input}
-            value={order ? `${order.column} ${order.down}` : ''}
-            onChange={(event) => {
-              const [column, down] = event.target.value.split(' ');
-              setOrder(column ? { column: Number(column), down: down === 'true' } : undefined);
-            }}
-          >
-            <option value="">Sin ordenar</option>
-            {columns.flatMap(({ label, text }, column) =>
-              [startsDown(column), !startsDown(column)].map((down) => (
-                <option key={`${column} ${down}`} value={`${column} ${down}`}>
-                  {label}, {text ? (down ? 'de la Z a la A' : 'de la A a la Z') : down ? 'de mayor a menor' : 'de menor a mayor'}
-                </option>
-              )),
-            )}
-          </select>
-        </div>
+          <div className="flex flex-wrap gap-2">
+            <select
+              id={`${id}-orden`}
+              name={field}
+              className={cx(input, 'min-w-0 flex-1')}
+              value={order ? written(order) : ''}
+              onChange={(event) => setOrder(orderFrom(event.target.value, columns))}
+            >
+              <option value="">Sin ordenar</option>
+              {columns.flatMap(({ label, text }, column) =>
+                [startsDown(column), !startsDown(column)].map((down) => (
+                  <option key={written({ column, down })} value={written({ column, down })}>
+                    {label}, {text ? (down ? 'de la Z a la A' : 'de la A a la Z') : down ? 'de mayor a menor' : 'de menor a mayor'}
+                  </option>
+                )),
+              )}
+            </select>
+            <div className="hidden noscript:block">
+              <Button>Ordenar</Button>
+            </div>
+          </div>
+        </form>
       )}
       <table role="table" className={cx('w-full table-fixed border-separate border-spacing-0', cards && 'max-sm:block')}>
         <caption className={cx('mb-2 text-left font-bold', cards && 'max-sm:block')}>{caption}</caption>
@@ -86,29 +109,35 @@ export function Table({ caption, columns, rows }: { caption: string; columns: Co
                   role="columnheader"
                   scope="col"
                   aria-sort={current ? (order.down ? 'descending' : 'ascending') : undefined}
-                  className={cx('sticky top-0 border-b-3 border-line bg-paper align-bottom', side(column), !column && grow)}
+                  className={cx('sticky top-header border-b-3 border-line bg-paper align-bottom', side(column), !column && grow)}
                 >
-                  <button
-                    type="button"
-                    onClick={() => choose(column)}
-                    className={cx(
-                      'min-h-11 w-full cursor-pointer py-2 font-bold hover:underline noscript:pointer-events-none',
-                      side(column),
-                      column > 0 && 'pl-2',
-                    )}
-                  >
-                    {label}
-                    <svg viewBox="0 0 10 12" aria-hidden="true" className="ml-1 inline-block h-3 w-2.5 noscript:hidden">
-                      <path d="M5 0l4 5H1z" className={current && !order.down ? 'fill-current' : 'fill-muted opacity-60'} />
-                      <path d="M5 12L1 7h8z" className={current && order.down ? 'fill-current' : 'fill-muted opacity-60'} />
-                    </svg>
-                  </button>
+                  {sortable ? (
+                    <button
+                      form={id}
+                      name={field}
+                      value={written(nextOf(column))}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        setOrder(nextOf(column));
+                      }}
+                      className={cx('min-h-11 w-full cursor-pointer py-2 font-bold hover:underline', side(column), column > 0 && 'pl-2')}
+                    >
+                      {label}
+                      <svg viewBox="0 0 10 12" aria-hidden="true" className="ml-1 inline-block h-3 w-2.5">
+                        <path d="M5 0l4 5H1z" className={current && !order.down ? 'fill-current' : 'fill-muted opacity-60'} />
+                        <path d="M5 12L1 7h8z" className={current && order.down ? 'fill-current' : 'fill-muted opacity-60'} />
+                      </svg>
+                    </button>
+                  ) : (
+                    <span className={cx('block py-2 font-bold', column > 0 && 'pl-2')}>{label}</span>
+                  )}
                 </th>
               );
             })}
           </tr>
         </thead>
-        <tbody role="rowgroup" className={cx(cards && 'max-sm:block max-sm:space-y-3')}>
+        {/* A link that takes the focus stops under the headings, which stay in sight. */}
+        <tbody role="rowgroup" className={cx('[&_a]:scroll-mt-20', cards && 'max-sm:block max-sm:space-y-3')}>
           {(order ? sorted(rows, order) : rows).map(([name, ...cells]) => (
             <tr
               key={String(valueOf(name!))}

@@ -64,6 +64,7 @@ const TABLES: Record<string, ReactNode> = {
   'ranking-de-departamentos': (
     <Table
       caption="Tasa de suicidio cada 100.000 habitantes, 2019 a 2024"
+      sortable="tabla-departamentos"
       columns={[
         { label: 'Departamento', text: true },
         { label: 'Promedio' },
