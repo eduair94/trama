@@ -6,6 +6,8 @@ import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
 import { textFor } from '@/lib/requests';
 import { isReviewer, reviewOpen } from '@/lib/session';
+import { mailReady } from '@/lib/settings';
+import { SITE } from '@/lib/site';
 import { sourceName } from '@/lib/sources';
 import { storiesToReview, storyClaims, storySources, type Story } from '@/lib/stories';
 import { subscriberCounts } from '@/lib/subscribers';
@@ -16,12 +18,17 @@ const STATES: Record<string, string> = {
   aprobada: 'La nota quedó publicada y marcada como revisada.',
   oculta: 'La nota ya no se ve en el sitio.',
   listo: 'Mensaje marcado como atendido.',
+  respondido: 'La respuesta salió y el mensaje quedó como atendido.',
 };
 const ERRORS: Record<string, string> = {
   clave: 'esa clave no es correcta.',
   limite: 'hubo demasiados intentos. Probá en diez minutos.',
   incompleta: 'la nota necesita título, resumen y texto.',
   'no-esta': 'esa nota ya no existe.',
+  'ya-atendido': 'ese mensaje ya estaba atendido, o no dejó un correo.',
+  'sin-respuesta': 'la respuesta estaba vacía.',
+  'no-salio': 'la respuesta no salió. Volvé atrás para recuperar el texto y probá de nuevo.',
+  dudosa: 'no sabemos si la respuesta salió. Fijate en Resend antes de mandarla otra vez.',
 };
 
 const Login = ({ error }: { error?: string }) => (
@@ -125,6 +132,17 @@ function Panel() {
                 {message.reply_to && `, responder a ${message.reply_to}`}
               </Small>
               <p className="whitespace-pre-wrap">{message.body}</p>
+              {message.reply_to && mailReady() && (
+                <form action="/api/revision" method="post" className="space-y-3">
+                  <input type="hidden" name="id" value={message.id} />
+                  <Field label={`Respuesta al mensaje ${message.id}`} hint={`Sale de ${SITE.mail}. Si te contestan, llega a esa casilla.`}>
+                    {(ids) => <textarea {...ids} name="respuesta" required maxLength={8000} rows={6} className={input} />}
+                  </Field>
+                  <Button strong name="accion" value="responder">
+                    Enviar respuesta
+                  </Button>
+                </form>
+              )}
               <form action="/api/revision" method="post">
                 <input type="hidden" name="id" value={message.id} />
                 <Button name="accion" value="mensaje-listo" aria-label={`Marcar como atendido el mensaje ${message.id}`}>

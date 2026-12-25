@@ -94,7 +94,7 @@ describe('an issue', () => {
       expect(text).toContain('0800 0767');
       expect(text).toContain('/boletin/baja?t=abc');
       expect(text).toContain('Todavía no lo revisa un profesional');
-      expect(text).toContain('Nadie lee las respuestas');
+      expect(text).toContain('respondé a este correo');
     }
     expect(mail.headers!['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
   });

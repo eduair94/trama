@@ -3,6 +3,8 @@ import { field, formOf, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/reque
 import { closedCookie, isReviewer, sessionCookie } from '@/lib/session';
 import { notePublished } from '@/lib/stories';
 import { list } from '@/lib/text';
+import { reasonOf, sendMail, wasRefused } from '@/pipeline/mail';
+import { renderReply } from '@/pipeline/newsletter';
 import { index } from '@/pipeline/write';
 
 const paragraphs = (text: string) =>
@@ -29,6 +31,23 @@ export async function POST(request: Request) {
   if (action === 'mensaje-listo') {
     run('UPDATE messages SET done_at = ? WHERE id = ?', now(), id);
     return goTo('/revision?estado=listo');
+  }
+  if (action === 'responder') {
+    const message = get<{ reply_to: string }>("SELECT reply_to FROM messages WHERE id = ? AND done_at IS NULL AND reply_to <> ''", id);
+    if (!message) return goTo('/revision?estado=ya-atendido');
+    const body = field(form, 'respuesta', 8000);
+    if (!body) return goTo('/revision?estado=sin-respuesta');
+    // Taken before sending, so a double click does not write twice to the same person.
+    if (!run('UPDATE messages SET done_at = ? WHERE id = ? AND done_at IS NULL', now(), id).changes)
+      return goTo('/revision?estado=ya-atendido');
+    try {
+      await sendMail({ to: message.reply_to, ...renderReply(body) });
+    } catch (error) {
+      run('UPDATE messages SET done_at = NULL WHERE id = ?', id);
+      console.error('respuesta:', reasonOf(error));
+      return goTo(`/revision?estado=${wasRefused(error) ? 'no-salio' : 'dudosa'}`);
+    }
+    return goTo('/revision?estado=respondido');
   }
   const story = get<{ pro: string }>("SELECT pro FROM stories WHERE id = ? AND status <> 'draft'", id);
   if (!story) return goTo('/revision?estado=no-esta');
