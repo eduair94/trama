@@ -69,8 +69,9 @@ describe('official figures beside the catalog', () => {
     const hours = Object.fromEntries(byDepartment.map((row) => [row.name, row.hours]));
     // (2,289 + 8,878 + 6,158 + 9,169) hours for (356,056 + 811,501) users.
     expect(hours).toMatchObject({ Montevideo: 22.7, Canelones: 5.5, 'San José': 39.5 });
-    // "En ocho departamentos" is written by hand in the gap about the rest of the country.
-    expect(byDepartment.filter((row) => !row.hasPublicChildPsychiatry)).toHaveLength(8);
+    // "En siete" and "de Artigas no se sabe" are written by hand in the gap about the rest of the country.
+    expect(byDepartment.filter((row) => row.hasPublicChildPsychiatry === false)).toHaveLength(7);
+    expect(byDepartment.filter((row) => row.hasPublicChildPsychiatry === undefined).map((row) => row.name)).toEqual(['Artigas']);
     expect(childShare).toBe(62);
   });
   test('kinds of answer never count more works than the theme has', () => {

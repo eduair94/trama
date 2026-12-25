@@ -91,6 +91,11 @@ export const GAPS: Gap[] = [
         text: 'De 2021 a 2025 murieron por suicidio 3.783 personas: 2.951 eran varones y 828 tenían 65 años o más.',
         source: { name: 'MSP, Estadísticas Vitales, 1992-2025', url: 'https://uins.msp.gub.uy/EstVitales/defunciones.html' },
       },
+      {
+        text: 'Un estudio miró a 20 pacientes del Hospital Vilardebó que murieron por suicidio en 2001 y 2002: 16 habían consultado en el último año y 10 en los últimos tres meses. No encontramos uno que lo mida en todo el sistema de salud.',
+        // The index and not the file: its title is one the catalog does not repeat, and the text gives methods.
+        source: { name: 'Revista de Psiquiatría del Uruguay, diciembre de 2004, pág. 157', url: 'https://www.spu.org.uy/2004-2010' },
+      },
     ],
     counts: [
       { label: 'sobre suicidio que se enfocan en varones', filters: { tema: 'suicidio', grupo: 'varones' }, atMost: 5 },
@@ -133,7 +138,7 @@ export const GAPS: Gap[] = [
     ],
     counts: [
       { label: 'sobre personas internadas', filters: { grupo: 'internacion' }, atMost: 100 },
-      { label: 'que las siguen en el tiempo', filters: { grupo: 'internacion', metodo: 'seguimiento' }, atMost: 5 },
+      { label: 'que siguen en el tiempo a personas internadas', filters: { grupo: 'internacion', metodo: 'seguimiento' }, atMost: 5 },
       { label: 'que hablan de externación', filters: { q: 'externación' }, atMost: 5 },
     ],
     found:
@@ -168,7 +173,7 @@ export const GAPS: Gap[] = [
     ],
     counts: [
       { label: 'sobre embarazo, parto y crianza', filters: { tema: 'perinatal' }, atMost: 50 },
-      { label: 'de ellos nombran la depresión', filters: { tema: 'perinatal', q: 'depre' }, atMost: 7 },
+      { label: 'sobre esa etapa que nombran la depresión', filters: { tema: 'perinatal', q: 'depre' }, atMost: 7 },
     ],
     found: 'Los trabajos se concentran en el consumo de sustancias durante el embarazo, el vínculo temprano y la crianza.',
     works: ['openalex:W7202147382', 'pubmed:24351109', 'openalex:W438267475'],
@@ -210,7 +215,7 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'suicidio', metodo: 'seguimiento' }, atMost: 0 },
     ],
     found:
-      'Hay dos trabajos recientes sobre el sistema que registra los intentos en tiempo real, y descripciones de quienes consultan en una emergencia. No encontramos ninguno que siga a esas personas después del alta.',
+      'Hay dos trabajos recientes sobre el sistema que registra los intentos en tiempo real, y descripciones de quienes consultan en una emergencia. El más cercano es de un hospital pediátrico de Montevideo, con datos de 2012 y 2013: de 102 niños y adolescentes atendidos en nueve meses, 90 seguían en tratamiento y 12 % había reingresado. No encontramos ninguno que siga a las personas durante un año o más, ni uno así con personas adultas.',
     works: ['pubmed:40238570', 'openalex:W3196308149', 'UY_ba84ae0dd0c4698922f01f0374e8ae44'],
     missing:
       'Cuántas personas repiten el intento a los tres meses, al año y a los cinco años, y si el seguimiento que marca el protocolo cambia eso.',
@@ -231,7 +236,7 @@ export const GAPS: Gap[] = [
     processes: ['estrategia-2025-2030'],
     why: [
       {
-        text: 'El MSP contestó en 2024: «No contamos con estudios de prevalencia de problemas de salud mental a nivel nacional».',
+        text: 'El MSP contestó en 2024: «No contamos con estudios de prevalencia de problemas de salud mental a nivel nacional. En los últimos años se ha trabajado en un proyecto orientado a este fin». No encontramos ese proyecto publicado.',
         source: REPLY_867(1),
       },
       {
@@ -239,7 +244,7 @@ export const GAPS: Gap[] = [
         source: { name: 'Nitrini y otros, 2009, tablas 1 y 2', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8324310/' },
       },
     ],
-    counts: [{ label: 'nombran la prevalencia en el título o en su descripción', filters: { q: 'prevalencia' }, atMost: 20 }],
+    counts: [{ label: 'que nombran la prevalencia en el título o en su descripción', filters: { q: 'prevalencia' }, atMost: 20 }],
     found:
       'Las mediciones que encontramos son de un grupo, como estudiantes de medicina, personal de salud o pacientes de un servicio, o usan cuestionarios que detectan riesgo y no diagnostican. En la niñez hay una muestra nacional de escolares, publicada en 2011.',
     works: ['pubmed:21424940', 'openalex:W4366082420'],
@@ -253,7 +258,7 @@ export const GAPS: Gap[] = [
     question: '¿Qué parte de la población tuvo cada trastorno en el último año, y qué parte de esas personas recibió algún tratamiento?',
     design:
       'Encuesta de hogares de todo el país con una entrevista diagnóstica estandarizada, que permita comparar con otros países. Si no alcanza el dinero, un tamizaje nacional con entrevista a una submuestra.',
-    data: 'No existen: hay que producirlos con una encuesta.',
+    data: 'No los encontramos: hay que producirlos con una encuesta. El MSP tiene un proyecto en marcha.',
   },
   {
     id: 'tiempos-de-espera',
@@ -267,8 +272,8 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre servicios que evalúan alguno', filters: { tema: 'servicios', metodo: 'evaluacion' }, atMost: 40 },
-      { label: 'nombran la espera en su título o descripción', filters: { q: 'espera' }, atMost: 5 },
+      { label: 'que evalúan un servicio', filters: { tema: 'servicios', metodo: 'evaluacion' }, atMost: 40 },
+      { label: 'que nombran la espera en su título o descripción', filters: { q: 'espera' }, atMost: 5 },
     ],
     found: 'Ninguno de los que nombran la espera mide cuánto demora una consulta de salud mental. El acceso se estudió con entrevistas.',
     works: ['UY_d2344ad825b52bf5f4640ffbe953d01f', 'pubmed:40528284'],
@@ -290,7 +295,7 @@ export const GAPS: Gap[] = [
     processes: ['estrategia-2025-2030'],
     why: [
       {
-        text: 'En 2024, 10,5 % de las personas de 15 a 65 años había usado tranquilizantes en el último año. Dos de cada diez que los usaron lo hicieron sin receta, y cuando la hubo, la hizo un psiquiatra en 47 % de los casos.',
+        text: 'En 2024, 10,5 % de las personas de 15 a 65 años había usado tranquilizantes en el último año, y 22 %, alguna vez en la vida. De quienes los usaron alguna vez, dos de cada diez lo hicieron sin receta. Cuando la hubo, la hizo un psiquiatra en 47 % de los casos.',
         source: DRUGS_2024,
       },
     ],
@@ -326,7 +331,7 @@ export const GAPS: Gap[] = [
     processes: ['estrategia-2025-2030', 'prevencion-suicidio'],
     why: [
       {
-        text: 'Las horas de psiquiatra contratadas por cada mil usuarios cambian varias veces de un departamento a otro. En ocho departamentos no figura ninguna hora de psiquiatría pediátrica de ASSE.',
+        text: 'Las horas de psiquiatra contratadas por cada mil usuarios cambian varias veces de un departamento a otro. En siete no figura ninguna hora de psiquiatría pediátrica de ASSE, y de Artigas no se sabe, porque la tabla publicada está cortada.',
         source: PSYCHIATRY_HOURS.source,
       },
     ],
@@ -428,7 +433,7 @@ export const GAPS: Gap[] = [
         },
       },
       {
-        text: 'El MSP no genera estadísticas nacionales sobre la aplicación de la electroconvulsoterapia.',
+        text: 'El MSP no genera estadísticas nacionales sobre la aplicación de la electroconvulsoterapia. El informe cita una estimación de 10.000 sesiones por año en el área metropolitana, de 2015.',
         source: {
           name: 'INDDHH, Terapia electroconvulsiva en Uruguay, pág. 34',
           url: `${INDDHH}/Terapia%20electroconvulsiva%20en%20Uruguay_0.pdf`,
@@ -436,14 +441,16 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'nombran la internación involuntaria', filters: { q: 'internación involuntaria' }, atMost: 4 },
-      { label: 'nombran la electroconvulsoterapia', filters: { q: 'electroconvulsoterapia' }, atMost: 6 },
+      { label: 'que nombran la internación involuntaria', filters: { q: 'internación involuntaria' }, atMost: 4 },
+      { label: 'que nombran la electroconvulsoterapia', filters: { q: 'electroconvulsoterapia' }, atMost: 6 },
     ],
     found:
-      'De la internación involuntaria hay un análisis del proceso judicial y una experiencia para mejorar las notificaciones. De la electroconvulsoterapia hay revisiones de historias clínicas en un hospital y un estudio con pacientes, familiares y psiquiatras.',
+      'De la internación involuntaria hay un análisis del proceso judicial y una experiencia para mejorar las notificaciones. De la electroconvulsoterapia hay revisiones de historias clínicas en dos hospitales, un estudio sobre el tiempo hasta la reinternación en el primer episodio de esquizofrenia, que no llegó a un resultado concluyente, y otro con pacientes, familiares y psiquiatras.',
     works: [
       'openalex:W7225289983',
+      'spu:2016-electroconvulsoterapia-en-el-primer-episodio-de',
       'spu:2009-estudio-de-los-pacientes-que-recibieron-ect-en-el-hospital',
+      'spu:2015-electroconvulsoterapia-en-adultos-mayores-en-el-hospital',
       'UY_fd586387136d59e7574c2bef641f13bd',
     ],
     missing:
@@ -470,7 +477,7 @@ export const GAPS: Gap[] = [
       { label: 'sobre conducta alimentaria', filters: { tema: 'alimentaria' }, atMost: 13 },
     ],
     found:
-      'De trastorno bipolar encontramos una serie de casos de inicio precoz, de 2004, y un caso clínico. De personalidad, sobre todo validaciones de escalas y casos clínicos. De conducta alimentaria, pocos trabajos con pacientes, y el resto mide imagen corporal o adicción a la comida.',
+      'De trastorno bipolar encontramos una serie de casos de inicio precoz, de 2004, un caso clínico y un análisis de laboratorio en personas que toman ácido valproico. De personalidad, sobre todo validaciones de escalas y casos clínicos. De conducta alimentaria, pocos trabajos con pacientes, y el resto mide imagen corporal o adicción a la comida.',
     works: [
       'spu:2004-experiencia-de-asistencia-a-treinta-y-seis-pacientes-con',
       'UY_95f620c6308c3769843bc828c3ed1a69',

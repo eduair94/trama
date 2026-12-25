@@ -26,10 +26,16 @@ const older = suicideByAge.at(-1)!;
 const young = suicideByAge[0]!;
 const [men, women] = suicideBySex;
 const without = byDepartment.filter((row) => !row.suicide);
-const withoutChildren = byDepartment.filter((row) => !row.hasPublicChildPsychiatry).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+const listed = (names: string[]) => new Intl.ListFormat('es').format(names);
+const withChildren = (state: boolean | undefined) =>
+  listed(
+    byDepartment
+      .filter((row) => row.hasPublicChildPsychiatry === state)
+      .map((row) => row.name)
+      .sort((a, b) => a.localeCompare(b, 'es')),
+  );
 const oneDecimal = (value: number) => value.toFixed(1).replace('.', ',');
 const kinds = Object.keys(KINDS_OF_ANSWER) as AnswerKind[];
-const listed = (names: string[]) => new Intl.ListFormat('es').format(names);
 const orNone = (count: number, href: string) => (count ? <Inside href={href}>{count}</Inside> : 0);
 
 export default function Crosses() {
@@ -112,10 +118,10 @@ export default function Crosses() {
         </Section>
         <Section id="ninos" title="Psiquiatría de niños y adolescentes">
           <p className="max-w-text">
-            En {withoutChildren.length} departamentos no figura ninguna hora de psiquiatría pediátrica de ASSE:{' '}
-            {listed(withoutChildren.map((row) => row.name))}. Montevideo tiene {childShare} de cada 100 horas del país, entre ASSE y
-            mutualistas. La tabla oficial no aclara cómo se atiende donde no hay: puede ser con un psiquiatra de adultos, con un viaje o a
-            distancia.
+            Hay departamentos donde no figura ninguna hora de psiquiatría pediátrica de ASSE: {withChildren(false)}. De{' '}
+            {withChildren(undefined)} no se sabe, porque la tabla publicada está cortada arriba. Montevideo tiene {childShare} de cada 100
+            horas de las que se ven, entre ASSE y mutualistas. La tabla oficial no aclara cómo se atiende donde no hay: puede ser con un
+            psiquiatra de adultos, con un viaje o a distancia.
           </p>
           <Sources sources={[PSYCHIATRY_HOURS.source]} className="mt-3" />
         </Section>

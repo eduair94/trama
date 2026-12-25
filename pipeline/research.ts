@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { z } from 'zod';
+import { EXCEPTIONS } from '@/content/research-exceptions';
 import {
   ageKeys,
   AGES,
@@ -57,6 +58,8 @@ const tidy = (text: string) =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s*[:/]\s*$/, '')
     .replace(/&amp;/g, '&')
+    .replace(/&(?:apos|#0*39|#x27);/g, "'")
+    .replace(/&quot;/g, '"')
     .replace(/\s+/g, ' ')
     .trim();
 const doiOf = (text?: string | null) => /10\.\d{4,9}\/[^\s?#"]+/.exec(text ?? '')?.[0].toLowerCase();
@@ -218,6 +221,8 @@ interface OpenAlexRecord {
   abstract_inverted_index: Record<string, number[]> | null;
   keywords?: { display_name: string }[];
 }
+/** For a copy in a repository OpenAlex gives the name of the repository, which says nothing of where it came out. */
+const placeOf = (name: string) => (/referencia|colibri|repositor/i.test(name) ? '' : name);
 export function fromOpenAlex(record: OpenAlexRecord): Found[] {
   const format = OPENALEX_FORMATS[record.type];
   const url = record.doi ?? record.primary_location?.landing_page_url;
@@ -232,7 +237,7 @@ export function fromOpenAlex(record: OpenAlexRecord): Found[] {
       authors: record.authorships.map(({ author }) => author.display_name),
       year: record.publication_year,
       format,
-      where: record.primary_location?.source?.display_name ?? '',
+      where: placeOf(record.primary_location?.source?.display_name ?? ''),
       url: url.replace(/^http:/, 'https:'),
       lang: record.language ?? 'es',
       abstract: tidy(words.join(' ')),
@@ -280,15 +285,26 @@ function signers(line: string) {
     .map(tidy)
     .filter(Boolean)) {
     if (/^(?:[A-ZÁÉÍÓÚÑ]\.? ?){1,3}$/.test(part) && names.length && !/\. /.test(names.at(-1)!)) names.push(`${part} ${names.pop()}`);
-    else names.push(part.replace(/^(?:Dr|Dra|Prof)\.? /, ''));
+    else names.push(part.replace(/^(?:Dr|Dra|Dres|Dras|Lics?|Prof|Asist)\.? /, ''));
   }
-  return names;
+  return names.filter((name) => name !== 'MD');
+}
+
+interface Line {
+  text: string;
+  pdf?: string;
+}
+const isPart = ({ text }: Line) => STUDIES.test(text) || OTHER_PARTS.test(text);
+/** Some issues, up to 2006, print who signs above each title, and the rest below it. The line after the name of a part tells which. */
+function signsAbove(issue: Line[]) {
+  const first = issue.filter((_, index) => index && !issue[index - 1]!.pdf && STUDIES.test(issue[index - 1]!.text));
+  return first.filter(({ pdf }) => !pdf).length > first.length / 2;
 }
 
 export function fromJournal(html: string, page = JOURNAL): Found[] {
   const $ = load(html);
   $('script, style').remove();
-  const lines: { text: string; pdf?: string }[] = [];
+  const lines: Line[] = [];
   $('body')
     .find('*')
     .contents()
@@ -303,24 +319,40 @@ export function fromJournal(html: string, page = JOURNAL): Found[] {
       if (pdf && last?.pdf === pdf) last.text = tidy(`${last.text} ${text}`);
       else lines.push({ text, pdf });
     });
+  const starts = lines.flatMap(({ text }, index) => (ISSUE.test(text) ? [index] : []));
+  return starts.flatMap((start, index) =>
+    studiesOf(lines.slice(start + 1, starts[index + 1]), Number(ISSUE.exec(lines[start]!.text)![1]), page),
+  );
+}
+function studiesOf(issue: Line[], year: number, page: string) {
   const found: Found[] = [];
-  let year = 0;
+  const isAbove = signsAbove(issue);
   let isStudy = false;
   let open: Found | undefined;
-  for (const { text, pdf } of lines) {
-    const issue = ISSUE.exec(text);
+  let above = '';
+  /** A name that waited for the next title and found none belongs to the one before. */
+  const settle = () => {
+    if (above && open && !open.authors.length) open.authors = signers(above);
+    above = '';
+  };
+  for (const line of issue) {
+    const { text, pdf } = line;
+    // The contact of the society, at the foot of the page.
+    if (text.includes('@')) break;
     // Some names of parts carry a link by mistake.
-    if (issue || STUDIES.test(text) || OTHER_PARTS.test(text)) {
+    if (isPart(line)) {
+      settle();
       open = undefined;
-      if (issue) year = Number(issue[1]);
-      isStudy = !issue && STUDIES.test(text);
-    } else if (pdf && year) {
+      isStudy = STUDIES.test(text);
+    } else if (pdf) {
       open = undefined;
-      if (!isStudy || text.length < 20 || OTHER_PARTS.test(text)) continue;
+      const signature = above;
+      above = '';
+      if (!isStudy || text.length < 20) continue;
       open = {
         id: `spu:${year}-${slugify(text, 60)}`,
         title: text.replace(/\.$/, ''),
-        authors: [],
+        authors: signers(signature),
         year,
         format: 'articulo',
         where: 'Revista de Psiquiatría del Uruguay',
@@ -331,6 +363,9 @@ export function fromJournal(html: string, page = JOURNAL): Found[] {
         keywords: ['psiquiatría'],
       };
       found.push(open);
+    } else if (isAbove) {
+      settle();
+      above = text;
     } else if (open && !open.authors.length) open.authors = signers(text);
   }
   return found;
@@ -395,6 +430,10 @@ function sameWords() {
   };
 }
 
+const surnames = (work: Found) => new Set(work.authors.flatMap((name) => plain(name).match(/[a-z]{4,}/g) ?? []));
+/** A repository dates some works by the day it received them, so years apart the same title needs an author in common. */
+const isSame = (a: Found, b: Found) => Math.abs(a.year - b.year) <= 2 || !surnames(a).isDisjointFrom(surnames(b));
+
 /** The same work comes from up to four catalogs, and under its DOI or only its title. The first catalog names it; the rest fill what it lacks. */
 export function merge(found: Found[]): Found[] {
   const byKey = new Map<string, Found>();
@@ -402,11 +441,12 @@ export function merge(found: Found[]): Found[] {
   const alike = sameWords();
   for (const record of found.toSorted((a, b) => rankOf(a.id) - rankOf(b.id) || a.id.localeCompare(b.id))) {
     const keys = [record.doi, titleKey(record.title)].filter((key): key is string => Boolean(key && key.length > 7));
-    const known = keys.map((key) => byKey.get(key)).find((work) => work && Math.abs(work.year - record.year) <= 2) ?? alike.find(record);
+    const known = keys.map((key) => byKey.get(key)).find((work) => work && isSame(work, record)) ?? alike.find(record);
     if (known) {
       if (record.abstract.length > known.abstract.length) known.abstract = record.abstract;
       known.keywords = [...new Set([...known.keywords, ...record.keywords])];
       known.doi ??= record.doi;
+      if (Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
       // A thesis keeps its university; an article reads better with its journal.
       if (known.format === 'articulo' && known.id.startsWith('UY') && record.where) known.where = record.where;
     }
@@ -488,7 +528,7 @@ export const card = (work: Found, index: number) =>
 export const markOf = (id: string) => createHash('sha256').update(id).digest('hex').slice(0, 10);
 /** A method, a note, or suicide called an epidemic. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
 const METHOD =
-  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|armas? de fuego|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemia/;
+  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemia/;
 /** Whether a text of ours or a title says what a text about suicide must not say. */
 export const isHarmful = (text: string, work: Found, isAbout = isAboutSuicide(textOf(work))) =>
   isAbout &&
@@ -502,17 +542,22 @@ export function safeAbout(about: string, work: Found) {
   return bad ? '' : tidy(about);
 }
 
+/** What the catalogs say of a work, as the site shows it. */
+const factsOf = (work: Found) => ({
+  title: work.title,
+  authors: work.authors.slice(0, 6).concat(work.authors.length > 6 ? ['y otros'] : []),
+  year: work.year,
+  format: work.format,
+  where: work.where,
+});
+
 export function toWork(work: Found, reading: Reading): Work {
   const named = new Set(placesIn(work));
   const unique = <T>(values: T[]) => [...new Set(values)];
   return {
     id: work.id,
-    title: work.title,
     about: safeAbout(reading.about, work),
-    authors: work.authors.slice(0, 6).concat(work.authors.length > 6 ? ['y otros'] : []),
-    year: work.year,
-    format: work.format,
-    where: work.where,
+    ...factsOf(work),
     url: work.url,
     ...(work.lang !== 'es' && { lang: work.lang }),
     ...(reading.country === 'varios' && { shared: true as const }),
@@ -526,10 +571,12 @@ export function toWork(work: Found, reading: Reading): Work {
 
 const BATCH = 15;
 
+export const candidatesOf = (found: Found[]) => merge(found.filter(({ id }) => !Object.hasOwn(EXCEPTIONS, id))).filter(mayBelong);
+
 /** Everything the catalogs have that may belong here, each work once. */
 export async function readCatalogs() {
   const [repositories, pubmed, openalex, journal] = await Promise.all([readNetwork(), readPubmed(), readOpenAlex(), readJournal()]);
-  const candidates = merge([...repositories, ...pubmed, ...openalex, ...journal]).filter(mayBelong);
+  const candidates = candidatesOf([...repositories, ...pubmed, ...openalex, ...journal]);
   return {
     candidates,
     read: {
@@ -542,29 +589,58 @@ export async function readCatalogs() {
   };
 }
 
-export async function research() {
-  const known = existsSync(FILE)
-    ? (JSON.parse(readFileSync(FILE, 'utf8')) as { works: Work[]; discarded: string[] })
-    : { works: [], discarded: [] };
-  const { candidates, read: sizes } = await readCatalogs();
-  const withheld = candidates.filter((work) => isHarmful(work.title, work));
+interface Known {
+  works: Work[];
+  discarded: string[];
+  /** Marks of works read already whose title we do not repeat, so nobody asks the model again. */
+  unlisted?: string[];
+}
+/** What is known already, with what the catalogs and our rules say today, and what nobody read yet. */
+export function refresh(known: Known, candidates: Found[]) {
+  const byId = new Map(candidates.map((work) => [work.id, work]));
+  const withheld = new Set(candidates.filter((work) => isHarmful(work.title, work)).map((work) => work.id));
+  const unlisted = new Set(known.unlisted);
+  const works = new Map<string, Work>();
   // A work that now comes under the name of another catalog, or that no catalog has any more, leaves the list.
-  const listed = new Map(candidates.filter((work) => !withheld.includes(work)).map((work) => [work.id, work]));
-  const works = new Map(
-    known.works
-      .filter((work) => listed.has(work.id))
-      // The title as the catalog has it today, and our sentence under today's rules.
-      .map((work) => {
-        const source = listed.get(work.id)!;
-        const isBad = isHarmful(work.about, source, work.themes.includes('suicidio'));
-        return [work.id, { ...work, title: source.title, about: isBad ? '' : work.about }];
-      }),
-  );
-  const gone = known.works.length - works.size;
+  for (const work of known.works) {
+    const source = byId.get(work.id);
+    if (!source || withheld.has(work.id)) continue;
+    const isBad = isHarmful(work.about, source, work.themes.includes('suicidio'));
+    works.set(work.id, { ...work, ...factsOf(source), about: isBad ? '' : work.about });
+  }
   const discarded = new Set(known.discarded);
   const pending = candidates
-    .filter((work) => !works.has(work.id) && !discarded.has(markOf(work.id)) && !withheld.includes(work))
+    .filter(({ id }) => !works.has(id) && !withheld.has(id) && !discarded.has(markOf(id)) && !unlisted.has(markOf(id)))
     .sort((a, b) => a.id.localeCompare(b.id));
+  return { byId, withheld, unlisted, works, discarded, pending };
+}
+/** The file, after the model read what was pending. */
+export function catalogOf({ byId, withheld, unlisted, works, discarded }: Omit<ReturnType<typeof refresh>, 'pending'>) {
+  // The model may find that a work is about suicide when its words alone did not say it.
+  for (const { id, title, themes } of [...works.values()])
+    if (themes.includes('suicidio') && isHarmful(title, byId.get(id)!, true)) {
+      works.delete(id);
+      unlisted.add(markOf(id));
+    }
+  const inCatalogs = new Set([...byId.keys()].map(markOf));
+  const hidden = [...unlisted].filter((mark) => inCatalogs.has(mark)).sort();
+  return {
+    checkedOn: today(),
+    withheld: withheld.size + hidden.length,
+    works: [...works.values()].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, 'es')),
+    discarded: [...discarded].sort(),
+    unlisted: hidden,
+  };
+}
+export const save = (read: Awaited<ReturnType<typeof readCatalogs>>['read'], { checkedOn, ...rest }: ReturnType<typeof catalogOf>) =>
+  writeFileSync(FILE, `${JSON.stringify({ checkedOn, read, ...rest }, null, 1)}\n`);
+
+export async function research() {
+  const known: Known = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { works: [], discarded: [] };
+  const { candidates, read: sizes } = await readCatalogs();
+  const state = refresh(known, candidates);
+  const { works, discarded, pending } = state;
+  const gone = known.works.length - works.size;
 
   const batches = Array.from({ length: Math.ceil(pending.length / BATCH) }, (_, index) =>
     pending.slice(index * BATCH, (index + 1) * BATCH),
@@ -588,30 +664,11 @@ export async function research() {
     }
   });
 
-  // The model may find that a work is about suicide when its words alone did not say it.
-  for (const { id, title, themes } of [...works.values()])
-    if (themes.includes('suicidio') && isHarmful(title, listed.get(id)!, true)) {
-      works.delete(id);
-      withheld.push(listed.get(id)!);
-    }
-  const list = [...works.values()].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, 'es'));
-  writeFileSync(
-    FILE,
-    `${JSON.stringify(
-      {
-        checkedOn: today(),
-        read: sizes,
-        withheld: withheld.length,
-        works: list,
-        discarded: [...discarded].sort(),
-      },
-      null,
-      1,
-    )}\n`,
-  );
+  const catalog = catalogOf(state);
+  save(sizes, catalog);
   return [
     `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex y ${sizes.journal} de la Revista de Psiquiatría; ${sizes.candidates} candidatos sin repetir`,
-    `${read} leídos ahora de ${pending.length} pendientes; ${list.length} trabajos en el catálogo, ${withheld.length} sin listar por su título, ${gone} que ya no están con ese nombre`,
+    `${read} leídos ahora de ${pending.length} pendientes; ${catalog.works.length} trabajos en el catálogo, ${catalog.withheld} sin listar por su título, ${gone} que ya no están con ese nombre`,
     ...new Set(problems),
   ];
 }

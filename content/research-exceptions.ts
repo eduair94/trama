@@ -1,0 +1,23 @@
+/**
+ * Records of the catalogs that a person decided not to list, by the id each catalog gives them. The job skips them before
+ * it compares or reads anything. Never write here what the title says when the reason is `names-a-patient`.
+ *
+ * An author who asks to leave the catalog goes here too, as `asked`, and their work leaves `research.json` the same day.
+ */
+export type Exception = 'names-a-patient' | 'wrong-record' | 'same-work' | 'asked';
+export const EXCEPTIONS: Record<string, Exception> = {
+  // The title carries the name given to the person of a clinical case.
+  'openalex:W7216741607': 'names-a-patient',
+  'openalex:W4394700089': 'names-a-patient',
+  // The journal published this title with the abstract of another article, about people who survived cancer.
+  'openalex:W7217798310': 'wrong-record',
+  // The same article in another language, or with a cut title: the one in Spanish stays.
+  UY_3e69dda37b1ab66416ccc4cceff4de26: 'same-work',
+  UY_ce695cf82703afb2eb7e049fbf208fca: 'same-work',
+  UY_34a4d2ae24e398110ed55f5be47abbe8: 'same-work',
+  UY_2530a506b88de0d596fd6c2e2a8659d5: 'same-work',
+  'openalex:W1730128206': 'same-work',
+  'openalex:W4406371346': 'same-work',
+  'pubmed:31017994': 'same-work',
+  'openalex:W3187964483': 'same-work',
+};

@@ -50,14 +50,14 @@ export const byDepartment = Object.entries(SUICIDE_BY_DEPARTMENT.rates)
       works: naming(WORKS, name),
       suicide: naming(SUICIDE, name),
       hours: perThousand(asse + mutual, sum(users)),
-      /** ASSE has hours of child psychiatry on record there. */
-      hasPublicChildPsychiatry: children[0] > 0,
+      /** Whether ASSE has hours of child psychiatry on record there. `undefined`: the published table is cut before that row. */
+      hasPublicChildPsychiatry: children && children[0] > 0,
     };
   })
   .sort((a, b) => b.rate - a.rate);
 
-const childHours = Object.entries(PSYCHIATRY_HOURS.byDepartment).map(([name, { children }]) => ({ name, hours: sum(children) }));
-/** Part of the hours of child psychiatry of the country that are in Montevideo. */
+const childHours = Object.entries(PSYCHIATRY_HOURS.byDepartment).map(([name, { children }]) => ({ name, hours: sum(children ?? []) }));
+/** Part of the hours of child psychiatry in the table that are in Montevideo. */
 export const childShare = Math.round(
   (childHours.find(({ name }) => name === 'Montevideo')!.hours / sum(childHours.map(({ hours }) => hours))) * 100,
 );

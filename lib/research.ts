@@ -94,7 +94,9 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
       (!metodo || work.methods.includes(metodo)) &&
       (!formato || work.format === formato) &&
       (!depto || work.departments.includes(depto)) &&
-      (!words.length || includesAll(plain(`${work.title} ${work.about} ${work.authors.join(' ')} ${work.where} ${work.year}`), words)),
+      (!q ||
+        (words.length > 0 &&
+          includesAll(plain(`${work.title} ${work.about} ${work.authors.join(' ')} ${work.where} ${work.year}`), words))),
   );
 }
 /** Pages of the theme, and what each one counts. */

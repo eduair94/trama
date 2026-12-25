@@ -26,11 +26,12 @@ const Entry = ({ gap }: { gap: Gap }) => (
         <Bullets
           items={gap.counts.map(({ label, filters }) => {
             const count = findWorks(filters).length;
-            return (
-              <>
-                {count ? <Inside href={worksAddress(filters)}>{count === 1 ? '1 trabajo' : `${count} trabajos`}</Inside> : 'Ningún trabajo'}{' '}
-                {label}
-              </>
+            return count ? (
+              <Inside href={worksAddress(filters)}>
+                Trabajos {label}: {count}
+              </Inside>
+            ) : (
+              <>Trabajos {label}: ninguno</>
             );
           })}
         />
@@ -94,8 +95,9 @@ export default function Missing() {
             </Box>
             <Box title="Qué no es" tone="wash">
               <p>
-                <strong>Ningún psiquiatra revisó todavía este análisis.</strong> Las preguntas y los diseños son propuestas de Trama, no una
-                agenda oficial. No encontramos una agenda oficial de investigación en salud mental.
+                <strong>Ningún psiquiatra revisó todavía este análisis.</strong> Lo escribió una inteligencia artificial a partir del
+                catálogo y de los documentos enlazados. Las preguntas y los diseños son propuestas de Trama, no una agenda oficial. No
+                encontramos una agenda oficial de investigación en salud mental.
               </p>
               <p>
                 Si trabajás en uno de estos temas y falta un estudio, <Report about="/investigacion/que-falta">contanos</Report>. Lo

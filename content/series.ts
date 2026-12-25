@@ -128,17 +128,18 @@ export const SUICIDE_BY_DEPARTMENT: { source: Source; rates: Record<string, numb
  * Hours a month that psychiatrists are hired for, and users of 15 years and over, in ASSE and in the mutualistas of each
  * department. Added up from tables 2 and 3 (pages 11 to 13), which are pictures: read twice. Hours, and not people,
  * because the same person counts once in each place where they work. `children`: child psychiatry; 0 = no row in the table.
+ * The picture of table 3 (page 12) is cut at the top: its first row is one of Canelones, so what it said of Artigas is not known.
  */
 export const PSYCHIATRY_HOURS: {
   source: Source;
-  byDepartment: Record<string, { asse: number; mutual: number; users: [number, number]; children: [asse: number, mutual: number] }>;
+  byDepartment: Record<string, { asse: number; mutual: number; users: [number, number]; children?: [asse: number, mutual: number] }>;
 } = {
   source: {
     name: 'MSP, respuesta 6709/2025, págs. 8 a 13, con bases de mayo de 2024 a febrero de 2025',
     url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2026-07/Not.%203-6709-2025_removed.pdf',
   },
   byDepartment: {
-    Artigas: { asse: 28 + 232, mutual: 192 + 188, users: [46061, 23395], children: [0, 0] },
+    Artigas: { asse: 28 + 232, mutual: 192 + 188, users: [46061, 23395] },
     Canelones: { asse: 173 + 419, mutual: 572 + 1443, users: [173952, 304056], children: [52, 112 + 382] },
     'Cerro Largo': { asse: 274 + 181, mutual: 8, users: [44429, 35394], children: [0, 191] },
     Colonia: { asse: 251 + 131, mutual: 86 + 615, users: [47182, 72643], children: [0, 47 + 207] },

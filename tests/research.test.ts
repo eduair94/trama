@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'vitest';
+import { EXCEPTIONS } from '@/content/research-exceptions';
 import { departments, themeKeys } from '@/content/research-vocabulary';
 import { findWorks, RESEARCH, workFilters, worksAddress, WORKS, type Work } from '@/lib/research';
 import {
+  candidatesOf,
+  catalogOf,
   fromJournal,
   fromNetwork,
   fromOpenAlex,
@@ -11,6 +14,7 @@ import {
   mayBelong,
   merge,
   placesIn,
+  refresh,
   safeAbout,
   toWork,
   type Found,
@@ -97,6 +101,25 @@ describe('reading the catalogs', () => {
     });
     expect(works[1]!.authors).toEqual([]);
   });
+  test('an issue of the journal that prints who signs above each title', () => {
+    const works = fromJournal(
+      `<p>Diciembre 2005</p><p>Editorial</p><p>Dra. Uno Primera</p><a href="/_files/ugd/0.pdf">Palabras de la dirección de la revista</a>
+       <p>Pautas de tratamiento</p><a href="/_files/ugd/a.pdf">Una guía para la psicoterapia en el país</a><p>Dr. Dos Segundo, Lic. Tres Tercera</p>
+       <p>Trabajos originales</p><p>Dres. Ana Prueba, Beto Ejemplo</p><a href="/_files/ugd/b.pdf">Internación prolongada en un hospital</a>
+       <p>Aspectos de salud mental</p><p>Dra. Carla Modelo</p><a href="/_files/ugd/c.pdf">Consumo de benzodiacepinas en policlínica</a>
+       <a href="/_files/ugd/d.pdf">Un caso presentado en el ateneo de la revista</a>
+       <p>Agosto 2008</p><p>Trabajo original</p><a href="/_files/ugd/e.pdf">Salud mental de los niños montevideanos</a><p>Dana Muestra</p>
+       <p>correo@example.org</p><p>Montevideo, Uruguay</p>`,
+      'https://www.spu.org.uy/2004-2010',
+    );
+    expect(works.map(({ year, authors }) => [year, authors])).toEqual([
+      [2005, ['Dos Segundo', 'Tres Tercera']],
+      [2005, ['Ana Prueba', 'Beto Ejemplo']],
+      [2005, ['Carla Modelo']],
+      [2005, []],
+      [2008, ['Dana Muestra']],
+    ]);
+  });
   test('a file belongs to a title when it says most of its words', () => {
     expect(isAbout('INTERNACIÓN prolongada en el hospital, por Ana Prueba', 'Internación prolongada en un hospital')).toBe(true);
     expect(isAbout('Cartas al editor sobre otra cosa', 'Internación prolongada en un hospital')).toBe(false);
@@ -119,8 +142,47 @@ describe('one list out of four', () => {
     expect(merge([found({ title }), found({ id: 'openalex:W2', title: `${title}, Montevideo.` })])).toHaveLength(1);
     expect(merge([found({ title: `${title} I` }), found({ id: 'UY_2', title: `${title} II` })])).toHaveLength(2);
   });
-  test('the same title many years apart is another work', () => {
-    expect(merge([found(), found({ id: 'UY_2', year: 2008 })])).toHaveLength(2);
+  test('the same title many years apart is one work with its first year when it shares an author, and two when it does not', () => {
+    const [work, ...rest] = merge([found(), found({ id: 'openalex:W2', year: 2008, authors: ['A. Prueba'] })]);
+    expect(rest).toEqual([]);
+    expect(work).toMatchObject({ id: 'UY_1', year: 2008 });
+    expect(merge([found(), found({ id: 'UY_2', year: 2008, authors: ['Otra Persona'] })])).toHaveLength(2);
+  });
+  test('a record left out by hand never comes back', () => {
+    const [id] = Object.keys(EXCEPTIONS);
+    expect(candidatesOf([found({ id }), found({ id: 'UY_2', title: 'Depresión en Salto' })]).map((work) => work.id)).toEqual(['UY_2']);
+    expect(WORKS.filter((work) => Object.hasOwn(EXCEPTIONS, work.id))).toEqual([]);
+  });
+});
+
+describe('a second run', () => {
+  const work = found();
+  const reading = {
+    n: 1,
+    mental: true,
+    country: 'uruguay' as const,
+    themes: ['bienestar' as const],
+    ages: [],
+    groups: [],
+    methods: [],
+    departments: [],
+    about: 'Estudia algo.',
+  };
+  test('asks nothing about what it knows, and takes the facts of the catalogs again', () => {
+    const known = { works: [toWork({ ...work, authors: ['Nombre Equivocado'] }, reading)], discarded: [] };
+    const state = refresh(known, [work]);
+    expect(state.pending).toEqual([]);
+    expect(state.works.get('UY_1')).toMatchObject({ authors: ['Ana Prueba'], about: 'Estudia algo.' });
+    expect(refresh(known, []).works.size).toBe(0);
+  });
+  test('does not ask again about a work left out after it was read', () => {
+    const quiet = found({ title: 'Quemaduras en un centro nacional', abstract: 'Registros de ingresos.' });
+    const state = refresh({ works: [], discarded: [] }, [quiet]);
+    expect(state.pending).toEqual([quiet]);
+    state.works.set(quiet.id, toWork(quiet, { ...reading, themes: ['suicidio'] }));
+    const catalog = catalogOf(state);
+    expect(catalog).toMatchObject({ works: [], withheld: 1 });
+    expect(refresh(catalog, [quiet]).pending).toEqual([]);
   });
 });
 
@@ -160,6 +222,16 @@ describe('our sentence about a work', () => {
     expect(safeAbout('Estudia muertes por sobredosis.', suicide)).toBe('');
     expect(isHarmful('Análisis de notas suicidas', suicide)).toBe(true);
     expect(isHarmful('Quemaduras en un centro nacional', found({ title: 'x' }), true)).toBe(true);
+    for (const title of [
+      'Suicide by gun',
+      'Drowning suicide',
+      'Suicidio por ahogamiento',
+      'Suicidio con armas',
+      'Estudio de suicidios consumados',
+      'Intentos fallidos',
+    ])
+      expect(isHarmful(title, suicide), title).toBe(true);
+    expect(isHarmful('La persona con arma: porte de armas', suicide)).toBe(false);
     expect(isHarmful('Naloxona y sobredosis', found({ title: 'Naloxona' }))).toBe(false);
   });
 });
@@ -200,6 +272,7 @@ describe('searching', () => {
     expect(workFilters({ tema: 'toString', edad: 'mayores', q: ' litio ', depto: 'Narnia' })).toEqual({ edad: 'mayores', q: 'litio' });
     expect(worksAddress({ tema: 'bipolar', q: 'litio' }, 2)).toBe('/investigacion/trabajos?tema=bipolar&q=litio&pagina=2');
   });
+  test('signs alone find nothing', () => expect(findWorks({ q: '???' })).toEqual([]));
   test('finds without accents and by author', () => {
     const [work] = WORKS;
     expect(findWorks({ q: work!.title.toUpperCase().split(' ').slice(0, 4).join(' ') })).toContain(work);

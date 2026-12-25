@@ -95,11 +95,13 @@ export default function Method() {
         {SECOND_READING.theme} y en algún método en {SECOND_READING.method}. Que dos modelos coincidan no prueba que acierten.
       </p>
       <p>
-        El <Inside href="/investigacion/que-falta">análisis de lo que falta</Inside> está escrito a mano a partir de ese catálogo y de
-        documentos oficiales, que se enlazan en cada punto. Contar trabajos no dice si son buenos. Que algo no figure quiere decir que no lo
-        encontramos.
+        El <Inside href="/investigacion/que-falta">análisis de lo que falta</Inside> también lo escribió una inteligencia artificial, a
+        partir de ese catálogo y de documentos que se enlazan en cada punto. Ningún psiquiatra lo revisó todavía. Contar trabajos no dice si
+        son buenos. Que algo no figure quiere decir que no lo encontramos.
         {RESEARCH.withheld > 0 &&
-          ` Hay ${plural(RESEARCH.withheld, 'trabajo que no listamos', 'trabajos que no listamos')} porque el título habla de suicidio de un modo que no repetimos.`}
+          ` Hay ${plural(RESEARCH.withheld, 'trabajo que no listamos', 'trabajos que no listamos')} porque el título habla de suicidio de un modo que no repetimos.`}{' '}
+        Sacamos uno por uno los que encontramos repetidos en otro idioma, con el resumen de otro artículo o con el nombre de la persona
+        atendida en el título.
       </p>
       <h2>Errores</h2>
       <p>
