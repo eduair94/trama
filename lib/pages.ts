@@ -148,6 +148,15 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'libro',
   },
+  '/profesionales/salud-mental': {
+    title: 'Burnout y salud mental del personal de salud en Uruguay',
+    description:
+      'Qué dicen los estudios sobre desgaste laboral, ansiedad, depresión y narcisismo entre quienes trabajan en salud, con la fuente de cada cifra y sus límites.',
+    headline: 'La salud mental de quienes trabajan en salud: qué se midió y qué no',
+    tone: 'black',
+    symbol: 'persona',
+    sensitive: true,
+  },
   '/boletin': {
     title: 'Boletín semanal de salud mental en Uruguay',
     description: 'Lo importante de la semana sobre salud mental en Uruguay, los viernes, en dos ediciones.',

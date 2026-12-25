@@ -48,6 +48,7 @@ const PAGES = [
   '/investigacion/trabajos?q=nadaquever',
   '/investigacion/temas/medicacion',
   '/profesionales',
+  '/profesionales/salud-mental',
   '/boletin',
   'issue',
   '/boletin?estado=correo',
