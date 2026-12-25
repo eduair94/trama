@@ -4,7 +4,7 @@ import { sourceName, sourceOf } from '@/lib/sources';
 import { TOPICS, TREATMENTS } from '@/lib/site';
 import { sourcesOf, type Claim, type Story, type StorySource } from '@/lib/stories';
 import { SymbolTile } from './symbols';
-import { Box, Day, Outside, Row, Small, TitleLink } from './ui';
+import { Box, Day, Entries, Entry, Outside, Row, Small, TitleLink } from './ui';
 
 const names = (ids: string[]) => {
   const list = [...new Set(ids.map(sourceName))];
@@ -29,9 +29,9 @@ export const NotAdvice = ({ className, children }: { className?: string; childre
 export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 | 3 }) {
   const sources = sourcesOf(stories.map((story) => story.id));
   return (
-    <ul>
+    <Entries>
       {stories.map((story) => (
-        <Row key={story.id}>
+        <Entry key={story.id}>
           <article className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
             <SymbolTile name={TOPICS[story.topic].symbol} />
             <div className="stack">
@@ -44,9 +44,9 @@ export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 
               </Small>
             </div>
           </article>
-        </Row>
+        </Entry>
       ))}
-    </ul>
+    </Entries>
   );
 }
 

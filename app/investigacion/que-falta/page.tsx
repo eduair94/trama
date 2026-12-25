@@ -60,7 +60,7 @@ const Entry = ({ gap }: { gap: Gap }) => (
     </div>
     <h4 className="font-bold">Los trabajos más cercanos</h4>
     <WorkList works={WORKS.filter((work) => gap.works.includes(work.id))} level={5} bare />
-    <Small className="flex flex-wrap gap-x-5">
+    <Small className="flex flex-wrap gap-3">
       {gap.themes.map((theme) => (
         <Inside key={theme} href={themeAddress(theme)} alone>
           Todo sobre {THEMES[theme].label.toLowerCase()}

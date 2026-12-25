@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { EditionChoices } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
-import { Body, Day, Heading, Notice, Row, Small, TitleLink } from '@/components/ui';
+import { Body, Day, Entries, Entry, Heading, Notice, Small, TitleLink } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { isEdition, issuePath, issues } from '@/lib/newsletter';
 import { textFor } from '@/lib/requests';
@@ -39,16 +39,16 @@ export default async function Newsletter({ searchParams }: { searchParams: Searc
         {done && <Notice>{done}</Notice>}
         <EditionChoices current={edition} />
         {past.length ? (
-          <ul>
+          <Entries>
             {past.map((issue) => (
-              <Row key={issue.id}>
+              <Entry key={issue.id}>
                 <TitleLink href={issuePath(edition, issue.day)}>{issue.subject}</TitleLink>
                 <Small muted>
                   <Day day={issue.day} long />
                 </Small>
-              </Row>
+              </Entry>
             ))}
-          </ul>
+          </Entries>
         ) : (
           <p>La primera edición sale el viernes.</p>
         )}

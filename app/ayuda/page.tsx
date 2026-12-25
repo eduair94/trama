@@ -30,11 +30,11 @@ export default function Help() {
   return (
     <>
       <Heading title="Si necesitás hablar ahora" tone="yellow">
-        <Phone number={NATIONAL_LINE.number} className="text-phone" />
+        <Phone number={NATIONAL_LINE.number} className="text-phone" strong />
         <p>
           <LineTerms>Atienden profesionales y podés llamar por vos o por otra persona.</LineTerms>
         </p>
-        <p className="mt-3 border-l-8 border-night pl-4">
+        <p className="mt-3 rounded-card border-2 border-night p-4">
           <strong>Si hay peligro en este momento</strong>, llamá al <Phone inline number="911" /> o a la emergencia de tu prestador, o andá
           a la puerta de emergencia más cercana.
         </p>
@@ -63,11 +63,11 @@ export default function Help() {
         <Part id="lineas">
           <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {LINES.slice(1).map((line) => (
-              <Card as="li" key={line.name} className="stack sm:last:odd:col-span-2">
+              <Card key={line.name} className="sm:last:odd:col-span-2">
                 <h3 className="text-h3">{line.name}</h3>
                 <p className="flex flex-wrap gap-x-5">
                   {line.numbers.map((number) => (
-                    <Phone key={number} number={number} className="text-h3 text-link underline" />
+                    <Phone key={number} number={number} className="text-h2" />
                   ))}
                 </p>
                 <Small className="font-bold">{line.hours}</Small>

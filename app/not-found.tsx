@@ -12,7 +12,7 @@ export default function NotFound() {
         <p>Puede que el enlace esté mal escrito, o que hayamos retirado la nota.</p>
       </Heading>
       <Body>
-        <ul>
+        <ul className="flex flex-wrap gap-3">
           {Object.entries(NEXT).map(([href, label]) => (
             <li key={href}>
               <Inside href={href} alone strong>

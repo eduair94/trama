@@ -1,10 +1,12 @@
 @import 'tailwindcss';
 
 /*
- * The whole design system. Tailwind's default theme is switched off (`--*: initial`), so a colour, size or
- * breakpoint that is not named here does not exist and cannot slip into a component.
+ * The whole design system, described in DESIGN.md. Tailwind's default theme is switched off (`--*: initial`), so a
+ * colour, size or breakpoint that is not named here does not exist and cannot slip into a component.
  *
- * Colour carries meaning in content blocks: yellow = help, red = deadline, blue = news, black = data.
+ * Flat ink and cut wood, after the almanacs of the Club de Grabado de Montevideo: one field of colour opens each page,
+ * the marks of the gouge close it, and what can be pressed is a sheet of its own.
+ * Colour means something: yellow = help, red = deadline, black = data, blue = everything else and what can be pressed.
  */
 @theme {
   --*: initial;
@@ -15,46 +17,54 @@
   --breakpoint-lg: 75rem;
   --container-page: 77.5rem;
   --container-text: 42rem;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-full: 999px;
+  --shadow-lift: 0 0.375rem 1.25rem -0.375rem rgb(18 26 54 / 0.28);
 
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-paper: light-dark(#f1f4f4, #15191d);
-  --color-ink: light-dark(#1b1e22, #eef1f0);
-  --color-muted: light-dark(#4b545b, #b4bdc2);
-  --color-line: light-dark(#1b1e22, #5d6872);
-  --color-hair: light-dark(#c3cbcd, #333c43);
-  --color-wash: light-dark(#dde3e4, #262d33);
-  --color-link: light-dark(#23457f, #9dbdf2);
-  --color-alert: light-dark(#a5341d, #f09a83);
-  --color-blue: light-dark(#23457f, #274c8b);
-  --color-red: light-dark(#a5341d, #9b3420);
-  --color-yellow: light-dark(#ecb42f, #e3aa2a);
-  --color-black: light-dark(#1b1e22, #0a0c0e);
-  --color-cream: #f5f8f8;
-  --color-night: #1b1e22;
-  --color-stone: #aab5ba;
+  --color-paper: light-dark(#f1f5fb, #0f1526);
+  --color-surface: light-dark(#ffffff, #19223a);
+  --color-ink: light-dark(#141a2e, #eef2fb);
+  --color-muted: light-dark(#475069, #b5bfd8);
+  --color-line: light-dark(#66718c, #8390b2);
+  --color-hair: light-dark(#cdd7e8, #34405f);
+  --color-wash: light-dark(#e3eaf6, #222d49);
+  --color-tint: light-dark(#dde8fd, #24365f);
+  --color-link: light-dark(#0b45bf, #a3c4ff);
+  --color-alert: light-dark(#a92c17, #ffa693);
+  --color-blue: light-dark(#1443ad, #1f4bb5);
+  --color-red: light-dark(#a92c17, #a5301b);
+  --color-yellow: light-dark(#ffc933, #f5bd2b);
+  --color-black: light-dark(#141a2e, #080c18);
+  --color-cream: #f7faff;
+  --color-night: #141a2e;
+  --color-stone: #aab6cc;
   /* From less to more on a map: one hue, always farther from the paper. Checked against it in light and dark. */
-  --color-scale-1: light-dark(#9eaab0, #56636c);
-  --color-scale-2: light-dark(#5f6c75, #94a1a8);
-  --color-scale-3: light-dark(#1b1e22, #e3ecf1);
+  --color-scale-1: light-dark(#9aa8c2, #55627f);
+  --color-scale-2: light-dark(#586788, #94a3c4);
+  --color-scale-3: light-dark(#141a2e, #e3ecfb);
 
-  --font-sans: var(--font-rambla), 'Trebuchet MS', sans-serif;
-  --font-serif: var(--font-faustina), Georgia, serif;
+  /* Drawn for the Braille Institute so that no letter is taken for another. */
+  --font-sans: var(--font-atkinson), Verdana, sans-serif;
+  /* Rambla, by the Uruguayan Martín Sommaruga: titles, numbers to call and the sections of the site. */
+  --font-display: var(--font-rambla), 'Trebuchet MS', sans-serif;
   --font-weight-normal: 400;
   --font-weight-bold: 700;
 
   --text-small: 0.9375rem;
   --text-small--line-height: 1.4;
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.55;
+  --text-body--line-height: 1.6;
   --text-lead: 1.1875rem;
-  --text-lead--line-height: 1.5;
-  --text-h3: 1.25rem;
+  --text-lead--line-height: 1.55;
+  --text-h3: 1.3125rem;
   --text-h3--line-height: 1.2;
-  --text-h2: 1.75rem;
+  --text-h2: 1.875rem;
   --text-h2--line-height: 1.1;
-  --text-h1: clamp(2rem, 1.35rem + 2.5vw, 3.125rem);
-  --text-h1--line-height: 1.08;
+  --text-h1: clamp(2.125rem, 1.35rem + 3vw, 3.5rem);
+  --text-h1--line-height: 1.05;
   --text-phone: clamp(2.375rem, 1.6rem + 3.2vw, 3.75rem);
   --text-phone--line-height: 1.05;
 
@@ -113,28 +123,20 @@
     }
   }
   body {
-    @apply bg-paper font-serif text-body text-ink;
+    @apply bg-paper font-sans text-body text-ink;
     overflow-wrap: break-word;
   }
   h1,
   h2,
   h3,
-  legend,
-  label,
-  th,
-  button {
-    @apply font-sans;
-  }
-  h1,
-  h2,
-  h3 {
-    @apply font-bold;
+  h4 {
+    @apply font-display font-bold;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
-  /* One focus ring that shows on every surface of the wall: yellow inside, black outside. */
+  /* One focus ring that shows on every surface: yellow inside, black outside. */
   :focus-visible {
     outline: 3px solid var(--color-yellow);
     outline-offset: 2px;
@@ -159,21 +161,248 @@
   }
 }
 
-/* A link inside running text: always underlined, never by colour alone. */
+/* A link inside running text: always underlined, never by colour alone. On a field of colour it takes the colour of the text. */
 @utility link {
   color: var(--color-link);
   text-decoration: underline;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   &:hover {
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 3px;
   }
 }
-/* The same on a coloured surface, where the surface decides the colour. */
-@utility link-plain {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  &:hover {
-    text-decoration-thickness: 2px;
+/* A field of colour: what is written on it, its lines and its links take the colour of its text. */
+@utility field {
+  --color-link: currentColor;
+  --color-muted: currentColor;
+  --color-line: currentColor;
+  --color-hair: color-mix(in srgb, currentColor 35%, transparent);
+  --color-tint: color-mix(in srgb, currentColor 14%, transparent);
+}
+/* The marks of the gouge on a block of wood, in the colour of the text: one seamless tile, made once (app/cuts.svg). */
+@utility cuts {
+  background: currentColor;
+  mask: url('./cuts.svg') 0 0 / 22.5rem 15rem;
+  pointer-events: none;
+  @media (forced-colors: active) {
+    display: none;
+  }
+}
+
+@layer components {
+  /* What can be pressed ends in an arrow: to a page, down this page, out of the site, or to a file. */
+  :is(.action, .entry, .way, .outside) {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5'/%3E%3C/svg%3E");
+  }
+  :is(.action, .way)[href^='#'] {
+    --turn: 90deg;
+  }
+  .outside {
+    --turn: -45deg;
+    &::after {
+      display: inline-block;
+      margin-left: 0.3em;
+      vertical-align: -0.15em;
+    }
+  }
+  :is(.action, .way, .outside)::after,
+  .entry::before {
+    content: '';
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+    rotate: var(--turn, 0deg);
+    transition: translate 0.18s ease-out;
+    @media (forced-colors: active) {
+      background: LinkText;
+      forced-color-adjust: none;
+    }
+  }
+  /* A link on a line of its own is a button. */
+  .action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-control);
+    background: var(--color-tint);
+    color: var(--color-link);
+    font-weight: 700;
+    line-height: 1.3;
+    transition: background-color 0.18s ease-out;
+    &:hover {
+      background: color-mix(in srgb, currentColor 22%, var(--color-tint));
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    &:hover::after {
+      translate: 0.1875rem 0;
+    }
+  }
+  .action-strong {
+    background: var(--color-blue);
+    color: var(--color-cream);
+    &:hover {
+      background: color-mix(in srgb, var(--color-blue) 86%, black);
+    }
+  }
+  /* On a field of colour, the one thing to do there. */
+  .action-cream {
+    background: var(--color-cream);
+    color: var(--color-night);
+    &:hover {
+      background: var(--color-yellow);
+    }
+  }
+  /* One way of a list: a full row, for menus of links. */
+  .way {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius-control);
+    color: var(--color-link);
+    font-weight: 700;
+    line-height: 1.3;
+    &:hover {
+      background: var(--color-tint);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  /* An entry with a page of its own: a sheet that is pressed anywhere. Its title is the link and covers it. */
+  .entry {
+    position: relative;
+    padding: 1.125rem 3.25rem 1.125rem 1.25rem;
+    border: 1px solid var(--color-hair);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    transition:
+      border-color 0.18s ease-out,
+      box-shadow 0.18s ease-out;
+    &::before {
+      position: absolute;
+      top: 1.375rem;
+      right: 1.25rem;
+      color: var(--color-link);
+    }
+    & .cover {
+      color: var(--color-link);
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-card);
+      }
+    }
+    &:hover {
+      border-color: var(--color-link);
+      box-shadow: var(--shadow-lift);
+      & .cover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+    &:hover::before {
+      translate: 0.25rem 0;
+    }
+  }
+  /* A line that opens. */
+  .fold {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    & ~ .fold {
+      margin-top: 0.5rem;
+    }
+    & > :not(summary) {
+      margin-inline: 1rem;
+    }
+    & > :last-child:not(summary) {
+      margin-bottom: 1rem;
+    }
+    & > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-control);
+      font-weight: 700;
+      line-height: 1.3;
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &:hover {
+        background: var(--color-tint);
+      }
+      &::after {
+        content: '';
+        flex: none;
+        width: 0.625rem;
+        height: 0.625rem;
+        margin-top: -0.25rem;
+        border: solid currentColor;
+        border-width: 0 2.5px 2.5px 0;
+        rotate: 45deg;
+      }
+    }
+    &[open] > summary::after {
+      margin-top: 0.375rem;
+      rotate: 225deg;
+    }
+  }
+  /*
+   * The page that was asked for is on its way: a line at the top at once and, if it takes longer, a sheet that is being
+   * printed. The delays keep a fast page from flashing.
+   */
+  .arriving-line {
+    transform-origin: left;
+    animation: arrive 8s 0.1s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+  }
+  .arriving-sheet {
+    animation: appear 0.2s 0.6s ease-out both;
+  }
+  .arriving-cuts {
+    animation: print 1.8s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arriving-line {
+      animation: appear 0.01s 0.1s both;
+    }
+    .arriving-cuts {
+      animation: none;
+    }
+    :is(.action, .way, .outside, .entry)::after,
+    .entry::before {
+      transition: none;
+    }
+  }
+}
+@keyframes arrive {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes print {
+  to {
+    mask-position: -22.5rem 0;
   }
 }
 /*
@@ -262,13 +491,4 @@
   & li + li {
     margin-top: 0.5rem;
   }
-  & a {
-    color: var(--color-link);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-}
-/* Aligns the first column of a full-bleed wall with the page margin. */
-@utility bleed-left {
-  padding-left: max(1.25rem, calc((100vw - var(--container-page)) / 2 + 1.25rem));
 }

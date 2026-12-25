@@ -4,6 +4,8 @@ import { MISSING_HEADER } from './lib/missing-header';
 const config: NextConfig = {
   poweredByHeader: false,
   output: 'standalone',
+  // Back to a page seen a moment ago is at once, without asking the server again.
+  experimental: { staleTimes: { dynamic: 30 } },
   // The commit this build came from: /api/health answers with it, so a deploy can tell it is live.
   env: { TRAMA_COMMIT: process.env.GIT_COMMIT ?? '' },
   agentRules: false,

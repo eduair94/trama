@@ -55,7 +55,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
             : 'Dónde atenderse, rehabilitarse, encontrar un grupo o informarse.'}
         </p>
         <p>Cada ficha dice cómo se entra, cuánto cuesta, dónde queda y qué falta preguntar. Todo sale de páginas enlazadas.</p>
-        <Small className="flex flex-wrap gap-x-6">
+        <Small className="flex flex-wrap gap-3">
           <Inside href="#elegir" alone>
             Qué preguntar antes de elegir
           </Inside>

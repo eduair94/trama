@@ -66,8 +66,21 @@ function startClarity(id: string) {
 }
 
 /**
- * Runs only for a reader who said yes, and only on the pages lib/measurement.ts names. Every other page is loaded
- * anew, so it never shares a document with the tools; stopping them before the address changes is the second lock.
+ * From here on this document can send nothing out of the site: the browser itself refuses, and nobody can undo it, not
+ * even this code. It goes in before the reader gets to a page that is not measured, so that page opens without loading
+ * the site again and the tools, if they are still in memory, have nobody to tell. They measure again in the next document.
+ */
+const LOCK = 'medicion-cerrada';
+const locked = () => Boolean(document.getElementById(LOCK));
+function lock() {
+  if (locked()) return;
+  const content = "connect-src 'self'; img-src 'self' data:; script-src-elem 'self'; frame-src 'none'; form-action 'self'";
+  document.head.append(Object.assign(document.createElement('meta'), { id: LOCK, httpEquiv: 'Content-Security-Policy', content }));
+}
+
+/**
+ * Runs only for a reader who said yes, and only on the pages lib/measurement.ts names. On the way to any other page the
+ * tools are stopped and the document is locked, both before the address changes.
  */
 export function Measurement({ gaId, clarityId }: Tools) {
   const path = usePathname();
@@ -86,8 +99,12 @@ export function Measurement({ gaId, clarityId }: Tools) {
     const stopUnlessAgreed = () => {
       if (!stillAgrees()) stop();
     };
+    const close = () => {
+      stop();
+      if (loaded()) lock();
+    };
     const stopBefore = (address?: string | URL | null) => {
-      if (address && !mayMeasure(String(address), origin)) stop();
+      if (address && !mayMeasure(String(address), origin)) close();
     };
     const { pushState, replaceState } = window.history;
     window.history.pushState = function (...args) {
@@ -98,11 +115,8 @@ export function Measurement({ gaId, clarityId }: Tools) {
       stopBefore(args[2]);
       return replaceState.apply(this, args);
     };
-    const onBack = (event: Event) => {
-      if (!loaded() || mayMeasure(window.location.href, origin)) return;
-      stop();
-      event.stopImmediatePropagation();
-      window.location.reload();
+    const onBack = () => {
+      if (!mayMeasure(window.location.href, origin)) close();
     };
     /** A left or a right click on a link: Clarity would note where it goes. */
     const onClick = (event: MouseEvent) => {
@@ -116,10 +130,10 @@ export function Measurement({ gaId, clarityId }: Tools) {
         window.gtag?.('event', 'source_open', { link_domain: link.hostname });
         window.clarity?.('event', 'source_open');
       } else if (!mayMeasure(link.href, origin)) {
-        // Neither the tools nor the router hear of it: the browser follows the link by itself.
-        event.stopPropagation();
         const staysHere = !web || event.type !== 'click' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
-        if (!staysHere && !link.download && !link.target) stop();
+        // The reader goes: nothing of theirs hears where. The reader stays: they go on, without hearing of this link.
+        if (!staysHere && !link.download && !link.target) close();
+        else event.stopPropagation();
       }
     };
     const onShow = (event: PageTransitionEvent) => {
@@ -131,9 +145,8 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (form.method !== 'get' || !loaded()) return;
       const asked = [...new FormData(form)].flatMap(([name, value]) => (typeof value === 'string' ? [[name, value]] : []));
       if (mayMeasure(`${form.action}?${new URLSearchParams(asked)}`, origin)) return;
-      // A search, like a link to a page that is not measured: the browser sends it by itself and loads a new document.
-      event.stopPropagation();
-      stop();
+      // A search, like a link to a page that is not measured.
+      close();
     };
     const store = (window as { cookieStore?: EventTarget }).cookieStore;
     store?.addEventListener('change', stopUnlessAgreed);
@@ -159,7 +172,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
 
   useEffect(() => {
     const { href, origin } = window.location;
-    if (!stillAgrees() || !mayMeasure(href, origin) || cameFromPrivate(document.referrer, origin)) return;
+    if (locked() || !stillAgrees() || !mayMeasure(href, origin) || cameFromPrivate(document.referrer, origin)) return;
     // The address stands in for the title: the document's own may still be that of the page before, which can be a search.
     const page = { page_location: withoutClickIds(href), page_title: path };
     if (gaId) {

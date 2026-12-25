@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Faustina, Rambla } from 'next/font/google';
+import { Atkinson_Hyperlegible_Next, Rambla } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import { Footer, Header } from '@/components/chrome';
 import { Family } from '@/components/family';
+import { Navigating } from '@/components/navigating';
 import { NotOnHelp } from '@/components/not-on-help';
 import { Measurement } from '@/components/measurement';
 import { MeasurementQuestion } from '@/components/measurement-question';
@@ -12,7 +13,7 @@ import { SITE } from '@/lib/site';
 import './globals.css';
 
 const rambla = Rambla({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-rambla' });
-const faustina = Faustina({ subsets: ['latin'], variable: '--font-faustina' });
+const atkinson = Atkinson_Hyperlegible_Next({ subsets: ['latin'], variable: '--font-atkinson' });
 
 /** Every page is made when it is asked for: the content changes all day, and the script policy needs a nonce per request. */
 export const dynamic = 'force-dynamic';
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f1f4f4' },
-    { media: '(prefers-color-scheme: dark)', color: '#15191d' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#19223a' },
   ],
 };
 
@@ -45,13 +46,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const ask = companies(tools) && !answer && !refusesSharing(asked);
   return (
     // The mark is for Next: a new page starts at its top at once, and only an #anchor inside a page moves smoothly.
-    <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${faustina.variable}`}>
+    <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${atkinson.variable}`}>
       {/* The mark is for Clarity: it records shapes and movement, never the words. */}
       <body data-clarity-mask="true" className="flex min-h-dvh flex-col">
         <AsWritten mark="email_off" />
         <a
           href="#contenido"
-          className="absolute left-2 z-30 -translate-y-full bg-yellow px-4 py-3 font-sans font-bold text-night focus:top-2 focus:translate-y-0"
+          className="absolute left-2 z-30 -translate-y-full rounded-control bg-yellow px-4 py-3 font-bold text-night focus:top-2 focus:translate-y-0"
         >
           Saltar al contenido
         </a>
@@ -60,10 +61,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <NotOnHelp>
-          <Family />
-        </NotOnHelp>
-        <Footer />
+        <Footer>
+          <NotOnHelp>
+            <Family />
+          </NotOnHelp>
+        </Footer>
+        <Navigating />
         <AsWritten mark="/email_off" />
         {hasAgreed(answer, asked) && <Measurement {...tools} />}
       </body>

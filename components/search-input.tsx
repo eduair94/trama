@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ComponentProps } from 'react';
 
-export const input = 'block min-h-12 w-full border-2 border-line bg-paper px-3 py-2 text-body text-ink';
+export const input = 'block min-h-12 w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-body text-ink';
 
 /** The page no longer loads again after a search, so the box has to follow the address when a link changes it. */
 export function SearchInput({ words, ...rest }: ComponentProps<'input'> & { words: string }) {

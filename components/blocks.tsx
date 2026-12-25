@@ -16,12 +16,10 @@ export const LineTerms = ({ children }: { children?: ReactNode }) => (
 
 export const HelpBox = ({ className }: { className?: string }) => (
   <Box tone="yellow" title="Si este tema te toca de cerca" className={className}>
-    <Phone number={NATIONAL_LINE.number} className="text-h2" />
+    <Phone strong number={NATIONAL_LINE.number} className="text-h2" />
     <Small>
       <LineTerms>
-        <Inside plain href="/ayuda">
-          Más formas de pedir ayuda
-        </Inside>
+        <Inside href="/ayuda">Más formas de pedir ayuda</Inside>
       </LineTerms>
     </Small>
   </Box>
@@ -76,7 +74,7 @@ export const StepText = ({ step }: { step: Step }) => (
     </Small>
     {step.more && (
       <p>
-        <Inside href={step.more.href} alone strong>
+        <Inside href={step.more.href} alone>
           {step.more.label}
         </Inside>
       </p>
@@ -89,7 +87,10 @@ export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] 
   <ol className="space-y-5">
     {items.map(({ key, body }, index) => (
       <li key={key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3.5">
-        <span aria-hidden="true" className="flex size-10 items-center justify-center border-3 border-line font-sans text-h3 font-bold">
+        <span
+          aria-hidden="true"
+          className="flex size-10 items-center justify-center rounded-full bg-blue font-display text-h3 font-bold text-cream"
+        >
           {index + 1}
         </span>
         <div className="stack self-center">{body}</div>
@@ -174,10 +175,10 @@ export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
 export const PageIndex = ({ sections }: { sections: Record<string, string> }) => (
   <nav aria-label="En esta página">
     <Box title="En esta página">
-      <ul>
+      <ul className="-mx-3">
         {Object.entries(sections).map(([id, label]) => (
           <li key={id}>
-            <Inside href={`#${id}`} alone>
+            <Inside href={`#${id}`} way>
               {label}
             </Inside>
           </li>

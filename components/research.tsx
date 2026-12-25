@@ -4,7 +4,7 @@ import { FORMATS, METHODS, THEMES, type ThemeKey } from '@/content/research-voca
 import { RECENT_FROM, RESEARCH, themeAddress, WORKS, type Work } from '@/lib/research';
 import { thousands } from '@/lib/text';
 import { Report } from './blocks';
-import { Box, Bullets, cx, Day, Inside, Outside, Row, Small } from './ui';
+import { Box, Bullets, Cover, cx, Day, Entries, Entry, Inside, Outside, Row, Small } from './ui';
 
 /** Works with a link to where each one can be read. `bare` leaves out the themes, for a page that is already about one. */
 export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 | 3 | 5; bare?: boolean }) => {
@@ -15,7 +15,7 @@ export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 
         <Row key={work.id}>
           <article className="stack">
             <Title className="text-h3">
-              <Outside href={work.url} lang={work.lang} className="hover:underline">
+              <Outside href={work.url} lang={work.lang} className="outside link">
                 {work.title}
               </Outside>
             </Title>
@@ -53,22 +53,22 @@ export const GapLinks = ({ gaps }: { gaps: Gap[] }) => (
 export const ThemeCounts = ({ rows }: { rows: { theme: ThemeKey; all: number; recent: number }[] }) => {
   const max = Math.max(...rows.map((row) => row.all));
   return (
-    <ul className="grid gap-x-9 md:grid-cols-2">
+    <Entries two>
       {rows.map(({ theme, all, recent }) => (
-        <Row key={theme} compact>
-          <Inside href={themeAddress(theme)} alone strong>
+        <Entry key={theme}>
+          <Cover href={themeAddress(theme)} prefetch={false}>
             {THEMES[theme].label}
-          </Inside>
-          <span aria-hidden="true" className="mt-0 flex h-3 bg-wash forced-color-adjust-none">
+          </Cover>
+          <span aria-hidden="true" className="flex h-3 bg-wash forced-color-adjust-none">
             <span className="bg-ink" style={{ width: `${(recent / max) * 100}%` }} />
             <span className="bg-stone" style={{ width: `${((all - recent) / max) * 100}%` }} />
           </span>
           <Small muted>
             {all} {all === 1 ? 'trabajo' : 'trabajos'}, {recent} desde {RECENT_FROM}
           </Small>
-        </Row>
+        </Entry>
       ))}
-    </ul>
+    </Entries>
   );
 };
 

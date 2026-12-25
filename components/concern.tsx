@@ -8,21 +8,38 @@ import { trailData } from '@/lib/structured';
 import { clip } from '@/lib/text';
 import { Emergency, HelpBox, PageIndex, Part, Report } from './blocks';
 import { ServiceList } from './service';
-import { Box, Bullets, Columns, Day, Dialable, Heading, Inside, JsonLd, Outside, Row, Section, Small, Sources, TitleLink } from './ui';
+import {
+  Box,
+  Bullets,
+  Columns,
+  Day,
+  Dialable,
+  Entries,
+  Entry,
+  Heading,
+  Inside,
+  JsonLd,
+  Outside,
+  Row,
+  Section,
+  Small,
+  Sources,
+  TitleLink,
+} from './ui';
 
 /* The two sections of what a person may be going through, `/adicciones` and `/trastornos`, are the same pages. */
 
 const ConcernList = ({ concerns, level }: { concerns: Concern[]; level: 2 | 3 }) => (
-  <ul>
+  <Entries two>
     {concerns.map((concern) => (
-      <Row key={concern.slug} compact>
+      <Entry key={concern.slug}>
         <TitleLink href={pathOf(concern)} level={level} prefetch={false}>
           {concern.name}
         </TitleLink>
         <p>{concern.summary}</p>
-      </Row>
+      </Entry>
     ))}
-  </ul>
+  </Entries>
 );
 
 /** Every entry of a section, by shelf. */
@@ -47,21 +64,25 @@ export const NotDiagnosis = ({ about, children }: { about: string; children?: Re
 );
 
 /** The other doors, from any of these pages. */
+const DOORS = [
+  ['/ayuda#atenderte', 'Cómo pedir atención', 'En tu prestador, y en cuánto tiempo te tienen que ver.'],
+  ['/beneficios', 'Beneficios', 'Boletos, subsidios, pensiones, trabajo y estudio.'],
+  ['/beneficios/con-tu-psiquiatra', 'Trámites con tu psiquiatra', 'Cómo empezarlos en la consulta.'],
+  ['/guia', 'Derechos', 'Consentimiento, internación e historia clínica.'],
+] as const;
 export const MoreHelp = () => (
-  <Box title="También puede servirte">
-    <p>
-      <Inside href="/ayuda#atenderte">Cómo pedir atención en tu prestador</Inside> y en cuánto tiempo te tienen que ver.
-    </p>
-    <p>
-      <Inside href="/beneficios">Beneficios</Inside>: boletos, subsidios, pensiones, trabajo y estudio.
-    </p>
-    <p>
-      <Inside href="/beneficios/con-tu-psiquiatra">Cómo empezar un trámite con tu psiquiatra</Inside>.
-    </p>
-    <p>
-      <Inside href="/guia">Derechos</Inside>: consentimiento, internación e historia clínica.
-    </p>
-  </Box>
+  <Section title="También puede servirte">
+    <Entries>
+      {DOORS.map(([href, name, detail]) => (
+        <Entry key={href}>
+          <TitleLink href={href} level={3}>
+            {name}
+          </TitleLink>
+          <p>{detail}</p>
+        </Entry>
+      ))}
+    </Entries>
+  </Section>
 );
 
 export function concernMetadata(section: SectionKey, slug: string): Metadata {
@@ -153,7 +174,9 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
               {concern.resources.map((resource) => (
                 <Row key={resource.url} compact>
                   <h3 className="text-h3">
-                    <Outside href={resource.url}>{resource.title}</Outside>
+                    <Outside href={resource.url} className="outside link">
+                      {resource.title}
+                    </Outside>
                   </h3>
                   <p>{resource.detail}</p>
                   <Small muted>{resource.from}</Small>

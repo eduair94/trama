@@ -7,7 +7,7 @@ import { plural } from '@/lib/text';
 import { cx } from './cx';
 import { Field } from './forms';
 import { input } from './search-input';
-import { Button, Card, Inside, Notice, Small, TitleLink } from './ui';
+import { Button, Entry, Inside, Notice, Small, TitleLink } from './ui';
 
 /*
  * The search and the cards of the directory. It works without JavaScript: a GET form and a link to more cards. With it,
@@ -42,7 +42,7 @@ async function ask({ filters, page }: Wanted, from: number, signal: AbortSignal)
 }
 
 const Person = ({ person, id }: { person: PersonCard; id: string }) => (
-  <Card as="li" id={id} quiet={!person.works.length} className="stack">
+  <Entry id={id}>
     <TitleLink href={`/psiquiatras/${person.slug}`} level={3} prefetch={false}>
       {person.name}
     </TitleLink>
@@ -54,7 +54,7 @@ const Person = ({ person, id }: { person: PersonCard; id: string }) => (
     )}
     <Small muted>{person.detail}</Small>
     {person.days && <Small>{person.days}</Small>}
-  </Card>
+  </Entry>
 );
 
 const Options = ({ options }: { options: Choice[] }) =>
@@ -145,6 +145,7 @@ export function Directory({ initial }: { initial: Listing }) {
         <form
           action="/psiquiatras"
           role="search"
+          data-in-place
           aria-labelledby="buscar"
           className="space-y-4 md:sticky md:top-[calc(var(--spacing-header)+1.5rem)]"
           onSubmit={(event: FormEvent) => {
@@ -244,7 +245,7 @@ export function Directory({ initial }: { initial: Listing }) {
             ? plural(total, 'psiquiatra', 'psiquiatras') + (listing.filters.depto ? ` en ${listing.filters.depto}` : '')
             : 'Nadie con esos filtros'}
         </h2>
-        <p role="status" className="mt-3 mb-4 font-sans text-small text-muted">
+        <p role="status" className="mt-3 mb-4 text-small text-muted">
           {state === 'asking' ? 'Buscando.' : total > 0 ? `Mostramos ${people.length} de ${total}.` : 'Probá con menos filtros.'}
         </p>
         {state === 'failed' && (
@@ -260,7 +261,7 @@ export function Directory({ initial }: { initial: Listing }) {
         <ul
           // A search still waiting for the next letter would take the reader back from the person they just chose.
           onClickCapture={() => clearTimeout(typing.current)}
-          className={cx('grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3', state === 'asking' && 'opacity-60 delay-150')}
+          className={cx('grid gap-3 transition-opacity sm:grid-cols-2 lg:grid-cols-3', state === 'asking' && 'opacity-60 delay-150')}
         >
           {people.map((person, index) => (
             <Person key={person.slug} person={person} id={idOf(index)} />
@@ -270,7 +271,7 @@ export function Directory({ initial }: { initial: Listing }) {
           <p className="mt-6">
             <a
               href={`${more}#${idOf(people.length)}`}
-              className="inline-flex min-h-12 items-center border-2 border-line px-5 py-2 font-sans font-bold hover:bg-wash"
+              className="action"
               onClick={(event: MouseEvent) => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();

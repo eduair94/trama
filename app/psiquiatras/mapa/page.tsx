@@ -88,7 +88,7 @@ export default async function PsychiatristsMap({ searchParams }: { searchParams:
                   ? [
                       {
                         show: (
-                          <Inside href={addressOf({ depto: name })} alone>
+                          <Inside href={addressOf({ depto: name })} className="inline-flex min-h-11 items-center">
                             {name}
                           </Inside>
                         ),

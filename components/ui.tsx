@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { longDate, shortDate } from '@/lib/dates';
+import type { Tone } from '@/lib/pages';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
 import { cx } from './cx';
 import { FoldOnChoice } from './fold-on-choice';
@@ -17,19 +18,32 @@ const BODY = 'py-8 md:py-11';
 export const Body = ({ className, ...rest }: ComponentProps<'div'>) => <Page {...rest} className={cx(BODY, className)} />;
 
 const TONES = {
-  paper: '',
   blue: 'bg-blue text-cream',
+  red: 'bg-red text-cream',
   yellow: 'bg-yellow text-night',
   black: 'bg-black text-cream',
 } as const;
 
-/** The band every inner page opens with. */
-export const Heading = ({ title, tone = 'paper', children }: { title: string; tone?: keyof typeof TONES; children?: ReactNode }) => (
-  <header className={cx('border-b-3 border-line py-8 md:py-10', TONES[tone])}>
-    <Page>
-      <h1 className="max-w-[24ch] text-h1">{title}</h1>
-      {children && <div className="stack mt-3.5 max-w-text text-lead">{children}</div>}
-    </Page>
+/** A field of colour from side to side, with the marks of the gouge where there is no text. Its links take its colour. */
+export const Band = ({ tone, className, children, ...rest }: ComponentProps<'div'> & { tone: Tone }) => (
+  <div {...rest} className={cx('relative isolate overflow-hidden field', TONES[tone], className)}>
+    <span
+      aria-hidden="true"
+      className="cuts absolute inset-y-0 right-0 -z-10 w-[38%] opacity-25 max-md:inset-y-auto max-md:bottom-0 max-md:h-3 max-md:w-full max-md:opacity-50"
+    />
+    {children}
+  </div>
+);
+
+/** The field every inner page opens with. */
+export const Heading = ({ title, tone = 'blue', children }: { title: string; tone?: Tone; children?: ReactNode }) => (
+  <header>
+    <Band tone={tone} className="py-9 max-md:pb-11 md:py-14">
+      <Page>
+        <h1 className="max-w-[24ch] text-h1">{title}</h1>
+        {children && <div className="stack mt-4 max-w-text text-lead">{children}</div>}
+      </Page>
+    </Band>
   </header>
 );
 
@@ -80,7 +94,7 @@ export const Section = ({
 
 /** Small print: dates, sources, conditions. */
 export const Small = ({ muted, className, ...rest }: ComponentProps<'p'> & { muted?: boolean }) => (
-  <p {...rest} className={cx('font-sans text-small', muted && 'text-muted', className)} />
+  <p {...rest} className={cx('text-small', muted && 'text-muted', className)} />
 );
 
 /** What a reader should know about the whole page, at its end. */
@@ -90,32 +104,33 @@ export const Footnote = ({ children }: { children: ReactNode }) => (
   </Small>
 );
 
-/** One entry of a list divided by thin lines. `compact` is for side columns and long directories. */
+/** One entry of a list divided by thin lines, without a page of its own. `compact` is for side columns and long lists. */
 export const Row = ({ compact, className, ...rest }: ComponentProps<'li'> & { compact?: boolean }) => (
   <li {...rest} className={cx('stack border-t border-hair', compact ? 'py-3' : 'py-4', className)} />
 );
 
+/** A list whose entries have their own page. `two`: side by side where there is room. */
+export const Entries = ({ two, className, ...rest }: ComponentProps<'ul'> & { two?: boolean }) => (
+  <ul {...rest} className={cx('grid grid-cols-1 gap-3', two && 'sm:grid-cols-2', className)} />
+);
+/** One of them: a sheet that is pressed anywhere. It holds one link, `Cover` or `TitleLink`. */
+export const Entry = ({ className, ...rest }: ComponentProps<'li'>) => <li {...rest} className={cx('entry stack', className)} />;
+
 /**
- * The title of something that has its own page. The padding makes the target full size and moves nothing.
- * `prefetch={false}` is for long lists: asking for every page in view holds up what the reader asks for.
+ * The link of an `Entry`, which covers all of it. `prefetch={false}` is for long lists: asking for every page in view
+ * holds up what the reader asks for.
  */
-export const TitleLink = ({
-  href,
-  level = 2,
-  prefetch,
-  children,
-}: {
-  href: string;
-  level?: 2 | 3;
-  prefetch?: false;
-  children: ReactNode;
-}) => {
+export const Cover = ({ href, prefetch, children }: { href: string; prefetch?: false; children: ReactNode }) => (
+  <Link href={href} prefetch={prefetch} className="cover py-2.5 font-display text-h3 font-bold">
+    {children}
+  </Link>
+);
+/** The same as a title. */
+export const TitleLink = ({ level = 2, ...rest }: ComponentProps<typeof Cover> & { level?: 2 | 3 }) => {
   const Title = `h${level}` as const;
   return (
     <Title className="text-h3">
-      <Link href={href} prefetch={prefetch} className="py-2.5 hover:underline">
-        {children}
-      </Link>
+      <Cover {...rest} />
     </Title>
   );
 };
@@ -141,29 +156,15 @@ export const Details = ({
   className?: string;
   children: ReactNode;
 }) => (
-  <details id={id} open={open} className={cx('border-t border-hair py-2', className)}>
-    <summary className="min-h-11 py-2 font-sans font-bold">{summary}</summary>
+  <details id={id} open={open} className={cx('fold', className)}>
+    <summary>{summary}</summary>
     {children}
   </details>
 );
 
-/** A framed entry of a grid. `quiet`: there is little to say about it. */
-export const Card = ({
-  as: Tag = 'article',
-  id,
-  quiet,
-  className,
-  children,
-}: {
-  as?: 'article' | 'li';
-  id?: string;
-  quiet?: boolean;
-  className?: string;
-  children: ReactNode;
-}) => (
-  <Tag id={id} className={cx('flex flex-col border-3 p-5', quiet ? 'border-hair' : 'border-line', className)}>
-    {children}
-  </Tag>
+/** A sheet of a grid with things of its own to press. One that is only a door to its page is an `Entry`. */
+export const Card = ({ className, ...rest }: ComponentProps<'li'>) => (
+  <li {...rest} className={cx('stack flex flex-col rounded-card border border-hair bg-surface p-5', className)} />
 );
 
 export const Box = ({
@@ -182,21 +183,31 @@ export const Box = ({
   const Title = `h${level}` as const;
   return (
     <section
-      className={cx('stack border-3 border-line p-5', tone === 'wash' && 'bg-wash', tone === 'yellow' && 'bg-yellow text-night', className)}
+      className={cx(
+        'stack rounded-card p-5',
+        !tone && 'border border-hair bg-surface',
+        tone === 'wash' && 'bg-wash',
+        tone === 'yellow' && 'bg-yellow text-night field',
+        className,
+      )}
     >
-      {title && <Title className="font-sans text-h3 font-bold">{title}</Title>}
+      {title && <Title className="font-display text-h3 font-bold">{title}</Title>}
       {children}
     </section>
   );
 };
 
-const button = 'inline-flex min-h-11 items-center justify-center border-2 border-line px-4 py-2 font-sans hover:bg-wash';
+const button =
+  'inline-flex min-h-11 items-center justify-center rounded-control border-2 px-4 py-2 leading-tight font-bold transition-colors hover:underline hover:underline-offset-3';
+const BUTTONS = {
+  plain: 'border-line bg-surface text-ink hover:border-link',
+  strong: 'border-transparent bg-blue text-cream',
+  /** On a field of colour. */
+  cream: 'border-transparent bg-cream text-night',
+} as const;
 
-export const Button = ({ className, strong, ...rest }: ComponentProps<'button'> & { strong?: boolean }) => (
-  <button
-    {...rest}
-    className={cx(button, 'cursor-pointer', strong && 'bg-blue font-bold text-cream hover:bg-blue hover:underline', className)}
-  />
+export const Button = ({ className, strong, onField, ...rest }: ComponentProps<'button'> & { strong?: boolean; onField?: boolean }) => (
+  <button {...rest} className={cx(button, 'cursor-pointer', BUTTONS[onField ? 'cream' : strong ? 'strong' : 'plain'], className)} />
 );
 
 type Option = { href: string; label: string; current: boolean };
@@ -210,7 +221,7 @@ export const Choices = ({ label, options }: { label: string; options: Option[] }
             href={option.href}
             scroll={false}
             aria-current={option.current ? 'true' : undefined}
-            className={cx(button, 'relative', option.current && 'bg-blue font-bold text-cream hover:bg-blue')}
+            className={cx(button, 'relative overflow-hidden', BUTTONS[option.current ? 'strong' : 'plain'])}
           >
             {option.label}
             <Waiting />
@@ -246,7 +257,7 @@ export const Filter = ({
     <>
       <Details summary={`${title}: ${chosen ?? none}`} className={cx(!long && 'md:hidden')}>
         <FoldOnChoice chosen={chosen ?? ''} />
-        <div className="pt-1 pb-3">{choices}</div>
+        <div className="pt-1">{choices}</div>
       </Details>
       {!long && (
         <div className="stack max-md:hidden">
@@ -259,39 +270,30 @@ export const Filter = ({
 };
 
 /**
- * A link to another page of the site. `alone`: it stands on a line of its own, so it gets a full-size target.
- * `plain`: on a coloured surface, which decides the colour.
+ * A link to another page of the site. `alone`: it stands on a line of its own, so it is a button; `strong`: the one that
+ * matters most around it. `way`: a full row, in a menu of links.
  */
 export const Inside = ({
   href,
   alone,
   strong,
-  plain,
+  way,
   className,
   ...rest
-}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; plain?: boolean }) => {
+}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; way?: boolean }) => {
   // The router only knows pages: a file or a place in this page is an ordinary link.
   const Tag = /^#|\.(xml|csv)$/.test(href) ? 'a' : Link;
   return (
-    <Tag
-      {...rest}
-      href={href}
-      className={cx(
-        alone && 'inline-flex min-h-11 items-center',
-        strong && 'font-sans font-bold',
-        plain ? 'link-plain' : 'link',
-        className,
-      )}
-    />
+    <Tag {...rest} href={href} className={cx(way ? 'way' : alone ? 'action' : 'link', alone && strong && 'action-strong', className)} />
   );
 };
 
 /** Older and newer pages of a list; nothing when it fits in one. */
 export const Pager = ({ page, pages, href }: { page: number; pages: number; href: (page: number) => string }) =>
   pages > 1 ? (
-    <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4 border-t border-hair pt-5 font-sans">
+    <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4">
       {page > 1 && (
-        <Inside rel="prev" href={href(page - 1)} alone strong className="relative">
+        <Inside rel="prev" href={href(page - 1)} alone className="relative overflow-hidden">
           Más nuevas
           <Waiting />
         </Inside>
@@ -300,7 +302,7 @@ export const Pager = ({ page, pages, href }: { page: number; pages: number; href
         Página {page} de {pages}
       </span>
       {page < pages && (
-        <Inside rel="next" href={href(page + 1)} alone strong className="relative">
+        <Inside rel="next" href={href(page + 1)} alone className="relative overflow-hidden">
           Más antiguas
           <Waiting />
         </Inside>
@@ -330,7 +332,7 @@ const MARKS: Record<Status, ReactNode> = {
 export const StatusMark = ({ status }: { status: Status }) => (
   <span
     className={cx(
-      'inline-flex flex-wrap items-center gap-x-2 font-sans text-small font-bold',
+      'inline-flex flex-wrap items-center gap-x-2 text-small font-bold',
       (status === 'late' || status === 'soon') && 'text-alert',
     )}
   >
@@ -368,7 +370,7 @@ export const Outside = ({
   children: ReactNode;
   className?: string;
 }) => (
-  <a href={href} lang={lang} rel="noopener external" className={cx(alone && 'inline-flex min-h-11 items-center', className)}>
+  <a href={href} lang={lang} rel="noopener external" className={cx(alone && 'outside inline-block py-2.5', className)}>
     {children}
   </a>
 );
@@ -385,16 +387,35 @@ export const Sources = ({ sources, className }: { sources: Source[]; className?:
   </Small>
 );
 
-/** `inline` is for a number inside a sentence: the line keeps its height and the padding still gives a full-size target. */
-export const Phone = ({ number, inline, className }: { number: string; inline?: boolean; className?: string }) => (
+/**
+ * `inline` is for a number inside a sentence: the line keeps its height and the padding still gives a full-size target.
+ * `strong`: the button of whoever needs to call now.
+ */
+export const Phone = ({
+  number,
+  inline,
+  strong,
+  className,
+}: {
+  number: string;
+  inline?: boolean;
+  strong?: boolean;
+  className?: string;
+}) => (
   <a
     href={`tel:${number.replace(/\s/g, '')}`}
     className={cx(
-      'font-sans font-bold',
-      inline ? 'py-3 whitespace-nowrap underline' : 'inline-flex min-h-11 items-center hover:underline',
+      'font-bold',
+      inline ? 'py-3 whitespace-nowrap underline' : 'inline-flex min-h-11 items-center font-display',
+      !inline && (strong ? 'gap-3 rounded-card bg-night px-5 py-2.5 text-cream hover:underline' : 'link'),
       className,
     )}
   >
+    {strong && (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-[0.8em] shrink-0">
+        <path d="M6.6 2.5 9.9 3l1.5 4.6-2.3 2a13 13 0 0 0 5.3 5.3l2-2.3 4.6 1.5.5 3.3c.1 1.9-1.4 3.6-3.3 3.6A15.7 15.7 0 0 1 3 5.8c0-1.9 1.7-3.4 3.6-3.3Z" />
+      </svg>
+    )}
     {number}
   </a>
 );
@@ -412,7 +433,11 @@ export const Mail = ({ address }: { address: string }) => (
 );
 
 export const Notice = ({ children, tone = 'status', id }: { children: ReactNode; tone?: 'status' | 'alert'; id?: string }) => (
-  <p id={id} role={tone} className={cx('border-l-8 p-4', tone === 'alert' ? 'border-red bg-wash font-bold' : 'border-blue bg-wash')}>
+  <p
+    id={id}
+    role={tone}
+    className={cx('rounded-card border-2 bg-surface p-4', tone === 'alert' ? 'border-alert font-bold' : 'border-link')}
+  >
     {children}
   </p>
 );

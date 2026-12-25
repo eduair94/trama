@@ -7,12 +7,10 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
     className={cx(
       // With very big letters the day goes above its text instead of beside it.
       'grid grid-cols-[5.25rem_1.25rem_minmax(0,1fr)] gap-2.5 md:grid-cols-[8rem_1.25rem_minmax(0,1fr)] md:gap-3.5 @max-[14rem]:grid-cols-[1.25rem_minmax(0,1fr)]',
-      highlight && 'mb-5 bg-wash py-2',
+      highlight && 'mb-5 rounded-control bg-wash py-2',
     )}
   >
-    <div className="pt-0.5 text-right font-sans text-small font-bold md:text-body @max-[14rem]:col-start-2 @max-[14rem]:text-left">
-      {when}
-    </div>
+    <div className="pt-0.5 text-right text-small font-bold md:text-body @max-[14rem]:col-start-2 @max-[14rem]:text-left">{when}</div>
     <div
       aria-hidden="true"
       className={cx(
@@ -20,7 +18,7 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
         highlight ? 'before:-bottom-7' : 'before:bottom-0',
       )}
     >
-      <span className={cx('absolute top-1 left-0 size-5 border-3 border-line', dot)} />
+      <span className={cx('absolute top-1 left-0 size-5 rounded-full border-3 border-line', dot)} />
     </div>
     <div className={cx('stack', !highlight && 'pb-7')}>{children}</div>
   </li>
@@ -55,7 +53,7 @@ export function Timeline({ process, day }: { process: Process; day: string }) {
         <Entry key={milestone.title} milestone={milestone} day={day} />
       ))}
       <Row when={<Day day={day} />} dot="bg-ink" highlight>
-        <p className="font-sans font-bold">Hoy</p>
+        <p className="font-bold">Hoy</p>
       </Row>
       {[...next, ...undated].map((milestone) => (
         <Entry key={milestone.title} milestone={milestone} day={day} />

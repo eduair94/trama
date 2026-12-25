@@ -4,6 +4,7 @@ import { Emergency, HelpBox, optionsOf, Report } from '@/components/blocks';
 import {
   Box,
   Bullets,
+  Card,
   Columns,
   Day,
   Details,
@@ -12,7 +13,6 @@ import {
   Heading,
   Inside,
   Outside,
-  Row,
   Section,
   Small,
   Sources,
@@ -27,8 +27,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return pageMetadata('/apps', { index: !Object.keys(filtersFrom(await searchParams)).length });
 }
 
-const Entry = ({ app }: { app: App }) => (
-  <Row id={app.slug} className="scroll-mt-4">
+const Sheet = ({ app }: { app: App }) => (
+  <Card id={app.slug}>
     <h3 className="text-h3">{app.name}</h3>
     <p className="max-w-text">{app.summary}</p>
     <Small>
@@ -48,7 +48,7 @@ const Entry = ({ app }: { app: App }) => (
         />
       </div>
     )}
-    <ul className="flex flex-wrap gap-x-6 font-sans">
+    <ul className="flex flex-wrap gap-x-6 font-bold">
       {storesOf(app).map((store) => (
         <li key={store.name}>
           <Outside href={store.url} alone>
@@ -58,7 +58,7 @@ const Entry = ({ app }: { app: App }) => (
       ))}
     </ul>
     <Details summary={`Estudios, datos y uso en tratamiento de ${app.name}`}>
-      <div className="stack max-w-text pb-3">
+      <div className="stack max-w-text">
         <p>
           <strong>En un tratamiento.</strong> {app.inTreatment}
         </p>
@@ -85,7 +85,7 @@ const Entry = ({ app }: { app: App }) => (
         <Sources sources={[...app.evidence.studies, ...app.sources]} />
       </div>
     </Details>
-  </Row>
+  </Card>
 );
 
 export default async function Apps({ searchParams }: { searchParams: Search }) {
@@ -102,7 +102,7 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
         <p>
           Una app no reemplaza un tratamiento. Si ya tenés uno, <Inside href="/consulta">hablalo en la consulta</Inside>.
         </p>
-        <Small className="flex flex-wrap gap-x-6">
+        <Small className="flex flex-wrap gap-3">
           <Inside href="#recomendar" alone>
             Si la vas a recomendar
           </Inside>
@@ -178,9 +178,9 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
         </Section>
         <Section id="lista" title={found.length ? plural(found.length, 'app', 'apps') : 'Ninguna con esos filtros'}>
           {found.length ? (
-            <ul>
+            <ul className="space-y-4">
               {found.map((app) => (
-                <Entry key={app.slug} app={app} />
+                <Sheet key={app.slug} app={app} />
               ))}
             </ul>
           ) : (

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { HelpBox, optionsOf, Report } from '@/components/blocks';
-import { Box, Columns, Day, Details, Filter, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { Box, Columns, Day, Details, Entries, Entry, Filter, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
 import { BENEFITS } from '@/content/benefits';
 import { CHECKED_ON, SITUATIONS } from '@/content/benefits/situations';
 import {
@@ -30,17 +30,17 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 }
 
 const List = ({ benefits }: { benefits: Benefit[] }) => (
-  <ul>
+  <Entries two>
     {benefits.map((benefit) => (
-      <Row key={benefit.slug} compact>
+      <Entry key={benefit.slug}>
         <TitleLink href={`/beneficios/${benefit.slug}`} level={3} prefetch={false}>
           {benefit.name}
         </TitleLink>
         <p>{benefit.summary}</p>
         <Small muted>{whereOf(benefit)}</Small>
-      </Row>
+      </Entry>
     ))}
-  </ul>
+  </Entries>
 );
 
 export default async function Benefits({ searchParams }: { searchParams: Search }) {
@@ -99,7 +99,7 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
                 {SITUATIONS.map(({ when, see, more }) => (
                   <Row key={when} compact>
                     <h3 className="text-h3">{when}</h3>
-                    <ul>
+                    <ul className="flex flex-wrap gap-2">
                       {see.map((slug) => {
                         const benefit = benefitBySlug(slug)!;
                         return (
