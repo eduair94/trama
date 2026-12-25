@@ -1,4 +1,5 @@
 import type { InstitutionKey } from '@/content/institutions';
+import { withFilters, type Choice, type Several } from './filters';
 
 /* The directory of psychiatrists without its data: what the page in the browser also needs. */
 
@@ -27,19 +28,16 @@ export const KINDS: Record<Kind, string> = {
 /** `registro`: only in the register of the Ministry, so nobody says where they work. */
 export type Where = Kind | InstitutionKey | 'registro';
 export interface Filters {
-  donde?: Where;
-  depto?: string;
-  edad?: Care;
+  donde?: Several<Where>;
+  depto?: Several;
+  edad?: Several<Care>;
   q?: string;
 }
 export const FILTERS = ['donde', 'edad', 'depto', 'q'] as const satisfies (keyof Filters)[];
 
 /** `page` is how many pages of cards are open, one under the other. */
-export const addressOf = (filters: Filters, page = 1) => {
-  const query = new URLSearchParams(FILTERS.flatMap((name) => (filters[name] ? [[name, filters[name]]] : [])));
-  if (page > 1) query.set('pagina', String(page));
-  return `/psiquiatras${query.size ? `?${query}` : ''}`;
-};
+export const addressOf = (filters: Filters, page = 1) =>
+  withFilters('/psiquiatras', Object.fromEntries(FILTERS.map((name) => [name, filters[name]])), page);
 
 /** Cards that come at a time. */
 export const PAGE_SIZE = 24;
@@ -53,12 +51,6 @@ export interface PersonCard {
   detail: string;
   /** Days of the week with a published time. */
   days?: string;
-}
-export interface Choice {
-  value: string;
-  label: string;
-  /** People left when it is chosen and the other filters stay. */
-  count: number;
 }
 export interface Listing {
   /** What was understood of the address. */

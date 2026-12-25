@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { Doors, HelpBox, optionsOf, Report } from '@/components/blocks';
-import { Box, Columns, Day, Details, Entries, Entry, Filter, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { Doors, HelpBox, Report } from '@/components/blocks';
+import { Filters } from '@/components/filters';
+import { Box, Columns, Day, Details, Entries, Entry, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
 import { BENEFITS } from '@/content/benefits';
 import { CHECKED_ON, SITUATIONS } from '@/content/benefits/situations';
 import {
@@ -15,17 +16,19 @@ import {
   whereOf,
   type Benefit,
 } from '@/lib/benefits';
+import { choicesOf, lone, namesOf } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
 import { plural } from '@/lib/text';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const filters = filtersFrom(await searchParams);
-  if (!isOwnPage(filters)) return pageMetadata('/beneficios', { index: !Object.keys(filters).length });
+  const tema = lone(filters.tema);
+  if (!tema || !isOwnPage(filters)) return pageMetadata('/beneficios', { index: !Object.keys(filters).length });
   return pageMetadata('/beneficios', {
     canonical: addressOf(filters),
-    title: `${AREAS[filters.tema!]} por salud mental en Uruguay`,
-    description: `${AREAS[filters.tema!]}: quién lo puede pedir por un problema de salud mental, qué papeles lleva y dónde se hace. ${plural(findBenefits(filters).length, 'ficha', 'fichas')} con fuente oficial.`,
+    title: `${AREAS[tema]} por salud mental en Uruguay`,
+    description: `${AREAS[tema]}: quién lo puede pedir por un problema de salud mental, qué papeles lleva y dónde se hace. ${plural(findBenefits(filters).length, 'ficha', 'fichas')} con fuente oficial.`,
   });
 }
 
@@ -54,9 +57,10 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
   const filters = filtersFrom(await searchParams);
   const found = findBenefits(filters);
   const chosen = Object.keys(filters).length > 0;
+  const only = lone(filters.tema);
   return (
     <>
-      <Heading title={filters.tema ? AREAS[filters.tema] : 'Beneficios y ayudas por salud mental'} symbol="carta">
+      <Heading title={only ? AREAS[only] : 'Beneficios y ayudas por salud mental'} symbol="carta">
         <p>Boletos, subsidios, pensiones, trabajo, cuidados y más: quién los puede pedir, con qué papeles y dónde.</p>
         <p>
           Casi ninguno se da sólo por tener un diagnóstico. Suelen pedir un informe médico, una valoración de discapacidad o un tope de
@@ -125,29 +129,21 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
           </>
         )}
         <Section id="elegir" title="Elegir por tema o lugar">
-          <div className="md:space-y-5">
-            <Filter
-              title="Qué necesitás"
-              options={optionsOf(
-                filters,
-                'tema',
-                addressOf,
-                areaKeys.map((area) => [area, AREAS[area]]),
-              )}
-            />
-            <Filter
-              long
-              title="Dónde"
-              none="todo el país"
-              note="Solo aparecen los departamentos con algo propio."
-              options={optionsOf(
-                filters,
-                'donde',
-                addressOf,
-                PLACES.map((name) => [name, name]),
-              )}
-            />
-          </div>
+          <Filters
+            action="/beneficios"
+            filters={filters}
+            addressOf={addressOf}
+            questions={[
+              { name: 'tema', title: 'Qué necesitás', none: 'Todos los temas', groups: [{ options: choicesOf(AREAS) }] },
+              {
+                name: 'donde',
+                title: 'Dónde',
+                none: 'Todo el país',
+                groups: [{ options: namesOf(PLACES) }],
+                note: 'Solo aparecen los departamentos con algo propio.',
+              },
+            ]}
+          />
         </Section>
         {chosen ? (
           <Section id="lista" title={found.length ? plural(found.length, 'beneficio', 'beneficios') : 'Ninguno con esos filtros'}>

@@ -89,3 +89,18 @@ export const Mark = (size: Size) => (
     <path d="M20 0v34M0 13h20M11 13v21M20 22h14M1.5 1.5h31v31h-31z" fill="none" stroke={NIGHT} strokeWidth="3" />
   </svg>
 );
+
+/** Closes, or takes off. */
+export const Cross = ({ className }: { className: string }) => (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    aria-hidden="true"
+    className={`shrink-0 ${className}`}
+  >
+    <path d="M2 2l12 12M14 2L2 14" />
+  </svg>
+);

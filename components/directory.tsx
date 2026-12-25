@@ -2,12 +2,15 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
-import { addressOf, PAGE_SIZE, type Choice, type Filters, type Listing, type PersonCard } from '@/lib/directory';
+import { addressOf, PAGE_SIZE, type Filters, type Listing, type PersonCard } from '@/lib/directory';
+import { given, listOf, several, without, type Question } from '@/lib/filters';
 import { plural } from '@/lib/text';
+import { Chosen } from './chosen';
 import { cx } from './cx';
 import { Field } from './forms';
+import { Picker } from './picker';
 import { input } from './search-input';
-import { Button, Entry, Inside, Notice, Small, TitleLink } from './ui';
+import { Button, Entry, Notice, Small, TitleLink } from './ui';
 
 /*
  * The search and the cards of the directory. It works without JavaScript: a GET form and a link to more cards. With it,
@@ -23,13 +26,19 @@ const remember = (address: string, listing: Listing) => {
   seen.set(address, listing);
 };
 
+/** The questions with answers to choose. */
+const CHOSEN = ['donde', 'edad', 'depto'] as const;
+
 interface Wanted {
   filters: Filters;
   page: number;
 }
 const wantedFrom = (query: string): Wanted => {
   const search = new URLSearchParams(query);
-  const filters = Object.fromEntries(['donde', 'edad', 'depto', 'q'].map((name) => [name, search.get(name) || undefined])) as Filters;
+  const filters = given({
+    ...Object.fromEntries(CHOSEN.map((name) => [name, several(search.getAll(name))])),
+    q: search.get('q') || undefined,
+  }) as Filters;
   return { filters, page: Number(search.get('pagina')) || 1 };
 };
 
@@ -56,13 +65,6 @@ const Person = ({ person, id }: { person: PersonCard; id: string }) => (
     {person.days && <Small>{person.days}</Small>}
   </Entry>
 );
-
-const Options = ({ options }: { options: Choice[] }) =>
-  options.map(({ value, label, count }) => (
-    <option key={value} value={value}>
-      {label} ({count})
-    </option>
-  ));
 
 export function Directory({ initial }: { initial: Listing }) {
   const query = useSearchParams().toString();
@@ -137,6 +139,25 @@ export function Directory({ initial }: { initial: Listing }) {
   const { choices, people, total, page, pages } = listing;
   const { filters } = wanted;
   const isFiltered = Object.values(filters).some(Boolean);
+  const questions: (Question & { name: (typeof CHOSEN)[number] })[] = [
+    { name: 'donde', title: 'Dónde trabaja', none: 'Cualquier lugar', groups: choices.donde },
+    { name: 'edad', title: 'A quién atiende', none: 'Cualquier edad', groups: [{ options: choices.edad }] },
+    { name: 'depto', title: 'Departamento', none: 'Todo el país', groups: [{ options: choices.depto }] },
+  ];
+  const chosen = questions.flatMap(({ name, groups }) =>
+    groups
+      .flatMap(({ options }) => options)
+      .filter(({ value }) => listOf<string>(filters[name]).includes(value))
+      .map(({ value, label }) => {
+        const left = without(filters, name, value);
+        return { label, href: addressOf(left), onPress: () => choose(left) };
+      }),
+  );
+  const clear = () => {
+    setWords('');
+    choose({ donde: undefined, edad: undefined, depto: undefined, q: undefined });
+  };
+  const places = listOf(listing.filters.depto);
   const more = addressOf(listing.filters, page + 1);
   const idOf = (index: number) => `persona-${index + 1}`;
   return (
@@ -148,9 +169,10 @@ export function Directory({ initial }: { initial: Listing }) {
           data-in-place
           aria-labelledby="buscar"
           className="space-y-4 md:sticky md:top-[calc(var(--spacing-header)+1.5rem)]"
-          onSubmit={(event: FormEvent) => {
+          onSubmit={(event: FormEvent<HTMLFormElement>) => {
             event.preventDefault();
-            choose({});
+            const answers = new FormData(event.currentTarget);
+            choose(Object.fromEntries(CHOSEN.map((name) => [name, several(answers.getAll(name) as string[])])));
           }}
         >
           <h2 id="buscar" className="text-h2 max-md:hidden">
@@ -175,76 +197,19 @@ export function Directory({ initial }: { initial: Listing }) {
               />
             )}
           </Field>
-          <Field label="Dónde trabaja">
-            {(ids) => (
-              <select
-                {...ids}
-                name="donde"
-                value={filters.donde ?? ''}
-                className={input}
-                onChange={(event) => choose({ donde: (event.target.value || undefined) as Filters['donde'] })}
-              >
-                <option value="">Cualquier lugar</option>
-                {choices.donde.map((group) => (
-                  <optgroup key={group.label} label={group.label}>
-                    <Options options={group.options} />
-                  </optgroup>
-                ))}
-              </select>
-            )}
-          </Field>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-1">
-            <Field label="A quién atiende">
-              {(ids) => (
-                <select
-                  {...ids}
-                  name="edad"
-                  value={filters.edad ?? ''}
-                  className={input}
-                  onChange={(event) => choose({ edad: (event.target.value || undefined) as Filters['edad'] })}
-                >
-                  <option value="">Cualquier edad</option>
-                  <Options options={choices.edad} />
-                </select>
-              )}
-            </Field>
-            <Field label="Departamento">
-              {(ids) => (
-                <select
-                  {...ids}
-                  name="depto"
-                  value={filters.depto ?? ''}
-                  className={input}
-                  onChange={(event) => choose({ depto: event.target.value || undefined })}
-                >
-                  <option value="">Todo el país</option>
-                  <Options options={choices.depto} />
-                </select>
-              )}
-            </Field>
+          <div className="flex flex-wrap gap-2">
+            {questions.map((question) => (
+              <Picker key={question.name} question={question} chosen={listOf<string>(filters[question.name])} />
+            ))}
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Button strong>Buscar</Button>
-            {isFiltered && (
-              <Inside
-                href="/psiquiatras"
-                alone
-                onClick={(event) => {
-                  event.preventDefault();
-                  setWords('');
-                  choose({ donde: undefined, edad: undefined, depto: undefined, q: undefined });
-                }}
-              >
-                Quitar filtros
-              </Inside>
-            )}
-          </div>
+          <Button strong>Buscar</Button>
+          <Chosen chosen={chosen} all={isFiltered ? { href: '/psiquiatras', onPress: clear } : undefined} />
         </form>
       </section>
       <section aria-labelledby="lista" aria-busy={state === 'asking'} className="min-w-0">
         <h2 id="lista" className="text-h2">
           {total
-            ? plural(total, 'psiquiatra', 'psiquiatras') + (listing.filters.depto ? ` en ${listing.filters.depto}` : '')
+            ? plural(total, 'psiquiatra', 'psiquiatras') + (places.length === 1 || places.length === 2 ? ` en ${places.join(' y ')}` : '')
             : 'Nadie con esos filtros'}
         </h2>
         <p role="status" className="mt-3 mb-4 text-small text-muted">

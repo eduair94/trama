@@ -9,13 +9,13 @@ import {
   PAGE_SIZE,
   TITLES,
   type Care,
-  type Choice,
   type Filters,
   type Kind,
   type Listing,
   type PersonCard,
   type Where,
 } from './directory';
+import { chosenFrom, fits, given, listOf, wordsFrom, type Choice } from './filters';
 import type { Source } from './processes';
 import { plain } from './text';
 
@@ -119,26 +119,29 @@ export const departmentsOf = (person: Psychiatrist) =>
   ].sort(byName);
 export const DEPARTMENTS = [...new Set(PSYCHIATRISTS.flatMap(departmentsOf))].sort(byName);
 
-const isWhere = (value: string): value is Where =>
-  value === 'registro' || Object.hasOwn(KINDS, value) || Object.hasOwn(INSTITUTIONS, value);
+const BY_INSTITUTION = (Object.keys(INSTITUTIONS) as InstitutionKey[])
+  .map((key): [InstitutionKey, string] => [key, institution(key).name])
+  .sort(([, a], [, b]) => byName(a, b));
+/** In the order the page offers them. */
+const WHERES: Where[] = [...(Object.keys(KINDS) as Kind[]), ...BY_INSTITUTION.map(([key]) => key), 'registro'];
 /** Reads the address of the page; a value that does not exist counts as no filter. */
-export function filtersFrom(search: Record<string, string | string[] | undefined>): Filters {
-  const one = (key: string) => (typeof search[key] === 'string' ? search[key].trim().slice(0, 80) : '');
-  const [donde, depto, edad, q] = [one('donde'), one('depto'), one('edad'), one('q')];
-  return {
-    ...(isWhere(donde) && { donde }),
-    ...(DEPARTMENTS.includes(depto) && { depto }),
-    ...(Object.hasOwn(CARES, edad) && { edad: edad as Care }),
-    ...(q && { q }),
-  };
-}
+export const filtersFrom = ({ donde, depto, edad, q }: Record<string, string | string[] | undefined>): Filters =>
+  given({
+    donde: chosenFrom(donde, WHERES),
+    depto: chosenFrom(depto, DEPARTMENTS),
+    edad: chosenFrom(edad, Object.keys(CARES) as Care[]),
+    q: wordsFrom(q),
+  });
 
 const seesOf = ({ care }: Job): Care[] => (care.includes('ninos') ? [...new Set<Care>([...care, 'adolescentes'])] : care);
-/** One job has to meet every filter: an insurer in Montevideo and a mutualista in Colonia are not an insurer in Colonia. */
+/** One job has to meet every filter, with any of the values chosen in it: an insurer in Montevideo and a mutualista in Colonia are not an insurer in Colonia. */
 const meets = (job: Job, { donde, depto, edad }: Filters) =>
-  (!donde || job.where.includes(donde)) &&
-  (!depto || job.places.some((place) => place.department === depto)) &&
-  (!edad || seesOf(job).includes(edad));
+  fits(donde, job.where) &&
+  fits(
+    depto,
+    job.places.map((place) => place.department),
+  ) &&
+  fits(edad, seesOf(job));
 function named(q: string | undefined, from: Psychiatrist[]) {
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
@@ -152,7 +155,7 @@ function named(q: string | undefined, from: Psychiatrist[]) {
 export const findPsychiatrists = (filters: Filters, from = PSYCHIATRISTS) =>
   named(filters.q, from).filter((person) => jobsOf(person).some((job) => meets(job, filters)));
 
-/** How many people each value of a filter leaves, with the other filters as they are. */
+/** How many people each value of a filter leaves by itself, with the other filters as they are. */
 function countsOf(name: 'donde' | 'edad' | 'depto', filters: Filters, people: Psychiatrist[]) {
   const others = { ...filters, [name]: undefined };
   const valuesOf = (job: Job): string[] =>
@@ -166,11 +169,8 @@ function countsOf(name: 'donde' | 'edad' | 'depto', filters: Filters, people: Ps
   return (options: [string, string][]): Choice[] =>
     options
       .map(([value, label]) => ({ value, label, count: counts.get(value) ?? 0 }))
-      .filter(({ value, count }) => count > 0 || filters[name] === value);
+      .filter(({ value, count }) => count > 0 || listOf<string>(filters[name]).includes(value));
 }
-const BY_INSTITUTION = (Object.keys(INSTITUTIONS) as InstitutionKey[])
-  .map((key): [string, string] => [key, institution(key).name])
-  .sort(([, a], [, b]) => byName(a, b));
 
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const joined = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} y ${words.at(-1)}` : (words[0] ?? ''));

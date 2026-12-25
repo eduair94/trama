@@ -122,7 +122,8 @@ test('decisions about treatments are listed apart, by kind', () => {
   save(story('Una decisión frenada'), [], { ...draft, title: 'Tres' }, 'held', 'x', [], 1, 'cobertura');
   story('Abre una policlínica');
   expect(findStories({ treatment: true }).total).toBe(2);
-  expect(findStories({ treatment: 'cobertura' }).stories.map((found) => found.title)).toEqual(['Dos']);
+  expect(findStories({ treatment: ['cobertura'] }).stories.map((found) => found.title)).toEqual(['Dos']);
+  expect(findStories({ treatment: ['cobertura', 'indicacion'] }).total).toBe(2);
   expect(findStories().total).toBe(3);
 });
 

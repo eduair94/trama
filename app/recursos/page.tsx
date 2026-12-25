@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { HelpBox, optionsOf, Report } from '@/components/blocks';
-import { Box, Bullets, Card, Columns, Day, Filter, Heading, Inside, Outside, Section, Small, Sources } from '@/components/ui';
+import { HelpBox, Report } from '@/components/blocks';
+import { Filters } from '@/components/filters';
+import { Box, Bullets, Card, Columns, Day, Heading, Inside, Outside, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON } from '@/content/sites';
+import { choicesOf } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
 import { addressOf, filtersFrom, findSites, originKeys, ORIGINS, placeOf, USES, type Site } from '@/lib/sites';
@@ -88,19 +90,20 @@ export default async function Resources({ searchParams }: { searchParams: Search
         }
       >
         <Section id="buscar" title="Elegir">
-          <div className="md:space-y-5">
-            <Filter title="Para qué" options={optionsOf(filters, 'para', addressOf, Object.entries(USES))} />
-            <Filter
-              title="Cuáles"
-              none="todas"
-              options={optionsOf(
-                filters,
-                'cuales',
-                addressOf,
-                originKeys.map((origin) => [origin, ORIGINS[origin].label]),
-              )}
-            />
-          </div>
+          <Filters
+            action="/recursos"
+            filters={filters}
+            addressOf={addressOf}
+            questions={[
+              { name: 'para', title: 'Para qué', none: 'Cualquier uso', groups: [{ options: choicesOf(USES) }] },
+              {
+                name: 'cuales',
+                title: 'Cuáles',
+                none: 'Todas',
+                groups: [{ options: originKeys.map((value) => ({ value, label: ORIGINS[value].label })) }],
+              },
+            ]}
+          />
         </Section>
         {!found.length && (
           <p className="mt-9">

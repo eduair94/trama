@@ -3,35 +3,39 @@ import { notFound } from 'next/navigation';
 import { Follow } from '@/components/account';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
-import { SearchForm } from '@/components/forms';
-import { Body, Filter, Heading, Inside, Pager, Small } from '@/components/ui';
+import { Filters } from '@/components/filters';
+import { Body, Heading, Inside, Pager, Small } from '@/components/ui';
+import { chosenFrom, given, listOf, lone, withFilters, wordsFrom, type Question } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
-import { isTopic, TOPICS, topicKeys } from '@/lib/site';
-import { one, pageOf, type Search } from '@/lib/requests';
+import { TOPICS, topicKeys } from '@/lib/site';
+import { pageOf, type Search } from '@/lib/requests';
 import { findStories } from '@/lib/stories';
 import { plural } from '@/lib/text';
 
-const href = (topic: string, words: string, page = 1) => {
-  const query = new URLSearchParams();
-  if (topic) query.set('tema', topic);
-  if (words) query.set('q', words);
-  if (page > 1) query.set('pagina', String(page));
-  return `/noticias${query.size ? `?${query}` : ''}`;
+const TOPIC_QUESTION: Question = {
+  name: 'tema',
+  title: 'Tema',
+  none: 'Todos los temas',
+  groups: [{ options: topicKeys.map((value) => ({ value, label: TOPICS[value].label })) }],
 };
+const filtersFrom = ({ tema, q }: Awaited<Search>) => given({ tema: chosenFrom(tema, topicKeys), q: wordsFrom(q) });
+const addressOf = (filters: ReturnType<typeof filtersFrom>, page = 1) => withFilters('/noticias', filters, page);
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const search = await searchParams;
-  const topic = one(search.tema);
-  const words = one(search.q).slice(0, 80);
+  const { tema, q } = filtersFrom(search);
   const page = pageOf(search.pagina);
-  if (words) return pageMetadata('/noticias', { title: `«${words}» en noticias`, index: false });
-  const label = isTopic(topic) && TOPICS[topic].label;
+  if (q) return pageMetadata('/noticias', { title: `«${q}» en noticias`, index: false });
+  const topic = lone(tema);
+  // Several topics together are one of too many mixes to be a page of their own.
+  if (tema && !topic) return pageMetadata('/noticias', { index: false });
+  const label = topic && TOPICS[topic].label;
   const part = page > 1 ? `, página ${page}` : '';
   return pageMetadata('/noticias', {
     // Each page of the list holds other stories, so each one is its own address for a search engine.
-    canonical: href(label ? topic : '', '', page),
-    index: findStories({ topics: isTopic(topic) ? [topic] : [], size: 1 }).total > 0,
+    canonical: addressOf(given({ tema, q: undefined }), page),
+    index: findStories({ topics: listOf(tema), size: 1 }).total > 0,
     title: `${label ? `${label}: noticias de salud mental` : PAGES['/noticias'].title}${part}`,
     ...(label && { description: `${label}: hechos sobre salud mental en Uruguay, con enlaces a todas las fuentes.` }),
   });
@@ -39,11 +43,11 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 
 export default async function News({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
-  const topic = isTopic(one(search.tema)) ? one(search.tema) : '';
-  const words = one(search.q).trim().slice(0, 80);
+  const filters = filtersFrom(search);
   const page = pageOf(search.pagina);
-  const { stories, total, pages } = findStories({ topics: isTopic(topic) ? [topic] : [], words, page });
+  const { stories, total, pages } = findStories({ topics: listOf(filters.tema), words: filters.q, page });
   if (page > pages) notFound();
+  const topic = lone(filters.tema);
   return (
     <>
       <Heading title="Noticias">
@@ -55,25 +59,17 @@ export default async function News({ searchParams }: { searchParams: Search }) {
         </Small>
       </Heading>
       <Body>
-        <SearchForm action="/noticias" label="Buscar en las noticias" words={words} keep={{ tema: topic }} />
-        <Filter
-          bare
-          title="Tema"
-          options={[
-            { href: href('', words), label: 'Todo', current: !topic },
-            ...topicKeys.map((key) => ({ href: href(key, words), label: TOPICS[key].label, current: topic === key })),
-          ]}
-        />
-        {isTopic(topic) && (
+        <Filters action="/noticias" filters={filters} addressOf={addressOf} search="Buscar en las noticias" questions={[TOPIC_QUESTION]} />
+        {topic && (
           <div className="mt-4">
-            <Follow kind="tema" id={topic} path={href(topic, '')}>
+            <Follow kind="tema" id={topic} path={addressOf({ tema: topic, q: undefined })}>
               Seguir este tema
             </Follow>
           </div>
         )}
         <Small muted role="status" className="my-4">
           {plural(total, 'nota', 'notas')}
-          {words && ` con «${words}»`}
+          {filters.q && ` con «${filters.q}»`}
         </Small>
         {stories.length ? (
           <StoryList stories={stories} className="lg:grid-cols-2" />
@@ -82,7 +78,7 @@ export default async function News({ searchParams }: { searchParams: Search }) {
             No hay notas con ese filtro. <Inside href="/noticias">Ver todas</Inside>
           </p>
         )}
-        <Pager page={page} pages={pages} href={(to) => href(topic, words, to)} />
+        <Pager page={page} pages={pages} href={(to) => addressOf(filters, to)} />
       </Body>
       <Subscribe />
     </>

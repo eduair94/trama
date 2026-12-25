@@ -11,6 +11,7 @@ import {
   type MethodKey,
   type ThemeKey,
 } from '@/content/research-vocabulary';
+import { chosenFrom, fits, given, withFilters, wordsFrom, type Several, type Word } from './filters';
 import { plain } from './text';
 
 /** A thesis, article, book or report about mental health in Uruguay. An entry of `content/research.json`, written by the `research` job. */
@@ -55,32 +56,27 @@ export const RECENT_FROM = 2016;
 export const recent = (works: Work[]) => works.filter((work) => work.year >= RECENT_FROM);
 
 export interface WorkFilters {
-  tema?: ThemeKey;
-  edad?: AgeKey;
-  grupo?: GroupKey;
-  metodo?: MethodKey;
-  formato?: FormatKey;
-  depto?: string;
+  tema?: Several<ThemeKey>;
+  edad?: Several<AgeKey>;
+  grupo?: Several<GroupKey>;
+  metodo?: Several<MethodKey>;
+  formato?: Several<FormatKey>;
+  depto?: Several;
   q?: string;
 }
 const OPTIONS = { tema: THEMES, edad: AGES, grupo: GROUPS, metodo: METHODS, formato: FORMATS } as const;
-const DEPARTMENTS = new Set(WORKS.flatMap((work) => work.departments));
+export const DEPARTMENTS = [...new Set(WORKS.flatMap((work) => work.departments))].sort((a, b) => a.localeCompare(b, 'es'));
 
 /** Reads the address of the page; a value that does not exist counts as no filter. */
-export function workFilters(search: Record<string, string | string[] | undefined>): WorkFilters {
-  const one = (key: string) => (typeof search[key] === 'string' ? search[key].trim().slice(0, 80) : '');
-  const known = Object.entries(OPTIONS).flatMap(([key, options]) => (Object.hasOwn(options, one(key)) ? [[key, one(key)]] : []));
-  return {
+export function workFilters(search: Record<string, Word>): WorkFilters {
+  const known = Object.entries(OPTIONS).map(([key, options]) => [key, chosenFrom(search[key], Object.keys(options))]);
+  return given({
     ...(Object.fromEntries(known) as WorkFilters),
-    ...(DEPARTMENTS.has(one('depto')) && { depto: one('depto') }),
-    ...(one('q') && { q: one('q') }),
-  };
+    depto: chosenFrom(search.depto, DEPARTMENTS),
+    q: wordsFrom(search.q),
+  });
 }
-export const worksAddress = (filters: WorkFilters, page = 1) => {
-  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value) as [string, string][]);
-  if (page > 1) query.set('pagina', String(page));
-  return `/investigacion/trabajos${query.size ? `?${query}` : ''}`;
-};
+export const worksAddress = (filters: WorkFilters, page = 1) => withFilters('/investigacion/trabajos', filters, page);
 
 export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: WorkFilters, from = WORKS) {
   const words = plain(q ?? '')
@@ -88,12 +84,12 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
     .filter(Boolean);
   return from.filter(
     (work) =>
-      (!tema || work.themes.includes(tema)) &&
-      (!edad || work.ages.includes(edad)) &&
-      (!grupo || work.groups.includes(grupo)) &&
-      (!metodo || work.methods.includes(metodo)) &&
-      (!formato || work.format === formato) &&
-      (!depto || work.departments.includes(depto)) &&
+      fits(tema, work.themes) &&
+      fits(edad, work.ages) &&
+      fits(grupo, work.groups) &&
+      fits(metodo, work.methods) &&
+      fits(formato, [work.format]) &&
+      fits(depto, work.departments) &&
       (!q ||
         (words.length > 0 &&
           includesAll(plain(`${work.title} ${work.about} ${work.authors.join(' ')} ${work.where} ${work.year}`), words))),

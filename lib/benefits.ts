@@ -1,4 +1,5 @@
 import { BENEFITS } from '@/content/benefits';
+import { chosenFrom, fits, given, withFilters, type Several } from './filters';
 import type { Source } from './processes';
 import type { ServicePhone } from './services';
 
@@ -51,31 +52,23 @@ const byName = (a: string, b: string) => a.localeCompare(b, 'es');
 export const PLACES = [...new Set(BENEFITS.flatMap((benefit) => benefit.where))].sort(byName);
 
 export interface Filters {
-  tema?: Area;
-  donde?: string;
+  tema?: Several<Area>;
+  donde?: Several;
 }
 /** Reads the address of the page; a value that does not exist counts as no filter. */
-export function filtersFrom(search: Record<string, string | string[] | undefined>): Filters {
-  const { tema, donde } = search;
-  return {
-    ...(typeof tema === 'string' && Object.hasOwn(AREAS, tema) && { tema: tema as Area }),
-    ...(typeof donde === 'string' && PLACES.includes(donde) && { donde }),
-  };
-}
-export const addressOf = (filters: Filters) => {
-  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value) as [string, string][]).toString();
-  return `/beneficios${query && `?${query}`}`;
-};
+export const filtersFrom = ({ tema, donde }: Record<string, string | string[] | undefined>): Filters =>
+  given({ tema: chosenFrom(tema, areaKeys), donde: chosenFrom(donde, PLACES) });
+export const addressOf = (filters: Filters) => withFilters('/beneficios', filters);
 /** Whoever picks a department also gets what the whole country has, after its own. Without one, the whole country goes first. */
 export const findBenefits = ({ tema, donde }: Filters, from = BENEFITS) => {
   const rank = ({ where }: Benefit) => Number((where.length === 0) === Boolean(donde));
   return from
-    .filter((benefit) => (!tema || benefit.area === tema) && (!donde || !benefit.where.length || benefit.where.includes(donde)))
+    .filter((benefit) => fits(tema, [benefit.area]) && (!benefit.where.length || fits(donde, benefit.where)))
     .sort((a, b) => rank(a) - rank(b));
 };
 export const whereOf = ({ where }: Pick<Benefit, 'where'>) =>
   where.length ? where.join(', ').replace(/, ([^,]+)$/, ' y $1') : 'Todo el país';
 export const benefitBySlug = (slug: string) => BENEFITS.find((benefit) => benefit.slug === slug);
 /** One area is a page of its own for search engines. */
-export const isOwnPage = (filters: Filters) => Object.keys(filters).join() === 'tema';
+export const isOwnPage = (filters: Filters) => Object.keys(filters).join() === 'tema' && typeof filters.tema === 'string';
 export const FILTER_PAGES: Filters[] = areaKeys.filter((tema) => findBenefits({ tema }).length > 0).map((tema) => ({ tema }));

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import { HelpBox, optionsOf, Report, WayList } from '@/components/blocks';
-import { SearchForm } from '@/components/forms';
+import { HelpBox, Report, WayList } from '@/components/blocks';
+import { Filters as Narrow } from '@/components/filters';
 import { ServiceList } from '@/components/service';
-import { Box, Bullets, Columns, Filter, Heading, Inside, Section, Small } from '@/components/ui';
+import { Box, Bullets, Columns, Details, Heading, Inside, Section, Small } from '@/components/ui';
 import { SERVICES } from '@/content/services';
+import { choicesOf, lone, namesOf } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
 import {
   addressOf,
+  FILTER_PAGES,
   filtersFrom,
   findServices,
   isCrisis,
@@ -26,7 +28,8 @@ const TITLE = 'Servicios de salud mental en Uruguay';
 /** A list of one kind, or of one place, is a page about that. */
 const titleOf = (filters: Filters) => {
   if (!isOwnPage(filters)) return TITLE;
-  if (filters.tipo) return `${KINDS[filters.tipo].title} en Uruguay`;
+  const kind = lone(filters.tipo);
+  if (kind) return `${KINDS[kind].title} en Uruguay`;
   if (filters.gratis) return 'Servicios de salud mental gratis en Uruguay';
   return filters.donde === ONLINE ? 'Salud mental en línea en Uruguay' : `Servicios de salud mental en ${filters.donde}`;
 };
@@ -34,10 +37,11 @@ const titleOf = (filters: Filters) => {
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const filters = filtersFrom(await searchParams);
   if (!isOwnPage(filters)) return pageMetadata('/servicios', { index: !Object.keys(filters).length });
+  const kind = lone(filters.tipo);
   return pageMetadata('/servicios', {
     canonical: addressOf(filters),
     title: titleOf(filters),
-    description: `${filters.tipo ? `${KINDS[filters.tipo].about} ` : ''}Cómo se entra, cuánto cuesta, dónde queda y qué no dice su página: ${plural(findServices(filters).length, 'ficha', 'fichas')} con fuente.`,
+    description: `${kind ? `${KINDS[kind].about} ` : ''}Cómo se entra, cuánto cuesta, dónde queda y qué no dice su página: ${plural(findServices(filters).length, 'ficha', 'fichas')} con fuente.`,
   });
 }
 
@@ -66,6 +70,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
   const found = findServices(filters);
   const unsure = unsureServices(filters);
   const chosen = Object.keys(filters).length > 0;
+  const kind = isOwnPage(filters) ? lone(filters.tipo) : undefined;
   /** Before everything on a phone, until a list has been asked for: then the list goes first. */
   const start = (
     <Box title="Por dónde empezar">
@@ -82,11 +87,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
   return (
     <>
       <Heading title={titleOf(filters)} symbol="casa">
-        <p>
-          {isOwnPage(filters) && filters.tipo
-            ? KINDS[filters.tipo].about
-            : 'Dónde atenderse, rehabilitarse, encontrar un grupo o informarse.'}
-        </p>
+        <p>{kind ? KINDS[kind].about : 'Dónde atenderse, rehabilitarse, encontrar un grupo o informarse.'}</p>
         <p>Cada ficha dice cómo se entra, cuánto cuesta, dónde queda y qué falta preguntar. Todo sale de páginas enlazadas.</p>
         <Small className="flex flex-wrap gap-3">
           <Inside href="#elegir" alone>
@@ -139,43 +140,23 @@ export default async function Services({ searchParams }: { searchParams: Search 
       >
         {isCrisis(filters.q) && <HelpBox className="mb-9" />}
         <Section id="buscar" title="Buscar">
-          <SearchForm
+          <Narrow
             action="/servicios"
-            label="Nombre, ciudad o tema"
-            words={filters.q}
-            keep={{ tipo: filters.tipo, donde: filters.donde, para: filters.para, gratis: filters.gratis }}
+            filters={filters}
+            addressOf={addressOf}
+            search="Nombre, ciudad o tema"
+            questions={[
+              {
+                name: 'tipo',
+                title: 'Qué buscás',
+                none: 'Todos los tipos',
+                groups: [{ options: kindKeys.map((value) => ({ value, label: KINDS[value].label })) }],
+              },
+              { name: 'donde', title: 'Dónde', none: 'Todo el país', groups: [{ options: namesOf(WHERE) }] },
+              { name: 'para', title: 'Para quién', none: 'Cualquier persona', groups: [{ options: choicesOf(PEOPLE) }] },
+            ]}
+            toggles={[{ name: 'gratis', value: 'si', title: 'Costo', label: 'Su página dice que es gratis' }]}
           />
-          {chosen && (
-            <p className="mb-5">
-              <Inside href="#lista" alone strong>
-                {found.length ? `Ver ${plural(found.length, 'servicio', 'servicios')}` : 'Ver el resultado'}
-              </Inside>
-            </p>
-          )}
-          <div className="md:space-y-5">
-            <Filter
-              title="Qué buscás"
-              options={optionsOf(
-                filters,
-                'tipo',
-                addressOf,
-                kindKeys.map((kind) => [kind, KINDS[kind].label]),
-              )}
-            />
-            <Filter
-              long
-              title="Dónde"
-              none="todo el país"
-              options={optionsOf(
-                filters,
-                'donde',
-                addressOf,
-                WHERE.map((name) => [name, name]),
-              )}
-            />
-            <Filter title="Para quién" options={optionsOf(filters, 'para', addressOf, Object.entries(PEOPLE))} />
-            <Filter title="Costo" options={optionsOf(filters, 'gratis', addressOf, [['si', 'Su página dice que es gratis']])} />
-          </div>
         </Section>
         {chosen ? (
           <>
@@ -208,8 +189,22 @@ export default async function Services({ searchParams }: { searchParams: Search 
         ) : (
           <>
             <p className="mt-6">{plural(SERVICES.length, 'servicio', 'servicios')}, por tipo y en orden alfabético.</p>
+            <Details summary="Por departamento" className="mt-4">
+              <ul className="flex flex-wrap gap-2">
+                {FILTER_PAGES.map(({ donde }) => lone(donde)).map(
+                  (place) =>
+                    place && (
+                      <li key={place}>
+                        <Inside href={addressOf({ donde: place })} alone>
+                          {place}
+                        </Inside>
+                      </li>
+                    ),
+                )}
+              </ul>
+            </Details>
             {kindKeys.map((kind) => (
-              <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-9">
+              <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-8">
                 <p>{KINDS[kind].about}</p>
                 <SomeOf kind={kind} />
               </Section>

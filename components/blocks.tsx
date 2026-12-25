@@ -234,19 +234,6 @@ export const PageIndex = ({ sections }: { sections: Record<string, string> }) =>
   );
 };
 
-/** The options of a `Filter`, the one that chooses nothing first. Choosing one keeps the other filters. */
-export const optionsOf = <Filters extends object, Name extends keyof Filters & string>(
-  filters: Filters,
-  name: Name,
-  addressOf: (filters: Filters) => string,
-  options: [string, string][],
-) =>
-  [['', 'Todo'], ...options].map(([value = '', label = '']) => ({
-    href: addressOf({ ...filters, [name]: value }),
-    label,
-    current: (filters[name] ?? '') === value,
-  }));
-
 /** Other pages of the site and what each one is for. */
 export const Doors = ({
   doors,

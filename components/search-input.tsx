@@ -14,5 +14,12 @@ export function SearchInput({ words, ...rest }: ComponentProps<'input'> & { word
     if (node !== document.activeElement || node.value === before.current) node.value = words;
     before.current = words;
   }, [words]);
+  // An address says nothing about words that nobody wrote.
+  useEffect(() => {
+    const { form } = box.current!;
+    const clean = ({ formData }: FormDataEvent) => formData.get('q') || formData.delete('q');
+    form?.addEventListener('formdata', clean);
+    return () => form?.removeEventListener('formdata', clean);
+  }, []);
   return <input {...rest} ref={box} type="search" name="q" defaultValue={words} maxLength={80} className={input} />;
 }

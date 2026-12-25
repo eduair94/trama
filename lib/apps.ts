@@ -1,6 +1,6 @@
 import { APPS } from '@/content/apps';
 import type { Source } from './processes';
-import { withFilters } from './filters';
+import { chosenFrom, fits, given, withFilters, type Several } from './filters';
 
 /** What a person looks for an app for. It names the use, not who the reader is. */
 export const NEEDS = {
@@ -68,15 +68,13 @@ export const storesOf = ({ android, iphone, web }: App): { name: string; url: st
 ];
 
 export interface Filters {
-  para?: Need;
+  para?: Several<Need>;
   idioma?: 'es';
 }
 /** Reads the address of the page; a value that does not exist counts as no filter. */
-export const filtersFrom = ({ para, idioma }: Record<string, string | string[] | undefined>): Filters => ({
-  ...(typeof para === 'string' && Object.hasOwn(NEEDS, para) && { para: para as Need }),
-  ...(idioma === 'es' && { idioma }),
-});
+export const filtersFrom = ({ para, idioma }: Record<string, string | string[] | undefined>): Filters =>
+  given({ para: chosenFrom(para, needKeys), idioma: idioma === 'es' ? idioma : undefined });
 export const addressOf = (filters: Filters) => withFilters('/apps', filters);
 
 export const findApps = ({ para, idioma }: Filters, from = APPS) =>
-  from.filter((app) => (!para || app.needs.includes(para)) && (!idioma || app.spanish)).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  from.filter((app) => fits(para, app.needs) && (!idioma || app.spanish)).sort((a, b) => a.name.localeCompare(b.name, 'es'));

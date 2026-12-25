@@ -1,7 +1,6 @@
-import Form from 'next/form';
 import type { ReactNode } from 'react';
-import { input, SearchInput } from './search-input';
-import { Button, cx } from './ui';
+import { input } from './search-input';
+import { cx } from './cx';
 
 export { input };
 
@@ -76,27 +75,4 @@ export const Trap = () => (
       No completar <input name="sitio" tabIndex={-1} autoComplete="off" />
     </label>
   </div>
-);
-
-/** Looks for words in a list, without loading the site again. `keep` holds the filters already chosen. */
-export const SearchForm = ({
-  action,
-  label,
-  words = '',
-  keep = {},
-}: {
-  action: string;
-  label: string;
-  words?: string;
-  keep?: Record<string, string | undefined>;
-}) => (
-  <Form action={action} prefetch={false} scroll={false} role="search" className="mb-5 flex max-w-text flex-wrap items-end gap-2">
-    <div className="min-w-0 grow">
-      <Field label={label}>{(ids) => <SearchInput {...ids} words={words} />}</Field>
-    </div>
-    {Object.entries(keep).map(([name, value]) => value && <input key={name} type="hidden" name={name} value={value} />)}
-    <Button strong className="min-h-12">
-      Buscar
-    </Button>
-  </Form>
 );

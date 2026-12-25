@@ -461,7 +461,7 @@ describe('the list that comes in parts', () => {
       const options = { donde: choices.donde.flatMap((group) => group.options), edad: choices.edad, depto: choices.depto };
       for (const [name, list] of Object.entries(options))
         for (const { value, count } of list)
-          expect(findPsychiatrists({ ...filters, [name]: value }), `${JSON.stringify(search)} ${value}`).toHaveLength(count);
+          expect(findPsychiatrists({ ...filters, [name]: value }), `${JSON.stringify(search)} ${value}`).toHaveLength(count!);
     }
   });
   test('the choice of the reader stays on the menu when it leaves nobody', () => {

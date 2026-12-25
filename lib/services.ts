@@ -1,6 +1,6 @@
 import { SERVICES } from '@/content/services';
 import type { Source } from './processes';
-import { withFilters } from './filters';
+import { chosenFrom, fits, given, listOf, withFilters, wordsFrom, type Several } from './filters';
 import { plain } from './text';
 
 /** What a service mainly is. `title` and `about` are for its own list, which is also a page for search engines. */
@@ -125,24 +125,21 @@ export const departmentsOf = (service: Service) => [...new Set(service.places.ma
 export const WHERE = [...[...new Set(SERVICES.flatMap(departmentsOf))].sort(byName), ONLINE];
 
 export interface Filters {
-  tipo?: Kind;
-  donde?: string;
-  para?: Person;
+  tipo?: Several<Kind>;
+  donde?: Several;
+  para?: Several<Person>;
   gratis?: 'si';
   q?: string;
 }
 /** Reads the address of the page; a value that does not exist counts as no filter. */
-export function filtersFrom(search: Record<string, string | string[] | undefined>): Filters {
-  const one = (key: string) => (typeof search[key] === 'string' ? search[key].trim().slice(0, 80) : '');
-  const [tipo, donde, para, q] = [one('tipo'), one('donde'), one('para'), one('q')];
-  return {
-    ...(Object.hasOwn(KINDS, tipo) && { tipo: tipo as Kind }),
-    ...(WHERE.includes(donde) && { donde }),
-    ...(Object.hasOwn(PEOPLE, para) && { para: para as Person }),
-    ...(one('gratis') === 'si' && { gratis: 'si' as const }),
-    ...(q && { q }),
-  };
-}
+export const filtersFrom = ({ tipo, donde, para, gratis, q }: Record<string, string | string[] | undefined>): Filters =>
+  given({
+    tipo: chosenFrom(tipo, kindKeys),
+    donde: chosenFrom(donde, WHERE),
+    para: chosenFrom(para, personKeys),
+    gratis: gratis === 'si' ? gratis : undefined,
+    q: wordsFrom(q),
+  });
 export const addressOf = (filters: Filters) => withFilters('/servicios', filters);
 
 const DRUGS = 'cocaina heroina marihuana cannabis pasta base crack drogadiccion drogadicto';
@@ -206,9 +203,9 @@ export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = S
       (service) =>
         // In a crisis no other filter hides who can help. Places to read or complain see nobody, so no age hides them.
         (crisis ||
-          ((!tipo || service.kind === tipo) &&
-            (!donde || (donde === ONLINE ? service.online : service.places.some((place) => place.department === donde))) &&
-            (!para || tipo === 'informacion' || service.people.includes(para)) &&
+          (fits(tipo, [service.kind]) &&
+            fits(donde, [...departmentsOf(service), ...(service.online ? [ONLINE] : [])]) &&
+            (fits(para, service.people) || (service.kind === 'informacion' && listOf(tipo).includes('informacion'))) &&
             (!gratis || service.free))) &&
         (!words.length || matches(wordsIn(service), words)),
     )
@@ -225,13 +222,14 @@ export const unsureServices = ({ para, ...rest }: Filters, from = SERVICES) =>
       para &&
       !isCrisis(rest.q) &&
       kind !== 'informacion' &&
-      !people.includes(para) &&
-      (para === 'familias' || people.every((person) => person === 'familias')),
+      !fits(para, people) &&
+      (listOf(para).includes('familias') || people.every((person) => person === 'familias')),
   );
 
 /** Filters that are a page of their own for search engines: one kind, what costs nothing, or one department with enough in it. */
 export const isOwnPage = (filters: Filters) => {
   const [only, ...more] = Object.keys(filters);
+  if (Object.values(filters).some((chosen) => typeof chosen !== 'string')) return false;
   return !more.length && (only === 'tipo' || only === 'gratis' || (only === 'donde' && findServices(filters).length >= 3));
 };
 export const FILTER_PAGES: Filters[] = [
