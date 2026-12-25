@@ -26,12 +26,19 @@ function claude() {
 
 /**
  * Asks Claude for an answer with the shape of `schema`. The answer is stored before anybody uses it, and the
- * same question is answered from there: a run that is cut short does not ask again.
+ * same question is answered from there: a run that is cut short does not ask again. `pictures` are PNG files.
  */
-export async function ask<T>(purpose: string, tier: ClaudeTier, schema: ZodType<T>, system: string, prompt: string): Promise<T> {
-  const key = createHash('sha256')
-    .update(JSON.stringify([tier, system, prompt]))
-    .digest('hex');
+export async function ask<T>(
+  purpose: string,
+  tier: ClaudeTier,
+  schema: ZodType<T>,
+  system: string,
+  prompt: string,
+  pictures: Uint8Array[] = [],
+): Promise<T> {
+  const question = createHash('sha256').update(JSON.stringify([tier, system, prompt]));
+  for (const picture of pictures) question.update(picture);
+  const key = question.digest('hex');
   const known = get<{ answer: string }>('SELECT answer FROM answers WHERE key = ?', key);
   if (known) return schema.parse(JSON.parse(known.answer));
   if (++calls > CALLS_PER_RUN) throw new NoAnswer('tope de consultas de esta corrida');
@@ -44,7 +51,18 @@ export async function ask<T>(purpose: string, tier: ClaudeTier, schema: ZodType<
         model,
         max_tokens: 8_000,
         system,
-        messages: [{ role: 'user', content: prompt }],
+        messages: [
+          {
+            role: 'user',
+            content: [
+              ...pictures.map((picture) => ({
+                type: 'image' as const,
+                source: { type: 'base64' as const, media_type: 'image/png' as const, data: Buffer.from(picture).toString('base64') },
+              })),
+              { type: 'text' as const, text: prompt },
+            ],
+          },
+        ],
         output_config: { format: zodOutputFormat(schema) },
       });
     });

@@ -1,27 +1,48 @@
-import { extractText, getDocumentProxy, inspectPages } from 'unpdf';
+import { extractImages, extractText, getDocumentProxy, inspectPages } from 'unpdf';
 
 /** Enough for any answer or report; a register printed whole is a table to look things up in, not a text to read. */
 const MAX_PAGES = 30;
-/** Of the page. The coat of arms of a letterhead covers far less. */
-const TABLE_SIZE = 0.2;
+/** Parts of the page. The coat of arms of a letterhead covers far less than the first; strips of a scan can be smaller. */
+const PICTURE_SIZE = 0.04;
+const PAGE_WITH_PICTURES = 0.2;
+/** What one question to the model can carry. */
+const MAX_PICTURES = 12;
+const MAX_PICTURE_BYTES = 3_500_000;
 
-/**
- * The text of a PDF. What could not be read of it, pages in pictures or past the limit, is said at the start: the
- * end gets cut further on, and a table nobody saw must not pass for one that says nothing.
- */
-export async function pdfText(bytes: ArrayBuffer) {
+export interface PdfContent {
+  text: string;
+  /** Tables and scanned text, as PNG, from the first page to the last and from top to bottom. */
+  pictures: Uint8Array[];
+  /** How many pictures were too many or too big, or could not be taken out. */
+  lost: number;
+  /** Said when the document is longer than what is read. */
+  cut: string;
+}
+
+export async function readPdf(bytes: ArrayBuffer): Promise<PdfContent> {
   // Verbosity 0: errors only. Worn fonts fill the log of the job with warnings.
   const pdf = await getDocumentProxy(new Uint8Array(bytes), { verbosity: 0 });
   try {
     const pages = Array.from({ length: Math.min(pdf.numPages, MAX_PAGES) }, (_, index) => index + 1);
     const { text } = await extractText(pdf, { pages, mergePages: true });
-    const seen = await inspectPages(pdf, { pages });
-    const pictures = seen.pages.filter((page) => page.imageCoverage > TABLE_SIZE).length;
-    return [
-      ...(pictures ? [`[Páginas con tablas o texto en imagen, que no se pudieron leer: ${pictures}.]`] : []),
-      ...(pdf.numPages > MAX_PAGES ? [`[Documento largo: se leyeron ${MAX_PAGES} de ${pdf.numPages} páginas.]`] : []),
-      text.trim(),
-    ].join('\n');
+    const { pages: seen } = await inspectPages(pdf, { pages });
+    const pictures: Uint8Array[] = [];
+    let lost = 0;
+    for (const [index, { imageCoverage }] of seen.entries()) {
+      if (imageCoverage < PICTURE_SIZE) continue;
+      const { width, height } = (await pdf.getPage(index + 1)).getViewport({ scale: 1 });
+      const found = (await extractImages(pdf, index + 1, { format: 'png' }))
+        .filter(({ bounds }) => bounds.width * bounds.height >= PICTURE_SIZE * width * height)
+        // A PDF counts from the bottom of the page.
+        .sort((a, b) => b.bounds.y + b.bounds.height - (a.bounds.y + a.bounds.height));
+      if (!found.length && imageCoverage > PAGE_WITH_PICTURES) lost++;
+      for (const { data } of found) {
+        if (pictures.length < MAX_PICTURES && data.length <= MAX_PICTURE_BYTES) pictures.push(data);
+        else lost++;
+      }
+    }
+    const cut = pdf.numPages > MAX_PAGES ? `[Documento largo: se leyeron ${MAX_PAGES} de ${pdf.numPages} páginas.]` : '';
+    return { text: text.trim(), pictures, lost, cut };
   } finally {
     await pdf.loadingTask.destroy();
   }

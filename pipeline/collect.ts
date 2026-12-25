@@ -69,12 +69,24 @@ export function giveUpOnText(item: { id: number; source: string; seen_at: string
     run("UPDATE items SET state = 'off', note = 'sin un texto que se pueda leer' WHERE id = ?", item.id);
 }
 
+/** How long a text waits for its pictures to be read. After that it goes on without them, and says so. */
+const PICTURE_DAYS = 2;
+const waitsForPictures = (item: { seen_at: string }) => Date.now() - Date.parse(item.seen_at) < PICTURE_DAYS * 86_400_000;
+
+/**
+ * Answers set aside before the pictures were read (December 2026) are read again, once: the new text does not carry
+ * these words. Exported for its test.
+ */
+export const readPicturesOfOldAnswers = () =>
+  run("UPDATE items SET state = 'new', body = '', note = '' WHERE state = 'off' AND body LIKE '%en imagen, que no se pudieron leer: %'");
+
 /** Whether to ask again for a text that did not come: on every run the first day, then in one hour of each day. */
 export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Date()) =>
   at.getTime() - Date.parse(item.seen_at) < 86_400_000 || at.getUTCHours() === item.id % 24;
 
 /** Reads every source that is due, then the text of the new items that came without one. */
 export async function collect() {
+  readPicturesOfOldAnswers();
   const lines = await mapLimit(
     SOURCES.filter((source) => isReadable(source) && isDue(source)),
     5,
@@ -87,7 +99,7 @@ export async function collect() {
     .slice(0, 60);
   await mapLimit(bare, 3, async (item) => {
     try {
-      const body = await readBody(item.url, sourceOf(item.source));
+      const body = await readBody(item.url, sourceOf(item.source), waitsForPictures(item));
       if (body) run('UPDATE items SET body = ? WHERE id = ?', body.slice(0, 20_000), item.id);
       else giveUpOnText(item);
     } catch (error) {

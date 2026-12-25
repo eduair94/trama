@@ -2,12 +2,13 @@ import { closeIssues } from '@/lib/newsletter';
 import { collect } from './collect';
 import { sendIssues } from './newsletter';
 import { psychiatrists } from './psychiatrists';
+import { references } from './references';
 import { research } from './research';
 import { triage } from './triage';
 import { alert, backup, clean } from './upkeep';
 import { write } from './write';
 
-/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists` and `research` have none: a person runs them and reads what changed. */
+/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists` and `references` run every week in .github/workflows, and `research` has none: a person runs it and reads what changed. */
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   collect,
   triage,
@@ -19,6 +20,7 @@ const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   alert,
   psychiatrists,
   research,
+  references,
 };
 
 let failed = false;

@@ -4,7 +4,9 @@ import { oldestDay, type SourceConfig } from '@/lib/sources';
 import { clip } from '@/lib/text';
 import { fetchBytes, fetchJson, fetchText } from './http';
 import { readParliament } from './parliament';
-import { pdfText } from './pdf';
+import { NoAnswer } from './ai';
+import { readPdf, type PdfContent } from './pdf';
+import { readPictures } from './pictures';
 
 export interface Found {
   url: string;
@@ -317,8 +319,32 @@ const withoutResolution = (answer: string) => {
   return end > 300 ? answer.slice(0, end).trim() : answer;
 };
 
-/** An answer of the ministry: what was asked is on its page, what it said is in the attached PDF. */
-async function answerText(html: string, base: string) {
+/** The rows of the pictures, and what was left unread. `wait`: when the model does not answer, the whole text waits for it. */
+async function picturesText({ pictures, lost }: Pick<PdfContent, 'pictures' | 'lost'>, wait: boolean) {
+  let rows: string[] = [];
+  let unread = lost;
+  if (pictures.length) {
+    try {
+      const read = await readPictures(pictures);
+      rows = read.rows;
+      unread += read.doubtful;
+    } catch (error) {
+      if (wait || !(error instanceof NoAnswer)) throw error;
+      unread += pictures.length;
+    }
+  }
+  return [
+    // First, because the end gets cut further on, and a table nobody read must not pass for one that says nothing.
+    unread ? `[Quedaron partes en imagen sin leer: ${unread}.]` : '',
+    rows.length ? `[Esto estaba en imagen en el documento y se pasó a texto:]\n${rows.join('\n')}\n[Fin de lo que estaba en imagen.]` : '',
+  ];
+}
+
+/**
+ * An answer of the ministry: what was asked is on its page, what it said is in the attached PDF, often in a table
+ * pasted as a picture.
+ */
+async function answerText(html: string, base: string, wait: boolean) {
   const $ = cheerio.load(html);
   const asked = $('main .Page-description').first().text().replace(/\s+/g, ' ').trim();
   const files = $('main a.Download')
@@ -326,12 +352,15 @@ async function answerText(html: string, base: string) {
     .map((link) => new URL($(link).attr('href') ?? '', base))
     .filter((file) => file.hostname === 'www.gub.uy' && /\.pdf$/i.test(file.pathname));
   const answers: string[] = [];
-  for (const file of files) answers.push(withoutResolution(await pdfText(await fetchBytes(file.href))));
+  for (const file of files) {
+    const pdf = await readPdf(await fetchBytes(file.href));
+    answers.push([...(await picturesText(pdf, wait)), pdf.cut, withoutResolution(pdf.text)].filter(Boolean).join('\n'));
+  }
   return answers.length ? [`Pedido: ${asked}`, ...answers].join('\n\n') : '';
 }
 
-/** The text of an item whose list did not bring it. */
-export async function readBody(url: string, source?: SourceConfig) {
+/** The text of an item whose list did not bring it. With `wait` it fails, to be asked again, while its pictures cannot be read. */
+export async function readBody(url: string, source?: SourceConfig, wait = true) {
   const html = await fetchText(url);
-  return source?.reader === 'answers' ? answerText(html, url) : articleText(html);
+  return source?.reader === 'answers' ? answerText(html, url, wait) : articleText(html);
 }

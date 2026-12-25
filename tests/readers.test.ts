@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { giveUpOnText, isTimeToRead, keep, saveItem, withoutRepeats } from '@/pipeline/collect';
+import { NoAnswer } from '@/pipeline/ai';
+import { giveUpOnText, isTimeToRead, keep, readPicturesOfOldAnswers, saveItem, withoutRepeats } from '@/pipeline/collect';
 import {
   articleText,
   cleanUrl,
@@ -15,8 +16,17 @@ import {
 } from '@/pipeline/readers';
 import { mentionsSubject } from '@/pipeline/subject';
 import { fetchText } from '@/pipeline/http';
-import { get, run } from '@/lib/db';
+import { all, get, run } from '@/lib/db';
 import { SOURCES } from '@/lib/sources';
+
+/** What each model reads in the pictures of a document. */
+let seen: (tier: string, pictures: Uint8Array[]) => string[] = () => [];
+vi.mock('@/pipeline/ai', async (original) => ({
+  ...(await original<typeof import('@/pipeline/ai')>()),
+  ask: async (_purpose: string, tier: string, _schema: unknown, _system: string, _prompt: string, pictures: Uint8Array[]) => ({
+    rows: seen(tier, pictures),
+  }),
+}));
 
 test('tracking parameters and anchors do not make a new address', () => {
   expect(cleanUrl('/nota?id=3&utm_source=x&fbclid=y#z', 'https://a.uy/')).toBe('https://a.uy/nota?id=3');
@@ -258,16 +268,50 @@ describe('answers of the ministry to requests for information', () => {
     expect(body).toMatch(/^Pedido: Si hay productos con lisdexanfetamina\n\nAprobadas sin lanzamiento: 47669\./);
     expect(body).not.toMatch(/VISTO|Autorizase|imagen|Documento largo/);
   });
-  test('says what it could not read, before the part that gets cut', async () => {
-    const read = (...pages: string[]) => {
-      site((url) => (url.endsWith('.pdf') ? pdf(...pages) : `<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>`));
-      return readBody('https://www.gub.uy/r/1', source);
+  const report = Array<string>(29).fill('Informe del Departamento.');
+  const read = (pages: string[], wait?: boolean) => {
+    site((url) => (url.endsWith('.pdf') ? pdf(...pages) : `<main><a class="Download" href="https://www.gub.uy/f/r.pdf">r</a></main>`));
+    return readBody('https://www.gub.uy/r/1', source, wait);
+  };
+  const withPicture = [...report.slice(0, 14), PICTURE, 'VISTO: la solicitud.'];
+  test('a long document says how much of it was read', async () => {
+    expect(await read([...report, 'Hoja 30', 'Hoja 31'])).toMatch(/se leyeron 30 de 31 páginas.*Hoja 30$/s);
+  });
+  test('of a table in a picture only the rows two models read alike count, and what is in doubt is said', async () => {
+    seen = (tier, pictures) => {
+      expect(pictures).toHaveLength(1);
+      expect([...pictures[0]!.slice(1, 4)]).toEqual([...Buffer.from('PNG')]);
+      return [
+        'Paliperidona | 47224 | PRODUCTO SIN COMERCIALIZACIÓN',
+        tier === 'opus' ? 'Otra | EN TRÁMITE' : 'Otra | APROBADA',
+        'Va | [ilegible]',
+      ];
     };
-    const report = Array<string>(29).fill('Informe del Departamento.');
-    expect(await read(...report.slice(0, 14), PICTURE, 'VISTO: la solicitud.')).toMatch(
-      /en imagen, que no se pudieron leer: 1\.\]\n(?!.*VISTO)/s,
+    const body = await read(withPicture);
+    expect(body).toMatch(
+      /partes en imagen sin leer: 2\.\]\n\[Esto estaba en imagen.*\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\n\[Fin/,
     );
-    expect(await read(...report, 'Hoja 30', 'Hoja 31')).toMatch(/se leyeron 30 de 31 páginas.*Hoja 30$/s);
+    expect(body).not.toMatch(/Otra|ilegible|VISTO/);
+  });
+  test('without the model the text waits, and in the end goes on saying what is missing', async () => {
+    seen = () => {
+      throw new NoAnswer('sin respuesta');
+    };
+    await expect(read(withPicture)).rejects.toThrow(NoAnswer);
+    expect(await read(withPicture, false)).toMatch(/partes en imagen sin leer: 1\.\]\nInforme del Departamento/);
+  });
+  test('an answer set aside before its pictures could be read is read again, once', () => {
+    const add = (url: string, body: string) =>
+      saveItem(source.id, { url: `https://a.uy/${url}`, title: url, excerpt: '', body, published: '2026-07-06T12:00:00Z' });
+    add('vieja', '[Páginas con tablas o texto en imagen, que no se pudieron leer: 3.]\nInforme');
+    add('nueva', '[Quedaron partes en imagen sin leer: 1.]\nInforme');
+    run("UPDATE items SET state = 'off'");
+    readPicturesOfOldAnswers();
+    expect(all("SELECT title, state, body = '' AS bare FROM items ORDER BY title").map((row) => ({ ...(row as object) }))).toEqual([
+      { title: 'nueva', state: 'off', bare: 0 },
+      { title: 'vieja', state: 'new', bare: 1 },
+    ]);
+    run('DELETE FROM items');
   });
   test('a text that does not come is asked for on every run for a day, and then once a day', () => {
     const item = { id: 26, seen_at: '2026-12-20T10:00:00Z' };
