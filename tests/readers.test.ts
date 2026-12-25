@@ -291,7 +291,7 @@ describe('answers of the ministry to requests for information', () => {
     };
     const body = await read(withPicture);
     expect(body).toMatch(
-      /partes en imagen sin leer: 2\.\]\n\[Esto estaba en imagen.*\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\n\[Fin/,
+      /partes en imagen sin leer: 2\.\]\n\n\[Esto estaba en imagen.*\nPaliperidona \| 47224 \| PRODUCTO SIN COMERCIALIZACIÓN\n\[Fin/,
     );
     expect(body).not.toMatch(/Otra|ilegible|VISTO|Autorízase/);
   });
@@ -314,7 +314,7 @@ describe('answers of the ministry to requests for information', () => {
       throw new NoAnswer('sin respuesta');
     };
     await expect(read(withPicture)).rejects.toThrow(NoAnswer);
-    expect(await read(withPicture, false)).toMatch(/partes en imagen sin leer: 1\.\]\nInforme del Departamento/);
+    expect(await read(withPicture, false)).toMatch(/partes en imagen sin leer: 1\.\]\n\nInforme del Departamento/);
   });
   test('an answer set aside before its pictures could be read is read again, once', () => {
     const add = (url: string, body: string) =>
