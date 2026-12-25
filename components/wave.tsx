@@ -44,7 +44,8 @@ function wave(surface: HTMLElement, place?: { clientX: number; clientY: number }
     delete surface.dataset.wave;
     surface.style.removeProperty('--wave-x');
     surface.style.removeProperty('--wave-y');
-    if (!surface.style.length) surface.removeAttribute('style');
+    // Read before it is taken off: Chrome writes the attribute late, and would bring it back empty.
+    if (!surface.getAttribute('style')) surface.removeAttribute('style');
   }, duration);
 }
 

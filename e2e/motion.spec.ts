@@ -88,7 +88,7 @@ test('a press sends a wave from the finger, over the whole sheet of an entry, an
 for (const [what, path, selector] of [
   ['a button', '/servicios', 'main .action'],
   ['a sheet', '/noticias', 'main .entry'],
-  ['the help button', '/noticias', 'header .press'],
+  ['the help button', '/noticias', 'header .press:visible'],
 ] as const)
   for (const side of ['left', 'right', 'top', 'bottom'])
     test(`${what} pressed at its ${side} edge is pressed`, async ({ page }) => {

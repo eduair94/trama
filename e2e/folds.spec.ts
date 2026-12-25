@@ -17,6 +17,7 @@ const PAGES = [
   '/consulta',
   '/familias',
   '/apps',
+  '/recursos',
   '/datos',
   '/psiquiatras/mapa',
   '/investigacion/trabajos',
