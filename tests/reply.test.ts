@@ -83,7 +83,7 @@ test('nothing goes out without a text, without an address or without the key', a
   expect(await answer(id, '  ')).toBe('sin-respuesta');
   expect(await answer(message(''), 'Hola')).toBe('ya-atendido');
   state.reviewer = false;
-  expect(await answer(id, 'Hola')).toBeNull();
+  expect(await answer(id, 'Hola')).toBe('sesion');
   expect(state.mails).toHaveLength(0);
   expect(isDone(id)).toBe(false);
 });

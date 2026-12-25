@@ -23,13 +23,15 @@ const STATES: Record<string, string> = {
 const ERRORS: Record<string, string> = {
   clave: 'esa clave no es correcta.',
   limite: 'hubo demasiados intentos. Probá en diez minutos.',
+  sesion: 'la sesión venció y tu respuesta no se guardó. Entrá de nuevo y volvé a escribirla.',
   incompleta: 'la nota necesita título, resumen y texto.',
   'no-esta': 'esa nota ya no existe.',
   'ya-atendido': 'ese mensaje ya estaba atendido, o no dejó un correo.',
   'sin-respuesta': 'la respuesta estaba vacía.',
-  enviandose: 'esa respuesta ya se está enviando. Si en quince minutos el mensaje sigue acá, no sabemos si salió.',
+  enviandose:
+    'ya hay una respuesta en camino para ese mensaje. Lo que escribiste recién no se guardó: en quince minutos podés mandar otra.',
   'no-salio': 'la respuesta no salió. Quedó guardada en el mensaje: probá de nuevo.',
-  dudosa: 'no sabemos si la respuesta salió. Quedó guardada en el mensaje.',
+  dudosa: 'no sabemos si la respuesta salió. Quedó guardada en el mensaje; en quince minutos se puede mandar otra vez.',
 };
 
 const Login = ({ error }: { error?: string }) => (
@@ -139,7 +141,10 @@ function Panel() {
                 <form action="/api/revision" method="post" className="space-y-3">
                   <input type="hidden" name="id" value={message.id} />
                   {message.sending_at && (
-                    <Small>Esta respuesta empezó a enviarse y no sabemos si salió. Fijate en Resend antes de mandarla otra vez.</Small>
+                    <Small>
+                      Esta respuesta empezó a enviarse y no sabemos si salió. Fijate en Resend antes de mandarla otra vez, quince minutos
+                      después.
+                    </Small>
                   )}
                   <Field label={`Respuesta al mensaje ${message.id}`} hint={`Sale de ${SITE.mail}. Si te contestan, llega a esa casilla.`}>
                     {(ids) => (

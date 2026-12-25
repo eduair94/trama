@@ -52,7 +52,7 @@ export async function POST(request: Request) {
       ? goTo('/revision', { 'Set-Cookie': sessionCookie() })
       : goTo('/revision?estado=clave');
   }
-  if (!(await isReviewer())) return goTo('/revision');
+  if (!(await isReviewer())) return goTo(action === 'responder' ? '/revision?estado=sesion' : '/revision');
   if (action === 'salir') return goTo('/revision', { 'Set-Cookie': closedCookie });
 
   const id = Number(field(form, 'id', 12));
