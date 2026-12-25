@@ -2741,17 +2741,23 @@ export const DROGAS: Service[] = [
       },
     ],
     mail: 'alanonuruguay@gmail.com',
+    site: 'https://www.facebook.com/alanon.org.uy/',
     online: true,
     unknowns: [
-      'El 24 de diciembre de 2026 su página, alanon.org.uy, no abría. Los datos salen de una copia de marzo de 2026 y de un directorio de organizaciones de 2024.',
+      'El 24 y el 25 de diciembre de 2026 su página, alanon.org.uy, no abría. La lista de grupos sale de una copia de marzo de 2026.',
       'La lista de grupos virtuales que leímos es de julio de 2025.',
       'No encontramos las direcciones ni los horarios de los grupos presenciales.',
       'No encontramos un grupo activo de Alateen, para adolescentes.',
       'No encontramos dicho en su página que sea gratis. Preguntá al llamar.',
     ],
-    caveat: 'Su página no abría el día que la revisamos. Llamá antes de ir.',
-    checkedOn: '2026-12-24',
+    caveat:
+      'Su página no abría cuando la revisamos. El teléfono, el correo y la dirección están en su Facebook, que tenía publicaciones de diciembre de 2026. Llamá antes de ir.',
+    checkedOn: '2026-12-25',
     sources: [
+      {
+        name: 'Al-Anon Uruguay en Facebook',
+        url: 'https://www.facebook.com/alanon.org.uy/',
+      },
       {
         name: 'Al-Anon Uruguay: grupos (copia de marzo de 2026)',
         url: 'https://web.archive.org/web/20260308164809/https://alanon.org.uy/inicio/index.php/directorio-de-reuniones',

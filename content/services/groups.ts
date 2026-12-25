@@ -892,23 +892,36 @@ export const APOYO: Service[] = [
     access: ['Llamar o escribir.'],
     places: [
       {
-        address: 'General Flores 490',
+        address: 'Generales Flores 490',
         city: 'Tacuarembó',
         department: 'Tacuarembó',
       },
     ],
     phones: [
       {
+        number: '092 307 730',
+        note: 'Es el que figura en su página de Facebook',
+      },
+      {
         number: '4634 4965',
+        note: 'De una ficha de 2020',
       },
     ],
     mail: 'atatea.uy@gmail.com',
     site: 'https://web.facebook.com/atatea2014/',
     unknowns: ['Si el centro de atención que se proponía crear funciona', 'Precio', 'Horario'],
     caveat:
-      'Los datos los carga la organización en el Mapeo de la Sociedad Civil, un directorio que no es oficial. La ficha es de enero de 2020. Llamá antes de ir.',
-    checkedOn: '2026-12-24',
+      'Su página de Facebook seguía activa en diciembre de 2026, con este celular, esta dirección y este correo. En 2022 contaron que iban a arreglar otro local en el barrio Ferrocarril: preguntá dónde atienden antes de ir.',
+    checkedOn: '2026-12-25',
     sources: [
+      {
+        name: 'ATATEA en Facebook',
+        url: 'https://www.facebook.com/atatea2014/',
+      },
+      {
+        name: 'Radio Tabaré, campaña de ATATEA (2022)',
+        url: 'https://www.radiotabare.com.uy/tacuarembo-campana-de-atatea-2022/',
+      },
       {
         name: 'Mapeo de la Sociedad Civil: ATATEA',
         url: 'https://www.mapeosociedadcivil.uy/organizaciones/asociacion-tacuaremboense-del-trastorno-del-espectro-autista/',
@@ -1089,7 +1102,7 @@ export const APOYO: Service[] = [
         address: '25 de Agosto 775',
         city: 'San Carlos',
         department: 'Maldonado',
-        note: 'Es la dirección de la asociación en una ficha de 2015',
+        note: 'Es la dirección de la asociación, en publicaciones de 2015 y 2019',
       },
     ],
     phones: [
@@ -1098,11 +1111,20 @@ export const APOYO: Service[] = [
       },
     ],
     mail: 'afujesancarlos@hotmail.com',
-    unknowns: ['Horario', 'Precio', 'Requisitos para entrar', 'Si el teléfono de 2015 sigue siendo el mismo'],
+    unknowns: [
+      'Horario',
+      'Precio',
+      'Requisitos para entrar',
+      'Si el teléfono sigue siendo el mismo: la última vez que lo vimos publicado fue en 2019',
+    ],
     caveat:
-      'Los datos los carga la organización en el Mapeo de la Sociedad Civil, un directorio que no es oficial. La ficha con el teléfono es de septiembre de 2015. Que el centro funciona lo dice el acta de la Junta de abril de 2026.',
-    checkedOn: '2026-12-24',
+      'El teléfono y la dirección salen de una ficha de 2015 y de una nota local de 2019, que coinciden. Que el centro funciona lo dice el acta de la Junta de abril de 2026.',
+    checkedOn: '2026-12-25',
     sources: [
+      {
+        name: 'JBC de Piriápolis, nota sobre la asociación (2019)',
+        url: 'https://www.jbcdepiriapolis.com.uy/2019/05/maldonado-tuvo-por-primera-vez-una.html',
+      },
       {
         name: 'Mapeo de la Sociedad Civil: AFUJE',
         url: 'https://www.mapeosociedadcivil.uy/organizaciones/asociacion-de-funcionarios-jubilados-de-la-ensenanza-de-san-carlos/',
@@ -1125,16 +1147,20 @@ export const APOYO: Service[] = [
       'También orienta a familiares, amigos y empleadores que quieren saber cómo ayudar.',
     ],
     offers: ['Acompañamiento individual', 'Grupos de WhatsApp', 'Encuentros virtuales'],
-    access: ['Escribir a la fundación y pedir el contacto de Uruguay.'],
+    access: ['Escribir a la fundación, por correo o por el formulario de su página, y pedir el contacto de Montevideo.'],
     places: [],
     phones: [],
     mail: 'coordinadoraseea@gmail.com',
     site: 'https://www.eraenabril.org/',
     online: true,
-    unknowns: ['Un contacto directo en Uruguay', 'Precio', 'Fechas de los encuentros'],
+    unknowns: [
+      'Un teléfono o correo propio de Uruguay: la página nombra a una referente en Montevideo, pero no dice cómo ubicarla',
+      'Precio',
+      'Fechas de los encuentros',
+    ],
     caveat:
       'Lo que hace en Uruguay lo contó un diario de Maldonado en octubre de 2026. El mail es el de la fundación en Argentina, de una página de 2023.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     sources: [
       {
         name: 'Diario La R, duelo perinatal (octubre de 2026)',

@@ -31,11 +31,12 @@ export const TRANSPORT: Benefit[] = [
     steps: [
       'Bajá el formulario médico de la página del trámite.',
       'Pedile a tu médico tratante que lo complete entero, con la frecuencia de consultas y de rehabilitación.',
-      'Llevá todo a Soriano 1426, planta baja.',
+      'Llevá todo a Soriano 1426, planta baja, de lunes a viernes de 10 a 15:45 h. El segundo miércoles de cada mes cierra a las 14 h.',
+      'También podés ir de 11 a 15 h a Michigan y Aconcagua, Malvín (primer jueves del mes); a José de Etchegaray 2287, Campo Galusso (primer y tercer martes); o a Aparicio Saravia 3250 (tercer jueves).',
       'Cuando te avisen, retirá la tarjeta en un local de atención integral del STM.',
       'Para renovar, presentá un formulario médico nuevo un mes antes de que venza.',
     ],
-    time: 'Dura 5 años en esquizofrenia, psicosis crónicas y trastorno obsesivo compulsivo. Dura 1 año en depresión, trastorno bipolar, de ansiedad, de personalidad y estrés postraumático, entre otros. No encontramos cuánto demora la respuesta.',
+    time: 'Dura 5 años en esquizofrenia, psicosis crónicas y trastorno obsesivo compulsivo. Dura 1 año en depresión, trastorno bipolar, de ansiedad, de personalidad y estrés postraumático, entre otros. El mismo reglamento también nombra la depresión mayor entre las de 5 años: lo define el médico de la Intendencia. No encontramos cuánto demora la respuesta.',
     cost: 'La primera vez, 1 boleto común. La segunda, 2 boletos. La tercera y la cuarta, 4. Desde la quinta, 6.',
     ifDenied: 'No encontramos un procedimiento de apelación publicado. Podés consultar a la línea de asistencia social de la Intendencia.',
     phones: [
@@ -56,8 +57,8 @@ export const TRANSPORT: Benefit[] = [
       'Si los boletos sirven en líneas suburbanas fuera de Montevideo.',
     ],
     caveat:
-      'Horario: lunes a viernes de 10 a 15:45 h; el segundo miércoles de cada mes, de 10 a 14 h. La cantidad de boletos sale de un reglamento médico tramitado en 2024 que la Intendencia tiene en su nube, y no vimos la resolución que lo aprueba. La guía del MIDES todavía dice 960 boletos por año. Preguntá cuántos te tocan. También toman el trámite, ciertos días, en los municipios D y E.',
-    checkedOn: '2026-12-24',
+      'La cantidad de boletos sale de un reglamento médico tramitado en 2024 que la Intendencia tiene en su nube, y no vimos la resolución que lo aprueba. La guía del MIDES todavía dice 960 boletos por año. Preguntá cuántos te tocan.',
+    checkedOn: '2026-12-25',
     sources: [
       {
         name: 'Intendencia de Montevideo, Tarjeta de Gestión Social',
