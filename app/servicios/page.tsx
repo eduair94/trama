@@ -15,6 +15,7 @@ import {
   ONLINE,
   PEOPLE,
   RUN_BY,
+  unsureServices,
   WHERE,
   whereOf,
   type Filters,
@@ -57,6 +58,7 @@ const List = ({ services }: { services: Service[] }) => (
 export default async function Services({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(await searchParams);
   const found = findServices(filters);
+  const unsure = unsureServices(filters);
   const chosen = Object.keys(filters).length > 0;
   return (
     <>
@@ -152,15 +154,29 @@ export default async function Services({ searchParams }: { searchParams: Search 
           </div>
         </Section>
         {chosen ? (
-          <Section id="lista" title={found.length ? plural(found.length, 'servicio', 'servicios') : 'Ninguno con esos filtros'}>
-            {found.length ? (
-              <List services={found} />
-            ) : (
-              <p>
-                Probá con menos filtros o <Inside href="/servicios">mirá la lista completa</Inside>.
-              </p>
+          <>
+            <Section id="lista" title={found.length ? plural(found.length, 'servicio', 'servicios') : 'Ninguno con esos filtros'}>
+              {found.length ? (
+                <List services={found} />
+              ) : (
+                <p>
+                  {unsure.length > 0 && 'Fijate en los de abajo: pueden servirte. '}
+                  Probá con menos filtros o <Inside href="/servicios">mirá la lista completa</Inside>.
+                </p>
+              )}
+            </Section>
+            {unsure.length > 0 && (
+              <Section
+                id="sin-dato"
+                title={`${plural(unsure.length, 'servicio que no aclara', 'servicios que no aclaran')} a quién atiende${unsure.length === 1 ? '' : 'n'}`}
+              >
+                <p className="mb-3">
+                  Coinciden con lo demás que elegiste, pero su página no dice si atienden a ese grupo. Preguntá antes de ir.
+                </p>
+                <List services={unsure} />
+              </Section>
             )}
-          </Section>
+          </>
         ) : (
           <>
             <p className="mt-9">{plural(SERVICES.length, 'servicio', 'servicios')}, por tipo y en orden alfabético.</p>

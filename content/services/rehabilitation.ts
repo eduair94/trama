@@ -78,10 +78,12 @@ export const REHABILITACION: Service[] = [
       {
         number: '4266 8162',
         note: 'interno 138, Equipo de Salud Mental San Carlos, administración',
+        other: true,
       },
       {
         number: '4266 8162',
         note: 'interno 139, Equipo de Salud Mental San Carlos, policlínica y coordinación',
+        other: true,
       },
     ],
     mail: 'psiquiatria.sancarlos@asse.com.uy',
@@ -414,7 +416,7 @@ export const REHABILITACION: Service[] = [
     name: 'Centro Psicosocial Pando (ASSE)',
     kind: 'rehabilitacion',
     runBy: 'publico',
-    people: ['adultos'],
+    people: ['adultos', 'mayores'],
     summary: 'Centro diurno público para mayores de 18 años de todo Canelones con trastornos mentales severos.',
     about: [
       'En octubre de 2025 iban unas 50 personas.',
@@ -471,7 +473,7 @@ export const REHABILITACION: Service[] = [
     name: 'Centro Psicosocial Sur Palermo (Fundación Mentalis)',
     kind: 'rehabilitacion',
     runBy: 'sociedad-civil',
-    people: ['adultos', 'familias'],
+    people: ['adultos', 'mayores', 'familias'],
     summary:
       'Centro de una fundación sin fines de lucro, en Montevideo, para la rehabilitación de jóvenes y adultos con trastornos mentales severos y persistentes.',
     about: [
@@ -781,7 +783,7 @@ export const REHABILITACION: Service[] = [
     name: 'Clínica Senderos',
     kind: 'rehabilitacion',
     runBy: 'privado',
-    people: ['adolescentes', 'adultos', 'familias'],
+    people: ['adolescentes', 'adultos', 'mayores', 'familias'],
     summary:
       'Casa privada de medio camino y centro de día en Montevideo para personas desde los 16 años con un trastorno mental persistente que estén estables.',
     about: [
@@ -826,7 +828,8 @@ export const REHABILITACION: Service[] = [
     site: 'https://clinicasenderos.uy/',
     hours: 'Centro de día: todos los días del año de 8 a 20.',
     unknowns: ['Cuánto sale por mes', 'Cuántos lugares tiene', 'Si se puede ir al centro de día algunos días sueltos'],
-    caveat: 'No atiende urgencias. Ante una crisis, la propia clínica indica llamar a la emergencia de tu prestador o al 911.',
+    caveat:
+      'En una lista del Ministerio de Salud Pública de marzo de 2023 figura con la habilitación pedida, todavía no otorgada. No encontramos una lista más nueva: pedí que te muestren la habilitación. No atiende urgencias. Ante una crisis, la propia clínica indica llamar a la emergencia de tu prestador o al 911.',
     checkedOn: '2026-12-24',
     sources: [
       {
@@ -856,7 +859,7 @@ export const REHABILITACION: Service[] = [
     name: 'Programa de Salud Mental del MIDES',
     kind: 'rehabilitacion',
     runBy: 'publico',
-    people: ['adultos'],
+    people: ['adultos', 'mayores'],
     summary:
       'Programa público de vivienda con apoyo, centros diurnos y atención para mayores de 18 años con problemas de salud mental o de drogas, muy vulnerables, que se atienden en ASSE.',
     about: [
@@ -914,7 +917,7 @@ export const REHABILITACION: Service[] = [
     name: 'Residencial Casa',
     kind: 'rehabilitacion',
     runBy: 'privado',
-    people: ['adultos'],
+    people: ['adultos', 'mayores'],
     summary:
       'Residencial privado de medio camino y de permanencia, en el centro de Montevideo, para personas adultas con un trastorno psiquiátrico.',
     about: [
@@ -984,7 +987,7 @@ export const REHABILITACION: Service[] = [
     name: 'Sámaras, plataforma laboral del MIDES',
     kind: 'rehabilitacion',
     runBy: 'publico',
-    people: [],
+    people: ['adultos', 'mayores'],
     summary: 'Plataforma pública de trabajo para personas en atención por salud mental o por problemas con drogas.',
     about: [
       'Es parte de la División de Salud Mental del MIDES.',

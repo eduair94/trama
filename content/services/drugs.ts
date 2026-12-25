@@ -181,7 +181,7 @@ export const DROGAS: Service[] = [
     name: 'Centro Aconcagua',
     kind: 'drogas',
     runBy: 'privado',
-    people: ['adolescentes', 'adultos', 'familias'],
+    people: ['adolescentes', 'adultos', 'mayores', 'familias'],
     summary:
       'Centro privado de Montevideo con internación, tratamiento de día y grupos de orientación para familias por consumo problemático de drogas.',
     about: [
@@ -189,7 +189,6 @@ export const DROGAS: Service[] = [
       'Hay tratamiento de día y también turnos de 4 horas para quien trabaja o estudia.',
       'El grupo de orientación recibe a la familia aunque la persona todavía no acepte tratarse.',
       'En Punta del Este ofrece atención ambulatoria, en persona y a distancia; no publica la dirección.',
-      'Según su página, sus centros están habilitados por el Ministerio de Salud Pública.',
     ],
     offers: [
       'Internación',
@@ -235,9 +234,14 @@ export const DROGAS: Service[] = [
     hours: 'Tratamiento de día de 8:15 a 18.',
     online: true,
     unknowns: ['Precio', 'Con qué mutualistas tiene convenio', 'Desde qué edad recibe a menores', 'Si la permanencia es voluntaria'],
-    caveat: 'Todo lo que se dice acá sale de la página del propio centro.',
+    caveat:
+      'En una lista del Ministerio de Salud Pública de marzo de 2023 figura con la habilitación pedida, todavía no otorgada. No encontramos una lista más nueva: pedí que te muestren la habilitación. Lo demás sale de la página del propio centro.',
     checkedOn: '2026-12-24',
     sources: [
+      {
+        name: 'MSP, listado de establecimientos psiquiátricos habilitados y en trámite',
+        url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-03/Res%20238%202023_removed%20(1).pdf',
+      },
       {
         name: 'Centro Aconcagua, Contacto',
         url: 'https://www.centroaconcagua.com/contacto/',
@@ -285,6 +289,7 @@ export const DROGAS: Service[] = [
     offers: ['Tratamiento residencial', 'Psicoterapia individual, grupal y familiar', 'Atención médica', 'Talleres'],
     access: [
       'Se entra solo a través del Ciudadela Montevideo.',
+      'Recibe desde los 17 años.',
       'Es para varones que vienen de ASSE o de INAU, según la hoja oficial.',
       'Pide haber probado antes un tratamiento ambulatorio y tener voluntad de entrar.',
     ],
@@ -360,7 +365,7 @@ export const DROGAS: Service[] = [
     name: 'Centro Izcalí',
     kind: 'drogas',
     runBy: 'privado',
-    people: ['adolescentes', 'adultos', 'familias'],
+    people: ['adolescentes', 'adultos', 'mayores', 'familias'],
     summary:
       'Comunidad terapéutica privada en Montevideo, con internación y tratamiento de día para personas con uso problemático de drogas.',
     about: [
@@ -421,7 +426,7 @@ export const DROGAS: Service[] = [
     name: 'Centro Regional CasAbierta',
     kind: 'drogas',
     runBy: 'publico',
-    people: ['adolescentes', 'adultos', 'familias'],
+    people: ['adolescentes', 'adultos', 'mayores', 'familias'],
     summary: 'Centro residencial de la red pública en Artigas para adolescentes y adultos con uso problemático de drogas.',
     about: [
       'Recibe a varones y mujeres que tienen indicación de tratamiento residencial.',
@@ -1153,6 +1158,7 @@ export const DROGAS: Service[] = [
       {
         number: '*1020',
         note: 'línea nacional de la misma red, 24 horas, gratis desde celular',
+        other: true,
       },
     ],
     site: 'https://www.gub.uy/junta-nacional-drogas/centros-ciudadela',
@@ -1274,7 +1280,7 @@ export const DROGAS: Service[] = [
     name: 'El Achique Casavalle',
     kind: 'drogas',
     runBy: 'publico',
-    people: ['adultos'],
+    people: ['adultos', 'mayores'],
     summary:
       'Centro diurno gratuito en Montevideo para varones mayores de 18 en situación de vulnerabilidad o con consumo problemático de sustancias.',
     about: ['Se va de día y se trabaja en grupo y con el barrio.', 'Busca rearmar vínculos y ayudar a retomar la vida en comunidad.'],
@@ -1360,7 +1366,7 @@ export const DROGAS: Service[] = [
     name: 'Fundación Manantiales',
     kind: 'drogas',
     runBy: 'sociedad-civil',
-    people: ['adolescentes', 'adultos', 'familias'],
+    people: ['adolescentes', 'adultos', 'mayores', 'familias'],
     summary: 'Fundación con sedes en Montevideo y Maldonado que ofrece internación y tratamiento ambulatorio por consumo de drogas.',
     about: [
       'También trabaja en Argentina y Estados Unidos.',
@@ -1481,6 +1487,7 @@ export const DROGAS: Service[] = [
       {
         number: '*1020',
         note: 'línea de drogas, gratis desde el celular, para que te orienten',
+        other: true,
       },
     ],
     mail: 'adicciones@inau.gub.uy',
@@ -1513,7 +1520,6 @@ export const DROGAS: Service[] = [
       'El plan está pensado para 9 meses y se ajusta a cada caso.',
       'Es laico y se entra por voluntad propia; si decidís irte, podés hacerlo.',
       'Durante el tratamiento no se puede vivir ahí con los hijos, pero hay llamadas todas las semanas.',
-      'Según su página, está habilitado por el Ministerio de Salud Pública y por Bomberos.',
     ],
     offers: [
       'Tratamiento residencial',
@@ -1545,7 +1551,11 @@ export const DROGAS: Service[] = [
     mail: 'consultas@irutape.uy',
     site: 'https://irutape.uy/',
     hours: 'Lunes a viernes de 9 a 18.',
-    unknowns: ['Precio antes de la beca', 'Edad mínima'],
+    unknowns: [
+      'La habilitación del Ministerio de Salud Pública: su página dice que la tiene, y no encontramos el documento oficial',
+      'Precio antes de la beca',
+      'Edad mínima',
+    ],
     caveat: 'A distancia es solo la entrevista inicial; el tratamiento es con alojamiento en Salto.',
     checkedOn: '2026-12-24',
     sources: [
@@ -2111,16 +2121,6 @@ export const DROGAS: Service[] = [
         ],
       },
       {
-        name: 'Hospital Vilardebó, para usuarios de ASSE',
-        department: 'Montevideo',
-        phones: [
-          {
-            number: '2209 1073',
-            note: 'interno 101/104',
-          },
-        ],
-      },
-      {
         name: 'Centro de Salud Cerro, para usuarios de ASSE',
         department: 'Montevideo',
         phones: [
@@ -2366,13 +2366,19 @@ export const DROGAS: Service[] = [
       'Preparación para volver a trabajar',
       'Trabajo con los vínculos familiares',
     ],
-    access: ['La página oficial no explica cómo se entra. Preguntá en el Ciudadela Durazno, 098.010.832, o en el de tu departamento.'],
+    access: ['La página oficial no explica cómo se entra. Preguntá en el Ciudadela Durazno o en el de tu departamento.'],
     places: [],
-    phones: [],
+    phones: [
+      {
+        number: '098 010 832',
+        note: 'Ciudadela Durazno, para preguntar cómo se entra',
+        other: true,
+      },
+    ],
     site: 'https://www.gub.uy/junta-nacional-drogas/tramites-y-servicios/servicios/residencial-durazno-espacio-atencion-especializada-region',
     hours: 'Las 24 horas.',
     unknowns: ['Teléfono y dirección', 'Edades', 'Cómo se entra y si hay que ser usuario de ASSE', 'Si tiene costo'],
-    caveat: 'El teléfono que figura en el texto es del Ciudadela Durazno, no del residencial.',
+    caveat: 'El teléfono es del Ciudadela Durazno, no del residencial.',
     checkedOn: '2026-12-24',
     sources: [
       {
@@ -2536,7 +2542,7 @@ export const DROGAS: Service[] = [
     name: 'UNITRA, Unidad de Trastornos Relacionados con el Alcohol',
     kind: 'drogas',
     runBy: 'universidad',
-    people: ['adolescentes', 'adultos'],
+    people: ['adolescentes', 'adultos', 'mayores'],
     summary: 'Unidad del Hospital de Clínicas para personas desde los 15 años con problemas por consumo de alcohol.',
     about: [
       'El tratamiento es ambulatorio, con grupos terapéuticos, controles clínicos y trabajo social.',

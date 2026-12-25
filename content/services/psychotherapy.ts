@@ -99,7 +99,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Atención psicológica gratuita de la Facultad de Psicología',
     kind: 'psicoterapia',
     runBy: 'universidad',
-    people: ['ninos', 'adolescentes', 'adultos', 'familias'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores', 'familias'],
     summary: 'Servicios psicológicos gratuitos de la Universidad de la República, atendidos por estudiantes avanzados con docentes.',
     about: [
       'Atienden estudiantes avanzados de la licenciatura, con apoyo de docentes.',
@@ -298,7 +298,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Clínica Psicoterapéutica Prado',
     kind: 'psicoterapia',
     runBy: 'privado',
-    people: ['ninos', 'adolescentes', 'adultos'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Clínica de terapia cognitivo conductual en el Prado, con equipo de varias disciplinas.',
     about: [
       'Según su página son 19 profesionales de psicología, psicopedagogía, fonoaudiología y psicomotricidad. Los presenta con nombre y título.',
@@ -358,7 +358,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Clínica Universitaria de la Salud (UCU), atención psicológica',
     kind: 'psicoterapia',
     runBy: 'universidad',
-    people: ['ninos', 'adolescentes', 'adultos', 'familias'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores', 'familias'],
     summary: 'Consulta psicológica de la Universidad Católica, con precio publicado y cupos limitados.',
     about: [
       'Atienden licenciados en Psicología que cursan un posgrado en psicoterapia. En los servicios de niños y adolescentes, la página aclara que los supervisan docentes.',
@@ -696,7 +696,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'SUAMOC, asistencia psicoterapéutica',
     kind: 'psicoterapia',
     runBy: 'sociedad-civil',
-    people: ['ninos', 'adolescentes', 'adultos'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Psicoterapia cognitivo conductual gratuita para personas de bajos recursos, y lista de terapeutas con precio diferencial.',
     about: [
       'En el servicio gratuito atienden psicólogos y psiquiatras ya recibidos que están terminando su formación en la institución. Los supervisan sus docentes, que figuran con nombre.',
@@ -751,7 +751,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Tu Terapia',
     kind: 'psicoterapia',
     runBy: 'privado',
-    people: [],
+    people: ['adultos', 'mayores'],
     summary: 'Plataforma para elegir psicólogo y hacer terapia en línea o en persona, con precio publicado.',
     about: [
       'Es un intermediario: conecta con psicólogos que figuran con nombre, y ellos responden por la terapia. La plataforma dice que no garantiza resultados.',
@@ -799,7 +799,7 @@ export const PSICOTERAPIA: Service[] = [
     name: 'Uruguay DBT',
     kind: 'psicoterapia',
     runBy: 'privado',
-    people: ['ninos', 'adolescentes', 'adultos'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Equipo de terapia dialéctico comportamental (DBT), con versiones para adultos, adolescentes y niños de 7 a 12 años.',
     about: [
       'Lo forman psicólogos, psicopedagogas y acompañantes terapéuticos, con psiquiatras que se suman cuando hace falta medicación. Los nombres figuran en su página.',

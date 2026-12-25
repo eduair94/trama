@@ -47,7 +47,7 @@ export const GUIDE: Record<Audience, Step[]> = {
     {
       title: 'Retirar medicación psiquiátrica',
       detail:
-        'Siempre con receta. Una receta puede cubrir hasta 90 días para benzodiacepinas y otros medicamentos para dormir, y hasta 180 días para el resto. La farmacia entrega cada mes lo de 30 días, y tu prestador no puede poner límites menores. El metilfenidato lleva una receta oficial naranja.',
+        'Siempre con receta. Una receta puede cubrir hasta 90 días para benzodiacepinas y otros medicamentos para dormir, y hasta 180 días para el resto. La farmacia entrega cada mes lo de 30 días, y tu prestador no puede poner límites menores. El metilfenidato lleva una receta oficial naranja: hasta 180 días si la hace psiquiatría, psiquiatría infantil o neuropediatría, y hasta 90 si es otra especialidad.',
       source: { name: 'IMPO, Decreto 454/976', url: 'https://www.impo.com.uy/bases/decretos/454-1976' },
     },
     {
@@ -113,6 +113,12 @@ export const GUIDE: Record<Audience, Step[]> = {
       source: { ...MENTAL_HEALTH_LAW, name: `${MENTAL_HEALTH_LAW.name}, artículo 33` },
     },
     {
+      title: 'Si es una niña, un niño o un adolescente',
+      detail:
+        'Para tratarlo hace falta el consentimiento informado de la madre, el padre o el tutor. También le piden el suyo, según su edad y cómo esté. Si un juez ordena una internación involuntaria, tiene que seguir además las reglas del Código de la Niñez y la Adolescencia.',
+      source: { ...MENTAL_HEALTH_LAW, name: `${MENTAL_HEALTH_LAW.name}, artículos 23 y 34` },
+    },
+    {
       title: 'Cuánto dura una internación',
       detail:
         'Lo más breve posible y con fines de tratamiento. No se puede internar ni alargar una internación por problemas sociales o de vivienda. Tampoco hay un tope de días de cobertura: tu prestador no puede cortarla por haber llegado a un límite.',
@@ -142,7 +148,7 @@ export const GUIDE: Record<Audience, Step[]> = {
     {
       title: 'Vivienda con apoyo y centros diurnos',
       detail:
-        'El MIDES tiene un programa para mayores de 18 años muy vulnerables que se atienden en ASSE. Lo puede pedir la propia persona, y depende de los cupos.',
+        'El MIDES tiene un programa en Montevideo y Canelones para mayores de 18 años muy vulnerables que se atienden en ASSE. Lo puede pedir la propia persona, y depende de los cupos.',
       mail: 'saludmentaldnps@mides.gub.uy',
       source: { name: 'MIDES, Programa de Salud Mental', url: 'https://guiaderecursos.mides.gub.uy/217965/programa-de-salud-mental' },
     },
@@ -157,7 +163,7 @@ export const GUIDE: Record<Audience, Step[]> = {
     {
       title: 'Qué tiene que decir una receta de psicofármacos',
       detail:
-        'Paciente, fármaco, concentración, forma farmacéutica, vía, dosis, intervalo, duración total, tu identificación y tu especialidad cuando corresponda. Si falta la dosis, el intervalo o la duración, la farmacia no puede hacer entregas sucesivas.',
+        'Fecha de emisión, paciente, fármaco, concentración, forma farmacéutica, vía, dosis, intervalo, duración total, tu identificación y tu especialidad cuando corresponda. Si falta la dosis, el intervalo o la duración, la farmacia no puede hacer entregas sucesivas.',
       source: {
         name: 'MSP, orientación técnica sobre el Decreto 66/026',
         url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Documento%20de%20orientaci%C3%B3n%20t%C3%A9cnica%20y%20operativa%20Dto%2066%20026_V03-.pdf',

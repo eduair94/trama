@@ -53,7 +53,7 @@ export const PUBLICO: Service[] = [
     name: 'Atención psicológica a personas afrodescendientes (SEADR)',
     kind: 'publico',
     runBy: 'universidad',
-    people: ['ninos', 'adolescentes', 'adultos'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Atención psicológica para personas afrodescendientes desde los 10 años que viven en el Municipio B de Montevideo.',
     about: [
       'Es un convenio entre la Facultad de Psicología y el Municipio B.',
@@ -139,7 +139,7 @@ export const PUBLICO: Service[] = [
     summary: 'Atención especializada a niños, adolescentes y sus familias cuando hubo maltrato, violencia o abuso sexual.',
     about: [
       'Trabajan con los niños y también orientan a la familia o a las personas de confianza.',
-      'Para denunciar o consultar está la Línea Azul, gratis desde todo el país. Podés no dar tu nombre.',
+      'Para denunciar o consultar está la Línea Azul, gratis desde todo el país. Podés no dar tu nombre. De noche no atiende: si hay peligro ahora, llamá al 911.',
     ],
     offers: ['Atención a niños y adolescentes', 'Orientación a la familia'],
     access: [],
@@ -147,7 +147,8 @@ export const PUBLICO: Service[] = [
     phones: [
       {
         number: '0800 5050',
-        note: 'Línea Azul, gratis. Desde celular: *5050',
+        note: 'Línea Azul, gratis. Desde celular: *5050. Lunes a viernes de 8 a 20, sábados y domingos de 9 a 19, feriados laborables de 10 a 16',
+        other: true,
       },
       {
         number: '2915 7317',
@@ -156,9 +157,13 @@ export const PUBLICO: Service[] = [
     ],
     mail: 'contacto@inau.gub.uy',
     site: 'https://inau.gub.uy/programas-asociados-situaciones-de-vulneracion-de-derechos/centro-de-atencion-ninos-y-ninas-victimas-de-maltrato-violencia-infantil-y-abuso-sexual',
-    unknowns: ['Dirección de los centros', 'Cómo se entra: la página no lo dice', 'Horario de la Línea Azul'],
+    unknowns: ['Dirección de los centros', 'Cómo se entra: la página no lo dice'],
     checkedOn: '2026-12-24',
     sources: [
+      {
+        name: 'INAU, Línea Azul',
+        url: 'https://inau.gub.uy/linea-azul',
+      },
       {
         name: 'INAU: centros de atención a víctimas',
         url: 'https://inau.gub.uy/programas-asociados-situaciones-de-vulneracion-de-derechos/centro-de-atencion-ninos-y-ninas-victimas-de-maltrato-violencia-infantil-y-abuso-sexual',
@@ -294,7 +299,7 @@ export const PUBLICO: Service[] = [
     name: 'Comuna Mujer',
     kind: 'publico',
     runBy: 'publico',
-    people: ['adolescentes', 'adultos'],
+    people: ['adolescentes', 'adultos', 'mayores'],
     summary: 'Atención psicosocial y jurídica gratuita para mujeres mayores de 15 años que viven o vivieron violencia, en Montevideo.',
     about: [
       'Son servicios de la Intendencia de Montevideo, en todos los municipios.',
@@ -1408,7 +1413,7 @@ export const PUBLICO: Service[] = [
     name: 'Hospital de Clínicas: psiquiatría y emergencia',
     kind: 'publico',
     runBy: 'universidad',
-    people: ['adolescentes', 'adultos'],
+    people: ['adolescentes', 'adultos', 'mayores'],
     summary:
       'Hospital de la Universidad de la República, con psiquiatría y emergencia las 24 horas para mayores de 15 años usuarios de ASSE.',
     about: [
@@ -1585,7 +1590,7 @@ export const PUBLICO: Service[] = [
     name: 'Salas de salud mental en hospitales generales de ASSE',
     kind: 'publico',
     runBy: 'publico',
-    people: ['adolescentes', 'adultos'],
+    people: ['adolescentes', 'adultos', 'mayores'],
     summary: 'Internación en salud mental dentro de hospitales públicos generales, para usuarios de ASSE.',
     about: [
       'Se entra por la emergencia del hospital, donde deciden si hace falta internar.',
@@ -1836,7 +1841,7 @@ export const PUBLICO: Service[] = [
     name: 'Servicios de atención a mujeres en situación de violencia (MIDES)',
     kind: 'publico',
     runBy: 'publico',
-    people: ['adultos'],
+    people: ['adultos', 'mayores'],
     summary: 'Atención psicosocial y legal para mujeres mayores de 18 años en situación de violencia de género, en todo el país.',
     about: [
       'Dependen del Ministerio de Desarrollo Social.',

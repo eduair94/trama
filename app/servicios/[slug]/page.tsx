@@ -62,6 +62,8 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
   const path = `/servicios/${service.slug}`;
   const kind = KINDS[service.kind];
+  const families = service.people.includes('familias');
+  const ages = service.people.filter((person) => person !== 'familias').map((person) => PEOPLE[person].toLowerCase());
   const others = findServices({ tipo: service.kind }).length - 1;
   return (
     <>
@@ -70,7 +72,17 @@ export default async function ServicePage({ params }: Props) {
       <Heading title={service.name}>
         <p>{service.summary}</p>
         <Small className="mt-2">{[kind.label, RUN_BY[service.runBy], whereOf(service)].filter(Boolean).join('. ')}.</Small>
-        {service.people.length > 0 && <Small>Para: {service.people.map((person) => PEOPLE[person].toLowerCase()).join(', ')}.</Small>}
+        {(ages.length > 0 || families) && (
+          <Small>
+            {[
+              ages.length > 0 && `Atiende a: ${ages.join(', ')}`,
+              families && (ages.length > 0 ? 'Recibe también a familiares' : 'Recibe a familiares'),
+            ]
+              .filter(Boolean)
+              .join('. ')}
+            .
+          </Small>
+        )}
         <Small>
           <Inside href="/servicios" alone>
             Todos los servicios

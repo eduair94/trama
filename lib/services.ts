@@ -77,6 +77,8 @@ export interface ServicePhone {
   number: string;
   /** "WhatsApp", "interno 5", "sólo mensajes". */
   note?: string;
+  /** It belongs to another team that can point the way. The page says so in `note`; search engines do not get it. */
+  other?: true;
 }
 /** One entry of `content/services/`. Whatever its pages do not say stays out, or goes in `unknowns`. */
 export interface Service {
@@ -84,7 +86,7 @@ export interface Service {
   name: string;
   kind: Kind;
   runBy: RunBy;
-  /** Who it sees, only when its page says it. */
+  /** Who it sees, only when its page says it. Adults include older people unless the page sets an upper age: then name both. */
   people: Person[];
   /** One sentence: what it is and for whom. */
   summary: string;
@@ -143,6 +145,26 @@ export const addressOf = (filters: Filters) => {
   return `/servicios${query && `?${query}`}`;
 };
 
+/** What people type, and the words the pages use for it. */
+const ALSO = new Map<string, string[]>([
+  ['alcoholismo', ['alcohol']],
+  ['alcoholico', ['alcohol']],
+  ['adiccion', ['droga', 'alcohol', 'adiccion']],
+  ['adicciones', ['droga', 'alcohol', 'adiccion']],
+  ['drogadiccion', ['droga']],
+  ['ludopatia', ['jugar', 'juego']],
+  ['tabaquismo', ['fumar']],
+  ['cigarrillo', ['fumar']],
+  ['anorexia', ['trastornos alimentarios']],
+  ['bulimia', ['trastornos alimentarios']],
+  ['esquizofrenia', ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
+  ['psicosis', ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
+  ['bipolar', ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
+  ['bipolaridad', ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
+]);
+/** The word without its ending, so "psicólogo" finds "psicología" and "talleres" finds "taller". Short words stay whole. */
+const stem = (word: string) => (word.length > 5 ? word.replace(/(es|[aeo]s|[aeos])$/, '') : word);
+
 const wordsIn = (service: Service) =>
   plain(
     [
@@ -151,9 +173,14 @@ const wordsIn = (service: Service) =>
       KINDS[service.kind].label,
       ...service.offers,
       ...service.about,
+      ...service.people.map((person) => PEOPLE[person]),
+      service.free ? 'gratis gratuito' : '',
       ...service.places.flatMap((place) => [place.name, place.city, place.department]),
     ].join(' '),
   );
+const matches = (text: string, words: string[]) =>
+  words.every((word) => [stem(word), ...(ALSO.get(word) ?? [])].some((option) => text.includes(option)));
+
 export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = SERVICES) => {
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
@@ -165,10 +192,14 @@ export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = S
         (!donde || (donde === ONLINE ? service.online : service.places.some((place) => place.department === donde))) &&
         (!para || service.people.includes(para)) &&
         (!gratis || service.free) &&
-        words.every((word) => wordsIn(service).includes(word)),
+        (!words.length || matches(wordsIn(service), words)),
     )
     .sort((a, b) => byName(a.name, b.name));
 };
+
+/** What fits the other filters but whose page does not say whom it sees: hiding it would read as "not for you". */
+export const unsureServices = ({ para, ...rest }: Filters, from = SERVICES) =>
+  para ? findServices(rest, from).filter(({ people }) => !people.some((person) => person === para || person !== 'familias')) : [];
 
 /** Filters that are a page of their own for search engines: one kind, or one department with enough in it. */
 export const isOwnPage = (filters: Filters) => {

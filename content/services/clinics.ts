@@ -116,7 +116,7 @@ export const CLINICA: Service[] = [
     name: 'Clínica CEEPAL',
     kind: 'clinica',
     runBy: 'privado',
-    people: ['ninos', 'adolescentes', 'adultos'],
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Centro de neurodesarrollo, lenguaje y aprendizaje, con evaluación de autismo y atención por Ayudas Extraordinarias de BPS.',
     about: [
       'El equipo reúne psiquiatría pediátrica, neuropediatría, psicología, psicopedagogía, fonoaudiología, psicomotricidad y terapia ocupacional. La dirección técnica figura con nombre y título.',

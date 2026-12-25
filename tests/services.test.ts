@@ -10,6 +10,7 @@ import {
   isOwnPage,
   kindKeys,
   ONLINE,
+  unsureServices,
   whereOf,
   type Service,
 } from '@/lib/services';
@@ -31,6 +32,9 @@ const textOf = (service: Service) => [
   ...(service.professionals ?? []),
   service.cost ?? '',
   service.caveat ?? '',
+  service.hours ?? '',
+  ...phonesOf(service).map((phone) => phone.note ?? ''),
+  ...service.places.flatMap((place) => [place.name ?? '', place.hours ?? '', place.note ?? '']),
 ];
 
 describe('entries', () => {
@@ -117,6 +121,36 @@ describe('search', () => {
     expect(slugs({ q: 'huerta salto' })).toEqual(['a']);
     expect(slugs({ q: 'nada' })).toEqual([]);
   });
+  test('people find a service with their own words', () => {
+    const own = [
+      service({ slug: 'aa', summary: 'Grupos para dejar el alcohol.', free: true }),
+      service({ slug: 'ta', summary: 'Clínica para trastornos alimentarios.' }),
+      service({ slug: 'ps', summary: 'Consultas de psicología.', free: true }),
+    ];
+    const find = (q: string) => findServices({ q }, own).map((found) => found.slug);
+    expect(find('alcoholismo')).toEqual(['aa']);
+    expect(find('Anorexia')).toEqual(['ta']);
+    expect(find('psicólogo gratis')).toEqual(['ps']);
+    expect(find('constructor')).toEqual([]);
+    for (const q of ['alcoholismo', 'esquizofrenia', 'anorexia', 'bulimia', 'psicologo gratis', 'ludopatia', 'adicciones', 'talleres'])
+      expect(findServices({ q }).length, q).toBeGreaterThan(0);
+  });
+  test('who a page does not name is shown apart, not hidden', () => {
+    const silent = [
+      ...LIST,
+      service({ slug: 's', name: 'Sin dato', people: [] }),
+      service({ slug: 'f', name: 'Familia', people: ['familias'] }),
+    ];
+    const unsure = (filters: Parameters<typeof findServices>[0]) => unsureServices(filters, silent).map((found) => found.slug);
+    expect(unsure({ para: 'adultos' })).toEqual(['f', 's']);
+    expect(unsure({ para: 'familias' })).toEqual(['s']);
+    expect(unsure({ para: 'adultos', tipo: 'psicoterapia' })).toEqual([]);
+    expect(unsure({ tipo: 'rehabilitacion' })).toEqual([]);
+    // The lines anybody can call are never missing for an adult who looks for help with drugs.
+    const drugs = { tipo: 'drogas', para: 'adultos' } as const;
+    const shown = [...findServices(drugs), ...unsureServices(drugs)].map((found) => found.slug);
+    for (const slug of ['linea-1020', 'ciudadela', 'alcoholicos-anonimos', 'narcoticos-anonimos']) expect(shown).toContain(slug);
+  });
   test('an address with values that do not exist is the whole list', () => {
     expect(filtersFrom({ tipo: 'constructor', donde: 'Marte', para: ['ninos'], gratis: 'no', q: ' ' })).toEqual({});
     const filters = filtersFrom({ tipo: 'drogas', q: 'salto' });
@@ -142,6 +176,7 @@ describe('search', () => {
 test('structured data says nothing the entry does not', () => {
   const data = serviceData(service({ places: [{ department: 'Salto', address: 'Calle 1' }] }));
   expect(data).not.toHaveProperty('telephone');
+  expect(serviceData(service({ phones: [{ number: '*1020', other: true }, { number: '2900 0000' }] })).telephone).toBe('2900 0000');
   expect(data.location[0]!.address).toEqual({
     '@type': 'PostalAddress',
     streetAddress: 'Calle 1',
