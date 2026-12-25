@@ -1,3 +1,4 @@
+import { CORRECTIONS } from '@/content/corrections';
 import { all, get, run } from './db';
 import { PROFESSIONAL_TOPICS, type Topic, type Treatment } from './site';
 import { list, plain, slugify } from './text';
@@ -204,3 +205,17 @@ export function sourcesOf(ids: number[]) {
 }
 
 export const isProfessional = (story: Story) => PROFESSIONAL_TOPICS.includes(story.topic);
+
+export const slugOf = (page: string) => page.replace('/noticias/', '');
+/** What was found wrong in a story: whoever writes it again must know it. */
+export const correctionsOf = (slug: string) => CORRECTIONS.filter((correction) => slugOf(correction.page) === slug);
+
+const HOURS_TO_REWRITE = 2;
+/** Stories told as corrected whose old text is still live, because no new version passed the checks. */
+export const uncorrected = (at = new Date()) =>
+  CORRECTIONS.filter(
+    ({ page, rewrite }) =>
+      rewrite &&
+      at.getTime() - Date.parse(rewrite) > HOURS_TO_REWRITE * 3_600_000 &&
+      get("SELECT id FROM stories WHERE slug = ? AND status = 'published' AND updated_at < ?", slugOf(page), rewrite),
+  ).length;

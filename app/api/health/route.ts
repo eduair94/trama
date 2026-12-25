@@ -2,7 +2,7 @@ import { get } from '@/lib/db';
 import { today } from '@/lib/dates';
 import { fridayOf, waitingFor } from '@/lib/newsletter';
 import { mailReady } from '@/lib/settings';
-import { MAX_ATTEMPTS } from '@/lib/stories';
+import { MAX_ATTEMPTS, uncorrected } from '@/lib/stories';
 
 /** What a deploy waits for, and what a monitor reads: the live commit, whether the site is gathering and how much waits, for a person or for the model. */
 export function GET() {
@@ -38,7 +38,7 @@ export function GET() {
       lastStory: stories?.last ?? null,
       lastRead: sources?.last ?? null,
       failingSources: sources?.failing ?? 0,
-      waiting: { ...waiting, unsent },
+      waiting: { ...waiting, unwritten: (waiting?.unwritten ?? 0) + uncorrected(), unsent },
       newest,
     },
     { headers: { 'Cache-Control': 'no-store' } },
