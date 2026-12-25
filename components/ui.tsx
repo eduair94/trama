@@ -172,7 +172,7 @@ export const Box = ({
 }: {
   title?: string;
   tone?: 'wash' | 'yellow';
-  level?: 2 | 4;
+  level?: 2 | 3 | 4;
   children: ReactNode;
   className?: string;
 }) => {

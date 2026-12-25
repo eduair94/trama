@@ -1,6 +1,7 @@
 import { CatalogBox, GapLinks, ThemeCounts, WorkList } from '@/components/research';
 import { SearchForm } from '@/components/forms';
-import { Box, Columns, Heading, Inside, Section } from '@/components/ui';
+import { Box, Bullets, Columns, Heading, Inside, Section } from '@/components/ui';
+import { CONCLUSIONS } from '@/content/conclusions';
 import { GAPS } from '@/content/research-gaps';
 import { staticMetadata } from '@/lib/metadata';
 import { RECENT_FROM, recent, THEME_COUNTS, WORKS } from '@/lib/research';
@@ -46,6 +47,27 @@ export default function Research() {
             </Inside>
             <Inside href="/investigacion/cruces" alone strong>
               Dónde se investiga y dónde hace falta
+            </Inside>
+          </p>
+        </Section>
+        <Section title="Qué aparece al cruzar los datos">
+          <p className="mb-3 max-w-text">
+            Pusimos juntos estudios y cifras oficiales que estaban por separado. Salieron {CONCLUSIONS.length} conclusiones que no
+            encontramos publicadas, cada una con sus límites y una tesis posible. Por ejemplo:
+          </p>
+          <Bullets
+            items={CONCLUSIONS.slice(0, 3).map(({ id, title }) => (
+              <Inside key={id} href={`/investigacion/conclusiones#${id}`}>
+                {title}
+              </Inside>
+            ))}
+          />
+          <p className="mt-3 flex flex-wrap gap-x-6">
+            <Inside href="/investigacion/conclusiones" alone strong>
+              Ver las conclusiones
+            </Inside>
+            <Inside href="/investigacion/conclusiones#temas-de-tesis" alone strong>
+              Temas de tesis
             </Inside>
           </p>
         </Section>

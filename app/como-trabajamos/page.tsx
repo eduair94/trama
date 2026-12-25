@@ -120,6 +120,11 @@ export default function Method() {
         Sacamos uno por uno los que encontramos repetidos en otro idioma, con el resumen de otro artículo o con el nombre de la persona
         atendida en el título.
       </p>
+      <p>
+        <Inside href="/investigacion/conclusiones">Las conclusiones</Inside> salen de poner juntas cifras oficiales y estudios publicados.
+        Las cuentas las hace un programa con código abierto, y el texto lo escribió una inteligencia artificial. Son hipótesis: ningún
+        especialista las revisó. En cada una decimos qué estaba publicado y por qué puede estar mal.
+      </p>
       <h2>Errores</h2>
       <p>
         Podés <Inside href="/contacto">avisar un error</Inside>. Lo que corregimos queda anotado en{' '}
