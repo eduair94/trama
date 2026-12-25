@@ -7,15 +7,14 @@ import { PROCESSES } from '@/content/processes';
 import { cardAddress, cardOf, cardPath, CARD_SIZE, cardVersion, drawable } from '@/lib/cards';
 import { pageMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
+import { isPrivate } from '@/lib/share';
 
 const files = globSync('app/**/page.tsx').map((file) => file.replaceAll('\\', '/'));
 const pathOf = (file: string) => file.replace(/^app/, '').replace(/\/page\.tsx$/, '') || '/';
-/** Steps of a form and the panel: they stay out of search engines, and nobody shares them. */
-const PRIVATE = ['/boletin/baja', '/boletin/confirmar', '/cuenta', '/cuenta/enlace', '/revision'];
 
 describe('pages', () => {
   test('each one with a fixed address is in the register, and nothing else is', () => {
-    const fixed = files.map(pathOf).filter((path) => !path.includes('[') && !PRIVATE.includes(path));
+    const fixed = files.map(pathOf).filter((path) => !path.includes('[') && !isPrivate(path));
     expect(Object.keys(PAGES).sort()).toEqual(fixed.sort());
   });
 
@@ -103,6 +102,12 @@ describe('share images', () => {
     expect(cardOf('/datos')!.sensitive).toBe(true);
     expect(cardOf('/seguimiento/prevencion-suicidio')!.sensitive).toBe(true);
   });
+});
+
+test('a long title goes without the name of the site, which would only cut it', () => {
+  expect(pageMetadata('/noticias', { title: 'Noticias' }).title).toBe('Noticias');
+  const long = 'El MSP habilita al médico general a indicar sertralina, fluoxetina y escitalopram';
+  expect(pageMetadata('/noticias', { title: long }).title).toEqual({ absolute: long });
 });
 
 test('a page keeps the site name, the feed and the image whatever it changes', () => {

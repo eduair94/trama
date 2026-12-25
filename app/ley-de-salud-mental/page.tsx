@@ -1,8 +1,7 @@
 import { HelpBox, PageIndex, Report, StepText } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Outside, Row, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Heading, Inside, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, LAW, LAW_HISTORY, LAW_PARTS, NOT_IN_LAW, type LawPart } from '@/content/law';
 import { staticMetadata } from '@/lib/metadata';
-import { trailData } from '@/lib/structured';
 
 export const metadata = staticMetadata('/ley-de-salud-mental');
 
@@ -17,8 +16,7 @@ const SECTIONS = {
 export default function Law() {
   return (
     <>
-      <JsonLd data={trailData('/guia', 'Derechos y trámites', '/ley-de-salud-mental', TITLE)} />
-      <Heading title={TITLE} symbol="ley">
+      <Heading title={TITLE} trail={{ section: '/guia', label: 'Derechos y trámites', path: '/ley-de-salud-mental' }} symbol="ley">
         <p>
           Es la ley que protege los derechos de quienes usan servicios de salud mental en Uruguay. Qué dice, en palabras simples y con el
           enlace a cada artículo.

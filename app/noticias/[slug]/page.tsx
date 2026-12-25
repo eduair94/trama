@@ -10,7 +10,7 @@ import { dayOf } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
 import { TOPICS } from '@/lib/site';
 import { findStories, movedTo, storyBySlug, storyClaims, storySources } from '@/lib/stories';
-import { articleData, trailData } from '@/lib/structured';
+import { articleData } from '@/lib/structured';
 import { clip } from '@/lib/text';
 
 interface Props {
@@ -55,8 +55,7 @@ export default async function StoryPage({ params, searchParams }: Props) {
           sources: sources.map((source) => source.url),
         })}
       />
-      <JsonLd data={trailData('/noticias', 'Noticias', path, story.title)} />
-      <Heading title={story.title} tone="blue">
+      <Heading title={story.title} trail={{ section: '/noticias', label: 'Noticias', path }} tone="blue">
         <p>{story.summary}</p>
         <Small>
           {kindOf(story)}. <Day day={story.happened_on} long />.

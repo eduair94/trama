@@ -25,7 +25,11 @@ const READ_ON = Object.values(DIRECTORY.readOn).reduce((last, day) => (day > las
 export default function PsychiatristsMap() {
   return (
     <>
-      <Heading title="¿Alcanzan los psiquiatras en Uruguay?" tone="black">
+      <Heading
+        title="¿Alcanzan los psiquiatras en Uruguay?"
+        trail={{ section: '/psiquiatras', label: 'Psiquiatras', path: '/psiquiatras/mapa' }}
+        tone="black"
+      >
         <p>
           En {SURVEY.year} trabajaban en Uruguay {Math.round(COUNTRY_RATE)} psiquiatras cada 100.000 habitantes: más que el promedio de las
           Américas y la mitad que en la mayoría de los países que releva la oficina europea de estadística. Lo muy desigual es el reparto:{' '}

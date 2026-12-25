@@ -44,7 +44,8 @@ A status always has a shape and words too.
 | a link on a line of its own              | `Inside alone`, and `strong` for the main   | a button with an arrow: across, down, out     |
 | a row in a menu of links                 | `Inside way`                                | a full row with an arrow                      |
 | a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                           |
-| the way back to where this page belongs  | `Inside back`                               | the same button with the arrow first          |
+| the way back to where this page belongs  | `Heading trail`                             | "Inicio / Servicios" over the title           |
+| to send the page, or print it            | `Share`, which `Heading` already has        | a tinted button; opens the ways to send it    |
 | the questions that narrow a list         | `Filters` (made of `Picker`)                | a box with the answer in it and a chevron     |
 | views of one page                        | `Choices`                                   | buttons; the chosen one has a tick and a tint |
 | something that is on or off              | `Button pressed`                            | a button; on, it has a tick and a tint        |
@@ -95,6 +96,8 @@ The wave is the longest, under 0.8 s. With reduced motion nothing travels: what 
 `Menu` and `Sheet`, made with Base UI. The page behind goes dark and out of focus. On a phone a finger takes them away: the
 menu to its side, a sheet downwards; a sheet with many answers goes over the header, never right under it. On a wide screen
 with room below the header (640 px of height) a `Sheet` is a panel that grows from its button. Opened with a finger, they bring neither the keyboard nor a focus ring.
+
+`Share` opens a sheet too; on a wide screen, with no button to grow from, it is in the middle of the page.
 
 What is chosen and the cards of the directory come in, go out and make room for each other with Motion (`Moving`).
 

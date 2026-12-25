@@ -1,6 +1,8 @@
 import { Bars } from '@/components/bars';
 import { Doors, LineTerms } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
+import { Share } from '@/components/share';
+import { SiteSearch } from '@/components/site-search';
 import { StoryList } from '@/components/story';
 import {
   Band,
@@ -67,6 +69,7 @@ export default function Home() {
             <p className="max-w-text text-lead">
               Dónde pedir ayuda, noticias con sus fuentes y seguimiento de lo que se prometió: quién, qué y para cuándo.
             </p>
+            <Share />
           </section>
           <Box tone="yellow" title="Si necesitás hablar ahora" className="md:p-7">
             <Phone strong number={NATIONAL_LINE.number} className="text-h1" />
@@ -99,6 +102,7 @@ export default function Home() {
       )}
       <Page className="pt-10 md:pt-14">
         <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
+          <SiteSearch />
           <Doors doors={DOORS} className="sm:grid-cols-2 lg:grid-cols-3" />
         </Section>
       </Page>

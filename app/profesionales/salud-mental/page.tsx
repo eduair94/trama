@@ -1,6 +1,6 @@
 import { HelpBox, Report } from '@/components/blocks';
 import { Table } from '@/components/table';
-import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, JsonLd, Mail, Outside, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Mail, Outside, Section, Small, Sources } from '@/components/ui';
 import {
   BURNOUT,
   BURNOUT_IS,
@@ -17,7 +17,6 @@ import {
 } from '@/content/health-workers';
 import { staticMetadata } from '@/lib/metadata';
 import { themeAddress } from '@/lib/research';
-import { trailData } from '@/lib/structured';
 import { thousands } from '@/lib/text';
 
 const PATH = '/profesionales/salud-mental';
@@ -39,8 +38,7 @@ const Findings = ({ items }: { items: Finding[] }) => (
 export default function HealthWorkers() {
   return (
     <>
-      <JsonLd data={trailData('/profesionales', 'Para profesionales', PATH, TITLE)} />
-      <Heading title={TITLE} tone="black">
+      <Heading title={TITLE} trail={{ section: '/profesionales', label: 'Para profesionales', path: PATH }} tone="black">
         <p>
           En Uruguay está medido el desgaste, sobre todo en médicos. Sobre el narcisismo hay pocos estudios, y no prueban que sea más común
           que en el resto de la gente.

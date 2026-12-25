@@ -20,19 +20,9 @@ import {
   PEOPLE,
   unsureServices,
   WHERE,
-  type Filters,
+  titleOf,
 } from '@/lib/services';
 import { plural } from '@/lib/text';
-
-const TITLE = 'Servicios de salud mental en Uruguay';
-/** A list of one kind, or of one place, is a page about that. */
-const titleOf = (filters: Filters) => {
-  if (!isOwnPage(filters)) return TITLE;
-  const kind = lone(filters.tipo);
-  if (kind) return `${KINDS[kind].title} en Uruguay`;
-  if (filters.gratis) return 'Servicios de salud mental gratis en Uruguay';
-  return filters.donde === ONLINE ? 'Salud mental en línea en Uruguay' : `Servicios de salud mental en ${filters.donde}`;
-};
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const filters = filtersFrom(await searchParams);

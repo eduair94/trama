@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { cx } from './cx';
 import { Sheet, useOpen } from './sheet';
-import { Tick } from './ui';
+import { Tick } from './symbols';
 
 export type Value = string | number | null;
 /** What a cell shows and, when that is not enough to put the rows in order, the value behind it. `null`: no data, always last. */

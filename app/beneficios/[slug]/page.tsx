@@ -2,10 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HelpBox, Part, Report } from '@/components/blocks';
 import { Phones } from '@/components/service';
-import { Box, Columns, Day, Dialable, Heading, Inside, JsonLd, Mail, Outside, Section, Small, Sources } from '@/components/ui';
+import { Box, Columns, Day, Dialable, Heading, Inside, Mail, Outside, Section, Small, Sources } from '@/components/ui';
 import { addressOf, AREAS, benefitBySlug, whereOf } from '@/lib/benefits';
 import { pageMetadata } from '@/lib/metadata';
-import { trailData } from '@/lib/structured';
 import { clip } from '@/lib/text';
 
 interface Props {
@@ -29,16 +28,10 @@ export default async function BenefitPage({ params }: Props) {
   const { phones, mail, link, cost, time, ifDenied, caveat } = benefit;
   return (
     <>
-      <JsonLd data={trailData('/beneficios', 'Beneficios', path, benefit.name)} />
-      <Heading title={benefit.name}>
+      <Heading title={benefit.name} trail={{ section: '/beneficios', label: 'Beneficios', path }}>
         <p>{benefit.summary}</p>
         <Small>
           {AREAS[benefit.area]}. {whereOf(benefit)}.
-        </Small>
-        <Small>
-          <Inside href="/beneficios" alone>
-            Todos los beneficios
-          </Inside>
         </Small>
       </Heading>
       <Columns

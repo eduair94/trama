@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
 import { HelpBox, Report } from '@/components/blocks';
 import { Table, type Cell } from '@/components/table';
-import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, JsonLd, Outside, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Outside, Section, Small, Sources } from '@/components/ui';
 import { ACCESS, CONCLUSIONS, CONCLUSIONS_CHECKED_ON, DEPRESSION_STUDIES, type Access, type Conclusion } from '@/content/conclusions';
 import { GAPS } from '@/content/research-gaps';
 import { attemptsPerDeath, departmentsNoise, drop, rise } from '@/lib/conclusions';
 import { staticMetadata } from '@/lib/metadata';
 import { SITE } from '@/lib/site';
-import { trailData } from '@/lib/structured';
 import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion/conclusiones');
@@ -156,8 +155,11 @@ const Entry = ({ conclusion }: { conclusion: Conclusion }) => {
 export default function Conclusions() {
   return (
     <>
-      <JsonLd data={trailData('/investigacion', 'Investigación', '/investigacion/conclusiones', 'Lo que aparece al cruzar los datos')} />
-      <Heading title="Lo que aparece al cruzar los datos" tone="black">
+      <Heading
+        title="Lo que aparece al cruzar los datos"
+        trail={{ section: '/investigacion', label: 'Investigación', path: '/investigacion/conclusiones' }}
+        tone="black"
+      >
         <p>
           Pusimos juntos estudios y cifras oficiales que estaban por separado. Salieron {CONCLUSIONS.length} conclusiones que no encontramos
           publicadas, y de cada una, una tesis posible.

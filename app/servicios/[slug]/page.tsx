@@ -5,7 +5,7 @@ import { Phones } from '@/components/service';
 import { Box, Columns, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { addressOf, findServices, KINDS, PEOPLE, RUN_BY, serviceBySlug, whereOf, type Service } from '@/lib/services';
-import { serviceData, trailData } from '@/lib/structured';
+import { serviceData } from '@/lib/structured';
 import { clip } from '@/lib/text';
 
 interface Props {
@@ -53,8 +53,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <JsonLd data={serviceData(service)} />
-      <JsonLd data={trailData('/servicios', 'Servicios', path, service.name)} />
-      <Heading title={service.name}>
+      <Heading title={service.name} trail={{ section: '/servicios', label: 'Servicios', path }}>
         <p>{service.summary}</p>
         <Small>{[kind.label, RUN_BY[service.runBy], whereOf(service)].filter(Boolean).join('. ')}.</Small>
         {(ages.length > 0 || families) && (
@@ -68,11 +67,6 @@ export default async function ServicePage({ params }: Props) {
             .
           </Small>
         )}
-        <Small>
-          <Inside href="/servicios" alone>
-            Todos los servicios
-          </Inside>
-        </Small>
       </Heading>
       <Columns
         aside={

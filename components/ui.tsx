@@ -3,8 +3,10 @@ import type { ComponentProps, ReactNode } from 'react';
 import { longDate, shortDate } from '@/lib/dates';
 import type { Tone } from '@/lib/pages';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
+import { trailData, type Trail } from '@/lib/trail';
 import { cx } from './cx';
-import { Drawing, type SymbolName } from './symbols';
+import { Share } from './share';
+import { Drawing, Tick, type SymbolName } from './symbols';
 import { Waiting } from './waiting';
 
 export { cx };
@@ -41,21 +43,52 @@ export const Band = ({ tone, strip, className, children, ...rest }: ComponentPro
   </div>
 );
 
-/** The field every inner page opens with. `symbol`: what the section is about, cut large at its side where there is room. */
+const Step = ({ href, children }: { href: string; children: ReactNode }) => (
+  <Link href={href} className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-3 hover:decoration-3">
+    {children}
+  </Link>
+);
+
+/**
+ * The field every inner page opens with: where the page sits and how to send it, then its title. `trail`: the list it
+ * belongs to. `symbol`: what the section is about, cut large at its side where there is room. `alone`: there is no page
+ * here to send.
+ */
 export const Heading = ({
   title,
   tone = 'blue',
   symbol,
+  trail,
+  alone,
   children,
 }: {
   title: string;
   tone?: Tone;
   symbol?: SymbolName;
+  trail?: Trail;
+  alone?: boolean;
   children?: ReactNode;
 }) => (
   <header>
-    <Band tone={tone} className="py-9 max-lg:pb-12 md:py-14">
+    {trail && <JsonLd data={trailData(trail, title)} />}
+    <Band tone={tone} className="pt-3 pb-9 max-lg:pb-12 md:pt-5 md:pb-14">
       <Page className="relative">
+        <div data-chrome className="mb-4 flex max-w-text flex-wrap items-center justify-between gap-x-4 md:mb-6">
+          <nav aria-label="Dónde estás">
+            <ol className="flex flex-wrap items-center gap-x-2.5">
+              <li>
+                <Step href="/">Inicio</Step>
+              </li>
+              {trail && (
+                <li className="flex items-center gap-x-2.5">
+                  <span aria-hidden="true">/</span>
+                  <Step href={trail.section}>{trail.label}</Step>
+                </li>
+              )}
+            </ol>
+          </nav>
+          {!alone && <Share />}
+        </div>
         {symbol && (
           <Drawing
             name={symbol}
@@ -241,12 +274,6 @@ const BUTTONS = {
   cream: 'border-transparent bg-cream text-night',
 } as const;
 
-export const Tick = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
-    <path d="m2 8.5 4 4 8-9" />
-  </svg>
-);
-
 /** `pressed`: it is on or off, and says so with a tick. Its words stay the same. */
 export const Button = ({
   className,
@@ -291,25 +318,20 @@ export const Choices = ({ label, options }: { label: string; options: Option[] }
 
 /**
  * A link to another page of the site. `alone`: it stands on a line of its own, so it is a button; `strong`: the one that
- * matters most around it, one in each section. `back`: to the page above this one. `way`: a full row, in a menu of links.
+ * matters most around it, one in each section. `way`: a full row, in a menu of links.
  */
 export const Inside = ({
   href,
   alone,
   strong,
-  back,
   way,
   className,
   ...rest
-}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; back?: boolean; way?: boolean }) => {
+}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; way?: boolean }) => {
   // The router only knows pages: a file, a place in this page or an endpoint is an ordinary link, never asked for ahead.
   const Tag = /^(#|\/api\/)|\.(xml|csv)$/.test(href) ? 'a' : Link;
   return (
-    <Tag
-      {...rest}
-      href={href}
-      className={cx(way ? 'way' : alone || back ? 'action' : 'link', alone && strong && 'action-strong', back && 'action-back', className)}
-    />
+    <Tag {...rest} href={href} className={cx(way ? 'way' : alone ? 'action' : 'link', alone && strong && 'action-strong', className)} />
   );
 };
 

@@ -15,6 +15,10 @@ interface Options {
   article?: { published: string; modified: string };
 }
 
+/** What a search result shows of a title. One that fills it goes without the name of the site, which would only cut it. */
+const TITLE_ROOM = 60;
+const fits = (title: string) => `${title} | ${SITE.name}`.length <= TITLE_ROOM;
+
 const image = (path: string, card: Card) => ({
   url: cardAddress(path, card),
   ...CARD_SIZE,
@@ -44,7 +48,7 @@ export function pageMetadata(
   const images = [image(shown, cardOf(shown)!)];
   const words = { title: title!, description };
   return {
-    title: path === '/' ? { absolute: PAGES['/'].title } : title,
+    title: path === '/' || !fits(title!) ? { absolute: title! } : title,
     description,
     alternates: { canonical, types: { 'application/rss+xml': '/feed.xml' } },
     openGraph: {

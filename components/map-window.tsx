@@ -267,7 +267,11 @@ export function MapWindow(map: { places: Place[]; size: Size; legend: ReactNode 
           aria-label="Mapa de psiquiatras por departamento"
           // With a finger, no ring around the first control.
           initialFocus={(by) => (by === 'touch' ? whole.current : true)}
-          onClick={(event) => (event.target as Element).closest('a') && onOpenChange(false)}
+          onClick={(event) => {
+            // In another tab: the map stays as it is.
+            const elsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
+            if (!elsewhere && (event.target as Element).closest('a')) onOpenChange(false);
+          }}
           className="fixed inset-0 z-40 h-dvh overflow-hidden bg-paper text-ink transition-opacity duration-200 outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
         >
           <Whole {...map} onLeave={step.left} />
