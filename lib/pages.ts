@@ -126,6 +126,30 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'ley',
   },
+  '/consulta': {
+    title: 'Qué decir y preguntar en la consulta con el psiquiatra',
+    description:
+      'Qué esperar de la consulta con el psiquiatra, qué contarle, qué preguntarle sobre el diagnóstico y el tratamiento, y qué hacer después.',
+    headline: 'Tu consulta con el psiquiatra: qué contar y qué preguntar',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+  '/familias': {
+    title: 'Guía para familiares de personas con trastornos mentales',
+    description:
+      'Cómo acompañar a un familiar con un trastorno mental, qué hablar con su psiquiatra, qué te pueden contar según la ley uruguaya y cómo cuidarte.',
+    headline: 'Guía para familiares: cómo acompañar y hablar con el psiquiatra',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/apps': {
+    title: 'Apps de salud mental: para qué sirven y qué las respalda',
+    description:
+      'Apps para ansiedad, bipolaridad, TOC, insomnio y más que se pueden instalar en Uruguay: qué dicen los estudios, cuánto cuestan y qué hacen con tus datos.',
+    headline: 'Apps de salud mental: qué dicen los estudios de cada una',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/psiquiatras/mapa': {
     title: 'Mapa de psiquiatras en Uruguay por departamento',
     description:

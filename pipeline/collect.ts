@@ -103,7 +103,7 @@ export async function collect() {
   await mapLimit(bare, 3, async (item) => {
     try {
       const body = await readBody(item.url, sourceOf(item.source), waitsForPictures(item));
-      if (body) run('UPDATE items SET body = ? WHERE id = ?', body.slice(0, 20_000), item.id);
+      if (body) run('UPDATE items SET body = ?, text_at = ? WHERE id = ?', body.slice(0, 20_000), now(), item.id);
       else giveUpOnText(item);
     } catch (error) {
       giveUpOnText(item);

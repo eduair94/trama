@@ -1,5 +1,6 @@
 import { SERVICES } from '@/content/services';
 import type { Source } from './processes';
+import { withFilters } from './filters';
 import { plain } from './text';
 
 /** What a service mainly is. `title` and `about` are for its own list, which is also a page for search engines. */
@@ -142,10 +143,7 @@ export function filtersFrom(search: Record<string, string | string[] | undefined
     ...(q && { q }),
   };
 }
-export const addressOf = (filters: Filters) => {
-  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value) as [string, string][]).toString();
-  return `/servicios${query && `?${query}`}`;
-};
+export const addressOf = (filters: Filters) => withFilters('/servicios', filters);
 
 const DRUGS = 'cocaina heroina marihuana cannabis pasta base crack drogadiccion drogadicto';
 const DISORDERS = 'esquizofrenia psicosis psicotico bipolar bipolaridad';

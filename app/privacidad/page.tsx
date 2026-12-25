@@ -48,8 +48,9 @@ export default async function Privacy() {
             )}
           </ul>
           <p>
-            Aunque aceptes, no medimos Ayuda, Adicciones, Trastornos, Beneficios, Servicios, Derechos y trámites, Psiquiatras, Tratamientos
-            ni Contacto, ni lo que buscás. Tampoco mandamos tu nombre ni tu correo, y apagamos las funciones de publicidad de Google.
+            Aunque aceptes, no medimos Ayuda, Adicciones, Trastornos, Beneficios, Servicios, Derechos y trámites, las guías de consulta y
+            para familiares, Apps, Psiquiatras, Tratamientos ni Contacto, ni lo que buscás. Tampoco mandamos tu nombre ni tu correo, y
+            apagamos las funciones de publicidad de Google.
           </p>
           <p>
             {refused

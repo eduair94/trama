@@ -1,5 +1,5 @@
-import { HelpBox, PageIndex, Report, StepText } from '@/components/blocks';
-import { Box, Columns, Day, Heading, Inside, Row, Section } from '@/components/ui';
+import { HelpBox, PageIndex, Report, StepList } from '@/components/blocks';
+import { Box, Columns, Day, Heading, Inside, Section } from '@/components/ui';
 import { AUDIENCES, CHECKED_ON, GUIDE, type Audience } from '@/content/guide';
 import { staticMetadata } from '@/lib/metadata';
 
@@ -38,6 +38,12 @@ export default function Guide() {
                 <Inside href="/ayuda#atenderte">Cómo atenderte con tu prestador</Inside>
               </p>
               <p>
+                <Inside href="/consulta">Qué contar y preguntar en la consulta</Inside>
+              </p>
+              <p>
+                <Inside href="/familias">Guía para familiares</Inside>
+              </p>
+              <p>
                 <Inside href="/ayuda#acompanar">Cómo acompañar a alguien</Inside>
               </p>
               <p>
@@ -58,13 +64,7 @@ export default function Guide() {
       >
         {(Object.keys(AUDIENCES) as Audience[]).map((audience) => (
           <Section key={audience} id={audience} title={AUDIENCES[audience]}>
-            <ul>
-              {GUIDE[audience].map((step) => (
-                <Row key={step.title}>
-                  <StepText step={step} />
-                </Row>
-              ))}
-            </ul>
+            <StepList steps={GUIDE[audience]} />
           </Section>
         ))}
       </Columns>
