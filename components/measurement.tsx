@@ -24,7 +24,7 @@ declare global {
 
 /** Whether this document holds a script of theirs, running or not. */
 const loaded = () => Boolean(window.gtag || window.clarity);
-const load = (src: string) => document.head.append(Object.assign(document.createElement('script'), { src, async: true }));
+const load = (src: string, how = {}) => document.head.append(Object.assign(document.createElement('script'), { src, async: true, ...how }));
 
 function startAnalytics(id: string, page: Record<string, string>) {
   if (window.gtag) return;
@@ -55,13 +55,17 @@ function startAnalytics(id: string, page: Record<string, string>) {
   load(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
 }
 
-/** Clarity without cookies: it cannot tell that two visits are the same person. The text is masked in app/layout.tsx. */
+/**
+ * Clarity without cookies: it cannot tell that two visits are the same person. Its project has them off, which is what
+ * counts before 'consentv2' is read, and 'anonymous' leaves out the one that comes with the script. The text is masked
+ * in app/layout.tsx.
+ */
 function startClarity(id: string) {
   if (window.clarity) window.clarity('start');
   else {
     const queue: unknown[] = [];
     window.clarity = Object.assign((...args: unknown[]) => void queue.push(args), { q: queue });
-    load(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`);
+    load(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`, { crossOrigin: 'anonymous' });
   }
   window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
 }
@@ -98,7 +102,10 @@ export function Measurement({ gaId, clarityId }: Tools) {
       running.current = false;
     };
     const stopUnlessAgreed = () => {
-      if (!stillAgrees()) stop();
+      if (stillAgrees()) return;
+      // Clarity rests when nobody moves and wakes up by itself, deaf to a 'stop' it got meanwhile: the way out is closed too.
+      if (loaded()) lock();
+      stop();
     };
     const close = () => {
       stop();
@@ -173,8 +180,14 @@ export function Measurement({ gaId, clarityId }: Tools) {
   useEffect(() => {
     const { href, origin } = window.location;
     if (locked() || !stillAgrees() || !mayMeasure(href, origin) || cameFromPrivate(document.referrer, origin)) return;
+    const clean = withoutClickIds(href);
+    if (clean !== href) {
+      // Clarity reads the address by itself. This runs again with the clean one.
+      window.history.replaceState(null, '', clean);
+      return;
+    }
     // The address stands in for the title: the document's own may still be that of the page before, which can be a search.
-    const page = { page_location: withoutClickIds(href), page_title: path };
+    const page = { page_location: href, page_title: path };
     if (gaId) {
       Object.assign(window, { [`ga-disable-${gaId}`]: false });
       startAnalytics(gaId, page);

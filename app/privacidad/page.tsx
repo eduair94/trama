@@ -2,7 +2,7 @@ import { cookies, headers } from 'next/headers';
 import { MeasurementForm } from '@/components/measurement-question';
 import { Inside, Outside, TextPage } from '@/components/ui';
 import { accountsOpen } from '@/lib/identity';
-import { ANSWER_COOKIE, companies, measurementTools, refusesSharing } from '@/lib/measurement';
+import { ANSWER_COOKIE, companies, measurementTools, refusesSharing, YES } from '@/lib/measurement';
 import { staticMetadata } from '@/lib/metadata';
 import { mailReady } from '@/lib/settings';
 import { SITE } from '@/lib/site';
@@ -43,8 +43,9 @@ export default async function Privacy() {
             )}
             {tools.clarityId && (
               <li>
-                Microsoft, con Clarity: una grabación de cómo te movés por la página, con todos los textos tapados y sin cookies. Microsoft
-                también puede usar esos datos para sus productos y su publicidad.{' '}
+                Microsoft, con Clarity: una grabación de cómo te movés por la página, con todos los textos tapados, la dirección y el título
+                de la página y desde dónde llegaste. No deja cookies en este sitio, pero si tu navegador ya tiene alguna de Microsoft por
+                haber entrado a otros, la recibe. Microsoft también puede usar esos datos para sus productos y su publicidad.{' '}
                 <Outside href="https://www.microsoft.com/es-es/privacy/privacystatement">Declaración de privacidad de Microsoft</Outside>.
               </li>
             )}
@@ -57,7 +58,7 @@ export default async function Privacy() {
           <p>
             {refused
               ? 'Tu navegador les pide a los sitios que no compartan tus datos. Le hacemos caso: no te medimos, aunque hayas aceptado antes.'
-              : answer === 'si'
+              : answer === YES
                 ? 'Hoy la medición está aceptada en este navegador.'
                 : answer === 'no'
                   ? 'Hoy la medición está rechazada en este navegador.'
@@ -65,7 +66,10 @@ export default async function Privacy() {
             {!refused && ' Podés cambiar tu respuesta cuando quieras. La guardamos 180 días en una cookie de este sitio:'}
           </p>
           {!refused && <MeasurementForm />}
-          <p>Hasta el 24 de diciembre de 2026 el sitio no usaba ninguna medición. Esta página cambió ese día.</p>
+          <p>
+            Hasta el 24 de diciembre de 2026 el sitio no usaba ninguna medición. El 25 sumamos Clarity, y le volvimos a preguntar a quien ya
+            había aceptado.
+          </p>
         </>
       )}
       <h2>Si te suscribís</h2>

@@ -182,6 +182,32 @@ test('a no in one tab stops the others at once', async ({ page, context }) => {
   await page.waitForTimeout(400);
   expect(await sent(page)).toHaveLength(1);
   expect(await clarity(page)).toEqual(['consentv2', 'stop']);
+  // Clarity can wake up by itself after a rest: it finds nobody to tell.
+  expect(await refused(page)).toBe(true);
+});
+
+test('Clarity comes without its cookie, and the marks of other sites leave the address before the tools read it', async ({ page }) => {
+  await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.goto('/noticias?tema=normas&fbclid=quien-es');
+  await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
+  expect(await page.evaluate(() => JSON.stringify((window.dataLayer ?? []).map((entry) => [...(entry as IArguments)])))).not.toContain(
+    'fbclid',
+  );
+  await expect(page.locator('script[src*="clarity.ms/tag/"]')).toHaveAttribute('crossorigin', 'anonymous');
+});
+
+test('whoever said yes before Microsoft was named is asked again, and is not measured meanwhile', async ({ page, context }) => {
+  const outside = await watch(page);
+  await page.goto('/noticias');
+  await context.addCookies([{ name: 'medicion', value: 'si', url: new URL(page.url()).origin }]);
+  await page.goto('/noticias');
+  await expect(question(page)).toContainText('Google y Microsoft');
+  await page.waitForTimeout(300);
+  expect([await sent(page), outside]).toEqual([[], []]);
 });
 
 test('the result of a newsletter link is not measured, and nothing is asked there', async ({ page }) => {

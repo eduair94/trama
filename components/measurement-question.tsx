@@ -20,9 +20,9 @@ export const MeasurementQuestion = ({ tools }: { tools: Tools }) => (
     <aside aria-label="Medición" data-chrome className="border-b border-hair py-3 text-small">
       <Page className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2.5">
         <p className="max-w-text">
-          ¿Nos ayudás a mejorar Trama? Si aceptás, le contamos a {companies(tools)} qué noticias y secciones leés. Nunca lo que buscás, ni
-          si entrás a Ayuda, Adicciones, Trastornos, Beneficios, Psiquiatras o Tratamientos.{' '}
-          <Inside href="/privacidad">Más detalles</Inside>
+          ¿Nos ayudás a mejorar Trama? Si aceptás, le contamos a {companies(tools)} qué noticias y secciones leés
+          {tools.clarityId && ' y cómo te movés por ellas'}. Nunca lo que buscás, ni si entrás a Ayuda, Adicciones, Trastornos, Beneficios,
+          Psiquiatras o Tratamientos. <Inside href="/privacidad">Más detalles</Inside>
         </p>
         <MeasurementForm />
       </Page>
