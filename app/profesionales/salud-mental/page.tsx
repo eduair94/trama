@@ -41,8 +41,8 @@ export default function HealthWorkers() {
       <JsonLd data={trailData('/profesionales', 'Para profesionales', PATH, TITLE)} />
       <Heading title={TITLE} tone="black">
         <p>
-          En Uruguay está medido el desgaste, sobre todo en médicos. No encontramos estudios que muestren más narcisismo que en el resto de
-          la gente.
+          En Uruguay está medido el desgaste, sobre todo en médicos. Sobre el narcisismo hay pocos estudios, y no prueban que sea más común
+          que en el resto de la gente.
         </p>
       </Heading>
       <Columns
@@ -51,11 +51,11 @@ export default function HealthWorkers() {
             <HelpBox />
             <Box title="Si trabajás en salud">
               <p>{SUPPORT.text}</p>
-              {SUPPORT.mails.map((mail) => (
-                <p key={mail}>
-                  Correo:{' '}
-                  <a href={`mailto:${mail}`} className="wrap-anywhere link">
-                    {mail}
+              {SUPPORT.mails.map(({ who, address }) => (
+                <p key={address}>
+                  {who}:{' '}
+                  <a href={`mailto:${address}`} className="wrap-anywhere link">
+                    {address}
                   </a>
                 </p>
               ))}
@@ -119,8 +119,8 @@ export default function HealthWorkers() {
         </Section>
         <Section id="narcisismo" title="¿Hay más narcisismo entre los profesionales de la salud?">
           <p className="mb-4 max-w-text">
-            Es una idea que se repite, y no encontramos datos que la sostengan. Tampoco encontramos un estudio que diga cuántos
-            profesionales de la salud tienen un trastorno de la personalidad, en Uruguay ni en otro país.
+            Es una idea que se repite, y los pocos datos que encontramos no alcanzan para sostenerla. Tampoco encontramos un estudio que
+            diga cuántos profesionales de la salud tienen un trastorno de la personalidad, en Uruguay ni en otro país.
           </p>
           <Findings items={NARCISSISM} />
           <p className="mt-4 max-w-text">

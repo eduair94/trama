@@ -133,7 +133,7 @@ export const NARCISSISM: Finding[] = [
     sources: [TRAITS_UK, { name: 'Scientific Reports (2024)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11111449/' }],
   },
   {
-    text: 'El segundo se hizo en una ciudad de Irán, con 130 trabajadores de la salud y 130 personas de edad parecida. El personal de salud también tuvo menos rasgos narcisistas: 16,8 puntos contra 18,2, en una escala de 4 a 20. Dejó afuera a quienes habían usado psicofármacos, así que tampoco representa a todos.',
+    text: 'El segundo se hizo en una ciudad de Irán, con 130 trabajadores de la salud y 130 personas de edad parecida. El promedio del personal fue menor, 16,8 contra 18,2, pero otro cálculo del mismo estudio no encontró una diferencia clara. Los cirujanos (19,3), otros especialistas (18,8) y los médicos generales (18,5) tuvieron promedios algo más altos que la población general. Son grupos chicos y el estudio no probó si esa diferencia es real. Tampoco explica bien su escala, y dejó afuera a quienes habían usado psicofármacos.',
     sources: [
       { name: 'Iranian Journal of Psychiatry and Behavioral Sciences', url: 'https://brieflands.com/journals/ijpbs/articles/158654' },
     ],
@@ -153,10 +153,13 @@ export const NARCISSISM: Finding[] = [
   },
 ];
 
-export const SUPPORT: Finding & { mails: string[] } = {
+export const SUPPORT: Finding & { mails: { who: string; address: string }[] } = {
   text: 'El Colegio Médico tiene un programa, BienPro, que orienta y acompaña a colegas con problemas psicosociales, como el consumo problemático de sustancias.',
-  // The programme's page gives the first; the notice of the 2026 survey, the second.
-  mails: ['recepcion_bienpro@colegiomedico.org.uy', 'secretaria@colegiomedico.org.uy'],
+  // The programme's page gives the first; the notice of the 2026 survey, the second, which is the College's own office.
+  mails: [
+    { who: 'BienPro', address: 'recepcion_bienpro@colegiomedico.org.uy' },
+    { who: 'Secretaría general del Colegio', address: 'secretaria@colegiomedico.org.uy' },
+  ],
   sources: [BIENPRO, SURVEY_2026],
 };
 
