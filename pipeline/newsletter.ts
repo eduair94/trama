@@ -3,6 +3,7 @@ import { longDate, shortDate, today } from '@/lib/dates';
 import { now, run } from '@/lib/db';
 import { EDITIONS, fridayOf, issueOf, undelivered, type Issue } from '@/lib/newsletter';
 import { STATUSES } from '@/lib/processes';
+import { postalAddress } from '@/lib/settings';
 import { absolute, SITE } from '@/lib/site';
 import { mapLimit } from './http';
 import { checkMail, mailReady, reasonOf, sendMail, wasRefused, type Mail } from './mail';
@@ -15,6 +16,9 @@ const DISCLAIMER =
 
 /** Nothing arrives at the sender's address: whoever answers has to know it before writing. */
 const NO_REPLY = `Nadie lee las respuestas a este correo. Para escribirnos: ${absolute('/contacto')}`;
+
+/** Who writes, and where they receive paper mail. */
+const signature = () => [`Responsable: ${SITE.responsible}`, postalAddress()].filter(Boolean).join('. ') + '.';
 
 /** The outer frame every mail shares. */
 function frame(title: string, preview: string, body: string, foot: string) {
@@ -64,9 +68,10 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
     '',
     DISCLAIMER,
     NO_REPLY,
+    signature(),
     `Darme de baja: ${unsubscribePage(token)}`,
   ].join('\n');
-  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} Nadie lee las respuestas a este correo: <a href="${absolute('/contacto')}" style="color:#1443ad">escribinos o avisá un error acá</a>.</p><p style="margin:0">Responsable: ${SITE.responsible}. Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#1443ad">Darme de baja</a>.</p>`;
+  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} Nadie lee las respuestas a este correo: <a href="${absolute('/contacto')}" style="color:#1443ad">escribinos o avisá un error acá</a>.</p><p style="margin:0">${escape(signature())} Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#1443ad">Darme de baja</a>.</p>`;
   return {
     subject: issue.subject,
     html: frame(issue.subject, sections[0]?.stories[0]?.summary ?? '', html, foot),
@@ -80,13 +85,8 @@ export function renderConfirmation(token: string): Omit<Mail, 'to'> {
   const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">Confirmá tu suscripción</h1><p>Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">Confirmar suscripción</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
   return {
     subject: 'Confirmá tu suscripción a Trama',
-    html: frame(
-      'Confirmá tu suscripción',
-      'Un paso y listo.',
-      body,
-      `Nadie lee las respuestas a este correo. Responsable: ${SITE.responsible}.`,
-    ),
-    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${NO_REPLY}`,
+    html: frame('Confirmá tu suscripción', 'Un paso y listo.', body, `Nadie lee las respuestas a este correo. ${escape(signature())}`),
+    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${NO_REPLY}\n${signature()}`,
   };
 }
 
