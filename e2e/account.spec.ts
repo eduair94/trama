@@ -3,6 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { asSomebodyElse, enter } from './enter';
 
 const pressed = (page: Page, name: string | RegExp) => page.getByRole('button', { name, pressed: true });
+/** A part of the page, by the `id` of its title. */
+const part = (page: Page, id: string) => page.locator(`section[aria-labelledby="${id}"]`);
 const loose = (page: Page, name: string | RegExp) => page.getByRole('button', { name, pressed: false });
 
 test('with Google: back to the page they were on, and what they follow is there', async ({ page }) => {
@@ -15,7 +17,7 @@ test('with Google: back to the page they were on, and what they follow is there'
   await expect(page).toHaveURL(/\/seguimiento\/vilardebo$/);
   await page.goto('/cuenta');
   await expect(page.getByRole('checkbox', { name: /Vilardeb/ })).toBeChecked();
-  await expect(page.locator('#novedades li').first()).toBeVisible();
+  await expect(part(page, 'novedades').getByRole('listitem').first()).toBeVisible();
 });
 
 test('a story is saved, read later, and taken away', async ({ page }) => {
@@ -28,12 +30,12 @@ test('a story is saved, read later, and taken away', async ({ page }) => {
   await loose(page, 'Guardar esta nota').click();
   await expect(pressed(page, 'Guardar esta nota')).toBeVisible();
   await page.goto('/cuenta');
-  await expect(page.locator('#guardadas')).toContainText(title);
+  await expect(part(page, 'guardadas')).toContainText(title);
   await page.goto(story);
   await pressed(page, 'Guardar esta nota').click();
   await expect(loose(page, 'Guardar esta nota')).toBeVisible();
   await page.goto('/cuenta');
-  await expect(page.locator('#guardadas')).not.toContainText(title);
+  await expect(part(page, 'guardadas')).not.toContainText(title);
 });
 
 test('the list, the newsletter, the file with their data, and the way out', async ({ page }) => {

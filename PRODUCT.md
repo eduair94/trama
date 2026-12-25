@@ -38,6 +38,7 @@ Boletín semanal, consulta rápida en guardia o consultorio, llegada desde Googl
 - Contenido sobre suicidio: sigue las recomendaciones OPS/OMS para medios. Sin métodos, lugares, fotos ni causas simplificadas.
 - No diagnostica, no recomienda tratamientos, no hay chatbot de apoyo emocional.
 - Nunca se guarda ni se infiere información de salud de una persona identificable.
+- La cuenta es optativa: sirve para seguir temas y compromisos públicos, guardar notas, recibir avisos y manejar el boletín. Leer no la necesita.
 - Responsable visible en el sitio: Eduardo Airaudo.
 - Se publica sin revisión profesional, con un aviso visible en cada nota, hasta que haya quien revise. Los controles automáticos frenan lo que falla; el panel `/revision` marca lo revisado.
 

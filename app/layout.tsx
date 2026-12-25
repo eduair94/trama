@@ -22,7 +22,8 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: PAGES['/'].title, template: `%s | ${SITE.name}` },
-  icons: { apple: '/icons/apple.png' },
+  // Named here, both: with one of them Next no longer adds app/icon.svg by itself.
+  icons: { icon: { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' }, apple: '/icons/apple.png' },
 };
 export const viewport: Viewport = {
   colorScheme: 'light dark',
