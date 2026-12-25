@@ -81,8 +81,20 @@ const service = (slug: string): Card | undefined => {
 /** Subjects that never travel without the help line. */
 export const isDelicate = (subjects: string[]) => subjects.includes('suicidio') || subjects.includes('violencia');
 
+/** What Rambla can write. For anything else `next/og` asks another company for a font in the middle of the drawing. */
+const DRAWABLE = /[\x20-\x7e\u00a0-\u00ffŒœŠšŽžŸ–—‘’‚“”„†‡•…‰‹›€™−]/;
+const WRITTEN: Record<string, string> = { '\u2010': '-', '\u2011': '-', '≥': '>=', '≤': '<=', α: 'alfa', β: 'beta', γ: 'gamma' };
+const inOurLetters = (letter: string) =>
+  DRAWABLE.test(letter) ? letter : (WRITTEN[letter] ?? [...letter.normalize('NFKD')].filter((part) => DRAWABLE.test(part)).join(''));
+export const drawable = (text: string) => [...text.normalize('NFC')].map(inOurLetters).join('').replace(/ {2,}/g, ' ').trim();
+
 /** The card of an address, or nothing when that page does not exist. Never takes words from the visitor. */
 export function cardOf(path: string): Card | undefined {
+  const card = wordsOf(path);
+  return card && { ...card, title: drawable(card.title), note: card.note && drawable(card.note) };
+}
+
+function wordsOf(path: string): Card | undefined {
   const page = pageInfo(path);
   if (page) return { title: page.headline, tone: page.tone, symbol: page.symbol, sensitive: page.sensitive };
   const [, section, slug = '', edition = ''] = path.split('/');
