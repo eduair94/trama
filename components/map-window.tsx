@@ -1,5 +1,6 @@
 'use client';
 
+import { Dialog } from '@base-ui/react/dialog';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { MOST, moved, scaleOf, wholeOf, zoomed, type Point, type Size, type View } from '@/lib/camera';
@@ -9,8 +10,8 @@ import { decimal, plural } from '@/lib/text';
 import { cx } from './cx';
 import { EDGES, FILLS, HATCH, OUTSIDE, shapeOf, WORDS } from './map-parts';
 import { input } from './search-input';
+import { useOpen } from './sheet';
 import { Button, Details } from './ui';
-import { useSheet } from './use-sheet';
 
 type Place = Omit<Coverage, 'path' | 'population'>;
 
@@ -242,20 +243,47 @@ const Found = ({ place: { name, people, rate, publishers }, onLeave }: { place: 
  * of each one and how it is used. Whoever cannot drag or pinch has the list and the buttons, which reach the same.
  * Without JavaScript its button is not there: the map of the page is made of links.
  */
-export function MapWindow({ places, size, legend }: { places: Place[]; size: Size; legend: ReactNode }) {
+export function MapWindow(map: { places: Place[]; size: Size; legend: ReactNode }) {
+  const [open, setOpen] = useOpen();
+  const whole = useRef<HTMLDivElement>(null);
+  const step = useStep(() => setOpen(false));
+  const onOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (next) step.take();
+    else step.giveBack();
+  };
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Trigger render={<Button className="mb-4 noscript:hidden" />}>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
+          <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" />
+        </svg>
+        Ver el mapa en pantalla completa
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Popup
+          ref={whole}
+          id="mapa-completo"
+          aria-label="Mapa de psiquiatras por departamento"
+          // With a finger, no ring around the first control.
+          initialFocus={(by) => (by === 'touch' ? whole.current : true)}
+          onClick={(event) => (event.target as Element).closest('a') && onOpenChange(false)}
+          className="fixed inset-0 z-40 h-dvh overflow-hidden bg-paper text-ink outline-none transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+        >
+          <Whole {...map} onLeave={step.left} />
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+/** What the window holds. `onLeave`: the reader follows the link to a list. */
+function Whole({ places, size, legend, onLeave }: { places: Place[]; size: Size; legend: ReactNode; onLeave: () => void }) {
   const [chosen, setChosen] = useState('');
-  const [isHelpOpen, setHelpOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const { stage, box, view, setView, dragged, hands } = useCamera(size);
-  const { opener, sheet, closer, close } = useSheet('mapa-completo', {
-    onShow: () => {
-      step.take();
-      // At the side of the map there is room for it; under the map, a line says the most of it.
-      setHelpOpen(window.matchMedia(BESIDE).matches);
-    },
-    onClosed: () => step.giveBack(),
-  });
-  const step = useStep(close);
+  // At the side of the map there is room for it; under the map, a line says the most of it.
+  const [isHelpOpen] = useState(() => window.matchMedia(BESIDE).matches);
 
   const scale = scaleOf(view, size, box);
   const toBox = ([x, y]: Point): Point => [box.width / 2 + (x - view.center[0]) * scale, box.height / 2 + (y - view.center[1]) * scale];
@@ -274,20 +302,8 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
     if (!dragged.current) choose((event.target as Element).closest<SVGElement>('[data-place]')?.dataset.place ?? '', 1);
   }
 
+  // Standing, one thing under the other; lying down and on a wide screen, the map at the side of the rest.
   return (
-    <>
-      <Button {...opener} className="mb-4 noscript:hidden">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true" className="size-4 shrink-0">
-          <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" />
-        </svg>
-        Ver el mapa en pantalla completa
-      </Button>
-      <dialog
-        {...sheet}
-        aria-label="Mapa de psiquiatras por departamento"
-        className="m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-paper p-0 text-ink"
-      >
-        {/* Standing, one thing under the other; lying down and on a wide screen, the map at the side of the rest. */}
         <div className="grid h-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)_auto] sm:landscape:grid-cols-[minmax(0,1fr)_21rem] sm:landscape:grid-rows-[auto_minmax(0,1fr)]">
           <div className="flex gap-2 border-b border-hair bg-surface p-2 sm:landscape:col-start-2 sm:landscape:border-l">
             <select
@@ -305,7 +321,7 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
                   </option>
                 ))}
             </select>
-            <Button {...closer}>Cerrar</Button>
+            <Dialog.Close render={<Button />}>Cerrar</Dialog.Close>
           </div>
           <div
             ref={stage}
@@ -375,7 +391,7 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
             className="max-h-[45dvh] space-y-3 overflow-y-auto overscroll-contain border-t border-hair bg-surface px-4 pt-3 pb-[max(--spacing(3),env(safe-area-inset-bottom))] sm:landscape:col-start-2 sm:landscape:max-h-none sm:landscape:border-t-0 sm:landscape:border-l"
           >
             <div aria-live="polite" className="stack">
-              {place ? <Found place={place} onLeave={step.left} /> : <Hint />}
+              {place ? <Found place={place} onLeave={onLeave} /> : <Hint />}
             </div>
             {/* Under the map it gives its place to the department, so the map keeps its size. */}
             <div className={place && 'hidden sm:landscape:block'}>{legend}</div>
@@ -385,7 +401,5 @@ export function MapWindow({ places, size, legend }: { places: Place[]; size: Siz
             </Details>
           </div>
         </div>
-      </dialog>
-    </>
   );
 }
