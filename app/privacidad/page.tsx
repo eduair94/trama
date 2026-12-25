@@ -1,6 +1,6 @@
 import { cookies, headers } from 'next/headers';
 import { MeasurementForm } from '@/components/measurement-question';
-import { Inside, Outside, TextPage } from '@/components/ui';
+import { Inside, Mail, Outside, TextPage } from '@/components/ui';
 import { accountsOpen } from '@/lib/identity';
 import { ANSWER_COOKIE, companies, measurementTools, refusesSharing, YES } from '@/lib/measurement';
 import { staticMetadata } from '@/lib/metadata';
@@ -116,7 +116,14 @@ export default async function Privacy() {
         </>
       )}
       <h2>Si nos escribís</h2>
-      <p>Guardamos el mensaje y, si lo dejaste, tu correo para responderte. Los borramos al año. No mandes datos de salud.</p>
+      <p>
+        Lo que mandás por el formulario lo guardamos nosotros, con tu correo si lo dejaste y con lo que te respondemos. Lo borramos al año.
+      </p>
+      <p>
+        Lo que mandás a <Mail address={SITE.mail} />, o como respuesta a un correo nuestro, pasa por Cloudflare y queda en una casilla de
+        Gmail, de Google. Pedinos que lo borremos cuando quieras. Las respuestas que salen de nuestro formulario las entrega Resend. No
+        mandes datos de salud.
+      </p>
       <h2>Si figurás en la lista de psiquiatras</h2>
       <p>
         Publicamos datos de tu trabajo que ya son públicos: tu nombre y tu título en el registro del Ministerio de Salud Pública, y los
