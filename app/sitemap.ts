@@ -1,35 +1,28 @@
 import type { MetadataRoute } from 'next';
 import { PROCESSES } from '@/content/processes';
 import { all } from '@/lib/db';
-import { PSYCHIATRISTS } from '@/lib/psychiatrists';
-import { absolute } from '@/lib/site';
-
-const PAGES = [
-  '/',
-  '/noticias',
-  '/tratamientos',
-  '/seguimiento',
-  '/ayuda',
-  '/psiquiatras',
-  '/datos',
-  '/profesionales',
-  '/boletin',
-  '/como-trabajamos',
-  '/correcciones',
-  '/contacto',
-  '/privacidad',
-  '/accesibilidad',
-];
+import { issuePath, type Edition } from '@/lib/newsletter';
+import { PAGES } from '@/lib/pages';
+import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import { absolute, type Topic } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const stories = all<{ slug: string; updated_at: string }>(
     "SELECT slug, updated_at FROM stories WHERE status = 'published' ORDER BY id DESC LIMIT 40000",
   );
+  const topics = all<{ topic: Topic; updated_at: string }>(
+    "SELECT topic, max(updated_at) updated_at FROM stories WHERE status = 'published' GROUP BY topic",
+  );
+  const issues = all<{ day: string; edition: Edition }>('SELECT day, edition FROM issues ORDER BY day DESC LIMIT 1000');
+  const page = (path: string, lastModified?: string) => ({ url: absolute(path), ...(lastModified && { lastModified }) });
   return [
-    ...PAGES.map((path) => ({ url: absolute(path) })),
-    ...PROCESSES.map((process) => ({ url: absolute(`/seguimiento/${process.slug}`), lastModified: process.checkedOn })),
-    ...PSYCHIATRISTS.map((person) => ({ url: absolute(`/psiquiatras/${person.slug}`) })),
-    ...stories.map((story) => ({ url: absolute(`/noticias/${story.slug}`), lastModified: story.updated_at })),
+    ...Object.keys(PAGES).map((path) => page(path)),
+    ...topics.map(({ topic, updated_at }) => page(`/noticias?tema=${topic}`, updated_at)),
+    ...PROCESSES.map((process) => page(`/seguimiento/${process.slug}`, process.checkedOn)),
+    ...DEPARTMENT_PAGES.map((depto) => page(addressOf({ depto }))),
+    ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
+    ...issues.map(({ day, edition }) => page(issuePath(edition, day), day)),
+    ...stories.map((story) => page(`/noticias/${story.slug}`, story.updated_at)),
   ];
 }
 

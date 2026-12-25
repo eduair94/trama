@@ -13,6 +13,7 @@ const promise = (date?: string, more: Partial<Milestone> = {}): Milestone => ({
 const process = (milestones: Milestone[]): Process => ({
   slug: 'x',
   title: 'X',
+  searchTitle: 'X',
   symbol: 'ley',
   summary: '',
   plain: [],

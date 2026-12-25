@@ -139,10 +139,58 @@ test('feeds, sitemap and data answer', async ({ request }) => {
     ['/robots.txt', 'text/plain'],
     ['/datos/muertes-por-suicidio.csv', 'text/csv'],
     ['/icon.svg', 'svg'],
-    ['/opengraph-image', 'image/png'],
   ] as const) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(200);
     expect(response.headers()['content-type'], path).toContain(type);
   }
+});
+
+test('every page of the sitemap is shared with its own image, words and address', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const all = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(([, url]) => url!.replaceAll('&amp;', '&'));
+  // One of each kind is enough for the kinds with many: they share their code.
+  const kinds = new Map(all.map((url) => [url.replace(/(\/[a-z]+\/|[?]\w+=)[^?]+/, '$1'), url]));
+  expect(kinds.size).toBeGreaterThan(20);
+  const titles = new Set<string>();
+  for (const url of kinds.values()) {
+    const html = await (await request.get(url)).text();
+    const tag = (name: string) => html.match(new RegExp(`<(?:meta (?:property|name)|link rel)="${name}" (?:content|href)="([^"]*)"`))?.[1];
+    expect.soft(tag('canonical')?.replace(/\/$/, ''), url).toBe(url.replace(/\/$/, ''));
+    expect.soft(tag('robots'), url).toContain('max-image-preview:large');
+    expect.soft(tag('og:site_name'), url).toBe('Trama');
+    expect.soft(tag('description')?.length, url).toBeGreaterThan(30);
+    expect.soft(html, url).toContain('type="application/rss+xml"');
+    titles.add(html.match(/<title>([^<]*)/)![1]!);
+    const address = tag('og:image')!.replaceAll('&amp;', '&');
+    // A 503 means "in a moment" (the burst test may be running): whoever asks for an image tries again.
+    await expect.poll(async () => (await request.get(address)).status(), { message: url, timeout: 15_000 }).toBe(200);
+    const image = await request.get(address);
+    const png = await image.body();
+    expect.soft([png.readUInt32BE(16), png.readUInt32BE(20)], url).toEqual([1200, 630]);
+  }
+  expect(titles.size, 'two pages with the same title').toBe(kinds.size);
+});
+
+test('a burst of share images does not delay the help page', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>[^<]*(\/(?:noticias|boletin)\/[^<?]+)/g)].map(([, path]) => path);
+  expect(paths.length).toBeGreaterThan(15);
+  const burst = Promise.all(paths.map(async (path) => (await request.get(`/og${path}.png`)).status()));
+  await new Promise((done) => setTimeout(done, 100));
+  const start = Date.now();
+  expect((await request.get('/ayuda')).status()).toBe(200);
+  expect(Date.now() - start).toBeLessThan(3000);
+  for (const status of await burst) expect([200, 503]).toContain(status);
+});
+
+test('a page of a list that does not exist is not one more empty page', async ({ request }) => {
+  for (const path of ['/noticias?pagina=400', '/noticias?tema=normas&pagina=300', '/tratamientos?pagina=77'])
+    expect((await request.get(path)).status(), path).toBe(404);
+  expect(await (await request.get('/tratamientos?tipo=autorizacion')).text()).toContain('content="noindex');
+});
+
+test('no share image for what does not exist, nor with words from the address', async ({ request }) => {
+  for (const path of ['/og/noticias/no-existe.png', '/og/nada.png', '/og/psiquiatras/alguien.png', '/og/seguimiento.png/x.png'])
+    expect((await request.get(path)).status(), path).toBe(404);
 });

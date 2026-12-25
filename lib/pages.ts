@@ -1,0 +1,139 @@
+import type { SymbolName } from '@/components/symbols';
+import { NATIONAL_LINE } from '@/content/help';
+import { SUICIDE_DEATHS } from '@/content/series';
+import { SITE } from './site';
+
+/** The surface of a share image. Colour means the same as on the site: yellow help, red deadline, blue news, black data. */
+export type Tone = 'blue' | 'red' | 'yellow' | 'black';
+
+export interface PageInfo {
+  /** For search results: the words people look for (DataForSEO, Uruguay, December 2026). */
+  title: string;
+  description: string;
+  /** For the share image, where a shorter line reads better. */
+  headline: string;
+  tone: Tone;
+  symbol: SymbolName;
+  /** The image carries the help line. */
+  sensitive?: boolean;
+}
+
+const first = SUICIDE_DEATHS[0]!.year;
+const last = SUICIDE_DEATHS.at(-1)!.year;
+
+/** Every page with a fixed address. The sitemap, the metadata and the share images read it from here. */
+export const PAGES = {
+  '/': {
+    title: 'Trama: salud mental en Uruguay',
+    description: SITE.description,
+    headline: 'Salud mental en Uruguay: qué pasa, qué se prometió y para cuándo',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/noticias': {
+    title: 'Noticias de salud mental en Uruguay',
+    description: 'Hechos sobre salud mental en Uruguay, con enlaces a todas las fuentes.',
+    headline: 'Noticias de salud mental, con todas sus fuentes',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+  '/tratamientos': {
+    title: 'Tratamientos de salud mental aprobados en Uruguay',
+    description:
+      'Qué tratamientos de salud mental se autorizan en Uruguay, cuáles tienen que cubrir los prestadores y quién los puede indicar, con la norma oficial.',
+    headline: 'Tratamientos: qué se autoriza, qué se cubre y quién lo indica',
+    tone: 'blue',
+    symbol: 'ley',
+  },
+  '/seguimiento': {
+    title: 'Compromisos y plazos en salud mental en Uruguay',
+    description: 'Lo que se prometió sobre salud mental en Uruguay: quién, qué, para cuándo y qué lo prueba.',
+    headline: 'Lo que se prometió en salud mental: quién, qué y para cuándo',
+    tone: 'red',
+    symbol: 'reloj',
+  },
+  '/ayuda': {
+    title: 'Líneas de ayuda y apoyo emocional en Uruguay',
+    description: `Líneas de ayuda en Uruguay, cómo atenderte en salud mental con tu prestador y cómo reclamar. Si necesitás hablar ahora: ${NATIONAL_LINE.number}.`,
+    headline: 'Líneas de ayuda y cómo atenderte en Uruguay',
+    tone: 'yellow',
+    symbol: 'sol',
+    sensitive: true,
+  },
+  '/psiquiatras': {
+    title: 'Psiquiatras en Uruguay',
+    description:
+      'Psiquiatras con título registrado en el MSP: dónde trabajan, en qué horarios y cuánto cuesta la consulta cuando es público.',
+    headline: 'Psiquiatras en Uruguay: dónde atienden y cuánto cuesta',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+  '/psiquiatras/mapa': {
+    title: 'Mapa de psiquiatras en Uruguay por departamento',
+    description:
+      'Cuántos psiquiatras hay en Uruguay cada 100.000 habitantes, cómo se reparten entre Montevideo y el interior, y qué no se publica sobre la espera.',
+    headline: 'Psiquiatras en Uruguay: cuántos hay y cómo se reparten',
+    tone: 'black',
+    symbol: 'persona',
+  },
+  '/datos': {
+    title: `Suicidio en Uruguay: tasa y muertes por año, ${first}-${last}`,
+    description: `Muertes por suicidio en Uruguay de ${first} a ${last}, por sexo y edad, e intentos registrados. Con la fuente oficial y cómo leer cada cifra.`,
+    headline: `Suicidio en Uruguay: datos oficiales de ${first} a ${last} y cómo leerlos`,
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/profesionales': {
+    title: 'Llamados, cursos y normativa de salud mental',
+    description: 'Normativa, investigación, llamados y cursos de salud mental en Uruguay, con enlace al documento.',
+    headline: 'Para profesionales: normativa, investigación, llamados y cursos',
+    tone: 'blue',
+    symbol: 'libro',
+  },
+  '/boletin': {
+    title: 'Boletín semanal de salud mental en Uruguay',
+    description: 'Lo importante de la semana sobre salud mental en Uruguay, los viernes, en dos ediciones.',
+    headline: 'Lo importante de la semana, los viernes',
+    tone: 'blue',
+    symbol: 'carta',
+  },
+  '/como-trabajamos': {
+    title: 'Cómo trabajamos',
+    description: 'De dónde salen las notas de Trama, qué hace la inteligencia artificial, qué controles hay y quién responde.',
+    headline: 'Cómo trabajamos: fuentes, controles y quién responde',
+    tone: 'blue',
+    symbol: 'libro',
+  },
+  '/correcciones': {
+    title: 'Correcciones',
+    description: 'Errores que publicamos y corregimos.',
+    headline: 'Correcciones: lo que estaba mal y arreglamos',
+    tone: 'blue',
+    symbol: 'carta',
+  },
+  '/contacto': {
+    title: 'Contacto',
+    description: 'Avisar un error, mandar una novedad o hacer una consulta sobre el sitio.',
+    headline: 'Avisar un error o mandar una novedad',
+    tone: 'blue',
+    symbol: 'carta',
+  },
+  '/privacidad': {
+    title: 'Privacidad',
+    description: 'Qué guarda Trama y qué no: sin publicidad, y sin medir a nadie que no haya aceptado.',
+    headline: 'Privacidad: no medimos a nadie sin su permiso',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/accesibilidad': {
+    title: 'Accesibilidad',
+    description: 'Qué hacemos para que cualquier persona pueda usar Trama, y qué falta probar.',
+    headline: 'Un sitio que le sirva a cualquier persona',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+} as const satisfies Record<string, PageInfo>;
+
+export type PagePath = keyof typeof PAGES;
+export const pageInfo = (path: string): PageInfo | undefined => (Object.hasOwn(PAGES, path) ? PAGES[path as PagePath] : undefined);

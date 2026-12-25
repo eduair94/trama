@@ -7,6 +7,7 @@ import { NotOnHelp } from '@/components/not-on-help';
 import { Measurement } from '@/components/measurement';
 import { MeasurementQuestion } from '@/components/measurement-question';
 import { ANSWER_COOKIE, companies, hasAgreed, measurementTools, refusesSharing } from '@/lib/measurement';
+import { PAGES } from '@/lib/pages';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -16,13 +17,10 @@ const faustina = Faustina({ subsets: ['latin'], variable: '--font-faustina' });
 /** Every page is made when it is asked for: the content changes all day, and the script policy needs a nonce per request. */
 export const dynamic = 'force-dynamic';
 
+/** What every page shares. The rest comes from each page through `lib/metadata.ts`. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: 'Trama: salud mental en Uruguay', template: '%s | Trama' },
-  description: SITE.description,
-  openGraph: { siteName: SITE.name, locale: 'es_UY', type: 'website' },
-  twitter: { card: 'summary_large_image' },
-  alternates: { types: { 'application/rss+xml': '/feed.xml' } },
+  title: { default: PAGES['/'].title, template: `%s | ${SITE.name}` },
 };
 export const viewport: Viewport = {
   colorScheme: 'light dark',

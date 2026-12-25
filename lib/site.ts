@@ -4,6 +4,7 @@ export const SITE = {
   description: 'Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.',
   responsible: 'Eduardo Airaudo',
   repo: 'https://github.com/eduair94/trama',
+  license: 'https://creativecommons.org/licenses/by/4.0/deed.es',
 } as const;
 
 export const absolute = (path: string) => `${SITE.url}${path}`;

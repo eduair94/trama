@@ -33,6 +33,10 @@
   --color-cream: #f5f8f8;
   --color-night: #1b1e22;
   --color-stone: #aab5ba;
+  /* From less to more on a map: one hue, always farther from the paper. Checked against it in light and dark. */
+  --color-scale-1: light-dark(#9eaab0, #56636c);
+  --color-scale-2: light-dark(#5f6c75, #94a1a8);
+  --color-scale-3: light-dark(#1b1e22, #e3ecf1);
 
   --font-sans: var(--font-rambla), 'Trebuchet MS', sans-serif;
   --font-serif: var(--font-faustina), Georgia, serif;
