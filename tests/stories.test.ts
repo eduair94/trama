@@ -5,7 +5,7 @@ import { findStories, freeSlug, ftsQuery, movedTo, storyBySlug } from '@/lib/sto
 import { SOURCES } from '@/lib/sources';
 import { saveItem } from '@/pipeline/collect';
 import { applyVerdicts } from '@/pipeline/triage';
-import { index, joinStories, save, write } from '@/pipeline/write';
+import { evidenceText, index, joinStories, save, write } from '@/pipeline/write';
 
 const LEAD = SOURCES.find((source) => source.lead)!.id;
 const body = 'El Ministerio anunció un plan de salud mental para los próximos meses. '.repeat(5);
@@ -151,4 +151,10 @@ test('writing again replaces the claims and clears the human review', () => {
   save(id, [source], draft, 'published', '', [], 2);
   expect(get('SELECT count(*) n FROM claims WHERE story_id = ?', id)).toEqual({ n: 1 });
   expect(storyBySlug('una-nota')!.reviewed_at).toBeNull();
+});
+
+test('the writer knows whether a text of the Observatorio is an editorial', () => {
+  const note = { id: 1, title: 'La red', excerpt: 'Sección: Editoriales', body, published: '2026-12-24T12:00:00.000Z' };
+  expect(evidenceText([{ ...note, source: 'observatorio-salud' }])).toContain('Sección: Editoriales\nTítulo: La red');
+  expect(evidenceText([{ ...note, source: 'msp' }])).not.toContain('Sección');
 });

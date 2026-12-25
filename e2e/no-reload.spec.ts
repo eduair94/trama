@@ -1,17 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { cards, choose, department } from './directory';
 import { visit } from './ready';
 
 /** Leaves a mark in the document: a page that loads again loses it. */
 const mark = (page: Page) => page.evaluate(() => void Object.assign(window, { sameDocument: true }));
 const isSame = (page: Page) => page.evaluate(() => 'sameDocument' in window);
-const department = (page: Page) => page.locator('.picker').filter({ hasText: 'Departamento' });
-async function choose(page: Page, name: string) {
-  await department(page).click();
-  const sheet = page.getByRole('dialog', { name: 'Departamento' });
-  await sheet.getByRole('checkbox', { name: new RegExp(`^${name}`) }).check();
-  await sheet.getByRole('button', { name: 'Ver resultados' }).click();
-}
-const cards = (page: Page) => page.locator('#lista ~ ul > li');
 
 test('the directory filters, searches and grows in place, and the address can be shared', async ({ page }) => {
   await visit(page, '/psiquiatras');

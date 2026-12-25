@@ -91,6 +91,9 @@ export function Directory({ initial }: { initial: Listing }) {
   /** The address on the screen, or on its way. */
   const address = useRef(addressOf(initial.filters, initial.page));
   const firstNew = useRef<string>(undefined);
+  const heading = useRef<HTMLHeadingElement>(null);
+  /** The reader sent the search, or only changed something of it. Empty once the answer was shown. */
+  const asked = useRef<'sent' | 'changed'>(undefined);
 
   const settle = (next: Listing, at: string) => {
     remember(at, next);
@@ -114,12 +117,33 @@ export function Directory({ initial }: { initial: Listing }) {
       if (!signal.aborted) setState('failed');
     }
   }
+  /**
+   * The answer from its start. A shorter list can leave the window under it, so then it always goes up. Whoever sent the
+   * search is also taken down to it; whoever is still typing on a phone would lose the box.
+   */
+  function reveal() {
+    const how = asked.current;
+    asked.current = undefined;
+    if (!how) return;
+    // Whatever window the search came from puts the page back where it was as it closes: this goes after that.
+    setTimeout(() => {
+      if (!heading.current) return;
+      const { top } = heading.current.getBoundingClientRect();
+      const start = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      if (top < start - 1 || (how === 'sent' && top > window.innerHeight / 2)) heading.current.scrollIntoView();
+    });
+  }
   /** What the reader does here: the address changes in place, so the back button leaves the directory. */
-  function choose(change: Filters, page = 1) {
+  function choose(change: Filters, page = 1, how: typeof asked.current = 'changed') {
     clearTimeout(typing.current);
+    asked.current = page === 1 ? how : undefined;
     const next = { filters: { ...wanted.filters, q: words.trim() || undefined, ...change }, page };
     const at = addressOf(next.filters, page);
-    if (at === address.current && state !== 'failed') return;
+    if (at === address.current && state !== 'failed') {
+      // The answer was here before the button was pressed.
+      if (state === 'ready') reveal();
+      return;
+    }
     window.history.replaceState(null, '', at);
     void show(next, at);
   }
@@ -143,8 +167,9 @@ export function Directory({ initial }: { initial: Listing }) {
     },
     [],
   );
-  /** The keyboard goes on from the first of the new cards. */
+  /** The answer is on the screen. After "Mostrar más", the keyboard goes on from the first of the new cards. */
   useEffect(() => {
+    reveal();
     if (!firstNew.current) return;
     document.getElementById(firstNew.current)?.querySelector('a')?.focus();
     firstNew.current = undefined;
@@ -186,7 +211,9 @@ export function Directory({ initial }: { initial: Listing }) {
           onSubmit={(event: FormEvent<HTMLFormElement>) => {
             event.preventDefault();
             const answers = new FormData(event.currentTarget);
-            choose(Object.fromEntries(CHOSEN.map((name) => [name, several(answers.getAll(name) as string[])])));
+            // On a phone the keyboard would cover the answer.
+            if (window.matchMedia('(pointer: coarse)').matches) (document.activeElement as HTMLElement | null)?.blur();
+            choose(Object.fromEntries(CHOSEN.map((name) => [name, several(answers.getAll(name) as string[])])), 1, 'sent');
           }}
         >
           <h2 id="buscar" className="text-h2 max-md:hidden">
@@ -221,7 +248,7 @@ export function Directory({ initial }: { initial: Listing }) {
         </form>
       </section>
       <section aria-labelledby="lista" aria-busy={state === 'asking'} className="min-w-0">
-        <h2 id="lista" className="text-h2">
+        <h2 id="lista" ref={heading} className="text-h2">
           {total
             ? plural(total, 'psiquiatra', 'psiquiatras') + (places.length === 1 || places.length === 2 ? ` en ${places.join(' y ')}` : '')
             : 'Nadie con esos filtros'}

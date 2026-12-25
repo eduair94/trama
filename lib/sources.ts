@@ -129,11 +129,11 @@ export const SOURCES: SourceConfig[] = [
     reader: 'observatorio',
     url: 'https://observatoriosalud.org.uy/buscar?q=salud+mental',
     home: 'https://observatoriosalud.org.uy/',
-    // Its robots.txt says `use=reference`: index and link, not summarize. Its news also retell newspapers read above.
-    lead: true,
+    // Its robots.txt says `use=reference` (link, not summarize). The owner chose on 2026-12-25 to summarize it, always naming it.
     // The search reads whole texts, and a title may not name the subject.
-    all: true,
+    byText: true,
     every: 180,
+    caveat: 'Sus editoriales y análisis son la posición del Observatorio. Sus noticias suelen resumir lo que informaron otros medios.',
   },
   {
     id: 'pubmed',
