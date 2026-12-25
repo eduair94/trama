@@ -89,7 +89,10 @@ export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] 
   <ol className="space-y-5">
     {items.map(({ key, body }, index) => (
       <li key={key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3.5">
-        <span aria-hidden="true" className="flex size-10 items-center justify-center border-3 border-line font-sans text-h3 font-bold">
+        <span
+          aria-hidden="true"
+          className="flex size-[2.5rem] items-center justify-center border-3 border-line font-sans text-h3 font-bold"
+        >
           {index + 1}
         </span>
         <div className="stack self-center">{body}</div>

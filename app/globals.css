@@ -9,7 +9,8 @@
 @theme {
   --*: initial;
 
-  --spacing: 0.25rem;
+  /* In px: the space around letters does not grow with them, or at 200 % it leaves them no room on a small phone. */
+  --spacing: 4px;
   --breakpoint-sm: 30rem;
   --breakpoint-md: 54rem;
   --breakpoint-lg: 75rem;
@@ -270,5 +271,5 @@
 }
 /* Aligns the first column of a full-bleed wall with the page margin. */
 @utility bleed-left {
-  padding-left: max(1.25rem, calc((100vw - var(--container-page)) / 2 + 1.25rem));
+  padding-left: max(--spacing(5), calc((100vw - var(--container-page)) / 2 + --spacing(5)));
 }

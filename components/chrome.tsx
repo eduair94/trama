@@ -28,7 +28,7 @@ const IN_MENU = 'flex min-h-11 w-full items-center px-3 font-sans hover:bg-wash'
 const HelpLink = () => (
   <Link
     href="/ayuda"
-    className="flex min-h-14 items-center border-l-3 border-line bg-yellow px-3.5 font-sans font-bold text-night hover:underline sm:px-5 lg:order-last"
+    className="flex min-h-[3.5rem] items-center border-l-3 border-line bg-yellow px-3.5 font-sans font-bold text-night hover:underline sm:px-5 lg:order-last"
   >
     Pedir ayuda
   </Link>

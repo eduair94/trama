@@ -32,7 +32,7 @@ export function StoryList({ stories, level = 2 }: { stories: Story[]; level?: 2 
     <ul>
       {stories.map((story) => (
         <Row key={story.id}>
-          <article className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
+          <article className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
             <SymbolTile name={TOPICS[story.topic].symbol} />
             <div className="stack">
               <TitleLink href={`/noticias/${story.slug}`} level={level}>

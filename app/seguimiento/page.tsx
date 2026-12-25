@@ -24,7 +24,7 @@ export default function Tracking() {
                 <Card className="w-full min-w-0 gap-3">
                   <div className="flex flex-wrap items-start gap-4">
                     <SymbolTile name={process.symbol} />
-                    <h2 className="min-w-0 flex-1 basis-40 text-h2">
+                    <h2 className="min-w-0 flex-1 basis-[10rem] text-h2">
                       <Link href={`/seguimiento/${process.slug}`} className="hover:underline">
                         {process.title}
                       </Link>
