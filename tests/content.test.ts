@@ -14,13 +14,15 @@ import {
 } from '@/content/health-workers';
 import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
+import { LAW_HISTORY, LAW_PARTS, NOT_IN_LAW } from '@/content/law';
 import { GAPS } from '@/content/research-gaps';
 import { CHECKED_ON, MEANINGS, REGISTER, REGISTER_COPY } from '@/content/treatments';
 import { SUICIDE_BY_AGE_2025, SUICIDE_DEATHS } from '@/content/series';
 import { FAMILY } from '@/lib/site';
 import { harmfulWords } from '@/pipeline/check';
 
-const steps = [...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
+const law = Object.values(LAW_PARTS).flatMap((part) => part.steps);
+const steps = [...law, ...CARE_STEPS, ...COVERAGE, ...COMPANY, ...COMPLAINTS, YOUTH_CENTRES];
 const findings = [BURNOUT_IS, DOCTORS_CAVEAT, ...LINKED_TO, ...DISTRESS, ...NARCISSISM, SUPPORT];
 const isLink = (url: string) => /^https:\/\/[^\s]+$/.test(url);
 
@@ -56,6 +58,7 @@ test('the three sites are named alike, and in the same order, in their three rep
 
 test('every help text names its official source and the national line is there', () => {
   for (const step of [...steps, ...LINES]) expect(isLink(step.source.url)).toBe(true);
+  for (const source of LAW_HISTORY.flatMap((change) => change.sources)) expect(isLink(source.url)).toBe(true);
   expect(LINES[0]!.numbers).toEqual([NATIONAL_LINE.number, NATIONAL_LINE.mobile]);
 });
 
@@ -84,6 +87,8 @@ test('hand-written texts follow the same rules as the generated ones', () => {
       ...p.positions.map((x) => x.says),
     ]),
     ...steps.flatMap((step) => [step.title, step.detail]),
+    ...NOT_IN_LAW,
+    ...LAW_HISTORY.map((change) => change.text),
     ...LINES.map((line) => line.detail),
     ...findings.map((finding) => finding.text),
     ...DISCLAIMERS.flatMap(({ title, text }) => [title, text]),
