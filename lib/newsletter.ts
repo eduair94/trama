@@ -82,6 +82,22 @@ export function issueOf(day: string, edition: Edition) {
 /** The Friday an issue made on `day` belongs to. */
 export const fridayOf = (day: string) => addDays(day, -((weekday(day) + 2) % 7));
 
+export interface Undelivered {
+  id: number;
+  email: string;
+  token: string;
+  edition: Edition;
+}
+/** Who confirmed before the issue of `day` closed and has had none of that day: later ones start with the next, and changing edition brings no second mail. */
+export const undelivered = (day: string) =>
+  all<Undelivered>(
+    `SELECT s.id, s.email, s.token, s.edition FROM subscribers s JOIN issues i ON i.edition = s.edition AND i.day = ?
+     WHERE s.confirmed_at <= i.created_at AND NOT EXISTS
+       (SELECT 1 FROM deliveries d JOIN issues had ON had.id = d.issue_id WHERE d.subscriber_id = s.id AND had.day = i.day)
+     ORDER BY s.id`,
+    day,
+  );
+
 /** Closes this week's issue of each edition, once. */
 export function closeIssues(day = fridayOf(today())) {
   return (Object.keys(EDITIONS) as Edition[]).map((edition) => {

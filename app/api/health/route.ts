@@ -1,4 +1,7 @@
 import { get } from '@/lib/db';
+import { today } from '@/lib/dates';
+import { fridayOf, undelivered } from '@/lib/newsletter';
+import { mailReady } from '@/lib/settings';
 import { MAX_ATTEMPTS } from '@/lib/stories';
 
 /** What a deploy waits for, and what a monitor reads: the live commit, whether the site is gathering and how much waits, for a person or for the model. */
@@ -17,6 +20,9 @@ export function GET() {
     MAX_ATTEMPTS,
     new Date(Date.now() - 86_400_000).toISOString(),
   );
+  // The issue goes out on its Friday; the day after, whoever is still waiting for it is a problem.
+  const friday = fridayOf(today());
+  const unsent = mailReady() && today() > friday ? undelivered(friday).length : 0;
   // A new one can take the place of one just closed: the count alone would not show it.
   const newest = get<{ messages: number | null; held: number | null; unwritten: number | null }>(
     `SELECT (SELECT max(id) FROM messages WHERE done_at IS NULL) messages,
@@ -32,7 +38,7 @@ export function GET() {
       lastStory: stories?.last ?? null,
       lastRead: sources?.last ?? null,
       failingSources: sources?.failing ?? 0,
-      waiting,
+      waiting: { ...waiting, unsent },
       newest,
     },
     { headers: { 'Cache-Control': 'no-store' } },

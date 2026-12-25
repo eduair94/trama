@@ -1,7 +1,7 @@
 import { NATIONAL_LINE } from '@/content/help';
 import { longDate, shortDate, today } from '@/lib/dates';
-import { all, now, run } from '@/lib/db';
-import { EDITIONS, fridayOf, issueOf, type Edition, type Issue } from '@/lib/newsletter';
+import { now, run } from '@/lib/db';
+import { EDITIONS, fridayOf, issueOf, undelivered, type Issue } from '@/lib/newsletter';
 import { STATUSES } from '@/lib/processes';
 import { absolute, SITE } from '@/lib/site';
 import { mapLimit } from './http';
@@ -12,6 +12,9 @@ export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g
 const SANS = "font-family:Rambla,'Trebuchet MS',sans-serif";
 const DISCLAIMER =
   'Escrito con IA a partir de fuentes enlazadas, con controles automáticos. Todavía no lo revisa un profesional de la salud.';
+
+/** Nothing arrives at the sender's address: whoever answers has to know it before writing. */
+const NO_REPLY = `Nadie lee las respuestas a este correo. Para escribirnos: ${absolute('/contacto')}`;
 
 /** The outer frame every mail shares. */
 function frame(title: string, preview: string, body: string, foot: string) {
@@ -60,9 +63,10 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
     `Si necesitás hablar: ${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}`,
     '',
     DISCLAIMER,
+    NO_REPLY,
     `Darme de baja: ${unsubscribePage(token)}`,
   ].join('\n');
-  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} <a href="${absolute('/contacto')}" style="color:#1443ad">Avisar un error</a>.</p><p style="margin:0">Responsable: ${SITE.responsible}. Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#1443ad">Darme de baja</a>.</p>`;
+  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} Nadie lee las respuestas a este correo: <a href="${absolute('/contacto')}" style="color:#1443ad">escribinos o avisá un error acá</a>.</p><p style="margin:0">Responsable: ${SITE.responsible}. Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#1443ad">Darme de baja</a>.</p>`;
   return {
     subject: issue.subject,
     html: frame(issue.subject, sections[0]?.stories[0]?.summary ?? '', html, foot),
@@ -76,35 +80,35 @@ export function renderConfirmation(token: string): Omit<Mail, 'to'> {
   const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">Confirmá tu suscripción</h1><p>Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">Confirmar suscripción</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
   return {
     subject: 'Confirmá tu suscripción a Trama',
-    html: frame('Confirmá tu suscripción', 'Un paso y listo.', body, `Responsable: ${SITE.responsible}.`),
-    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.`,
+    html: frame(
+      'Confirmá tu suscripción',
+      'Un paso y listo.',
+      body,
+      `Nadie lee las respuestas a este correo. Responsable: ${SITE.responsible}.`,
+    ),
+    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${NO_REPLY}`,
   };
 }
 
-interface Subscriber {
-  id: number;
-  email: string;
-  token: string;
-  edition: Edition;
-}
+/** Why a mail did not go out, for the log: servers repeat the address in their answer, and the log keeps none. */
+const reasonOf = (error: unknown) => (error as Error).message.replace(/[^\s<>"]+@[^\s<>"]+/g, '[correo]').slice(0, 200);
 
-/** Sends this week's issue to whoever has not had it. Each delivery is written down as it happens, so a rerun never repeats one. */
+/**
+ * Sends this week's issue to whoever has not had it. Each delivery is written down as it happens, so a rerun never repeats one.
+ * The provider's free plan stops at 100 mails a day: the daily job runs this again for the rest.
+ */
 export async function sendIssues(day = fridayOf(today())) {
   if (!mailReady()) return ['sin correo configurado, no se envía'];
-  const due = all<Subscriber>(
-    `SELECT s.id, s.email, s.token, s.edition FROM subscribers s JOIN issues i ON i.edition = s.edition AND i.day = ?
-     WHERE s.confirmed_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM deliveries d WHERE d.issue_id = i.id AND d.subscriber_id = s.id)`,
-    day,
-  );
-  let failed = 0;
+  const due = undelivered(day);
+  const reasons: string[] = [];
   await mapLimit(due, 3, async (person) => {
     const issue = issueOf(day, person.edition)!;
     try {
       await sendMail({ to: person.email, ...renderIssue(issue, person.token) });
       run('INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) VALUES (?, ?, ?)', issue.id, person.id, now());
-    } catch {
-      failed++;
+    } catch (error) {
+      reasons.push(reasonOf(error));
     }
   });
-  return [`boletín ${day}: ${due.length - failed} enviados, ${failed} fallaron`];
+  return [`boletín ${day}: ${due.length - reasons.length} enviados, ${reasons.length} fallaron`, ...new Set(reasons)];
 }

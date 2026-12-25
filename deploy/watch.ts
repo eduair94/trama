@@ -14,12 +14,12 @@ export interface Health {
   ok: boolean;
   lastRead: string | null;
   failingSources: number;
-  waiting: Record<Waiting | 'unsorted', number>;
+  waiting: Record<Waiting | 'unsorted' | 'unsent', number>;
   newest?: Record<Waiting, number | null>;
 }
 
 /** What is wrong, by name: how much of it there is and, when it waits for a person, the last one. */
-export type Problems = Partial<Record<Waiting | 'down' | 'reading' | 'sources' | 'unsorted', { count: number; last?: number }>>;
+export type Problems = Partial<Record<Waiting | 'down' | 'reading' | 'sources' | 'unsorted' | 'unsent', { count: number; last?: number }>>;
 type Name = keyof Problems;
 
 /** The site reads its sources every half hour. */
@@ -34,6 +34,7 @@ export function problemsOf(health: Health | undefined, at = new Date()): Problem
     reading: { count: isReading ? 0 : 1 },
     sources: { count: health.failingSources },
     unsorted: { count: waiting.unsorted },
+    unsent: { count: waiting.unsent },
     unwritten: person('unwritten'),
     held: person('held'),
     messages: person('messages'),
@@ -46,13 +47,15 @@ const SAYS: Record<Name, (count: number) => string> = {
   reading: () => `Hace más de ${HOURS_WITHOUT_READING} horas que no se leen las fuentes: no entran novedades.`,
   sources: (count) => `Fuentes que dejaron de responder: ${count}.`,
   unsorted: (count) => `Publicaciones que esperan hace más de un día que el modelo las clasifique: ${count}.`,
+  unsent: (count) =>
+    `Personas que todavía no recibieron el boletín del viernes: ${count}. El motivo está en el registro de «send» y «alert», en el servidor.`,
   unwritten: (count) =>
     `Notas que no se pudieron escribir y no se vuelven a intentar solas: ${count}. El motivo está en el registro de «write», en el servidor.`,
   held: (count) => `Notas frenadas por los controles, para que las mires: ${count}.`,
   messages: (count) => `Mensajes sin leer: ${count}.`,
 };
 const NAMES = Object.keys(SAYS) as Name[];
-/** What waits for a person is solved by that person, who does not need to be told. */
+/** What waits for a person is solved by that person, who does not need to be told. `unsent` is not here: it also ends when a new issue leaves the old one behind. */
 const NOW_FINE: Partial<Record<Name, string>> = {
   down: 'El sitio volvió a responder.',
   reading: 'Las fuentes se leen otra vez.',

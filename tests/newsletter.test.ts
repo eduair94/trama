@@ -1,14 +1,16 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { GET as health } from '@/app/api/health/route';
+import { POST as askFor } from '@/app/api/suscripcion/route';
 import { all, get, run } from '@/lib/db';
 import { closeIssues, composeIssue, issueOf } from '@/lib/newsletter';
-import { confirmSubscription, deleteSubscriber, forgetUnconfirmed, isEmail, requestSubscription } from '@/lib/subscribers';
+import { confirmSubscription, deleteSubscriber, forgetUnconfirmed, isEmail, requestSubscription, subscribeProved } from '@/lib/subscribers';
 
 const sent = vi.hoisted(() => ({ mails: [] as { to: string; html: string; text: string; headers?: Record<string, string> }[], fail: '' }));
 vi.mock('nodemailer', () => ({
   default: {
     createTransport: () => ({
       sendMail: async (mail: (typeof sent.mails)[number]) => {
-        if (mail.to === sent.fail) throw new Error('rechazado');
+        if (mail.to === sent.fail) throw new Error(`550 <${mail.to}> rechazado`);
         sent.mails.push(mail);
       },
     }),
@@ -67,6 +69,7 @@ describe('an issue', () => {
       expect(text).toContain('0800 0767');
       expect(text).toContain('/boletin/baja?t=abc');
       expect(text).toContain('Todavía no lo revisa un profesional');
+      expect(text).toContain('Nadie lee las respuestas');
     }
     expect(mail.headers!['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
   });
@@ -76,20 +79,82 @@ describe('sending', () => {
   const subscribe = (email: string) => confirmSubscription(requestSubscription(email, 'general')!);
   test('goes once to each confirmed person, and a failed one is tried again', async () => {
     add('Nota', 'normas');
-    closeIssues(DAY);
     subscribe('a@example.org');
     subscribe('b@example.org');
     requestSubscription('sin-confirmar@example.org', 'general');
+    closeIssues(DAY);
     sent.fail = 'b@example.org';
-    expect(await sendIssues(DAY)).toEqual([`boletín ${DAY}: 1 enviados, 1 fallaron`]);
+    // The log keeps the reason, not the address.
+    expect(await sendIssues(DAY)).toEqual([`boletín ${DAY}: 1 enviados, 1 fallaron`, '550 <[correo]> rechazado']);
     sent.fail = '';
     await sendIssues(DAY);
     await sendIssues(DAY);
     expect(sent.mails.map((mail) => mail.to)).toEqual(['a@example.org', 'b@example.org']);
   });
+  test('on later days it reaches who was left out, not who came after it closed nor who changed edition', async () => {
+    add('Nota', 'normas');
+    subscribe('a@example.org');
+    subscribe('b@example.org');
+    closeIssues(DAY);
+    run("UPDATE issues SET created_at = '2026-12-25T10:00:00.000Z'");
+    run("UPDATE subscribers SET confirmed_at = '2026-12-24T10:00:00.000Z'");
+    sent.fail = 'b@example.org';
+    await sendIssues(DAY);
+    subscribe('tarde@example.org');
+    run("UPDATE subscribers SET confirmed_at = '2026-12-25T10:00:01.000Z' WHERE email = 'tarde@example.org'");
+    subscribeProved('a@example.org', 'profesional');
+    sent.fail = '';
+    await sendIssues(DAY);
+    expect(sent.mails.map((mail) => mail.to)).toEqual(['a@example.org', 'b@example.org']);
+  });
+  test('who is still waiting the day after is told to the watch, and on the Friday itself is not', async () => {
+    const unsent = async (at: string) => {
+      vi.setSystemTime(new Date(at));
+      return ((await health().json()) as { waiting: { unsent: number } }).waiting.unsent;
+    };
+    add('Nota', 'normas');
+    subscribe('a@example.org');
+    run("UPDATE subscribers SET confirmed_at = '2026-12-24T10:00:00.000Z'");
+    closeIssues(DAY);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      expect(await unsent('2026-12-25T15:00:00Z')).toBe(0);
+      expect(await unsent('2026-12-26T15:00:00Z')).toBe(1);
+      await sendIssues(DAY);
+      expect(await unsent('2026-12-26T15:00:00Z')).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
   test('does nothing without mail settings', async () => {
     vi.stubEnv('SMTP_URL', '');
     expect(await sendIssues(DAY)).toEqual(['sin correo configurado, no se envía']);
+  });
+});
+
+describe('asking to subscribe', () => {
+  const ask = async (email: string, ip: string) => {
+    const body = new URLSearchParams({ correo: email, edicion: 'general' });
+    const response = await askFor(
+      new Request('https://interno.local/api/suscripcion', { method: 'POST', body, headers: { 'cf-connecting-ip': ip } }),
+    );
+    return new URL(response.headers.get('location')!, 'https://interno.local').searchParams.get('estado');
+  };
+  // The counts live as long as the process: the order of these two matters.
+  test('one address gets few confirmations however many visitors ask, and the answer is the same when it is subscribed', async () => {
+    confirmSubscription(requestSubscription('esta@example.org', 'general')!);
+    for (const email of ['ana@example.org', 'esta@example.org']) {
+      const states = [];
+      for (const n of [1, 2, 3, 4]) states.push(await ask(n % 2 ? email : email.toUpperCase(), `${email}-${n}`));
+      expect(states, email).toEqual(['pendiente', 'pendiente', 'pendiente', 'repetido']);
+    }
+    expect(sent.mails.map((mail) => mail.to.toLowerCase())).toEqual(Array(3).fill('ana@example.org'));
+  });
+  test('confirmations leave room for the newsletter in what can be sent in a day', async () => {
+    const states = [];
+    for (let n = 0; n < 50; n++) states.push(await ask(`persona${n}@example.org`, `visita-${n}`));
+    expect(states.filter((state) => state === 'pendiente')).toHaveLength(44);
+    expect(states.at(-1)).toBe('lleno');
   });
 });
 

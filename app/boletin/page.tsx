@@ -14,6 +14,8 @@ const DONE: Record<string, string> = {
 const FAILED: Record<string, string> = {
   correo: 'revisá la dirección, por ejemplo nombre@correo.com.',
   limite: 'hubo demasiados intentos seguidos. Probá de nuevo en diez minutos.',
+  repetido: 'ya pidieron varias veces la confirmación para ese correo. Buscala en correo no deseado o probá mañana.',
+  lleno: 'hoy ya mandamos todas las confirmaciones que podemos. Probá mañana.',
   envio: 'no pudimos mandar el correo de confirmación. Probá de nuevo en un rato.',
   'sin-correo': 'el envío por correo todavía no está activo.',
   vencida: 'ese enlace ya no sirve. Volvé a suscribirte y te mandamos otro.',

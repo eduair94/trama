@@ -10,19 +10,28 @@
 | Data     | `/var/lib/trama/data/trama.sqlite`, outside the releases; daily copies in `copias/`             |
 | Settings | `/etc/trama/production.env` (this folder's file), `/etc/trama/secrets.env` (repository secrets) |
 
-| Timer           | When (Montevideo)       | Runs                                               |
-| --------------- | ----------------------- | -------------------------------------------------- |
-| `trama-gather`  | every half hour         | `collect triage write`                             |
-| `trama-weekly`  | Friday 7:00, again 8:00 | `issue send`                                       |
-| `trama-daily`   | 3:10                    | `clean backup alert`                               |
-| `trama-offsite` | 3:40                    | encrypted copy to Google Drive, read back; 30 kept |
+| Timer           | When (Montevideo)       | Runs                                                    |
+| --------------- | ----------------------- | ------------------------------------------------------- |
+| `trama-gather`  | every half hour         | `collect triage write`                                  |
+| `trama-weekly`  | Friday 7:00, again 8:00 | `issue send`                                            |
+| `trama-daily`   | 3:10                    | `clean backup alert` (`alert` first sends pending mail) |
+| `trama-offsite` | 3:40                    | encrypted copy to Google Drive, read back; 30 kept      |
 
 ## Addresses
 
 `tramasalud.uy` is the site (`SITE_URL` in `production.env`). All of this lives in Cloudflare, not in the repository:
 
-- Zone `tramasalud.uy`: the bare domain and `www` point to the tunnel `trama-box13`; a redirect rule sends `www` to the bare domain. SPF and DMARC say the domain sends no mail: change them before the newsletter does.
+- Zone `tramasalud.uy`: the bare domain and `www` point to the tunnel `trama-box13`; a redirect rule sends `www` to the bare domain.
 - Zone `cambio-uruguay.com`: a redirect rule sends the first address, `trama.cambio-uruguay.com`, to the same page here, except `/api/`. Keep it: old links and readers' feeds use it.
+
+## Mail
+
+The newsletter goes out through Resend over SMTP: secret `SMTP_URL` = `smtps://resend:<key>@smtp.resend.com:465`, a key that only sends and only from `tramasalud.uy`. Without the secret the site offers no form and sends nothing.
+
+- Open and click tracking stay off for the domain: /privacidad says nobody is measured. That is why it is not Brevo, which rewrites every link, nor Cloudflare Email Sending, whose terms allow transactional mail only.
+- DNS, in Cloudflare: Resend's DKIM (`resend._domainkey`) and the return address (`send`, MX and SPF). The bare domain keeps `v=spf1 -all` and DMARC `p=reject`: no other server can send as Trama.
+- The free plan sends 100 mails a day. What is left on Friday goes out with the daily job, and `/api/health` counts who still waits (`waiting.unsent`).
+- Nobody receives mail at the domain; every message says so and links to /contacto.
 
 ## First setup
 
@@ -32,7 +41,7 @@ Repository variable `DEPLOY=on` turns deploys on. Secrets: `DEPLOY_SSH_KEY`, `DE
 
 ## Who finds out
 
-`.github/workflows/watch.yml` reads `/api/health` from outside every half hour. It tells the owner by WhatsApp and mail when the site is down, stops reading, has sources that do not answer, publications the model never sorted or stories never written, or something waits for a person: once per problem, again when it grows a lot, and when it is solved. It also tells when CI or a weekly job fails on `main`. The notices go through the owner's gateway (`.github/actions/notify-owner`), with a key that can do nothing else: secrets `NOTIFY_SSH_KEY` and `NOTIFY_KNOWN_HOSTS`. To try it: `gh workflow run watch.yml -f test=true`.
+`.github/workflows/watch.yml` reads `/api/health` from outside every half hour. It tells the owner by WhatsApp and mail when the site is down, stops reading, has sources that do not answer, publications the model never sorted, stories never written or newsletters that did not go out, or something waits for a person: once per problem, again when it grows a lot, and when it is solved. It also tells when CI or a weekly job fails on `main`. The notices go through the owner's gateway (`.github/actions/notify-owner`), with a key that can do nothing else: secrets `NOTIFY_SSH_KEY` and `NOTIFY_KNOWN_HOSTS`. To try it: `gh workflow run watch.yml -f test=true`.
 
 ## When something fails
 

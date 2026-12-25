@@ -25,7 +25,8 @@ const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   send: () => sendIssues(),
   clean,
   backup,
-  alert,
+  // What the provider's daily limit left out on Friday goes out here. The daily timer knows only the name `alert`.
+  alert: async () => [...(await sendIssues()), ...(await alert())],
   psychiatrists,
   research,
   references,

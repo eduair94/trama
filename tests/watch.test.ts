@@ -10,7 +10,7 @@ const health = (change: Partial<Health> = {}, waiting: Partial<Health['waiting']
   failingSources: 0,
   newest: { messages: null, held: null, unwritten: null },
   ...change,
-  waiting: { messages: 0, held: 0, unwritten: 0, unsorted: 0, ...waiting },
+  waiting: { messages: 0, held: 0, unwritten: 0, unsorted: 0, unsent: 0, ...waiting },
 });
 const sources = (count: number): Problems => ({ sources: { count } });
 const messages = (count: number, last: number): Problems => ({ messages: { count, last } });
@@ -44,6 +44,13 @@ test('a problem is told once, again when there is twice as much, and when it is 
   const says = (count: number) => `Fuentes que dejaron de responder: ${count}.`;
   const fine = 'Todas las fuentes responden.';
   expect(told(...looks)).toEqual([says(1), undefined, says(2), undefined, undefined, undefined, says(4), fine, undefined, says(1)]);
+});
+
+test('people without their newsletter are told, and a new issue does not make it sound solved', () => {
+  const unsent = (count: number) => problemsOf(health({}, { unsent: count }), at);
+  const [first, same, none] = told(unsent(2), unsent(2), unsent(0));
+  expect(first).toMatch(/^Personas que todavía no recibieron el boletín del viernes: 2\./);
+  expect([same, none]).toEqual([undefined, undefined]);
 });
 
 test('each new message is told with the address of the panel, also when it takes the place of one just closed', () => {
