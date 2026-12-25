@@ -5,6 +5,7 @@ import {
   BURNOUT,
   BURNOUT_IS,
   CHECKED_ON,
+  DISCLAIMERS,
   DISTRESS,
   DOCTORS_CAVEAT,
   LINKED_TO,
@@ -65,20 +66,18 @@ export default function HealthWorkers() {
                 <Report about={PATH}>avisanos</Report>.
               </p>
             </Box>
-            <Box title="Cómo leer estos datos" tone="wash">
-              <p>
-                <strong>Son cuestionarios, no diagnósticos.</strong> Muestran cómo se sentía quien respondió.
-              </p>
-              <p>
-                <strong>Respondió quien quiso.</strong> Puede haber contestado más la gente que la estaba pasando mal, o menos.
-              </p>
-              <p>
-                <strong>No hablan de una persona.</strong> Ningún porcentaje dice cómo está ni cómo trabaja quien te atiende.
-              </p>
-            </Box>
           </>
         }
       >
+        <Box title="Antes de leer" tone="wash">
+          <Bullets
+            items={DISCLAIMERS.map(({ title, text }) => (
+              <>
+                <strong>{title}</strong> {text}
+              </>
+            ))}
+          />
+        </Box>
         <Section title="Desgaste laboral en Uruguay">
           <Findings items={[BURNOUT_IS]} />
           <Table
@@ -146,9 +145,8 @@ export default function HealthWorkers() {
           </Inside>
         </Section>
         <Footnote>
-          Cómo lo hicimos: una inteligencia artificial buscó estudios publicados y leyó cada cifra en el estudio o en su resumen el{' '}
-          <Day day={CHECKED_ON} long />. No hicimos una encuesta propia. No es una revisión sistemática: puede faltar algún trabajo. Ningún
-          profesional de la salud revisó esta página. Si ves un error, <Report about={PATH}>avisanos</Report>.
+          Cada cifra se leyó en el estudio o en su resumen el <Day day={CHECKED_ON} long />. Si ves un error o falta un estudio,{' '}
+          <Report about={PATH}>avisanos</Report>.
         </Footnote>
       </Columns>
     </>

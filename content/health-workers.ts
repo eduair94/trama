@@ -37,6 +37,30 @@ export const SURVEY_2026: Source = {
 };
 const BIENPRO: Source = { name: 'Colegio Médico del Uruguay, BienPro', url: 'https://www.colegiomedico.org.uy/bienpro-blog/' };
 
+/** Shown before any figure: what this page is not, and what nobody can conclude from it. */
+export const DISCLAIMERS: { title: string; text: string }[] = [
+  {
+    title: 'Ningún profesional de la salud la revisó.',
+    text: 'Una inteligencia artificial buscó los estudios, leyó las cifras y escribió el texto. Puede haber errores: cada dato lleva a su fuente para que lo compruebes.',
+  },
+  {
+    title: 'No es un estudio propio.',
+    text: 'No encuestamos ni evaluamos a nadie. Juntamos estudios ya publicados, sin hacer una revisión sistemática, y puede faltar alguno.',
+  },
+  {
+    title: 'Son cuestionarios, no diagnósticos.',
+    text: 'Muestran cómo se sentía quien respondió. En general respondió quien quiso, así que las cifras no representan a todo el personal de salud.',
+  },
+  {
+    title: 'No habla de ninguna persona.',
+    text: 'Ningún porcentaje dice cómo está ni cómo trabaja quien te atiende. No sirve para diagnosticar, acusar ni descalificar a alguien.',
+  },
+  {
+    title: 'No reemplaza una consulta.',
+    text: 'Es información general. No es un motivo para dejar un tratamiento ni para dejar de atenderte.',
+  },
+];
+
 /** Burnout in Uruguay, from the study with most answers to the one with fewest. `share` is a percentage. */
 export const BURNOUT: { group: string; when: string; share: number; answers: number; source: Source }[] = [
   { group: 'Médicos colegiados', when: 'encuesta de 2023', share: 32.1, answers: 1083, source: DOCTORS_2023 },
