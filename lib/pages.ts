@@ -72,7 +72,7 @@ export const PAGES = {
     title: 'Mapa de psiquiatras en Uruguay por departamento',
     description:
       'Cuántos psiquiatras hay en Uruguay cada 100.000 habitantes, cómo se reparten entre Montevideo y el interior, y qué no se publica sobre la espera.',
-    headline: 'Psiquiatras en Uruguay: cuántos hay y dónde faltan',
+    headline: 'Psiquiatras en Uruguay: cuántos hay y cómo se reparten',
     tone: 'black',
     symbol: 'persona',
   },

@@ -18,7 +18,7 @@ const rates = BY_REGION.map((region) => region.rate).sort((a, b) => b - a);
 const [capital, lowest] = [rates[0]!, rates.at(-1)!];
 const SILENT = BY_DEPARTMENT.filter((department) => !department.people);
 const ATTENDING = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeaches(person));
-/** Their institution does not say in which department they attend. */
+/** The page that names them does not say in which department they attend. */
 const NOWHERE = ATTENDING.filter((person) => !departmentsOf(person).length).length;
 const READ_ON = Object.values(DIRECTORY.readOn).reduce((last, day) => (day > last ? day : last), '');
 
@@ -178,7 +178,7 @@ export default function PsychiatristsMap() {
                 Psiquiatría publica otras, calculadas sobre las personas de 15 años o más que viven en cada región; usamos sus cantidades de
                 personas y no sus tasas.
               </>,
-              `En el mapa contamos a quien figura atendiendo. Quien sólo da clase en la universidad no cuenta, y tampoco ${NOWHERE} personas de instituciones que no dicen en qué departamento atienden.`,
+              `En el mapa contamos a quien figura atendiendo. Quien sólo da clase en la universidad no cuenta, y tampoco ${NOWHERE} personas de páginas que no dicen en qué departamento atienden.`,
               <>
                 Leímos las fuentes el <Day day={CHECKED_ON} long />. <Report about="/psiquiatras/mapa">Avisar un error</Report>
               </>,

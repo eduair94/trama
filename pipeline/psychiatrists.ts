@@ -578,6 +578,17 @@ export function tracer(listed: { register: string }[], register: Registered[]) {
     return today && !named.has(today) ? today : undefined;
   };
 }
+/** Names that left the register while a new one, all but one word the same, came in: probably a corrected letter. */
+export function misspelled(listed: { register: string }[], register: Registered[]) {
+  const nameNow = tracer(listed, register);
+  const named = new Set(listed.map((earlier) => earlier.register));
+  const arrived = register.filter((person) => !named.has(person.name)).map((person) => words(person.name));
+  return listed.filter((earlier) => {
+    if (nameNow(earlier.register) || REMOVED.includes(fingerprint(earlier.register))) return false;
+    const old = words(earlier.register);
+    return arrived.some((now) => now.length === old.length && now.filter((word) => !old.includes(word)).length === 1);
+  }).length;
+}
 export function matchName(name: Name, register: Registered[]): Match {
   const known = reviewed(name);
   const same = register.filter((person) => person.name === known);
@@ -739,7 +750,8 @@ export function assemble(
     return !person || (!people.has(person.id) && isNamed(earlier.register));
   }).length;
   const renamed = earlierOnes.filter(({ earlier, person }) => person && person.name !== earlier.register).length;
-  const taken = new Set([...slugs.values(), ...own.values()]);
+  // Also the address of whoever left: a new person must not inherit a page that others may still link to.
+  const taken = new Set([...slugs.values(), ...own.values(), ...[...before, ...others].map((earlier) => earlier.slug)]);
   const listed = [...people.values()].map(({ person, names, practices }): Listed => {
     const official = new Set(words(person.name));
     const wordsOf = (name: Name) => words(`${name.given} ${name.family}`);
@@ -1044,6 +1056,7 @@ export async function psychiatrists() {
   const others = restOf(register, people, before);
   const nameNow = tracer([...before.people, ...before.others], register);
   const namesNow = before.others.map((other) => [other.register, nameNow(other.register)]);
+  const corrections = misspelled(before.others, register);
   const corrected = renamed + namesNow.filter(([then, now]) => now && now !== then).length;
   writeFileSync(FILE, `${JSON.stringify({ registerOn: on, registered: register.length, readOn, doubtful, people, others }, null, 2)}\n`);
   const slugs = (list: Listed[]) => new Set(list.map((person) => person.slug));
@@ -1065,6 +1078,9 @@ export async function psychiatrists() {
       : []),
     `Salieron del registro: ${namesNow.filter(([, now]) => !now).length}`,
     ...(corrected ? [`REVISAR registro: ${corrected} personas cambiaron de nombre; mirá el cambio en psychiatrists.json`] : []),
+    ...(corrections
+      ? [`REVISAR direcciones: ${corrections} personas pueden haber cambiado de dirección por una letra corregida; corré la tarea a mano`]
+      : []),
     ...(cleared
       ? [`REVISAR nombres: ${cleared} filas que podían ser de dos personas ahora coinciden con una sola; corré la tarea a mano`]
       : []),

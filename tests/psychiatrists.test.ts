@@ -35,6 +35,7 @@ import {
   lossOf,
   matchName,
   missingFrom,
+  misspelled,
   nextPrices,
   parseAgenda,
   parseAmedrin,
@@ -331,6 +332,22 @@ describe('the list', () => {
     // Two different people never share an address.
     const both = restOf([...REGISTERED, person('9', 'DARDO TIPO MUESTRA OTRO')], [], { people: [], others }).map((one) => one.slug);
     expect(new Set(both).size).toBe(both.length);
+  });
+  test('the address of whoever left is not given to a new person with the same name', () => {
+    const before = assemble([found('cosem')], REGISTERED, []).people;
+    expect(before[0]!.slug).toBe('ana-prueba');
+    const now = [...REGISTERED.slice(1), person('9', 'ANA SOFIA PRUEBA OTRA')];
+    expect(assemble([found('mp')], now, before).people[0]!.slug).not.toBe('ana-prueba');
+    const others = restOf(REGISTERED, [], { people: [], others: before.map(({ practices: _, ...one }) => one) });
+    expect(assemble([found('mp')], now, [], { others }).people[0]!.slug).not.toBe('ana-prueba');
+  });
+  test('a letter corrected in the register is told, and a surname added or a newcomer is not', () => {
+    const others = restOf(REGISTERED, [], { people: [], others: [] });
+    const withName = (name: string) => REGISTERED.map((one) => (one.id === '5' ? person('5', name) : one));
+    expect(misspelled(others, withName('DARDO TIPO MUESTRO'))).toBe(1);
+    expect(misspelled(others, withName('DARDO TIPO MUESTRA NUEVO'))).toBe(0);
+    expect(misspelled(others, [...REGISTERED, person('9', 'DARDO TIPO MUESTRO')])).toBe(0);
+    expect(misspelled(others, REGISTERED.slice(1))).toBe(0);
   });
   test('whoever asked to leave does not come back through the register', () => {
     REMOVED.push(fingerprint('ANA LAURA PRUEBA MODELO'));
