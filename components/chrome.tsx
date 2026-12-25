@@ -25,7 +25,7 @@ export const Header = () => (
         <ul className="flex flex-wrap justify-between px-2.5 md:h-full md:justify-start md:px-0">
           <NavLinks
             links={NAV}
-            className="flex min-h-11 items-center px-1.5 font-sans text-small hover:bg-wash md:px-2 md:text-body"
+            className="flex min-h-11 items-center px-1.5 font-sans text-small hover:bg-wash md:px-2.5 md:text-body"
             currentClassName="bg-blue text-cream hover:bg-blue"
           />
         </ul>
@@ -37,6 +37,8 @@ export const Header = () => (
 const FOOTER = [
   { href: '/guia', label: 'Derechos y trámites' },
   { href: '/tratamientos', label: 'Tratamientos' },
+  { href: '/profesionales', label: 'Para profesionales' },
+  { href: '/boletin', label: 'Boletín' },
   { href: '/como-trabajamos', label: 'Cómo trabajamos' },
   { href: '/correcciones', label: 'Correcciones' },
   { href: '/contacto', label: 'Contacto' },

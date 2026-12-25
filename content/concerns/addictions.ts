@@ -172,7 +172,7 @@ export const ADDICTIONS: Concern[] = [
     title: 'Adicción a los videojuegos: señales y ayuda en Uruguay',
     summary: 'Para la mayoría jugar es un pasatiempo sano. Es un problema cuando desplaza todo lo demás y no se puede parar.',
     notice:
-      'Jugar muchas horas, solo, no es un trastorno. La OMS habla de trastorno cuando se pierde el control, el juego pasa antes que todo lo demás y sigue pese al daño. El daño tiene que ser importante y, en general, notarse durante al menos 12 meses.',
+      'Jugar muchas horas no alcanza para hablar de un trastorno. La OMS habla de trastorno cuando se pierde el control, el juego pasa antes que todo lo demás y sigue pese al daño. El daño tiene que ser importante y, en general, notarse durante al menos 12 meses.',
     start: [
       'Mirá primero el conjunto: sueño, estudio o trabajo, amigos y ánimo. Si eso anda bien, empezá por hacer acuerdos en casa.',
       'Pedí en la administración de tu prestador, sea ASSE o una mutualista, una entrevista con el comité de recepción en salud mental. No necesitás que te derive un médico. El plazo para recibirte es de 15 días. Si es para un niño o adolescente, también podés empezar por su pediatra.',
@@ -554,7 +554,7 @@ export const ADDICTIONS: Concern[] = [
     title: 'Adicción al sexo o la pornografía: ayuda en Uruguay',
     summary: 'Es un problema cuando la persona no logra controlar sus impulsos sexuales y eso daña su vida, no por la cantidad de deseo.',
     notice:
-      'La OMS lo llama trastorno por comportamiento sexual compulsivo y lo ubica entre los del control de los impulsos, no entre las adicciones. Tener mucho deseo no es un trastorno. Sentir culpa por motivos morales, solo, tampoco.',
+      'La OMS lo llama trastorno por comportamiento sexual compulsivo y lo ubica entre los del control de los impulsos, no entre las adicciones. Tener mucho deseo no es un trastorno. Sentir culpa por motivos morales, por sí mismo, tampoco.',
     start: [
       'Pedí en la administración de tu prestador, sea ASSE o una mutualista, una entrevista con el comité de recepción en salud mental. No necesitás que te derive un médico. El plazo para recibirte es de 15 días.',
       'Si preferís empezar por un grupo, DASA tiene reuniones en Montevideo los martes y los viernes de 19:00 a 20:30.',

@@ -69,9 +69,11 @@ export const StepText = ({ step }: { step: Step }) => (
       <Outside href={step.source.url}>{step.source.name}</Outside>
     </Small>
     {step.more && (
-      <Inside href={step.more.href} alone strong>
-        {step.more.label}
-      </Inside>
+      <p className="mt-2">
+        <Inside href={step.more.href} alone strong>
+          {step.more.label}
+        </Inside>
+      </p>
     )}
   </>
 );

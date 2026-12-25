@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Filter, HelpBox, Report } from '@/components/blocks';
 import { Box, Columns, Day, Details, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { BENEFITS } from '@/content/benefits';
 import { CHECKED_ON, SITUATIONS } from '@/content/benefits/situations';
 import {
   addressOf,
@@ -147,11 +148,16 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
             )}
           </Section>
         ) : (
-          areaKeys.map((tema) => (
-            <Section key={tema} id={tema} title={AREAS[tema]}>
-              <List benefits={findBenefits({ tema })} />
-            </Section>
-          ))
+          <Section id="todos" title={`Los ${BENEFITS.length}, por tema`}>
+            {areaKeys.map((tema) => {
+              const benefits = findBenefits({ tema });
+              return (
+                <Details key={tema} id={tema} summary={`${AREAS[tema]} (${benefits.length})`}>
+                  <List benefits={benefits} />
+                </Details>
+              );
+            })}
+          </Section>
         )}
       </Columns>
     </>
