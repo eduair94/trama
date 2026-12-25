@@ -189,6 +189,8 @@ test('the result of a newsletter link is not measured, and nothing is asked ther
   await page.goto('/privacidad');
   await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
   await expect.poll(() => sent(page)).toHaveLength(1);
+  // What this page asks for has left: otherwise it would count for the next one.
+  await expect.poll(() => outside.length).toBeGreaterThanOrEqual(2);
   outside.length = 0;
   for (const state of ['confirmada', 'baja', 'vencida']) {
     await page.goto(`/boletin?estado=${state}`);

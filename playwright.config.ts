@@ -15,7 +15,8 @@ export default defineConfig({
   fullyParallel: true,
   retries: 0,
   reporter: [['list']],
-  use: { baseURL: ADDRESS, locale: 'es-UY', timezoneId: 'America/Montevideo' },
+  // Pages are looked at once they are still. What moves has its own tests, which ask for movement (e2e/motion.spec.ts).
+  use: { baseURL: ADDRESS, locale: 'es-UY', timezoneId: 'America/Montevideo', contextOptions: { reducedMotion: 'reduce' } },
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     { command: 'node e2e/identity.ts', url: IDENTITY, env: { IDENTITY_PORT } },

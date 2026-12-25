@@ -6,6 +6,7 @@ import { Family } from '@/components/family';
 import { Navigating } from '@/components/navigating';
 import { NotOnHelp } from '@/components/not-on-help';
 import { Measurement } from '@/components/measurement';
+import { Wave } from '@/components/wave';
 import { MeasurementQuestion } from '@/components/measurement-question';
 import { ANSWER_COOKIE, companies, hasAgreed, measurementTools, refusesSharing } from '@/lib/measurement';
 import { PAGES } from '@/lib/pages';
@@ -69,6 +70,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </NotOnHelp>
         </Footer>
         <Navigating />
+        <Wave />
         <AsWritten mark="/email_off" />
         {hasAgreed(answer, asked) && <Measurement {...tools} />}
       </body>

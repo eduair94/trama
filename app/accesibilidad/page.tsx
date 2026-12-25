@@ -22,6 +22,7 @@ export default function Accessibility() {
         <li>El menú, los formularios y los filtros andan sin JavaScript.</li>
         <li>Hay modo oscuro, según la preferencia de tu equipo.</li>
         <li>No hay movimiento automático, sonido ni límites de tiempo.</li>
+        <li>Lo que tocás responde con un movimiento corto. Si tu equipo pide menos movimiento, no se mueve.</li>
       </ul>
       <h2>Qué falta</h2>
       <p>
