@@ -88,10 +88,10 @@ test('no link deletes an account: not from another site, nor on the way back fro
   const name = await enter(page);
   // The address of the test is not the one of the site for the browser: another site.
   await page.route('http://otro.example/', (route) =>
-    route.fulfill({ contentType: 'text/html', body: `<a href="${baseURL}/api/cuenta/entrar?para=borrar">Mirá esto</a>` }),
+    route.fulfill({ contentType: 'text/html', body: `<a href="${baseURL}/api/cuenta/entrar?para=borrar">Mirar</a>` }),
   );
   await page.goto('http://otro.example/');
-  await page.getByRole('link', { name: 'Mirá esto' }).click();
+  await page.getByRole('link', { name: 'Mirar' }).click();
   await expect(page).toHaveURL(/\/cuenta\?para=borrar$/);
   await expect(page.getByText(`Entraste con ${name}@example.org.`)).toBeVisible();
   // Asked for on this site with the account still open: they come in, and nothing is lost.
