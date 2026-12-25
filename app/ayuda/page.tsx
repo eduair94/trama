@@ -1,4 +1,4 @@
-import { LineTerms, Report } from '@/components/blocks';
+import { LineTerms, PageIndex, Report, StepText } from '@/components/blocks';
 import { Box, Card, Columns, Day, Heading, Inside, Outside, Phone, Row, Section, Small } from '@/components/ui';
 import { CARE_STEPS, CHECKED_ON, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES, type Step } from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
@@ -13,24 +13,6 @@ const SECTIONS = {
   reclamar: 'Si no te atienden',
 };
 
-const Body = ({ step }: { step: Step }) => (
-  <>
-    <h3 className="text-h3">{step.title}</h3>
-    <p className="mt-1 max-w-text">{step.detail}</p>
-    {step.mail && (
-      <p className="mt-1">
-        Correo:{' '}
-        <a href={`mailto:${step.mail}`} className="wrap-anywhere link">
-          {step.mail}
-        </a>
-      </p>
-    )}
-    <Small className="mt-1">
-      <Outside href={step.source.url}>{step.source.name}</Outside>
-    </Small>
-  </>
-);
-
 const Steps = ({ steps }: { steps: Step[] }) => (
   <ol className="mt-4 space-y-5">
     {steps.map((step, index) => (
@@ -39,7 +21,7 @@ const Steps = ({ steps }: { steps: Step[] }) => (
           {index + 1}
         </span>
         <div>
-          <Body step={step} />
+          <StepText step={step} />
         </div>
       </li>
     ))}
@@ -69,19 +51,7 @@ export default function Help() {
       <Columns
         aside={
           <>
-            <nav aria-label="En esta página">
-              <Box title="En esta página">
-                <ul>
-                  {Object.entries(SECTIONS).map(([id, label]) => (
-                    <li key={id}>
-                      <Inside href={`#${id}`} alone>
-                        {label}
-                      </Inside>
-                    </li>
-                  ))}
-                </ul>
-              </Box>
-            </nav>
+            <PageIndex sections={SECTIONS} />
             <Box title="Qué revisamos" tone="wash">
               <p>
                 Cada teléfono, plazo y dirección sale de la página oficial enlazada, leída el <Day day={CHECKED_ON} long />. No llamamos a
@@ -127,9 +97,15 @@ export default function Help() {
           <p className="mt-6 max-w-text">
             <Inside href="/psiquiatras">Lista de psiquiatras</Inside>: dónde trabajan, en qué horarios y cuánto cuesta cuando se publica.
           </p>
+          <p className="mt-2 max-w-text">
+            <Inside href="/servicios">Servicios de salud mental</Inside>: rehabilitación, clínicas, atención pública, psicoterapia y grupos.
+          </p>
+          <p className="mt-2 max-w-text">
+            <Inside href="/guia">Derechos y trámites</Inside>: internación, historia clínica, licencias, pensiones y recetas.
+          </p>
           <Box tone="wash" className="mt-6">
             <div>
-              <Body step={YOUTH_CENTRES} />
+              <StepText step={YOUTH_CENTRES} />
             </div>
           </Box>
         </Part>
@@ -137,7 +113,7 @@ export default function Help() {
           <ul>
             {COVERAGE.map((step) => (
               <Row key={step.title}>
-                <Body step={step} />
+                <StepText step={step} />
               </Row>
             ))}
           </ul>

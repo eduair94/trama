@@ -19,6 +19,12 @@ export default async function Professionals({ searchParams }: { searchParams: Pr
           <Inside href="/tratamientos">Tratamientos: qué se autorizó, qué se cubre y quién puede indicarlo</Inside>
         </p>
         <p className="mt-2">
+          <Inside href="/guia#profesional">Internación, recetas y registros: qué pide la norma</Inside>
+        </p>
+        <p className="mt-2">
+          <Inside href="/servicios">Servicios para derivar o coordinar</Inside>
+        </p>
+        <p className="mt-2">
           <Inside href="/investigacion/que-falta">
             Qué falta investigar: preguntas abiertas, qué estudio las respondería y quién tiene los datos
           </Inside>

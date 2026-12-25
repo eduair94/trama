@@ -356,6 +356,12 @@ export const Phone = ({ number, inline, className }: { number: string; inline?: 
   </a>
 );
 
+export const Mail = ({ address }: { address: string }) => (
+  <a href={`mailto:${address}`} className="wrap-anywhere link">
+    {address}
+  </a>
+);
+
 export const Notice = ({ children, tone = 'status', id }: { children: ReactNode; tone?: 'status' | 'alert'; id?: string }) => (
   <p id={id} role={tone} className={cx('border-l-8 p-4', tone === 'alert' ? 'border-red bg-wash font-bold' : 'border-blue bg-wash')}>
     {children}

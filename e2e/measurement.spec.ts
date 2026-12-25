@@ -204,7 +204,7 @@ test('a phone link or a new tab does not end the measurement, and help still loa
 });
 
 test('nobody is asked for anything on the pages for asking for help, nor when the browser already said no', async ({ page, browser }) => {
-  for (const path of ['/ayuda', '/psiquiatras', '/tratamientos', '/contacto']) {
+  for (const path of ['/ayuda', '/servicios', '/guia', '/psiquiatras', '/tratamientos', '/contacto']) {
     await page.goto(path);
     await expect(question(page), path).toHaveCount(0);
   }

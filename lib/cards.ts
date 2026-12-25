@@ -6,6 +6,7 @@ import { longDate, shortDate, today } from './dates';
 import { EDITIONS, issueOf } from './newsletter';
 import { pageInfo, type Tone } from './pages';
 import { deadlines } from './processes';
+import { KINDS, serviceBySlug, whereOf } from './services';
 import { isDelicateTheme, isTheme } from './research';
 import { TOPICS } from './site';
 import { movedTo, storyBySlug } from './stories';
@@ -84,6 +85,13 @@ const issue = (day: string, edition: string): Card | undefined => {
   );
 };
 
+const service = (slug: string): Card | undefined => {
+  const found = serviceBySlug(slug);
+  return (
+    found && { kicker: KINDS[found.kind].label, title: found.name, note: whereOf(found), tone: 'blue', symbol: 'casa', sensitive: true }
+  );
+};
+
 /** Subjects that never travel without the help line. */
 export const isDelicate = (subjects: string[]) => subjects.includes('suicidio') || subjects.includes('violencia');
 
@@ -107,6 +115,7 @@ function wordsOf(path: string): Card | undefined {
   if (section === 'investigacion' && slug === 'temas') return theme(edition);
   if (section === 'noticias' && !edition) return story(slug);
   if (section === 'seguimiento' && !edition) return commitment(slug);
+  if (section === 'servicios' && !edition) return service(slug);
   if (section === 'boletin') return issue(slug, edition);
   return undefined;
 }

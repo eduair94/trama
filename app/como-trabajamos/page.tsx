@@ -81,6 +81,18 @@ export default function Method() {
         persona. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien no quiera estar puede pedirlo desde{' '}
         <Inside href="/contacto">Contacto</Inside>.
       </p>
+      <h2>Servicios y guía de trámites</h2>
+      <p>
+        Las fichas de <Inside href="/servicios">Servicios</Inside> y la guía de <Inside href="/guia">Derechos y trámites</Inside> las
+        prepara la inteligencia artificial leyendo la página de cada servicio y textos oficiales. Antes de publicarlas comparamos los
+        teléfonos con esas páginas, y cada ficha dice qué día se leyó. No se actualizan solas. No llamamos a los números ni visitamos los
+        lugares.
+      </p>
+      <p>
+        No entra un servicio si no pudimos saber qué institución o qué profesionales responden por él, si promete curas o si la prensa o un
+        organismo informan un hecho grave en su atención que sigue sin aclararse. Que figure no quiere decir que esté habilitado. Lo que su
+        página no dice figura como pregunta para hacer. Nadie paga por figurar.
+      </p>
       <h2 id="investigacion">Catálogo de investigación</h2>
       <p>
         En <Inside href="/investigacion">Investigación</Inside> juntamos tesis, artículos, libros e informes sobre salud mental en Uruguay
