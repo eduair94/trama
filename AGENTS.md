@@ -5,17 +5,18 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 
 ## Map
 
-| Folder          | Holds                                                                                                    |
-| --------------- | -------------------------------------------------------------------------------------------------------- |
-| `content/`      | Facts written by hand: commitments, help, data series, what is missing in research, corrections. No code |
-| `lib/`          | Rules without a framework: dates, database, stories, commitments, newsletter, requests                   |
-| `pipeline/`     | Scheduled jobs: read sources, sort, write, check, send. `cli.ts` lists them                              |
-| `components/`   | The only place with style. `ui.tsx` has the pieces every page is made of                                 |
-| `app/`          | Pages and form endpoints: they read `lib/` and compose `components/`                                     |
-| `tests/`        | Offline tests (vitest)                                                                                   |
-| `assets/`       | The font of the share images                                                                             |
-| `e2e/`          | The real build in a browser with made-up stories: accessibility, narrow screens, keyboard, no JavaScript |
-| `deploy/box13/` | Server units, timers and the deploy gate                                                                 |
+| Folder            | Holds                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `content/`        | Facts written by hand: commitments, help, data series, what is missing in research, corrections. No code |
+| `lib/`            | Rules without a framework: dates, database, stories, commitments, newsletter, requests                   |
+| `pipeline/`       | Scheduled jobs: read sources, sort, write, check, send. `cli.ts` lists them                              |
+| `components/`     | The only place with style. `ui.tsx` has the pieces every page is made of                                 |
+| `app/`            | Pages and form endpoints: they read `lib/` and compose `components/`                                     |
+| `tests/`          | Offline tests (vitest)                                                                                   |
+| `assets/`         | The font of the share images                                                                             |
+| `e2e/`            | The real build in a browser with made-up stories: accessibility, narrow screens, keyboard, no JavaScript |
+| `deploy/box13/`   | Server units, timers and the deploy gate                                                                 |
+| `deploy/watch.ts` | Looks at the live site from GitHub every half hour (`watch.yml`) and tells the owner what is wrong       |
 
 ## Rules that do not bend
 

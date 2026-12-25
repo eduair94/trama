@@ -1,0 +1,49 @@
+name: Notify the owner
+description: >
+  Sends a notice by WhatsApp and mail through the owner's gateway. The key can only do that: the gateway fixes who
+  receives it. The host is reached over the tailnet and its key is pinned.
+inputs:
+  notice:
+    description: JSON file with `subject` and `text`
+    required: true
+  ssh-key: { required: true, description: Key pinned to the gateway }
+  known-hosts: { required: true, description: Host key of the gateway }
+  oauth-client-id: { required: true, description: Tailscale }
+  oauth-secret: { required: true, description: Tailscale }
+runs:
+  using: composite
+  steps:
+    - uses: tailscale/github-action@v4
+      with:
+        oauth-client-id: ${{ inputs.oauth-client-id }}
+        oauth-secret: ${{ inputs.oauth-secret }}
+        tags: tag:ci
+        ping: 100.67.210.115
+    - shell: bash
+      env:
+        NOTICE: ${{ inputs.notice }}
+        SSH_KEY: ${{ inputs.ssh-key }}
+        KNOWN_HOSTS: ${{ inputs.known-hosts }}
+      run: |
+        umask 077
+        dir=$(mktemp -d)
+        trap 'rm -rf "$dir"' EXIT
+        printf '%s\n' "$SSH_KEY" > "$dir/key"
+        printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+        for try in 1 2 3; do
+          answer=$(jq -c '. + {channels: ["whatsapp", "email"]}' "$NOTICE" |
+            ssh -i "$dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$dir/known_hosts" -o ConnectTimeout=20 -o ServerAliveInterval=15 \
+              root@100.67.210.115) || true
+          # The logs are public: which channel worked, and nothing else.
+          sent=$(jq -r 'to_entries[] | "\(.key)=\(.value.ok)"' <<<"$answer" 2>/dev/null | paste -sd' ')
+          echo "try $try: ${sent:-no answer}"
+          # One channel is enough: repeating it for the other would tell the same thing twice.
+          case "$sent" in *=true*)
+            case "$sent" in *=false*) echo "::warning::one channel did not work: $sent" ;; esac
+            exit 0 ;;
+          esac
+          sleep 15
+        done
+        echo "::error::the notice did not go out"
+        exit 1
