@@ -6,7 +6,7 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
   <li
     className={cx(
       // With very big letters the day goes above its text instead of beside it.
-      'grid grid-cols-[5.25rem_1.25rem_minmax(0,1fr)] gap-2.5 md:grid-cols-[8rem_1.25rem_minmax(0,1fr)] md:gap-3.5 @max-[14rem]:grid-cols-[1.25rem_minmax(0,1fr)]',
+      'grid grid-cols-[5.25rem_--spacing(5)_minmax(0,1fr)] gap-2.5 md:grid-cols-[8rem_--spacing(5)_minmax(0,1fr)] md:gap-3.5 @max-[14rem]:grid-cols-[--spacing(5)_minmax(0,1fr)]',
       highlight && 'mb-5 bg-wash py-2',
     )}
   >
@@ -20,7 +20,8 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
         highlight ? 'before:-bottom-7' : 'before:bottom-0',
       )}
     >
-      <span className={cx('absolute top-1 left-0 size-5 border-3 border-line', dot)} />
+      {/* Level with the day at its side, whatever the size of the letters. */}
+      <span className={cx('absolute top-[calc(0.75rem-8px)] left-0 size-5 border-3 border-line', dot)} />
     </div>
     <div className={cx('stack', !highlight && 'pb-7')}>{children}</div>
   </li>

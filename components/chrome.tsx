@@ -28,7 +28,7 @@ const IN_MENU = 'flex min-h-11 w-full items-center px-3 font-sans hover:bg-wash'
 const HelpLink = () => (
   <Link
     href="/ayuda"
-    className="flex min-h-14 items-center border-l-3 border-line bg-yellow px-3.5 font-sans font-bold text-night hover:underline sm:px-5 lg:order-last"
+    className="flex min-h-[3.5rem] items-center border-l-3 border-line bg-yellow px-3.5 font-sans font-bold text-night hover:underline sm:px-5 lg:order-last"
   >
     Pedir ayuda
   </Link>
@@ -121,7 +121,7 @@ export const Subscribe = ({ error, edition = 'general' }: { error?: string; edit
         Lo importante de la semana, los viernes
       </h2>
       {mailReady() ? (
-        <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text gap-4">
+        <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text grid-cols-1 gap-4">
           <Field label="Tu correo" error={error}>
             {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
           </Field>

@@ -104,7 +104,7 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
                         const benefit = benefitBySlug(slug)!;
                         return (
                           <li key={slug}>
-                            <Inside href={`/beneficios/${slug}`} alone>
+                            <Inside href={`/beneficios/${slug}`} alone className="wrap-anywhere">
                               {benefit.name}
                             </Inside>
                           </li>

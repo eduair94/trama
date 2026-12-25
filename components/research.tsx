@@ -53,7 +53,7 @@ export const GapLinks = ({ gaps }: { gaps: Gap[] }) => (
 export const ThemeCounts = ({ rows }: { rows: { theme: ThemeKey; all: number; recent: number }[] }) => {
   const max = Math.max(...rows.map((row) => row.all));
   return (
-    <ul className="grid gap-x-9 md:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-9 md:grid-cols-2">
       {rows.map(({ theme, all, recent }) => (
         <Row key={theme} compact>
           <Inside href={themeAddress(theme)} alone strong>

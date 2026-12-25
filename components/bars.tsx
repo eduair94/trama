@@ -35,7 +35,7 @@ export function Bars({
           )}
         >
           <span>{bar.label}</span>
-          <span className="flex items-center gap-2 pr-12">
+          <span className="flex items-center gap-2 pr-[3rem]">
             <span
               aria-hidden="true"
               className={cx(

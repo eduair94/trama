@@ -120,8 +120,7 @@ test.describe('the menu on a phone', () => {
         await page.setViewportSize({ width, height });
         await page.evaluate((value) => (document.documentElement.style.fontSize = value), text ?? '');
         const size = `${width}x${height} ${text ?? ''}`;
-        // The smallest phone with the largest letters: here only the menu is looked at, not the page behind it.
-        expect.soft(await page.evaluate(sideways, width === 320 && text ? 'dialog' : 'body'), size).toEqual([]);
+        expect.soft(await page.evaluate(sideways, 'body'), size).toEqual([]);
         await page.screenshot({ path: `e2e/shots/menu-${colorScheme}-${size.trim().replace(/\W+/g, '_')}.png` });
         // Its last section can be reached, and closing and asking for help never leave.
         await drawer(page).getByRole('link', { name: 'Tratamientos' }).scrollIntoViewIfNeeded();
