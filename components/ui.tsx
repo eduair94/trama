@@ -94,12 +94,25 @@ export const Row = ({ compact, className, ...rest }: ComponentProps<'li'> & { co
   <li {...rest} className={cx('border-t border-hair', compact ? 'py-3' : 'py-4', className)} />
 );
 
-/** The title of something that has its own page. The padding makes the target full size and moves nothing. */
-export const TitleLink = ({ href, level = 2, children }: { href: string; level?: 2 | 3; children: ReactNode }) => {
+/**
+ * The title of something that has its own page. The padding makes the target full size and moves nothing.
+ * `prefetch={false}` is for long lists: asking for every page in view holds up what the reader asks for.
+ */
+export const TitleLink = ({
+  href,
+  level = 2,
+  prefetch,
+  children,
+}: {
+  href: string;
+  level?: 2 | 3;
+  prefetch?: false;
+  children: ReactNode;
+}) => {
   const Title = `h${level}` as const;
   return (
     <Title className="text-h3">
-      <Link href={href} className="py-2.5 hover:underline">
+      <Link href={href} prefetch={prefetch} className="py-2.5 hover:underline">
         {children}
       </Link>
     </Title>

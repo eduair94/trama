@@ -43,7 +43,7 @@ async function ask({ filters, page }: Wanted, from: number, signal: AbortSignal)
 
 const Person = ({ person, id }: { person: PersonCard; id: string }) => (
   <Card as="li" id={id} quiet={!person.works.length} className="gap-1.5">
-    <TitleLink href={`/psiquiatras/${person.slug}`} level={3}>
+    <TitleLink href={`/psiquiatras/${person.slug}`} level={3} prefetch={false}>
       {person.name}
     </TitleLink>
     {person.works.length > 0 && (
