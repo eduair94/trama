@@ -8,58 +8,82 @@ import { pathToFileURL } from 'node:url';
 const HEALTH_URL = 'https://trama.cambio-uruguay.com/api/health';
 const PANEL = 'https://trama.cambio-uruguay.com/revision';
 
+type Waiting = 'messages' | 'held' | 'unwritten';
 /** What `app/api/health` answers, as far as this needs it. */
 export interface Health {
   ok: boolean;
   lastRead: string | null;
   failingSources: number;
-  waiting: { messages: number; held: number; unsorted: number };
+  waiting: Record<Waiting | 'unsorted', number>;
+  newest?: Record<Waiting, number | null>;
 }
 
-/** What is wrong, by name, with how much of it there is. */
-export type Problems = Partial<Record<'down' | 'reading' | 'sources' | 'unsorted' | 'held' | 'messages', number>>;
+/** What is wrong, by name: how much of it there is and, when it waits for a person, the last one. */
+export type Problems = Partial<Record<Waiting | 'down' | 'reading' | 'sources' | 'unsorted', { count: number; last?: number }>>;
+type Name = keyof Problems;
 
 /** The site reads its sources every half hour. */
 const HOURS_WITHOUT_READING = 3;
 
 export function problemsOf(health: Health | undefined, at = new Date()): Problems {
-  if (!health?.ok) return { down: 1 };
+  if (!health?.ok) return { down: { count: 1 } };
   const isReading = at.getTime() - Date.parse(health.lastRead ?? '') < HOURS_WITHOUT_READING * 3_600_000;
-  const { messages, held, unsorted } = health.waiting;
-  const all: Required<Omit<Problems, 'down'>> = { reading: isReading ? 0 : 1, sources: health.failingSources, unsorted, held, messages };
-  return Object.fromEntries(Object.entries(all).filter(([, count]) => count > 0));
+  const { waiting, newest } = health;
+  const person = (name: Waiting) => ({ count: waiting[name], last: newest?.[name] ?? 0 });
+  const all: Problems = {
+    reading: { count: isReading ? 0 : 1 },
+    sources: { count: health.failingSources },
+    unsorted: { count: waiting.unsorted },
+    unwritten: person('unwritten'),
+    held: person('held'),
+    messages: person('messages'),
+  };
+  return Object.fromEntries(Object.entries(all).filter(([, problem]) => problem.count > 0));
 }
 
-const SAYS: Record<keyof Problems, (count: number) => string> = {
+const SAYS: Record<Name, (count: number) => string> = {
   down: () => 'El sitio no responde.',
   reading: () => `Hace más de ${HOURS_WITHOUT_READING} horas que no se leen las fuentes: no entran novedades.`,
   sources: (count) => `Fuentes que dejaron de responder: ${count}.`,
   unsorted: (count) => `Publicaciones que esperan hace más de un día que el modelo las clasifique: ${count}.`,
+  unwritten: (count) => `Notas que no se pudieron escribir después de varios intentos: ${count}.`,
   held: (count) => `Notas frenadas por los controles, para que las mires: ${count}.`,
   messages: (count) => `Mensajes sin leer: ${count}.`,
 };
-const SOLVED: Problems = { down: 1, reading: 1, sources: 1, unsorted: 1 };
-const NOW_FINE: Record<string, string> = {
+const NAMES = Object.keys(SAYS) as Name[];
+/** What waits for a person is solved by that person, who does not need to be told. */
+const NOW_FINE: Partial<Record<Name, string>> = {
   down: 'El sitio volvió a responder.',
   reading: 'Las fuentes se leen otra vez.',
   sources: 'Todas las fuentes responden.',
   unsorted: 'Ya no hay publicaciones demoradas.',
 };
+const IN_PANEL: Name[] = ['held', 'messages'];
 
-/** What to tell of what changed since the last time, or nothing: the same problem is told once, and again if it grows. */
+/** What waits for a person is told each time there is a new one; the rest, only when there is twice as much of it. */
+function isNews(name: Name, before: Problems, now: Problems) {
+  const [told, seen] = [before[name], now[name]];
+  if (!seen || !told) return Boolean(seen);
+  return name in NOW_FINE ? seen.count >= told.count * 2 : seen.count > told.count || (seen.last ?? 0) > (told.last ?? 0);
+}
+
+/** What to tell of what changed since the last time, or nothing: the same problem is told once. */
 export function noticeOf(before: Problems, now: Problems) {
-  const names = Object.keys(SAYS) as (keyof Problems)[];
-  const worse = names.filter((name) => (now[name] ?? 0) > (before[name] ?? 0));
-  // While the site is down nobody knows about the rest. What waits for a person is solved by that person.
-  const solved = now.down ? [] : names.filter((name) => SOLVED[name] && before[name] && !now[name]).map((name) => NOW_FINE[name]!);
-  const lines = [...worse.map((name) => SAYS[name](now[name]!)), ...solved];
+  const news = NAMES.filter((name) => isNews(name, before, now));
+  // While the site is down nobody knows about the rest.
+  const solved = now.down ? [] : NAMES.filter((name) => before[name] && !now[name]).flatMap((name) => NOW_FINE[name] ?? []);
+  const lines = [...news.map((name) => SAYS[name](now[name]!.count)), ...solved];
   if (!lines.length) return undefined;
-  const panel = worse.includes('held') || worse.includes('messages') ? [`Panel: ${PANEL}`] : [];
+  const panel = news.some((name) => IN_PANEL.includes(name)) ? [`Panel: ${PANEL}`] : [];
   return { subject: `Trama: ${lines[0]}`, text: ['Trama', ...lines, ...panel].join('\n') };
 }
 
-/** What to remember for the next time. While the site is down, the rest stays as it was last seen. */
-export const remember = (before: Problems, now: Problems): Problems => (now.down ? { ...before, down: 1 } : now);
+/** What to remember for the next time: how much of each problem was told. While the site is down, the rest stays as it was. */
+export function remember(before: Problems, now: Problems): Problems {
+  if (now.down) return { ...before, down: now.down };
+  const kept = (name: Name) => (name in NOW_FINE && !isNews(name, before, now) ? before[name] : now[name]);
+  return Object.fromEntries(NAMES.filter((name) => now[name]).map((name) => [name, kept(name)]));
+}
 
 /** A restart takes a few seconds: only what fails for over a minute is down. */
 async function readHealth(tries = 4, pause = 25_000): Promise<Health | undefined> {

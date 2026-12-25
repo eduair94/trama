@@ -66,18 +66,37 @@ jobs:
           key: watch-${{ github.run_id }}-${{ github.run_attempt }}
 
   runs:
-    if: github.event_name == 'workflow_run' && contains(fromJSON('["failure", "timed_out"]'), github.event.workflow_run.conclusion)
+    # The name of the branch of a pull request from a fork can also be main: those are not told.
+    if: >
+      github.event_name == 'workflow_run' && github.event.workflow_run.event != 'pull_request' &&
+      contains(fromJSON('["failure", "timed_out", "cancelled"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      checks: read
     steps:
       - uses: actions/checkout@v4
-      - env:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN: ${{ github.event.workflow_run.id }}
           NAME: ${{ github.event.workflow_run.name }}
           URL: ${{ github.event.workflow_run.html_url }}
         run: |
+          # A job that takes too long ends as cancelled, like one that a newer push replaced. Only the first is told.
+          if [ "$CONCLUSION" = cancelled ]; then
+            jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq '.jobs[].id')
+            for job in $jobs; do gh api "repos/$GITHUB_REPOSITORY/check-runs/$job/annotations" --jq '.[].message'; done > why.txt
+            grep -q 'maximum execution time' why.txt || exit 0
+          fi
           jq -n --arg name "$NAME" --arg url "$URL" \
             '{subject: "Trama: falló «\($name)»", text: "Trama\nFalló «\($name)» en main. El último paso dice qué hay que mirar:\n\($url)"}' > notice.json
-      - uses: ./.github/actions/notify-owner
+          echo "notice=true" >> "$GITHUB_OUTPUT"
+      - if: steps.look.outputs.notice
+        uses: ./.github/actions/notify-owner
         with:
           notice: notice.json
           ssh-key: ${{ secrets.NOTIFY_SSH_KEY }}

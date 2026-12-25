@@ -30,20 +30,18 @@ runs:
         trap 'rm -rf "$dir"' EXIT
         printf '%s\n' "$SSH_KEY" > "$dir/key"
         printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+        # A channel that worked is not used again. The logs are public: they say which one worked, and nothing else.
+        channels='["whatsapp","email"]'
         for try in 1 2 3; do
-          answer=$(jq -c '. + {channels: ["whatsapp", "email"]}' "$NOTICE" |
+          answer=$(jq -c --argjson channels "$channels" '. + {channels: $channels}' "$NOTICE" |
             ssh -i "$dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
               -o UserKnownHostsFile="$dir/known_hosts" -o ConnectTimeout=20 -o ServerAliveInterval=15 \
-              root@100.67.210.115) || true
-          # The logs are public: which channel worked, and nothing else.
-          sent=$(jq -r 'to_entries[] | "\(.key)=\(.value.ok)"' <<<"$answer" 2>/dev/null | paste -sd' ')
-          echo "try $try: ${sent:-no answer}"
-          # One channel is enough: repeating it for the other would tell the same thing twice.
-          case "$sent" in *=true*)
-            case "$sent" in *=false*) echo "::warning::one channel did not work: $sent" ;; esac
-            exit 0 ;;
-          esac
-          sleep 15
+              root@100.67.210.115 2>/dev/null) || true
+          left=$(jq -c --argjson channels "$channels" '. as $answer | $channels | map(select($answer[.].ok != true))' <<<"$answer" 2>/dev/null) || true
+          channels=${left:-$channels}
+          echo "try $try: still to send $channels"
+          [ "$channels" != '[]' ] || exit 0
+          [ "$try" = 3 ] || sleep 20
         done
-        echo "::error::the notice did not go out"
-        exit 1
+        case "$channels" in *whatsapp*email*) echo "::error::the notice did not go out"; exit 1 ;; esac
+        echo "::warning::one channel did not work: $channels"

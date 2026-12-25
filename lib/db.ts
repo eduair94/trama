@@ -120,7 +120,11 @@ CREATE TABLE IF NOT EXISTS messages (
 `;
 
 /** Columns that came after the first release: a database that already exists gets them when it is opened. */
-const LATER_COLUMNS = [{ table: 'stories', name: 'treatment', type: 'TEXT' }];
+const LATER_COLUMNS = [
+  { table: 'stories', name: 'treatment', type: 'TEXT' },
+  // When the text came, for an item whose list did not bring it: until then nobody could sort it.
+  { table: 'items', name: 'text_at', type: 'TEXT' },
+];
 
 function addLaterColumns(file: DatabaseSync) {
   // The site and the jobs can open the file at the same moment: the second one waits, and finds the column there.

@@ -32,7 +32,7 @@ Repository variable `DEPLOY=on` turns deploys on. Secrets: `DEPLOY_SSH_KEY`, `DE
 
 ## Who finds out
 
-`.github/workflows/watch.yml` reads `/api/health` from outside every half hour. It tells the owner by WhatsApp and mail when the site is down, stops reading, has sources that do not answer, or something waits for a person, once per problem, and again when it is solved. It also tells when CI or a weekly job fails on `main`. The notices go through the owner's gateway (`.github/actions/notify-owner`), with a key that can do nothing else: secrets `NOTIFY_SSH_KEY` and `NOTIFY_KNOWN_HOSTS`. To try it: `gh workflow run watch.yml -f test=true`.
+`.github/workflows/watch.yml` reads `/api/health` from outside every half hour. It tells the owner by WhatsApp and mail when the site is down, stops reading, has sources that do not answer, publications the model never sorted or stories never written, or something waits for a person: once per problem, again when it grows a lot, and when it is solved. It also tells when CI or a weekly job fails on `main`. The notices go through the owner's gateway (`.github/actions/notify-owner`), with a key that can do nothing else: secrets `NOTIFY_SSH_KEY` and `NOTIFY_KNOWN_HOSTS`. To try it: `gh workflow run watch.yml -f test=true`.
 
 ## When something fails
 
