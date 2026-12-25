@@ -106,7 +106,7 @@ export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] 
       <li key={key} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3.5">
         <span
           aria-hidden="true"
-          className="flex size-10 items-center justify-center rounded-full bg-blue font-display text-h3 font-bold text-cream"
+          className="flex size-[2.5rem] items-center justify-center rounded-full bg-blue font-display text-h3 font-bold text-cream"
         >
           {index + 1}
         </span>
@@ -197,7 +197,7 @@ export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
 type WaysTo = readonly (readonly [href: string, name: string])[];
 /** Links one under the other, each one a full row. */
 export const WayList = ({ ways }: { ways: WaysTo }) => (
-  <ul className="-mx-3">
+  <ul className="-ml-3">
     {ways.map(([href, name]) => (
       <li key={href}>
         <Inside href={href} way>

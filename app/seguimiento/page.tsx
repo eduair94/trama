@@ -22,7 +22,7 @@ export default function Tracking() {
               <Entry key={process.slug} className="flex min-w-0 flex-col">
                 <div className="flex flex-wrap items-start gap-4">
                   <SymbolTile name={process.symbol} />
-                  <div className="min-w-0 flex-1 basis-40 pt-1.5">
+                  <div className="min-w-0 flex-1 basis-[10rem] pt-1.5">
                     <TitleLink href={`/seguimiento/${process.slug}`}>{process.title}</TitleLink>
                   </div>
                 </div>

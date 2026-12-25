@@ -153,7 +153,7 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
             ))}
           </ul>
         </nav>
-        <div className="mt-10 grid gap-x-14 gap-y-5 border-t border-hair pt-7 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-x-14 gap-y-5 border-t border-hair pt-7 md:grid-cols-2">
           <div className="stack max-w-text">
             <p>
               Trama reúne información pública y enlaza siempre a la fuente. Los textos los escribe una IA con controles automáticos. Todavía
@@ -186,7 +186,7 @@ export const Subscribe = ({ error, edition = 'general' }: { error?: string; edit
           Lo importante de la semana, los viernes
         </h2>
         {mailReady() ? (
-          <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text gap-4">
+          <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text grid-cols-1 gap-4">
             <Field label="Tu correo" error={error}>
               {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
             </Field>

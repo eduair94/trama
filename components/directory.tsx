@@ -153,7 +153,7 @@ export function Directory({ initial }: { initial: Listing }) {
             choose({});
           }}
         >
-          <h2 id="buscar" className="text-h2 max-md:sr-only">
+          <h2 id="buscar" className="text-h2 max-md:hidden">
             Buscar
           </h2>
           <Field label="Nombre o apellido">

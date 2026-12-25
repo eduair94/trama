@@ -88,7 +88,7 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
           <>
             <Box title="Todo empieza con un informe" className="mb-9">
               <p>Qué pedirle a tu psiquiatra, qué tiene que decir el informe, cómo es el examen del BPS y qué hacer si te lo niegan.</p>
-              <p className="mt-4">
+              <p>
                 <Inside href="/beneficios/con-tu-psiquiatra" alone strong>
                   Cómo empezar el trámite con tu psiquiatra
                 </Inside>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { HelpBox, ReadingLevel, Report, Unknowns, Ways } from '@/components/blocks';
 import { Claims, kindOf, NotAdvice, StoryList, StorySources } from '@/components/story';
-import { Box, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Section, Small } from '@/components/ui';
+import { Body, Box, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Section, Small } from '@/components/ui';
 import { PROCESSES } from '@/content/processes';
 import { isDelicate } from '@/lib/cards';
 import { dayOf } from '@/lib/dates';
@@ -115,17 +115,19 @@ export default async function StoryPage({ params, searchParams }: Props) {
           )}{' '}
           <Report about={path}>¿Ves un error? Avisanos</Report>
         </Footnote>
-        {others.length > 0 && (
-          <Section title={`Más sobre ${label.toLowerCase()}`} className="mt-11">
-            <StoryList stories={others.slice(0, 3)} level={3} />
+      </Columns>
+      {others.length > 0 && (
+        <Body className="pt-0 md:pt-0">
+          <Section title={`Más sobre ${label.toLowerCase()}`}>
+            <StoryList stories={others.slice(0, 3)} level={3} className="lg:grid-cols-3" />
             <p className="mt-5">
               <Inside href={`/noticias?tema=${story.topic}`} alone>
                 Todas las noticias de este tema
               </Inside>
             </p>
           </Section>
-        )}
-      </Columns>
+        </Body>
+      )}
     </>
   );
 }

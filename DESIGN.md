@@ -38,17 +38,28 @@ A status always has a shape and words too.
 
 ## What can be pressed looks like it
 
-| It is                                    | Piece                                       | Looks                                        |
-| ---------------------------------------- | ------------------------------------------- | -------------------------------------------- |
-| an entry with a page of its own          | `Entries` > `Entry` > `TitleLink` / `Cover` | a white sheet with a blue title and an arrow |
-| a link on a line of its own              | `Inside alone`, and `strong` for the main   | a button with an arrow: across, down, out    |
-| a row in a menu of links                 | `Inside way`                                | a full row with an arrow                     |
-| a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                          |
-| a question that narrows a list           | `Filter`                                    | buttons; on a phone, one line that opens     |
-| a number to call now                     | `Phone strong`                              | a dark button with a phone                   |
-| something to read more of, in this place | `Details`                                   | a white line with a chevron                  |
+| It is                                    | Piece                                       | Looks                                         |
+| ---------------------------------------- | ------------------------------------------- | --------------------------------------------- |
+| an entry with a page of its own          | `Entries` > `Entry` > `TitleLink` / `Cover` | a white sheet with a blue title and an arrow  |
+| a link on a line of its own              | `Inside alone`, and `strong` for the main   | a button with an arrow: across, down, out     |
+| a row in a menu of links                 | `Inside way`                                | a full row with an arrow                      |
+| a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                           |
+| the way back to where this page belongs  | `Inside back`                               | the same button with the arrow first          |
+| a question that narrows a list           | `Filter`, `Choices`                         | buttons; the chosen one has a tick and a tint |
+| a number to call                         | `Phone`                                     | a tinted button with a phone                  |
+| a number to call now                     | `Phone strong`                              | a dark button with a phone                    |
+| something to read more of, in this place | `Details`                                   | a white line with a chevron                   |
+
+A `Filter` is one line that opens on a phone and folds again when a choice is made. The text of the reader's phone can be
+twice as big: a word that does not fit breaks, nothing is cut.
 
 A sheet holds one link. If it needs more things to press, it is a `Card`, which does not react as a whole.
+
+## What goes first
+
+`Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide
+screen. `Heading symbol` puts the drawing of a subject on its band, only on a wide screen. A long list shows the first few
+and says how many there are; on a phone, `Ways`, `PageIndex` and the footer fold.
 
 ## Type
 

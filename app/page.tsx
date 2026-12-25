@@ -110,7 +110,7 @@ export default function Home() {
                 {next.map(({ process, milestone }) => (
                   <Row key={`${process.slug}-${milestone.title}`} compact>
                     <Day day={milestone.date} className="block font-bold" />
-                    <Inside href={`/seguimiento/${process.slug}`} way className="-mx-3">
+                    <Inside href={`/seguimiento/${process.slug}`} way className="-ml-3">
                       {milestone.title}
                       {milestone.estimated && '. Fecha estimada'}
                     </Inside>
@@ -157,7 +157,7 @@ export default function Home() {
               Fueron {last.deaths}, {Math.abs(before.deaths - last.deaths)} {last.deaths < before.deaths ? 'menos' : 'más'} que en{' '}
               {before.year}.
             </p>
-            <p className="mt-4">
+            <p>
               <Inside href="/datos" alone>
                 Cómo leer este dato
               </Inside>

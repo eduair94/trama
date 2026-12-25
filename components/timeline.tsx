@@ -6,7 +6,7 @@ const Row = ({ when, dot, children, highlight }: { when: ReactNode; dot: string;
   <li
     className={cx(
       // On a phone, and with very big letters, the day goes above its text: beside it, it would take a third of the width.
-      'grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 gap-y-0.5 @min-[26rem]:grid-cols-[7rem_1.25rem_minmax(0,1fr)] @min-[26rem]:gap-3.5',
+      'grid grid-cols-[--spacing(5)_minmax(0,1fr)] gap-x-3 gap-y-0.5 @min-[26rem]:grid-cols-[7rem_--spacing(5)_minmax(0,1fr)] @min-[26rem]:gap-3.5',
       highlight && 'mb-5 rounded-control bg-wash py-2',
     )}
   >
