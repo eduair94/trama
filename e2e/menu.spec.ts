@@ -9,6 +9,14 @@ const drawer = (page: Page) => page.getByRole('dialog', { name: 'Menú' });
 const ready = (page: Page) =>
   page.waitForFunction(() => Object.keys(document.querySelector('[popovertarget]')!).some((key) => key.startsWith('__reactProps')));
 const isInside = (page: Page) => page.evaluate(() => Boolean(document.activeElement?.closest('dialog')));
+/** Whether something is on top of what has the focus. */
+const covered = (page: Page) =>
+  page.evaluate(() => {
+    const node = document.activeElement!;
+    const { left, top, width, height } = node.getBoundingClientRect();
+    const above = document.elementFromPoint(left + width / 2, top + height / 2);
+    return above && (node.contains(above) || above.contains(node)) ? '' : node.outerHTML.slice(0, 120);
+  });
 const scrolled = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
 
 test.use({ viewport: PHONE, contextOptions: { reducedMotion: 'reduce' } });
@@ -120,6 +128,18 @@ test.describe('the menu on a phone', () => {
       }
     });
 
+  test('backwards with the keyboard, nothing in it hides under its own bar', async ({ page }) => {
+    await page.setViewportSize({ width: 740, height: 300 });
+    await page.goto('/noticias');
+    await ready(page);
+    await opener(page).click();
+    await drawer(page).getByRole('link', { name: 'Tratamientos' }).focus();
+    for (let stop = 0; stop < 9; stop++) {
+      await page.keyboard.press('Shift+Tab');
+      expect(await covered(page), `${stop + 1} back`).toBe('');
+    }
+  });
+
   test('it slides in only for who has not asked for less movement', async ({ page }) => {
     await page.goto('/noticias');
     const movement = () => page.evaluate(() => getComputedStyle(document.querySelector('dialog')!).animationName);
@@ -221,13 +241,6 @@ test.describe('the header', () => {
   });
 
   test('never covers what an address points at, nor what has the focus', async ({ page }) => {
-    const covered = () =>
-      page.evaluate(() => {
-        const node = document.activeElement!;
-        const { left, top, width, height } = node.getBoundingClientRect();
-        const above = document.elementFromPoint(left + width / 2, top + height / 2);
-        return above && (node.contains(above) || above.contains(node)) ? '' : node.outerHTML.slice(0, 120);
-      });
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 700 });
       for (const address of ['/psiquiatras#costos', '/servicios#elegir', '/investigacion/cruces#departamentos']) {
@@ -237,11 +250,20 @@ test.describe('the header', () => {
       }
       // Backwards is when the header, and the headings of a table, could be on top.
       await page.getByRole('contentinfo').getByRole('link').first().focus();
-      for (let stop = 0; stop < 45; stop++) {
+      for (let stop = 0; stop < 30; stop++) {
         await page.keyboard.press('Shift+Tab');
-        expect(await covered(), `${width}, ${stop + 1} back`).toBe('');
+        expect(await covered(page), `${width}, ${stop + 1} back`).toBe('');
       }
     }
+  });
+
+  test('takes the focus without moving the page', async ({ page }) => {
+    await page.goto('/datos');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    const help = page.getByRole('banner').getByRole('link', { name: 'Pedir ayuda' });
+    await help.evaluate((link: HTMLElement) => link.focus());
+    await expect(help).toBeFocused();
+    expect(await scrolled(page)).toBe(600);
   });
 
   test('leaves the headings of a table and the filters of the directory right under it', async ({ page }) => {

@@ -113,6 +113,8 @@ for (const view of VIEWS)
           await expect(page.locator('details:not([open])')).toHaveCount(0);
           const name = `${view.name}-${scheme}-${path.replace(/[^a-z0-9]+/gi, '_')}`;
           await page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });
+          // From the top: axe takes whatever the header covers at that moment for a target that is too small.
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
           const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
           expect
             .soft(

@@ -99,6 +99,10 @@
   html {
     scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
   }
+  /* What is in the header is always in sight, so the page does not move when the keyboard gets there. */
+  header[data-chrome] :is(a, button):not(dialog *) {
+    scroll-margin-top: calc(-1 * (var(--spacing-header) + 1.5rem));
+  }
   /* Behind an open menu the page keeps still, and the bar at its side keeps its place. */
   html:has(dialog:modal) {
     overflow: hidden;

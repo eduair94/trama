@@ -64,7 +64,7 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
           const at = event.target as Element;
           if (at === event.currentTarget || at.closest('a')) close();
         }}
-        className="right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] overflow-y-auto overscroll-contain border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70 motion-safe:animate-drawer"
+        className="right-auto h-dvh max-h-none w-80 max-w-[calc(100%-3rem)] scroll-pt-17 overflow-y-auto overscroll-contain border-r-3 border-line bg-paper p-0 text-ink not-supports-[selector(:popover-open)]:hidden backdrop:bg-night/70 motion-safe:animate-drawer"
       >
         <div className="min-h-full">
           <div className="sticky top-0 z-10 flex justify-between border-b-3 border-line bg-paper">
