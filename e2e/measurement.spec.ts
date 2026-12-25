@@ -43,7 +43,10 @@ test('a yes measures the news and stops before the help page', async ({ page }) 
   await page.goto('/noticias');
   await question(page).getByRole('button', { name: 'Acepto' }).click();
   await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
-  expect(outside.map((address) => new URL(address).hostname).sort()).toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
+  // The queue is filled before the browser asks for the scripts.
+  await expect
+    .poll(() => outside.map((address) => new URL(address).hostname).sort())
+    .toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
   expect(await clarity(page)).toEqual(['consentv2']);
   // Google's script acts on its own at 'js': what limits it has to be in the queue by then.
   const before = await page.evaluate(() => {
@@ -87,6 +90,9 @@ test('a yes does not reach searches, help, or the answer changed in Privacidad',
   await page.goto('/privacidad');
   await page.locator('main').getByRole('button', { name: 'Acepto' }).click();
   await expect(page.getByText('Hoy la medición está aceptada')).toBeVisible();
+  // Privacidad itself is measured: its own visit has to be over before counting what the other pages ask for.
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/privacidad']]);
+  await expect.poll(() => outside.length).toBe(2);
   outside.length = 0;
   for (const path of ['/ayuda', '/psiquiatras', '/tratamientos', '/noticias?q=protocolo']) {
     await page.goto(path);
