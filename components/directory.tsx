@@ -125,9 +125,13 @@ export function Directory({ initial }: { initial: Listing }) {
     const how = asked.current;
     asked.current = undefined;
     if (!how) return;
-    const { top } = heading.current!.getBoundingClientRect();
-    const start = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-    if (top < start - 1 || (how === 'sent' && top > window.innerHeight / 2)) heading.current!.scrollIntoView();
+    // Whatever window the search came from puts the page back where it was as it closes: this goes after that.
+    setTimeout(() => {
+      if (!heading.current) return;
+      const { top } = heading.current.getBoundingClientRect();
+      const start = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      if (top < start - 1 || (how === 'sent' && top > window.innerHeight / 2)) heading.current.scrollIntoView();
+    });
   }
   /** What the reader does here: the address changes in place, so the back button leaves the directory. */
   function choose(change: Filters, page = 1, how: typeof asked.current = 'changed') {
