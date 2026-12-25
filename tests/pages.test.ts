@@ -11,7 +11,7 @@ import { PAGES } from '@/lib/pages';
 const files = globSync('app/**/page.tsx').map((file) => file.replaceAll('\\', '/'));
 const pathOf = (file: string) => file.replace(/^app/, '').replace(/\/page\.tsx$/, '') || '/';
 /** Steps of a form and the panel: they stay out of search engines, and nobody shares them. */
-const PRIVATE = ['/boletin/baja', '/boletin/confirmar', '/revision'];
+const PRIVATE = ['/boletin/baja', '/boletin/confirmar', '/cuenta', '/cuenta/enlace', '/revision'];
 
 describe('pages', () => {
   test('each one with a fixed address is in the register, and nothing else is', () => {

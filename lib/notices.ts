@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import { generateVAPIDKeys } from 'web-push';
 import { z } from 'zod';
 import { all, get, now, run } from './db';
 
@@ -10,13 +10,13 @@ export interface Device {
   auth: string;
 }
 
-type Keys = ReturnType<typeof webpush.generateVAPIDKeys>;
+type Keys = ReturnType<typeof generateVAPIDKeys>;
 const KEYS = 'claves de los avisos';
 /** Made the first time somebody needs them, and kept: with other keys every browser would have to ask again. */
 export function noticeKeys(): Keys {
   const known = () => get<{ value: string }>('SELECT value FROM settings WHERE name = ?', KEYS)?.value;
   // The site and the jobs may both be the first: one is kept, and both read that one.
-  if (!known()) run('INSERT OR IGNORE INTO settings (name, value) VALUES (?, ?)', KEYS, JSON.stringify(webpush.generateVAPIDKeys()));
+  if (!known()) run('INSERT OR IGNORE INTO settings (name, value) VALUES (?, ?)', KEYS, JSON.stringify(generateVAPIDKeys()));
   return JSON.parse(known()!) as Keys;
 }
 

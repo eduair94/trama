@@ -1,6 +1,7 @@
 import { closeIssues } from '@/lib/newsletter';
 import { collect } from './collect';
 import { sendIssues } from './newsletter';
+import { notify } from './notify';
 import { psychiatrists } from './psychiatrists';
 import { references } from './references';
 import { research } from './research';
@@ -12,7 +13,9 @@ import { write } from './write';
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   collect,
   triage,
-  write,
+  // The notices go right after what they are about. The timer that runs `write` is on the server and knows no other name.
+  write: async () => [...(await write()), ...(await notify())],
+  notify: () => notify(),
   issue: () => closeIssues(),
   send: () => sendIssues(),
   clean,

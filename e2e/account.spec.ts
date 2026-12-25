@@ -1,0 +1,193 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test, type Page } from '@playwright/test';
+import { asSomebodyElse, enter } from './enter';
+
+const pressed = (page: Page, name: string | RegExp) => page.getByRole('button', { name, pressed: true });
+const loose = (page: Page, name: string | RegExp) => page.getByRole('button', { name, pressed: false });
+
+test('with Google: back to the page they were on, and what they follow is there', async ({ page }) => {
+  await page.goto('/seguimiento/vilardebo');
+  await page.getByRole('link', { name: /^Seguir/ }).click();
+  await expect(page).toHaveURL(/\/cuenta\?volver=/);
+  await enter(page, '/seguimiento/vilardebo');
+  await loose(page, /^Seguir/).click();
+  await expect(pressed(page, /^Seguir/)).toBeVisible();
+  await expect(page).toHaveURL(/\/seguimiento\/vilardebo$/);
+  await page.goto('/cuenta');
+  await expect(page.getByRole('checkbox', { name: /Vilardeb/ })).toBeChecked();
+  await expect(page.locator('#novedades li').first()).toBeVisible();
+});
+
+test('a story is saved, read later, and taken away', async ({ page }) => {
+  await enter(page);
+  await page.goto('/noticias');
+  await page.locator('main a[href^="/noticias/"]').first().click();
+  await expect(page).toHaveURL(/\/noticias\/.+/);
+  const title = await page.locator('h1').innerText();
+  const story = page.url();
+  await loose(page, 'Guardar esta nota').click();
+  await expect(pressed(page, 'Guardar esta nota')).toBeVisible();
+  await page.goto('/cuenta');
+  await expect(page.locator('#guardadas')).toContainText(title);
+  await page.goto(story);
+  await pressed(page, 'Guardar esta nota').click();
+  await expect(loose(page, 'Guardar esta nota')).toBeVisible();
+  await page.goto('/cuenta');
+  await expect(page.locator('#guardadas')).not.toContainText(title);
+});
+
+test('the list, the newsletter, the file with their data, and the way out', async ({ page }) => {
+  const name = await enter(page);
+  await page.getByRole('checkbox').first().check();
+  await page.getByRole('button', { name: 'Guardar lo que sigo' }).click();
+  await expect(page.getByText('Guardamos lo que seguís.')).toBeVisible();
+  await page.getByRole('radio').nth(1).check();
+  await page.getByRole('button', { name: 'Guardar boletín' }).click();
+  await expect(page.getByText('Listo, estás en el boletín.')).toBeVisible();
+
+  const waiting = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Bajar lo que guardamos de vos' }).click();
+  const data = JSON.parse(await readFile(await (await waiting).path(), 'utf8')) as { correo: string; temas: string[]; boletin: object };
+  expect(data.correo).toBe(`${name}@example.org`);
+  expect(data.temas).toHaveLength(1);
+  expect(data.boletin).toBeTruthy();
+
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+  await expect(page.getByText('Cerraste la sesión.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Entrar con Google' })).toBeVisible();
+  expect((await page.context().cookies()).filter((cookie) => cookie.name.startsWith('__Host-'))).toEqual([]);
+});
+
+test('everything is deleted, here and in Firebase', async ({ page }) => {
+  await enter(page);
+  await page.getByText('Borrar mi cuenta').click();
+  await page.getByRole('button', { name: 'Borrar todo' }).click();
+  await expect(page.getByText('Ya borramos tu cuenta')).toBeVisible();
+  await page.getByRole('link', { name: 'Confirmar con Google' }).click();
+  await page.getByLabel('Nombre').fill('alguien');
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByText('Ni Trama ni Firebase tienen ya tu cuenta.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Entrar con Google' })).toBeVisible();
+});
+
+test('with a link by mail, in the browser that asked and in another one', async ({ page, browser }) => {
+  const email = `${await asSomebodyElse(page)}@example.org`;
+  await page.goto('/cuenta?volver=/datos');
+  await page.getByLabel('O con un enlace a tu correo').fill(email);
+  await page.getByRole('button', { name: 'Mandarme el enlace' }).click();
+  await expect(page.getByText('Te mandamos un correo')).toBeVisible();
+
+  const link = `/cuenta/enlace?oobCode=para-${email}`;
+  const other = await (await browser.newContext()).newPage();
+  await asSomebodyElse(other);
+  await other.goto(link);
+  await other.getByLabel('Tu correo').fill('otra@example.org');
+  await other.getByRole('button', { name: 'Entrar' }).click();
+  await expect(other.getByText('ese enlace ya no sirve, o es de otro correo')).toBeVisible();
+  await other.goto(link);
+  await other.getByLabel('Tu correo').fill(email);
+  await other.getByRole('button', { name: 'Entrar' }).click();
+  await expect(other.getByText(`Entraste con ${email}.`)).toBeVisible();
+  await other.context().close();
+
+  await page.goto(link);
+  await expect(page.getByText(`Vas a entrar con ${email}.`)).toBeVisible();
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page).toHaveURL(/\/datos$/);
+});
+
+test('what goes wrong is said', async ({ page }) => {
+  await asSomebodyElse(page);
+  const google = page.getByRole('link', { name: 'Entrar con Google' });
+  await page.goto('/cuenta');
+  await google.click();
+  await page.getByRole('link', { name: 'Cancelar' }).click();
+  await expect(page.getByText('no terminaste de entrar con Google')).toBeVisible();
+  // Somebody else's way back, opened here: this browser never left.
+  await page.goto('/api/cuenta/google?state=ajeno&code=ajeno');
+  await expect(page.getByText('ese enlace ya no sirve')).toBeVisible();
+  await google.click();
+  await page.getByLabel('Nombre').fill('sin-comprobar');
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByText('no pudimos comprobar quién sos')).toBeVisible();
+  await page.getByLabel('O con un enlace a tu correo').fill('cupo@example.org');
+  await page.getByRole('button', { name: 'Mandarme el enlace' }).click();
+  await expect(page.getByText('hoy ya salieron todos los correos')).toBeVisible();
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('they come in, follow, save and leave', async ({ page }) => {
+    await enter(page, '/noticias?tema=normas');
+    await loose(page, /^Seguir/).click();
+    await expect(page).toHaveURL(/\/noticias\?tema=normas$/);
+    await expect(pressed(page, /^Seguir/)).toBeVisible();
+    await page.goto('/cuenta');
+    await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(1);
+    await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+    await expect(page.getByText('Cerraste la sesión.')).toBeVisible();
+  });
+});
+
+test('the notices of this browser are turned on and off', async ({ page }) => {
+  // The browser of the tests reaches no push service: this stands for it.
+  await page.addInitScript(() => {
+    const endpoint = `https://fcm.googleapis.com/fcm/send/${crypto.randomUUID()}`;
+    const key = (bytes: number) =>
+      btoa(String.fromCharCode(...new Uint8Array(bytes).fill(4)))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_');
+    let device: object | null = null;
+    const made = {
+      endpoint,
+      toJSON: () => ({ endpoint, keys: { p256dh: key(65), auth: key(16) } }),
+      unsubscribe: async () => !(device = null),
+    };
+    Object.defineProperty(Notification, 'permission', { get: () => 'default' });
+    Notification.requestPermission = async () => 'granted';
+    PushManager.prototype.subscribe = async () => (device = made) as unknown as PushSubscription;
+    PushManager.prototype.getSubscription = async () => device as PushSubscription | null;
+  });
+  await enter(page);
+  const asked = () => page.waitForResponse((response) => response.url().endsWith('/api/cuenta/avisos'));
+  let answer = asked();
+  await loose(page, 'Avisarme en este navegador').click();
+  expect(await (await answer).json()).toEqual({ on: true });
+  await expect(pressed(page, 'Avisarme en este navegador')).toBeVisible();
+  // The worker is the real one: the policy of the site has to let it run.
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).active!.scriptURL)).toMatch(/\/sw\.js$/);
+  answer = asked();
+  await pressed(page, 'Avisarme en este navegador').click();
+  expect(await (await answer).json()).toEqual({ on: false });
+  await expect(loose(page, 'Avisarme en este navegador')).toBeVisible();
+});
+
+test('the site can be put on the home screen, and has no page of an account for robots', async ({ page, request }) => {
+  await page.goto('/');
+  for (const [rel, type] of [
+    ['manifest', /json/],
+    ['icon', /svg|icon/],
+    ['apple-touch-icon', /png/],
+  ] as const) {
+    const answer = await request.get((await page.locator(`link[rel="${rel}"]`).first().getAttribute('href'))!);
+    expect(answer.status(), rel).toBe(200);
+    expect(answer.headers()['content-type'], rel).toMatch(type);
+  }
+  const { icons } = (await (await request.get('/manifest.webmanifest')).json()) as { icons: { src: string }[] };
+  for (const { src } of icons) expect((await request.get(src)).status(), src).toBe(200);
+  await page.goto('/cuenta');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+});
+
+test('the way to the account fits in the header at every width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [864, 1000, 1200, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { height, wide } = await page
+      .locator('header')
+      .first()
+      .evaluate((node) => ({ height: node.clientHeight, wide: node.scrollWidth }));
+    expect(wide, `${width}`).toBeLessThanOrEqual(width);
+    expect(height, `${width}`).toBeLessThan(130);
+  }
+});

@@ -140,7 +140,10 @@ export function dataOf(account: Account) {
     ultima_visita: account.seen_at,
     temas: tema,
     compromisos: proceso,
-    notas_guardadas: all('SELECT s.title titulo, s.slug, g.created_at guardada FROM saved g JOIN stories s ON s.id = g.story_id WHERE g.account_id = ?', account.id),
+    notas_guardadas: all(
+      'SELECT s.title titulo, s.slug, g.created_at guardada FROM saved g JOIN stories s ON s.id = g.story_id WHERE g.account_id = ?',
+      account.id,
+    ),
     boletin: get('SELECT edition edicion, confirmed_at confirmada FROM subscribers WHERE email = ?', account.email) ?? null,
     sesiones: all('SELECT created_at abierta, expires_at vence FROM sessions WHERE account_id = ?', account.id),
     avisos: all('SELECT endpoint direccion, created_at desde FROM devices WHERE account_id = ?', account.id),

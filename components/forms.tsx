@@ -38,31 +38,24 @@ export const Field = ({
   );
 };
 
-export const Radios = ({
-  legend,
-  name,
-  options,
-  checked,
-  inline,
-  onBlue,
-}: {
+interface Options {
   legend: string;
   name: string;
   options: Record<string, string>;
-  checked: string;
   inline?: boolean;
   onBlue?: boolean;
-}) => (
+}
+const Ticks = ({ legend, name, options, checked, inline, onBlue, type }: Options & { checked: string[]; type: 'radio' | 'checkbox' }) => (
   <fieldset>
     <legend className="font-bold">{legend}</legend>
     <div className={cx(inline && 'flex flex-wrap gap-x-6')}>
       {Object.entries(options).map(([value, label]) => (
         <label key={value} className="flex min-h-11 items-center gap-2.5">
           <input
-            type="radio"
+            type={type}
             name={name}
             value={value}
-            defaultChecked={value === checked}
+            defaultChecked={checked.includes(value)}
             className={cx('size-5', onBlue ? 'accent-yellow scheme-light' : 'accent-blue')}
           />
           {label}
@@ -71,6 +64,10 @@ export const Radios = ({
     </div>
   </fieldset>
 );
+/** One of several. */
+export const Radios = ({ checked, ...rest }: Options & { checked: string }) => <Ticks {...rest} checked={[checked]} type="radio" />;
+/** As many as the reader wants. */
+export const Checks = (props: Options & { checked: string[] }) => <Ticks {...props} type="checkbox" />;
 
 /** People leave it empty; form-filling bots do not. */
 export const Trap = () => (

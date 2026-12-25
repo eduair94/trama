@@ -22,6 +22,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: PAGES['/'].title, template: `%s | ${SITE.name}` },
+  icons: { apple: '/icons/apple.png' },
 };
 export const viewport: Viewport = {
   colorScheme: 'light dark',

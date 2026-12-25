@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: ['/', '/noticias?tema=', '/tratamientos?tipo='],
-      disallow: ['/api/', '/revision', '/boletin/confirmar', '/boletin/baja', ...MIXES],
+      disallow: ['/api/', '/revision', '/cuenta', '/boletin/confirmar', '/boletin/baja', ...MIXES],
     },
     sitemap: absolute('/sitemap.xml'),
   };

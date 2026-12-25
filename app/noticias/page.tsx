@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Follow } from '@/components/account';
 import { Subscribe } from '@/components/chrome';
 import { StoryList } from '@/components/story';
 import { SearchForm } from '@/components/forms';
@@ -63,6 +64,13 @@ export default async function News({ searchParams }: { searchParams: Search }) {
             ...topicKeys.map((key) => ({ href: href(key, words), label: TOPICS[key].label, current: topic === key })),
           ]}
         />
+        {isTopic(topic) && (
+          <div className="mt-4">
+            <Follow kind="tema" id={topic} path={href(topic, '')}>
+              Seguir este tema
+            </Follow>
+          </div>
+        )}
         <Small muted role="status" className="my-4">
           {plural(total, 'nota', 'notas')}
           {words && ` con «${words}»`}

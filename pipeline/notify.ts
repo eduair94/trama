@@ -1,4 +1,4 @@
-import webpush, { WebPushError } from 'web-push';
+import { sendNotification, WebPushError } from 'web-push';
 import { followsOf } from '@/lib/account';
 import { dayOf } from '@/lib/dates';
 import { all, run } from '@/lib/db';
@@ -16,7 +16,7 @@ const HALF_A_DAY = 12 * 3600;
 
 type Send = (device: Device, payload: string) => Promise<unknown>;
 const send: Send = ({ endpoint, p256dh, auth }, payload) =>
-  webpush.sendNotification({ endpoint, keys: { p256dh, auth } }, payload, {
+  sendNotification({ endpoint, keys: { p256dh, auth } }, payload, {
     vapidDetails: { subject: SITE.url, ...noticeKeys() },
     TTL: HALF_A_DAY,
     urgency: 'low',

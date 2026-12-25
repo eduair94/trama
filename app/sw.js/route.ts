@@ -10,7 +10,7 @@ self.addEventListener('push', (event) => {
   try { news = event.data.json().news; } catch {}
   event.waitUntil(self.registration.showNotification('Trama', {
     body: news === 1 ? 'Hay una novedad en lo que seguís.' : news > 1 ? 'Hay ' + news + ' novedades en lo que seguís.' : 'Hay novedades en lo que seguís.',
-    icon: '/icon-192.png',
+    icon: '/icons/192.png',
     lang: 'es-UY',
     tag: 'novedades',
   }));

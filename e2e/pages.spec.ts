@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { enter } from './enter';
 import { sideways } from './sideways';
 
 /** WCAG 2.2 A and AA plus axe's good practices: a page with one violation does not ship. */
@@ -76,6 +77,11 @@ const PAGES = [
   '/boletin/confirmar?t=x',
   '/boletin/baja?t=x',
   '/contacto?sobre=/ayuda',
+  '/cuenta',
+  '/cuenta?estado=correo',
+  '/cuenta?estado=borrada',
+  '/cuenta/enlace?oobCode=x',
+  'account',
   '/como-trabajamos',
   '/correcciones',
   '/privacidad',
@@ -93,8 +99,18 @@ const firstLink = async (page: Page, list: string, pattern: string, inside = 'ma
   await page.goto(list);
   return (await page.locator(`${inside}a[href^="${pattern}"]`).first().getAttribute('href'))!;
 };
+/** Signed in, with something in every part of the page. */
+async function openAccount(page: Page) {
+  await enter(page, '/noticias?tema=normas');
+  await page.getByRole('button', { name: /^Seguir/ }).click();
+  await page.goto(await firstLink(page, '/noticias', '/noticias/'));
+  await page.getByRole('button', { name: 'Guardar esta nota' }).click();
+  await page.getByRole('button', { name: 'Guardar esta nota', pressed: true }).waitFor();
+  return '/cuenta';
+}
 async function open(page: Page, path: string) {
   let real = path;
+  if (path === 'account') real = await openAccount(page);
   if (path.startsWith('story')) real = (await firstLink(page, '/noticias', '/noticias/')) + path.slice(5);
   if (path === 'treatment') real = await firstLink(page, '/tratamientos', '/noticias/');
   if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');

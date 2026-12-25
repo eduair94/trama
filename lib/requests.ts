@@ -44,7 +44,12 @@ export const goTo = (path: string, headers: Record<string, string> = {}) =>
  * The same for a form sent by `PostForm`, which stays on the page: it is told where to go. `taken`: what was written was
  * kept. `changed`: pages seen a moment ago would now say something else, so they are asked for again.
  */
-export const answerForm = (request: Request, to: string, taken = false, { changed, cookies = [] }: { changed?: boolean; cookies?: string[] } = {}) => {
+export const answerForm = (
+  request: Request,
+  to: string,
+  taken = false,
+  { changed, cookies = [] }: { changed?: boolean; cookies?: string[] } = {},
+) => {
   const response =
     request.headers.get('accept') === 'application/json' ? Response.json({ to, taken, changed } satisfies FormAnswer) : goTo(to);
   for (const cookie of cookies) response.headers.append('Set-Cookie', cookie);
