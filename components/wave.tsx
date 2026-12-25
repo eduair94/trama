@@ -5,9 +5,9 @@ import { useEffect } from 'react';
 /** A finger that comes to move the page also starts on something: this long it may still leave. */
 const DOUBT = 70;
 
-/** What answers as one piece: a link that is a button or a row, a button, a line that opens, or the whole sheet of an entry. */
+/** What answers as one piece: a link that is a button or a row, a button, a line that opens, an answer to choose, or the whole sheet of an entry. */
 function surfaceOf(target: EventTarget | null) {
-  const pressed = target instanceof Element ? target.closest('a, button, summary') : null;
+  const pressed = target instanceof Element ? target.closest('a, button, summary, .pick') : null;
   if (!pressed || pressed.matches(':disabled, svg *')) return null;
   const surface = (pressed.matches('.cover') ? pressed.closest<HTMLElement>('.entry') : null) ?? (pressed as HTMLElement);
   // A link inside a sentence has no surface.

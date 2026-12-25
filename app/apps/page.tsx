@@ -1,24 +1,11 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
-import { Emergency, HelpBox, optionsOf, Report } from '@/components/blocks';
-import {
-  Box,
-  Bullets,
-  Card,
-  Columns,
-  Day,
-  Details,
-  Dialable,
-  Filter,
-  Heading,
-  Inside,
-  Outside,
-  Section,
-  Small,
-  Sources,
-} from '@/components/ui';
+import { Emergency, HelpBox, Report } from '@/components/blocks';
+import { Box, Bullets, Card, Columns, Day, Details, Dialable, Heading, Inside, Outside, Section, Small, Sources } from '@/components/ui';
+import { Filters } from '@/components/filters';
 import { APA_MODEL, APPS, CHECKED_ON, GAPS } from '@/content/apps';
 import { addressOf, EVIDENCE, filtersFrom, findApps, NEEDS, storesOf, type App } from '@/lib/apps';
+import { choicesOf, listOf } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
 import { plural } from '@/lib/text';
@@ -92,6 +79,7 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(await searchParams);
   const found = findApps(filters);
   const chosen = Object.keys(filters).length > 0;
+  const isCrisis = listOf(filters.para).includes('crisis');
   return (
     <>
       <Heading title="Apps de salud mental">
@@ -114,7 +102,7 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
       <Columns
         aside={
           <>
-            {filters.para !== 'crisis' && <HelpBox />}
+            {!isCrisis && <HelpBox />}
             <div id="recomendar" className="scroll-mt-4">
               <Box title="Si la vas a recomendar">
                 <p>Instalala y probala primero. La Asociación Estadounidense de Psiquiatría propone mirar:</p>
@@ -164,17 +152,20 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
           </>
         }
       >
-        {filters.para === 'crisis' && (
+        {isCrisis && (
           <div className="mb-9 space-y-5">
             <Emergency />
             <HelpBox />
           </div>
         )}
         <Section id="buscar" title="Elegir">
-          <div className="md:space-y-5">
-            <Filter title="Para qué" options={optionsOf(filters, 'para', addressOf, Object.entries(NEEDS))} />
-            <Filter title="Idioma" options={optionsOf(filters, 'idioma', addressOf, [['es', 'En español']])} />
-          </div>
+          <Filters
+            action="/apps"
+            filters={filters}
+            addressOf={addressOf}
+            questions={[{ name: 'para', title: 'Para qué', none: 'Cualquier necesidad', groups: [{ options: choicesOf(NEEDS) }] }]}
+            toggles={[{ name: 'idioma', value: 'es', title: 'Idioma', label: 'En español' }]}
+          />
         </Section>
         <Section id="lista" title={found.length ? plural(found.length, 'app', 'apps') : 'Ninguna con esos filtros'}>
           {found.length ? (

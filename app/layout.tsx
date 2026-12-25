@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   icons: { icon: { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' }, apple: '/icons/apple.png' },
 };
 export const viewport: Viewport = {
+  // The keyboard takes room from the page instead of covering what is at its bottom, as the button of a `Picker`.
+  interactiveWidget: 'resizes-content',
   colorScheme: 'light dark',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },

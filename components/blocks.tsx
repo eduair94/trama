@@ -234,18 +234,28 @@ export const PageIndex = ({ sections }: { sections: Record<string, string> }) =>
   );
 };
 
-/** The options of a `Filter`, the one that chooses nothing first. Choosing one keeps the other filters. */
-export const optionsOf = <Filters extends object, Name extends keyof Filters & string>(
-  filters: Filters,
-  name: Name,
-  addressOf: (filters: Filters) => string,
-  options: [string, string][],
-) =>
-  [['', 'Todo'], ...options].map(([value = '', label = '']) => ({
-    href: addressOf({ ...filters, [name]: value }),
-    label,
-    current: (filters[name] ?? '') === value,
-  }));
+/** Lists that are pages of their own, as links: a reader has the questions of `Filters`, and a search engine only follows links. */
+export const ListLinks = ({
+  summary,
+  links,
+  className,
+}: {
+  summary: string;
+  links: { href: string; label: string }[];
+  className?: string;
+}) => (
+  <Details summary={summary} className={className}>
+    <ul className="flex flex-wrap gap-2">
+      {links.map(({ href, label }) => (
+        <li key={href}>
+          <Inside href={href} alone>
+            {label}
+          </Inside>
+        </li>
+      ))}
+    </ul>
+  </Details>
+);
 
 /** Other pages of the site and what each one is for. */
 export const Doors = ({

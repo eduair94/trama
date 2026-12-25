@@ -28,7 +28,7 @@ test.describe('the menu on a phone', () => {
     await expect(drawer(page)).toBeHidden();
     await opener(page).press('Enter');
     await expect(drawer(page)).toBeVisible();
-    await expect(page.locator('[popovertarget][aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('header [popovertarget][aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('button', { name: 'Cerrar' })).toBeFocused();
     // Nothing behind a modal window can take the focus.
     await page.locator('main').focus();

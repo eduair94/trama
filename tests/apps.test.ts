@@ -66,7 +66,9 @@ test('a harmful word is caught also where nothing else speaks of suicide', () =>
 test('the filters add up, and an unknown value is no filter', () => {
   expect(filtersFrom({ para: 'sueno', idioma: 'es' })).toEqual({ para: 'sueno', idioma: 'es' });
   expect(filtersFrom({ para: 'constructor', idioma: 'fr' })).toEqual({});
-  expect(filtersFrom({ para: ['sueno', 'toc'] })).toEqual({});
+  const two = filtersFrom({ para: ['toc', 'sueno'] });
+  expect(two.para).toHaveLength(2);
+  expect(findApps(two).map((app) => app.slug)).toEqual(expect.arrayContaining(findApps({ para: 'toc' }).map((app) => app.slug)));
   expect(addressOf({ para: 'sueno', idioma: 'es' })).toBe('/apps?para=sueno&idioma=es');
   expect(addressOf({})).toBe('/apps');
   expect(findApps({}).length).toBe(APPS.length);

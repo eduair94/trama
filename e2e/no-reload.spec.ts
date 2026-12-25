@@ -3,6 +3,13 @@ import { expect, test, type Page } from '@playwright/test';
 /** Leaves a mark in the document: a page that loads again loses it. */
 const mark = (page: Page) => page.evaluate(() => void Object.assign(window, { sameDocument: true }));
 const isSame = (page: Page) => page.evaluate(() => 'sameDocument' in window);
+const department = (page: Page) => page.locator('.picker').filter({ hasText: 'Departamento' });
+async function choose(page: Page, name: string) {
+  await department(page).click();
+  const sheet = page.locator('#elegir-depto');
+  await sheet.getByRole('checkbox', { name: new RegExp(`^${name}`) }).check();
+  await sheet.getByRole('button', { name: 'Ver resultados' }).click();
+}
 const cards = (page: Page) => page.locator('#lista ~ ul > li');
 
 test('the directory filters, searches and grows in place, and the address can be shared', async ({ page }) => {
@@ -15,7 +22,7 @@ test('the directory filters, searches and grows in place, and the address can be
   // The keyboard goes on from the first new card.
   await expect(cards(page).nth(24).getByRole('link')).toBeFocused();
 
-  await page.getByLabel('Departamento').selectOption('Colonia');
+  await choose(page, 'Colonia');
   await expect(page).toHaveURL(/\/psiquiatras\?depto=Colonia$/);
   await expect(page.getByRole('heading', { name: /^\d+ psiquiatras en Colonia$/ })).toBeVisible();
   const total = Number((await page.locator('#lista').innerText()).match(/\d+/)![0]);
@@ -60,7 +67,7 @@ test('the cards ask for nobody until one is opened: it held up the filters', asy
 test('back from a person, the list is as it was left', async ({ page }) => {
   await page.goto('/psiquiatras');
   await mark(page);
-  await page.getByLabel('Departamento').selectOption('Montevideo');
+  await choose(page, 'Montevideo');
   await page.getByRole('link', { name: /^Mostrar 24 más/ }).click();
   await expect(cards(page)).toHaveCount(48);
   await cards(page).nth(30).getByRole('link').click();
@@ -68,18 +75,18 @@ test('back from a person, the list is as it was left', async ({ page }) => {
   await page.goBack();
   await expect(page).toHaveURL(/depto=Montevideo&pagina=2$/);
   await expect(cards(page)).toHaveCount(48);
-  await expect(page.getByLabel('Departamento')).toHaveValue('Montevideo');
+  await expect(department(page)).toHaveText('Departamento Montevideo');
   expect(await isSame(page)).toBe(true);
   // A link to the page without filters, from the header, clears them.
   await page.getByRole('banner').getByRole('link', { name: 'Psiquiatras', exact: true }).click();
   await expect(cards(page)).toHaveCount(24);
-  await expect(page.getByLabel('Departamento')).toHaveValue('');
+  await expect(department(page)).toHaveText('Departamento Todo el país');
 });
 
 test('a list that cannot be brought says so and offers another way', async ({ page }) => {
   await page.goto('/psiquiatras');
   await page.route('**/api/psiquiatras*', (route) => route.abort());
-  await page.getByLabel('Departamento').selectOption('Colonia');
+  await choose(page, 'Colonia');
   await expect(page.getByRole('alert').filter({ hasText: 'No pudimos traer la lista' })).toBeVisible();
   await page.getByRole('link', { name: 'Cargar la página de nuevo' }).click();
   await expect(page.getByRole('heading', { name: /en Colonia$/ })).toBeVisible();
@@ -98,8 +105,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the directory still filters and shows more', async ({ page }) => {
     await page.goto('/psiquiatras');
-    await page.getByLabel('Departamento').selectOption('Montevideo');
-    await page.getByRole('button', { name: 'Buscar' }).click();
+    await choose(page, 'Montevideo');
     await expect(page).toHaveURL(/depto=Montevideo/);
     await page.getByRole('link', { name: /^Mostrar/ }).click();
     await expect(cards(page)).toHaveCount(48);

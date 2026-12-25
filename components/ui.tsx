@@ -4,7 +4,6 @@ import { longDate, shortDate } from '@/lib/dates';
 import type { Tone } from '@/lib/pages';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
 import { cx } from './cx';
-import { FoldOnChoice } from './fold-on-choice';
 import { Drawing, type SymbolName } from './symbols';
 import { Waiting } from './waiting';
 
@@ -268,7 +267,7 @@ export const Button = ({
 );
 
 type Option = { href: string; label: string; current: boolean };
-/** Links that act as views of one page. They wrap; nothing scrolls sideways. To narrow a list, `Filter`. */
+/** Links that act as views of one page. They wrap; nothing scrolls sideways. To narrow a list, `Filters`. */
 export const Choices = ({ label, options }: { label: string; options: Option[] }) => (
   <nav aria-label={label}>
     <ul className="flex flex-wrap gap-2">
@@ -289,51 +288,6 @@ export const Choices = ({ label, options }: { label: string; options: Option[] }
     </ul>
   </nav>
 );
-
-/**
- * One question that narrows a list. On a narrow screen it is one line that says what is chosen: open, the buttons of a few
- * questions fill a phone and push the list out of sight. `long`: too many options to show them all on any screen.
- * `bare`: the only question of the page, which needs no title where its buttons are in sight.
- */
-export const Filter = ({
-  title,
-  none = 'todo',
-  options,
-  long,
-  bare,
-  note,
-}: {
-  title: string;
-  /** How the line reads while nothing is chosen. The first option is the one that chooses nothing. */
-  none?: string;
-  options: Option[];
-  long?: boolean;
-  bare?: boolean;
-  /** What to know about the options, under them. */
-  note?: ReactNode;
-}) => {
-  const chosen = options.slice(1).find((option) => option.current)?.label;
-  const choices = (
-    <>
-      <Choices label={title} options={options} />
-      {note && <Small className="mt-3">{note}</Small>}
-    </>
-  );
-  return (
-    <>
-      <Details summary={`${title}: ${chosen ?? none}`} className={cx(!long && 'md:hidden')}>
-        <FoldOnChoice chosen={chosen ?? ''} />
-        {choices}
-      </Details>
-      {!long && (
-        <div className="stack max-md:hidden">
-          {!bare && <h3 className="text-h3">{title}</h3>}
-          {choices}
-        </div>
-      )}
-    </>
-  );
-};
 
 /**
  * A link to another page of the site. `alone`: it stands on a line of its own, so it is a button; `strong`: the one that

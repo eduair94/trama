@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { optionsOf } from '@/components/blocks';
-import { SearchForm } from '@/components/forms';
+import { Filters } from '@/components/filters';
 import { CatalogBox, WorkList } from '@/components/research';
-import { Columns, Filter, Heading, Inside, Pager, Small } from '@/components/ui';
+import { Columns, Heading, Pager, Small } from '@/components/ui';
 import { AGES, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
+import { choicesOf, namesOf, type Choice, type Question } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { pageOf, type Search } from '@/lib/requests';
-import { findWorks, tally, workFilters, WORKS, worksAddress, type WorkFilters } from '@/lib/research';
+import { DEPARTMENTS, findWorks, workFilters, worksAddress, type WorkFilters } from '@/lib/research';
 import { plural } from '@/lib/text';
 
 const SIZE = 25;
@@ -17,26 +17,26 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return pageMetadata('/investigacion/trabajos', { index: !Object.keys(workFilters(search)).length && pageOf(search.pagina) === 1 });
 }
 
-const DEPARTMENTS = Object.fromEntries(
-  tally(WORKS, (work) => work.departments)
-    .map(([name]) => [name, name])
-    .sort(([a = ''], [b = '']) => a.localeCompare(b, 'es')),
-);
-const labels = (list: Record<string, string | { label: string }>) =>
-  Object.fromEntries(Object.entries(list).map(([key, value]) => [key, typeof value === 'string' ? value : value.label]));
-const QUESTIONS: { name: keyof WorkFilters; title: string; options: Record<string, string> }[] = [
-  { name: 'tema', title: 'Tema', options: labels(THEMES) },
-  { name: 'formato', title: 'Tipo de trabajo', options: FORMATS },
-  { name: 'edad', title: 'Edad estudiada', options: AGES },
-  { name: 'grupo', title: 'Grupo estudiado', options: GROUPS },
-  { name: 'metodo', title: 'Método', options: METHODS },
-  { name: 'depto', title: 'Departamento', options: DEPARTMENTS },
+const labels = (list: Record<string, { label: string }>) =>
+  Object.fromEntries(Object.entries(list).map(([key, { label }]) => [key, label]));
+const question = (name: keyof WorkFilters, title: string, none: string, options: Choice[]): Question => ({
+  name,
+  title,
+  none,
+  groups: [{ options }],
+});
+const QUESTIONS = [
+  question('tema', 'Tema', 'Todos los temas', choicesOf(labels(THEMES))),
+  question('formato', 'Tipo de trabajo', 'Todos los tipos', choicesOf(FORMATS)),
+  question('edad', 'Edad estudiada', 'Cualquier edad', choicesOf(AGES)),
+  question('grupo', 'Grupo estudiado', 'Cualquier grupo', choicesOf(GROUPS)),
+  question('metodo', 'Método', 'Cualquier método', choicesOf(METHODS)),
+  question('depto', 'Departamento', 'Todo el país', namesOf(DEPARTMENTS)),
 ];
 
 export default async function Works({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
   const filters = workFilters(search);
-  const { q, ...chosen } = filters;
   const works = findWorks(filters);
   const page = pageOf(search.pagina);
   const pages = Math.max(1, Math.ceil(works.length / SIZE));
@@ -47,13 +47,15 @@ export default async function Works({ searchParams }: { searchParams: Search }) 
         <p>Cada título lleva al trabajo original. La frase de abajo dice qué estudia, no qué concluye.</p>
       </Heading>
       <Columns aside={<CatalogBox />}>
-        <SearchForm action="/investigacion/trabajos" label="Buscar por título, autor o revista" words={q} keep={chosen} />
-        {QUESTIONS.map(({ name, title, options }) => (
-          <Filter key={name} long title={title} options={optionsOf(filters, name, worksAddress, Object.entries(options))} />
-        ))}
+        <Filters
+          action="/investigacion/trabajos"
+          filters={filters}
+          addressOf={worksAddress}
+          search="Buscar por título, autor o revista"
+          questions={QUESTIONS}
+        />
         <Small muted role="status" className="my-4 border-t border-hair pt-4">
-          {plural(works.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.{' '}
-          {Object.keys(filters).length > 0 && <Inside href="/investigacion/trabajos">Quitar los filtros</Inside>}
+          {plural(works.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.
         </Small>
         {works.length ? (
           <WorkList works={works.slice((page - 1) * SIZE, page * SIZE)} level={2} />
