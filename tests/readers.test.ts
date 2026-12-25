@@ -92,17 +92,24 @@ test('a note of the Observatorio is read without the titles of the other notes u
   expect(await readBody('https://observatoriosalud.org.uy/articulo/plan', source)).toBe(body);
   vi.unstubAllGlobals();
 });
-test('notes of the Observatorio set aside before their text was read are sorted again, once', () => {
-  const add = (title: string, body: string, note: string, source = 'observatorio-salud') => {
+test('notes of the Observatorio set aside before their text was read are sorted again, once, and the linked ones stay', () => {
+  const add = (title: string, body: string, note: string, source = 'observatorio-salud', state = 'off') => {
     saveItem(source, { url: `https://a.uy/${title}`, title, excerpt: '', body, published: '2026-12-24T12:00:00.000Z' });
-    run("UPDATE items SET state = 'off', note = ? WHERE title = ?", note, title);
+    run("UPDATE items SET state = ?, note = ?, seen_at = '2026-01-01T00:00:00Z' WHERE title = ?", state, note, title);
   };
   add('sólo título', '', 'opinión');
   add('ya leída', 'Texto', 'opinión');
   add('sin texto', '', 'sin un texto que se pueda leer');
   add('de otra fuente', '', 'opinión', 'ladiaria');
+  add('ya enlazada', '', '', 'observatorio-salud', 'used');
+  const waiting = () => all<{ title: string; seen_at: string }>("SELECT title, seen_at FROM items WHERE state = 'new'");
   readObservatorioAgain();
-  expect(all<{ title: string }>("SELECT title FROM items WHERE state = 'new'").map((item) => item.title)).toEqual(['sólo título']);
+  expect(waiting().map((item) => item.title)).toEqual(['sólo título']);
+  // Its text is asked for as that of a new one.
+  expect(Date.now() - Date.parse(waiting()[0]!.seen_at)).toBeLessThan(60_000);
+  run("UPDATE items SET state = 'off', body = 'Texto', note = 'opinión' WHERE title = 'sólo título'");
+  readObservatorioAgain();
+  expect(waiting()).toEqual([]);
   run('DELETE FROM items');
 });
 test('WordPress brings the whole text, Instagram skips empty captions', () => {

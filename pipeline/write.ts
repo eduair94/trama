@@ -64,7 +64,7 @@ const RULES = `Reglas de Trama:
 - Nombrá a personas sólo por su cargo público o su rol institucional. Nunca a pacientes, familiares, víctimas o acusados, ni datos que permitan reconocerlos.
 - Si se habla de suicidio: "muerte por suicidio" o "intento de suicidio". Nunca el método, el lugar, notas ni detalles; nunca una sola causa; nunca como solución, éxito o epidemia. No pongas la palabra en el título, salvo que sea un dato, una norma o un plan de prevención.
 - Una sesión del Parlamento: contá qué se decidió o se informó, en qué cámara y con qué votación, si la fuente la dice. Lo que afirma un legislador es su opinión: atribuilo ("un diputado sostuvo") y no lo des como dato. Que una cámara apruebe un proyecto no lo hace ley, salvo que la fuente lo diga. No escribas nombres propios que salgan sólo del subtitulado automático.
-- Un editorial o un análisis de una institución: el hecho es que esa institución fijó su posición. Nombrala en el título y en el resumen, contá qué sostiene y qué propone, y atribuile cada juicio y cada propuesta ("el Observatorio sostiene", "según el editorial"). También sus datos, si no dice de dónde salen. No los des como hechos ni como posición de Trama. Contá lo principal y dejá el resto para quien abra el original.
+- Un editorial o un análisis del Observatorio del Sistema de Salud (su "Sección" dice qué es): el hecho es que esa institución fijó su posición. Nombrala en el título y en el resumen, contá qué sostiene y qué propone, y atribuile cada juicio y cada propuesta ("el Observatorio sostiene", "según el editorial"). También sus datos, si no dice de dónde salen. No los des como hechos ni como posición de Trama. Contá lo principal y dejá el resto para quien abra el original.
 - Un tratamiento: contá qué se decidió, con qué norma, desde cuándo rige y a quién alcanza. Que algo se autorice o se cubra no quiere decir que sea mejor ni que le sirva a quien lee: no digas que funciona ni que es seguro. Nombrá el principio activo, nunca una marca, y no des dosis. No invites a pedir, empezar, cambiar ni dejar una medicación. Si la norma también trata de otras áreas de la salud, contá sólo lo que toca a la salud mental y decí que incluye otras cosas.
 - Una respuesta del MSP a un pedido de información: el hecho es lo que el MSP informó, con la fecha del informe ("al 28 de octubre de 2025"), no la de su publicación. "Aprobado sin lanzamiento" o "sin comercialización" quiere decir que tiene registro y que a esa fecha no se vendía. Eso vale para los productos del informe: puede haber otros con el mismo principio activo. Decí "cuatro productos con X, registrados y sin comercialización", también en el título, y no que X no se vende. Una solicitud en trámite no es una aprobación. Escribí sólo de los medicamentos de salud mental que figuran registrados o aprobados: de los que ahí sólo tienen solicitudes, o no tienen registro, no digas nada, tampoco en "unknowns", porque el informe puede no contar otros registros que ya tienen. No nombres marcas, laboratorios ni a quien hizo el pedido, tampoco en "quote". Lo que estaba en una imagen va entre "[Imagen de la página…]" y "[Fin de la imagen.]": si un medicamento está registrado o en trámite lo tiene que decir su propia fila, o los títulos de esa misma imagen; un encabezado de afuera no alcanza, y ante la duda no lo cuentes. Si dice que quedaron partes en imagen sin leer, aclaralo en "unknowns".
 - El "Aviso" de una fuente es para vos: tenelo en cuenta y no lo cuentes en la nota.
@@ -92,13 +92,15 @@ interface Item extends Evidence {
   excerpt: string;
 }
 
-const evidenceText = (items: Item[]) =>
+export const evidenceText = (items: Item[]) =>
   items
     .map((item, index) => {
-      const caveat = sourceOf(item.source)?.caveat;
+      const { caveat, reader } = sourceOf(item.source) ?? {};
       return [
         `FUENTE ${index + 1}: ${sourceName(item.source)}, ${longDate(dayOf(item.published))}`,
         ...(caveat ? [`Aviso: ${caveat}`] : []),
+        // An editorial that does not say it is one would read as news.
+        ...(reader === 'observatorio' && item.excerpt ? [item.excerpt] : []),
         `Título: ${item.title}`,
         item.body,
       ].join('\n');
