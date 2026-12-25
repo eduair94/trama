@@ -61,7 +61,7 @@ test.describe('the menu on a phone', () => {
     await ready(page);
     await opener(page).click();
     await expect(drawer(page).locator('[aria-current]')).toHaveText('Noticias');
-    await expect(drawer(page).getByRole('navigation').getByRole('link')).toHaveCount(10);
+    await expect(drawer(page).getByRole('navigation').getByRole('link')).toHaveCount(14);
     for (const target of await drawer(page).locator('a, button').all())
       expect((await target.boundingBox())!.height, await target.innerText()).toBeGreaterThanOrEqual(44);
     await drawer(page).getByRole('link', { name: 'Servicios' }).click();
@@ -232,7 +232,7 @@ test.describe('the header', () => {
       expect(await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))).toBe(box.height + 24);
       await expect(header.getByRole('link', { name: 'Pedir ayuda' })).toBeInViewport({ ratio: 1 });
       await expect(opener(page)).toBeVisible({ visible: width < 1200 });
-      await expect(header.getByRole('link', { name: 'Boletín' })).toBeVisible({ visible: width >= 1200 });
+      await expect(header.getByRole('link', { name: 'Investigación' })).toBeVisible({ visible: width >= 1200 });
     });
 
   test('needs one row even with a scrollbar on a 320 px window', async ({ page }) => {

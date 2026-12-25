@@ -1,5 +1,5 @@
 import { HelpBox, PageIndex, Report, StepText } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Outside, Row, Section, Small } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, LAW, LAW_HISTORY, LAW_PARTS, NOT_IN_LAW, type LawPart } from '@/content/law';
 import { staticMetadata } from '@/lib/metadata';
 import { trailData } from '@/lib/structured';
@@ -68,8 +68,9 @@ export default function Law() {
             </ul>
             {part === 'cierre' && (
               <p className="mt-3 max-w-text">
-                En diciembre de 2026 el Parlamento aprobó otro cambio a este artículo.{' '}
-                <Inside href="/seguimiento/vilardebo">Qué cambia y qué pasa con el Hospital Vilardebó</Inside>.
+                Hasta 2025 la ley también prohibía internar en los asilos existentes. En diciembre de 2026 el Parlamento aprobó volver a
+                poner esa prohibición en el artículo 38, pero todavía no encontramos su promulgación.{' '}
+                <Inside href="/seguimiento/vilardebo">El detalle, y qué pasa con el Hospital Vilardebó</Inside>.
               </p>
             )}
           </Section>
@@ -82,15 +83,13 @@ export default function Law() {
         </Section>
         <Section id="cambios" title={SECTIONS.cambios}>
           <ul>
-            {LAW_HISTORY.map(({ day, text, source }) => (
+            {LAW_HISTORY.map(({ day, text, sources }) => (
               <Row key={day}>
                 <h3 className="text-h3">
                   <Day day={day} long />
                 </h3>
                 <p className="mt-1 max-w-text">{text}</p>
-                <Small className="mt-1">
-                  <Outside href={source.url}>{source.name}</Outside>
-                </Small>
+                <Sources sources={sources} className="mt-1" />
               </Row>
             ))}
           </ul>

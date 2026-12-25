@@ -14,6 +14,8 @@ const MORE = [
   { href: '/guia', label: 'Derechos y trámites' },
   { href: '/ley-de-salud-mental', label: 'Ley de Salud Mental' },
   { href: '/tratamientos', label: 'Tratamientos' },
+  { href: '/profesionales', label: 'Profesionales' },
+  { href: '/boletin', label: 'Boletín' },
 ];
 const CURRENT = 'bg-blue text-cream hover:bg-blue';
 
@@ -53,7 +55,7 @@ export const Header = () => (
         <ul className="flex h-full flex-wrap px-2.5 lg:px-0">
           <NavLinks
             links={NAV}
-            className="flex min-h-11 items-center px-1.5 font-sans text-small hover:bg-wash lg:px-3.5 lg:text-body"
+            className="flex min-h-11 items-center px-1.5 font-sans text-small hover:bg-wash lg:px-2.5 lg:text-body"
             currentClassName={CURRENT}
           />
         </ul>

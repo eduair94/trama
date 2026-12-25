@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Filter, HelpBox, Report } from '@/components/blocks';
 import { SearchForm } from '@/components/forms';
-import { Box, Bullets, Columns, Details, Heading, Inside, Row, Section, Small, TitleLink } from '@/components/ui';
+import { ServiceList } from '@/components/service';
+import { Box, Bullets, Columns, Details, Heading, Inside, Section, Small } from '@/components/ui';
 import { SERVICES } from '@/content/services';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
@@ -15,12 +16,9 @@ import {
   KINDS,
   ONLINE,
   PEOPLE,
-  RUN_BY,
   unsureServices,
   WHERE,
-  whereOf,
   type Filters,
-  type Service,
 } from '@/lib/services';
 import { plural } from '@/lib/text';
 
@@ -42,20 +40,6 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
     description: `${filters.tipo ? `${KINDS[filters.tipo].about} ` : ''}Cómo se entra, cuánto cuesta, dónde queda y qué no dice su página: ${plural(findServices(filters).length, 'ficha', 'fichas')} con fuente.`,
   });
 }
-
-const List = ({ services }: { services: Service[] }) => (
-  <ul>
-    {services.map((service) => (
-      <Row key={service.slug} compact>
-        <TitleLink href={`/servicios/${service.slug}`} level={3} prefetch={false}>
-          {service.name}
-        </TitleLink>
-        <p className="mt-1">{service.summary}</p>
-        <Small muted>{[whereOf(service), RUN_BY[service.runBy], service.free && 'Gratis'].filter(Boolean).join('. ')}.</Small>
-      </Row>
-    ))}
-  </ul>
-);
 
 export default async function Services({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(await searchParams);
@@ -176,7 +160,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
           <>
             <Section id="lista" title={found.length ? plural(found.length, 'servicio', 'servicios') : 'Ninguno con esos filtros'}>
               {found.length ? (
-                <List services={found} />
+                <ServiceList services={found} />
               ) : (
                 <p>
                   {unsure.length > 0 && 'Fijate en los de abajo: pueden servirte. '}
@@ -196,7 +180,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
                 <p className="mb-3">
                   Coinciden con lo demás que elegiste. Su página no lo dice, o lo dice sólo de alguno de sus lugares. Preguntá antes de ir.
                 </p>
-                <List services={unsure} />
+                <ServiceList services={unsure} />
               </Section>
             )}
           </>
@@ -206,7 +190,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
             {kindKeys.map((kind) => (
               <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-9">
                 <p className="mb-3">{KINDS[kind].about}</p>
-                <List services={findServices({ tipo: kind })} />
+                <ServiceList services={findServices({ tipo: kind })} />
               </Section>
             ))}
           </>

@@ -3,6 +3,7 @@ import { SYMBOLS } from '@/components/symbols';
 import {
   BURNOUT,
   BURNOUT_IS,
+  DISCLAIMERS,
   DISTRESS,
   DOCTORS_CAVEAT,
   LINKED_TO,
@@ -57,6 +58,7 @@ test('the three sites are named alike, and in the same order, in their three rep
 
 test('every help text names its official source and the national line is there', () => {
   for (const step of [...steps, ...LINES]) expect(isLink(step.source.url)).toBe(true);
+  for (const source of LAW_HISTORY.flatMap((change) => change.sources)) expect(isLink(source.url)).toBe(true);
   expect(LINES[0]!.numbers).toEqual([NATIONAL_LINE.number, NATIONAL_LINE.mobile]);
 });
 
@@ -89,6 +91,7 @@ test('hand-written texts follow the same rules as the generated ones', () => {
     ...LAW_HISTORY.map((change) => change.text),
     ...LINES.map((line) => line.detail),
     ...findings.map((finding) => finding.text),
+    ...DISCLAIMERS.flatMap(({ title, text }) => [title, text]),
     ...Object.values(MEANINGS).map((meaning) => meaning.means),
     ...GAPS.flatMap((gap) => [
       gap.title,

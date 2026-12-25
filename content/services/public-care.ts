@@ -1913,4 +1913,413 @@ export const PUBLICO: Service[] = [
       },
     ],
   },
+  {
+    slug: 'centro-diurno-union-asse',
+    name: 'Centro Diurno Unión (ASSE)',
+    kind: 'publico',
+    runBy: 'publico',
+    people: ['adolescentes', 'adultos'],
+    summary: 'Centro de día de ASSE, en Montevideo, para personas mayores de 15 años con riesgo de suicidio.',
+    about: [
+      'El tratamiento es intensivo y dura seis meses, con terapia individual y en grupo.',
+      'El equipo tiene psiquiatra, psicólogos, trabajo social, acompañantes terapéuticos y enfermería.',
+    ],
+    offers: ['Terapia individual', 'Terapia en grupo', 'Seguimiento con psiquiatra'],
+    access: [
+      'Ser usuario de ASSE y tener más de 15 años.',
+      'Te deriva un psiquiatra, desde la emergencia o desde el equipo de salud mental. No se pide hora por cuenta propia.',
+    ],
+    places: [
+      {
+        address: 'Juan Antonio Cabrera 3696',
+        department: 'Montevideo',
+      },
+    ],
+    phones: [],
+    site: 'https://www.asse.com.uy/contenido/Centro-Diurno-Union--Primario-en-el-Pais-y-la-Region-para-el-Tratamiento-Especializado-de-Pacientes-con-Conductas-Suicidas--14783',
+    hours: 'De 9 a 17.',
+    unknowns: ['Teléfono', 'Si hay lista de espera', 'Precio'],
+    caveat: 'Los datos son de cuando abrió, en mayo de 2024. No es una emergencia: si hay peligro ahora, llamá al 911 o al 0800 0767.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'ASSE, Centro Diurno Unión',
+        url: 'https://www.asse.com.uy/contenido/Centro-Diurno-Union--Primario-en-el-Pais-y-la-Region-para-el-Tratamiento-Especializado-de-Pacientes-con-Conductas-Suicidas--14783',
+      },
+      {
+        name: 'Presidencia, inauguración del centro diurno',
+        url: 'https://www.gub.uy/presidencia/comunicacion/calendario-actividades/asse-inaugura-primer-centro-diurno-especializado-tratamiento',
+      },
+      {
+        name: 'Sociedad de Psiquiatría del Uruguay, para usuarios',
+        url: 'https://www.spu.org.uy/usuarios',
+      },
+    ],
+  },
+  {
+    slug: 'centros-de-dia-sistema-de-cuidados',
+    name: 'Centros de Día del Sistema de Cuidados',
+    kind: 'publico',
+    runBy: 'publico',
+    people: ['mayores', 'familias'],
+    summary:
+      'Centros gratuitos donde personas mayores de 65 años con dependencia leve o moderada pasan parte del día con actividades y un equipo de profesionales.',
+    about: [
+      'Son para quien vive en su casa y tiene dificultades con las actividades de todos los días, por límites físicos o mentales.',
+      'También le dan un respiro a la familia que cuida.',
+    ],
+    offers: ['Actividades culturales y recreativas', 'Estimulación física y cognitiva', 'Asistencia 2, 3 o 5 días por semana'],
+    access: [
+      'Llamar al 0800 1811 para postularse. Puede llamar la persona o alguien que la represente.',
+      'Te hacen una entrevista para valorar la dependencia. Entra quien tiene dependencia leve o moderada.',
+      'Después te entrevista el equipo del centro.',
+    ],
+    free: true,
+    places: [
+      {
+        name: 'Casa del Vecino',
+        address: 'Gral. Flores 5171 esquina Jorge Isaac',
+        city: 'Montevideo',
+        department: 'Montevideo',
+        phones: [
+          {
+            number: '092 831 868',
+          },
+          {
+            number: '2216 5262',
+          },
+        ],
+        hours: 'Lunes a viernes de 8:30 a 12:30',
+      },
+      {
+        name: 'Centro Intergeneracional',
+        address: 'Luis Alberto de Herrera s/n esquina Parque Artigas',
+        city: 'Pando',
+        department: 'Canelones',
+        phones: [
+          {
+            number: '2291 8728',
+          },
+        ],
+        hours: 'Lunes a viernes de 8:30 a 12:30',
+      },
+      {
+        address: 'José Enrique Rodó 168',
+        city: 'La Paz',
+        department: 'Canelones',
+        phones: [
+          {
+            number: '092 321 415',
+          },
+          {
+            number: '098 068 728',
+          },
+        ],
+        hours: 'Lunes a viernes de 9 a 13',
+      },
+      {
+        name: 'Salón Comunal MEVIR II',
+        city: 'Tranqueras',
+        department: 'Rivera',
+        phones: [
+          {
+            number: '4656 3028',
+          },
+        ],
+        hours: 'Lunes a viernes de 13 a 17',
+      },
+      {
+        address: 'Ansina esquina Julián Graña s/n',
+        city: 'Rocha',
+        department: 'Rocha',
+        phones: [
+          {
+            number: '098 866 005',
+          },
+        ],
+        hours: 'Lunes a viernes de 13 a 17',
+      },
+      {
+        address: 'Horacio Vachelli 545',
+        city: 'Juan Lacaze',
+        department: 'Colonia',
+        phones: [
+          {
+            number: '4586 5684',
+          },
+        ],
+        hours: 'Lunes a viernes de 8 a 12',
+      },
+      {
+        address: 'José Ramírez 1605 esquina Libertos',
+        city: 'Melo',
+        department: 'Cerro Largo',
+        phones: [
+          {
+            number: '4644 8638',
+          },
+        ],
+        hours: 'Lunes a viernes de 13 a 17. Desde diciembre, horario de verano de 8 a 12',
+      },
+      {
+        address: 'Uruguay 775',
+        city: 'Paysandú',
+        department: 'Paysandú',
+        phones: [
+          {
+            number: '099 740 321',
+          },
+          {
+            number: '099 989 882',
+          },
+        ],
+        hours: 'Lunes a viernes de 8 a 12',
+      },
+      {
+        address: 'Rivera 957 esquina Paula Bermúdez de Godoy',
+        city: 'Paso de los Toros',
+        department: 'Tacuarembó',
+        phones: [
+          {
+            number: '099 864 238',
+          },
+        ],
+        hours: 'Lunes a viernes de 9 a 13',
+      },
+    ],
+    phones: [
+      {
+        number: '0800 1811',
+        note: 'para postularse',
+      },
+    ],
+    site: 'https://www.gub.uy/sistema-cuidados/tramites-y-servicios/servicios/centros-dia',
+    unknowns: [
+      'Lista de espera',
+      'Si hay transporte',
+      'Si reciben a personas con un diagnóstico de demencia o de otro trastorno mental: la página habla de límites físicos y mentales, sin nombrar diagnósticos',
+    ],
+    caveat: 'La página oficial no tiene fecha. Llamá antes de ir.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'Sistema de Cuidados, Centros de Día',
+        url: 'https://www.gub.uy/sistema-cuidados/tramites-y-servicios/servicios/centros-dia',
+      },
+    ],
+  },
+  {
+    slug: 'centros-diurnos-personas-mayores-montevideo',
+    name: 'Centros diurnos para personas mayores de la Intendencia de Montevideo',
+    kind: 'publico',
+    runBy: 'publico',
+    people: ['mayores'],
+    summary: 'Dos centros para mayores de 60 años que se arreglan solos y viven con soledad o en una situación difícil.',
+    about: [
+      'Uno está en Camino Carrasco y recibe a personas de Montevideo y la zona metropolitana.',
+      'El otro, La Estación, es para personas en situación de calle o de refugio, y también prioriza a quienes están solos y aislados.',
+    ],
+    offers: [
+      'Talleres, gimnasia y recreación',
+      'Orientación en servicios sociales',
+      'En La Estación: comidas, atención psicosocial y taller de estimulación cognitiva',
+    ],
+    access: [
+      'Tener más de 60 años y no necesitar ayuda para las actividades de todos los días.',
+      'Para Camino Carrasco, pedir una entrevista técnica en el lugar o por teléfono.',
+      'La Estación puede considerar a alguien menor de 60 con envejecimiento precoz.',
+    ],
+    places: [
+      {
+        name: 'Centro diurno Camino Carrasco',
+        address: 'Cno. Carrasco 4467',
+        city: 'Montevideo',
+        department: 'Montevideo',
+        phones: [
+          {
+            number: '2524 9190',
+          },
+          {
+            number: '1950',
+            note: 'internos 8607, 8610 y 8611',
+          },
+        ],
+        hours: 'Lunes, miércoles y viernes de 9 a 17',
+      },
+      {
+        name: 'La Estación',
+        address: 'Durazno 1142',
+        city: 'Montevideo',
+        department: 'Montevideo',
+        phones: [
+          {
+            number: '1950 9566',
+          },
+        ],
+        mail: 'andamiantes@gmail.com',
+        hours: 'Lunes a sábados de 9 a 17',
+        note: 'Prioriza a quienes viven en la calle o en refugios',
+      },
+    ],
+    phones: [
+      {
+        number: '1950',
+        note: 'Secretaría de las Personas Mayores, internos 8607, 8610 y 8611, lunes a viernes de 10 a 16',
+      },
+    ],
+    mail: 'personas.mayores@imm.gub.uy',
+    site: 'https://montevideo.gub.uy/area-tematica/inclusion-social/personas-mayores/centros-diurnos-para-personas-mayores',
+    unknowns: ['Precio: la página no lo menciona', 'Lista de espera'],
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'Intendencia de Montevideo, centros diurnos para personas mayores',
+        url: 'https://montevideo.gub.uy/area-tematica/inclusion-social/personas-mayores/centros-diurnos-para-personas-mayores',
+      },
+      {
+        name: 'Intendencia de Montevideo, Secretaría de las Personas Mayores',
+        url: 'https://montevideo.gub.uy/institucional/dependencias/secretaria-de-las-personas-mayores',
+      },
+    ],
+  },
+  {
+    slug: 'inmayores-personas-mayores-vulnerabilidad',
+    name: 'Inmayores: servicio para personas mayores en situación de vulnerabilidad',
+    kind: 'publico',
+    runBy: 'publico',
+    people: ['mayores'],
+    summary:
+      'Equipo del MIDES que orienta y acompaña a mayores de 65 años en abandono, aislamiento o riesgo social, en Montevideo y el área metropolitana.',
+    about: [
+      'Trabajan juntas las áreas social, psicológica, sanitaria y legal.',
+      'Es distinto del servicio de maltrato, que atiende en los internos 7551 y 7552.',
+    ],
+    offers: ['Orientación y seguimiento', 'Ayuda para llegar a servicios de salud y otros recursos'],
+    access: [
+      'Tener 65 años o más y vivir en Montevideo o el área metropolitana.',
+      'Puede avisar cualquiera que vea la situación, por teléfono, por mail o por el trámite en línea.',
+    ],
+    places: [
+      {
+        name: 'Instituto Nacional de las Personas Mayores',
+        address: 'Mercedes 1227 entre Yi y Cuareim',
+        city: 'Montevideo',
+        department: 'Montevideo',
+        hours: 'Lunes a viernes de 9 a 15',
+      },
+    ],
+    phones: [
+      {
+        number: '2400 0302',
+        note: 'internos 7530 y 7531',
+      },
+    ],
+    mail: 'accionesinmayores@mides.gub.uy',
+    site: 'https://guiaderecursos.mides.gub.uy/32136/servicio-de-consulta-e-intervencion-para-personas-mayores-en-situacion-de-vulnerabilidad',
+    hours: 'Lunes a viernes de 9 a 15',
+    unknowns: ['A quién llamar en el resto del país', 'Precio: la página no lo menciona'],
+    caveat: 'La dirección y el horario son de una página de 2020. El teléfono y el mail también están en la guía de recursos del MIDES.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'MIDES, servicios de atención de Inmayores (2020)',
+        url: 'https://www.gub.uy/ministerio-desarrollo-social/comunicacion/comunicados/servicios-atencion-del-instituto-nacional-personas-mayores',
+      },
+      {
+        name: 'Guía de recursos del MIDES, personas mayores en situación de vulnerabilidad',
+        url: 'https://guiaderecursos.mides.gub.uy/32136/servicio-de-consulta-e-intervencion-para-personas-mayores-en-situacion-de-vulnerabilidad',
+      },
+    ],
+  },
+  {
+    slug: 'uruguay-crece-contigo',
+    name: 'Uruguay Crece Contigo',
+    kind: 'publico',
+    runBy: 'publico',
+    people: ['familias'],
+    summary:
+      'Programa del MIDES que acompaña el embarazo y la primera infancia, con un asistente por WhatsApp a toda hora y acompañamiento en casa para algunas familias.',
+    about: [
+      'El asistente responde con materiales revisados por el programa, el MSP, UNICEF y la OPS.',
+      'Si una consulta muestra violencia, falta de comida o mucha angustia, la pasa a un equipo de personas del programa.',
+      'No reemplaza una consulta médica.',
+    ],
+    offers: [
+      'Respuestas sobre embarazo, alimentación, desarrollo, sueño, límites y derechos',
+      'Acompañamiento familiar en el embarazo y la primera infancia',
+      'Grupos para quienes crían, llamados En Ronda',
+      'Set de bienvenida que entregan los servicios de salud',
+    ],
+    access: [
+      'Mandar la palabra Crece por WhatsApp al 098 007 263.',
+      'Para el acompañamiento familiar hay un formulario de postulación en la página del programa.',
+    ],
+    places: [],
+    phones: [
+      {
+        number: '098 007 263',
+        note: 'WhatsApp, sólo mensajes, a toda hora',
+      },
+    ],
+    site: 'https://www.gub.uy/ministerio-desarrollo-social/ucc',
+    unknowns: ['Qué condiciones hay que cumplir para el acompañamiento familiar', 'Dónde y cuándo se hacen los grupos En Ronda'],
+    caveat: 'El asistente responde de forma automática. En una emergencia llamá al 911.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'MIDES, asistente virtual de crianza (2026)',
+        url: 'https://www.gub.uy/ministerio-desarrollo-social/comunicacion/noticias/presentamos-asistente-virtual-crianza-relanzamos-set-bienvenida',
+      },
+      {
+        name: 'MIDES, Uruguay Crece Contigo',
+        url: 'https://www.gub.uy/ministerio-desarrollo-social/ucc',
+      },
+      {
+        name: 'MIDES, cuidar a quienes cuidan (2026)',
+        url: 'https://www.gub.uy/ministerio-desarrollo-social/comunicacion/noticias/cuidar-infancias-es-cuidar-cuidan-uruguay-compartio-su-experiencia-encuentro',
+      },
+    ],
+  },
+  {
+    slug: 'policlinica-de-la-memoria-ffaa',
+    name: 'Policlínica de la memoria de Sanidad de las Fuerzas Armadas',
+    kind: 'publico',
+    runBy: 'publico',
+    people: ['mayores', 'familias'],
+    summary:
+      'Consulta por olvidos, ánimo o problemas familiares para mayores de 64 años que se atienden en Sanidad de las Fuerzas Armadas, y para quienes los cuidan.',
+    about: ['Si hace falta, estudian la memoria y orientan a la persona.'],
+    offers: ['Consulta por problemas de memoria', 'Orientación a familiares y cuidadores'],
+    access: [
+      'Ser usuario de Sanidad de las Fuerzas Armadas y tener más de 64 años. No hace falta pase, sólo anotarse.',
+      'Un familiar que cuida puede ir en su lugar: tiene que anotar al usuario y presentarse el día y la hora de la consulta.',
+    ],
+    places: [
+      {
+        address: 'Av. 8 de Octubre 3050',
+        city: 'Montevideo',
+        department: 'Montevideo',
+      },
+    ],
+    phones: [
+      {
+        number: '2480 4444',
+        note: 'para anotarse',
+      },
+      {
+        number: '2487 6666',
+        note: 'central',
+      },
+    ],
+    site: 'https://www.dnsffaa.gub.uy/policlinica-de-la-memoria',
+    unknowns: ['Días de consulta'],
+    caveat: 'La página no tiene fecha.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'Sanidad de las Fuerzas Armadas, Policlínica de la memoria',
+        url: 'https://www.dnsffaa.gub.uy/policlinica-de-la-memoria',
+      },
+    ],
+  },
 ];

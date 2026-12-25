@@ -228,7 +228,7 @@ export const INFORMACION: Service[] = [
     ],
     mail: 'denuncias@inddhh.gub.uy',
     site: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/',
-    hours: 'En persona, de 10 a 17.',
+    hours: 'En persona, de lunes a viernes de 10 a 16.',
     unknowns: ['Cuánto demora una denuncia'],
     checkedOn: '2026-12-24',
     sources: [
@@ -363,6 +363,79 @@ export const INFORMACION: Service[] = [
       {
         name: 'MSP: notificación de eventos adversos',
         url: 'https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/notificacion-eventos-adversos-medicamentos',
+      },
+    ],
+  },
+  {
+    slug: 'mec-educacion-inclusiva',
+    name: 'Programa Educación Inclusiva del MEC',
+    kind: 'informacion',
+    runBy: 'publico',
+    people: [],
+    summary: 'Recibe y sigue casos de estudiantes a los que se excluye o se les niegan apoyos por discapacidad u otros motivos.',
+    about: [
+      'Es del Ministerio de Educación y Cultura.',
+      'También asesora a instituciones y a cualquier persona sobre educación inclusiva.',
+    ],
+    offers: ['Orientación', 'Seguimiento de casos', 'Caja de herramientas sobre autismo'],
+    access: ['Escribir contando qué pasó, en qué centro y qué respuesta te dieron.'],
+    places: [
+      {
+        address: 'Magallanes 1328, planta baja',
+        city: 'Montevideo',
+        department: 'Montevideo',
+      },
+    ],
+    phones: [],
+    mail: 'educacion.inclusiva@mec.gub.uy',
+    site: 'https://www.gub.uy/ministerio-educacion-cultura/edinclusiva',
+    unknowns: [
+      'Teléfono directo: la lista del MEC sólo da los internos 02205 y 02206',
+      'Cuánto demora la respuesta',
+      'Si su página nombra las dificultades de aprendizaje o el TDAH: habla de discapacidad y otros motivos',
+    ],
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'MEC, Programa Educación Inclusiva',
+        url: 'https://www.gub.uy/ministerio-educacion-cultura/edinclusiva',
+      },
+      {
+        name: 'MEC, servicios de referencia en autismo (PDF, marzo de 2026)',
+        url: 'https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2026-03/Caja%203_Servicios%20de%20referencia.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'proedu',
+    name: 'ProEdu',
+    kind: 'informacion',
+    runBy: 'sociedad-civil',
+    people: ['familias'],
+    summary: 'Programa que asesora a familias que buscan una escuela o un liceo inclusivo y se encuentran con trabas.',
+    about: ['Defiende el derecho de las personas con discapacidad a estudiar sin discriminación.'],
+    offers: ['Asesoramiento a familias', 'Puente entre la familia y el centro educativo'],
+    access: ['Escribir por mail.'],
+    places: [],
+    phones: [],
+    mail: 'proedu@proeduinclusiva.org.uy',
+    site: 'https://proeduinclusiva.org.uy/',
+    unknowns: [
+      'Precio',
+      'Teléfono',
+      'Si orienta a familias de todo el país',
+      'Si toma casos de TDAH o dislexia sin certificado de discapacidad',
+    ],
+    caveat: 'Lo que hace con las familias lo dice la lista del MEC de marzo de 2026.',
+    checkedOn: '2026-12-24',
+    sources: [
+      {
+        name: 'ProEdu',
+        url: 'https://proeduinclusiva.org.uy/',
+      },
+      {
+        name: 'MEC, servicios de referencia en autismo (PDF, marzo de 2026)',
+        url: 'https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2026-03/Caja%203_Servicios%20de%20referencia.pdf',
       },
     ],
   },

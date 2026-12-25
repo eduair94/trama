@@ -8,9 +8,15 @@ const LAW_URL = 'https://www.impo.com.uy/bases/leyes/19529-2017';
 export const LAW: Source = { name: 'IMPO, Ley 19.529 de Salud Mental', url: LAW_URL };
 export const DECREE: Source = { name: 'IMPO, Decreto 226/018', url: 'https://www.impo.com.uy/bases/decretos/226-2018' };
 const COORDINATION: Source = { name: 'IMPO, Decreto 331/019', url: 'https://www.impo.com.uy/bases/decretos/331-2019' };
-const BUDGET: Source = { name: 'IMPO, Ley 20.446, artículo 381', url: 'https://www.impo.com.uy/bases/leyes/20446-2025/381' };
+/** The words each version had: the address without "originales" shows only the text in force. */
+const ORIGINAL: Source = {
+  name: 'Ley 19.529, artículo 38, texto original',
+  url: 'https://www.impo.com.uy/bases/leyes-originales/19529-2017/38',
+};
+const BUDGET: Source = { name: 'Ley 20.446, artículo 381', url: 'https://www.impo.com.uy/bases/leyes-originales/20446-2025/381' };
 /** The official site has one address per article. */
 const article = (number: number): Source => ({ name: `Ley 19.529, artículo ${number}`, url: `${LAW_URL}/${number}` });
+const decree = (number: number): Source => ({ name: `Decreto 226/018, artículo ${number}`, url: `${DECREE.url}/${number}` });
 
 /** What the law says, in the order a reader asks. How each thing is done is in `content/guide.ts`. */
 export const LAW_PARTS = {
@@ -26,13 +32,18 @@ export const LAW_PARTS = {
       {
         title: 'El tratamiento que menos te limite',
         detail:
-          'Entre las opciones indicadas para tu situación, corresponde la que menos restrinja tus derechos y libertades. También tenés derecho a que se cuiden tu intimidad y tu comunicación con otras personas.',
+          'Entre las opciones indicadas para tu situación, corresponde la que menos restrinja tus derechos y libertades. También tenés derecho a que se cuide tu intimidad.',
         source: article(6),
       },
       {
-        title: 'Que un diagnóstico no se use en tu contra',
+        title: 'Que no te discriminen por un diagnóstico',
+        detail: 'Nadie puede identificarte ni discriminarte por un diagnóstico, de ahora o de antes.',
+        source: article(6),
+      },
+      {
+        title: 'Con qué motivos no se puede diagnosticar',
         detail:
-          'Nadie puede diagnosticarte sólo por tu situación económica, tus ideas, tu religión, tu orientación sexual, tu identidad de género, un pedido de tu familia o de tu trabajo, o porque ya te trataste antes.',
+          'Ningún diagnóstico puede basarse sólo en tu situación económica, tus ideas, tu religión, tu orientación sexual, tu identidad de género, un pedido de tu familia o de tu trabajo, o en que ya te trataste antes.',
         source: article(4),
       },
       {
@@ -47,7 +58,7 @@ export const LAW_PARTS = {
     title: 'Cómo tiene que ser la atención',
     steps: [
       {
-        title: 'Cerca de donde vivís',
+        title: 'En la comunidad, de preferencia',
         detail: 'La atención se hace preferentemente en la comunidad, y pasa a servicios más complejos cuando hace falta.',
         source: article(17),
       },
@@ -86,6 +97,12 @@ export const LAW_PARTS = {
         source: article(24),
       },
       {
+        title: 'Contacto con tu gente',
+        detail:
+          'Durante la internación se promueve el contacto con familiares, allegados, el trabajo y el entorno. El equipo sólo puede negarlo por razones de tratamiento debidamente fundadas.',
+        source: article(24),
+      },
+      {
         title: 'Sin tope de días de cobertura',
         detail: 'Tu prestador no puede cortar la internación por haber llegado a un límite de días, a ninguna edad.',
         source: article(25),
@@ -99,13 +116,13 @@ export const LAW_PARTS = {
       {
         title: 'Cuándo puede ser involuntaria',
         detail:
-          'Sólo si hay riesgo inminente de vida para la persona o para otros, o si su capacidad de juicio está afectada y no internarla la empeoraría mucho o impediría un tratamiento que sólo se da internado.',
+          'Si la deciden los médicos, sólo cuando hay riesgo inminente de vida para la persona o para otros, o cuando su capacidad de juicio está afectada y no internarla la empeoraría mucho o impediría un tratamiento que sólo se da internado.',
         source: article(30),
       },
       {
         title: 'Quién firma una involuntaria',
         detail:
-          'El familiar más cercano, un allegado o el representante legal, y dos médicos sin vínculo con la persona, uno de ellos psiquiatra. Si no hay familia o se niega, alcanza con los dos médicos.',
+          'El familiar más cercano, un allegado o el representante legal, y dos médicos del servicio, uno de ellos psiquiatra, sin parentesco, amistad ni vínculo económico con la persona. Si no hay familia o se niega, alcanza con los dos médicos.',
         source: article(31),
       },
       {
@@ -113,6 +130,12 @@ export const LAW_PARTS = {
         detail:
           'En 24 horas el prestador tiene que avisar a un juez, a la Comisión Nacional de Contralor y a la Institución Nacional de Derechos Humanos. El juez puede pedir más información u otro peritaje.',
         source: article(32),
+      },
+      {
+        title: 'También la puede ordenar un juez',
+        detail:
+          'Necesita un informe médico que la justifique, y puede pedir información en cualquier momento para ver si sigue haciendo falta. Cuando la persona está para el alta, el prestador le avisa y el juez tiene hasta tres días hábiles para resolver.',
+        source: article(33),
       },
       {
         title: 'Si pasa de 45 días',
@@ -139,9 +162,8 @@ export const LAW_PARTS = {
       },
       {
         title: 'El límite para cerrar los que quedan es el año 2029',
-        detail:
-          'El texto original de 2017 decía 2025. La Ley de Presupuesto, promulgada el 16 de diciembre de 2025, lo llevó a 2029. El Poder Ejecutivo tiene que fijar el cronograma.',
-        source: BUDGET,
+        detail: 'El Poder Ejecutivo tiene que fijar el cronograma, y no puede pasar de ese año. La ley no dice día ni mes.',
+        source: article(38),
       },
     ],
   },
@@ -167,8 +189,14 @@ export const LAW_PARTS = {
       {
         title: 'Puede entrar sin avisar',
         detail:
-          'Puede recorrer cualquier establecimiento, pedir historias clínicas y hablar a solas con las personas internadas. Si encuentra una falta, la eleva al Ministerio, que es quien sanciona.',
-        source: DECREE,
+          'Puede recorrer cualquier establecimiento, pedir historias clínicas y hablar a solas con las personas internadas. Si alguien la necesita, puede haber un intérprete, un familiar u otra persona que ayude.',
+        source: decree(5),
+      },
+      {
+        title: 'Quién sanciona',
+        detail:
+          'Si la Comisión encuentra una falta, la eleva al Ministerio de Salud Pública, que aplica las sanciones de la norma sanitaria general.',
+        source: decree(6),
       },
       {
         title: 'La Institución Nacional de Derechos Humanos',
@@ -187,9 +215,21 @@ export const NOT_IN_LAW = [
   'Qué multa le toca a un prestador que no cumple. El decreto remite a la norma sanitaria general.',
 ];
 
-export const LAW_HISTORY: { day: string; text: string; source: Source }[] = [
-  { day: '2017-08-24', text: 'Se promulga la ley. Deroga la anterior, que era de 1936.', source: article(47) },
-  { day: '2018-07-16', text: 'Un decreto define qué es riesgo inminente de vida y cómo trabaja la Comisión.', source: DECREE },
-  { day: '2019-11-04', text: 'Otro decreto crea la comisión que coordina a los ministerios.', source: COORDINATION },
-  { day: '2025-12-16', text: 'La Ley de Presupuesto cambia el artículo 38: el límite pasa de 2025 a 2029.', source: BUDGET },
+export const LAW_HISTORY: { day: string; text: string; sources: Source[] }[] = [
+  {
+    day: '2017-08-24',
+    text: 'Se promulga la ley. Deroga la anterior, que era de 1936. Prohíbe internar en los asilos existentes y pone 2025 como límite para cerrarlos.',
+    sources: [article(47), ORIGINAL],
+  },
+  {
+    day: '2018-07-16',
+    text: 'Un decreto define qué es riesgo inminente de vida y cómo trabaja la Comisión Nacional de Contralor.',
+    sources: [DECREE],
+  },
+  { day: '2019-11-04', text: 'Otro decreto crea la comisión que coordina a los ministerios.', sources: [COORDINATION] },
+  {
+    day: '2025-12-16',
+    text: 'La Ley de Presupuesto cambia el artículo 38: el límite pasa a 2029 y desaparece la frase que prohibía internar en los asilos existentes.',
+    sources: [BUDGET, ORIGINAL],
+  },
 ];
