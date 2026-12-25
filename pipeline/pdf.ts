@@ -9,6 +9,27 @@ const PAGE_WITH_PICTURES = 0.2;
 const MAX_PICTURES = 12;
 const MAX_PICTURE_BYTES = 3_500_000;
 
+type Pdf = Awaited<ReturnType<typeof getDocumentProxy>>;
+
+/** Opens a PDF for `read`, with the numbers of the pages that count, and closes it. */
+async function withPdf<T>(bytes: ArrayBuffer, read: (pdf: Pdf, pages: number[]) => Promise<T>) {
+  // Verbosity 0: errors only. Worn fonts fill the log of the job with warnings.
+  const pdf = await getDocumentProxy(new Uint8Array(bytes), { verbosity: 0 });
+  try {
+    return await read(
+      pdf,
+      Array.from({ length: Math.min(pdf.numPages, MAX_PAGES) }, (_, index) => index + 1),
+    );
+  } finally {
+    await pdf.loadingTask.destroy();
+  }
+}
+
+const textOf = async (pdf: Pdf, pages: number[]) => (await extractText(pdf, { pages, mergePages: true })).text.trim();
+
+/** Only the text, for who does not need to know what is in pictures. */
+export const pdfText = (bytes: ArrayBuffer) => withPdf(bytes, textOf);
+
 export interface PdfContent {
   text: string;
   /** Tables and scanned text, as PNG, from the first page to the last and from top to bottom. */
@@ -19,12 +40,9 @@ export interface PdfContent {
   cut: string;
 }
 
-export async function readPdf(bytes: ArrayBuffer): Promise<PdfContent> {
-  // Verbosity 0: errors only. Worn fonts fill the log of the job with warnings.
-  const pdf = await getDocumentProxy(new Uint8Array(bytes), { verbosity: 0 });
-  try {
-    const pages = Array.from({ length: Math.min(pdf.numPages, MAX_PAGES) }, (_, index) => index + 1);
-    const { text } = await extractText(pdf, { pages, mergePages: true });
+export const readPdf = (bytes: ArrayBuffer) =>
+  withPdf(bytes, async (pdf, pages): Promise<PdfContent> => {
+    const text = await textOf(pdf, pages);
     const { pages: seen } = await inspectPages(pdf, { pages });
     const pictures: Uint8Array[] = [];
     let lost = 0;
@@ -42,8 +60,5 @@ export async function readPdf(bytes: ArrayBuffer): Promise<PdfContent> {
       }
     }
     const cut = pdf.numPages > MAX_PAGES ? `[Documento largo: se leyeron ${MAX_PAGES} de ${pdf.numPages} páginas.]` : '';
-    return { text: text.trim(), pictures, lost, cut };
-  } finally {
-    await pdf.loadingTask.destroy();
-  }
-}
+    return { text, pictures, lost, cut };
+  });
