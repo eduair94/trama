@@ -71,7 +71,7 @@ test('the cards ask for nobody until one is opened: it held up the filters', asy
 const topOf = (page: Page) => page.locator('#lista').evaluate((node) => Math.round(node.getBoundingClientRect().top));
 
 test('a search from far down the list goes up to its answer', async ({ page }) => {
-  await page.goto('/psiquiatras');
+  await visit(page, '/psiquiatras');
   await page.getByRole('link', { name: /^Mostrar 24 más/ }).click();
   await expect(cards(page)).toHaveCount(48);
   await cards(page).nth(40).scrollIntoViewIfNeeded();
@@ -88,7 +88,7 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
 
   test('the box stays in sight while the reader types, and to send it shows the answer', async ({ page }) => {
-    await page.goto('/psiquiatras');
+    await visit(page, '/psiquiatras');
     const box = page.getByLabel('Nombre o apellido');
     await box.tap();
     const before = await page.evaluate(() => window.scrollY);
