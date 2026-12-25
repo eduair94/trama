@@ -6,6 +6,8 @@ import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
 import { textFor } from '@/lib/requests';
 import { isReviewer, reviewOpen } from '@/lib/session';
+import { mailReady } from '@/lib/settings';
+import { SITE } from '@/lib/site';
 import { sourceName } from '@/lib/sources';
 import { storiesToReview, storyClaims, storySources, type Story } from '@/lib/stories';
 import { subscriberCounts } from '@/lib/subscribers';
@@ -16,12 +18,20 @@ const STATES: Record<string, string> = {
   aprobada: 'La nota quedó publicada y marcada como revisada.',
   oculta: 'La nota ya no se ve en el sitio.',
   listo: 'Mensaje marcado como atendido.',
+  respondido: 'La respuesta salió y el mensaje quedó como atendido.',
 };
 const ERRORS: Record<string, string> = {
   clave: 'esa clave no es correcta.',
   limite: 'hubo demasiados intentos. Probá en diez minutos.',
+  sesion: 'la sesión venció y tu respuesta no se guardó. Entrá de nuevo y volvé a escribirla.',
   incompleta: 'la nota necesita título, resumen y texto.',
   'no-esta': 'esa nota ya no existe.',
+  'ya-atendido': 'ese mensaje ya estaba atendido, o no dejó un correo.',
+  'sin-respuesta': 'la respuesta estaba vacía.',
+  enviandose:
+    'ya hay una respuesta en camino para ese mensaje. Lo que escribiste recién no se guardó: en quince minutos podés mandar otra.',
+  'no-salio': 'la respuesta no salió. Quedó guardada en el mensaje: probá de nuevo.',
+  dudosa: 'no sabemos si la respuesta salió. Quedó guardada en el mensaje; en quince minutos se puede mandar otra vez.',
 };
 
 const Login = ({ error }: { error?: string }) => (
@@ -96,6 +106,8 @@ interface Message {
   body: string;
   reply_to: string;
   created_at: string;
+  answer: string;
+  sending_at: string | null;
 }
 
 function Panel() {
@@ -125,6 +137,33 @@ function Panel() {
                 {message.reply_to && `, responder a ${message.reply_to}`}
               </Small>
               <p className="whitespace-pre-wrap">{message.body}</p>
+              {message.reply_to && mailReady() && (
+                <form action="/api/revision" method="post" className="space-y-3">
+                  <input type="hidden" name="id" value={message.id} />
+                  {message.sending_at && (
+                    <Small>
+                      Esta respuesta empezó a enviarse y no sabemos si salió. Fijate en Resend antes de mandarla otra vez, quince minutos
+                      después.
+                    </Small>
+                  )}
+                  <Field label={`Respuesta al mensaje ${message.id}`} hint={`Sale de ${SITE.mail}. Si te contestan, llega a esa casilla.`}>
+                    {(ids) => (
+                      <textarea
+                        {...ids}
+                        name="respuesta"
+                        defaultValue={message.answer}
+                        required
+                        maxLength={8000}
+                        rows={6}
+                        className={input}
+                      />
+                    )}
+                  </Field>
+                  <Button strong name="accion" value="responder">
+                    Enviar respuesta
+                  </Button>
+                </form>
+              )}
               <form action="/api/revision" method="post">
                 <input type="hidden" name="id" value={message.id} />
                 <Button name="accion" value="mensaje-listo" aria-label={`Marcar como atendido el mensaje ${message.id}`}>

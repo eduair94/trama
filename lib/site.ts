@@ -3,6 +3,8 @@ export const SITE = {
   url: (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
   description: 'Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.',
   responsible: 'Eduardo Airaudo',
+  /** Read by a person. Where it arrives is in deploy/box13/README.md, "Mail". */
+  mail: 'contacto@tramasalud.uy',
   repo: 'https://github.com/eduair94/trama',
   license: 'https://creativecommons.org/licenses/by/4.0/deed.es',
 } as const;

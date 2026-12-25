@@ -14,8 +14,7 @@ const SANS = "font-family:Rambla,'Trebuchet MS',sans-serif";
 const DISCLAIMER =
   'Escrito con IA a partir de fuentes enlazadas, con controles automáticos. Todavía no lo revisa un profesional de la salud.';
 
-/** Nothing arrives at the sender's address: whoever answers has to know it before writing. */
-const NO_REPLY = `Nadie lee las respuestas a este correo. Para escribirnos: ${absolute('/contacto')}`;
+const ANSWER = 'Para escribirnos o avisar un error, respondé a este correo.';
 
 /** Who writes, and where they receive paper mail. */
 const signature = () => [`Responsable: ${SITE.responsible}`, postalAddress()].filter(Boolean).join('. ') + '.';
@@ -67,11 +66,11 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
     `Si necesitás hablar: ${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}`,
     '',
     DISCLAIMER,
-    NO_REPLY,
+    ANSWER,
     signature(),
     `Darme de baja: ${unsubscribePage(token)}`,
   ].join('\n');
-  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} Nadie lee las respuestas a este correo: <a href="${absolute('/contacto')}" style="color:#1443ad">escribinos o avisá un error acá</a>.</p><p style="margin:0">${escape(signature())} Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#1443ad">Darme de baja</a>.</p>`;
+  const foot = `<p style="margin:0 0 8px">${DISCLAIMER} ${ANSWER}</p><p style="margin:0">${escape(signature())} Recibís esto porque confirmaste tu suscripción. <a href="${unsubscribePage(token)}" style="color:#1443ad">Darme de baja</a>.</p>`;
   return {
     subject: issue.subject,
     html: frame(issue.subject, sections[0]?.stories[0]?.summary ?? '', html, foot),
@@ -85,8 +84,28 @@ export function renderConfirmation(token: string): Omit<Mail, 'to'> {
   const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">Confirmá tu suscripción</h1><p>Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">Confirmar suscripción</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
   return {
     subject: 'Confirmá tu suscripción a Trama',
-    html: frame('Confirmá tu suscripción', 'Un paso y listo.', body, `Nadie lee las respuestas a este correo. ${escape(signature())}`),
-    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${NO_REPLY}\n${signature()}`,
+    html: frame('Confirmá tu suscripción', 'Un paso y listo.', body, `${ANSWER} ${escape(signature())}`),
+    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${ANSWER}\n${signature()}`,
+  };
+}
+
+/** What a person answers from the review panel to a message of the contact form. */
+export function renderReply(body: string): Omit<Mail, 'to'> {
+  const title = 'Respuesta a tu mensaje a Trama';
+  const paragraphs = escape(body)
+    .split(/\n\s*\n/)
+    .map((part) => `<p>${part.replace(/\n/g, '<br>')}</p>`)
+    .join('');
+  return {
+    from: `${SITE.name} <${SITE.mail}>`,
+    subject: title,
+    html: frame(
+      title,
+      '',
+      `<div style="padding:8px 24px">${paragraphs}</div>`,
+      `Si querés seguir la conversación, respondé a este correo. ${SITE.url}`,
+    ),
+    text: `${body}\n\n${SITE.name}, ${SITE.url}\n\nSi necesitás hablar: ${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}`,
   };
 }
 

@@ -3,6 +3,8 @@ import { field, formOf, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/reque
 import { closedCookie, isReviewer, sessionCookie } from '@/lib/session';
 import { notePublished } from '@/lib/stories';
 import { list } from '@/lib/text';
+import { reasonOf, sendMail, wasRefused } from '@/pipeline/mail';
+import { renderReply } from '@/pipeline/newsletter';
 import { index } from '@/pipeline/write';
 
 const paragraphs = (text: string) =>
@@ -10,6 +12,34 @@ const paragraphs = (text: string) =>
     .split(/\n\s*\n/)
     .map((part) => part.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
+
+/** nodemailer gives a silent server up to ten minutes: after these, an answer on its way can be sent again. */
+const SENDING_MINUTES = 15;
+
+/** Sends the answer to a message of the contact form. It is kept first, and the message closes only once the mail went out. */
+async function answer(id: number, text: string) {
+  const message = get<{ reply_to: string }>("SELECT reply_to FROM messages WHERE id = ? AND done_at IS NULL AND reply_to <> ''", id);
+  if (!message) return 'ya-atendido';
+  if (!text) return 'sin-respuesta';
+  const taken = run(
+    'UPDATE messages SET answer = ?, sending_at = ? WHERE id = ? AND done_at IS NULL AND (sending_at IS NULL OR sending_at < ?)',
+    text,
+    now(),
+    id,
+    new Date(Date.now() - SENDING_MINUTES * 60_000).toISOString(),
+  );
+  if (!taken.changes) return 'enviandose';
+  try {
+    await sendMail({ to: message.reply_to, ...renderReply(text.replace(/\r\n/g, '\n')) });
+  } catch (error) {
+    console.error('respuesta:', reasonOf(error));
+    if (!wasRefused(error)) return 'dudosa';
+    run('UPDATE messages SET sending_at = NULL WHERE id = ?', id);
+    return 'no-salio';
+  }
+  run('UPDATE messages SET done_at = ?, sending_at = NULL WHERE id = ?', now(), id);
+  return 'respondido';
+}
 
 /** Everything the review panel can do. One address, because every action needs the same two checks. */
 export async function POST(request: Request) {
@@ -22,7 +52,7 @@ export async function POST(request: Request) {
       ? goTo('/revision', { 'Set-Cookie': sessionCookie() })
       : goTo('/revision?estado=clave');
   }
-  if (!(await isReviewer())) return goTo('/revision');
+  if (!(await isReviewer())) return goTo(action === 'responder' ? '/revision?estado=sesion' : '/revision');
   if (action === 'salir') return goTo('/revision', { 'Set-Cookie': closedCookie });
 
   const id = Number(field(form, 'id', 12));
@@ -30,6 +60,7 @@ export async function POST(request: Request) {
     run('UPDATE messages SET done_at = ? WHERE id = ?', now(), id);
     return goTo('/revision?estado=listo');
   }
+  if (action === 'responder') return goTo(`/revision?estado=${await answer(id, field(form, 'respuesta', 16_000))}`);
   const story = get<{ pro: string }>("SELECT pro FROM stories WHERE id = ? AND status <> 'draft'", id);
   if (!story) return goTo('/revision?estado=no-esta');
   if (action === 'ocultar') {

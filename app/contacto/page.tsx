@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Field, input, Radios, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
-import { Box, Button, Columns, Heading, Notice, Outside } from '@/components/ui';
+import { Box, Button, Columns, Heading, Mail, Notice, Outside } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { pageMetadata } from '@/lib/metadata';
 import { one, textFor, type Search } from '@/lib/requests';
@@ -38,16 +38,17 @@ export default async function Contact({ searchParams }: { searchParams: Search }
       <Columns
         aside={
           <>
-            <Box tone="yellow" title="Este formulario no es para pedir ayuda">
+            <Box tone="yellow" title="Esto no es para pedir ayuda">
               <p>
                 Puede pasar un día hasta que alguien lo lea. Si necesitás hablar ahora, llamá al {NATIONAL_LINE.number}, o al{' '}
                 {NATIONAL_LINE.mobile} desde el celular.
               </p>
             </Box>
             <p>
-              No mandes datos de salud tuyos ni de otra persona. También podés abrir un{' '}
+              Si preferís el correo, escribí a <Mail address={SITE.mail} />. También podés abrir un{' '}
               <Outside href={`${SITE.repo}/issues`}>aviso público en GitHub</Outside>.
             </p>
+            <p>No mandes datos de salud tuyos ni de otra persona.</p>
             <p>Responsable del sitio: {SITE.responsible}.</p>
           </>
         }

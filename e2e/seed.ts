@@ -66,3 +66,12 @@ TITLES.concat(
   if (index === 1) run('UPDATE stories SET reviewed_at = ? WHERE id = ?', now(), id);
 });
 console.log(closeIssues(today()).join('\n'));
+
+// Two messages that wait for an answer (e2e/review.spec.ts): the panel must not mix them up.
+for (const name of ['ana', 'beto'])
+  run(
+    "INSERT INTO messages (kind, about, body, reply_to, created_at) VALUES ('otro', '', ?, ?, ?)",
+    `Hola, soy ${name} y tengo una duda.`,
+    `${name}@example.org`,
+    now(),
+  );

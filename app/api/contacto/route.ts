@@ -31,14 +31,14 @@ export async function POST(request: Request) {
     replyTo,
     now(),
   );
-  // The message is already kept; the mail only tells that there is one, without its text.
+  // The message is already kept; the mail only tells that there is one, without anything the person wrote.
   if (mailReady() && process.env.ALERT_MAIL_TO && takeTurn('aviso-contacto', NOTICES_PER_DAY)) {
-    const text = `Llegó un mensaje (${kind}) a Trama${about ? ` sobre ${about}` : ''}. Está en el panel de revisión.`;
+    const text = `Llegó un mensaje a Trama. Está en el panel de revisión.`;
     await sendMail({
       to: process.env.ALERT_MAIL_TO,
       subject: 'Trama: llegó un mensaje',
       text,
-      html: `<p>${text.replace(/</g, '&lt;')}</p>`,
+      html: `<p>${text}</p>`,
     }).catch(() => undefined);
   }
   return back('enviado');

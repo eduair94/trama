@@ -31,9 +31,10 @@ The newsletter goes out through Resend over SMTP: secret `SMTP_URL` = `smtps://r
 The secret ends in `?postal=<address, percent-encoded>`: the postal address every mail shows, which Resend asks of whoever writes to a list. It is there because this repository is public and the address is a person's.
 
 - Open and click tracking stay off for the domain: /privacidad says nobody is measured. That is why it is not Brevo, which rewrites every link, nor Cloudflare Email Sending, whose terms allow transactional mail only.
-- DNS, in Cloudflare: Resend's DKIM (`resend._domainkey`) and its two return addresses (`send` and `rsend`, CNAME without proxy, where Resend keeps their MX and SPF). The bare domain keeps `v=spf1 -all` and DMARC `p=reject`: no other server can send as Trama.
+- DNS, in Cloudflare: Resend's DKIM (`resend._domainkey`) and its two return addresses (`send` and `rsend`, CNAME without proxy, where Resend keeps their MX and SPF). The bare domain has `v=spf1 include:_spf.mx.cloudflare.net -all`, for what Cloudflare forwards, and DMARC `p=reject`: no other server can send as Trama.
 - The free plan sends 100 mails a day. What is left on Friday goes out with the daily job, and `/api/health` counts who still waits (`waiting.unsent`).
-- Nobody receives mail at the domain; every message says so and links to /contacto.
+- What arrives: Cloudflare Email Routing (the zone's three MX) forwards `contacto@` and `boletin@` to the owner's support inbox; there is no catch-all, so any other address goes nowhere. Every mail of the site carries `Reply-To: contacto@tramasalud.uy`.
+- What a person answers: to a message of the form, from /revision, which sends it as `contacto@`. To a mail, from the support inbox.
 
 ## First setup
 
