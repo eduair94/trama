@@ -568,6 +568,16 @@ export function inRegister(name: string, register: Registered[]) {
   });
   return alike.length === 1 ? alike[0] : undefined;
 }
+/** How the register writes today each name we already list. A name that has its own entry is never the new name of another. */
+export function tracer(listed: { register: string }[], register: Registered[]) {
+  const named = new Set(listed.map((earlier) => earlier.register));
+  const official = new Set(register.map((person) => person.name));
+  return (name: string) => {
+    if (official.has(name)) return name;
+    const today = inRegister(name, register)?.name;
+    return today && !named.has(today) ? today : undefined;
+  };
+}
 export function matchName(name: Name, register: Registered[]): Match {
   const known = reviewed(name);
   const same = register.filter((person) => person.name === known);
@@ -654,14 +664,15 @@ export function assemble(
   { kept = [], doubtful = [], others = [] }: { kept?: InstitutionKey[]; doubtful?: string[]; others?: OnlyRegistered[] } = {},
 ) {
   const accents = accentsFrom(findings.map(({ row }) => row));
-  const named = new Set(before.map((earlier) => earlier.register));
+  const named = new Set([...before, ...others].map((earlier) => earlier.register));
   const earlierOnes = before.map((earlier) => {
     const person = inRegister(earlier.register, register);
     const isTaken = person && person.name !== earlier.register && named.has(person.name);
     return { earlier, person: isTaken ? undefined : person };
   });
   // Whoever was only in the register keeps that address once an institution names them.
-  const waiting = new Map(others.map((other) => [other.register, other.slug]));
+  const nameNow = tracer([...before, ...others], register);
+  const waiting = new Map(others.map((other) => [nameNow(other.register), other.slug]));
   const slugs = new Map([
     ...register.flatMap(({ id, name }) => (waiting.has(name) ? [[id, waiting.get(name)!] as const] : [])),
     ...earlierOnes.flatMap(({ earlier, person }) => (person ? [[person.id, earlier.slug] as const] : [])),
@@ -767,8 +778,9 @@ const safeAccents = (names: Name[]) => {
 /** Everybody else in the register: they keep their address, also when they stop being in an institution. */
 export function restOf(register: Registered[], people: Listed[], before: { people: Listed[]; others: OnlyRegistered[] }) {
   const known = [...before.people, ...before.others];
-  const slugs = new Map(known.map((person) => [person.register, person.slug]));
-  const taken = new Set([...slugs.values(), ...people.map((person) => person.slug)]);
+  const nameNow = tracer(known, register);
+  const slugs = new Map(known.map((person) => [nameNow(person.register), person.slug]));
+  const taken = new Set([...known.map((person) => person.slug), ...people.map((person) => person.slug)]);
   const listed = new Set(people.map((person) => person.register));
   const accents = safeAccents([...people, ...known].map(({ name }) => ({ given: name, family: '' })));
   // Two people with exactly the same name cannot be told apart, so they are one entry.
@@ -1030,6 +1042,9 @@ export async function psychiatrists() {
     keys.map((key) => [key, failed.has(key) ? before.readOn[key] : key === 'mp' ? savedOn() : (entryOf(key).readOn ?? today())]),
   );
   const others = restOf(register, people, before);
+  const nameNow = tracer([...before.people, ...before.others], register);
+  const namesNow = before.others.map((other) => [other.register, nameNow(other.register)]);
+  const corrected = renamed + namesNow.filter(([then, now]) => now && now !== then).length;
   writeFileSync(FILE, `${JSON.stringify({ registerOn: on, registered: register.length, readOn, doubtful, people, others }, null, 2)}\n`);
   const slugs = (list: Listed[]) => new Set(list.map((person) => person.slug));
   const [then, now] = [slugs(before.people), slugs(people)];
@@ -1048,7 +1063,8 @@ export async function psychiatrists() {
     ...(unexplained
       ? [`REVISAR salidas: ${unexplained} personas ya no figuran y no porque su institución las haya sacado; corré la tarea a mano`]
       : []),
-    ...(renamed ? [`REVISAR registro: ${renamed} personas cambiaron de nombre; mirá el cambio en psychiatrists.json`] : []),
+    `Salieron del registro: ${namesNow.filter(([, now]) => !now).length}`,
+    ...(corrected ? [`REVISAR registro: ${corrected} personas cambiaron de nombre; mirá el cambio en psychiatrists.json`] : []),
     ...(cleared
       ? [`REVISAR nombres: ${cleared} filas que podían ser de dos personas ahora coinciden con una sola; corré la tarea a mano`]
       : []),

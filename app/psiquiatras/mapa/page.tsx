@@ -7,16 +7,19 @@ import { ABROAD, CHECKED_ON, COUNTED, SURVEY } from '@/content/coverage';
 import { CENSUS } from '@/content/departments';
 import { BY_DEPARTMENT, BY_REGION, COUNTRY_RATE } from '@/lib/coverage';
 import { staticMetadata } from '@/lib/metadata';
-import { addressOf, DIRECTORY, hasWork, onlyTeaches, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import { addressOf, departmentsOf, DIRECTORY, hasWork, onlyTeaches, PSYCHIATRISTS } from '@/lib/psychiatrists';
 import { decimal, thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/psiquiatras/mapa');
 
+const NO_DATA = { show: 'Sin datos', value: null };
 const one = (value: number) => decimal(value, 1);
 const rates = BY_REGION.map((region) => region.rate).sort((a, b) => b - a);
 const [capital, lowest] = [rates[0]!, rates.at(-1)!];
 const SILENT = BY_DEPARTMENT.filter((department) => !department.people);
-const FOUND = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeaches(person)).length;
+const ATTENDING = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeaches(person));
+/** Their institution does not say in which department they attend. */
+const NOWHERE = ATTENDING.filter((person) => !departmentsOf(person).length).length;
 const READ_ON = Object.values(DIRECTORY.readOn).reduce((last, day) => (day > last ? day : last));
 
 export default function PsychiatristsMap() {
@@ -24,9 +27,10 @@ export default function PsychiatristsMap() {
     <>
       <Heading title="¿Alcanzan los psiquiatras en Uruguay?" tone="black">
         <p>
-          Para todo el país, el número no es bajo comparado con otros. Lo muy desigual es el reparto: en Montevideo trabajan{' '}
-          {Math.round(capital)} cada 100.000 habitantes y en la región con menos, {Math.round(lowest)}. Si eso alcanza para atender a tiempo
-          no se puede saber: no encontramos publicado cuántas horas atienden ni cuánto se espera.
+          En {SURVEY.year} trabajaban en Uruguay {Math.round(COUNTRY_RATE)} psiquiatras cada 100.000 habitantes: más que el promedio de las
+          Américas y la mitad que en la mayoría de los países que releva la oficina europea de estadística. Lo muy desigual es el reparto:{' '}
+          {Math.round(capital)} en Montevideo y {Math.round(lowest)} en la región con menos. Si eso alcanza para atender a tiempo no se
+          puede saber: no encontramos publicado cuántas horas atienden en total ni cuánto se espera.
         </p>
       </Heading>
       <Columns
@@ -61,8 +65,8 @@ export default function PsychiatristsMap() {
         <Section id="mapa" title="Dónde encontramos quién atiende">
           <p className="mb-5 max-w-text">
             Este mapa muestra lo que se publica, no todo lo que hay. Sale de las páginas de {Object.keys(DIRECTORY.readOn).length}{' '}
-            instituciones y de consultorios particulares, donde encontramos a {FOUND} psiquiatras que atienden. ASSE no publica los suyos, y
-            varias mutualistas del interior tampoco.
+            instituciones y de consultorios particulares, donde encontramos a {ATTENDING.length} psiquiatras que atienden. ASSE no publica
+            los suyos, y varias mutualistas del interior tampoco.
           </p>
           <DepartmentMap departments={BY_DEPARTMENT} />
           {SILENT.length > 0 && (
@@ -74,20 +78,24 @@ export default function PsychiatristsMap() {
           )}
           <Details className="mt-5" summary="Ver la tabla por departamento">
             <Table
-              named
               caption="Psiquiatras que encontramos atendiendo"
-              head={['Lugar', 'Personas', 'Cada 100.000', 'Páginas']}
+              columns={[{ label: 'Lugar', text: true }, { label: 'Personas' }, { label: 'Cada 100.000' }, { label: 'Páginas' }]}
               rows={BY_DEPARTMENT.map(({ name, people, rate, publishers }) =>
                 people
                   ? [
-                      <Inside key={name} href={addressOf({ depto: name })}>
-                        {name}
-                      </Inside>,
+                      {
+                        show: (
+                          <Inside href={addressOf({ depto: name })} alone>
+                            {name}
+                          </Inside>
+                        ),
+                        value: name,
+                      },
                       people,
-                      one(rate),
+                      { show: one(rate), value: rate },
                       publishers,
                     ]
-                  : [name, 'Sin datos', '', ''],
+                  : [name, NO_DATA, NO_DATA, NO_DATA],
               )}
             />
           </Details>
@@ -110,16 +118,20 @@ export default function PsychiatristsMap() {
           />
           <Details className="mt-5" summary="Ver personas y departamentos de cada región">
             <Table
-              named
               caption={`Psiquiatras que trabajan en cada región, ${SURVEY.year}`}
-              head={['Región', 'Personas', 'Cada 100.000']}
+              columns={[{ label: 'Región', text: true }, { label: 'Personas' }, { label: 'Cada 100.000' }]}
               rows={BY_REGION.map((region) => [
-                <>
-                  {region.name}
-                  {region.departments.length > 1 && <span className="block font-normal">{region.departments.join(', ')}</span>}
-                </>,
+                {
+                  show: (
+                    <>
+                      {region.name}
+                      {region.departments.length > 1 && <span className="block font-normal">{region.departments.join(', ')}</span>}
+                    </>
+                  ),
+                  value: region.name,
+                },
                 region.working,
-                one(region.rate),
+                { show: one(region.rate), value: region.rate },
               ])}
             />
           </Details>
@@ -150,7 +162,7 @@ export default function PsychiatristsMap() {
         <Section id="falta" title="Lo que falta para saber si alcanza">
           <Bullets
             items={[
-              'Cuántas horas por semana atiende cada psiquiatra, y en qué servicio. Dos personas con pocas horas no son lo mismo que dos con jornada completa.',
+              'Cuántas horas por semana atiende cada psiquiatra sumando todos sus trabajos: algunas instituciones publican horarios y otras no. Dos personas con pocas horas no son lo mismo que dos con jornada completa.',
               'Cuánto se espera para una consulta de psiquiatría en cada prestador y en cada departamento. El plazo es obligatorio; no encontramos publicado si se cumple.',
               'Cuántos psiquiatras tiene ASSE en cada departamento.',
               'Cuántas personas necesitan atención y no la consiguen.',
@@ -166,7 +178,7 @@ export default function PsychiatristsMap() {
                 Psiquiatría publica otras, calculadas sobre las personas de 15 años o más que viven en cada región; usamos sus cantidades de
                 personas y no sus tasas.
               </>,
-              'En el mapa contamos a quien figura atendiendo. Quien sólo da clase en la universidad no cuenta.',
+              `En el mapa contamos a quien figura atendiendo. Quien sólo da clase en la universidad no cuenta, y tampoco ${NOWHERE} personas de instituciones que no dicen en qué departamento atienden.`,
               <>
                 Leímos las fuentes el <Day day={CHECKED_ON} long />. <Report about="/psiquiatras/mapa">Avisar un error</Report>
               </>,

@@ -12,7 +12,8 @@ export interface FormAnswer {
 
 /**
  * A form that is sent without loading the site again. Without JavaScript it is a plain POST with its redirect, and with
- * it the page it leads to is the same one. When something is wrong, what the reader wrote stays there.
+ * it the page it leads to is the same one. What the reader wrote stays there when it could not be sent, and when what is
+ * wrong is told on the same page.
  */
 export function PostForm({ action, children, ...rest }: Omit<ComponentProps<'form'>, 'action'> & { action: string }) {
   const router = useRouter();

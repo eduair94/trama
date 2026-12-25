@@ -70,7 +70,7 @@ export const DepartmentMap = ({ departments }: { departments: Coverage[] }) => (
           </Link>
         ) : (
           <g key={department.name}>
-            <title>{`${department.name}: nadie publica quién atiende`}</title>
+            <title>{`${department.name}: no encontramos quién atiende`}</title>
             <Shape department={department} />
           </g>
         ),

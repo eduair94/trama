@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { HelpBox, Report } from '@/components/blocks';
 import { Directory } from '@/components/directory';
+import { Table } from '@/components/table';
 import { Body, Box, Day, Heading, Inside, Outside, Small } from '@/components/ui';
 import { CEILINGS, institution, INSTITUTIONS, PRICES_CHECKED_ON, type InstitutionKey } from '@/content/institutions';
 import { pageMetadata } from '@/lib/metadata';
@@ -66,15 +67,11 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
           <div id="costos" className="scroll-mt-4">
             <Box title="Cuánto cuesta">
               <h3 className="font-sans font-bold">Mutualistas</h3>
-              <p>Lo máximo que pueden cobrar por una consulta con especialista en el consultorio, sin IVA ni timbres:</p>
-              <dl className="font-sans text-small">
-                {PRICED.map((place) => (
-                  <div key={place.name} className="flex justify-between gap-4 border-t border-hair py-2">
-                    <dt>{place.name}</dt>
-                    <dd className="font-bold whitespace-nowrap">$ {decimal(place.ceiling!)}</dd>
-                  </div>
-                ))}
-              </dl>
+              <Table
+                caption="Lo máximo que pueden cobrar por una consulta con especialista en el consultorio, sin IVA ni timbres"
+                columns={[{ label: 'Institución', text: true }, { label: 'Tope' }]}
+                rows={PRICED.map((place) => [place.name, { show: `$ ${decimal(place.ceiling!)}`, value: place.ceiling! }])}
+              />
               <Small>
                 <Outside href={CEILINGS.url}>{CEILINGS.name}</Outside>, leído el <Day day={PRICES_CHECKED_ON} long />. La planilla no nombra
                 a la psiquiatría: usamos «otras especialidades». También tiene filas de «consulta salud mental», de hasta unos $ 532, que

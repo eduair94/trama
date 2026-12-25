@@ -317,6 +317,17 @@ describe('the list', () => {
     const now = assemble([found('mp', 'Dr. Dardo Tipo')], REGISTERED, people, { others }).people;
     expect(slugOf(now, 'DARDO TIPO MUESTRA')).toBe(waiting);
     expect(slugOf(restOf(REGISTERED, [], { people: now, others: [] }), 'DARDO TIPO MUESTRA')).toBe(waiting);
+    // The Ministry adds a surname to somebody nobody names, and the same week an institution begins to.
+    const renamed = REGISTERED.map((one) => (one.id === '5' ? person('5', 'DARDO TIPO MUESTRA NUEVO') : one));
+    expect(slugOf(restOf(renamed, people, { people, others }), 'DARDO TIPO MUESTRA NUEVO')).toBe(waiting);
+    const both5 = assemble([found('mp', 'Dr. Dardo Tipo')], renamed, people, { others }).people;
+    expect(slugOf(both5, 'DARDO TIPO MUESTRA NUEVO')).toBe(waiting);
+    // And to somebody whose institution stops naming them.
+    expect(slugOf(restOf(renamed, [], { people: now, others: [] }), 'DARDO TIPO MUESTRA NUEVO')).toBe(waiting);
+    // A new person with one name more than somebody still there is another person.
+    const newcomer = [...REGISTERED, person('9', 'DARDO TIPO MUESTRA NUEVO')];
+    expect(slugOf(restOf(newcomer, people, { people, others }), 'DARDO TIPO MUESTRA')).toBe(waiting);
+    expect(slugOf(restOf(newcomer, people, { people, others }), 'DARDO TIPO MUESTRA NUEVO')).not.toBe(waiting);
     // Two different people never share an address.
     const both = restOf([...REGISTERED, person('9', 'DARDO TIPO MUESTRA OTRO')], [], { people: [], others }).map((one) => one.slug);
     expect(new Set(both).size).toBe(both.length);

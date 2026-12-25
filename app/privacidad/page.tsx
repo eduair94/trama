@@ -77,7 +77,7 @@ export default async function Privacy() {
       <p>
         Publicamos datos de tu trabajo que ya son públicos: tu nombre y tu título en el registro del Ministerio de Salud Pública, y los
         lugares, horarios y teléfonos que publica tu institución o tu propia página. No publicamos tu cédula ni tu domicilio particular. Si
-        sólo estás en el registro, tu ficha dice eso y nada más, y les pedimos a los buscadores que no la muestren.
+        sólo estás en el registro, tu ficha dice que no sabemos dónde atendés, y les pedimos a los buscadores que no la muestren.
       </p>
       <p>
         En algunas fichas hay un enlace a un perfil abierto de LinkedIn que tiene el mismo nombre. No guardamos nada de ese perfil y la
