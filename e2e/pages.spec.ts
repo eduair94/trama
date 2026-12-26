@@ -44,6 +44,7 @@ const PAGES = [
   '/internacion',
   '/internacion?para=adultos&donde=Montevideo',
   '/servicios/centro-klinos',
+  '/servicios/hospital-maciel',
   '/guia',
   '/ley-de-salud-mental',
   '/adicciones',

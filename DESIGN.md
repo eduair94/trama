@@ -69,8 +69,9 @@ has in the hand, fingers or mouse. "Cerrar", Esc and the back button leave it, a
 
 ## Pictures
 
-Only in `/internacion` and the pages of its centres: the building, a room, the garden, as the institution published them. They
-lead the card from edge to edge; the position goes over them, in a blue square, and never any other text. Without a picture
+Only in `/internacion` and the pages of its centres: the building, a room, the garden, as the institution published them or
+with a free licence, whose author and terms go under them (`Credits`). They lead the card from edge to edge; the position, or
+that a place admits nobody new or is being rebuilt, goes over them on a light label, and never any other text. Without a picture
 the drawing of a house on blue takes its place. Under the pointer a picture grows a little; with reduced motion it stays.
 
 ## What goes first

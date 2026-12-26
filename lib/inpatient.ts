@@ -5,12 +5,14 @@ import { departmentsOf, PEOPLE, personKeys, serviceBySlug, type Person, type Ser
 
 /* The directory of places with psychiatric admission: what `/internacion` shows and how it puts it in order. */
 
-/** A picture that the centre published of itself. Nobody can be recognised in it. */
+/** A picture that the centre published of itself, or one with a free licence. Nobody can be recognised in it. */
 export interface Photo {
   /** `public/fotos/<file>-480.webp` and `<file>-960.webp`, both with the shape 3:2. */
   file: string;
   alt: string;
   source: Source;
+  /** Of a picture that somebody else took: its licence asks for all of this to be said wherever it is shown. */
+  licence?: { by: string; year: number; name: string; url: string };
 }
 /** What Google Maps shows, copied by hand. Never the words of a review: they name people and tell what others went through. */
 export interface Reviews {
@@ -77,6 +79,15 @@ export interface Centre {
   claims?: Omit<Agreement, 'provider'>;
   /** A step between admission and home, which does not take a crisis: it is shown apart, without points. */
   halfway?: true;
+  /**
+   * A public place, and whose patients it takes. It is shown apart, without points: nobody chooses it nor needs an
+   * agreement, because one enters through an emergency room and the provider decides where.
+   */
+  publicOf?: string;
+  /** It admits nobody new: its card says it before anything else. */
+  closed?: true;
+  /** Its ward is being rebuilt, and we do not know whether it admits people meanwhile. */
+  works?: true;
   /** Its line in the table of licensed centres that the Ministry gave out. */
   listed?: { says: string; source: Source };
   answers: AnswerKey[];
@@ -113,7 +124,8 @@ export const opinionPoints = ({ rating, count }: Pick<Reviews, 'rating' | 'count
   const fair = (START.count * START.rating + count * rating) / (START.count + count);
   return Math.round(((fair - 1) / 4) * CRITERIA.opiniones.most);
 };
-export const providersOf = (centre: Centre) => [...new Set(centre.agreements.filter(({ past }) => !past).map(({ provider }) => provider))];
+export const providersOf = ({ publicOf, agreements }: Centre) =>
+  publicOf ? [publicOf] : [...new Set(agreements.filter(({ past }) => !past).map(({ provider }) => provider))];
 export const pointsOf = (centre: Centre): Record<Criterion, number> => ({
   opiniones: opinionPoints(centre.reviews),
   informacion: centre.answers.length * 5,
@@ -159,14 +171,16 @@ export function ranked(centres: Centre[]): Listed[] {
     ...listed.filter(isOpen),
   ];
 }
-export const LISTED = ranked(CENTRES.filter(({ halfway }) => !halfway));
+export const LISTED = ranked(CENTRES.filter(({ halfway, publicOf }) => !halfway && !publicOf));
+export const PUBLIC = CENTRES.filter(({ publicOf }) => publicOf).map(withService);
 export const HALFWAY = CENTRES.filter(({ halfway }) => halfway).map(withService);
-export const centreBySlug = (slug: string): Listed | Shown | undefined => [...LISTED, ...HALFWAY].find((centre) => centre.slug === slug);
+export const centreBySlug = (slug: string): Listed | Shown | undefined =>
+  [...LISTED, ...PUBLIC, ...HALFWAY].find((centre) => centre.slug === slug);
 export const hasPoints = (centre: Listed | Shown): centre is Listed => 'points' in centre;
 
 const byName = (a: string, b: string) => a.localeCompare(b, 'es');
 export const PROVIDERS = [...new Set(LISTED.flatMap(providersOf))].sort(byName);
-export const PLACES = [...new Set(LISTED.flatMap(({ service }) => departmentsOf(service)))].sort(byName);
+export const PLACES = [...new Set([...LISTED, ...PUBLIC].flatMap(({ service }) => departmentsOf(service)))].sort(byName);
 
 export interface Filters {
   convenio?: Several;
@@ -183,24 +197,28 @@ const fitsAge = (para: Filters['para'], { people }: Service) =>
 /** It names no age, or not all of them (`unknowns` of its service). */
 export const isSilent = ({ people, unknowns }: Service) =>
   people.every((person) => person === 'familias') || unknowns.some((line) => /edades recibe/.test(line));
+/** Somewhere to ask about an age it does not name. No public ward takes a child: they start at 15 (`content/services/wards.ts`). */
+const isWorthAsking = (para: Filters['para'], { closed, publicOf, service }: Shown) =>
+  !closed && isSilent(service) && (!publicOf || listOf(para).some((person) => person !== 'ninos'));
 /**
  * `unsure`: nothing says which ages it takes. `mayTake`: it does not name the provider somebody chose, but says that it
  * works with many. Hiding either would read as "not for you".
  */
-export function findCentres({ convenio, para, donde }: Filters, from = LISTED) {
+export function findAmong<One extends Shown>(from: One[], { convenio, para, donde }: Filters) {
   const near = from.filter((centre) => fits(donde, departmentsOf(centre.service)));
   const rest = near.filter((centre) => fits(convenio, providersOf(centre)));
   return {
     found: rest.filter(({ service }) => fitsAge(para, service)),
-    unsure: listOf(para).length ? rest.filter((centre) => !fitsAge(para, centre.service) && isSilent(centre.service)) : [],
+    unsure: listOf(para).length ? rest.filter((centre) => !fitsAge(para, centre.service) && isWorthAsking(para, centre)) : [],
     mayTake: near.filter(
       (centre) => centre.claims && !rest.includes(centre) && (fitsAge(para, centre.service) || isSilent(centre.service)),
     ),
   };
 }
+export const findCentres = (filters: Filters) => findAmong(LISTED, filters);
 /** The ages that at least one centre names. */
 export const AGES = Object.fromEntries(
   personKeys
-    .filter((person) => person !== 'familias' && LISTED.some(({ service }) => service.people.includes(person)))
+    .filter((person) => person !== 'familias' && [...LISTED, ...PUBLIC].some(({ service }) => service.people.includes(person)))
     .map((person) => [person, PEOPLE[person]]),
 );

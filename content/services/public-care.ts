@@ -1416,14 +1416,20 @@ export const PUBLICO: Service[] = [
     runBy: 'universidad',
     people: ['adolescentes', 'adultos', 'mayores'],
     summary:
-      'Hospital de la Universidad de la República, con psiquiatría y emergencia las 24 horas para mayores de 15 años usuarios de ASSE.',
+      'Hospital de la Universidad de la República, con emergencia las 24 horas y una sala de salud mental de 10 camas (2026), para mayores de 15 años usuarios de ASSE.',
     about: [
       'Atiende a usuarios de ASSE mayores de 15 años de su área de referencia.',
+      'En abril de 2026 abrió una sala de salud mental con 10 camas, para personas que entran por la emergencia y necesitan una internación breve.',
       'La emergencia abre todos los días del año. Si no sos de ASSE, te hacen la primera atención y te derivan a tu prestador.',
       'Para una consulta con especialista, la pide tu médico en la historia clínica y el hospital te llama con día y hora.',
       'La consulta particular existe para cualquier persona.',
     ],
-    offers: ['Psiquiatría (piso 3, ala este)', 'Emergencia las 24 horas', 'Consulta particular'],
+    offers: [
+      'Psiquiatría (piso 3, ala este)',
+      'Emergencia las 24 horas, también psiquiátrica',
+      'Internación breve en salud mental',
+      'Consulta particular',
+    ],
     access: [
       'Tener más de 15 años y ser usuario de ASSE de su área.',
       'La consulta con especialista la solicita el médico tratante.',
@@ -1464,9 +1470,13 @@ export const PUBLICO: Service[] = [
       'Cuánto demora la consulta con psiquiatría',
       'Qué zonas entran en el área de referencia',
     ],
-    caveat: 'Hay psiquiatría en el hospital, pero su página no describe qué ofrece ni sus horarios.',
-    checkedOn: '2026-12-24',
+    caveat: 'Su página no describe la atención psiquiátrica ni sus horarios. Lo que contamos de la sala lo publicó la Universidad.',
+    checkedOn: '2026-12-26',
     sources: [
+      {
+        name: 'Udelar: nueva sala de internación en salud mental (mayo de 2026)',
+        url: 'https://udelar.edu.uy/noticias/nueva-sala-de-internacion-en-salud-mental-en-el-hospital-de-clinicas',
+      },
       {
         name: 'Hospital de Clínicas: cómo agendarse',
         url: 'https://www.hc.edu.uy/categoria/Como-agendarse-atenderse-44',
@@ -1583,211 +1593,6 @@ export const PUBLICO: Service[] = [
       {
         name: 'Guía de recursos del MIDES: equipos de salud mental',
         url: 'https://guiaderecursos.mides.gub.uy/93007/x',
-      },
-    ],
-  },
-  {
-    slug: 'salas-salud-mental-hospitales',
-    name: 'Salas de salud mental en hospitales generales de ASSE',
-    kind: 'publico',
-    runBy: 'publico',
-    people: ['adolescentes', 'adultos', 'mayores'],
-    summary: 'Internación en salud mental dentro de hospitales públicos generales, para usuarios de ASSE.',
-    about: [
-      'Se entra por la emergencia del hospital, donde deciden si hace falta internar.',
-      'La ley pide que la internación se haga en un hospital general y sea lo más breve posible.',
-      'La mayoría recibe adolescentes desde los 15 años, en los mismos sectores que las personas adultas, y pide que siempre haya un acompañante. En San José solo entraban los que derivaba INAU.',
-      'La Institución Nacional de Derechos Humanos visitó nueve de estas salas entre 2021 y 2023. Para Fray Bentos y Rivera, la información es de ASSE.',
-    ],
-    offers: ['Internación en salud mental'],
-    access: ['Ser usuario de ASSE.', 'Ir a la emergencia del hospital: el ingreso se decide ahí.'],
-    professionals: ['El informe 143 del Mecanismo Nacional de Prevención describe cada sala: plazas, equipo y condiciones.'],
-    places: [
-      {
-        name: 'Hospital Maciel',
-        address: '25 de Mayo 174',
-        department: 'Montevideo',
-        phones: [
-          {
-            number: '2915 3000',
-          },
-        ],
-      },
-      {
-        name: 'Hospital Pasteur',
-        address: 'Larravide 2458',
-        department: 'Montevideo',
-        phones: [
-          {
-            number: '2508 8131',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de Florida',
-        address: 'Baltasar Brum 414 esquina Lavalleja',
-        department: 'Florida',
-        phones: [
-          {
-            number: '4352 2021',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de Mercedes',
-        address: 'Florencio Sánchez 204 esquina Pozzolo',
-        city: 'Mercedes',
-        department: 'Soriano',
-        phones: [
-          {
-            number: '4532 2177',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de Paysandú',
-        address: 'Monte Caseros 520',
-        department: 'Paysandú',
-        phones: [
-          {
-            number: '4722 4836',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de Rocha',
-        address: 'Av. Martínez Rodríguez esquina Treinta y Tres',
-        department: 'Rocha',
-        phones: [
-          {
-            number: '4472 2608',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de Salto',
-        address: 'Cervantes esquina 18 de Julio',
-        department: 'Salto',
-        phones: [
-          {
-            number: '4733 3292',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de San Carlos',
-        address: 'Av. Andrés Ceberio 519',
-        city: 'San Carlos',
-        department: 'Maldonado',
-        phones: [
-          {
-            number: '4266 9043',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de San José',
-        address: 'Dámaso A. Larrañaga entre Vidal y Di Martino',
-        city: 'San José de Mayo',
-        department: 'San José',
-        phones: [
-          {
-            number: '4342 3621',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de Fray Bentos',
-        address: 'Etcheverría y Lavalleja s/n',
-        city: 'Fray Bentos',
-        department: 'Río Negro',
-        phones: [
-          {
-            number: '4562 3512',
-          },
-        ],
-      },
-      {
-        name: 'Hospital de Rivera',
-        address: 'Bvar. Presidente Viera s/n',
-        department: 'Rivera',
-        phones: [
-          {
-            number: '4622 3307',
-          },
-        ],
-      },
-    ],
-    phones: [],
-    site: 'https://www.asse.com.uy/',
-    unknowns: [
-      'Horarios de visita de cada sala',
-      'Plazas actuales: los datos del informe son de visitas de 2021 a 2023',
-      'Si todos los hospitales reciben menores de 18 años hoy',
-    ],
-    caveat:
-      'Los teléfonos son las centrales de los hospitales. El informe de la INDDHH (febrero de 2024) hizo observaciones sobre las condiciones de varias salas, por ejemplo pocas actividades y falta de sectores para adolescentes. En esas visitas, algunas salas derivaban los casos más complejos al Hospital Vilardebó, que hoy tiene un pedido de cierre.',
-    checkedOn: '2026-12-24',
-    sources: [
-      {
-        name: 'INDDHH: informe 143, salas de salud mental',
-        url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/143.%20Informe%20_IP_Salas%20SM_2024-02-07.pdf',
-      },
-      {
-        name: 'ASSE: obras en Fray Bentos',
-        url: 'https://www.asse.com.uy/contenido/ASSE-abrio-base-del-SAME-105-y-presento-las-obras-del-Servicio-de-Salud-Mental-15579',
-      },
-      {
-        name: 'ASSE: salud mental en el Hospital de Rivera',
-        url: 'https://www.asse.com.uy/contenido/Hospital-de-Rivera-Inauguracion-de-nuevo-sector-de-internacion-de-Salud-Mental-11764',
-      },
-      {
-        name: 'IMPO: Ley 19.529 de Salud Mental',
-        url: 'https://www.impo.com.uy/bases/leyes/19529-2017',
-      },
-      {
-        name: 'ASSE: Hospital Maciel',
-        url: 'https://www.asse.com.uy/contenido/Hospital-Maciel-5212',
-      },
-      {
-        name: 'ASSE: Hospital Pasteur',
-        url: 'https://www.asse.com.uy/contenido/Hospital-Pasteur-5213',
-      },
-      {
-        name: 'ASSE: Hospital de Florida',
-        url: 'https://www.asse.com.uy/contenido/Hospital-de-Florida-2307',
-      },
-      {
-        name: 'ASSE: Hospital de Mercedes Soriano',
-        url: 'https://www.asse.com.uy/contenido/Hospital-de-Mercedes-Soriano-5267',
-      },
-      {
-        name: 'ASSE: HOSPITAL DEPARTAMENTAL PAYSANDU Escuela del Litoral Galan y Rocha',
-        url: 'https://www.asse.com.uy/contenido/HOSPITAL-DEPARTAMENTAL-PAYSANDU-Escuela-del-Litoral-Galan-y-Rocha--2313',
-      },
-      {
-        name: 'ASSE: Hospital de Rocha',
-        url: 'https://www.asse.com.uy/contenido/Hospital-de-Rocha-5263',
-      },
-      {
-        name: 'ASSE: HOSPITAL REGIONAL SALTO',
-        url: 'https://www.asse.com.uy/contenido/HOSPITAL-REGIONAL-SALTO-2332',
-      },
-      {
-        name: 'ASSE: Hospital de San Carlos Florencio Alvariza',
-        url: 'https://www.asse.com.uy/contenido/Hospital-de-San-Carlos-Florencio-Alvariza-5272',
-      },
-      {
-        name: 'ASSE: Hospital de San Jose de Mayo San Jose',
-        url: 'https://www.asse.com.uy/contenido/Hospital-de-San-Jose-de-Mayo-San-Jose-5266',
-      },
-      {
-        name: 'ASSE: Hospital de Fray Bentos Rio Negro',
-        url: 'https://www.asse.com.uy/contenido/Hospital-de-Fray-Bentos-Rio-Negro-5261',
-      },
-      {
-        name: 'ASSE: HOSPITAL RIVERA Dr Andres Toriani',
-        url: 'https://www.asse.com.uy/contenido/HOSPITAL-RIVERA-Dr-Andres-Toriani--5260',
       },
     ],
   },

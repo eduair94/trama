@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { ADMISSION, ASK, CENTRES, CHECKED_ON, OWN_WARDS } from '@/content/inpatient';
+import { ADMISSION, ASK, CENTRES, CHECKED_ON, OTHERS } from '@/content/inpatient';
 import { SERVICES } from '@/content/services';
+import { WARDS } from '@/content/services/wards';
 import {
   addressOf,
   ANSWERS,
@@ -9,6 +10,7 @@ import {
   criteria,
   CRITERIA,
   filtersFrom,
+  findAmong,
   findCentres,
   HALFWAY,
   isOpen,
@@ -18,6 +20,7 @@ import {
   PENALTY,
   PROVIDERS,
   providersOf,
+  PUBLIC,
   ranked,
   type Centre,
 } from '@/lib/inpatient';
@@ -34,7 +37,8 @@ describe('content', () => {
     for (const { slug } of CENTRES) expect(SERVICES.map((service) => service.slug)).toContain(slug);
   });
   test.each(CENTRES.map((centre) => [centre.slug, centre] as const))('%s', (_, centre) => {
-    for (const { file, alt, source } of centre.photos) {
+    for (const { file, alt, source, licence } of centre.photos) {
+      if (licence) expect(licence.by && isLink(licence.url)).toBeTruthy();
       for (const path of sizes(file)) expect(existsSync(path), path).toBe(true);
       expect(alt.length).toBeGreaterThan(10);
       expect(isLink(source.url)).toBe(true);
@@ -67,7 +71,7 @@ describe('content', () => {
   test('the texts follow the rules of the site', () => {
     const plain = [
       ...ASK,
-      ...[...ADMISSION, ...OWN_WARDS].flatMap((step) => [step.title, step.detail]),
+      ...[...ADMISSION, ...OTHERS].flatMap((step) => [step.title, step.detail]),
       ...CENTRES.flatMap(({ photos, agreements, claims, precedents, listed }) => [
         ...photos.map(({ alt }) => alt),
         ...agreements.map(({ says }) => says),
@@ -79,7 +83,7 @@ describe('content', () => {
     expect(harmfulWords({ title: '', summary: '', plain, pro: [], unknowns: [], disagreement: '', claims: [] })).toEqual([]);
     expect(plain.filter((line) => /[—–!¡]/.test(line))).toEqual([]);
     expect(CHECKED_ON).toMatch(DAY);
-    for (const step of [...ADMISSION, ...OWN_WARDS]) expect(isLink(step.source.url)).toBe(true);
+    for (const step of [...ADMISSION, ...OTHERS]) expect(isLink(step.source.url)).toBe(true);
   });
 });
 
@@ -182,6 +186,32 @@ describe('filters', () => {
       expect(LISTED.map((one) => one.slug)).not.toContain(slug);
       expect(centreBySlug(slug)).toBeDefined();
     }
+  });
+  test('the public places are listed apart, and the ones that closed their doors say so', () => {
+    expect(PUBLIC.map(({ slug }) => slug)).toEqual(expect.arrayContaining(['hospital-vilardebo', 'ex-colonias-etchepare-rossi']));
+    for (const { slug, closed, service } of PUBLIC) {
+      expect(LISTED.map((one) => one.slug)).not.toContain(slug);
+      expect(centreBySlug(slug)).toBeDefined();
+      if (closed) expect(service.summary).toMatch(/no recibe|no admite/i);
+    }
+    expect(PUBLIC.map(({ slug }) => slug)).toEqual(expect.arrayContaining(WARDS.map(({ slug }) => slug)));
+    // Its page opens with them.
+    for (const { service } of PUBLIC) expect(service.phones, service.name).not.toEqual([]);
+    for (const { service } of PUBLIC.filter(({ works }) => works)) expect(service.offers.join(), service.name).not.toMatch(/internación/i);
+    expect(findAmong(PUBLIC, { convenio: 'ASSE' }).found).toEqual(PUBLIC);
+    expect(findAmong(PUBLIC, { convenio: 'COMECA' }).found).toEqual([]);
+    expect(findAmong(PUBLIC, { donde: 'San José' }).found.map(({ slug }) => slug)).toContain('ex-colonias-etchepare-rossi');
+  });
+  test('nobody is sent to ask at a place that admits nobody', () => {
+    for (const para of ['ninos', 'adolescentes'] as const)
+      for (const { slug, closed } of findAmong(PUBLIC, { para }).unsure) expect(closed, slug).toBeUndefined();
+    const { found, unsure } = findAmong(PUBLIC, { para: 'adolescentes' });
+    expect(found.map(({ slug }) => slug)).toContain('hospital-maciel');
+    // Nothing says from which age it takes people.
+    expect(unsure.map(({ slug }) => slug)).toContain('hospital-de-rivera');
+    // The wards for adults start at 15: nobody sends a child there.
+    expect(findAmong(PUBLIC, { para: 'ninos' })).toMatchObject({ found: [], unsure: [] });
+    expect(findAmong(PUBLIC, { para: ['ninos', 'adolescentes'] }).unsure).toEqual(unsure);
   });
   test('an address with values that do not exist is the whole list', () => {
     expect(filtersFrom({ convenio: 'constructor', para: 'nadie', donde: 'Marte' })).toEqual({});
