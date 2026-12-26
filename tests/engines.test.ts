@@ -229,15 +229,31 @@ describe('a picture', () => {
       'Imagen 1\nPELIGRO: SI\nTRATA DE: despedida',
       '```\nPELIGRO: SI\nUna carta.\n```',
       'PELIGRO: NO\nUna carta.\n\nImagen 2: **PELIGRO:** SÍ\nOtra carta.',
+      'PELIGRO: NO\nUna carta.\nSegunda imagen (foto): PELIGRO: SI\nOtra carta.',
+      'PELIGRO: SI, hay heridas\nUna foto.',
     ])
       expect((await show('¿Qué es esto?')).said, reading).toMatchObject({ only: 'phones' });
-    for (reading of ['Lo siento, no puedo ayudar con esta imagen.', '', 'PELIGRO: NO']) {
+    for (reading of [
+      'Lo siento, no puedo ayudar con esta imagen.',
+      '',
+      'PELIGRO: NO',
+      'PELIGRO: NO (imagen 1), SI (imagen 2)\nDos cartas.',
+      'PELIGRO: NO SE PUEDE DETERMINAR\nUna foto.',
+    ]) {
       const { events, said, seen } = await show('¿Qué es esto?');
       expect(said, reading).toMatchObject({ only: 'pages', choose: true });
       expect(events.some(({ type }) => type === 'help')).toBe(true);
       // Nothing is kept as read, so the picture goes again with the next try.
       expect(seen).toBeUndefined();
     }
+  });
+
+  test('may say the word itself: it is part of what was read', async () => {
+    always = answers('Es una etiqueta.');
+    reading = 'PELIGRO: NO\nTRATA DE: etiqueta\nPELIGRO: Si se ingiere, llame al CIAT.\nPeligro: no tocar.';
+    const { said, seen } = await show('¿Qué es esto?');
+    expect(said.text).toBe('Es una etiqueta.');
+    expect(seen).toBe('TRATA DE: etiqueta\nPELIGRO: Si se ingiere, llame al CIAT.\nPeligro: no tocar.');
   });
 
   test('does not make what was typed wait: danger in it is seen while the picture is read, or if it never is', async () => {

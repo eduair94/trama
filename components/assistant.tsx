@@ -139,6 +139,7 @@ export function Assistant({
   ) {
     const asked = (text.trim() || (pictures ? ABOUT_IT : '')).slice(0, MAX_QUESTION);
     if (!asked || asking.current) return;
+    waits.current = false;
     let said: Turn[] = [...before, { by: 'reader', text: asked, ...(pictures && { pictures }), ...(seen && { seen }) }];
     // Also when it is the answer with the phones that is asked for again.
     const danger = now.current.chats.some((chat) => chat.id === id && chat.turns.some(({ only }) => only === 'phones'));
@@ -194,6 +195,7 @@ export function Assistant({
   };
   const open = (id?: string) => {
     leave();
+    waits.current = false;
     setShown(id);
     setDeleted(undefined);
   };
@@ -303,7 +305,8 @@ export function Assistant({
   useEffect(() => {
     if (opening || !waits.current) return;
     waits.current = false;
-    box.current!.form!.requestSubmit();
+    // Pressing the button while an answer comes is what stops it.
+    if (!asking.current) box.current!.form!.requestSubmit();
   }, [opening]);
   /** What is pasted or dropped, when it is a file. Words go on to the box. */
   const take = (event: { preventDefault: () => void }, data: DataTransfer | null) => {

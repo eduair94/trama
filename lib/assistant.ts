@@ -214,22 +214,25 @@ const draftOf = (text: string): Draft | undefined => {
   }
 };
 
-const VERDICT = /^(?:\W*imagen\W*\d*)?\W*peligro\W+(si|no)\b/;
+/** «PELIGRO: SI», with a few words before at most. Alone in its line, or it is something that the picture says. */
+const VERDICT = /^.{0,30}?\bpeligro\W+(si|no)\b/;
+const VERDICT_ALONE = /^.{0,30}?\bpeligro\W+(si|no)\W*$/;
 /**
- * What was read in the pictures, and whether it says that somebody is in danger, on whichever line (`LOOK_AT_PICTURES`
- * asks for one). Without that word, or without anything else, nobody looked at them: a model that refuses to is not a no.
+ * What was read in the pictures, and whether it says that somebody is in danger (`LOOK_AT_PICTURES` asks for it). Nothing
+ * when it does not say a plain no, or says no more than that: a model that doubts, or refuses to look, did not say no.
  */
 function readingOf(text: string) {
-  const lines = text.split('\n').map((line) => ({ line, verdict: VERDICT.exec(plain(line))?.[1] }));
-  const danger = lines.some(({ verdict }) => verdict === 'si');
+  const lines = text.split('\n');
+  const plainLines = lines.map(plain);
+  const first = plainLines.findIndex((line) => VERDICT.test(line));
+  const alone = plainLines.map((line) => VERDICT_ALONE.exec(line)?.[1]);
+  const danger = alone.includes('si') || VERDICT.exec(plainLines[first] ?? '')?.[1] === 'si';
   const seen = lines
-    .filter(({ verdict }) => !verdict)
-    .map(({ line }) => line)
+    .filter((_, at) => at !== first && !alone[at])
     .join('\n')
     .trim()
     .slice(0, MAX_SEEN);
-  const looked = danger || (Boolean(seen) && lines.some(({ verdict }) => verdict));
-  return looked ? { danger, seen } : undefined;
+  return danger || (alone[first] === 'no' && seen) ? { danger, seen } : undefined;
 }
 /** What a picture is about, to look for it. */
 const topicOf = ({ seen = '' }: Said) => /^\W*trata de\W+(.+)/im.exec(seen)?.[1] ?? '';
@@ -365,6 +368,8 @@ export async function reply(
       if (gone.aborted) return;
       const why = failureOf(error);
       const name = nameOf(engine);
+      // It may have been refused for what it shows.
+      if (why === 'failed') tell({ type: 'help' });
       return withoutModel(
         why === 'failed' || why === 'model' || engine.by === 'trama'
           ? `Con ${name} no se pudo mirar la imagen. Elegí otra forma de contestar acá abajo, o escribí lo que dice.`
