@@ -249,6 +249,9 @@ export function fromOpenAlex(record: OpenAlexRecord): Found[] {
 }
 async function readOpenAlex() {
   const records = new Map<string, OpenAlexRecord>();
+  // Without a key the free quota of a day is one for each network, and the machines of GitHub always find theirs spent.
+  const key = process.env.OPENALEX_API_KEY;
+  const init = key ? { headers: { Authorization: `Bearer ${key}` } } : undefined;
   // One at a time: it turns away whoever asks for several at once.
   for (const filter of OPENALEX_QUERIES) {
     for (let page = 1; ; page++) {
@@ -258,7 +261,7 @@ async function readOpenAlex() {
         page: String(page),
         select: 'id,doi,title,publication_year,type,language,primary_location,authorships,abstract_inverted_index,keywords',
       });
-      const { results } = await fetchJson<{ results: OpenAlexRecord[] }>(`https://api.openalex.org/works?${query}`);
+      const { results } = await fetchJson<{ results: OpenAlexRecord[] }>(`https://api.openalex.org/works?${query}`, init);
       for (const record of results) records.set(record.id, record);
       if (results.length < 200) break;
     }
@@ -590,6 +593,21 @@ export function candidatesOf(found: Found[]) {
   return merge(found.filter((record) => !isOut(record))).filter(mayBelong);
 }
 
+/** What the model says of each work. It may skip one: those are asked again, once. */
+export async function readingsOf(batch: Found[], question: (prompt: string, turn?: string) => Promise<z.infer<typeof Reading>>) {
+  const readings = new Map<Found, Reading>();
+  for (const turn of [undefined, 'again']) {
+    const left = batch.filter((work) => !readings.has(work));
+    if (!left.length) break;
+    const { works } = await question(left.map(card).join('\n\n'), turn);
+    left.forEach((work, index) => {
+      const reading = works.find(({ n }) => n === index + 1);
+      if (reading) readings.set(work, reading);
+    });
+  }
+  return readings;
+}
+
 /** Everything the catalogs have that may belong here, each work once. */
 export async function readCatalogs() {
   const [repositories, pubmed, openalex, journal] = await Promise.all([readNetwork(), readPubmed(), readOpenAlex(), readJournal()]);
@@ -613,17 +631,25 @@ export const cutShort = (before: Sizes, now: Sizes) =>
 
 /** A title is text of others: in an issue it must not become a link, a mark or a call to somebody. */
 const inMarkdown = (text: string) => text.replace(/[\\`*_[\]<>|~]/g, '\\$&').replaceAll('@', '@\u200b');
-/** What a run changed in the list, a line for each work. One that only changed its id is the same work. */
+/** What a run changed in the list, a line for each work: what came in, what left, and what names a work in another way. */
 export function changesOf(before: Work[], now: Work[]) {
-  const missingIn = (list: Work[]) => {
-    const seen = new Set(list.flatMap(({ id, title }) => [id, title]));
-    return ({ id, title }: Work) => !seen.has(id) && !seen.has(title);
-  };
   const line = ({ title, url, year, themes, about }: Work) =>
     `[${inMarkdown(title)}](<${url}>) (${year}; ${themes.join(', ')}). ${inMarkdown(about) || 'Sin oración nuestra.'}`;
+  const named = ({ title, authors, url }: Work) => `${inMarkdown(`${title}. ${authors.join(', ')}`)}. <${url}>`;
+  const left = new Map(before.map((work) => [work.id, work]));
+  const take = (work?: Work) => {
+    if (work) left.delete(work.id);
+    return work;
+  };
+  const sameId = now.map((work) => [work, take(left.get(work.id))] as const);
+  // A record that joined another catalog's has a new id, and is the same work.
+  const pairs = sameId.map(
+    ([work, old]) => [work, old ?? take([...left.values()].find(({ title, year }) => title === work.title && year === work.year))] as const,
+  );
   return [
-    ...now.filter(missingIn(before)).map((work) => `NUEVO ${line(work)}`),
-    ...before.filter(missingIn(now)).map((work) => `SALE ${line(work)}`),
+    ...pairs.flatMap(([work, old]) => (old ? [] : [`NUEVO ${line(work)}`])),
+    ...pairs.flatMap(([work, old]) => (old && named(old) !== named(work) ? [`CAMBIA ${named(work)} Antes: ${named(old)}`] : [])),
+    ...[...left.values()].map((work) => `SALE ${line(work)}`),
   ];
 }
 
@@ -679,11 +705,13 @@ export const save = (read: Sizes, { checkedOn, ...rest }: ReturnType<typeof cata
 export async function research() {
   const known: Known = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { works: [], discarded: [] };
   const { candidates, read: sizes } = await readCatalogs();
-  const short = known.read ? cutShort(known.read, sizes) : [];
-  if (short.length)
-    throw new Error(
-      `lectura incompleta, no se guarda nada: ${short.map((name) => `${name} ${sizes[name]} (antes ${known.read![name]})`).join(', ')}`,
-    );
+  // `ACCEPT`: the catalogs whose loss a person looked at and is real.
+  const accepted = (process.env.ACCEPT ?? '').split(/[\s,]+/);
+  const short = known.read ? cutShort(known.read, sizes).filter((source) => !accepted.includes(source)) : [];
+  if (short.length) {
+    const figures = short.map((source) => `${source} ${sizes[source]} (antes ${known.read![source]})`);
+    throw new Error(`lectura incompleta, no se guarda nada: ${figures.join(', ')}`);
+  }
   const state = refresh(known, candidates);
   const { works, discarded, pending } = state;
   const gone = known.works.length - works.size;
@@ -696,14 +724,17 @@ export async function research() {
   await mapLimit(batches, 6, async (batch) => {
     await mapLimit(batch, 5, withAbstract);
     try {
-      const answer = await ask('research', 'sonnet', Reading, SYSTEM, batch.map(card).join('\n\n'));
-      batch.forEach((work, index) => {
-        const reading = answer.works.find(({ n }) => n === index + 1);
-        if (!reading) return;
+      const readings = await readingsOf(batch, (prompt, turn) => ask('research', 'sonnet', Reading, SYSTEM, prompt, [], turn));
+      for (const work of batch) {
+        const reading = readings.get(work);
+        if (!reading) {
+          problems.push(`el modelo no contestó por ${work.id}`);
+          continue;
+        }
         read++;
         if (!reading.mental || reading.country === 'no' || !reading.themes.length) discarded.add(markOf(work.id));
         else works.set(work.id, toWork(work, reading));
-      });
+      }
     } catch (error) {
       if (!(error instanceof NoAnswer) && !(error instanceof z.ZodError)) throw error;
       problems.push(error.message.slice(0, 160));

@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: '20 10 5 * *' # 7:20 in Montevideo
   workflow_dispatch:
+    inputs:
+      accept:
+        description: Catalogs whose loss of works you looked at and is real (repositories, pubmed, openalex, journal, candidates)
+        default: ''
   pull_request:
     paths: [pipeline/research.ts, .github/workflows/research.yml]
 
@@ -20,6 +24,7 @@ concurrency:
 
 env:
   ISSUE: Catálogo de investigaciones
+  BRANCH: data/research-${{ github.run_id }}
 
 jobs:
   read:
@@ -54,8 +59,12 @@ jobs:
       - name: Read the catalogs
         env:
           CLAUDE_CLI_API_KEY: ${{ secrets.CLAUDE_CLI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          ACCEPT: ${{ inputs.accept }}
         run: |
           npm run jobs --silent -- research | tee "$RUNNER_TEMP/log.txt"
+          # As the rest of the repository, so that only what changed shows as changed.
+          npx prettier --write content/research.json
           git diff --stat
       - uses: actions/cache/save@v4
         if: always()
@@ -65,6 +74,13 @@ jobs:
       - name: Stop if the model left works unread
         run: |
           if grep '^REVISAR' "$RUNNER_TEMP/log.txt" | sed 's/^/::error::/'; then exit 1; fi
+      # The cache is gone after a week that nobody reads it. This copy stays, to put back in `data` by hand.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: answers-${{ github.run_attempt }}
+          path: data
+          retention-days: 90
       # A test that fails here is not a fault of the run: it names a text the catalog has outgrown. The issue lists them,
       # and CI fails on the pull request until they are written again.
       - name: Write the issue
@@ -74,14 +90,17 @@ jobs:
           jq -r '.testResults[].assertionResults[] | select(.status == "failed") | "- \(.title)"' tests.json > outgrown.txt
           section() { [ ! -s "$2" ] || printf '\n## %s (%s)\n\n%s\n' "$1" "$(wc -l < "$2")" "$(cat "$2")"; }
           sed -n 's/^NUEVO /- /p' log.txt > new.txt
+          sed -n 's/^CAMBIA /- /p' log.txt > changed.txt
           sed -n 's/^SALE /- /p' log.txt > gone.txt
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"
           {
             sed -n '2,3p' log.txt
-            printf '\nNada de esto está en el sitio todavía. Para publicarlo: [abrir el pull request](PULL_REQUEST), con «Closes #NUMBER».\n\n'
+            printf '\nNada de esto está en el sitio todavía. Para publicarlo: [abrir el pull request](%s). Al terminar, cerrar este issue: mientras siga abierto no hay otra lectura.\n\n' "$link"
             echo '1. Leer los trabajos nuevos. El que nombra a un paciente, está mal en su catálogo o repite otro va en `content/research-exceptions.ts`, y se corre el trabajo de nuevo en la rama.'
             echo '2. Si hay textos superados, leer esos trabajos, escribir de nuevo lo que falta en `content/research-gaps.ts` y recién entonces subir el número.'
             section 'Textos superados por el catálogo' outgrown.txt
             section 'Trabajos nuevos' new.txt
+            section 'Trabajos con otro título, autores o enlace' changed.txt
             section 'Trabajos que salen' gone.txt
           } > issue.md
           # The longest body GitHub takes is 65,536 characters.
@@ -96,14 +115,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          branch="data/research-$GITHUB_RUN_ID"
+          git diff --quiet -- content/research.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c "$branch"
+          git switch -c "$BRANCH"
           git commit -m 'data: monthly reading of the research catalog' -- content/research.json
-          git push --force origin "$branch"
-          issue=$(gh issue create --title "$ISSUE: lectura del $(date +%F)" --body-file "$RUNNER_TEMP/issue.md")
-          number=${issue##*/}
-          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1\\&body=Closes%20%23$number"
-          sed -i "s|(PULL_REQUEST)|($link)|; s|#NUMBER|#$number|" "$RUNNER_TEMP/issue.md"
-          gh issue edit "$number" --body-file "$RUNNER_TEMP/issue.md"
+          git push --force origin "$BRANCH"
+          gh issue create --title "$ISSUE: lectura del $(date +%F)" --body-file "$RUNNER_TEMP/issue.md"
