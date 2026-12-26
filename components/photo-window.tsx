@@ -90,7 +90,7 @@ export function PhotoWindow({ slides }: { slides: Slide[] }) {
 }
 
 function Slides({ slides, at, onTurn }: { slides: Slide[]; at: number; onTurn: (at: number) => void }) {
-  const { stage, box, view, setView, held, placeOf, hands } = useCamera(SIZE, MOST);
+  const { stage, box, view, setView, held, dragged, placeOf, hands } = useCamera(SIZE, MOST);
   const scale = scaleOf(view, SIZE, box);
   const slide = slides[at]!;
   const several = slides.length > 1;
@@ -105,9 +105,18 @@ function Slides({ slides, at, onTurn }: { slides: Slide[]; at: number; onTurn: (
     if (next !== at) onTurn(next);
   };
   const closer = (factor: number) => setView((now) => zoomed(now, factor, SIZE, box, [0, 0], MOST));
+  /** Where the finger began; nothing when there are two, which are not turning the page. */
+  const began = useRef<number>(undefined);
+  const onDown = (event: PointerEvent) => {
+    began.current = event.isPrimary ? event.clientX : undefined;
+    hands.onPointerDown(event);
+  };
+  // From the event and not from what is drawn: a quick finger is gone before the picture has followed it.
   const onLift = (event: PointerEvent) => {
     hands.onPointerUp(event);
-    if (held && !close) turn(event.type === 'pointerup' && Math.abs(aside) > TURN ? -Math.sign(aside) : 0);
+    if (close || !dragged.current) return;
+    const by = event.type === 'pointerup' && began.current !== undefined ? event.clientX - began.current : 0;
+    turn(Math.abs(by) > TURN ? -Math.sign(by) : 0);
   };
   const onDouble = (event: MouseEvent) => {
     const point = placeOf(event);
@@ -132,6 +141,7 @@ function Slides({ slides, at, onTurn }: { slides: Slide[]; at: number; onTurn: (
         ref={stage}
         data-stage
         {...hands}
+        onPointerDown={onDown}
         onPointerUp={onLift}
         onPointerCancel={onLift}
         onDoubleClick={onDouble}
