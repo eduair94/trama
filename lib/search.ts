@@ -116,7 +116,7 @@ const build = (): Entry[] => [
     ),
   ),
   ...(Object.keys(PAGES) as PagePath[])
-    .filter((path) => path !== '/' && path !== '/buscar')
+    .filter((path) => !['/', '/buscar', '/asistente'].includes(path))
     .map((path) => entry('paginas', path, PAGES[path].title, PAGES[path].description, textsIn(INSIDE[path]).join(' '))),
   ...DEPARTMENT_PAGES.map((depto) =>
     entry('psiquiatras', psychiatristsAt({ depto }), `Psiquiatras en ${depto}`, 'Dónde trabajan, en qué horarios y cuánto cuesta.'),

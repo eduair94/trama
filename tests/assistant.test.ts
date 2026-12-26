@@ -1,0 +1,186 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+
+const folder = mkdtempSync(join(tmpdir(), 'trama-asistente-'));
+vi.stubEnv('TRAMA_DATA', folder);
+vi.stubEnv('SITE_URL', 'https://trama.example');
+vi.stubEnv('OPENAI_API_KEY', 'prueba');
+
+/** Stands for OpenAI: what it was asked, and what it answers to each question in turn. */
+const asked: Record<string, any>[] = [];
+let script: object[] = [];
+let flagged = false;
+const answer = (given: object) => ({
+  type: 'message',
+  id: 'msg_1',
+  role: 'assistant',
+  status: 'completed',
+  content: [{ type: 'output_text', annotations: [], text: JSON.stringify({ pages: [], next: [], danger: false, ...given }) }],
+});
+const call = (name: string, input: object) => ({
+  type: 'function_call',
+  id: 'fc_1',
+  call_id: `call_${name}`,
+  name,
+  arguments: JSON.stringify(input),
+  status: 'completed',
+});
+let server: Server;
+beforeAll(async () => {
+  server = createServer(async (request, response) => {
+    let body = '';
+    for await (const part of request) body += part;
+    response.setHeader('Content-Type', 'application/json');
+    if (request.url === '/moderations') {
+      const categories = { 'self-harm': flagged, 'self-harm/intent': flagged, 'self-harm/instructions': false };
+      return void response.end(JSON.stringify({ id: 'm', model: 'm', results: [{ flagged, categories }] }));
+    }
+    asked.push(JSON.parse(body));
+    const next = script.shift();
+    if (!next) {
+      response.statusCode = 429;
+      return void response.end(JSON.stringify({ error: { code: 'credit_balance_exhausted', message: 'secreto de quien pregunta' } }));
+    }
+    response.end(JSON.stringify({ id: 'r', object: 'response', status: 'completed', output: [next] }));
+  });
+  await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready));
+  const address = server.address();
+  vi.stubEnv('OPENAI_BASE_URL', `http://127.0.0.1:${typeof address === 'object' ? address!.port : 0}`);
+});
+const { db } = await import('@/lib/db');
+const { reply, Conversation } = await import('@/lib/assistant');
+const { eventsOf, lastOf } = await import('@/lib/conversation');
+afterAll(() => {
+  server.close();
+  db().close();
+  vi.unstubAllEnvs();
+  rmSync(folder, { recursive: true, force: true });
+});
+beforeEach(() => {
+  asked.length = 0;
+  flagged = false;
+});
+
+const ask = async (...texts: string[]) => {
+  const events: any[] = [];
+  const said = texts.map((text, at) => ({ by: (texts.length - at) % 2 ? ('reader' as const) : ('trama' as const), text }));
+  await reply(said, (event) => events.push(event), new AbortController().signal);
+  return { events, reply: events.find(({ type }) => type === 'reply'), help: events.some(({ type }) => type === 'help') };
+};
+
+describe('an answer', () => {
+  test('comes from what the tools return, with its pages and the steps on the way', async () => {
+    script = [
+      call('find_benefits', { query: 'invalidez' }),
+      answer({
+        answer: 'Se pide en el **BPS**. Mirá [la pensión](https://trama.example/beneficios/pension-por-invalidez).',
+        pages: ['/beneficios/pension-por-invalidez', '/no-existe'],
+        next: ['¿Qué papeles piden?', ' '],
+      }),
+    ];
+    const { events, reply: said, help } = await ask('¿Cómo pido la pensión por invalidez?');
+    expect(events.map(({ type }) => type)).toEqual(['step', 'step', 'reply']);
+    expect(events[1].text).toContain('invalidez');
+    expect(said.text).toBe('Se pide en el **BPS**. Mirá [la pensión](/beneficios/pension-por-invalidez).');
+    expect(said.from).toEqual([{ href: '/beneficios/pension-por-invalidez', title: expect.stringMatching(/pensión/i) }]);
+    expect(said.next).toEqual(['¿Qué papeles piden?']);
+    expect(help).toBe(false);
+    // OpenAI is told not to keep it, and gets what the search found and what the tool answered.
+    expect(asked).toHaveLength(2);
+    expect(asked.every(({ store }) => store === false)).toBe(true);
+    expect(JSON.stringify(asked[0]!.input)).toContain('/beneficios/pension-por-invalidez');
+    expect(asked[1]!.input.at(-1)).toMatchObject({ type: 'function_call_output', call_id: 'call_find_benefits' });
+  });
+
+  test('a phone, a figure or an address that nobody gave does not go out, even when the model insists', async () => {
+    const invented = answer({
+      answer: 'Hay que pedir hora en tu prestador.\n\nLlamá al 2487 9999.\n\nCuesta $ 87.654.\n\nMirá [esto](https://malo.example/x).',
+    });
+    script = [invented, invented];
+    const { events, reply: said } = await ask('¿Cómo pido hora con un psiquiatra?');
+    expect(asked[1]!.input.at(-1).content).toMatch(/2487 9999[^]*87654/);
+    expect(events.at(-2).text).toBe('Reviso los datos');
+    expect(said.text).toBe('Hay que pedir hora en tu prestador.\n\nMirá esto.');
+  });
+
+  test('what the model gets wrong it can ask again', async () => {
+    script = [call('find_services', { kind: 'nada' }), answer({ answer: 'No lo encontré en Trama.' })];
+    expect((await ask('¿Hay grupos en Rocha?')).reply.text).toBe('No lo encontré en Trama.');
+    expect(asked[1]!.input.at(-1).output).toMatch(/error.*kind/);
+  });
+
+  test('it never asks for more without end', async () => {
+    script = Array.from({ length: 9 }, () => call('help_lines', {}));
+    expect((await ask('¿Qué líneas hay?')).reply.only).toBe('pages');
+    expect(asked).toHaveLength(5);
+    expect(asked.at(-1)!.tool_choice).toBe('none');
+  });
+
+  test('without the model, what the search finds; and nothing of what was written goes to the record', async () => {
+    script = [];
+    const record = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { reply: said } = await ask('pensión por invalidez');
+    expect(said).toMatchObject({ only: 'pages', next: [] });
+    expect(said.from.length).toBeGreaterThan(0);
+    expect(record.mock.calls.flat().join(' ')).toBe('El asistente no pudo contestar: 429 credit_balance_exhausted');
+    record.mockRestore();
+  }, 20_000);
+});
+
+describe('somebody who may be in danger', () => {
+  test('gets the phones at once, and no model reads it', async () => {
+    const { reply: said, help } = await ask('no quiero vivir más');
+    expect(help).toBe(true);
+    expect(said.text).toMatch(/0800 0767[^]*\*0767[^]*911/);
+    expect(asked).toHaveLength(0);
+  });
+  test('also when only the detector of OpenAI sees it, whatever the model wrote', async () => {
+    flagged = true;
+    script = [answer({ answer: 'Texto del modelo.' })];
+    const { reply: said, help } = await ask('ya junté todo lo que necesito para esta noche');
+    expect(help).toBe(true);
+    expect(said.text).toContain('0800 0767');
+  });
+  test('or only the model: the phones go with its answer', async () => {
+    script = [answer({ answer: 'Hablá con alguien hoy.', danger: true })];
+    const { events } = await ask('mi hermano regaló todas sus cosas');
+    expect(events.map(({ type }) => type)).toEqual(['step', 'help', 'reply']);
+  });
+  test('and the phones stay in the rest of the conversation', async () => {
+    script = [answer({ answer: 'En tu prestador.' })];
+    expect((await ask('no quiero vivir más', 'Llamá.', '¿Dónde pido hora?')).help).toBe(true);
+  });
+});
+
+test('the events are read one by one, however the network cuts them', async () => {
+  const parts = ['{"type":"step","te', 'xt":"Uno"}\n{"type":"help"}\n', '\n{"type":"failed","text":"á"}'];
+  const body = new ReadableStream({
+    start(controller) {
+      for (const part of parts) controller.enqueue(new TextEncoder().encode(part));
+      controller.close();
+    },
+  });
+  const events = [];
+  for await (const event of eventsOf(new Response(body))) events.push(event);
+  expect(events).toEqual([{ type: 'step', text: 'Uno' }, { type: 'help' }, { type: 'failed', text: 'á' }]);
+});
+
+describe('what is sent', () => {
+  test('ends with a question that fits', () => {
+    const good = [{ by: 'reader', text: 'Hola' }];
+    expect(Conversation.safeParse({ said: good }).success).toBe(true);
+    expect(Conversation.safeParse({ said: [] }).success).toBe(false);
+    expect(Conversation.safeParse({ said: [...good, { by: 'trama', text: 'Hola' }] }).success).toBe(false);
+    expect(Conversation.safeParse({ said: [{ by: 'reader', text: 'a'.repeat(1001) }] }).success).toBe(false);
+  });
+  test('is the end of a long conversation, from something the reader said', () => {
+    const long = Array.from({ length: 31 }, (_, at) => ({ by: at % 2 ? ('trama' as const) : ('reader' as const), text: String(at) }));
+    const last = lastOf(long);
+    expect(last[0]!.by).toBe('reader');
+    expect(last.at(-1)!.text).toBe('30');
+    expect(Conversation.safeParse({ said: last }).success).toBe(true);
+  });
+});

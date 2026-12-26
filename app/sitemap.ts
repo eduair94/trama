@@ -11,6 +11,7 @@ import { PAGES } from '@/lib/pages';
 import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES } from '@/lib/services';
 import { RESEARCH, THEME_COUNTS, themeAddress } from '@/lib/research';
+import { assistantReady } from '@/lib/settings';
 import { absolute, type Topic } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,7 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const issues = all<{ day: string; edition: Edition }>('SELECT day, edition FROM issues ORDER BY day DESC LIMIT 1000');
   const page = (path: string, lastModified?: string) => ({ url: absolute(path), ...(lastModified && { lastModified }) });
   return [
-    ...Object.keys(PAGES).map((path) => page(path)),
+    ...Object.keys(PAGES)
+      .filter((path) => path !== '/asistente' || assistantReady())
+      .map((path) => page(path)),
     ...topics.map(({ topic, updated_at }) => page(`/noticias?tema=${topic}`, updated_at)),
     ...PROCESSES.map((process) => page(`/seguimiento/${process.slug}`, process.checkedOn)),
     ...THEME_COUNTS.map(({ theme }) => page(themeAddress(theme), RESEARCH.checkedOn)),

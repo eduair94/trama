@@ -4,7 +4,7 @@ import { Inside, Mail, Outside, TextPage } from '@/components/ui';
 import { accountsOpen } from '@/lib/identity';
 import { ANSWER_COOKIE, companies, measurementTools, refusesSharing, YES } from '@/lib/measurement';
 import { staticMetadata } from '@/lib/metadata';
-import { mailReady } from '@/lib/settings';
+import { assistantReady, mailReady } from '@/lib/settings';
 import { SITE } from '@/lib/site';
 
 export const metadata = staticMetadata('/privacidad');
@@ -70,6 +70,25 @@ export default async function Privacy() {
           <p>
             Hasta el 24 de diciembre de 2026 el sitio no usaba ninguna medición. El 25 sumamos Clarity, y le volvimos a preguntar a quien ya
             había aceptado.
+          </p>
+        </>
+      )}
+      {assistantReady() && (
+        <>
+          <h2 id="asistente">Si le preguntás a la IA</h2>
+          <p>
+            Para contestarte, nuestro servidor le manda a OpenAI, una empresa de Estados Unidos, tu pregunta, lo que se habló antes en esa
+            conversación y lo que encontró en este sitio. No le manda tu dirección de internet, tu cuenta ni nada de tu navegador. Un
+            detector de OpenAI mira también si la pregunta suena a que alguien corre peligro.
+          </p>
+          <p>
+            Según sus <Outside href="https://developers.openai.com/api/docs/guides/your-data">condiciones</Outside>, OpenAI no usa eso para
+            entrenar sus modelos y puede guardarlo hasta 30 días para detectar abusos. Lo que escribas puede hablar de tu salud: no pongas
+            nombres, cédulas, teléfonos ni nada que permita saber quién sos.
+          </p>
+          <p>
+            Trama no guarda las preguntas ni las respuestas. Las conversaciones quedan en tu navegador y se borran al cerrar la pestaña,
+            salvo que elijas guardarlas en ese aparato. Ahí podés borrarlas cuando quieras. Tampoco las medimos.
           </p>
         </>
       )}

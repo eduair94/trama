@@ -28,6 +28,9 @@ export function mayMeasure(address: string, origin: string) {
   );
 }
 
+/** What a page says when something opens on it that is not to be measured, as the search over the page (`Finder`). */
+export const UNMEASURED = 'trama:sin-medir';
+
 /** Both tools read the address the reader came from: when it is one of ours that is not measured, this load is not either. */
 export const cameFromPrivate = (referrer: string, origin: string) =>
   referrer !== '' && new URL(referrer).origin === origin && !mayMeasure(referrer, origin);

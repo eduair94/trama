@@ -259,6 +259,15 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'libro',
   },
+  '/asistente': {
+    title: 'Preguntale a la IA de Trama sobre salud mental',
+    description:
+      'Preguntá por servicios, trámites, derechos y beneficios de salud mental en Uruguay. Contesta con lo que publica el sitio y enlaza cada página.',
+    headline: 'Preguntá por servicios, trámites y derechos',
+    tone: 'blue',
+    symbol: 'persona',
+    sensitive: true,
+  },
   '/desarrolladores': {
     title: 'API y MCP de salud mental en Uruguay',
     description:

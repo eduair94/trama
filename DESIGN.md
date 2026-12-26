@@ -103,10 +103,18 @@ with room below the header (640 px of height) a `Sheet` is a panel that grows fr
 On a wide screen the header has three buttons (`Sections`), one for each thing a reader comes for. They share one panel,
 which goes from one to the next and says in a few words what each page holds. Under 64rem the same three groups are in
 `Menu`. Whoever signed in has `AccountMenu` there: go to the account, or sign out from any page. It never shows their address.
-The lens that leads to `/buscar` is in the header from 30rem, and in `Menu` on a phone.
+The lens is in the header from 30rem, and in `Menu` on a phone, where it leads to `/buscar`. In the header it opens `Finder`
+(also Ctrl+K): a box near the top that finds while one types. The arrows choose, Enter opens, and what is chosen has the
+tint of a selected thing. Whoever seems to be in danger sees a yellow strip with the phone over the results.
 Nothing draws a line under the header: a shadow tells it from the page.
 
 What is chosen and the cards of the directory come in, go out and make room for each other with Motion (`Moving`).
+
+## The assistant
+
+`/asistente` is a page and not a bubble over the others: nobody has to close it to read, and the phones stay beside it.
+What the reader wrote is on a tint, to the right; an answer is a `Box`, with the pages it comes from under it. While it
+works it says what it is doing, step by step, instead of a moving ornament. The button that asks is the one that stops.
 
 ## A line that opens
 
