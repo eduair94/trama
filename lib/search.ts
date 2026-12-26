@@ -4,6 +4,7 @@ import { CONCERNS } from '@/content/concerns';
 import * as families from '@/content/families';
 import { GUIDE } from '@/content/guide';
 import * as help from '@/content/help';
+import { ADMISSION, CENTRES } from '@/content/inpatient';
 import { LAW_PARTS } from '@/content/law';
 import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
@@ -76,6 +77,7 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/familias': families,
   '/tratamientos': MEANINGS,
   '/recursos': SITES,
+  '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista'],
 };
 
 const build = (): Entry[] => [

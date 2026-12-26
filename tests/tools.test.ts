@@ -143,6 +143,9 @@ describe('what they answer', () => {
     expect(answer.how_to_write_about_it).toContain('PAHO');
   });
   test('filters narrow', () => {
+    // Whoever asks for a place hears what is being investigated there.
+    const [klinos] = ask('find_services', { query: 'klinos' }).results;
+    expect(klinos.known_problems.map(({ status }: Any) => status)).toContain('investigation open');
     expect(ask('find_services', { kind: 'drogas', free: true }).total).toBeLessThan(ask('find_services', { kind: 'drogas' }).total);
     expect(ask('find_benefits', { query: 'boleto' }).results[0].steps.length).toBeGreaterThan(0);
     expect(ask('find_research', { theme: 'suicidio' }).total).toBeGreaterThan(50);

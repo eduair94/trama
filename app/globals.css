@@ -347,6 +347,30 @@
       }
     }
   }
+  /* The same sheet with a picture on top, from edge to edge: it leads, and the arrow stays with the words. */
+  .entry-photo {
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    padding: 0;
+    /* Under the picture, which is 3:2 of the width of the sheet. */
+    &::before {
+      top: calc(100cqw / 1.5 + --spacing(5.5));
+    }
+    & .photo {
+      transition: scale 0.5s var(--ease-settle);
+    }
+    @variant hover {
+      & .photo {
+        scale: 1.03;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      & .photo {
+        scale: none;
+      }
+    }
+  }
   /*
    * A line that opens (`Details`), the only one of its kind. Its spaces are the same everywhere, and e2e/folds.spec.ts
    * measures them: 8px between two of them, 12px from the line to what it opens, 16px at the sides and below.

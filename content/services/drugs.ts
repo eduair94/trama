@@ -1,4 +1,5 @@
 import type { Service } from '@/lib/services';
+import { MINISTRY_LIST } from './inpatient';
 
 export const DROGAS: Service[] = [
   {
@@ -235,9 +236,10 @@ export const DROGAS: Service[] = [
     online: true,
     unknowns: ['Precio', 'Con qué mutualistas tiene convenio', 'Desde qué edad recibe a menores', 'Si la permanencia es voluntaria'],
     caveat:
-      'En una lista del Ministerio de Salud Pública de marzo de 2023 figura con la habilitación pedida, todavía no otorgada. No encontramos una lista más nueva: pedí que te muestren la habilitación. Lo demás sale de la página del propio centro.',
-    checkedOn: '2026-12-24',
+      'En marzo de 2023, una lista del Ministerio de Salud Pública la daba con la habilitación pedida, todavía no otorgada. En otra de marzo de 2024 figura entre los centros habilitados, en Guaná 2019 y en Joaquín de Salterain 1230 (su página dice 1274). Pedí que te muestren la habilitación. Lo demás sale de la página del propio centro.',
+    checkedOn: '2026-12-25',
     sources: [
+      MINISTRY_LIST,
       {
         name: 'MSP, listado de establecimientos psiquiátricos habilitados y en trámite',
         url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-03/Res%20238%202023_removed%20(1).pdf',

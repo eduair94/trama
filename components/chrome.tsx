@@ -82,7 +82,7 @@ export async function Header() {
           <nav aria-label="Secciones">
             {/* As low as a finger allows, so that every section is in sight on a phone without moving the menu. */}
             {SECTIONS.map(({ title, links }) => (
-              <div key={title} className="border-hair px-2 py-0.5 not-first:border-t not-low:pb-2">
+              <div key={title} className="border-hair px-2 py-px not-first:border-t not-low:pb-2">
                 <h2 className="px-2 pt-2.5 font-display text-small text-muted low:hidden">{title}</h2>
                 <ul aria-label={title} className={TWO_COLUMNS}>
                   <NavLinks links={links} className={IN_MENU} currentClassName="bg-blue font-bold text-cream hover:bg-blue" />
