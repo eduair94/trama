@@ -103,7 +103,10 @@ test('conversations are renamed, deleted and brought back, and stay only where t
   await expect(button(page, 'Deshacer')).toBeFocused();
   await button(page, 'Deshacer').click();
   await expect(list).toHaveCount(2);
-  await list.last().getByRole('button', { name: 'Mi trámite' }).click();
+  await list
+    .last()
+    .getByRole('button', { name: /^Mi trámite/ })
+    .click();
   await expect(talk(page)).toContainText(QUESTION);
 
   const stored = () => page.evaluate(() => [Boolean(localStorage.getItem('asistente')), Boolean(sessionStorage.getItem('asistente'))]);

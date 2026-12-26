@@ -599,6 +599,12 @@
       scale: 0.94;
     }
   }
+  .panel-roomy {
+    &.panel {
+      width: 26rem;
+      max-height: min(38rem, var(--available-height));
+    }
+  }
   /* The search over the page: near the top, where its list has room to grow without moving the box. */
   .finder {
     width: 100%;

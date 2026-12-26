@@ -51,7 +51,7 @@ function Aside({
 }) {
   const [open, setOpen] = useOpen();
   return (
-    <Sheet title={title} button={button} open={open} onOpenChange={setOpen}>
+    <Sheet title={title} button={button} open={open} onOpenChange={setOpen} roomy>
       <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pt-1 pb-5">
         {typeof children === 'function' ? children(() => setOpen(false)) : children}
       </div>
@@ -315,12 +315,12 @@ export function Assistant({
   return (
     <div
       data-talking={talking || undefined}
-      className="mx-auto w-full max-w-page px-5 md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:gap-10 scriptless:block"
+      className="mx-auto w-full max-w-page md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:gap-5 scriptless:block"
     >
       <section
         data-chrome
         aria-labelledby="conversaciones"
-        className="top-header max-h-[calc(100dvh-var(--spacing-header))] space-y-3 self-start overflow-y-auto overscroll-contain py-6 max-md:hidden md:sticky scriptless:hidden"
+        className="top-header max-h-[calc(100dvh-var(--spacing-header))] space-y-3 self-start overflow-y-auto overscroll-contain py-6 pl-5 max-md:hidden md:sticky scriptless:hidden"
       >
         <Button type="button" className="w-full" onClick={begin}>
           <Icon name="add" />
@@ -335,7 +335,7 @@ export function Assistant({
       <div className="flex min-h-[calc(100dvh-var(--spacing-header))] min-w-0 flex-col">
         <div
           data-chrome
-          className="top-header z-10 -mx-5 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 md:hidden scriptless:hidden pinned:sticky"
+          className="top-header z-10 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 md:hidden scriptless:hidden pinned:sticky"
         >
           <Aside
             title="Tus conversaciones"
@@ -358,7 +358,12 @@ export function Assistant({
             how()
           )}
         </div>
-        <div className={cx('mx-auto w-full max-w-text flex-1', talking ? 'pt-4 pb-4 md:pt-8' : 'flex flex-col justify-center gap-6 py-6')}>
+        <div
+          className={cx(
+            'mx-auto w-full max-w-[calc(var(--container-text)+40px)] flex-1 px-5',
+            talking ? 'pt-4 pb-4 md:pt-8' : 'flex flex-col justify-center gap-6 py-6',
+          )}
+        >
           <div className={talking ? 'sr-only' : 'stack'}>
             <h1 ref={heading} tabIndex={-1} className="text-h2 outline-none">
               {title}
@@ -380,10 +385,10 @@ export function Assistant({
               )}
               {/* As tall as the room there is, so that the question can be at its top. */}
               <div key="last" className="min-h-[calc(100dvh-var(--spacing-header)-11rem)] space-y-5">
-                <div ref={lastQuestion} tabIndex={-1} className="scroll-mt-8 outline-none md:scroll-mt-0">
+                <div ref={lastQuestion} tabIndex={-1} className="scroll-mt-12 outline-none md:scroll-mt-0">
                   <Asked text={turns[question]!.text} />
                 </div>
-                <div role="status" className="space-y-4 empty:hidden">
+                <div role="status" className={cx('space-y-4', !busy && 'mb-0!')}>
                   {busy && (
                     <>
                       {inDanger && phones}
@@ -402,19 +407,19 @@ export function Assistant({
                   </div>
                 )}
                 {!busy && last?.by === 'reader' && <Again onAgain={again} />}
-                <div ref={end} />
+                <div ref={end} className="scroll-mb-36" />
               </div>
             </section>
           )}
         </div>
-        <div data-chrome className="bottom-0 z-10 -mx-5 bg-paper px-5 pt-2 pb-3 pinned:sticky">
+        <div data-chrome className="bottom-0 z-10 bg-paper px-5 pt-2 pb-3 pinned:sticky">
           <div className="relative mx-auto max-w-text">
             {below && talking && (
               <Button
                 type="button"
                 aria-label="Ir al final"
                 onClick={() => end.current!.scrollIntoView({ block: 'end' })}
-                className="absolute -top-16 left-1/2 size-11 -translate-x-1/2 rounded-full px-0 shadow-lift"
+                className="absolute -top-15 right-0 size-11 rounded-full px-0 shadow-lift"
               >
                 <Icon name="down" />
               </Button>
@@ -454,7 +459,7 @@ export function Assistant({
                     strong
                     formNoValidate={busy}
                     aria-label={busy ? 'Parar' : 'Preguntar'}
-                    onClick={(event) => event.detail > 1 && event.preventDefault()}
+                    onClick={(event) => busy && event.detail > 1 && event.preventDefault()}
                     className="ml-auto size-11 shrink-0 rounded-full px-0"
                   >
                     {busy ? <span aria-hidden="true" className="size-3.5 bg-current" /> : <Icon name="up" />}

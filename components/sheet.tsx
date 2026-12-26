@@ -38,7 +38,7 @@ export const SheetHead = ({ title, Kit = Drawer, grip = true }: { title: string;
   <>
     {grip && <span aria-hidden="true" className="sheet-grip mx-auto mt-2 h-1.5 w-11 shrink-0 rounded-full bg-line" />}
     <div className="flex shrink-0 items-center justify-between gap-3 py-1.5 pr-1.5 pl-5">
-      <Kit.Title className="text-h3">{title}</Kit.Title>
+      <Kit.Title className="min-w-0 text-h3 wrap-anywhere">{title}</Kit.Title>
       <Kit.Close
         aria-label="Cerrar"
         className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-wash"
@@ -54,6 +54,7 @@ export const SheetHead = ({ title, Kit = Drawer, grip = true }: { title: string;
  * takes away, and a panel beside the button on a wide screen. `tall`: what it holds changes while it is open, so it
  * keeps its height. `first`: what takes the focus where there is no keyboard to cover the page. `button`: another one than
  * the box with the answer. `after`: what takes the focus when it closes, if it is not that button.
+ * `roomy`: it holds text and forms, so its panel is wider.
  */
 export function Sheet({
   title,
@@ -64,6 +65,7 @@ export function Sheet({
   first,
   button,
   after,
+  roomy,
   children,
 }: {
   title: string;
@@ -74,6 +76,7 @@ export function Sheet({
   first?: RefObject<HTMLElement | null>;
   button?: ReactElement;
   after?: () => HTMLElement | null | undefined;
+  roomy?: boolean;
   children: ReactNode;
 }) {
   const wide = useWide();
@@ -86,7 +89,12 @@ export function Sheet({
       // With a finger, the sheet itself: no keyboard over the answers, and no ring around a button.
       initialFocus={(by) => (by === 'touch' ? box.current : (first?.current ?? true))}
       finalFocus={() => after?.() ?? true}
-      className={cx(wide ? 'panel' : 'sheet', tall && !wide && 'sheet-tall', 'flex flex-col border border-hair bg-surface text-ink')}
+      className={cx(
+        wide ? 'panel' : 'sheet',
+        tall && !wide && 'sheet-tall',
+        roomy && 'panel-roomy',
+        'flex flex-col border border-hair bg-surface text-ink',
+      )}
     >
       <SheetHead title={title} Kit={Kit} grip={!wide} />
       {children}

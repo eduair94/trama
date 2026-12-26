@@ -59,9 +59,11 @@ export default function AssistantPage() {
         phones={<HelpBox />}
         paid={paysForAnswers()}
       />
-      <Body className="max-w-text not-scriptless:hidden">
-        <About />
-      </Body>
+      <noscript>
+        <Body className="max-w-text">
+          <About />
+        </Body>
+      </noscript>
     </>
   );
 }

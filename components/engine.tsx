@@ -201,6 +201,7 @@ export function EngineChoice({
       open={Boolean(open)}
       onOpenChange={(next) => onOpen(next && 'ways')}
       after={after}
+      roomy
       button={
         <Button quiet className="min-w-0 text-left wrap-anywhere scriptless:hidden">
           <span>
