@@ -13,6 +13,8 @@ vi.stubEnv('OPENAI_API_KEY', '');
 /** Stands for the company of a key: what it was asked, and what it answers in turn. */
 const asked: { url: string; key?: string; body: Record<string, any> }[] = [];
 let script: (object | number)[] = [];
+/** To every question: one that is stopped halfway may arrive late, and must not take the answer of the next. */
+let always: object | undefined;
 let danger = 'NO';
 const KEY = 'sk-clave-secreta-de-quien-lee';
 const calls = (...all: [string, object][]) => ({
@@ -44,7 +46,7 @@ beforeAll(async () => {
       return say({ data: ['models/gemini-flash-latest', 'models/gemini-3.5-pro', 'models/gemini-embedding-2'].map((id) => ({ id })) });
     if (!body.tools) return say({ choices: [{ message: { role: 'assistant', content: danger } }] });
     asked.push({ url: request.url!, key, body });
-    const next = script.shift() ?? 500;
+    const next = script.shift() ?? always ?? 500;
     if (typeof next === 'number') return say({ error: { message: 'secreto de quien pregunta' } }, next);
     say({ choices: [{ message: next }] });
   });
@@ -66,6 +68,7 @@ afterAll(() => {
 beforeEach(() => {
   asked.length = 0;
   script = [];
+  always = undefined;
   danger = 'NO';
 });
 
@@ -107,12 +110,12 @@ describe('with a key of the reader', () => {
   });
 
   test('danger that the words do not show is seen by the model, asked apart or while it answers', async () => {
+    always = answers('Una respuesta.');
     for (danger of ['Sí.', 'SI', '**sí**']) {
-      script = [answers('Una respuesta.')];
       expect(await ask('Ya regalé mis cosas'), danger).toMatchObject({ only: 'phones' });
     }
     danger = 'NO';
-    script = [answers('Una respuesta.', { danger: true })];
+    always = answers('Una respuesta.', { danger: true });
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
   });
 
