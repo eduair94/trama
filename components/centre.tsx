@@ -16,6 +16,7 @@ import {
 import { whereOf } from '@/lib/services';
 import { decimal, plural } from '@/lib/text';
 import { Bars } from './bars';
+import { PhotoWindow } from './photo-window';
 import { Drawing } from './symbols';
 import { Bullets, cx, Day, Details, Inside, Outside, Phone, Row, Section, Small, Sources, TitleLink } from './ui';
 
@@ -205,26 +206,30 @@ export const Credits = ({ photos }: { photos: Photo[] }) => {
   );
 };
 
-/** Its pictures at the top of its page: one large and the others under it. */
-export const Gallery = ({ photos }: { photos: Photo[] }) => {
-  const [main, ...others] = photos;
-  if (!main) return null;
-  return (
+/** Its pictures at the top of its page: one large and the others under it. A press opens them over the whole window. */
+export const Gallery = ({ photos }: { photos: Photo[] }) =>
+  photos.length > 0 && (
     <figure className="mb-9">
-      <Picture photo={main} first sizes="(width >= 75rem) 740px, (width >= 54rem) 58vw, 92vw" className="rounded-card" />
-      {others.length > 0 && (
-        <div className="mt-3 grid grid-cols-3 gap-3">
-          {others.map((photo) => (
-            <Picture key={photo.file} photo={photo} sizes="(width >= 75rem) 240px, 30vw" className="rounded-card" />
-          ))}
-        </div>
-      )}
+      <PhotoWindow
+        slides={photos.map((photo, index) => ({
+          file: photo.file,
+          alt: photo.alt,
+          large: address(photo, 960),
+          small: (
+            <Picture
+              photo={photo}
+              first={!index}
+              sizes={index ? '(width >= 75rem) 240px, 30vw' : '(width >= 75rem) 740px, (width >= 54rem) 58vw, 92vw'}
+            />
+          ),
+          credit: <Credits photos={[photo]} />,
+        }))}
+      />
       <figcaption className="mt-2">
         <Credits photos={photos} />
       </figcaption>
     </figure>
   );
-};
 
 /** Before what the centre says of itself: whoever is choosing has to know. */
 export const Precedents = ({ centre }: { centre: Centre }) =>

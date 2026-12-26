@@ -21,10 +21,11 @@ export const ServiceList = ({ services }: { services: Service[] }) => (
   </Entries>
 );
 
+/** Side by side while they fit. One that says whose it is takes the whole line. */
 export const Phones = ({ phones }: { phones: ServicePhone[] }) => (
-  <ul className="space-y-2">
+  <ul className="flex flex-wrap gap-2">
     {phones.map(({ number, note }) => (
-      <li key={number + note}>
+      <li key={number + note} className={note ? 'basis-full' : undefined}>
         <Phone number={number} />
         {note && <span className="text-small"> {note}</span>}
       </li>

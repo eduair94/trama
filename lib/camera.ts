@@ -1,4 +1,4 @@
-/* What part of a map is in view. The view is kept in units of the map, so a window that turns or changes size needs no sum. */
+/* What part of a map, or of a picture, is in view. The view is kept in units of the map, so a window that turns or changes size needs no sum. */
 
 export type Point = readonly [x: number, y: number];
 export interface Size {
@@ -36,8 +36,8 @@ export const moved = (view: View, [x, y]: Point, map: Size, box: Size): View => 
 };
 
 /** Closer or farther by `factor`. What is `at` that place, in pixels from the middle of the box, stays there. */
-export const zoomed = (view: View, factor: number, map: Size, box: Size, at: Point = [0, 0]): View => {
-  const zoom = between(view.zoom * factor, 1, MOST);
+export const zoomed = (view: View, factor: number, map: Size, box: Size, at: Point = [0, 0], most = MOST): View => {
+  const zoom = between(view.zoom * factor, 1, most);
   if (zoom === 1) return wholeOf(map);
   const [before, after] = [scaleOf(view, map, box), scaleOf({ ...view, zoom }, map, box)];
   if (!before) return view;
