@@ -593,13 +593,13 @@ export function candidatesOf(found: Found[]) {
   return merge(found.filter((record) => !isOut(record))).filter(mayBelong);
 }
 
-/** What the model says of each work. It may skip one: those are asked again, once. */
+/** What the model says of each work. It may skip one: those are asked again, once a run, and not answered from what is stored. */
 export async function readingsOf(batch: Found[], question: (prompt: string, turn?: string) => Promise<z.infer<typeof Reading>>) {
   const readings = new Map<Found, Reading>();
-  for (const turn of [undefined, 'again']) {
+  for (const turn of [undefined, new Date().toISOString()]) {
     const left = batch.filter((work) => !readings.has(work));
     if (!left.length) break;
-    const { works } = await question(left.map(card).join('\n\n'), turn);
+    const { works } = await question(left.map((work, index) => card(work, index)).join('\n\n'), turn);
     left.forEach((work, index) => {
       const reading = works.find(({ n }) => n === index + 1);
       if (reading) readings.set(work, reading);

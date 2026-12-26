@@ -224,10 +224,17 @@ describe('what somebody reads before a new reading is published', () => {
     const [one, two] = [found({ id: 'UY_1' }), found({ id: 'UY_2', title: 'Otro trabajo' })];
     const reading = { mental: true, country: 'uruguay' as const, themes: [], ages: [], groups: [], methods: [], departments: [] };
     const asked: string[] = [];
-    const first = async (prompt: string) => (asked.push(prompt), { works: [{ n: 1, about: `Respuesta ${asked.length}.`, ...reading }] });
+    const turns: (string | undefined)[] = [];
+    const first = async (prompt: string, turn?: string) => (
+      asked.push(prompt),
+      turns.push(turn),
+      { works: [{ n: 1, about: `Respuesta ${asked.length}.`, ...reading }] }
+    );
     const readings = await readingsOf([one, two], first);
     expect([readings.get(one)?.about, readings.get(two)?.about]).toEqual(['Respuesta 1.', 'Respuesta 2.']);
     expect(asked[1]).not.toContain(one.title);
+    // The stored answer is the one that skipped it.
+    expect(turns).toEqual([undefined, expect.any(String)]);
     const silent = await readingsOf([one], async () => ({ works: [] }));
     expect(silent.size).toBe(0);
   });

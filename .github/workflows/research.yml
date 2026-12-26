@@ -74,13 +74,6 @@ jobs:
       - name: Stop if the model left works unread
         run: |
           if grep '^REVISAR' "$RUNNER_TEMP/log.txt" | sed 's/^/::error::/'; then exit 1; fi
-      # The cache is gone after a week that nobody reads it. This copy stays, to put back in `data` by hand.
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: answers-${{ github.run_attempt }}
-          path: data
-          retention-days: 90
       # A test that fails here is not a fault of the run: it names a text the catalog has outgrown. The issue lists them,
       # and CI fails on the pull request until they are written again.
       - name: Write the issue
@@ -122,3 +115,10 @@ jobs:
           git commit -m 'data: monthly reading of the research catalog' -- content/research.json
           git push --force origin "$BRANCH"
           gh issue create --title "$ISSUE: lectura del $(date +%F)" --body-file "$RUNNER_TEMP/issue.md"
+      # The cache is gone after a week that nobody reads it. This copy stays, for whoever goes on with the run at home.
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: answers-${{ github.run_attempt }}
+          path: data
+          retention-days: 90
