@@ -74,6 +74,10 @@ with a free licence, whose author and terms go under them (`Credits`). They lead
 that a place admits nobody new or is being rebuilt, goes over them on a light label, and never any other text. Without a picture
 the drawing of a house on blue takes its place. Under the pointer a picture grows a little; with reduced motion it stays.
 
+In the page of a centre a press opens them over the whole window (`PhotoWindow`), one after the other with a finger, the
+arrows or the buttons, and closer with two fingers, a double tap or the buttons, with the same camera as the map
+(`components/window.tsx`). Its description and its credit stay under it. Without JavaScript the picture leads to the large one.
+
 ## What goes first
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide

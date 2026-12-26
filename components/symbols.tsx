@@ -143,6 +143,7 @@ const ICONS = {
   up: 'M10 16.5v-13M4.5 9L10 3.5 15.5 9',
   down: 'M10 3.5v13M4.5 11l5.5 5.5 5.5-5.5',
   open: 'M5.5 8l4.5 4.5L14.5 8',
+  whole: 'M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4',
 } as const;
 export const Icon = ({ name, className = 'size-5' }: { name: keyof typeof ICONS; className?: string }) => (
   <svg
