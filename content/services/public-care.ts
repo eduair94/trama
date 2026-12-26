@@ -1424,7 +1424,12 @@ export const PUBLICO: Service[] = [
       'Para una consulta con especialista, la pide tu médico en la historia clínica y el hospital te llama con día y hora.',
       'La consulta particular existe para cualquier persona.',
     ],
-    offers: ['Psiquiatría (piso 3, ala este)', 'Emergencia las 24 horas', 'Internación breve en salud mental', 'Consulta particular'],
+    offers: [
+      'Psiquiatría (piso 3, ala este)',
+      'Emergencia las 24 horas, también psiquiátrica',
+      'Internación breve en salud mental',
+      'Consulta particular',
+    ],
     access: [
       'Tener más de 15 años y ser usuario de ASSE de su área.',
       'La consulta con especialista la solicita el médico tratante.',
