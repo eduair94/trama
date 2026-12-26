@@ -5,6 +5,7 @@ import { THEMES } from '@/content/research-vocabulary';
 import { longDate, shortDate, today } from './dates';
 import { EDITIONS, issueOf } from './newsletter';
 import { pageInfo, type Tone } from './pages';
+import { articleBySlug, labelOf } from './articles';
 import { AREAS, benefitBySlug, whereOf as whereGiven } from './benefits';
 import { concernAt, SECTIONS, type SectionKey } from './concerns';
 import { deadlines } from './processes';
@@ -113,6 +114,19 @@ const benefit = (slug: string): Card | undefined => {
   return found && { kicker: `Beneficios. ${AREAS[found.area]}`, title: found.name, note: whereGiven(found), tone: 'blue', symbol: 'ley' };
 };
 
+const article = (slug: string): Card | undefined => {
+  const found = articleBySlug(slug);
+  return (
+    found && {
+      kicker: labelOf(found.category),
+      title: found.heading,
+      tone: 'blue',
+      symbol: 'libro',
+      sensitive: found.sensitive,
+    }
+  );
+};
+
 /** Subjects that never travel without the help line. */
 export const isDelicate = (subjects: string[]) => subjects.includes('suicidio') || subjects.includes('violencia');
 
@@ -138,6 +152,7 @@ function wordsOf(path: string): Card | undefined {
   if (section === 'seguimiento' && !edition) return commitment(slug);
   if (section === 'servicios' && !edition) return service(slug);
   if ((section === 'adicciones' || section === 'trastornos') && !edition) return concern(section, slug);
+  if (section === 'temas' && !edition) return article(slug);
   if (section === 'beneficios' && !edition) return benefit(slug);
   if (section === 'boletin') return issue(slug, edition);
   return undefined;

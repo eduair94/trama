@@ -12,13 +12,13 @@ const MAX_PICTURE_BYTES = 3_500_000;
 type Pdf = Awaited<ReturnType<typeof getDocumentProxy>>;
 
 /** Opens a PDF for `read`, with the numbers of the pages that count, and closes it. */
-async function withPdf<T>(bytes: ArrayBuffer, read: (pdf: Pdf, pages: number[]) => Promise<T>) {
+async function withPdf<T>(bytes: ArrayBuffer, read: (pdf: Pdf, pages: number[]) => Promise<T>, most = MAX_PAGES) {
   // Verbosity 0: errors only. Worn fonts fill the log of the job with warnings.
   const pdf = await getDocumentProxy(new Uint8Array(bytes), { verbosity: 0 });
   try {
     return await read(
       pdf,
-      Array.from({ length: Math.min(pdf.numPages, MAX_PAGES) }, (_, index) => index + 1),
+      Array.from({ length: Math.min(pdf.numPages, most) }, (_, index) => index + 1),
     );
   } finally {
     await pdf.loadingTask.destroy();
@@ -26,8 +26,8 @@ async function withPdf<T>(bytes: ArrayBuffer, read: (pdf: Pdf, pages: number[]) 
 }
 
 /** Only the text, for who does not need to know what is in pictures. */
-export const pdfText = (bytes: ArrayBuffer) =>
-  withPdf(bytes, async (pdf, pages) => (await extractText(pdf, { pages, mergePages: true })).text.trim());
+export const pdfText = (bytes: ArrayBuffer, most?: number) =>
+  withPdf(bytes, async (pdf, pages) => (await extractText(pdf, { pages, mergePages: true })).text.trim(), most);
 
 export interface PdfContent {
   /** The text of each page and its pictures (tables, scanned text), as PNG, from top to bottom. */

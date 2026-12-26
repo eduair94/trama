@@ -152,6 +152,13 @@ export default function Method() {
         Los montos y los requisitos cambian. Cada página dice qué día se leyó, qué no encontramos y de dónde sale. Antes de hacer un
         trámite, confirmá en el organismo.
       </p>
+      <h2>Temas</h2>
+      <p>
+        Las páginas de <Inside href="/temas">Temas</Inside> responden preguntas que la gente hace en los buscadores de Uruguay. Las escribe
+        la inteligencia artificial, que suma algunas cada día. Un programa comprueba que cada cifra y cada gráfico salgan de una frase
+        copiada de la fuente que se enlaza, y que no haya dosis ni diagnósticos. Al sumar o cambiar una, otro programa abre cada fuente y
+        busca esa frase. Ninguna persona las revisa antes de que salgan. Las ilustraciones hechas con IA lo dicen al pie.
+      </p>
       <h2>Guías de consulta y apps</h2>
       <p>
         <Inside href="/consulta">Tu consulta con el psiquiatra</Inside> y la <Inside href="/familias">guía para familiares</Inside> resumen

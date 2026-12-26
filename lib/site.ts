@@ -35,6 +35,7 @@ export const SECTIONS = [
       { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },
       { href: '/adicciones', label: 'Adicciones', about: 'Por dónde empezar, teléfonos y grupos' },
       { href: '/trastornos', label: 'Trastornos', about: 'Por dónde empezar y qué grupos hay' },
+      { href: '/temas', label: 'Temas', about: 'Respuestas a lo que más se busca' },
       { href: '/consulta', label: 'Tu consulta', about: 'Qué contar y qué preguntar al psiquiatra' },
       { href: '/familias', label: 'Para familiares', about: 'Cómo acompañar y cómo cuidarte' },
       { href: '/apps', label: 'Apps', about: 'Qué dicen los estudios y cuánto cuestan' },
