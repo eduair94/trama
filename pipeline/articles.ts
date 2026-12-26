@@ -204,13 +204,13 @@ export async function loadArticles(files: Files) {
   const isStored = ({ slug }: { slug: string }) => stored.some((one) => one.slug === slug);
   // Those that readers already have go first: when two compete, the new one is refused.
   const coming = read.flatMap(({ article }) => article ?? []).sort((one, other) => Number(isStored(other)) - Number(isStored(one)));
-  const alone = stored.filter(({ slug }) => !coming.some((one) => one.slug === slug));
   // One that is refused is not there for the others to lead to: they are looked at again without it.
   for (let before = -1; before < refused.size;) {
     before = refused.size;
     const left = coming.filter(({ slug }) => !refused.has(`${slug}.json`));
     const slugs = new Set([...stored, ...left].map(({ slug }) => slug));
-    const others = [...alone];
+    // Of one whose new version was refused, readers still have the one before.
+    const others = stored.filter(({ slug }) => !left.some((one) => one.slug === slug));
     for (const article of left) {
       const found = problemsBy(() => problemsOfArticle(article, { slugs, images, others }));
       if (found.length) refused.set(`${article.slug}.json`, found);
@@ -230,7 +230,9 @@ export async function loadArticles(files: Files) {
     lines.push(`${path}: publicada`);
   }
 
-  const waitsFor = (slug: string) => !complete || read.some(({ path, text }) => refused.has(path) && text.includes(`"${slug}"`));
+  const waitsFor = (slug: string) =>
+    !complete ||
+    read.some(({ path, text, article }) => refused.has(path) && (article ? article.formerly?.includes(slug) : text.includes(`"${slug}"`)));
   const kept = gone.filter((path) => isArticle(path) && waitsFor(slugOf(path)));
   for (const path of gone.filter((path) => isArticle(path) && !kept.includes(path)))
     transaction(() => {
@@ -253,4 +255,10 @@ export async function loadArticles(files: Files) {
   for (const path of kept) lines.push(`${path}: sigue publicada hasta que llegue la que la reemplaza`);
   if (complete) run('INSERT INTO settings (name, value) VALUES (?1, ?2) ON CONFLICT (name) DO UPDATE SET value = ?2', ARTICLES_READ, now());
   return lines;
+}
+
+/** What the job runs. From its first time on, `ARTICLES_READ` tells how long the pages have not come. */
+export async function bringArticles() {
+  run('INSERT OR IGNORE INTO settings (name, value) VALUES (?, ?)', ARTICLES_READ, now());
+  return loadArticles(await fromRepository());
 }

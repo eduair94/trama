@@ -1,5 +1,5 @@
 import { closeIssues } from '@/lib/newsletter';
-import { fromRepository, loadArticles } from './articles';
+import { bringArticles } from './articles';
 import { collect } from './collect';
 import { sendIssues } from './newsletter';
 import { notify } from './notify';
@@ -20,7 +20,7 @@ const orTell = (what: string, lines: Promise<string[]>) =>
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   // The pages of /temas ride along: the timer that runs `collect` is on the server and knows no other name.
   collect: async () => {
-    const pages = await orTell('temas', fromRepository().then(loadArticles));
+    const pages = await orTell('temas', bringArticles());
     return [...pages, ...(await collect())];
   },
   triage,

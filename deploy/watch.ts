@@ -36,7 +36,7 @@ export function problemsOf(health: Health | undefined, at = new Date()): Problem
   if (!health?.ok) return { down: { count: 1 } };
   const hoursSince = (moment: string) => (at.getTime() - Date.parse(moment)) / 3_600_000;
   const isReading = hoursSince(health.lastRead ?? '') < HOURS_WITHOUT_READING;
-  const isWithoutPages = health.lastArticles && hoursSince(health.lastArticles) > HOURS_WITHOUT_PAGES;
+  const isWithoutPages = health.lastArticles !== undefined && !(hoursSince(health.lastArticles ?? '') <= HOURS_WITHOUT_PAGES);
   const { waiting, newest } = health;
   const person = (name: Waiting) => ({ count: waiting[name], last: newest?.[name] ?? 0 });
   const all: Problems = {

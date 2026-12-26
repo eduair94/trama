@@ -34,6 +34,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          set -o pipefail
           if [ -z "$BASE" ]; then npm run temas --silent -- --fuentes; exit; fi
           git diff -z --name-only --diff-filter=AMR "$BASE" HEAD -- ':(glob)content/temas/*.json' |
             xargs -0 -r npm run temas --silent -- --fuentes

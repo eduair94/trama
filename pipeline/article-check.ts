@@ -70,19 +70,29 @@ function leadsSomewhere(href: string, siblings: ReadonlySet<string>) {
   if (!URL.canParse(href, here)) return false;
   const { origin, pathname, searchParams } = new URL(href, here);
   if (origin !== here) return false;
-  if (pageInfo(pathname)) return true;
   const list = pathname.slice(0, pathname.lastIndexOf('/'));
-  if (list === '/temas' && siblings.has(pathname.slice('/temas/'.length))) return true;
+  // Not what the database has: one of those may be leaving right now.
+  if (list === '/temas') return siblings.has(pathname.slice('/temas/'.length));
+  if (pageInfo(pathname)) return true;
   return Object.hasOwn(HAS, list) && !isMissing(pathname, searchParams);
 }
 
 const DOSE = /\b\d+(?:[.,]\d+)? ?(?:mg|mcg|ug|ml|miligramos?|microgramos?|gotas|comprimidos?|pastillas?)\b/;
 /** What a figure of a chart or a column of a table can be measured in. */
 const DOSE_UNIT = /\b(?:mg|mcg|ug|ml|miligramos?|microgramos?|gotas)\b/;
+const PIECES = /\b(?:comprimidos?|pastillas?)\b/;
 /** Said to a reader, it is a diagnosis or an order that only a professional can give. */
 const PRESCRIBES =
   /\b(?:deja|suspende|baja|subi|aumenta|cambia) (?:de tomar |la dosis|la medicacion|el antidepresivo|las pastillas)|\btenes (?:depresion|ansiedad|tdah|autismo|un trastorno)\b/;
 const NOT_OUR_STYLE = /[—–!¡]/;
+
+/** Every page is compared with all the others, and there will be hundreds. */
+const seen = new Map<string, string>();
+function plainOnce(text: string) {
+  const known = seen.get(text) ?? plain(text);
+  seen.set(text, known);
+  return known;
+}
 
 export interface Around {
   slugs: ReadonlySet<string>;
@@ -193,10 +203,16 @@ export function problemsOfArticle(article: Article, { slugs, images, others }: A
     const found = pattern.exec(plainText);
     if (found) say(`El texto ${why}: «${found[0]}».`);
   }
-  const units = blocks.flatMap((block) =>
-    block.type === 'table' ? block.columns.map(({ label }) => label) : 'unit' in block ? [block.unit ?? ''] : [],
-  );
-  for (const unit of units.filter((one) => DOSE_UNIT.test(plain(one)))) say(`Mide en dosis: «${unit.trim()}».`);
+  const units = blocks.flatMap((block) => ('unit' in block ? [block.unit ?? ''] : []));
+  const names = blocks.flatMap((block) => [
+    ...('caption' in block ? [block.caption ?? ''] : []),
+    ...(block.type === 'table' ? block.columns.map(({ label }) => label) : []),
+  ]);
+  for (const one of [
+    ...units.filter((unit) => PIECES.test(plain(unit))),
+    ...[...units, ...names].filter((name) => DOSE_UNIT.test(plain(name))),
+  ])
+    say(`Mide en dosis: «${one.trim()}».`);
   for (const line of written.filter((one) => NOT_OUR_STYLE.test(one))) say(`Sin rayas ni signos de exclamación: «${line.slice(0, 80)}».`);
 
   // Worth a page of its own.
@@ -211,7 +227,7 @@ export function problemsOfArticle(article: Article, { slugs, images, others }: A
   if (article.checkedOn < article.publishedOn) say('Se revisó antes de publicarse.');
 
   // One page for each thing people look for: two would compete with each other.
-  const same = (one: string, other: string) => plain(one) === plain(other);
+  const same = (one: string, other: string) => plainOnce(one) === plainOnce(other);
   for (const other of others.filter(({ slug }) => slug !== article.slug)) {
     if (same(other.title, article.title)) say(`Tiene el mismo título que ${other.slug}.`);
     if (other.searches.some((search) => same(search, article.searches[0]!))) say(`«${article.searches[0]}» ya lo responde ${other.slug}.`);
@@ -223,11 +239,20 @@ export function problemsOfArticle(article: Article, { slugs, images, others }: A
 
 /**
  * Letters and digits only: a page puts spaces, line ends and marks where the reader does not see them, and a PDF joins "fi"
- * in one sign. What stands between two digits stays, or "1,5" would be found in "15".
+ * in one sign. Between two digits something stays, or "1,5" would be found in "15".
  */
-const joined = (text: string) => plain(text.normalize('NFKD')).replace(/(?!(?<=\d)[.,]\d)[^a-z0-9]/g, '');
-/** The quotes that are not, word for word, in the text of the page they come from. */
+const joined = (text: string) =>
+  plain(text.normalize('NFKD')).replace(/[^a-z0-9]+/g, (gap, at: number, whole: string) => {
+    if (!/\d/.test(whole[at - 1] ?? '') || !/\d/.test(whole[at + gap.length] ?? '')) return '';
+    return gap === '.' || gap === ',' ? gap : ' ';
+  });
+/** The quotes that are not, word for word, in the text of the page they come from. A figure at an end of one is a whole figure there too. */
 export function quotesNotIn(pageText: string, quotes: string[]) {
   const page = joined(pageText);
-  return quotes.filter((quote) => !page.includes(joined(quote)));
+  return quotes.filter((quote) => {
+    const words = joined(quote);
+    const start = /^\d/.test(words) ? '(?<!\\d|\\d[.,])' : '';
+    const end = /\d$/.test(words) ? '(?!\\d|[.,]\\d)' : '';
+    return !new RegExp(start + words.replaceAll('.', '\\.') + end).test(page);
+  });
 }

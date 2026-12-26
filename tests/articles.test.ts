@@ -146,6 +146,9 @@ test('a quote is found across the marks and line ends of its page, and one that 
 test('a figure is not found in another one that has the same digits', () => {
   expect(quotesNotIn('Llegó al 15 % de las personas.', ['Llegó al 1,5 % de las personas'])).toHaveLength(1);
   expect(quotesNotIn('Llegó al 1,5 %\nde las personas.', ['Llegó al 1,5 % de las personas'])).toEqual([]);
+  const page = 'Fue el 1,5 % de los casos en 2022, 15 personas de 2.500 consultas; se internaron 150 mil.';
+  expect(quotesNotIn(page, ['5 % de los casos', '500 consultas', 'se internaron 15', 'en 202'])).toHaveLength(4);
+  expect(quotesNotIn(page, ['1,5 % de los casos', '15 personas', '2.500 consultas', 'de los casos en 2022'])).toEqual([]);
 });
 
 test('a map without departments and an address with the other bar are not the shape of a page', () => {
@@ -266,6 +269,24 @@ describe('bringing them to the database', () => {
     expect(lines).not.toMatch(new RegExp(`${SLUG}\\.json: NO`));
   });
 
+  test('a page keeps its search while its new version is refused', async () => {
+    await loadArticles(files(ALL));
+    const rival = edited((doc) => Object.assign(doc, { title: 'Rival', formerly: [] }));
+    const lines = await loadArticles(
+      files({ ...ALL, [`${SLUG}.json`]: edited((doc) => (doc.summary = ['Son 987.'])), 'rival.json': rival }),
+    );
+    expect(lines.join('\n')).toMatch(new RegExp(`rival\\.json: NO SE PUBLICA.*ya lo responde ${SLUG}`));
+  });
+
+  test('a page withdrawn on purpose goes, whatever a refused one says, and nobody is led to it', async () => {
+    const other = (change: object) => edited((doc) => Object.assign(doc, { title: 'Otra', searches: ['otra'], formerly: [], ...change }));
+    await loadArticles(files({ ...ALL, 'otra.json': other({}) }));
+    const image = { 'imagenes/un-circulo.webp': IMAGE };
+    const lines = await loadArticles(files({ ...image, 'otra.json': other({ related: [`/temas/${SLUG}`] }) }));
+    expect(lines.join('\n')).toMatch(/otra\.json: NO SE PUBLICA.*no lleva/);
+    expect(articleBySlug(SLUG)).toBeUndefined();
+  });
+
   test('a page that changes its address keeps the old one until the new one is here', async () => {
     await loadArticles(files(ALL));
     const image = { 'imagenes/un-circulo.webp': IMAGE };
@@ -309,6 +330,21 @@ describe('bringing them to the database', () => {
     expect((await loadArticles(both(wrong))).join('\n')).toMatch(/otra\.json: NO SE PUBLICA.*no lleva/);
     expect(await loadArticles(both(TEXT))).toHaveLength(2);
     expect(findArticles().total).toBe(2);
+  });
+
+  // The time limit of a test is what this one checks: two pages a day are over 700 a year.
+  test('hundreds of pages are compared in a moment', async () => {
+    const many = Object.fromEntries(
+      Array.from({ length: 800 }, (_, index) => {
+        const name = [...String(index)].map((digit) => 'abcdefghij'[Number(digit)]).join('');
+        return [
+          `pagina-${name}.json`,
+          edited((doc) => Object.assign(doc, { title: `Tema ${name}`, searches: [`busca ${name}`], formerly: [] })),
+        ];
+      }),
+    );
+    const { problems: found } = await check(files({ ...many, 'imagenes/un-circulo.webp': IMAGE }));
+    expect(found.size).toBe(0);
   });
 
   test('the last time that everything came is written down', async () => {
