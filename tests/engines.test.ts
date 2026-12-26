@@ -248,6 +248,14 @@ describe('a picture', () => {
     }
   });
 
+  test('without words nor anybody to read it, gets no pages that have nothing to do with it', async () => {
+    expect(await ask('¿Qué es esto y qué puedo hacer?', { by: 'trama' })).toMatchObject({
+      text: 'Para que te escriba una respuesta, elegí quién contesta acá abajo.',
+      from: [],
+      choose: true,
+    });
+  });
+
   test('may say the word itself: it is part of what was read', async () => {
     always = answers('Es una etiqueta.');
     reading = 'PELIGRO: NO\nTRATA DE: etiqueta\nPELIGRO: Si se ingiere, llame al CIAT.\nPeligro: no tocar.';

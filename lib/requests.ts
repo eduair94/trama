@@ -96,8 +96,8 @@ export async function bytesOf(request: Request, max: number) {
 /** More than the longest message of the site, in any letters. */
 const MAX_FORM = 100_000;
 /** What a form sent. A body that is no form counts as an empty one: each endpoint already says what is missing. */
-export async function formOf(request: Request) {
-  const body = await bytesOf(request, MAX_FORM).catch(() => undefined);
+export async function formOf(request: Request, max = MAX_FORM) {
+  const body = await bytesOf(request, max).catch(() => undefined);
   if (!body) return new FormData();
   const headers = { 'Content-Type': request.headers.get('content-type') ?? '' };
   return new Response(body, { headers }).formData().catch(() => new FormData());

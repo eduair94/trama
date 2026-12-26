@@ -1,13 +1,15 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { PROCESSES } from '@/content/processes';
+import { wholeChatsOf } from './account-chats';
 import { all, get, now, run, transaction } from './db';
 import { isTopic, type Topic } from './site';
 import { storiesById, type Story } from './stories';
 import { deleteSubscription } from './subscribers';
 
 /**
- * What a signed-in reader keeps here: a mail, what they follow, the stories they saved and the browsers they asked to be
- * told in. No name, no photo, and nothing about which pages they read.
+ * What a signed-in reader keeps here: a mail, what they follow, the stories they saved, the browsers they asked to be told
+ * in and, only when they say so, their conversations with the assistant (`lib/account-chats.ts`). No name, no photo, and
+ * nothing about which pages they read.
  */
 export interface Account {
   id: number;
@@ -16,6 +18,8 @@ export interface Account {
   /** This visit and the one before: what came in between is new to this reader. */
   seen_at: string;
   seen_before: string;
+  /** Whether their conversations with the assistant are kept: `null` until they answer. */
+  keeps_chats: 0 | 1 | null;
 }
 
 const SESSION_DAYS = 180;
@@ -51,7 +55,7 @@ export function signIn(email: string) {
 /** The account a token opens, while its session lasts. */
 export const accountBy = (token: string) =>
   get<Account & { session: string }>(
-    `SELECT a.id, a.email, a.created_at, a.seen_at, a.seen_before, s.digest session
+    `SELECT a.id, a.email, a.created_at, a.seen_at, a.seen_before, a.keeps_chats, s.digest session
      FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE s.digest = ? AND s.expires_at > ?`,
     digest(token),
     now(),
@@ -162,6 +166,7 @@ export function dataOf(account: Account) {
       'SELECT s.title titulo, s.slug, g.created_at guardada FROM saved g JOIN stories s ON s.id = g.story_id WHERE g.account_id = ?',
       account.id,
     ),
+    conversaciones: wholeChatsOf(account.id),
     boletin: get('SELECT edition edicion, confirmed_at confirmada FROM subscribers WHERE email = ?', account.email) ?? null,
     sesiones: all('SELECT created_at abierta, expires_at vence FROM sessions WHERE account_id = ?', account.id),
     avisos: all('SELECT endpoint direccion, created_at desde FROM devices WHERE account_id = ?', account.id),

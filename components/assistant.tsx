@@ -11,19 +11,20 @@ import {
   type SubmitEvent,
 } from 'react';
 import { ABOUT_IT, MAX_PICTURES, filesIn, pictureFrom, type Picture } from '@/lib/attached';
-import { ASKED, keepChats, keepOpen, openedChat, readChats, saidIn, takeQuestion, withTurns, type Chat, type Turn } from '@/lib/chats';
+import { ASKED, saidIn, takeQuestion, type Turn } from '@/lib/chats';
 import { chooseEngine, chosenEngine, isKept } from '@/lib/chosen';
 import { eventsOf, lastOf, MAX_QUESTION, type Event as Told } from '@/lib/conversation';
 import { nameOf, type Engine } from '@/lib/engines';
 import { plural } from '@/lib/text';
 import { askPuter, canReachPuter, leavePuter, placesOf } from '@/lib/puter';
-import { Chats } from './chats';
+import { Chats, KeepInAccount, NewsOfChats } from './chats';
 import { cx } from './cx';
 import { EngineChoice, EngineWanted } from './engine';
 import { Sheet, useOpen } from './sheet';
 import { Cross, Icon } from './symbols';
 import { Again, Asked, FromTrama, Questions, Said, Steps } from './turns';
 import { Button } from './ui';
+import { useChats, type Owner } from './use-chats';
 
 const FAILED = 'No se pudo contestar. Revisá la conexión y probá de nuevo.';
 const STOPPED = 'Paraste la respuesta.';
@@ -66,9 +67,11 @@ const hasKeyboard = () => matchMedia('(hover: hover)').matches;
 
 /**
  * The conversation with the assistant: what was said, and the box to go on at the foot of the window. Each question goes whole to `/api/asistente` with what was said before, because
- * nobody else keeps it: the conversations are in this browser (`lib/chats.ts`). Without JavaScript the form is the search.
+ * nobody else keeps it: the conversations are in this browser, or in the reader's account (`useChats`). Without JavaScript the
+ * form is the search.
  * `welcome`: what is said before the first question. `about`: what it does and who reads it. `phones`: the box of who to
- * call. `paid`: Trama pays for a model, so nobody has to choose one.
+ * call. `paid`: Trama pays for a model, so nobody has to choose one. `owner`: the account of the reader, when they are in one, and
+ * what they said about keeping conversations there. `enter`: where to go in, when they are not.
  */
 export function Assistant({
   title,
@@ -77,6 +80,8 @@ export function Assistant({
   samples,
   phones,
   paid,
+  owner,
+  enter,
 }: {
   title: string;
   welcome: ReactNode;
@@ -84,16 +89,16 @@ export function Assistant({
   samples: readonly string[];
   phones: ReactNode;
   paid: boolean;
+  owner?: Owner;
+  enter?: string;
 }) {
   const [engine, setEngine] = useState<Engine | undefined>(paid ? { by: 'trama' } : undefined);
   const chosen = useRef(engine);
-  const [chats, setChats] = useState<Chat[]>([]);
-  const [kept, setKept] = useState(false);
-  const [shown, show] = useState<string>();
+  const talks = useChats(owner);
+  const { shown, turns, opening: arriving } = talks;
   /** What it is doing, only while it does. */
   const [steps, setSteps] = useState<string[]>();
   const [inDanger, setInDanger] = useState(false);
-  const [deleted, setDeleted] = useState<Chat[]>();
   const asking = useRef<AbortController>(undefined);
   const box = useRef<HTMLTextAreaElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -112,29 +117,13 @@ export function Assistant({
   const files = useRef<HTMLInputElement>(null);
   /** The ones sent since the page opened, by their small copy: whoever asks again sends what can be read. */
   const wholes = useRef(new Map<string, string>());
-  const turns = chats.find(({ id }) => id === shown)?.turns ?? [];
   const question = turns.findLastIndex(({ by }) => by === 'reader');
-
-  /** The same as in the state, for what goes on while an answer comes. */
-  const now = useRef({ chats, kept });
-  const place = useRef(shown);
-  const change = (next: Partial<typeof now.current>) => {
-    now.current = { ...now.current, ...next };
-    keepChats(now.current.chats, now.current.kept);
-    setChats(now.current.chats);
-    setKept(now.current.kept);
-  };
-  const setShown = (id?: string) => {
-    place.current = id;
-    keepOpen(id);
-    show(id);
-  };
-  const put = (id: string, said: Turn[]) => change({ chats: withTurns(now.current.chats, id, said, Date.now()) });
 
   async function ask(
     text: string,
     before: Turn[] = turns,
-    id: string = shown ?? crypto.randomUUID(),
+    // One that is not there, or whose words did not arrive, is not gone on with: it could be somebody else's.
+    id: string = (turns.length ? shown : undefined) ?? crypto.randomUUID(),
     { pictures, seen }: Pick<Turn, 'pictures' | 'seen'> = {},
   ) {
     const asked = (text.trim() || (pictures ? ABOUT_IT : '')).slice(0, MAX_QUESTION);
@@ -142,14 +131,13 @@ export function Assistant({
     waits.current = false;
     let said: Turn[] = [...before, { by: 'reader', text: asked, ...(pictures && { pictures }), ...(seen && { seen }) }];
     // Also when it is the answer with the phones that is asked for again.
-    const danger = now.current.chats.some((chat) => chat.id === id && chat.turns.some(({ only }) => only === 'phones'));
+    const danger = talks.now().chats.some((chat) => chat.id === id && chat.turns.some(({ only }) => only === 'phones'));
     const stop = new AbortController();
     asking.current = stop;
-    setShown(id);
+    talks.show(id);
     setSteps([]);
     setInDanger(false);
-    setDeleted(undefined);
-    put(id, said);
+    talks.put(id, said, true);
     let help = false;
     let answer: Turn | undefined;
     const by: Engine = chosen.current ?? { by: 'trama' };
@@ -185,34 +173,32 @@ export function Assistant({
     if (asking.current !== stop) return;
     asking.current = undefined;
     setSteps(undefined);
-    put(id, [...said, { ...(answer ?? { by: 'trama', text: FAILED, failed: true }), ...(help && { help }) }]);
+    talks.put(id, [...said, { ...(answer ?? { by: 'trama', text: FAILED, failed: true }), ...(help && { help }) }]);
   }
   const leave = () => {
     const work = asking.current;
     asking.current = undefined;
-    work?.abort();
+    if (!work) return;
+    work.abort();
     setSteps(undefined);
+    talks.settle();
   };
   const open = (id?: string) => {
     leave();
     waits.current = false;
-    setShown(id);
-    setDeleted(undefined);
-  };
-  const remove = (gone: Chat[]) => {
-    if (gone.some(({ id }) => id === shown)) open(undefined);
-    change({ chats: chats.filter((chat) => !gone.includes(chat)) });
-    setDeleted(gone);
+    talks.open(id);
   };
 
   const load = useEffectEvent(() => {
-    now.current = readChats();
     const before = chosenEngine();
     // Trama's may not be there any more.
     chosen.current = before && (before.by !== 'trama' || paid) ? before : paid ? { by: 'trama' } : undefined;
     setEngine(chosen.current);
-    setChats(now.current.chats);
-    setKept(now.current.kept);
+  });
+  const start = useEffectEvent(() => {
+    load();
+    talks.load();
+    answerWaiting();
   });
   const answerWaiting = useEffectEvent(() => {
     const waiting = takeQuestion();
@@ -224,11 +210,8 @@ export function Assistant({
   useEffect(() => {
     // Only a document that began here may talk to Puter. What was asked waits in the browser.
     if (!canReachPuter()) return window.location.reload();
-    load();
-    setShown(openedChat());
-    answerWaiting();
-    // When another tab stops keeping them, this one stays with those it shows.
-    const onStorage = () => (now.current.kept && !readChats().kept ? change({ kept: false }) : load());
+    start();
+    const onStorage = () => load();
     const onAsked = () => answerWaiting();
     window.addEventListener('storage', onStorage);
     window.addEventListener(ASKED, onAsked);
@@ -243,13 +226,15 @@ export function Assistant({
   // The question goes to the top, with room below for its answer. So does the last one of a conversation that is opened.
   const busy = Boolean(steps);
   const seen = useRef<string>(undefined);
+  /** From the account it takes a moment to arrive. */
+  const there = turns.length ? shown : undefined;
   useEffect(() => {
-    if (!busy && seen.current === shown) return;
-    seen.current = shown;
+    if (!busy && seen.current === there) return;
+    seen.current = there;
     lastQuestion.current?.scrollIntoView({ block: 'start', behavior: busy ? 'auto' : 'instant' });
     // The button that asked it is gone.
     if (busy && document.activeElement === document.body) lastQuestion.current?.focus({ preventScroll: true });
-  }, [busy, shown]);
+  }, [busy, there]);
   // More to read under the box: a button takes there.
   const talking = turns.length > 0;
   useEffect(() => {
@@ -267,8 +252,8 @@ export function Assistant({
     event.preventDefault();
     // The same button stops it: the focus has nowhere to go if one takes the place of the other.
     if (asking.current) return asking.current.abort();
-    // A picture that is still being opened goes with its question.
-    if (opening) return void (waits.current = true);
+    // A picture that is still being opened goes with its question, and the question after what was said before.
+    if (opening || arriving) return void (waits.current = true);
     if (!box.current!.value.trim() && !added.length) return;
     for (const { small, whole } of added) wholes.current.set(small, whole);
     void ask(box.current!.value, undefined, undefined, added.length ? { pictures: added.map(({ small }) => small) } : {});
@@ -303,11 +288,11 @@ export function Assistant({
     );
   };
   useEffect(() => {
-    if (opening || !waits.current) return;
+    if (opening || arriving || !waits.current) return;
     waits.current = false;
     // Pressing the button while an answer comes is what stops it.
     if (!asking.current) box.current!.form!.requestSubmit();
-  }, [opening]);
+  }, [opening, arriving]);
   /** What is pasted or dropped, when it is a file. Words go on to the box. */
   const take = (event: { preventDefault: () => void }, data: DataTransfer | null) => {
     const found = filesIn(data);
@@ -330,10 +315,11 @@ export function Assistant({
     picked.current = true;
     setChoosing(false);
     // As the conversation is now: checking a key takes a while, and the reader may have gone on in it or opened another.
-    const here = now.current.chats.find(({ id }) => id === place.current)?.turns ?? [];
+    const { chats, shown: id } = talks.now();
+    const here = chats.find((chat) => chat.id === id)?.turns ?? [];
     const at = here.findLastIndex(({ by }) => by === 'reader');
     // What was asked before choosing gets its answer now.
-    if (next && here.at(-1)?.choose && !asking.current) void ask(here[at]!.text, here.slice(0, at), place.current, here[at]);
+    if (next && here.at(-1)?.choose && !asking.current) void ask(here[at]!.text, here.slice(0, at), id, here[at]);
     else if (hasKeyboard()) box.current?.focus();
   };
 
@@ -344,21 +330,14 @@ export function Assistant({
   };
   const chatsList = (close?: () => void) => (
     <Chats
-      chats={chats}
-      shown={shown}
-      kept={kept}
-      deleted={deleted}
+      talks={talks}
+      enter={enter}
       onOpen={(id) => {
         open(id);
         close?.();
       }}
-      onRename={(id, name) => change({ chats: chats.map((one) => (one.id === id ? { ...one, title: name } : one)) })}
-      onDelete={remove}
-      onUndo={() => {
-        change({ chats: [...chats, ...deleted!].sort((a, b) => b.at - a.at) });
-        setDeleted(undefined);
-      }}
-      onKeep={(next) => change({ kept: next })}
+      // An answer on its way is for one that will not be there.
+      onLeave={leave}
     />
   );
   const how = (className?: string) => (
@@ -433,9 +412,9 @@ export function Assistant({
             <h1 ref={heading} tabIndex={-1} className="text-h2 outline-none focus-visible:shadow-none">
               {title}
             </h1>
-            {!talking && welcome}
+            {!talking && (arriving ? <p role="status">Abriendo la conversación…</p> : welcome)}
           </div>
-          {!talking && <Questions title="Por ejemplo" questions={samples} onAsk={ask} />}
+          {!talking && !arriving && <Questions title="Por ejemplo" questions={samples} onAsk={ask} />}
           {talking && (
             <section aria-label="Conversación" className="space-y-7">
               {turns.slice(0, question).map((turn, index) =>
@@ -472,6 +451,7 @@ export function Assistant({
                   </div>
                 )}
                 {!busy && last?.by === 'reader' && <Again onAgain={again} />}
+                {talks.home === 'ask' && answer && !answer.failed && !answer.only && <KeepInAccount talks={talks} />}
                 <div ref={end} className="scroll-mb-44" />
               </div>
             </section>
@@ -489,6 +469,7 @@ export function Assistant({
                 <Icon name="down" />
               </Button>
             )}
+            <NewsOfChats news={talks.news} enter={enter} onAgain={talks.again} />
             {/* It answers here: without the mark, the notice of a page on its way would cover the answer. */}
             <form action="/buscar" onSubmit={send} data-in-place>
               <div className="composer" onDragOver={(event) => event.preventDefault()} onDrop={(event) => take(event, event.dataTransfer)}>

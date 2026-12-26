@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { NATIONAL_LINE } from '@/content/help';
-import { MAX_PICTURE, MAX_PICTURES } from './attached';
+import { ABOUT_IT, MAX_PICTURE, MAX_PICTURES } from './attached';
 import { MAX_QUESTION, MAX_REPLY, MAX_SAID, MAX_SEEN, type Event, type From, type Reply, type Said } from './conversation';
 import { takeTurn } from './daily';
 import { longDate, today } from './dates';
@@ -191,6 +191,8 @@ const WHY: Record<Reason, (name: string) => string> = {
 };
 /** What the search found, when there is no model to write an answer. */
 function pagesOnly(question: string, why: string): Reply {
+  // A picture that came without words: nobody read it, and there is nothing to look for.
+  if (question === ABOUT_IT) return { text: why, from: [], next: [], only: 'pages', choose: true };
   const from = pagesFor(question);
   return {
     text: `${why} ${
