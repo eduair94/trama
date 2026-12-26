@@ -32,7 +32,8 @@ test.describe('on a phone', () => {
   test('a picture opens over the whole window, and the next one comes with a finger or a button', async ({ page }) => {
     await open(page);
     expect(await windowOf(page).boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 664 });
-    const total = await links(page).count();
+    // The page behind the window is not there for who listens.
+    const total = await page.locator('main a[href^="/fotos/"]').count();
     await count(page, `Foto 1 de ${total}`);
     const first = await shown(page).getAttribute('alt');
     await drag(page, -120);
