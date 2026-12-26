@@ -99,11 +99,12 @@
     }
   }
   html {
-    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
+    --covered: calc(var(--spacing-header) + 1.5rem);
+    scroll-padding-top: var(--covered);
   }
   /* What is in the header is always in sight, so the page does not move when the keyboard gets there. */
-  header[data-chrome] :is(a, button) {
-    scroll-margin-top: calc(-1 * (var(--spacing-header) + 1.5rem));
+  :is(header[data-chrome], .chat-bar) :is(a, button) {
+    scroll-margin-top: calc(-1 * var(--covered));
   }
   body {
     @apply bg-paper font-sans text-body text-ink;
@@ -824,6 +825,10 @@
   html:has(.composer) {
     @variant pinned {
       scroll-padding-bottom: 11rem;
+      /* On a phone there is a bar under the header too. */
+      @media (width < 54rem) {
+        --covered: calc(var(--spacing-header) + 4.5rem);
+      }
     }
   }
   .composer :is(textarea, button) {

@@ -337,7 +337,7 @@ export function Assistant({
       <div className="flex min-h-[calc(100dvh-var(--spacing-header))] min-w-0 flex-col">
         <div
           data-chrome
-          className="top-header z-10 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 md:hidden scriptless:hidden pinned:sticky"
+          className="chat-bar top-header z-10 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 md:hidden scriptless:hidden pinned:sticky"
         >
           <Aside
             title="Tus conversaciones"
@@ -387,7 +387,7 @@ export function Assistant({
               )}
               {/* As tall as the room there is, so that the question can be at its top. */}
               <div key="last" className="min-h-[calc(100dvh-var(--spacing-header)-11rem)] space-y-5">
-                <div ref={lastQuestion} tabIndex={-1} className="scroll-mt-12 outline-none focus-visible:shadow-none md:scroll-mt-0">
+                <div ref={lastQuestion} tabIndex={-1} className="outline-none focus-visible:shadow-none">
                   <Asked text={turns[question]!.text} />
                 </div>
                 <div role="status" className={cx('space-y-4', !busy && 'mb-0!')}>
