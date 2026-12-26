@@ -42,6 +42,8 @@ jobs:
       id-token: write
     env:
       PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz
+      # Of that file, from the checksums of its release: another version brings another one.
+      SHA256: f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694
     steps:
       - uses: actions/checkout@v4
       - name: Publish the version that is not there yet
@@ -52,6 +54,10 @@ jobs:
             echo "$name $version is already there"
             exit 0
           fi
-          curl -fsSL "$PUBLISHER" | tar -xz -C "$RUNNER_TEMP" mcp-publisher
+          cd "$RUNNER_TEMP"
+          curl -fsSL --proto '=https' --proto-redir '=https' -o publisher.tar.gz "$PUBLISHER"
+          echo "$SHA256  publisher.tar.gz" | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          cd "$GITHUB_WORKSPACE"
           "$RUNNER_TEMP/mcp-publisher" login github-oidc
           "$RUNNER_TEMP/mcp-publisher" publish
