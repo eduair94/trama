@@ -44,7 +44,13 @@ describe('what an answer may say', () => {
     one.say('0800 0767 *0767');
     const said = one.only('**0800 0767** o **0767**, 0767, *0767 y ***0767**');
     expect(said).toBe('**0800 0767** o ***0767**, *0767, *0767 y ***0767**');
+    for (const other of ['2487 0767', '24870767', '**2487 0767**', '099-0767']) expect(one.only(`Tel. ${other}`)).not.toContain('*0767');
     expect(blocksOf('***0767**')).toEqual([{ kind: 'text', bits: [{ text: '*0767', strong: true }] }]);
+  });
+  test('a word without end takes no time', () => {
+    const start = performance.now();
+    evidence().problemsIn('a'.repeat(200_000));
+    expect(performance.now() - start).toBeLessThan(1_000);
   });
   test('an address that is there, also without the marks of a link', () => {
     expect(evidence().problemsIn('Mirá https://uno.example/a.')).toEqual([]);
@@ -66,5 +72,6 @@ describe('what an answer may say', () => {
     expect(to('https://dos.example')).toBeUndefined();
     expect(to('javascript:alert(1)')).toBeUndefined();
   });
-  test('about suicide, no method', () => expect(evidence().only('El suicidio.\n\nPor ahorcamiento.')).toBe(''));
+  test('about suicide, no method, also when the word is in another part', () =>
+    expect(evidence().only('El suicidio.\n\nPor envenenamiento.')).toBe(''));
 });

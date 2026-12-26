@@ -41,6 +41,8 @@ export const Conversation = z.object({
     .min(1)
     .max(MAX_SAID)
     .refine((said) => said.at(-1)?.by === 'reader' && said.at(-1)!.text.length <= MAX_QUESTION),
+  /** The phones already were an answer in this conversation, maybe further back than what comes here. */
+  danger: z.boolean().default(false),
 });
 
 const Draft = z.object({ answer: z.string(), pages: z.array(z.string()), next: z.array(z.string()), danger: z.boolean() });
@@ -167,7 +169,8 @@ function pagesOnly(question: string): Reply {
 
 const draftOf = (text: string): Draft | undefined => {
   try {
-    return Draft.safeParse(JSON.parse(text)).data;
+    const draft = Draft.safeParse(JSON.parse(text)).data;
+    return draft && { ...draft, answer: draft.answer.slice(0, MAX_REPLY) };
   } catch {
     return undefined;
   }
@@ -233,16 +236,19 @@ async function write(said: Said[], evidence: Evidence, tell: (event: Event) => v
   return text ? { draft, text } : undefined;
 }
 
+const writtenIn = (said: Said[]) => said.filter(({ by }) => by === 'reader').map(({ text }) => text);
+/** What they said before counts too: whoever was in danger two questions ago still is. */
+export const saysDanger = (said: Said[]) => writtenIn(said).some(inDanger);
+
 /** Answers the last thing the reader said, telling each step as it happens. */
-export async function reply(said: Said[], tell: (event: Event) => void, gone: AbortSignal) {
+export async function reply(said: Said[], tell: (event: Event) => void, gone: AbortSignal, wasInDanger = false) {
   const question = said.at(-1)!.text;
   const help = () => {
     tell({ type: 'help' });
-    tell({ type: 'reply', text: IN_DANGER, from: HELP_PAGES, next: [] });
+    tell({ type: 'reply', text: IN_DANGER, from: HELP_PAGES, next: [], only: 'phones' });
   };
-  // What they said before counts too: whoever was in danger two questions ago still is.
-  const written = said.filter(({ by }) => by === 'reader').map(({ text }) => text);
-  if (written.some(inDanger)) return help();
+  const written = writtenIn(said);
+  if (wasInDanger || saysDanger(said)) return help();
   if (written.some(isCrisis)) tell({ type: 'help' });
   if (!assistantReady()) return tell({ type: 'reply', ...pagesOnly(question) });
 
@@ -276,7 +282,7 @@ export async function reply(said: Said[], tell: (event: Event) => void, gone: Ab
       from: evidence.pagesOf(answer.draft.pages, answer.text).slice(0, 6),
       next: answer.draft.next
         .map((one) => one.trim())
-        .filter((one) => one && one.length <= 120 && !evidence.problemsIn(one).length)
+        .filter((one) => one && one.length <= 120 && !/[[\]]/.test(one) && !evidence.problemsIn(one).length)
         .slice(0, 3),
     });
   } catch (error) {

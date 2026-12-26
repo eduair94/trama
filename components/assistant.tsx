@@ -134,8 +134,6 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
   const [inDanger, setInDanger] = useState(false);
   const [deleted, setDeleted] = useState<Chat[]>();
   const asking = useRef<AbortController>(undefined);
-  /** When the form was last sent. */
-  const sent = useRef(-Infinity);
   const box = useRef<HTMLTextAreaElement>(null);
   const lastQuestion = useRef<HTMLDivElement>(null);
   const turns = chats.find(({ id }) => id === shown)?.turns ?? [];
@@ -172,7 +170,7 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
       const response = await fetch('/api/asistente', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ said: lastOf(saidIn(said)) }),
+        body: JSON.stringify({ said: lastOf(saidIn(said)), danger: before.some(({ only }) => only === 'phones') }),
         signal: stop.signal,
       });
       for await (const event of eventsOf(response)) {
@@ -248,13 +246,8 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
   const send = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     // The same button stops it: the focus has nowhere to go if one takes the place of the other.
-    if (asking.current) {
-      // The second press of a double one is not to stop it.
-      if (event.timeStamp - sent.current > 600) asking.current.abort();
-      return;
-    }
+    if (asking.current) return asking.current.abort();
     if (!box.current!.value.trim()) return;
-    sent.current = event.timeStamp;
     void ask(box.current!.value);
     box.current!.value = '';
   };
@@ -332,7 +325,8 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button strong formNoValidate={busy}>
+          {/* The second press of a double one is not to stop what the first one asked. */}
+          <Button strong formNoValidate={busy} onClick={(event) => event.detail > 1 && event.preventDefault()}>
             {busy ? 'Parar' : 'Preguntar'}
           </Button>
           {turns.length > 0 && (

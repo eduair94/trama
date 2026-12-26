@@ -41,10 +41,6 @@ test('the keyboard sends it, stops it and asks again', async ({ page }) => {
   await expect(box(page)).toHaveValue('Esto tarda\n');
   await box(page).press('Enter');
   await expect(page.locator('main [role=status]')).toContainText('Busco en Trama');
-  // The second press of a double one does not stop it; one that comes later does.
-  await button(page, 'Parar').press('Enter');
-  await page.waitForTimeout(700);
-  await expect(button(page, 'Parar')).toBeVisible();
   await button(page, 'Parar').press('Enter');
   await expect(talk(page)).toContainText('Paraste la respuesta.');
   await expect(button(page, 'Volver a preguntar')).toHaveCount(1);
@@ -65,6 +61,17 @@ test('whoever may be in danger gets the phones, and no model', async ({ page }) 
   await expect(talk(page)).toContainText('Lo que contás puede ser urgente');
   await expect(talk(page).locator('a[href="tel:08000767"]').first()).toBeVisible();
   await expect(talk(page)).not.toContainText('Respuesta');
+  // What they ask next says nothing alone.
+  await ask(page, '¿y con cuántas alcanza?');
+  await expect(talk(page).getByText('Lo que contás puede ser urgente')).toHaveCount(2);
+  await expect(talk(page)).not.toContainText('Respuesta');
+});
+
+test('a double press asks, and does not stop it', async ({ page }) => {
+  await visit(page, '/asistente');
+  await box(page).fill(QUESTION);
+  await button(page, 'Preguntar').dblclick();
+  await expect(talk(page)).toContainText('Respuesta 1');
 });
 
 test('conversations are renamed, deleted and brought back, and stay only where the reader says', async ({ page }) => {

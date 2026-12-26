@@ -75,7 +75,8 @@ const IN_DANGER = new RegExp(DANGER.join('|'));
  */
 export const inDanger = (q = '') => IN_DANGER.test(bare(q));
 /** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
-export const isCrisis = (q = '') => inDanger(q) || /sui[sc]id|autoles|autoelimin/.test(bare(q));
+export const isCrisis = (q = '') =>
+  inDanger(q) || /sui[sc]id|autoles|autoelimin|\bse mat(a|an|en|o|aron)\b|mano propia|propia mano/.test(bare(q));
 
 /** Whoever writes about themselves or theirs, and not the name of something. */
 const PERSONAL = /\b(me|mi|mis|yo|no|quiero|quisiera|soy|estoy|siento|tengo)\b/;

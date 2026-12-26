@@ -9,7 +9,7 @@ import { clip } from './text';
 export interface Turn extends Said {
   from?: From[];
   next?: string[];
-  only?: 'pages';
+  only?: 'pages' | 'phones';
   /** It carries who to call. */
   help?: boolean;
   /** Not an answer: what went wrong. It does not go back to the assistant. */

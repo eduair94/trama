@@ -45,6 +45,8 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
   const [finding, setFinding] = useState<Finding & { for: string }>();
   const box = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  /** The row that Enter opens. */
+  const marked = useRef<Way>(undefined);
   const q = words.trim();
   const known = finding?.for === q ? finding : undefined;
 
@@ -113,14 +115,14 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
     if (way.question) leaveQuestion(way.question);
     change(false);
   };
-  /** Faster than the answer: what is marked is of other words, so Enter goes to where these ones are answered. */
+  /** Faster than the answer: when what is marked was found for other words, Enter goes to the search of these ones. */
   const onEarly = (event: KeyboardEvent) => {
-    if (event.key !== 'Enter' || !q || known || event.nativeEvent.isComposing) return;
+    if (event.key !== 'Enter' || event.target !== box.current || !q || known || event.nativeEvent.isComposing) return;
+    if (!found.some(({ href }) => href === marked.current?.href)) return;
     event.preventDefault();
     event.stopPropagation();
-    const way = (isQuestion(q) && ask[0]) || everything;
-    leave(way);
-    router.push(way.href);
+    leave(everything);
+    router.push(everything.href);
   };
 
   return (
@@ -152,6 +154,7 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
               onValueChange={(next, { reason }) => {
                 if (reason !== 'item-press') setWords(next);
               }}
+              onItemHighlighted={(way) => (marked.current = way)}
               itemToStringValue={(way: Way) => way.title}
               open
               inline

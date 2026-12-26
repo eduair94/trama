@@ -3,6 +3,8 @@ import type { From } from './conversation';
 import { withLinks } from './marks';
 import { PAGES } from './pages';
 import { SITE } from './site';
+import { plain } from './text';
+import { isCrisis } from './words';
 
 /*
  * What an answer of the assistant may say: what the tools returned for it. A figure, a phone or an address that is not
@@ -10,13 +12,17 @@ import { SITE } from './site';
  */
 
 const PHONE = /(?<![\d$])(?:0800[ .-]?\d{4,5}|1950[ .-]?\d{4}|[24]\d{3}[ .-]?\d{4}|09\d[ .-]?\d{3}[ .-]?\d{3}|\*\d{4})(?!\d)/g;
+/** What parts the words of an answer, addresses among them. */
+const GAP = /([\s()[\]<>«»"]+)/;
 /** An address or a mail, also one that no mark makes a link: the reader can copy it. */
-const ADDRESS = /[^\s()[\]<>«»"]*(?:https?:\/\/|www\.|@\w|\w\.(?:uy|com|org|net|info|io|app)\b)[^\s()[\]<>«»"]*/gi;
+const ENDINGS = 'uy|com|org|net|info|io|app|es|ar|br|cl|co|mx|ly|link|site|online';
+const ADDRESS = new RegExp(`https?://|www\\.|@\\w|\\w\\.[a-z]{2,}/|\\w\\.(?:${ENDINGS})\\b`);
+const isAddress = (word: string) => ADDRESS.test(word.slice(0, 300));
+/** Only of a suicide does an answer speak with these words. */
+const SURELY = /ahorc|degoll|estrangul/;
 /** The star of *0767 is part of the number, and a model loses it among those of the bold words. */
 const withStar = (text: string) =>
-  text.replace(/(0800[ .-]?)?(\**)0767\b/g, (whole, toll: string | undefined, stars: string) =>
-    toll || stars.length % 2 ? whole : `${stars}*0767`,
-  );
+  text.replace(/(?<!\d[ .-]?|\*)(\**)0767\b/g, (whole, stars: string) => (stars.length % 2 ? whole : `${stars}*0767`));
 /** Digits written together, however the page parts them. */
 const joined = (text: string) => text.replace(/(\d)[ .-]+(?=\d)/g, '$1');
 const isIn = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
@@ -25,6 +31,9 @@ export class Evidence {
   private text = '';
   /** `about`: what the reader wrote. An answer about suicide does not always say so. */
   constructor(private about = '') {}
+  private harmIn(answer: string) {
+    return harmIn(answer, isCrisis(this.about) || SURELY.test(plain(answer)));
+  }
   private titles = new Map<string, string>();
   private outside = new Set<string>();
   private memory?: { known: Set<string>; together: string };
@@ -90,10 +99,11 @@ export class Evidence {
     const words = withLinks(answer, () => undefined)
       .replaceAll('**', '')
       .replace(/^\s*\d{1,2}[.)]\s/gm, '');
-    const addresses = [...words.matchAll(ADDRESS)].map(([address]) => address.replace(/[.,;:!?]+$/, ''));
+    const parts = words.split(GAP);
+    const addresses = parts.filter(isAddress).map((address) => address.replace(/[.,;:!?]+$/, ''));
     const lost = addresses.filter((address) => !this.text.toLowerCase().includes(address.toLowerCase()));
     // The figures of a known address are its own.
-    const said = words.replace(ADDRESS, ' ');
+    const said = parts.map((part) => (isAddress(part) ? ' ' : part)).join('');
     const phones = [...said.matchAll(PHONE)].map(([phone]) => phone).filter((phone) => !together.includes(joined(phone)));
     const invented = figures(said.replace(PHONE, ' ')).filter((figure) => !known.has(figure));
     return [
@@ -101,7 +111,7 @@ export class Evidence {
         ...lost.map((address) => `La dirección «${address}» no está en lo que devolvieron las herramientas.`),
         ...phones.map((phone) => `El teléfono «${phone}» no está en lo que devolvieron las herramientas.`),
         ...invented.map((figure) => `La cifra «${figure}» no está en lo que devolvieron las herramientas.`),
-        ...harmIn(answer, this.about).map((why) => `El texto ${why}.`),
+        ...this.harmIn(answer).map((why) => `El texto ${why}.`),
       ]),
     ];
   }
@@ -121,6 +131,6 @@ export class Evidence {
       .filter((part) => part.trim())
       .join('\n\n');
     // Harm depends on the whole: a word that is innocent in its line is not next to the others.
-    return harmIn(kept, this.about).length ? '' : withLinks(kept, (href) => this.to(href));
+    return this.harmIn(kept).length ? '' : withLinks(kept, (href) => this.to(href));
   }
 }

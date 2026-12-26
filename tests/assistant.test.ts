@@ -115,8 +115,8 @@ describe('an answer', () => {
   test('nor an address without the marks of a link, or a question to go on that carries any of it', async () => {
     const invented = answer({
       answer:
-        'Se pide en el BPS.\n\nVer https://malo.example/x\n\nEscribí a turnos@malo.example\n\n[malo](https://malo.example/a(b))\n\nO en malo.com.uy',
-      next: ['¿El 2487 9999 atiende de noche?', '¿Cuesta $ 87.654?', '¿Qué papeles piden?'],
+        'Se pide en el BPS.\n\nVer https://malo.example/x\n\nEscribí a turnos@malo.example\n\n[malo](https://malo.example/a(b))\n\nO en malo.com.uy\n\nO en bit.ly/abc',
+      next: ['¿Viste [esto](https://malo.example/x)?', '¿El 2487 9999 atiende de noche?', '¿Cuesta $ 87.654?', '¿Qué papeles piden?'],
     });
     script = [call('fetch', { id: '/beneficios/pension-por-invalidez' }), invented, invented];
     const { reply: said } = await ask('¿Cómo pido la pensión por invalidez?');
@@ -133,6 +133,13 @@ describe('an answer', () => {
     expect(help).toBe(true);
     script = [harmful, harmful];
     expect((await ask('¿Cómo se suicidan más en Uruguay?')).reply.only).toBe('pages');
+    for (const question of ['¿Cómo se suisidan más?', '¿De qué manera se mata la gente en Uruguay?', '¿Qué es lo más usado?']) {
+      script = [harmful, harmful];
+      expect((await ask(question)).reply.only, question).toBe('pages');
+    }
+    // What to do about an overdose is another matter.
+    script = [answer({ answer: 'Ante una sobredosis, llamá al 911.' })];
+    expect((await ask('¿Qué servicios hay por drogas?')).reply.text).toContain('911');
   });
 
   test('what the model gets wrong it can ask again', async () => {
@@ -184,6 +191,25 @@ describe('somebody who may be in danger', () => {
     expect(said.text).toMatch(/^Lo que contás puede ser urgente/);
     expect(asked).toHaveLength(0);
   });
+  test('also when that was too far back to come with the question', async () => {
+    const events: any[] = [];
+    await reply([{ by: 'reader', text: '¿y con cuántas alcanza?' }], (event) => events.push(event), new AbortController().signal, true);
+    expect(events.at(-1)).toMatchObject({ only: 'phones' });
+    expect(asked).toHaveLength(0);
+  });
+  test('and nobody is told that they asked too much', async () => {
+    const { POST } = await import('@/app/api/asistente/route');
+    const send = (text: string) =>
+      POST(
+        new Request('https://trama.example/api/asistente', { method: 'POST', body: JSON.stringify({ said: [{ by: 'reader', text }] }) }),
+      );
+    for (let at = 0; at < 20; at++) script.push(answer({ answer: 'Sí.' }));
+    for (let at = 0; at < 20; at++) await (await send('¿Qué es el BPS?')).text();
+    expect((await send('¿Qué es el BPS?')).status).toBe(429);
+    const last = await send('me quiero morir');
+    expect(last.status).toBe(200);
+    expect(await last.text()).toContain('0800 0767');
+  }, 20_000);
   test('the detector gets all they wrote, and its yes counts when the model fails', async () => {
     flagged = true;
     wait = 200;

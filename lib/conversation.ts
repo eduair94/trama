@@ -14,8 +14,8 @@ export interface Reply {
   from: From[];
   /** What the reader may want to ask next. */
   next: string[];
-  /** The pages that were found, without an answer written by a model: there was none, or it was not needed. */
-  only?: 'pages';
+  /** No model wrote it: these are the pages that were found, or the phones for somebody who may be in danger. */
+  only?: 'pages' | 'phones';
 }
 /** One line of the answer of `/api/asistente`, as it happens. */
 export type Event =
