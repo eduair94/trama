@@ -223,8 +223,9 @@ async function write(model: Model, said: Said[], evidence: Evidence, tell: (even
   if (problems.length) {
     tell({ type: 'step', text: 'Reviso los datos' });
     talk.tell(`La respuesta no puede salir así:\n- ${problems.join('\n- ')}\nEscribila de nuevo sin eso y sin agregar datos nuevos.`);
-    draft = draftOf((await talk.ask(false)).text) ?? draft;
-    if (draft.danger) return 'danger';
+    const again = draftOf((await talk.ask(false)).text);
+    if (again?.danger) return 'danger';
+    if (again?.answer) draft = again;
   }
   const text = evidence.only(draft.answer).trim();
   return text ? { draft, text } : undefined;
@@ -258,7 +259,9 @@ export async function reply(
   const signal = AbortSignal.any([gone, stop.signal, AbortSignal.timeout(WHOLE)]);
   const model = modelOf(engine, tell, signal);
   const danger = model.seesDanger(written);
-  const lastLook = () => Promise.race([danger, new Promise<boolean>((done) => setTimeout(done, LAST_LOOK, false).unref())]);
+  /** It waits once, however many ask. */
+  let looking: Promise<boolean> | undefined;
+  const lastLook = () => (looking ??= Promise.race([danger, new Promise<boolean>((done) => setTimeout(done, LAST_LOOK, false).unref())]));
   /** Without an answer of the model, the detector still has its say. */
   const withoutModel = async (why = WHY.failed('')) => ((await lastLook()) ? help() : without(why));
   if (engine.by === 'trama' && !takeTurn('asistente', DAY))
@@ -272,7 +275,7 @@ export async function reply(
   try {
     const writing = write(model, said, evidence, tell);
     // The first of the two to say something: a yes of the detector does not wait for an answer that will not be shown.
-    if (await Promise.race([danger, writing.then(lastLook)])) {
+    if (await Promise.race([danger, writing.then((answer) => answer === 'danger' || lastLook())])) {
       stop.abort();
       writing.catch(() => {});
       return help();

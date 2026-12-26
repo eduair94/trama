@@ -145,6 +145,11 @@ describe('with a key of the reader', () => {
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
     slow = { danger: 20_000, answer: 0 };
     expect(await ask('¿Qué es el BPS?')).toMatchObject({ text: 'Una respuesta.' });
+    // What the model saw needs nobody else.
+    always = answers('', { danger: true });
+    const start = Date.now();
+    expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
+    expect(Date.now() - start).toBeLessThan(5_000);
   }, 15_000);
 
   test('what is wrong with the account is said to the reader, with the pages, and nothing of it is written', async () => {
