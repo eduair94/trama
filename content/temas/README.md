@@ -62,6 +62,7 @@ Se habla de personas, no de diagnósticos: «una persona con esquizofrenia». Nu
 | `help`, `emergency`             | La línea de ayuda; el 911 con señales                                            |
 | `services`, `links`             | Fichas del directorio por su dirección; páginas del sitio o fuentes para seguir  |
 
+En una celda van pocas palabras: una enumeración se lee mejor en una lista, al lado de la tabla.
 Un gráfico dice en su título qué mide, de quién y de cuándo. Dos cifras que cuentan cosas distintas no van en el mismo gráfico.
 
 ## Imágenes
