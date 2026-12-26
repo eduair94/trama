@@ -26,8 +26,8 @@ import { pdfText } from './pdf';
 import { NCBI } from './readers';
 
 /*
- * The catalog of research. It runs by hand (`npm run jobs -- research`) and writes `content/research.json`, which a
- * person reads as a diff before it is published.
+ * The catalog of research. `.github/workflows/research.yml` runs it every month and `npm run jobs -- research` at any
+ * time. It writes `content/research.json`, and somebody reads what changed before it is published.
  *
  * It reads three open catalogs, LA Referencia (the network of national repositories: theses and articles of the
  * universities of Uruguay), PubMed and OpenAlex, and the archive of the Revista de Psiquiatría del Uruguay, which none
@@ -606,7 +606,29 @@ export async function readCatalogs() {
   };
 }
 
+type Sizes = Awaited<ReturnType<typeof readCatalogs>>['read'];
+/** Catalogs that gave far fewer records than last time. They only grow: one cut short would take its works off the site. */
+export const cutShort = (before: Sizes, now: Sizes) =>
+  (Object.keys(before) as (keyof Sizes)[]).filter((source) => now[source] < before[source] * 0.9);
+
+/** A title is text of others: in an issue it must not become a link, a mark or a call to somebody. */
+const inMarkdown = (text: string) => text.replace(/[\\`*_[\]<>|~]/g, '\\$&').replaceAll('@', '@\u200b');
+/** What a run changed in the list, a line for each work. One that only changed its id is the same work. */
+export function changesOf(before: Work[], now: Work[]) {
+  const missingIn = (list: Work[]) => {
+    const seen = new Set(list.flatMap(({ id, title }) => [id, title]));
+    return ({ id, title }: Work) => !seen.has(id) && !seen.has(title);
+  };
+  const line = ({ title, url, year, themes, about }: Work) =>
+    `[${inMarkdown(title)}](<${url}>) (${year}; ${themes.join(', ')}). ${inMarkdown(about) || 'Sin oración nuestra.'}`;
+  return [
+    ...now.filter(missingIn(before)).map((work) => `NUEVO ${line(work)}`),
+    ...before.filter(missingIn(now)).map((work) => `SALE ${line(work)}`),
+  ];
+}
+
 interface Known {
+  read?: Sizes;
   works: Work[];
   discarded: string[];
   /** Marks of works read already whose title we do not repeat, so nobody asks the model again. */
@@ -651,12 +673,17 @@ export function catalogOf({ byId, withheld, unlisted, works, discarded }: Omit<R
     unlisted: hidden,
   };
 }
-export const save = (read: Awaited<ReturnType<typeof readCatalogs>>['read'], { checkedOn, ...rest }: ReturnType<typeof catalogOf>) =>
+export const save = (read: Sizes, { checkedOn, ...rest }: ReturnType<typeof catalogOf>) =>
   writeFileSync(FILE, `${JSON.stringify({ checkedOn, read, ...rest }, null, 1)}\n`);
 
 export async function research() {
   const known: Known = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { works: [], discarded: [] };
   const { candidates, read: sizes } = await readCatalogs();
+  const short = known.read ? cutShort(known.read, sizes) : [];
+  if (short.length)
+    throw new Error(
+      `lectura incompleta, no se guarda nada: ${short.map((name) => `${name} ${sizes[name]} (antes ${known.read![name]})`).join(', ')}`,
+    );
   const state = refresh(known, candidates);
   const { works, discarded, pending } = state;
   const gone = known.works.length - works.size;
@@ -688,6 +715,7 @@ export async function research() {
   return [
     `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex y ${sizes.journal} de la Revista de Psiquiatría; ${sizes.candidates} candidatos sin repetir`,
     `${read} leídos ahora de ${pending.length} pendientes; ${catalog.works.length} trabajos en el catálogo, ${catalog.withheld} sin listar por su título, ${gone} que ya no están con ese nombre`,
-    ...new Set(problems),
+    ...[...new Set(problems)].map((problem) => `REVISAR quedaron trabajos sin leer: ${problem}`),
+    ...changesOf(known.works, catalog.works),
   ];
 }

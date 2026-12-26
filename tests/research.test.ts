@@ -5,6 +5,8 @@ import { findWorks, RESEARCH, workFilters, worksAddress, WORKS, type Work } from
 import {
   candidatesOf,
   catalogOf,
+  changesOf,
+  cutShort,
   fromJournal,
   fromNetwork,
   fromOpenAlex,
@@ -193,6 +195,24 @@ describe('a second run', () => {
     const catalog = catalogOf(state);
     expect(catalog).toMatchObject({ works: [], withheld: 1 });
     expect(refresh(catalog, [quiet]).pending).toEqual([]);
+  });
+});
+
+describe('what somebody reads before a new reading is published', () => {
+  const listed = (rest: Partial<Work>) => ({ ...WORKS[0]!, ...rest });
+  test('a catalog cut short is told, and one that grew or lost a few is not', () => {
+    const before = { repositories: 800, pubmed: 900, openalex: 2000, journal: 200, candidates: 2700 };
+    expect(cutShort(before, { ...before, pubmed: 950, journal: 190 })).toEqual([]);
+    expect(cutShort(before, { ...before, openalex: 200, journal: 0 })).toEqual(['openalex', 'journal']);
+  });
+  test('what came in and what left, and not a work that only changed its id', () => {
+    const [stays, moves, leaves, comes] = ['Uno', 'Dos', 'Tres', 'Cuatro'].map((title) => listed({ id: title, title }));
+    const changes = changesOf([stays!, moves!, leaves!], [stays!, { ...moves!, id: 'UY_9' }, comes!]);
+    expect(changes.map((line) => line.split(']')[0])).toEqual(['NUEVO [Cuatro', 'SALE [Tres']);
+  });
+  test('a title cannot write a link or call somebody', () => {
+    const [line] = changesOf([], [listed({ title: 'Ver [acá](https://ejemplo.uy) @alguien' })]);
+    expect(line).toContain('Ver \\[acá\\](https://ejemplo.uy) @\u200balguien');
   });
 });
 
