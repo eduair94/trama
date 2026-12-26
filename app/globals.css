@@ -99,11 +99,12 @@
     }
   }
   html {
-    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
+    --covered: calc(var(--spacing-header) + 1.5rem);
+    scroll-padding-top: var(--covered);
   }
   /* What is in the header is always in sight, so the page does not move when the keyboard gets there. */
-  header[data-chrome] :is(a, button) {
-    scroll-margin-top: calc(-1 * (var(--spacing-header) + 1.5rem));
+  :is(header[data-chrome], .chat-bar) :is(a, button) {
+    scroll-margin-top: calc(-1 * var(--covered));
   }
   body {
     @apply bg-paper font-sans text-body text-ink;
@@ -599,6 +600,12 @@
       scale: 0.94;
     }
   }
+  .panel-roomy {
+    &.panel {
+      width: 26rem;
+      max-height: min(38rem, var(--available-height));
+    }
+  }
   /* The search over the page: near the top, where its list has room to grow without moving the box. */
   .finder {
     width: 100%;
@@ -810,6 +817,83 @@
   from {
     opacity: 0;
     translate: -1rem 0;
+  }
+}
+/* The conversation with the assistant (components/assistant.tsx). */
+@layer components {
+  /* The box covers the foot of the window: what the keyboard gets to in the conversation stops over it. */
+  .chat-said :is(a, button) {
+    @variant pinned {
+      scroll-margin-bottom: 11rem;
+    }
+  }
+  /* On a phone there is a bar under the header too. */
+  html:has(.composer) {
+    @variant pinned {
+      @media (width < 54rem) {
+        --covered: calc(var(--spacing-header) + 4.5rem);
+      }
+    }
+  }
+  /* The box and its buttons are one piece, and the whole of it says that somebody is writing. */
+  .composer {
+    border: 2px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: var(--color-surface);
+    &:has(textarea:focus-visible) {
+      border-color: var(--color-link);
+      box-shadow: 0 0 0 3px var(--color-tint);
+    }
+    & textarea {
+      display: block;
+      width: 100%;
+      min-height: 3rem;
+      max-height: 35dvh;
+      padding: --spacing(3) --spacing(4) --spacing(1);
+      background: none;
+      resize: none;
+      field-sizing: content;
+      outline: none;
+      box-shadow: none;
+      &::placeholder {
+        color: var(--color-muted);
+        opacity: 1;
+      }
+    }
+  }
+  /* It is working: the only thing that moves while somebody waits. */
+  .working {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: var(--radius-full);
+    background: var(--color-link);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: breathe 1.1s ease-in-out infinite alternate;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arrives {
+      animation: rise 0.35s var(--ease-settle) both;
+    }
+  }
+}
+/* While they talk nothing goes under the box: the footer comes back with a new conversation. */
+@media (scripting: enabled) {
+  body:has([data-talking]) > footer {
+    display: none;
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+    scale: 0.7;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
   }
 }
 /*

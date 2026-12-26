@@ -90,7 +90,7 @@ test('a question goes to the assistant, which answers it at once', async ({ page
   await box(page).fill('¿Y la jubilación por incapacidad?');
   await rows(page).first().click();
   await expect(page.getByRole('region', { name: 'Conversación' })).toContainText('¿Y la jubilación por incapacidad?');
-  await expect(page.getByText('Tus conversaciones (2)')).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Tus conversaciones' }).getByRole('listitem')).toHaveCount(2);
 });
 
 for (const scheme of ['light', 'dark'] as const)

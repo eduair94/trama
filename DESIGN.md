@@ -120,13 +120,20 @@ What is chosen and the cards of the directory come in, go out and make room for 
 
 ## The assistant
 
-`/asistente` is a page and not a bubble over the others: nobody has to close it to read, and the phones stay beside it.
-What the reader wrote is on a tint, to the right; an answer is a `Box`, with the pages it comes from under it. While it
-works it says what it is doing, step by step, instead of a moving ornament. The button that asks is the one that stops.
+`/asistente` is a page and not a bubble over the others, and it works as the chats people already use. The box is always at
+the foot of the window, with the button to send in it, and grows with what is written. What the reader wrote is on a tint, to
+the right; an answer is plain text with who speaks over it and, under it, the pages it comes from and small buttons
+(`Button quiet`) to copy it or ask again. Each new question goes to the top of the window with room below for its answer. The
+footer waits under the first screen and leaves while they talk.
 
-Who answers is one line over the question (`EngineChoice`), and opens by itself only when nobody was chosen or what was
-chosen failed: then the way out is next to what went wrong, and the question that waited is asked again. An answer says
-who wrote it when it was not Trama's model.
+While it works it says what it is doing, step by step, beside the only thing that moves. The button that asks is the one that
+stops. On a phone, Enter makes a new line and sending puts the keyboard away.
+
+Before the first question there are a line about what it is, the phone and four questions to press: all of it fits over the box
+on a phone. The rest is one press away: "Historial" (a column at the side on a wide screen), "Cómo funciona" and, in the box,
+who answers (`EngineChoice`). Nobody has to choose that before asking: the question gets the pages of the site and, under
+them, the ways to have it answered (`EngineWanted`); once there is one, it is asked again by itself. An answer says who wrote it
+when it was not Trama's model.
 
 ## A line that opens
 

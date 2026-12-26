@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { Icon, Tick } from './symbols';
 import { Button } from './ui';
 
 /** Copies a text, and says whether it did. Where the browser does not allow it, the words are on the page to be selected. */
-export function Copy({ text, label = 'Copiar', className }: { text: string; label?: string; className?: string }) {
+export function Copy({ text, quiet, className }: { text: string; quiet?: boolean; className?: string }) {
   const [state, setState] = useState<'copied' | 'refused'>();
   const copy = () =>
     navigator.clipboard.writeText(text).then(
@@ -12,8 +13,9 @@ export function Copy({ text, label = 'Copiar', className }: { text: string; labe
       () => setState('refused'),
     );
   return (
-    <Button type="button" onClick={copy} className={`scriptless:hidden ${className ?? ''}`}>
-      <span aria-live="polite">{state === 'copied' ? 'Copiado' : state === 'refused' ? 'Seleccionalo a mano' : label}</span>
+    <Button type="button" quiet={quiet} onClick={copy} className={`scriptless:hidden ${className ?? ''}`}>
+      {quiet && (state === 'copied' ? <Tick /> : <Icon name="copy" className="size-4.5" />)}
+      <span aria-live="polite">{state === 'copied' ? 'Copiado' : state === 'refused' ? 'Seleccionalo a mano' : 'Copiar'}</span>
     </Button>
   );
 }
