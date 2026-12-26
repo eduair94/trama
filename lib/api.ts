@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import { bytesOf, tooMany } from './requests';
 import { absolute, SITE } from './site';
-import { answerOf, HELP_FIRST, inputProblems, ToolError, TOOLS, type Tool } from './tools';
+import { answerOf, HELP_FIRST, inputProblems, ToolError, TOOLS, type Tool, VERSION } from './tools';
 
 /* The public API: the tools of `lib/tools.ts` over plain HTTP. No key, nothing stored, and what was asked is written nowhere. */
 
@@ -80,7 +80,7 @@ export const openApi = () => ({
   openapi: '3.1.0',
   info: {
     title: `${SITE.name}: salud mental en Uruguay`,
-    version: '1.0.0',
+    version: VERSION,
     description: `Read only API of ${SITE.url}: services, benefits, rights, psychiatrists, research, official commitments, figures and news on mental health in Uruguay. Free, without a key. Texts are in Spanish. Help line in Uruguay: ${HELP_FIRST.lines[0]!.numbers[0]}.`,
     contact: { name: SITE.name, email: SITE.mail, url: absolute('/desarrolladores') },
     license: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },

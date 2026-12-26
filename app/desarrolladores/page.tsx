@@ -34,7 +34,11 @@ export default function Developers() {
       ],
       snippet: mcp,
     },
-    { name: 'Claude Code', steps: ['En la terminal:'], snippet: `claude mcp add --transport http trama ${mcp}` },
+    {
+      name: 'Claude Code',
+      steps: ['El complemento trae la conexión y las instrucciones de uso. En la terminal:'],
+      snippet: 'claude plugin marketplace add eduair94/trama\nclaude plugin install trama@trama',
+    },
     { name: 'Codex', steps: ['En la terminal:'], snippet: `codex mcp add trama --url ${mcp}` },
     {
       name: 'Cursor',
@@ -99,6 +103,17 @@ export default function Developers() {
               {snippet && <Snippet text={snippet} />}
             </Details>
           ))}
+        </Section>
+        <Section id="skill" title="Las instrucciones, para cualquier asistente">
+          <p className="max-w-text">
+            Un texto, en el formato abierto de skills, que le explica a tu asistente qué consulta sirve para cada pregunta y cómo hablar del
+            tema: primero la línea de ayuda, sin diagnósticos y con los datos tal como están. Se instala en Codex, Cursor, Copilot y otros:
+          </p>
+          <Snippet text="npx skills add eduair94/trama" />
+          <p>
+            <Outside href={`${SITE.repo}/releases/download/skill/trama-skill.zip`}>Bajarlo como archivo zip</Outside>, para los que piden
+            subirlo.
+          </p>
         </Section>
         <Section id="preguntas" title="Qué le podés pedir">
           <Bullets items={ASK} />

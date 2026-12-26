@@ -1,0 +1,18 @@
+{
+  "name": "trama",
+  "displayName": "Trama: salud mental en Uruguay",
+  "version": "1.0.0",
+  "description": "Answers questions on mental health in Uruguay with what tramasalud.uy publishes: help lines, services, benefits and paperwork, rights, the mental health law, registered psychiatrists, research, official figures, commitments and news, each with its source. Read only, without a key or an account. It informs: it does not diagnose, treat or recommend anybody.",
+  "author": { "name": "Trama", "url": "https://tramasalud.uy" },
+  "homepage": "https://tramasalud.uy/desarrolladores",
+  "repository": "https://github.com/eduair94/trama",
+  "license": "MIT",
+  "keywords": ["mental-health", "salud-mental", "uruguay", "health", "open-data", "mcp"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://tramasalud.uy/desarrolladores",
+  "supportUrl": "https://tramasalud.uy/contacto",
+  "privacyPolicyUrl": "https://tramasalud.uy/privacidad",
+  "mcpServers": {
+    "trama": { "type": "http", "url": "https://tramasalud.uy/mcp" }
+  }
+}

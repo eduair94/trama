@@ -1,7 +1,7 @@
 import { McpServer, WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/server';
 import { captureException } from '@sentry/nextjs';
 import { absolute, SITE } from './site';
-import { answerOf, INSTRUCTIONS, ToolError, TOOLS } from './tools';
+import { answerOf, INSTRUCTIONS, ToolError, TOOLS, VERSION } from './tools';
 
 /** The tools of `lib/tools.ts` for any assistant that speaks MCP. One server for each request: nothing is kept between two. */
 function serverOf() {
@@ -9,7 +9,7 @@ function serverOf() {
     {
       name: 'trama',
       title: `${SITE.name}: salud mental en Uruguay`,
-      version: '1.0.0',
+      version: VERSION,
       websiteUrl: SITE.url,
       icons: [{ src: absolute('/icon.svg'), mimeType: 'image/svg+xml' }],
     },

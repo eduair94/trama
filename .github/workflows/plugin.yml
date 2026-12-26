@@ -1,0 +1,79 @@
+name: Plugin
+
+# What other programs install to ask Trama: the skill and plugin of plugins/trama, and the entry of the official MCP
+# registry (server.json). The zip stays at one address:
+# https://github.com/eduair94/trama/releases/download/skill/trama-skill.zip
+# A new version = the same number in server.json, both manifests, SKILL.md and lib/tools.ts (tests/plugin.test.ts).
+
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**', '.claude-plugin/**', 'server.json', '.github/workflows/plugin.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  # What the registry takes cannot be changed afterwards.
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx vitest run tests/plugin.test.ts tests/tools.test.ts
+
+  skill:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip with SKILL.md in a folder of its own
+        run: cd plugins/trama/skills && zip -r -X "$RUNNER_TEMP/trama-skill.zip" trama && unzip -l "$RUNNER_TEMP/trama-skill.zip"
+      - name: Upload to the release `skill`
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view skill > /dev/null 2>&1 ||
+            gh release create skill --title "Agent Skill (always current)" --latest=false \
+              --notes "Download trama-skill.zip and upload it where your assistant takes skills. More ways: https://tramasalud.uy/desarrolladores"
+          gh release upload skill "$RUNNER_TEMP/trama-skill.zip" --clobber
+
+  registry:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The registry takes GitHub's word for whose repository this is: there is no key.
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz
+      # Of that file, from the checksums of its release: another version brings another one.
+      SHA256: f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the version that is not there yet
+        run: |
+          name=$(jq -r .name server.json) version=$(jq -r .version server.json)
+          address="https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg n "$name" '$n|@uri')/versions/$version"
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "$address")" = 200 ]; then
+            echo "$name $version is already there"
+            exit 0
+          fi
+          cd "$RUNNER_TEMP"
+          curl -fsSL --proto '=https' --proto-redir '=https' -o publisher.tar.gz "$PUBLISHER"
+          echo "$SHA256  publisher.tar.gz" | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

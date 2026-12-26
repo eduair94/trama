@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.eduair94/trama",
+  "title": "Trama: salud mental en Uruguay",
+  "description": "Mental health in Uruguay: help lines, services, benefits, rights, psychiatrists, research, news",
+  "repository": { "url": "https://github.com/eduair94/trama", "source": "github" },
+  "version": "1.0.0",
+  "websiteUrl": "https://tramasalud.uy/desarrolladores",
+  "remotes": [{ "type": "streamable-http", "url": "https://tramasalud.uy/mcp" }]
+}

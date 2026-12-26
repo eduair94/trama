@@ -22,6 +22,7 @@ Trama informa: no diagnostica, no atiende ni recomienda tratamientos o profesion
 - [API](${absolute('/api/v1')}): JSON, sin clave
 - [OpenAPI](${absolute('/api/openapi.json')}): descripción de la API
 - [Cómo conectarlo](${absolute('/desarrolladores')}): Claude, ChatGPT, Cursor, VS Code y otros
+- [Skill y complemento de Claude Code](${SITE.repo}/tree/main/plugins/trama): qué consulta usar para cada pregunta y cómo hablar del tema
 - [Todo el texto](${absolute('/llms-full.txt')}): guías, trámites y temas en un solo archivo
 
 ## Páginas
