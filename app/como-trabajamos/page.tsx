@@ -3,7 +3,6 @@ import { staticMetadata } from '@/lib/metadata';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
 import { RESEARCH, SECOND_READING, WORKS } from '@/lib/research';
-import { assistantReady } from '@/lib/settings';
 import { SITE } from '@/lib/site';
 import { SOURCES } from '@/lib/sources';
 import { plural, thousands } from '@/lib/text';
@@ -53,21 +52,17 @@ export default function Method() {
         medicamentos ni profesionales: la lista de psiquiatras sólo dice dónde trabajan. No hay comentarios abiertos, tests ni un chat de
         apoyo emocional.
       </p>
-      {assistantReady() && (
-        <>
-          <h2 id="asistente">La IA que contesta preguntas</h2>
-          <p>
-            En <Inside href="/asistente">Preguntale a Trama</Inside> un modelo de OpenAI busca en este sitio y escribe la respuesta con lo
-            que encuentra. Le pedimos que no use nada más y que diga cuando no lo sabe. Antes de mostrarla, un programa saca los teléfonos,
-            las cifras y los enlaces que no estén en las páginas que leyó. Ese control no ve otros errores: por eso cada respuesta enlaza
-            sus páginas.
-          </p>
-          <p>
-            No es para acompañar a alguien que la está pasando mal. Si lo que se escribe suena a peligro, no contesta el modelo: aparecen
-            los teléfonos de ayuda, con un texto escrito de antemano. La detección puede fallar.
-          </p>
-        </>
-      )}
+      <h2 id="asistente">La IA que contesta preguntas</h2>
+      <p>
+        En <Inside href="/asistente">Preguntale a Trama</Inside> un modelo de inteligencia artificial busca en este sitio y escribe la
+        respuesta con lo que encuentra. Quien pregunta puede elegir de qué empresa: las instrucciones y los controles son los mismos. Le
+        pedimos que no use nada más y que diga cuando no lo sabe. Antes de mostrarla, un programa saca los teléfonos, las cifras y los
+        enlaces que no estén en las páginas que leyó. Ese control no ve otros errores: por eso cada respuesta enlaza sus páginas.
+      </p>
+      <p>
+        No es para acompañar a alguien que la está pasando mal. Si lo que se escribe suena a peligro, no contesta el modelo: aparecen los
+        teléfonos de ayuda, con un texto escrito de antemano. La detección puede fallar.
+      </p>
       <h2>Tratamientos</h2>
       <p>
         En <Inside href="/tratamientos">Tratamientos</Inside> juntamos las notas que cuentan una decisión oficial: un medicamento o una

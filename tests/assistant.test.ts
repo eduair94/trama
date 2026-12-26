@@ -161,7 +161,7 @@ describe('an answer', () => {
     const { reply: said } = await ask('pensión por invalidez');
     expect(said).toMatchObject({ only: 'pages', next: [] });
     expect(said.from.length).toBeGreaterThan(0);
-    expect(record.mock.calls.flat().join(' ')).toBe('El asistente no pudo contestar: 429 credit_balance_exhausted');
+    expect(record.mock.calls.flat().join(' ')).toBe('El asistente no pudo contestar: trama 429 credit_balance_exhausted');
     record.mockRestore();
   }, 20_000);
 });

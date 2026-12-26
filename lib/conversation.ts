@@ -16,12 +16,21 @@ export interface Reply {
   next: string[];
   /** No model wrote it: these are the pages that were found, or the phones for somebody who may be in danger. */
   only?: 'pages' | 'phones';
+  /** There would be an answer with another engine, or with this one put right. */
+  choose?: true;
+}
+/** What a model is asked in the format of Chat Completions, which Puter and almost all the rest understand. */
+export interface Ask {
+  messages: object[];
+  tools: object[];
 }
 /** One line of the answer of `/api/asistente`, as it happens. */
 export type Event =
   | { type: 'step'; text: string }
   /** Somebody may be in danger: who to call goes before anything else. */
   | { type: 'help' }
+  /** The model runs in the reader's browser: it asks there, and sends what comes to the same address with PUT and this id. */
+  | { type: 'model'; id: string; ask: Ask }
   | ({ type: 'reply' } & Reply)
   | { type: 'failed'; text: string };
 

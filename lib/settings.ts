@@ -8,7 +8,5 @@ export const mailReady = () => Boolean(process.env.SMTP_URL && process.env.MAIL_
  */
 export const postalAddress = () => URL.parse(process.env.SMTP_URL ?? '')?.searchParams.get('postal') ?? '';
 
-/** The assistant writes answers (`lib/assistant.ts`). Without it, it shows what the search finds, and no page offers it. */
-export const assistantReady = () => Boolean(process.env.OPENAI_API_KEY);
-/** Whether a list of the pages of the site has this one. */
-export const isOffered = (path: string) => path !== '/asistente' || assistantReady();
+/** Trama pays for a model that answers (`lib/assistant.ts`). Without it, the reader brings one: Puter or a key of their own. */
+export const paysForAnswers = () => Boolean(process.env.OPENAI_API_KEY);

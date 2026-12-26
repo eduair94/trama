@@ -1,4 +1,6 @@
 import type { From, Said } from './conversation';
+import { dayOf, longDate } from './dates';
+import { withoutMarks } from './marks';
 import { clip } from './text';
 
 /*
@@ -10,6 +12,10 @@ export interface Turn extends Said {
   from?: From[];
   next?: string[];
   only?: 'pages' | 'phones';
+  /** Who wrote it, when it was not the model that Trama pays: `nameOf` its engine. */
+  with?: string;
+  /** Somebody else has to be chosen to have an answer. */
+  choose?: boolean;
   /** It carries who to call. */
   help?: boolean;
   /** Not an answer: what went wrong. It does not go back to the assistant. */
@@ -88,3 +94,21 @@ export const withTurns = (chats: Chat[], id: string, turns: Turn[], at: number):
 };
 /** What goes back to the assistant: what was said, without what failed. */
 export const saidIn = (turns: Turn[]): Said[] => turns.filter(({ failed }) => !failed).map(({ by, text }) => ({ by, text }));
+
+/** The whole conversation as a text to keep or to take to an appointment, with the address of each page. */
+export const textOf = ({ title, at, turns }: Chat, site: string) =>
+  [
+    `${title}\n${longDate(dayOf(new Date(at)))}`,
+    ...turns
+      .filter(({ failed }) => !failed)
+      .map(({ by, text, from = [], with: name }) =>
+        by === 'reader'
+          ? `Pregunta\n${text}`
+          : [
+              `Respuesta${name ? ` (${name})` : ''}`,
+              withoutMarks(text, site),
+              ...(from.length ? ['Páginas:', ...from.map((page) => `- ${page.title}: ${site}${page.href}`)] : []),
+            ].join('\n'),
+      ),
+    'Lo escribió una inteligencia artificial con lo que publica Trama. Puede equivocarse: leé las páginas.',
+  ].join('\n\n') + '\n';

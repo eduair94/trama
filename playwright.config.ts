@@ -37,6 +37,7 @@ export default defineConfig({
         IDENTITY_URL: IDENTITY,
         OPENAI_API_KEY: 'prueba',
         OPENAI_BASE_URL: OPENAI,
+        ASSISTANT_KEYS_URL: OPENAI,
         // Shows the subscription form; nothing listens there, so no mail can leave.
         SMTP_URL: 'smtp://127.0.0.1:1',
         MAIL_FROM: 'Trama <prueba@example.org>',

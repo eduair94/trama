@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 
-/** Stands for OpenAI, so the tests of the assistant reach nobody and cost nothing. What it says depends on the question. */
+/** Stands for OpenAI and for the companies of a reader's key, so the tests of the assistant reach nobody and cost nothing. What it says depends on the question. */
 const PORT = Number(process.env.OPENAI_PORT);
 type Item = { type?: string; role?: string; content?: string };
 const write = (answer: string, next: string[] = []) => ({
@@ -26,6 +26,10 @@ const look = {
 };
 
 createServer(async (request, response) => {
+  if (request.method === 'GET' && request.url!.endsWith('/models')) {
+    response.statusCode = request.headers.authorization === 'Bearer clave-de-prueba' ? 200 : 401;
+    return void response.end(JSON.stringify({ data: [{ id: 'models/gemini-flash-latest' }, { id: 'models/gemini-3.5-pro' }] }));
+  }
   if (request.method === 'GET') return void response.end('ok');
   let body = '';
   for await (const part of request) body += part;
@@ -33,6 +37,24 @@ createServer(async (request, response) => {
   if (request.url === '/moderations') {
     const categories = { 'self-harm': false, 'self-harm/intent': false, 'self-harm/instructions': false };
     return void response.end(JSON.stringify({ id: 'm', model: 'm', results: [{ flagged: false, categories }] }));
+  }
+  // Whoever brings a key: the address begins with the name of the company (`ASSISTANT_KEYS_URL`).
+  if (request.url!.endsWith('/chat/completions')) {
+    const { tools } = JSON.parse(body) as { tools?: object[] };
+    const input = JSON.stringify({
+      answer: 'Respuesta con tu clave: se pide en el **BPS**.',
+      pages: ['/beneficios'],
+      next: [],
+      danger: false,
+    });
+    const message = tools
+      ? {
+          role: 'assistant',
+          content: null,
+          tool_calls: [{ id: 'c1', type: 'function', function: { name: 'responder', arguments: input } }],
+        }
+      : { role: 'assistant', content: 'NO' };
+    return void response.end(JSON.stringify({ choices: [{ message }] }));
   }
   const input = (JSON.parse(body) as { input: Item[] }).input;
   const question = input.findLast(({ role }) => role === 'user')!.content!;

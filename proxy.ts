@@ -12,6 +12,8 @@ export function proxy(request: NextRequest) {
   const dev = process.env.NODE_ENV === 'development';
   const answer = request.cookies.get(ANSWER_COOKIE)?.value;
   const agreed = hasAgreed(answer, request.headers);
+  // Whoever chooses Puter to answer talks to it from their own browser (lib/puter.ts), and only from this page.
+  const puter = request.nextUrl.pathname === '/asistente' ? ' https://api.puter.com https://puter.com' : '';
   const policy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
@@ -19,7 +21,7 @@ export function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data:${agreed ? ` ${MEASUREMENT_HOSTS.image}` : ''}`,
     "font-src 'self'",
-    `connect-src 'self'${dev ? ' ws:' : ''}${agreed ? ` ${MEASUREMENT_HOSTS.connect}` : ''}`,
+    `connect-src 'self'${dev ? ' ws:' : ''}${agreed ? ` ${MEASUREMENT_HOSTS.connect}` : ''}${puter}`,
     // The one that shows notices (app/sw.js). By default it would follow the rule of scripts, which asks for a nonce.
     "worker-src 'self'",
     "object-src 'none'",

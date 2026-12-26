@@ -1,10 +1,9 @@
-import { redirect } from 'next/navigation';
 import { Assistant } from '@/components/assistant';
 import { HelpBox, LineTerms } from '@/components/blocks';
-import { Box, Bullets, Columns, Heading, Inside, Outside, Phone, Small } from '@/components/ui';
+import { Box, Bullets, Columns, Heading, Inside, Phone, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
-import { assistantReady } from '@/lib/settings';
+import { paysForAnswers } from '@/lib/settings';
 
 export const metadata = staticMetadata('/asistente');
 
@@ -19,8 +18,6 @@ const SAMPLES = [
 ];
 
 export default function AssistantPage() {
-  // Without a model there is nobody to ask, and what it would show is the search.
-  if (!assistantReady()) redirect('/buscar');
   return (
     <>
       <Heading title="Preguntale a Trama">
@@ -44,19 +41,19 @@ export default function AssistantPage() {
             </Box>
             <Box title="Quién lee lo que escribís">
               <p>
-                Trama no lo guarda. La respuesta la escribe un modelo de OpenAI, una empresa de Estados Unidos: recibe tu pregunta y lo que
-                se habló antes, sin tu dirección de internet. Según sus{' '}
-                <Outside href="https://developers.openai.com/api/docs/guides/your-data">condiciones</Outside>, no entrena sus modelos con
-                eso y puede guardarlo hasta 30 días para detectar abusos.
+                Trama no lo guarda. La empresa que elijas para escribir la respuesta recibe tu pregunta y lo que se habló antes, y lo trata
+                según sus condiciones. Sea cual sea, un programa de Trama revisa la respuesta y saca los teléfonos, las cifras y los enlaces
+                que no estén en el sitio.
               </p>
               <Small>
-                Las conversaciones quedan en tu navegador. <Inside href="/privacidad#asistente">Más sobre privacidad</Inside>
+                Las conversaciones quedan en tu navegador, y podés descargarlas o borrarlas.{' '}
+                <Inside href="/privacidad#asistente">Más sobre privacidad</Inside>
               </Small>
             </Box>
           </>
         }
       >
-        <Assistant samples={SAMPLES} phones={<HelpBox />} />
+        <Assistant samples={SAMPLES} phones={<HelpBox />} paid={paysForAnswers()} />
       </Columns>
     </>
   );

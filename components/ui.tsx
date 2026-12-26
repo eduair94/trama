@@ -329,7 +329,8 @@ export const Inside = ({
   ...rest
 }: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; way?: boolean }) => {
   // The router only knows pages: a file, a place in this page or an endpoint is an ordinary link, never asked for ahead.
-  const Tag = /^(#|\/api\/)|\.(xml|csv|txt)$/.test(href) ? 'a' : Link;
+  // The assistant is a document of its own: only one that begins there may talk to Puter (proxy.ts).
+  const Tag = /^(#|\/api\/|\/asistente$)|\.(xml|csv|txt)$/.test(href) ? 'a' : Link;
   return (
     <Tag {...rest} href={href} className={cx(way ? 'way' : alone ? 'action' : 'link', alone && strong && 'action-strong', className)} />
   );
