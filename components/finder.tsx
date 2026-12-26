@@ -85,7 +85,7 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
 
   const everything: Way = {
     href: `/buscar?q=${encodeURIComponent(q.slice(0, 80))}`,
-    title: known?.help ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
+    title: known?.help && known.found.length ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
   };
   const ask: Way[] = asks
     ? [

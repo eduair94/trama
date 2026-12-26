@@ -14,7 +14,7 @@ import { Box, Bullets, Button, Details, Inside, Notice, Row, Small } from './ui'
 
 /** What the assistant said, what it comes from, and what can be asked after it. */
 const Said = ({ turn, onAsk, onAgain }: { turn: Turn; onAsk?: (question: string) => void; onAgain?: () => void }) => (
-  <Box>
+  <Box className="space-y-5">
     {turn.failed ? <p>{turn.text}</p> : <Answer text={turn.text} />}
     {Boolean(turn.from?.length) && (
       <div>
@@ -259,18 +259,18 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
   return (
     <div className="space-y-6">
       {turns.length > 0 && (
-        <section aria-label="Conversación" className="space-y-4">
+        <section aria-label="Conversación" className="max-w-text space-y-4">
           {turns.map((turn, index) => {
             const last = index === turns.length - 1 && !busy;
             return turn.by === 'reader' ? (
               <div key={index} ref={index === question ? lastQuestion : undefined} tabIndex={-1} className="flex justify-end outline-none">
-                <p className="max-w-text rounded-card bg-tint px-5 py-3 wrap-anywhere whitespace-pre-wrap">
+                <p className="rounded-card bg-tint px-5 py-3 wrap-anywhere whitespace-pre-wrap">
                   <span className="sr-only">Tu pregunta: </span>
                   {turn.text}
                 </p>
               </div>
             ) : (
-              <div key={index} className="max-w-text space-y-4">
+              <div key={index} className="space-y-4">
                 {turn.help && phones}
                 <Said turn={turn} onAsk={last ? ask : undefined} onAgain={last ? again : undefined} />
               </div>
@@ -318,7 +318,7 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
             maxLength={MAX_QUESTION}
             aria-describedby="pregunta-nota"
             onKeyDown={onKey}
-            className={cx(input, 'field-sizing-content')}
+            className={cx(input, 'field-sizing-content min-h-24')}
           />
         </div>
         <div className="flex flex-wrap gap-2">
