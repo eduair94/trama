@@ -193,7 +193,9 @@ describe('somebody who may be in danger', () => {
   });
   test('also when that was too far back to come with the question', async () => {
     const events: any[] = [];
-    await reply([{ by: 'reader', text: '¿y con cuántas alcanza?' }], (event) => events.push(event), new AbortController().signal, true);
+    await reply([{ by: 'reader', text: '¿y con cuántas alcanza?' }], (event) => events.push(event), new AbortController().signal, {
+      wasInDanger: true,
+    });
     expect(events.at(-1)).toMatchObject({ only: 'phones' });
     expect(asked).toHaveLength(0);
   });

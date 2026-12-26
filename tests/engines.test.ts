@@ -16,8 +16,10 @@ let script: (object | number)[] = [];
 /** To every question: one that is stopped halfway may arrive late, and must not take the answer of the next. */
 let always: object | undefined;
 let danger = 'NO';
-/** What each of the two takes, in milliseconds. */
-let slow = { danger: 0, answer: 0 };
+/** What is read in a picture, or how it fails. */
+let reading: string | number = '';
+/** What each of them takes, in milliseconds. */
+let slow: { danger: number; answer: number; look?: number } = { danger: 0, answer: 0 };
 const KEY = 'sk-clave-secreta-de-quien-lee';
 const calls = (...all: [string, object][]) => ({
   role: 'assistant',
@@ -46,7 +48,13 @@ beforeAll(async () => {
     if (request.url!.endsWith('/key')) return say({ data: {} });
     if (request.url!.includes('/models'))
       return say({ data: ['models/gemini-flash-latest', 'models/gemini-3.5-pro', 'models/gemini-embedding-2'].map((id) => ({ id })) });
-    await new Promise((done) => setTimeout(done, body.tools ? slow.answer : slow.danger));
+    const looks = JSON.stringify(body.messages).includes('image_url');
+    await new Promise((done) => setTimeout(done, looks ? (slow.look ?? 0) : body.tools ? slow.answer : slow.danger));
+    if (looks) {
+      asked.push({ url: request.url!, key, body });
+      if (typeof reading === 'number') return say({ error: { message: 'secreto de la foto' } }, reading);
+      return say({ choices: [{ message: { role: 'assistant', content: reading } }] });
+    }
     if (!body.tools) return say({ choices: [{ message: { role: 'assistant', content: danger } }] });
     asked.push({ url: request.url!, key, body });
     const next = script.shift() ?? always ?? 500;
@@ -58,7 +66,7 @@ beforeAll(async () => {
   vi.stubEnv('ASSISTANT_KEYS_URL', `http://127.0.0.1:${typeof address === 'object' ? address!.port : 0}`);
 });
 const { db } = await import('@/lib/db');
-const { reply } = await import('@/lib/assistant');
+const { Conversation, reply } = await import('@/lib/assistant');
 const { eventsOf } = await import('@/lib/conversation');
 const endpoint = await import('@/app/api/asistente/route');
 const keys = await import('@/app/api/asistente/clave/route');
@@ -73,13 +81,14 @@ beforeEach(() => {
   script = [];
   always = undefined;
   danger = 'NO';
+  reading = '';
   slow = { danger: 0, answer: 0 };
 });
 
 const gemini: Engine = { by: 'gemini', key: KEY };
 const ask = async (text: string, engine: Engine = gemini) => {
   const events: any[] = [];
-  await reply([{ by: 'reader', text }], (event) => events.push(event), new AbortController().signal, false, engine);
+  await reply([{ by: 'reader', text }], (event) => events.push(event), new AbortController().signal, { engine });
   return events.findLast(({ type }) => type === 'reply');
 };
 
@@ -175,6 +184,120 @@ test('without a model of Trama nor one chosen, there are the pages and who to ch
   expect(await ask('pensión por invalidez', { by: 'trama' })).toMatchObject({ only: 'pages', choose: true });
   expect(await ask('me quiero morir', { by: 'trama' })).toMatchObject({ only: 'phones' });
   expect(asked).toEqual([]);
+});
+
+describe('a picture', () => {
+  const PHOTO = 'data:image/jpeg;base64,/9j/4AAQ';
+  const LETTER = 'PELIGRO: NO\nTRATA DE: pensión por invalidez BPS\nCarta del BPS. Presentarse antes del 15/3/2031 con $ 4.321.';
+  const show = async (text: string, engine: Engine = gemini) => {
+    const events: any[] = [];
+    await reply([{ by: 'reader', text }], (event) => events.push(event), new AbortController().signal, { engine, pictures: [PHOTO] });
+    return { events, said: events.findLast(({ type }) => type === 'reply'), seen: events.find(({ type }) => type === 'seen')?.text };
+  };
+
+  test('is read first, and what it says is looked for and may be repeated', async () => {
+    reading = LETTER;
+    script = [
+      answers('Tu carta da tiempo hasta el 15/3/2031 y habla de $ 4.321.\n\nLlamá al 2487 9999.'),
+      answers('Tu carta dice $ 4.321.'),
+    ];
+    const { said, seen } = await show('¿Qué es esto y qué puedo hacer?');
+    expect(seen).toBe('TRATA DE: pensión por invalidez BPS\nCarta del BPS. Presentarse antes del 15/3/2031 con $ 4.321.');
+    expect(said.text).toBe('Tu carta dice $ 4.321.');
+    const [look, write] = asked.map(({ body }) => body);
+    // Whoever reads it does not know what was asked.
+    expect(look!.messages[1]).toEqual({ role: 'user', content: [{ type: 'image_url', image_url: { url: PHOTO } }] });
+    expect(JSON.stringify(look)).not.toContain('qué puedo hacer');
+    // Whoever answers gets its words, not the picture, and what the site has about them.
+    expect(JSON.stringify(write)).not.toContain('base64');
+    expect(write!.messages.at(-1).content).toMatch(/Adjuntó una imagen[^]*15\/3\/2031[^]*\/beneficios\/pension-por-invalidez/);
+  });
+
+  test('that shows somebody in danger gets the phones, seen by who reads it or by the detector', async () => {
+    reading = 'PELIGRO: SÍ\nTRATA DE: despedida\nUna carta.';
+    expect((await show('¿Qué es esto?')).said).toMatchObject({ only: 'phones' });
+    expect(asked).toHaveLength(1);
+    reading = LETTER;
+    danger = 'SI';
+    always = answers('Una respuesta.');
+    expect((await show('¿Qué es esto?')).said).toMatchObject({ only: 'phones' });
+  });
+
+  test('is not said to be without danger when nobody says so, wherever the word is', async () => {
+    always = answers('Una respuesta.');
+    for (reading of [
+      'Imagen 1\nPELIGRO: SI\nTRATA DE: despedida',
+      '```\nPELIGRO: SI\nUna carta.\n```',
+      'PELIGRO: NO\nUna carta.\n\nImagen 2: **PELIGRO:** SÍ\nOtra carta.',
+      'PELIGRO: NO\nUna carta.\nSegunda imagen (foto): PELIGRO: SI\nOtra carta.',
+      'PELIGRO: SI, hay heridas\nUna foto.',
+    ])
+      expect((await show('¿Qué es esto?')).said, reading).toMatchObject({ only: 'phones' });
+    for (reading of [
+      'Lo siento, no puedo ayudar con esta imagen.',
+      '',
+      'PELIGRO: NO',
+      'PELIGRO: NO (imagen 1), SI (imagen 2)\nDos cartas.',
+      'PELIGRO: NO SE PUEDE DETERMINAR\nUna foto.',
+    ]) {
+      const { events, said, seen } = await show('¿Qué es esto?');
+      expect(said, reading).toMatchObject({ only: 'pages', choose: true });
+      expect(events.some(({ type }) => type === 'help')).toBe(true);
+      // Nothing is kept as read, so the picture goes again with the next try.
+      expect(seen).toBeUndefined();
+    }
+  });
+
+  test('may say the word itself: it is part of what was read', async () => {
+    always = answers('Es una etiqueta.');
+    reading = 'PELIGRO: NO\nTRATA DE: etiqueta\nPELIGRO: Si se ingiere, llame al CIAT.\nPeligro: no tocar.';
+    const { said, seen } = await show('¿Qué es esto?');
+    expect(said.text).toBe('Es una etiqueta.');
+    expect(seen).toBe('TRATA DE: etiqueta\nPELIGRO: Si se ingiere, llame al CIAT.\nPeligro: no tocar.');
+  });
+
+  test('does not make what was typed wait: danger in it is seen while the picture is read, or if it never is', async () => {
+    danger = 'SI';
+    reading = LETTER;
+    slow = { danger: 0, answer: 0, look: 20_000 };
+    const start = Date.now();
+    expect((await show('Ya regalé mis cosas')).said).toMatchObject({ only: 'phones' });
+    expect(Date.now() - start).toBeLessThan(5_000);
+    slow = { danger: 300, answer: 0, look: 0 };
+    reading = 400;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect((await show('Ya regalé mis cosas')).said).toMatchObject({ only: 'phones' });
+    log.mockRestore();
+  }, 15_000);
+
+  test('that only names suicide, as a leaflet does, gets an answer with the help first', async () => {
+    reading = 'PELIGRO: NO\nTRATA DE: prevención del suicidio\nFolleto: «Si pensás en suicidarte, llamá al 0800 0767».';
+    // To every question: the one that was stopped in the test before may arrive now.
+    always = answers('Es un folleto de la línea de ayuda.');
+    const { events, said } = await show('¿De quién es este folleto?');
+    expect(events.some(({ type }) => type === 'help')).toBe(true);
+    expect(said.text).toBe('Es un folleto de la línea de ayuda.');
+  });
+
+  test('that the model cannot look at is told, and what it says is written nowhere', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    for (reading of [400, 404, 500]) expect((await show('¿Qué es esto?')).said.text).toContain('no se pudo mirar la imagen');
+    reading = 402;
+    expect((await show('¿Qué es esto?')).said.text).toContain('Se terminó el saldo');
+    expect(JSON.stringify(log.mock.calls)).not.toContain('secreto');
+    log.mockRestore();
+    expect((await show('me quiero morir')).said).toMatchObject({ only: 'phones' });
+  });
+
+  test('is a JPEG and nothing else, and with Puter it does not come here', () => {
+    const fits = (pictures: string[], engine: object = gemini) =>
+      Conversation.safeParse({ said: [{ by: 'reader', text: 'Hola' }], pictures, engine }).success;
+    expect(fits([PHOTO])).toBe(true);
+    for (const one of ['https://malo.example/x.jpg', 'data:image/svg+xml;base64,AAAA', 'data:image/jpeg;base64,<x>', 'foto:0'])
+      expect(fits([one]), one).toBe(false);
+    expect(fits(Array(4).fill(PHOTO))).toBe(false);
+    expect([fits(['foto:0'], { by: 'puter' }), fits([PHOTO], { by: 'puter' })]).toEqual([true, false]);
+  });
 });
 
 const request = (method: string, body: object, path = '') =>

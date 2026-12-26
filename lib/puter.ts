@@ -84,9 +84,20 @@ export async function leavePuter() {
   }
 }
 
+/** The pictures go from here to Puter and never to our server, which asks for them by their place in the question. */
+const PLACE = /^foto:(\d)$/;
+const filled = (value: unknown, pictures: string[]): unknown => {
+  if (typeof value === 'string') return pictures[Number(PLACE.exec(value)?.[1] ?? -1)] ?? value;
+  if (Array.isArray(value)) return value.map((one) => filled(one, pictures));
+  if (typeof value !== 'object' || !value) return value;
+  return Object.fromEntries(Object.entries(value).map(([name, one]) => [name, filled(one, pictures)]));
+};
+export const placesOf = (pictures: string[]) => pictures.map((_, at) => `foto:${at}`);
+
 /** Asks a model, and the next one when an account does not reach for the first or it is not there. */
-export async function askPuter({ messages, tools }: Ask): Promise<{ message: object } | { error: Reason }> {
+export async function askPuter({ messages: given, tools }: Ask, pictures: string[] = []): Promise<{ message: object } | { error: Reason }> {
   let why: Reason = 'failed';
+  const messages = pictures.length ? (filled(given, pictures) as object[]) : given;
   try {
     const puter = await loadPuter();
     if (!puter.auth.isSignedIn()) return { error: 'session' };

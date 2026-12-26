@@ -57,7 +57,8 @@ export default function Method() {
         En <Inside href="/asistente">Preguntale a Trama</Inside> un modelo de inteligencia artificial busca en este sitio y escribe la
         respuesta con lo que encuentra. Quien pregunta puede elegir de qué empresa: las instrucciones y los controles son los mismos. Le
         pedimos que no use nada más y que diga cuando no lo sabe. Antes de mostrarla, un programa saca los teléfonos, las cifras y los
-        enlaces que no estén en las páginas que leyó. Ese control no ve otros errores: por eso cada respuesta enlaza sus páginas.
+        enlaces que no estén en las páginas que leyó, en la pregunta o en las imágenes adjuntas. Ese control no ve otros errores: por eso
+        cada respuesta enlaza sus páginas.
       </p>
       <p>
         No es para acompañar a alguien que la está pasando mal. Si lo que se escribe suena a peligro, no contesta el modelo: aparecen los

@@ -3,6 +3,8 @@
 export interface Said {
   by: 'reader' | 'trama';
   text: string;
+  /** What was read in the pictures that came with it. The pictures themselves are sent once. */
+  seen?: string;
 }
 /** A page of the site that an answer comes from. */
 export interface From {
@@ -27,6 +29,8 @@ export interface Ask {
 /** One line of the answer of `/api/asistente`, as it happens. */
 export type Event =
   | { type: 'step'; text: string }
+  /** What the pictures of the question say. */
+  | { type: 'seen'; text: string }
   /** Somebody may be in danger: who to call goes before anything else. */
   | { type: 'help' }
   /** The model runs in the reader's browser: it asks there, and sends what comes to the same address with PUT and this id. */
@@ -38,10 +42,11 @@ export const MAX_QUESTION = 1_000;
 /** What was said before, as far back as an answer needs. */
 export const MAX_SAID = 12;
 export const MAX_REPLY = 6_000;
+export const MAX_SEEN = 4_000;
 
 /** The end of a conversation that fits in one question, from something the reader said. */
 export function lastOf(said: Said[]) {
-  const last = said.slice(-MAX_SAID).map(({ by, text }) => ({ by, text: text.slice(0, MAX_REPLY) }));
+  const last = said.slice(-MAX_SAID).map(({ by, text, seen }) => ({ by, text: text.slice(0, MAX_REPLY), ...(seen && { seen }) }));
   return last.slice(last.findIndex(({ by }) => by === 'reader'));
 }
 

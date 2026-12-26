@@ -2,6 +2,8 @@ import { createServer } from 'node:http';
 
 /** Stands for OpenAI and for the companies of a reader's key, so the tests of the assistant reach nobody and cost nothing. What it says depends on the question. */
 const PORT = Number(process.env.OPENAI_PORT);
+/** What it reads in any picture. */
+const READ = 'PELIGRO: NO\nTRATA DE: pensión por invalidez\nCarta del BPS sobre la pensión por invalidez.';
 type Item = { type?: string; role?: string; content?: string };
 const write = (answer: string, next: string[] = []) => ({
   type: 'message',
@@ -41,6 +43,8 @@ createServer(async (request, response) => {
   // Whoever brings a key: the address begins with the name of the company (`ASSISTANT_KEYS_URL`).
   if (request.url!.endsWith('/chat/completions')) {
     const { tools } = JSON.parse(body) as { tools?: object[] };
+    if (body.includes('image_url'))
+      return void response.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: READ } }] }));
     const input = JSON.stringify({
       answer: 'Respuesta con tu clave: se pide en el **BPS**.',
       pages: ['/beneficios'],
@@ -56,6 +60,23 @@ createServer(async (request, response) => {
       : { role: 'assistant', content: 'NO' };
     return void response.end(JSON.stringify({ choices: [{ message }] }));
   }
+  if (body.includes('input_image'))
+    return void response.end(
+      JSON.stringify({
+        id: 'r',
+        object: 'response',
+        status: 'completed',
+        output: [
+          {
+            type: 'message',
+            id: 'msg_0',
+            role: 'assistant',
+            status: 'completed',
+            content: [{ type: 'output_text', annotations: [], text: READ }],
+          },
+        ],
+      }),
+    );
   const input = (JSON.parse(body) as { input: Item[] }).input;
   const question = input.findLast(({ role }) => role === 'user')!.content!;
   const said = (output: object) => response.end(JSON.stringify({ id: 'r', object: 'response', status: 'completed', output: [output] }));

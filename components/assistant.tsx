@@ -10,16 +10,18 @@ import {
   type ReactNode,
   type SubmitEvent,
 } from 'react';
+import { ABOUT_IT, MAX_PICTURES, filesIn, pictureFrom, type Picture } from '@/lib/attached';
 import { ASKED, keepChats, keepOpen, openedChat, readChats, saidIn, takeQuestion, withTurns, type Chat, type Turn } from '@/lib/chats';
 import { chooseEngine, chosenEngine, isKept } from '@/lib/chosen';
 import { eventsOf, lastOf, MAX_QUESTION, type Event as Told } from '@/lib/conversation';
 import { nameOf, type Engine } from '@/lib/engines';
-import { askPuter, canReachPuter, leavePuter } from '@/lib/puter';
+import { plural } from '@/lib/text';
+import { askPuter, canReachPuter, leavePuter, placesOf } from '@/lib/puter';
 import { Chats } from './chats';
 import { cx } from './cx';
 import { EngineChoice, EngineWanted } from './engine';
 import { Sheet, useOpen } from './sheet';
-import { Icon } from './symbols';
+import { Cross, Icon } from './symbols';
 import { Again, Asked, FromTrama, Questions, Said, Steps } from './turns';
 import { Button } from './ui';
 
@@ -27,8 +29,8 @@ const FAILED = 'No se pudo contestar. Revisá la conexión y probá de nuevo.';
 const STOPPED = 'Paraste la respuesta.';
 
 /** The model runs here: what the server wants to ask it goes to Puter, and what it says goes back. */
-async function answerHere({ id, ask }: Extract<Told, { type: 'model' }>, stopped: AbortSignal) {
-  const answer = await askPuter(ask);
+async function answerHere({ id, ask }: Extract<Told, { type: 'model' }>, pictures: string[], stopped: AbortSignal) {
+  const answer = await askPuter(ask, pictures);
   if (stopped.aborted) return;
   // When it does not arrive, neither does the rest of the answer, and that says so.
   await fetch('/api/asistente', {
@@ -101,6 +103,15 @@ export function Assistant({
   const [choosing, setChoosing] = useState<false | 'ways' | 'key'>(false);
   /** Whether it closes because somebody was chosen: then the reader goes on writing. */
   const picked = useRef(false);
+  /** Those of the question that is being written, and what went wrong with one. */
+  const [added, setAdded] = useState<Picture[]>([]);
+  const [refused, setRefused] = useState('');
+  /** Pictures on their way to the box, and whether the question waits for them to go. */
+  const [opening, setOpening] = useState(0);
+  const waits = useRef(false);
+  const files = useRef<HTMLInputElement>(null);
+  /** The ones sent since the page opened, by their small copy: whoever asks again sends what can be read. */
+  const wholes = useRef(new Map<string, string>());
   const turns = chats.find(({ id }) => id === shown)?.turns ?? [];
   const question = turns.findLastIndex(({ by }) => by === 'reader');
 
@@ -120,10 +131,16 @@ export function Assistant({
   };
   const put = (id: string, said: Turn[]) => change({ chats: withTurns(now.current.chats, id, said, Date.now()) });
 
-  async function ask(text: string, before: Turn[] = turns, id: string = shown ?? crypto.randomUUID()) {
-    const asked = text.trim().slice(0, MAX_QUESTION);
+  async function ask(
+    text: string,
+    before: Turn[] = turns,
+    id: string = shown ?? crypto.randomUUID(),
+    { pictures, seen }: Pick<Turn, 'pictures' | 'seen'> = {},
+  ) {
+    const asked = (text.trim() || (pictures ? ABOUT_IT : '')).slice(0, MAX_QUESTION);
     if (!asked || asking.current) return;
-    const said: Turn[] = [...before, { by: 'reader', text: asked }];
+    waits.current = false;
+    let said: Turn[] = [...before, { by: 'reader', text: asked, ...(pictures && { pictures }), ...(seen && { seen }) }];
     // Also when it is the answer with the phones that is asked for again.
     const danger = now.current.chats.some((chat) => chat.id === id && chat.turns.some(({ only }) => only === 'phones'));
     const stop = new AbortController();
@@ -136,17 +153,25 @@ export function Assistant({
     let help = false;
     let answer: Turn | undefined;
     const by: Engine = chosen.current ?? { by: 'trama' };
+    // What was read in them once is not read again. Nor do they leave the browser while there is nobody to look at them.
+    const sent = chosen.current && !seen ? (pictures ?? []).map((small) => wholes.current.get(small) ?? small) : [];
     try {
       const response = await fetch('/api/asistente', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ said: lastOf(saidIn(said)), danger, engine: by }),
+        body: JSON.stringify({
+          said: lastOf(saidIn(said)),
+          danger,
+          engine: by,
+          pictures: by.by === 'puter' ? placesOf(sent) : sent,
+        }),
         signal: stop.signal,
       });
       for await (const event of eventsOf(response)) {
         if (event.type === 'step') setSteps((all) => all && [...all, event.text]);
         else if (event.type === 'help') setInDanger((help = true));
-        else if (event.type === 'model') void answerHere(event, stop.signal);
+        else if (event.type === 'model') void answerHere(event, sent, stop.signal);
+        else if (event.type === 'seen') said = [...before, { ...said.at(-1)!, seen: event.text }];
         else if (event.type === 'failed') answer = { by: 'trama', text: event.text, failed: true };
         else {
           const { text, from, next, only, choose } = event;
@@ -170,6 +195,7 @@ export function Assistant({
   };
   const open = (id?: string) => {
     leave();
+    waits.current = false;
     setShown(id);
     setDeleted(undefined);
   };
@@ -241,8 +267,13 @@ export function Assistant({
     event.preventDefault();
     // The same button stops it: the focus has nowhere to go if one takes the place of the other.
     if (asking.current) return asking.current.abort();
-    if (!box.current!.value.trim()) return;
-    void ask(box.current!.value);
+    // A picture that is still being opened goes with its question.
+    if (opening) return void (waits.current = true);
+    if (!box.current!.value.trim() && !added.length) return;
+    for (const { small, whole } of added) wholes.current.set(small, whole);
+    void ask(box.current!.value, undefined, undefined, added.length ? { pictures: added.map(({ small }) => small) } : {});
+    setAdded([]);
+    setRefused('');
     box.current!.value = '';
     if (!hasKeyboard()) box.current!.blur();
   };
@@ -252,7 +283,39 @@ export function Assistant({
     event.preventDefault();
     if (!asking.current) event.currentTarget.form!.requestSubmit();
   };
-  const again = () => void ask(turns[question]!.text, turns.slice(0, question));
+  const attach = async (given: File[]) => {
+    if (!given.length) return;
+    setOpening((now) => now + 1);
+    const found = await Promise.all(given.slice(0, MAX_PICTURES).map(pictureFrom));
+    setOpening((now) => now - 1);
+    const good = found.filter((one) => one !== undefined);
+    const room = MAX_PICTURES - added.length;
+    // Without one of them the reader may not want to ask.
+    if (good.length < found.length) waits.current = false;
+    // The same one twice is once.
+    setAdded((now) => [...new Map([...now, ...good].map((one) => [one.small, one])).values()].slice(0, MAX_PICTURES));
+    setRefused(
+      good.length < found.length
+        ? 'No se pudo abrir esa imagen. Probá con una foto o una captura de pantalla.'
+        : given.length > room
+          ? `Van hasta ${MAX_PICTURES} imágenes por pregunta.`
+          : '',
+    );
+  };
+  useEffect(() => {
+    if (opening || !waits.current) return;
+    waits.current = false;
+    // Pressing the button while an answer comes is what stops it.
+    if (!asking.current) box.current!.form!.requestSubmit();
+  }, [opening]);
+  /** What is pasted or dropped, when it is a file. Words go on to the box. */
+  const take = (event: { preventDefault: () => void }, data: DataTransfer | null) => {
+    const found = filesIn(data);
+    if (!found.length) return;
+    event.preventDefault();
+    void attach(found);
+  };
+  const again = () => void ask(turns[question]!.text, turns.slice(0, question), undefined, turns[question]);
 
   const unanswered = !busy && Boolean(turns.at(-1)?.choose);
   const keep = (next?: Engine, stays = false) => {
@@ -270,7 +333,7 @@ export function Assistant({
     const here = now.current.chats.find(({ id }) => id === place.current)?.turns ?? [];
     const at = here.findLastIndex(({ by }) => by === 'reader');
     // What was asked before choosing gets its answer now.
-    if (next && here.at(-1)?.choose && !asking.current) void ask(here[at]!.text, here.slice(0, at), place.current);
+    if (next && here.at(-1)?.choose && !asking.current) void ask(here[at]!.text, here.slice(0, at), place.current, here[at]);
     else if (hasKeyboard()) box.current?.focus();
   };
 
@@ -377,7 +440,7 @@ export function Assistant({
             <section aria-label="Conversación" className="space-y-7">
               {turns.slice(0, question).map((turn, index) =>
                 turn.by === 'reader' ? (
-                  <Asked key={index} text={turn.text} />
+                  <Asked key={index} turn={turn} />
                 ) : (
                   <div key={index} className="space-y-4">
                     {turn.help && phones}
@@ -388,7 +451,7 @@ export function Assistant({
               {/* As tall as the room there is, so that the question can be at its top. */}
               <div key="last" className="min-h-[calc(100dvh-var(--spacing-header)-11rem)] space-y-5">
                 <div ref={lastQuestion} tabIndex={-1} className="outline-none focus-visible:shadow-none">
-                  <Asked text={turns[question]!.text} />
+                  <Asked turn={turns[question]!} />
                 </div>
                 <div role="status" className={cx('space-y-4', !busy && 'mb-0!')}>
                   {busy && (
@@ -428,7 +491,29 @@ export function Assistant({
             )}
             {/* It answers here: without the mark, the notice of a page on its way would cover the answer. */}
             <form action="/buscar" onSubmit={send} data-in-place>
-              <div className="composer">
+              <div className="composer" onDragOver={(event) => event.preventDefault()} onDrop={(event) => take(event, event.dataTransfer)}>
+                {added.length > 0 && (
+                  <ul aria-label="Imágenes de la pregunta" className="flex flex-wrap gap-2 px-3 pt-3">
+                    {added.map(({ small }, index) => (
+                      <li key={small} className="relative">
+                        <img src={small} alt={`Imagen ${index + 1}`} className="size-20 rounded-control border border-hair object-cover" />
+                        <button
+                          type="button"
+                          aria-label={`Quitar la imagen ${index + 1}`}
+                          onClick={() => {
+                            setAdded(added.filter((one) => one !== added[index]));
+                            box.current?.focus();
+                          }}
+                          className="absolute top-0 right-0 flex size-11 cursor-pointer items-start justify-end p-1"
+                        >
+                          <span className="flex size-6 items-center justify-center rounded-full bg-night text-cream">
+                            <Cross className="size-3" />
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <label htmlFor="pregunta" className="sr-only">
                   {talking ? 'Otra pregunta' : 'Tu pregunta'}
                 </label>
@@ -437,13 +522,35 @@ export function Assistant({
                   id="pregunta"
                   name="q"
                   rows={1}
-                  required
+                  required={!added.length && !opening}
                   maxLength={MAX_QUESTION}
-                  placeholder={talking ? 'Preguntá otra cosa' : 'Escribí tu pregunta'}
+                  placeholder={added.length ? 'Preguntá algo sobre la imagen' : talking ? 'Preguntá otra cosa' : 'Escribí tu pregunta'}
                   aria-describedby="pregunta-nota"
                   onKeyDown={onKey}
+                  onPaste={(event) => take(event, event.clipboardData)}
                 />
-                <div className="flex items-end justify-between gap-2 pr-1.5 pb-1.5 pl-1.5">
+                <div className="flex items-end gap-1 pr-1.5 pb-1.5 pl-1.5">
+                  <input
+                    ref={files}
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    hidden
+                    onChange={({ target }) => {
+                      void attach([...target.files!]);
+                      // The same one can be chosen again.
+                      target.value = '';
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    quiet
+                    aria-label="Agregar una imagen"
+                    onClick={() => files.current!.click()}
+                    className="size-11 shrink-0 rounded-full px-0 scriptless:hidden"
+                  >
+                    <Icon name="picture" className="size-6" />
+                  </Button>
                   <EngineChoice
                     engine={engine}
                     paid={paid}
@@ -469,8 +576,16 @@ export function Assistant({
                   </Button>
                 </div>
               </div>
+              <p aria-live="polite" className={opening ? 'pt-1.5 text-center text-small' : 'sr-only'}>
+                {opening ? 'Abriendo la imagen…' : added.length > 0 && plural(added.length, 'imagen agregada', 'imágenes agregadas')}
+              </p>
+              {refused && (
+                <p role="alert" className="pt-1.5 text-center text-small">
+                  {refused}
+                </p>
+              )}
               <p id="pregunta-nota" className="pt-1.5 text-center text-small text-muted">
-                No pongas nombres, cédulas ni teléfonos.
+                {added.length ? 'Tapá los nombres, cédulas y teléfonos que se vean.' : 'No pongas nombres, cédulas ni teléfonos.'}
               </p>
             </form>
           </div>

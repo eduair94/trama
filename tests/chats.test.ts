@@ -40,6 +40,19 @@ test('conversations are in one place of the browser, never in both', () => {
   expect(readChats()).toEqual({ chats: [chat], kept: true });
 });
 
+test('when they do not fit, the oldest leave their pictures and nothing that was said', () => {
+  const heavy = (id: string): Chat => ({ ...chat, id, turns: [{ ...turns[0]!, pictures: ['x'.repeat(1_000)], seen: 'Una carta.' }] });
+  const room = sessionStorage.setItem.bind(sessionStorage);
+  sessionStorage.setItem = (key, value) => {
+    if (value.length > 1_800) throw new Error('QuotaExceededError');
+    room(key, value);
+  };
+  keepChats([heavy('nueva'), heavy('vieja')], false);
+  const [first, second] = readChats().chats;
+  expect(first!.turns[0]!.pictures).toHaveLength(1);
+  expect(second!.turns).toEqual([{ ...turns[0], seen: 'Una carta.' }]);
+});
+
 test('when another tab chose to keep them, those of this one join the rest', () => {
   const other = { ...chat, id: 'b', at: 2 };
   localStorage.setItem('asistente', JSON.stringify([chat]));

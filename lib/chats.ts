@@ -9,6 +9,8 @@ import { clip } from './text';
  */
 
 export interface Turn extends Said {
+  /** Small copies of the pictures that came with a question. */
+  pictures?: string[];
   from?: From[];
   next?: string[];
   only?: 'pages' | 'phones';
@@ -63,11 +65,22 @@ export const readChats = () => {
   const chats = [...kept, ...here.filter(({ id }) => !kept.some((one) => one.id === id))].sort((a, b) => b.at - a.at);
   return { chats, kept: true };
 };
-/** In one of the two places, never in both. */
+const hasPictures = ({ turns }: Chat) => turns.some(({ pictures }) => pictures);
+const withoutPictures = (chat: Chat): Chat => ({ ...chat, turns: chat.turns.map(({ pictures: _, ...turn }) => turn) });
+/** In one of the two places, never in both. When it does not fit, the oldest conversations leave their pictures. */
 export function keepChats(chats: Chat[], kept: boolean) {
-  const text = JSON.stringify(chats.slice(0, MAX_CHATS));
+  let list = chats.slice(0, MAX_CHATS);
   safely(() => (kept ? sessionStorage : localStorage).removeItem(PLACE));
-  safely(() => (kept ? localStorage : sessionStorage).setItem(PLACE, text));
+  const write = () =>
+    safely(() => {
+      (kept ? localStorage : sessionStorage).setItem(PLACE, JSON.stringify(list));
+      return true;
+    });
+  while (!write()) {
+    const last = list.findLastIndex(hasPictures);
+    if (last < 0) return;
+    list = list.with(last, withoutPictures(list[last]!));
+  }
 }
 
 export const openedChat = () => safely(() => sessionStorage.getItem(OPEN)) ?? undefined;
@@ -93,7 +106,8 @@ export const withTurns = (chats: Chat[], id: string, turns: Turn[], at: number):
   return [{ id, at, turns, title: known?.title ?? titleOf(turns[0]?.text ?? '') }, ...chats.filter((chat) => chat.id !== id)];
 };
 /** What goes back to the assistant: what was said, without what failed. */
-export const saidIn = (turns: Turn[]): Said[] => turns.filter(({ failed }) => !failed).map(({ by, text }) => ({ by, text }));
+export const saidIn = (turns: Turn[]): Said[] =>
+  turns.filter(({ failed }) => !failed).map(({ by, text, seen }) => ({ by, text, ...(seen && { seen }) }));
 
 /** The whole conversation as a text to keep or to take to an appointment, with the address of each page. */
 export const textOf = ({ title, at, turns }: Chat, site: string) =>
@@ -101,9 +115,9 @@ export const textOf = ({ title, at, turns }: Chat, site: string) =>
     `${title}\n${longDate(dayOf(new Date(at)))}`,
     ...turns
       .filter(({ failed }) => !failed)
-      .map(({ by, text, from = [], with: name }) =>
+      .map(({ by, text, seen, from = [], with: name }) =>
         by === 'reader'
-          ? `Pregunta\n${text}`
+          ? [`Pregunta\n${text}`, ...(seen ? [`En la imagen se leyó:\n${seen}`] : [])].join('\n\n')
           : [
               `Respuesta${name ? ` (${name})` : ''}`,
               withoutMarks(text, site),

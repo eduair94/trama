@@ -22,6 +22,7 @@ const About = () => (
       <Bullets
         items={[
           'Contesta sobre servicios, trámites, derechos, beneficios, psiquiatras, compromisos y noticias de Uruguay.',
+          'Podés adjuntar hasta 3 imágenes, por ejemplo una carta o un formulario, y ver qué se leyó en ellas.',
           'No diagnostica, no recomienda tratamientos ni profesionales y no hace de terapeuta.',
           'Puede equivocarse. Antes de decidir algo, leé la página que enlaza.',
         ]}
@@ -29,9 +30,9 @@ const About = () => (
     </Section>
     <Section title="Quién lee lo que escribís" level={3}>
       <p>
-        Trama no lo guarda. La empresa que elijas para escribir la respuesta recibe tu pregunta y lo que se habló antes, y lo trata según
-        sus condiciones. Sea cual sea, un programa de Trama revisa la respuesta y saca los teléfonos, las cifras y los enlaces que no estén
-        en el sitio.
+        Trama no lo guarda. La empresa que elijas para escribir la respuesta recibe tu pregunta, las imágenes y lo que se habló antes, y lo
+        trata según sus condiciones. Sea cual sea, un programa de Trama revisa la respuesta y saca los teléfonos, las cifras y los enlaces
+        que no estén en el sitio.
       </p>
       <Small>
         Las conversaciones quedan en tu navegador, y podés descargarlas o borrarlas.{' '}

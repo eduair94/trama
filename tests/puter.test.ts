@@ -50,6 +50,19 @@ const withPuter = async (chat: (messages: object[], options: { model: string }) 
   vi.stubGlobal('puter', { auth: { isSignedIn: () => isSignedIn }, ai: { chat } });
   return (await import('@/lib/puter')).askPuter({ messages: [], tools: [] });
 };
+test('the pictures are put in their place here, and nowhere else', async () => {
+  const chat = vi.fn(async (_: object[]) => ({ message: { content: 'hola' } }));
+  vi.stubGlobal('puter', { auth: { isSignedIn: () => true }, ai: { chat } });
+  const { askPuter, placesOf } = await import('@/lib/puter');
+  const pictures = ['data:image/jpeg;base64,UNO', 'data:image/jpeg;base64,DOS'];
+  const ask = (urls: string[]) => ({
+    messages: [{ role: 'user', content: urls.map((url) => ({ type: 'image_url', image_url: { url } })) }],
+    tools: [],
+  });
+  expect(placesOf(pictures)).toEqual(['foto:0', 'foto:1']);
+  await askPuter(ask(placesOf(pictures)), pictures);
+  expect(chat.mock.calls[0]![0]).toEqual(ask(pictures).messages);
+});
 test('when the account does not reach for a model, the next one is asked', async () => {
   const tried: string[] = [];
   const answer = await withPuter(async (_, { model }) => {
