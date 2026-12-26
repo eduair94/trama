@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { AskLink } from '@/components/ask-link';
 import { Doors, Emergency, HelpBox, Report } from '@/components/blocks';
 import { SiteSearch } from '@/components/site-search';
 import { Box, Columns, Details, Entries, Entry, Heading, Inside, Section, Small, TitleLink } from '@/components/ui';
 import { wordsFrom } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
+import { assistantReady } from '@/lib/settings';
 import { GROUPS, searchSite, type Found } from '@/lib/search';
 import { plural } from '@/lib/text';
 import { helpGoesFirst, inDanger, isCrisis } from '@/lib/words';
@@ -72,7 +74,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
         }
       >
         {q && (
-          <div role="status" className="mb-6">
+          <div role="status" className="stack mb-6">
             <p>
               {danger
                 ? 'No tenés que resolverlo a solas. Acá hay quien puede ayudar:'
@@ -82,6 +84,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                     ? 'Nada tiene todas esas palabras. Esto es lo que más se acerca:'
                     : `${plural(total, 'resultado', 'resultados')} con «${q}».`}
             </p>
+            {!danger && assistantReady() && <AskLink question={q}>Preguntarle a la IA de Trama</AskLink>}
           </div>
         )}
         {groups.map(({ group, found, more }) => {

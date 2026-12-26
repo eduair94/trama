@@ -23,7 +23,7 @@ const NOT_TEXT = '[data-chrome], nav, form, button, script, style, svg, template
 /** Boxes that many pages repeat (components/blocks.tsx). In every page, they would answer every question. */
 const REPEATED = new Set(['Si este tema te toca de cerca', 'Si es urgente', 'En esta página', 'También puede servirte', 'Temas cercanos']);
 /** What a page says about itself: it is read with the page, and answers no question about its subject. */
-const ABOUT_ITSELF = /^(?:De dónde sale|Qué es esta (?:ficha|página|guía|lista)|Antes de elegir)$/;
+const ABOUT_ITSELF = /^(?:De dónde sale|Fuentes|Qué es esta (?:ficha|página|guía|lista)|Antes de elegir)$/;
 /** A text in more pages than this belongs to none of them. */
 const TOO_MANY = 3;
 const BLOCK = new Set(
@@ -87,11 +87,15 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
       return;
     }
     if (name === 'br') current.text += '\n';
-    if (name === 'a' && /\bexternal\b/.test(element.attr('rel') ?? '')) {
-      const url = element.attr('href')!;
-      const words = tidy(element.text());
+    // The mark of a source in a page of /temas: a number that leads to the list at its end.
+    const mark = name === 'a' && /^#fuente-[a-z0-9-]+$/.exec(element.attr('href') ?? '')?.[0];
+    const proof = mark ? main.find(mark).find('a').first() : element;
+    if (name === 'a' && /\bexternal\b/.test(proof.attr('rel') ?? '')) {
+      const url = proof.attr('href')!;
+      const words = tidy(proof.text());
       if (words && !current.sources.some((source) => source.url === url)) current.sources.push({ name: words, url });
     }
+    if (mark) return;
     if (BLOCK.has(name)) current.text += '\n';
     node.children.forEach(walk);
     if (name === 'td' || name === 'th') current.text += ' | ';
@@ -110,7 +114,7 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
 }
 
 /** The pages worth reading: not the people, the lists that only narrow another one, nor the issues, which repeat the stories. */
-const isRead = (path: string) => !path.includes('?') && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|cuenta)/.test(path);
+const isRead = (path: string) => !path.includes('?') && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|asistente|cuenta)/.test(path);
 /** What is due changes with the day, without anybody touching the page. */
 const DAILY = /^\/(?:$|seguimiento)/;
 

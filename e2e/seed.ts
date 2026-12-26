@@ -2,6 +2,7 @@ import { addDays, today } from '@/lib/dates';
 import { all, get, now, run } from '@/lib/db';
 import { closeIssues } from '@/lib/newsletter';
 import { topicKeys, TOPICS, type Treatment } from '@/lib/site';
+import { fromFolder, loadArticles } from '@/pipeline/articles';
 import { saveItem } from '@/pipeline/collect';
 import { keep } from '@/pipeline/passages';
 import { applyVerdicts } from '@/pipeline/triage';
@@ -67,6 +68,10 @@ TITLES.concat(
   if (index === 1) run('UPDATE stories SET reviewed_at = ? WHERE id = ?', now(), id);
 });
 console.log(closeIssues(today()).join('\n'));
+
+// One page of /temas with every kind of block. It passes the checks, or the tests stop here.
+const loaded = await loadArticles(fromFolder('e2e/temas'));
+if (loaded.some((line) => line.includes('NO SE PUBLICA'))) throw new Error(loaded.join('\n'));
 
 // Two messages that wait for an answer (e2e/review.spec.ts): the panel must not mix them up.
 for (const name of ['ana', 'beto'])

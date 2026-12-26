@@ -41,8 +41,8 @@ const HARMFUL: [RegExp, string][] = [
 ];
 export const isAboutSuicide = (text: string) => /suicid|autoelimin|autoles/.test(plain(text));
 
-/** Why a text about suicide must not go out as it is. */
-export function harmIn(text: string) {
+/** Why a text about suicide must not go out as it is. `known`: it is, although it does not say the word. */
+export function harmIn(text: string, known = false) {
   const said = plain(text);
-  return isAboutSuicide(said) ? HARMFUL.filter(([pattern]) => pattern.test(said)).map(([, why]) => why) : [];
+  return known || isAboutSuicide(said) ? HARMFUL.filter(([pattern]) => pattern.test(said)).map(([, why]) => why) : [];
 }

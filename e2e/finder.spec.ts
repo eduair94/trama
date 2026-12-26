@@ -1,0 +1,115 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { visit } from './ready';
+import { sideways } from './sideways';
+
+const lens = (page: Page) => page.getByRole('banner').getByRole('link', { name: 'Buscar' });
+const finder = (page: Page) => page.getByRole('dialog', { name: 'Buscar en Trama' });
+const box = (page: Page) => finder(page).getByRole('combobox', { name: 'Buscar en todo el sitio' });
+const rows = (page: Page) => finder(page).getByRole('option');
+
+test('the lens opens it, it finds while one types, and Enter goes to what is marked', async ({ page }) => {
+  await visit(page, '/datos');
+  await lens(page).click();
+  await expect(box(page)).toBeFocused();
+  // Before a word, where most people go.
+  await expect(rows(page).first()).toHaveText(/^Pedir ayuda/);
+  const answered = page.waitForResponse(
+    (response) => response.url().endsWith('/api/buscar') && Boolean(response.request().postData()?.includes('"invalidez"')),
+  );
+  await box(page).pressSequentially('invalidez', { delay: 20 });
+  await answered;
+  const found = rows(page)
+    .filter({ hasText: /Pensión por invalidez/i })
+    .first();
+  await expect(found).toBeVisible();
+  // The arrows go down and come back; the first is the one that opens.
+  const first = await rows(page).first().getAttribute('href');
+  await page.keyboard.press('ArrowDown');
+  await expect(rows(page).nth(1)).toHaveAttribute('data-highlighted');
+  await page.keyboard.press('ArrowUp');
+  await expect(rows(page).first()).toHaveAttribute('data-highlighted');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`${first}$`));
+  await expect(finder(page)).toBeHidden();
+});
+
+test('Enter before the answer goes to the whole search, not to what was found for other words', async ({ page }) => {
+  await page.route('**/api/buscar', () => {});
+  await visit(page, '/datos');
+  await page.keyboard.press('Control+k');
+  await box(page).fill('ansiedad');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/buscar\?q=ansiedad$/);
+  await expect(finder(page)).toBeHidden();
+});
+
+test('Ctrl+K opens it anywhere, and Esc gives the keyboard back', async ({ page }) => {
+  await visit(page, '/guia');
+  await lens(page).focus();
+  await page.keyboard.press('Control+k');
+  await expect(box(page)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(finder(page)).toBeHidden();
+  await expect(lens(page)).toBeFocused();
+});
+
+test('what is typed goes in no address, and whoever may be in danger sees the phone first', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(request.url()));
+  await visit(page, '/noticias');
+  await page.keyboard.press('Control+k');
+  await box(page).fill('me quiero morir');
+  const line = finder(page).locator('a[href="tel:08000767"]');
+  await expect(line).toBeVisible();
+  expect((await line.boundingBox())!.y).toBeLessThan((await rows(page).first().boundingBox())!.y);
+  await expect(rows(page).first()).toHaveAttribute('href', '/ayuda');
+  await expect(finder(page).getByText('«me quiero morir»')).toHaveCount(0);
+  expect(asked.filter((address) => /morir/.test(address))).toEqual([]);
+});
+
+test('with nothing found there is still a way on', async ({ page }) => {
+  await visit(page, '/guia');
+  await page.keyboard.press('Control+k');
+  await box(page).fill('xyzxyz');
+  await expect(finder(page).getByText('No encontramos nada con esas palabras.')).toBeVisible();
+  await rows(page).filter({ hasText: 'Ver todo sobre' }).click();
+  await expect(page).toHaveURL(/\/buscar\?q=xyzxyz$/);
+});
+
+test('a question goes to the assistant, which answers it at once', async ({ page }) => {
+  await visit(page, '/guia');
+  await page.keyboard.press('Control+k');
+  await box(page).fill('¿Quién cobra la pensión por invalidez?');
+  await expect(rows(page).first()).toHaveText(/^Preguntarle a la IA/);
+  await rows(page).first().click();
+  await expect(page).toHaveURL(/\/asistente$/);
+  await expect(page.getByRole('region', { name: 'Conversación' })).toContainText('Respuesta 1');
+  // Also from the assistant itself: another conversation, and the first one stays as it was.
+  await page.keyboard.press('Control+k');
+  await box(page).fill('¿Y la jubilación por incapacidad?');
+  await rows(page).first().click();
+  await expect(page.getByRole('region', { name: 'Conversación' })).toContainText('¿Y la jubilación por incapacidad?');
+  await expect(page.getByText('Tus conversaciones (2)')).toBeVisible();
+});
+
+for (const scheme of ['light', 'dark'] as const)
+  test(`it can be used by everybody, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await visit(page, '/guia');
+    await page.keyboard.press('Control+k');
+    await box(page).fill('suicidio');
+    await expect(finder(page).locator('a[href="tel:08000767"]')).toBeVisible();
+    await page.screenshot({ path: `e2e/shots/buscador-${scheme}.png` });
+    const { violations } = await new AxeBuilder({ page }).include('.finder').analyze();
+    expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(' | ')}`)).toEqual([]);
+    for (const [width, text] of [
+      [640, ''],
+      [844, ''],
+      [640, '200%'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 480 });
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), text);
+      expect(await page.evaluate(sideways, '.finder'), `${width} ${text}`).toEqual([]);
+    }
+  });

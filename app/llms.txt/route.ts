@@ -1,12 +1,13 @@
 import { NATIONAL_LINE } from '@/content/help';
 import { PAGES, type PagePath } from '@/lib/pages';
+import { isOffered } from '@/lib/settings';
 import { PRIVATE_PAGES } from '@/lib/share';
 import { absolute, SITE } from '@/lib/site';
 import { TOOLS } from '@/lib/tools';
 
 /** What the site is and where each thing is, for a model that opens it (llmstxt.org). */
 export function GET() {
-  const pages = (Object.keys(PAGES) as PagePath[]).filter((path) => !PRIVATE_PAGES.some((one) => path.startsWith(one)));
+  const pages = (Object.keys(PAGES) as PagePath[]).filter((path) => isOffered(path) && !PRIVATE_PAGES.some((one) => path.startsWith(one)));
   const text = `# ${SITE.name}
 
 > Salud mental en Uruguay: dónde pedir ayuda, servicios, beneficios, derechos, psiquiatras, investigación, compromisos del Estado y noticias. Cada dato enlaza a su fuente.

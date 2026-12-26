@@ -35,6 +35,9 @@ test('no answer is a site that is down, and no recent reading a site that stoppe
   expect(problemsOf(undefined, at)).toEqual(down);
   expect(problemsOf(health({ lastRead: '2026-12-25T08:00:00Z' }), at)).toEqual({ reading: { count: 1 } });
   expect(problemsOf(health({ lastRead: null }), at)).toEqual({ reading: { count: 1 } });
+  expect(problemsOf(health({ lastArticles: '2026-12-25T05:00:00Z' }), at)).toEqual({ pages: { count: 1 } });
+  expect(problemsOf(health({ lastArticles: null }), at)).toEqual({ pages: { count: 1 } });
+  expect(problemsOf(health({ lastArticles: '2026-12-25T11:37:00Z' }), at)).toEqual({});
   const busy = health({ failingSources: 2, newest: { messages: 7, held: null, unwritten: null } }, { messages: 1, unsorted: 4 });
   expect(problemsOf(busy, at)).toEqual({ ...sources(2), ...messages(1, 7), unsorted: { count: 4 } });
 });

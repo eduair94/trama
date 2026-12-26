@@ -13,10 +13,13 @@ async function request(url: string, init: RequestInit = {}, timeout = 25_000) {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response;
 }
-export async function fetchText(url: string, init?: RequestInit, timeout?: number) {
+/** What an address gives, for who does not know yet whether it is a page or a file. */
+export async function fetchDocument(url: string, init?: RequestInit, timeout?: number) {
   const response = await request(url, init, timeout);
-  return new TextDecoder(charsetOf(response)).decode(await response.arrayBuffer());
+  const bytes = await response.arrayBuffer();
+  return { bytes, text: () => new TextDecoder(charsetOf(response)).decode(bytes) };
 }
+export const fetchText = async (url: string, init?: RequestInit, timeout?: number) => (await fetchDocument(url, init, timeout)).text();
 export const fetchBytes = async (url: string) => (await request(url)).arrayBuffer();
 export const fetchJson = async <T>(url: string, init?: RequestInit) => JSON.parse(await fetchText(url, init)) as T;
 

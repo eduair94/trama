@@ -20,6 +20,7 @@ export const websiteData = () => ({
 });
 
 export const articleData = (article: {
+  type?: 'NewsArticle' | 'Article';
   path: string;
   title: string;
   summary: string;
@@ -28,7 +29,7 @@ export const articleData = (article: {
   sources: string[];
 }) => ({
   ...CONTEXT,
-  '@type': 'NewsArticle',
+  '@type': article.type ?? 'NewsArticle',
   headline: article.title,
   description: article.summary,
   datePublished: article.published,

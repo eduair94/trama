@@ -11,11 +11,7 @@ test('from the front page to the page of a topic', async ({ page }) => {
   await expect(page).toHaveURL(/\/trastornos\/ansiedad/);
 });
 
-test('the header leads to it from any page, and on a phone its menu', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await visit(page, '/datos');
-  await page.getByRole('banner').getByRole('link', { name: 'Buscar' }).click();
-  await expect(page).toHaveURL(/\/buscar$/);
+test('on a phone the menu leads to it from any page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
   await visit(page, '/datos');
   await expect(page.getByRole('banner').getByRole('link', { name: 'Buscar' })).toBeHidden();

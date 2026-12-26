@@ -78,6 +78,14 @@ export const PAGES = {
     symbol: 'persona',
     sensitive: true,
   },
+  '/temas': {
+    title: 'Temas de salud mental explicados, con fuentes',
+    description:
+      'Respuestas a lo que más se busca en Uruguay sobre salud mental: a quién consultar, qué hacer, qué te corresponde y qué dicen las cifras oficiales.',
+    headline: 'Salud mental: respuestas claras a lo que más se busca',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/beneficios': {
     title: 'Beneficios por salud mental en Uruguay',
     description:
@@ -267,6 +275,15 @@ export const PAGES = {
     headline: 'Buscá ayuda, trámites, servicios y noticias en un solo lugar',
     tone: 'blue',
     symbol: 'libro',
+  },
+  '/asistente': {
+    title: 'Preguntale a la IA de Trama sobre salud mental',
+    description:
+      'Preguntá por servicios, trámites, derechos y beneficios de salud mental en Uruguay. Contesta con lo que publica el sitio y enlaza cada página.',
+    headline: 'Preguntá por servicios, trámites y derechos',
+    tone: 'blue',
+    symbol: 'persona',
+    sensitive: true,
   },
   '/desarrolladores': {
     title: 'API y MCP de salud mental en Uruguay',

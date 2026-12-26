@@ -6,6 +6,8 @@ name: CI
 on:
   push:
     branches: [main]
+    # A page of /temas is data: temas.yml checks it and the server brings it by itself, with no build.
+    paths-ignore: ['content/temas/**']
   pull_request:
   workflow_dispatch: {}
 
@@ -98,13 +100,14 @@ jobs:
       - name: Deploy
         env:
           CLAUDE_CLI_API_KEY: ${{ secrets.CLAUDE_CLI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           IGAPI_TOKEN: ${{ secrets.IGAPI_TOKEN }}
           REVIEW_TOKEN: ${{ secrets.REVIEW_TOKEN }}
           LEADS_TOKEN: ${{ secrets.LEADS_TOKEN }}
           SMTP_URL: ${{ secrets.SMTP_URL }}
           ALERT_MAIL_TO: ${{ secrets.ALERT_MAIL_TO }}
         run: |
-          for name in CLAUDE_CLI_API_KEY IGAPI_TOKEN REVIEW_TOKEN LEADS_TOKEN SMTP_URL ALERT_MAIL_TO; do
+          for name in CLAUDE_CLI_API_KEY OPENAI_API_KEY IGAPI_TOKEN REVIEW_TOKEN LEADS_TOKEN SMTP_URL ALERT_MAIL_TO; do
             printf '%s=%s\n' "$name" "${!name}"
           done |
             ssh -i "$RUNNER_TEMP/deploy/key" -o IdentitiesOnly=yes -o BatchMode=yes \

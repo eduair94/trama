@@ -26,7 +26,7 @@ test.describe('the menu on a phone', () => {
     await expect(drawer(page)).toBeHidden();
     await opener(page).press('Enter');
     await expect(drawer(page)).toBeVisible();
-    await expect(page.locator('header[data-chrome] [aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('header[data-chrome] button[aria-haspopup]')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('button', { name: 'Cerrar' })).toBeFocused();
     // Who listens finds nothing behind it, and neither does the keyboard.
     for (const behind of ['main', 'footer', 'header[data-chrome]'])
@@ -61,7 +61,7 @@ test.describe('the menu on a phone', () => {
     await opener(page).click();
     await expect(drawer(page).locator('[aria-current]')).toHaveText('Noticias');
     const sections = drawer(page).getByRole('navigation').getByRole('link');
-    await expect(sections).toHaveCount(19);
+    await expect(sections).toHaveCount(20);
     expect(
       new Set(await sections.evaluateAll((all) => all.map((link) => getComputedStyle(link).fontSize))).size,
       'one size of letter',

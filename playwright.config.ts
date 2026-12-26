@@ -9,6 +9,9 @@ const ADDRESS = `http://127.0.0.1:${PORT}`;
 /** Stands for Firebase and Google (e2e/identity.ts): nobody of the tests is a person there. */
 const IDENTITY_PORT = String(Number(PORT) + 1);
 const IDENTITY = `http://127.0.0.1:${IDENTITY_PORT}`;
+/** Stands for OpenAI (e2e/openai.ts). */
+const OPENAI_PORT = String(Number(PORT) + 2);
+const OPENAI = `http://127.0.0.1:${OPENAI_PORT}`;
 export default defineConfig({
   testDir: 'e2e',
   outputDir: 'e2e/results',
@@ -20,6 +23,7 @@ export default defineConfig({
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     { command: 'node e2e/identity.ts', url: IDENTITY, env: { IDENTITY_PORT } },
+    { command: 'node e2e/openai.ts', url: OPENAI, env: { OPENAI_PORT } },
     {
       command: 'npm start',
       url: `${ADDRESS}/api/health`,
@@ -31,6 +35,8 @@ export default defineConfig({
         REVIEW_TOKEN: SECRET,
         FIREBASE_API_KEY: 'prueba',
         IDENTITY_URL: IDENTITY,
+        OPENAI_API_KEY: 'prueba',
+        OPENAI_BASE_URL: OPENAI,
         // Shows the subscription form; nothing listens there, so no mail can leave.
         SMTP_URL: 'smtp://127.0.0.1:1',
         MAIL_FROM: 'Trama <prueba@example.org>',
