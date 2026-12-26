@@ -1,0 +1,374 @@
+{
+  "title": "Psicólogo o psiquiatra: diferencias y a quién consultar",
+  "description": "Qué hace cada uno, quién puede recetar en Uruguay, cómo llegar a los dos por tu mutualista o ASSE, qué se paga y cómo comprobar el título.",
+  "heading": "Psicólogo o psiquiatra: en qué se diferencian y a quién consultar en Uruguay",
+  "summary": [
+    "El psiquiatra es médico y puede recetar medicamentos.[^medline] El psicólogo tiene un título universitario en psicología, no receta y trabaja sobre todo con la palabra.[^ley-psicologos][^ley-recetas]",
+    "No hace falta que lo resuelvas antes de pedir ayuda: en tu mutualista o en ASSE podés pedir una entrevista y ahí te orientan.[^msp-plazos]"
+  ],
+  "category": "atencion",
+  "searches": [
+    "diferencia entre psicologo y psiquiatra",
+    "psicologo o psiquiatra",
+    "psicologo uruguay",
+    "psicologo asse",
+    "diferencia psicologo psicoanalista terapeuta"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 50 búsquedas por mes la principal, 1300 «psiquiatra» y 1600 «psicologo en montevideo»; Google sugiere las demás",
+  "publishedOn": "2026-12-25",
+  "checkedOn": "2026-12-25",
+  "related": ["/psiquiatras", "/consulta", "/beneficios/psicoterapia-gratis-o-con-copago", "/servicios", "/ayuda"],
+  "sections": [
+    {
+      "id": "que-hace-cada-uno",
+      "title": "Qué hace cada uno",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Psicóloga o psicólogo",
+              "points": [
+                "Tiene título de licenciado en psicología o equivalente. La ley lo exige para ejercer en Uruguay.[^ley-psicologos]",
+                "Trabaja en sesiones, individuales o en grupo.[^medline]",
+                "No es médico y no hace recetas. Si hace falta medicación, puede trabajar junto con alguien que sí receta.[^medline]"
+              ],
+              "href": "/servicios?tipo=psicoterapia",
+              "label": "Dónde hay psicoterapia"
+            },
+            {
+              "title": "Psiquiatra",
+              "points": [
+                "Es médico y se especializó en salud mental.[^medline]",
+                "Puede recetar medicamentos y seguir cómo te caen.[^medline]",
+                "Como médico, puede pedir análisis para ver si una enfermedad del cuerpo está causando los síntomas.[^medline]"
+              ],
+              "href": "/psiquiatras",
+              "label": "Buscar psiquiatras"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "file": "dos-consultas.webp",
+          "alt": "Grabado de un pasillo con dos puertas abiertas: en una, dos personas conversan sentadas; en la otra, una médica escribe mientras escucha a alguien. En el medio, una persona de espaldas elige.",
+          "caption": "Los dos trabajos se complementan: muchas personas consultan en los dos lugares a la vez.",
+          "credit": "Ilustración hecha con IA para Trama. No muestra a personas ni lugares reales."
+        },
+        {
+          "type": "text",
+          "text": [
+            "No compiten entre sí. La ley de salud mental dice que la atención está a cargo de equipos interdisciplinarios, o sea, de profesionales de distintas áreas que trabajan juntos.[^ley-salud-mental]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-quien-primero",
+      "title": "A quién consultar primero",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Cuál se parece más a lo que te pasa?",
+          "options": [
+            {
+              "when": "No sabés a quién pedirle hora",
+              "then": "Pedí la entrevista de salud mental en tu prestador. Después de escucharte, deciden si corresponde un tratamiento y cuál.[^msp-plazos]",
+              "href": "/ayuda",
+              "label": "Cómo pedir ayuda"
+            },
+            {
+              "when": "Querés hablar de lo que te pasa y trabajarlo con tiempo",
+              "then": "Una psicóloga o un psicólogo. Todos los prestadores de salud tienen la obligación de dar atención psicológica.[^msp-prestaciones]",
+              "href": "/beneficios/psicoterapia-gratis-o-con-copago",
+              "label": "Psicoterapia en tu prestador"
+            },
+            {
+              "when": "Ya tomás medicación, o querés saber si te serviría",
+              "then": "Una o un psiquiatra. No dejes ni cambies lo que tomás por tu cuenta antes de esa consulta.",
+              "href": "/consulta",
+              "label": "Cómo preparar la consulta"
+            },
+            {
+              "when": "También tenés síntomas en el cuerpo",
+              "then": "Contáselo a tu médico de cabecera. Ningún análisis diagnostica un trastorno mental, pero algunos muestran si hay otra causa, como un problema de tiroides.[^medline]"
+            },
+            {
+              "when": "No puede esperar",
+              "then": "Andá a una emergencia o llamá. No hace falta tener hora ni saber qué profesional corresponde.",
+              "href": "/ayuda",
+              "label": "Teléfonos para llamar ahora"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "por-tu-prestador",
+      "title": "Cómo llegar por tu mutualista o ASSE",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Agendate en la administración",
+              "text": "Pedí hora con el Comité de Recepción de salud mental. Podés pedirla vos: también sirve la derivación de un profesional, pero no es obligatoria.[^msp-plazos]"
+            },
+            {
+              "title": "Andá a la entrevista",
+              "text": "Te tienen que recibir en 15 días. Ahí se define si corresponde empezar y de qué manera.[^msp-plazos]"
+            },
+            {
+              "title": "Empezá el tratamiento",
+              "text": "Desde la indicación, la institución tiene otros 15 días para comenzar. Si consultás por consumo problemático de drogas, cada espera es de 7 días como máximo.[^msp-plazos]"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Atención psicológica para jóvenes y adultos en el sistema de salud",
+          "columns": [
+            {
+              "label": "Modo",
+              "text": true
+            },
+            {
+              "label": "Para quién, entre otros",
+              "text": true
+            },
+            {
+              "label": "Sesiones por año",
+              "text": true
+            },
+            {
+              "label": "Qué se paga",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Modo 1, en grupo", "Familiares, personas en duelo, situaciones de violencia doméstica", "Hasta 16", "Nada"],
+            [
+              "Modo 2, individual, de pareja, familia o grupo",
+              "Jóvenes de 15 a 30 años, docentes, trabajadores de la salud",
+              "48 individuales o 16 en grupo",
+              "Un copago"
+            ],
+            [
+              "Modo 3, individual o en grupo",
+              "Esquizofrenia, trastorno bipolar, consumo de cocaína o pasta base",
+              "48 individuales, con posible renovación",
+              "Un copago menor"
+            ]
+          ],
+          "source": "msp-prestaciones"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Hasta los 19 años hay otra lista de situaciones y otra cantidad de sesiones.[^msp-prestaciones] La explicamos en [psicoterapia gratis o con copago](/beneficios/psicoterapia-gratis-o-con-copago)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comprobar-el-titulo",
+      "title": "Cómo comprobar que tiene título",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Todo profesional de la psicología tiene que registrar su título en el Ministerio de Salud Pública.[^ley-psicologos] El Ministerio ofrece Infotítulos, una consulta pública sobre el registro de los profesionales de la salud.[^msp-prestaciones]",
+            "Si es psiquiatra, también podés buscar su nombre en [nuestro listado](/psiquiatras), que sale del registro del Ministerio."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Para preguntar antes de la primera consulta",
+          "items": [
+            "Qué título tiene y si está registrado en el Ministerio.",
+            "Con qué método trabaja y cada cuánto serían las sesiones.",
+            "Cuánto cuesta y qué pasa si faltás a una sesión.",
+            "Qué hace si necesitás medicación o tenés una urgencia."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Terapeuta no dice qué título tiene",
+          "text": [
+            "La ley que citamos fija los requisitos para ejercer como psicólogo.[^ley-psicologos] Si alguien se presenta como terapeuta, coach o consejero, preguntale qué estudió y dónde está registrado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuantos-hay",
+      "title": "Cuántos hay en Uruguay",
+      "blocks": [
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "361",
+              "label": "psiquiatras activos, según un relevamiento que publicó la Sociedad de Psiquiatría del Uruguay en 2022.",
+              "source": "spu"
+            },
+            {
+              "value": "8.652",
+              "label": "personas egresadas de psicología hasta 2011. Es el dato más completo que encontramos y no dice cuántas ejercen hoy.",
+              "source": "psicologos"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Las dos cifras no se pueden comparar una con otra: una cuenta a quienes trabajan y la otra a quienes se recibieron.",
+            "De esos 361 psiquiatras, 264 viven en Montevideo.[^spu] Si estás en el interior, el [mapa de psiquiatras](/psiquiatras/mapa) muestra dónde atiende cada uno."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "title": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Un psicólogo puede recetar?",
+              "answer": [
+                "No. En Uruguay los psicofármacos se venden con receta médica, odontológica o veterinaria.[^ley-recetas] El título de psicología no es ninguno de esos."
+              ]
+            },
+            {
+              "question": "¿Puedo ir a los dos a la vez?",
+              "answer": ["Sí. Contale a cada uno que ves al otro, para que puedan coordinar."]
+            },
+            {
+              "question": "¿Ir al psiquiatra quiere decir que voy a tomar medicación?",
+              "answer": [
+                "No siempre. Puede recetar, pero primero escucha y evalúa. Podés preguntar qué otras opciones hay: en [cómo preparar la consulta](/consulta) dejamos una lista de preguntas."
+              ]
+            },
+            {
+              "question": "¿Necesito que me derive un médico?",
+              "answer": ["No para el Comité de Recepción de salud mental: se puede ir por iniciativa propia.[^msp-plazos]"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuántos psicólogos ejercen hoy en Uruguay.",
+    "Cuánto cuesta en promedio una consulta particular: ningún organismo público lo publica.",
+    "El valor del copago en cada prestador, reunido en un solo lugar."
+  ],
+  "sources": [
+    {
+      "id": "medline",
+      "name": "Evaluación de salud mental",
+      "url": "https://medlineplus.gov/spanish/pruebas-de-laboratorio/evaluacion-de-salud-mental/",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "Médico que se especializa en la salud mental. Los psiquiatras pueden recetar medicamentos",
+        "Algunos psicólogos trabajan con proveedores que pueden recetar medicamentos. Los psicólogos pueden utilizar sesiones de asesoramiento individual y/o terapia de grupo.",
+        "No existen pruebas médicas que puedan diagnosticar los trastornos de salud mental. Pero ciertos análisis de sangre pueden mostrar si una afección física, como enfermedad de la tiroides o un desequilibrio electrolítico, está causando síntomas de salud mental."
+      ]
+    },
+    {
+      "id": "ley-psicologos",
+      "name": "Ley 17.154, condiciones para ejercer la profesión de psicólogo",
+      "url": "https://www.impo.com.uy/bases/leyes/17154-1999",
+      "by": "IMPO, Centro de Información Oficial",
+      "kind": "norma",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "Título de licenciado en psicología o equivalente, otorgado por la Universidad de la República u otras universidades o institutos universitarios habilitados por el Estado.",
+        "Todo profesional de la psicología deberá registrar su título o resolución habilitante firme de la Comisión Especial en el Ministerio de Salud Pública."
+      ]
+    },
+    {
+      "id": "ley-recetas",
+      "name": "Decreto-Ley 14.294, artículo 5",
+      "url": "https://www.impo.com.uy/bases/decretos-ley/14294-1974",
+      "by": "IMPO, Centro de Información Oficial",
+      "kind": "norma",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "No podrán ser vendidas, entregadas o suministradas sin la previa presentación de la receta médica, odontológica o veterinaria original, de acuerdo a la reglamentación que se dictará."
+      ]
+    },
+    {
+      "id": "ley-salud-mental",
+      "name": "Ley 19.529 de salud mental, artículo 19",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017",
+      "by": "IMPO, Centro de Información Oficial",
+      "kind": "norma",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "La atención en salud mental estará a cargo de equipos interdisciplinarios, en todos los niveles de atención, integrados por profesionales, técnicos y otros trabajadores de la salud con competencia en la materia."
+      ]
+    },
+    {
+      "id": "msp-plazos",
+      "name": "Modalidad y plazos de las prestaciones de salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "La modalidad de acceso puede ser por iniciativa del usuario o por derivación de un profesional tratante.",
+        "luego de una entrevista determinará si corresponde o no el inicio de la prestación, así como su modalidad.",
+        "El plazo para ser recibido por el Comité de Recepción es de 15 días.",
+        "Luego de realizada la indicación la institución tiene 15 días para dar inicio a la prestación.",
+        "Para los usuarios con consumo problemático de drogas el tiempo de espera para cada una de las instancias no será mayor a 7 días."
+      ]
+    },
+    {
+      "id": "msp-prestaciones",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "establece la obligatoriedad de brindar atención psicológica en todos los prestadores del Sistema Nacional Integrado de Salud",
+        "Modo 1: intervenciones grupales",
+        "Hasta 16 sesiones anuales para cada usuario",
+        "Modo 2: psicoterapia individual, de pareja, familiar o grupo",
+        "Adolescentes y adultos jóvenes de 15 a 30 años de edad inclusive.",
+        "La atención individual incluye 48 sesiones anuales.",
+        "Modo 3: atención individual o grupal",
+        "Prestación con un copago menor al establecido en el modo 2.",
+        "La prestación podrá renovarse para usuarios que requieran mayor tiempo que el estipulado en este Modo.",
+        "Prestaciones para niños, adolescentes (hasta los 19 años), sus referentes afectivos y cuidadores",
+        "Infotítulos: consultas sobre registro de profesionales de la salud"
+      ]
+    },
+    {
+      "id": "spu",
+      "name": "Editorial de la Revista de Psiquiatría del Uruguay (2022)",
+      "url": "https://www.spu.org.uy/_files/ugd/6910d8_e2bb48b2d4ee47bb8433d37043fe34bf.pdf",
+      "by": "Sociedad de Psiquiatría del Uruguay",
+      "kind": "cientifica",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "Setiembre 2022|Revista de Psiquiatría del Uruguay",
+        "La mayoría de los profesionales están en Montevideo: de 361 psiquiatras activos, 264 y 27 de los 50 posgrados que se desempeñan como psiquiatras residen en Montevideo."
+      ]
+    },
+    {
+      "id": "psicologos",
+      "name": "Psicólogos en Uruguay; una aproximación",
+      "url": "https://www.redalyc.org/journal/4758/475848615003/html/",
+      "by": "Revista Psicología, Conocimiento y Sociedad, Universidad de la República",
+      "kind": "cientifica",
+      "readOn": "2026-12-25",
+      "quotes": ["Argentina, con 85.669 egresados al año 2011", "Uruguay con 8.652 egresados a esa misma fecha"]
+    }
+  ]
+}

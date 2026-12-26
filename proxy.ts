@@ -47,5 +47,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [{ source: '/((?!api|mcp$|sw\\.js$|_next/static|_next/image|icon|.*\\.(?:png|svg|csv|xml|txt|webmanifest)$).*)' }],
+  matcher: [{ source: '/((?!api|mcp$|sw\\.js$|_next/static|_next/image|icon|.*\\.(?:png|webp|svg|csv|xml|txt|webmanifest)$).*)' }],
 };

@@ -3,6 +3,7 @@ import { BENEFITS } from '@/content/benefits';
 import { CONCERNS } from '@/content/concerns';
 import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
+import { articlePath, categoryKeys, countByCategory } from '@/lib/articles';
 import { all } from '@/lib/db';
 import { addressOf as benefitsAt, FILTER_PAGES as BENEFIT_PAGES } from '@/lib/benefits';
 import { pathOf } from '@/lib/concerns';
@@ -20,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const topics = all<{ topic: Topic; updated_at: string }>(
     "SELECT topic, max(updated_at) updated_at FROM stories WHERE status = 'published' GROUP BY topic",
   );
+  // The moment it changed, not the day it was checked: the index of the pages reads again what has another one.
+  const articles = all<{ slug: string; loaded_at: string }>(
+    'SELECT slug, loaded_at FROM articles ORDER BY published_on DESC, slug LIMIT 5000',
+  );
+  const shelves = countByCategory();
   const issues = all<{ day: string; edition: Edition }>('SELECT day, edition FROM issues ORDER BY day DESC LIMIT 1000');
   const page = (path: string, lastModified?: string) => ({ url: absolute(path), ...(lastModified && { lastModified }) });
   return [
@@ -32,6 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...FILTER_PAGES.map((filters) => page(servicesAt(filters))),
     ...SERVICES.map((service) => page(`/servicios/${service.slug}`, service.checkedOn)),
     ...CONCERNS.map((concern) => page(pathOf(concern), concern.checkedOn)),
+    ...categoryKeys.filter((key) => shelves.has(key)).map((key) => page(`/temas?sobre=${key}`)),
+    ...articles.map(({ slug, loaded_at }) => page(articlePath(slug), loaded_at)),
     ...BENEFIT_PAGES.map((filters) => page(benefitsAt(filters))),
     ...BENEFITS.map((benefit) => page(`/beneficios/${benefit.slug}`, benefit.checkedOn)),
     ...issues.map(({ day, edition }) => page(issuePath(edition, day), day)),

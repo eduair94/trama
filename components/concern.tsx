@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CONCERNS } from '@/content/concerns';
+import { articlesAbout } from '@/lib/articles';
 import { concernAt, concernsIn, pathOf, SECTIONS, servicesFor, type Concern, type SectionKey, type Shelf } from '@/lib/concerns';
 import { pageMetadata } from '@/lib/metadata';
 import type { PagePath } from '@/lib/pages';
 import { clip } from '@/lib/text';
 import { Doors, Emergency, HelpBox, PageIndex, Part, Report } from './blocks';
+import { MoreToRead } from './articles/list';
 import { ServiceList } from './service';
 import { Box, Bullets, Columns, Day, Dialable, Entries, Entry, Heading, Outside, Row, Section, Small, Sources, TitleLink } from './ui';
 
@@ -156,6 +158,7 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
             </ul>
           </Section>
         )}
+        <MoreToRead articles={articlesAbout(path)} />
         <Part id="falta" title="Qué no encontramos" items={concern.unknowns} />
         <Section id="fuentes" title="De dónde sale">
           <Sources sources={concern.sources} />

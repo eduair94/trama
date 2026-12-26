@@ -35,6 +35,7 @@ Boletín semanal, consulta rápida en guardia o consultorio, llegada desde Googl
 ## Capabilities and Constraints
 
 - Todo resumen enlaza a su fuente original; no se copian notas ni publicaciones completas.
+- `/temas` responde lo que la gente busca en Uruguay sobre salud mental. La tarea diaria suma al menos dos páginas por día (pedido del responsable, 2026-12-25). Una página que no agrega nada a lo que el sitio ya dice, o sin fuentes que la prueben, no se publica: se elige otro tema.
 - Contenido sobre suicidio: sigue las recomendaciones OPS/OMS para medios. Sin métodos, lugares, fotos ni causas simplificadas.
 - No diagnostica, no recomienda tratamientos, no hay chatbot de apoyo emocional.
 - Nunca se guarda ni se infiere información de salud de una persona identificable.

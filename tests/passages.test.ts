@@ -52,6 +52,19 @@ describe('what is read of a page', () => {
     expect(all).toContain('Año | Plazo');
     expect(all).toContain('2025 | Plazo 24 horas');
   });
+  test('the mark of a source counts as its proof and is not read as text', () => {
+    const { pieces } = piecesOf(
+      page(
+        'Tema',
+        `<section><h2 id="que">Qué es</h2><p>Es un derecho.<a href="#fuente-ley" aria-label="Fuente 1">[1]</a></p></section>
+         <section><h2 id="fuentes">Fuentes</h2><ol><li id="fuente-ley"><a rel="noopener external" href="https://a.uy/ley">La ley</a></li></ol></section>`,
+      ),
+    );
+    expect(pieces.find(({ heading }) => heading === 'Qué es')).toMatchObject({
+      text: 'Es un derecho.',
+      sources: [{ name: 'La ley', url: 'https://a.uy/ley' }],
+    });
+  });
   test('a long part is cut in pieces, at the end of a sentence', () => {
     const long = `<section><h2 id="a">Largo</h2><p>${'Una frase que dice algo de la ley 19.529. '.repeat(120)}</p></section>`;
     const { pieces } = piecesOf(page('Largo', long));

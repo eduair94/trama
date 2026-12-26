@@ -1,0 +1,344 @@
+{
+  "title": "Ejemplo con todas las piezas",
+  "description": "Página inventada para probar el sitio: tiene un bloque de cada tipo, con textos y cifras de ejemplo que no son ciertos.",
+  "heading": "Una página de ejemplo que usa todas las piezas a la vez",
+  "summary": ["Texto de prueba con **negrita**, un [enlace a la ayuda](/ayuda) y una fuente.[^plan]"],
+  "category": "entender",
+  "searches": ["ejemplo de prueba"],
+  "demand": "Inventada",
+  "sensitive": true,
+  "publishedOn": "2026-01-10",
+  "checkedOn": "2026-01-12",
+  "updates": [
+    {
+      "on": "2026-01-12",
+      "what": "Se corrigió una palabra."
+    }
+  ],
+  "formerly": ["ejemplo-anterior"],
+  "related": ["/ayuda", "/trastornos/ansiedad", "/psiquiatras"],
+  "sections": [
+    {
+      "id": "textos",
+      "title": "Textos y listas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "El plan de ejemplo muestra cómo se lee una página con todas sus piezas, para mirarla en pantallas chicas y grandes.[^plan]",
+            "Nada de lo que dice acá es verdad: los nombres, las cifras y las fuentes son inventados para probar el sitio.[^plan]",
+            "Cada pieza tiene que entrar en un teléfono angosto, con la letra al doble de tamaño y sin que nada se corte a los costados.[^informe]"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Un punto con [un enlace de afuera](https://example.org/plan).[^plan]",
+            "Otro punto un poco más largo, para ver cómo baja de renglón en una pantalla angosta."
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": ["Lo que va primero.", "Lo que va después.", "Lo que va al final."]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pedí hora",
+              "text": "En la administración, por teléfono o en persona.[^plan]"
+            },
+            {
+              "title": "Llevá tus papeles",
+              "text": "La cédula y lo que ya te hayan indicado."
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Para llevar",
+          "items": ["La cédula.", "Una lista de lo que querés preguntar."]
+        }
+      ]
+    },
+    {
+      "id": "decidir",
+      "title": "Comparar y decidir",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Primera opción",
+              "points": ["Queda cerca.[^plan]", "No hay que agendarse."],
+              "href": "/servicios"
+            },
+            {
+              "title": "Segunda opción",
+              "points": ["Queda más lejos.", "Hay que agendarse antes de ir."]
+            },
+            {
+              "title": "Internacionalización y desinstitucionalización",
+              "points": ["Un título con palabras muy largas."]
+            }
+          ]
+        },
+        {
+          "type": "paths",
+          "question": "¿Qué necesitás ahora?",
+          "options": [
+            {
+              "when": "Hablar con alguien",
+              "then": "Buscá los teléfonos.[^plan]",
+              "href": "/ayuda",
+              "label": "Ver los teléfonos"
+            },
+            {
+              "when": "Entender una palabra",
+              "then": "Seguí leyendo esta página."
+            }
+          ]
+        },
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Esto es verdad?",
+              "answer": ["No. Es una página de prueba."]
+            },
+            {
+              "question": "¿Quién la ve?",
+              "answer": ["Quien prueba el sitio.[^informe]"]
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Marzo de 2024",
+              "title": "Empieza el plan",
+              "text": "Lo presenta un ministerio inventado.[^plan]"
+            },
+            {
+              "when": "Mayo de 2025",
+              "title": "Primer informe",
+              "text": "Cuenta cómo viene.[^informe]"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Para tener en cuenta",
+          "text": ["Una nota se lee aparte del resto del texto."]
+        },
+        {
+          "type": "quote",
+          "text": "el plan alcanza a todo el país desde marzo de 2024",
+          "source": "plan"
+        }
+      ]
+    },
+    {
+      "id": "graficos",
+      "title": "Tablas y gráficos",
+      "blocks": [
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "1.250",
+              "label": "consultas en un año.",
+              "source": "informe"
+            },
+            {
+              "value": "38 %",
+              "label": "fueron de personas jóvenes.",
+              "source": "informe"
+            },
+            {
+              "value": "19",
+              "label": "departamentos.",
+              "source": "plan"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Consultas por lugar",
+          "sortable": true,
+          "columns": [
+            {
+              "label": "Lugar",
+              "text": true
+            },
+            {
+              "label": "Consultas"
+            },
+            {
+              "label": "Cómo se entra",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Hospital inventado", 700, "Con hora"],
+            ["Policlínica inventada", 550, "Por orden de llegada"],
+            ["Centro nuevo", null, "Todavía no abrió"]
+          ],
+          "source": "informe"
+        },
+        {
+          "type": "bars",
+          "caption": "Consultas por grupo de edad",
+          "rows": [
+            {
+              "label": "Hasta 29 años",
+              "value": 475,
+              "strong": true
+            },
+            {
+              "label": "De 30 a 59 años",
+              "value": 500
+            },
+            {
+              "label": "60 años o más",
+              "value": 275
+            }
+          ],
+          "note": "Cifras inventadas.",
+          "source": "informe"
+        },
+        {
+          "type": "lines",
+          "caption": "Consultas por cada 100.000 personas",
+          "series": [
+            {
+              "name": "Mujeres",
+              "points": [
+                [2022, 21.5],
+                [2023, 24],
+                [2024, 30.2],
+                [2025, 35]
+              ]
+            },
+            {
+              "name": "Varones",
+              "points": [
+                [2022, 18],
+                [2023, 17.4],
+                [2025, 20.1]
+              ]
+            }
+          ],
+          "digits": 1,
+          "note": "Cifras inventadas.",
+          "source": "informe"
+        },
+        {
+          "type": "share",
+          "caption": "De dónde llegan",
+          "parts": [
+            {
+              "label": "por su cuenta",
+              "value": 62
+            },
+            {
+              "label": "con un pase",
+              "value": 30
+            },
+            {
+              "label": "por una emergencia",
+              "value": 8
+            }
+          ],
+          "source": "informe"
+        },
+        {
+          "type": "map",
+          "caption": "Lugares de consulta por departamento",
+          "values": {
+            "Montevideo": 12,
+            "Canelones": 7,
+            "Salto": 3,
+            "Rivera": 2,
+            "Maldonado": 5,
+            "Artigas": 1
+          },
+          "source": "informe"
+        },
+        {
+          "type": "image",
+          "file": "un-circulo.webp",
+          "alt": "Un círculo amarillo sobre un fondo azul, dibujado para probar el sitio.",
+          "caption": "Una imagen con su pie.[^plan]",
+          "credit": "Hecha para las pruebas."
+        }
+      ]
+    },
+    {
+      "id": "ayuda",
+      "title": "Ayuda y servicios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": ["Las piezas de esta parte traen lo que el sitio ya tiene revisado.[^plan]"]
+        },
+        {
+          "type": "emergency",
+          "signs": ["Alguien corre peligro ahora."]
+        },
+        {
+          "type": "help"
+        },
+        {
+          "type": "services",
+          "slugs": ["facultad-de-psicologia-udelar", "audepp"]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/consulta",
+              "title": "Preparar la consulta",
+              "text": "Qué llevar y qué preguntar."
+            },
+            {
+              "href": "/familias",
+              "title": "Para familias",
+              "text": "Cómo acompañar."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": ["Nada: es una página de prueba.[^informe]"],
+  "sources": [
+    {
+      "id": "plan",
+      "name": "Plan inventado",
+      "url": "https://example.org/plan",
+      "by": "Ministerio de ejemplo",
+      "kind": "oficial",
+      "readOn": "2026-01-10",
+      "quotes": ["el plan alcanza a todo el país desde marzo de 2024", "llega a los 19 departamentos"]
+    },
+    {
+      "id": "informe",
+      "name": "Made-up report",
+      "url": "https://example.org/informe",
+      "by": "Universidad de ejemplo",
+      "kind": "universidad",
+      "lang": "en",
+      "readOn": "2026-01-10",
+      "quotes": [
+        "Hubo 1.250 consultas en mayo de 2025: 700 en el hospital y 550 en la policlínica.",
+        "Hasta 29 años, 475 (38 %); de 30 a 59, 500; de 60 o más, 275.",
+        "Mujeres: 21,5 en 2022, 24 en 2023, 30,2 en 2024 y 35 en 2025, cada 100.000. Varones: 18, 17,4 y 20,1.",
+        "Llegan por su cuenta 62, con un pase 30 y por una emergencia 8.",
+        "Montevideo 12, Canelones 7, Maldonado 5, Salto 3, Rivera 2, Artigas 1."
+      ]
+    }
+  ]
+}

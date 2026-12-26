@@ -1,3 +1,4 @@
+import { articleBySlug, articleMovedTo } from './articles';
 import { PROCESSES } from '@/content/processes';
 import { benefitBySlug } from './benefits';
 import { CONCERNS } from '@/content/concerns';
@@ -16,6 +17,7 @@ export const HAS: Record<string, (slug: string, search: URLSearchParams) => unkn
   '/servicios': serviceBySlug,
   '/adicciones': (slug) => CONCERNS.some((concern) => concern.section === 'adicciones' && concern.slug === slug),
   '/trastornos': (slug) => CONCERNS.some((concern) => concern.section === 'trastornos' && concern.slug === slug),
+  '/temas': (slug) => articleBySlug(slug) ?? articleMovedTo(slug),
   '/beneficios': benefitBySlug,
   '/boletin': (day, search) => {
     const edition = search.get('edicion');

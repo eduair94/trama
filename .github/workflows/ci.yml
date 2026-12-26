@@ -6,6 +6,8 @@ name: CI
 on:
   push:
     branches: [main]
+    # A page of /temas is data: temas.yml checks it and the server brings it by itself, with no build.
+    paths-ignore: ['content/temas/**']
   pull_request:
   workflow_dispatch: {}
 

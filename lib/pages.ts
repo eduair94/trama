@@ -78,6 +78,14 @@ export const PAGES = {
     symbol: 'persona',
     sensitive: true,
   },
+  '/temas': {
+    title: 'Temas de salud mental explicados, con fuentes',
+    description:
+      'Respuestas a lo que más se busca en Uruguay sobre salud mental: a quién consultar, qué hacer, qué te corresponde y qué dicen las cifras oficiales.',
+    headline: 'Salud mental: respuestas claras a lo que más se busca',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/beneficios': {
     title: 'Beneficios por salud mental en Uruguay',
     description:

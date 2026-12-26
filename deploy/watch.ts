@@ -14,12 +14,15 @@ export interface Health {
   ok: boolean;
   lastRead: string | null;
   failingSources: number;
-  waiting: Record<Waiting | 'unsorted' | 'unsent', number>;
+  /** `articles` came later: the version that is live may not say it yet. */
+  waiting: Record<Waiting | 'unsorted' | 'unsent', number> & { articles?: number };
   newest?: Record<Waiting, number | null>;
 }
 
 /** What is wrong, by name: how much of it there is and, when it waits for a person, the last one. */
-export type Problems = Partial<Record<Waiting | 'down' | 'reading' | 'sources' | 'unsorted' | 'unsent', { count: number; last?: number }>>;
+export type Problems = Partial<
+  Record<Waiting | 'down' | 'reading' | 'sources' | 'unsorted' | 'unsent' | 'articles', { count: number; last?: number }>
+>;
 type Name = keyof Problems;
 
 /** The site reads its sources every half hour. */
@@ -35,6 +38,7 @@ export function problemsOf(health: Health | undefined, at = new Date()): Problem
     sources: { count: health.failingSources },
     unsorted: { count: waiting.unsorted },
     unsent: { count: waiting.unsent },
+    articles: { count: waiting.articles ?? 0 },
     unwritten: person('unwritten'),
     held: person('held'),
     messages: person('messages'),
@@ -51,6 +55,8 @@ const SAYS: Record<Name, (count: number) => string> = {
     `Personas que todavía no recibieron el boletín del viernes: ${count}. El motivo está en el registro de «send» y «alert», en el servidor.`,
   unwritten: (count) =>
     `Notas que no se pudieron escribir y no se vuelven a intentar solas: ${count}. El motivo está en el registro de «write», en el servidor.`,
+  articles: (count) =>
+    `Archivos de /temas que no pasan los controles y no se publicaron: ${count}. El motivo está en el registro de «collect», en el servidor.`,
   held: (count) => `Notas frenadas por los controles, para que las mires: ${count}.`,
   messages: (count) => `Mensajes sin leer: ${count}.`,
 };
@@ -61,6 +67,7 @@ const NOW_FINE: Partial<Record<Name, string>> = {
   reading: 'Las fuentes se leen otra vez.',
   sources: 'Todas las fuentes responden.',
   unsorted: 'Ya no hay publicaciones demoradas.',
+  articles: 'Todos los archivos de /temas están publicados.',
 };
 const IN_PANEL: Name[] = ['held', 'messages'];
 

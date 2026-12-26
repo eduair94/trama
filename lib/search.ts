@@ -11,6 +11,7 @@ import { SITES } from '@/content/sites';
 import { MEANINGS } from '@/content/treatments';
 import * as visit from '@/content/visit';
 import { NEEDS } from './apps';
+import { allArticles, articlePath, articlesVersion, CATEGORIES } from './articles';
 import { AREAS, whereOf as whereGiven } from './benefits';
 import { pathOf } from './concerns';
 import { lone, withFilters } from './filters';
@@ -26,6 +27,7 @@ import { alsoCalled, inDanger, isCrisis, isEmpty, stem, tellingOf } from './word
 /** The parts of the answer. Between two that fit as well, this order. */
 export const GROUPS = {
   temas: 'Temas de salud mental',
+  lecturas: 'Para leer',
   servicios: 'Servicios',
   beneficios: 'Beneficios y trámites',
   paginas: 'Guías y páginas',
@@ -134,7 +136,28 @@ const build = (): Entry[] => [
   ),
 ];
 let entries: Entry[] | undefined;
-const all = () => (entries ??= build());
+/** The pages of /temas come while the site runs: they are read again when one changes. */
+let articles: { version: string; entries: Entry[] } | undefined;
+function articleEntries() {
+  const version = articlesVersion();
+  if (articles?.version !== version)
+    articles = {
+      version,
+      entries: allArticles().map((article) =>
+        entry(
+          'lecturas',
+          articlePath(article.slug),
+          article.heading,
+          article.description,
+          textsIn([article.searches, article.title, CATEGORIES[article.category].label, article.summary, article.sections]).join(' '),
+        ),
+      ),
+    };
+  return articles.entries;
+}
+const all = () => [...(entries ??= build()), ...articleEntries()];
+/** What the site calls one of its pages. */
+export const titleOfPage = (href: string) => all().find((one) => one.href === href)?.title;
 const shown = ({ href, title, text }: Entry): Found => ({ href, title, text });
 
 /** In the title, in the summary, in the rest. A word that only means nearly the same counts less than any of them. */

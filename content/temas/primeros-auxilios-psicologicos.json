@@ -1,0 +1,270 @@
+{
+  "title": "Primeros auxilios psicológicos: qué hacer, paso a paso",
+  "description": "Cómo acompañar a alguien que acaba de pasar por algo muy difícil: qué hacer, qué decir, qué evitar y cuándo pedir ayuda en Uruguay.",
+  "heading": "Primeros auxilios psicológicos: cómo acompañar a alguien en un momento muy difícil",
+  "summary": [
+    "Son una forma de ayudar a quien acaba de vivir algo muy angustiante, como un accidente, un incendio o una pérdida. Los puede dar cualquier persona: no hace falta ser profesional.[^guia-oms]",
+    "Se resumen en tres verbos: observar, escuchar y conectar.[^guia-oms]"
+  ],
+  "category": "acompanar",
+  "searches": [
+    "primeros auxilios psicologicos",
+    "primeros auxilios psicologicos pasos",
+    "primera ayuda psicologica",
+    "como calmar a alguien en crisis",
+    "que decirle a una persona angustiada"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 70 búsquedas por mes la principal, 170 «crisis de ansiedad»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2026-12-25",
+  "checkedOn": "2026-12-25",
+  "related": ["/ayuda", "/trastornos/duelo", "/trastornos/ataques-de-panico", "/familias"],
+  "sections": [
+    {
+      "id": "que-son",
+      "title": "Qué son y qué no son",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Sí son",
+              "points": [
+                "Dar ayuda práctica sin invadir.[^guia-oms]",
+                "Escuchar, sin presionar para que la persona hable.[^guia-oms]",
+                "Reconfortar y ayudar a que se calme.[^guia-oms]",
+                "Acercarla a información, servicios y gente que la quiere.[^guia-oms]"
+              ]
+            },
+            {
+              "title": "No son",
+              "points": [
+                "Una terapia ni un asesoramiento profesional.[^guia-oms]",
+                "Pedirle que analice lo que pasó o que lo cuente en orden.[^guia-oms]",
+                "Algo para imponer: no todas las personas los necesitan o los quieren.[^guia-oms]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "file": "acompanar-en-un-banco.webp",
+          "alt": "Grabado de dos personas sentadas en un banco de la rambla: una escucha a la otra, a cierta distancia, y le ofrece un vaso de agua.",
+          "caption": "Quedarse al lado, en silencio y sin apuro, ya es ayudar.",
+          "credit": "Ilustración hecha con IA para Trama. No muestra a personas reales."
+        }
+      ]
+    },
+    {
+      "id": "paso-a-paso",
+      "title": "Observar, escuchar y conectar",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Observar: primero, que el lugar sea seguro",
+              "text": "Mirá alrededor antes de acercarte. Si no es seguro, no vayas y pedí ayuda. Después fijate si hay alguien con una herida grave o con una reacción muy fuerte.[^guia-oms]"
+            },
+            {
+              "title": "Escuchar: presentate y preguntá qué necesita",
+              "text": "Decí tu nombre y preguntá si podés ayudar. Aunque algo parezca evidente, preguntá qué necesita y qué le preocupa. Si quiere hablar, escuchá; si no quiere, quedate cerca.[^guia-oms]"
+            },
+            {
+              "title": "Conectar: que no quede sola",
+              "text": "Ayudala a resolver lo básico, como agua, abrigo o un lugar tranquilo. Dale información que sepas que es cierta y ayudala a hablar con su familia o sus amistades.[^guia-oms]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-decir",
+      "title": "Qué decir y qué evitar",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Ayuda",
+              "points": [
+                "Hablar con voz tranquila y suave.[^guia-oms]",
+                "Mostrar que lamentás lo que le pasó: «Lo siento mucho».[^guia-oms]",
+                "Decir la verdad sobre lo que no sabés: «No lo sé, pero lo voy a averiguar».[^guia-oms]",
+                "Dejar lugar para el silencio.[^guia-oms]",
+                "Guardar su privacidad.[^guia-oms]"
+              ]
+            },
+            {
+              "title": "Mejor evitar",
+              "points": [
+                "«No deberías sentirte así».[^guia-oms]",
+                "Juzgar lo que hizo o dejó de hacer.[^guia-oms]",
+                "Interrumpir, apurar o mirar la hora.[^guia-oms]",
+                "Prometer algo que no depende de vos.[^guia-oms]",
+                "Contar tus propios problemas o la historia de otra persona.[^guia-oms]",
+                "Tocar a la persona si no sabés si le cae bien.[^guia-oms]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "si-esta-muy-alterada",
+      "title": "Si está muy alterada",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Después de un golpe así, el cuerpo reacciona: puede haber temblores, falta de aire o el corazón muy acelerado.[^guia-oms] Si tiene sensación de irrealidad, la guía de la OMS propone ayudarla a volver al lugar donde está:"
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Que apoye los pies en el suelo y sienta ese contacto.[^guia-oms]",
+            "Que golpee suave con los dedos sobre la falda.[^guia-oms]",
+            "Que mire algo que la tranquilice y te cuente qué ve y qué oye.[^guia-oms]",
+            "Que preste atención a su respiración y respire despacio.[^guia-oms]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Los síntomas del cuerpo también se consultan",
+          "text": [
+            "La falta de aire o el corazón acelerado pueden tener otra causa. Si no se pasan, si hay dolor en el pecho o si tenés dudas, llamá a la emergencia médica: no te toca a vos distinguirlo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuando-pedir-ayuda",
+      "title": "Cuándo pedir ayuda enseguida",
+      "blocks": [
+        {
+          "type": "emergency",
+          "signs": [
+            "Tiene una herida grave que pone en riesgo su vida.[^guia-oms]",
+            "Está tan alterada que no puede cuidarse o cuidar a sus hijos.[^guia-oms]",
+            "Puede hacerse daño o hacer daño a otras personas.[^guia-oms]"
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Líneas gratuitas de Uruguay, las 24 horas, todos los días",
+          "columns": [
+            { "label": "Para qué", "text": true },
+            { "label": "Número", "text": true }
+          ],
+          "rows": [
+            ["Prevención de suicidio", "0800 0767 o *0767"],
+            ["Apoyo emocional", "0800 1920"],
+            ["Consumo problemático de drogas", "*1020"]
+          ],
+          "source": "msp"
+        }
+      ]
+    },
+    {
+      "id": "despues",
+      "title": "Qué pasa después",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Sentir ansiedad, tristeza, enojo o cansancio después de una emergencia es lo más común, y suele mejorar con el tiempo.[^oms-emergencias] Algunas personas sí quedan con un problema que necesita atención."
+          ]
+        },
+        {
+          "type": "bars",
+          "caption": "Personas afectadas por conflictos que tienen un problema de salud mental, según la OMS",
+          "rows": [
+            { "label": "Cualquiera de los que cuenta el estudio", "value": 22, "strong": true },
+            { "label": "Leve", "value": 13 },
+            { "label": "Grave", "value": 9 }
+          ],
+          "unit": " %",
+          "note": "Son datos de guerras y conflictos armados, no de Uruguay ni de un accidente. Sirven para ver que, aun en lo más duro, la mayoría no desarrolla un trastorno.",
+          "source": "oms-emergencias"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Si pasan las semanas y a la persona le cuesta dormir, trabajar o estar con otros, puede pedir una entrevista de salud mental en su prestador. Está explicado en [cómo pedir ayuda](/ayuda)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuidarte",
+      "title": "Cuidate vos también",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Después de acompañar",
+          "items": [
+            "Comé, descansá y hacé una pausa, aunque sea corta.[^guia-oms]",
+            "Acordate de que no sos responsable de resolver todos los problemas de los demás.[^guia-oms]",
+            "Si seguís mal, hablalo con alguien de confianza o con un profesional."
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Una guía de primeros auxilios psicológicos hecha en Uruguay y abierta a cualquier persona. Usamos la de la OMS.",
+    "Cursos gratuitos con fecha confirmada. Preguntá en tu prestador, en tu trabajo o en la intendencia."
+  ],
+  "sources": [
+    {
+      "id": "guia-oms",
+      "name": "Primera ayuda psicológica: guía para trabajadores de campo",
+      "url": "https://iris.who.int/server/api/core/bitstreams/8af49662-0dc0-419b-bec3-fc7d1bcf7096/content",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "escuchar a las personas, pero no presionarlas para que hablen",
+        "reconfortar a las personas y ayudarlas a sentirse calmas",
+        "No es algo que solo pueden hacer los profesionales.",
+        "No es pedir a alguien que analice lo que le ha sucedido o que ordene los acontecimientos.",
+        "no todos los que experimentan una situación de crisis necesitarán o querrán PAP",
+        "Los tres principios básicos de actuación de PAP son observar, escuchar y conectar",
+        "personas que están tan alteradas que no pueden ocuparse de sí mismas o de sus hijos",
+        "personas que pueden hacerse daño a sí mismas",
+        "Hable con un tono de voz tranquilo y suave.",
+        "Ponga los pies en el suelo y note ese contacto.",
+        "No hable demasiado, deje lugar para el silencio."
+      ]
+    },
+    {
+      "id": "oms-emergencias",
+      "name": "La salud mental en las situaciones de emergencia",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/mental-health-in-emergencies",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "Este sufrimiento psicológico suele mejorar con el tiempo, pero algunas personas desarrollan una afección de salud mental.",
+        "Se calcula que el 22 % puede sufrir depresión, ansiedad, trastorno de estrés postraumático, trastorno bipolar o esquizofrenia",
+        "Se estima que el 13 % de las poblaciones afectadas por conflictos padecen una forma leve de depresión, ansiedad o trastorno de estrés postraumático, mientras que un 9 % sufre trastornos mentales graves."
+      ]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental: líneas de emergencia",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "Prevención de Suicidio 0800 0767 / *0767",
+        "Apoyo emocional 0800 1920",
+        "Contención en uso problemático de drogas *1020",
+        "Gratuitas, atención las 24 horas, todos los días."
+      ]
+    }
+  ]
+}

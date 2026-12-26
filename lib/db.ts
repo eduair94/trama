@@ -186,6 +186,32 @@ CREATE TABLE IF NOT EXISTS passages (
 CREATE INDEX IF NOT EXISTS passages_path ON passages (path, id);
 CREATE VIRTUAL TABLE IF NOT EXISTS passages_fts USING fts5 (title, heading, text, tokenize = 'unicode61 remove_diacritics 2');
 
+-- The pages of /temas, as their file says them. The files are the truth: pipeline/articles.ts brings them here.
+CREATE TABLE IF NOT EXISTS articles (
+  slug TEXT PRIMARY KEY,
+  heading TEXT NOT NULL,
+  description TEXT NOT NULL,
+  category TEXT NOT NULL,
+  published_on TEXT NOT NULL,
+  checked_on TEXT NOT NULL,
+  doc TEXT NOT NULL,
+  loaded_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS articles_list ON articles (category, published_on DESC);
+CREATE TABLE IF NOT EXISTS article_images (
+  file TEXT PRIMARY KEY,
+  sha TEXT NOT NULL,
+  width INTEGER NOT NULL,
+  height INTEGER NOT NULL,
+  bytes BLOB NOT NULL
+);
+-- Which version of each file was read, and why one was left out.
+CREATE TABLE IF NOT EXISTS article_files (
+  path TEXT PRIMARY KEY,
+  sha TEXT NOT NULL,
+  error TEXT NOT NULL DEFAULT ''
+);
+
 -- What the site makes once for itself: the keys that sign its notices.
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY,
