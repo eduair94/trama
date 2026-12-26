@@ -200,9 +200,36 @@ test('a key of the reader is tried, answers what was waiting and is forgotten', 
   await button(page, 'Elegir otro modelo').click();
   await page.getByLabel('Modelo').selectOption('gemini-3.5-pro');
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('asistente-motor'))).toContain('gemini-3.5-pro');
-  await button(page, 'Cambiar').click();
   await button(page, 'Borrar la clave').click();
   expect(await kept()).toEqual([false, false]);
+});
+
+test('choosing takes a while: what was asked meanwhile stays, and Puter is left behind', async ({ page }) => {
+  await withPuter(page);
+  await visit(page, '/asistente');
+  await button(page, 'Cambiar').click();
+  // Nothing sends the key in an address, not even a page that is not ready.
+  await page.getByText('Usar tu propia clave').click();
+  await expect(page.getByLabel('Clave', { exact: true })).not.toHaveAttribute('name');
+  await button(page, 'Usar Puter, sin clave').click();
+  await expect(card(page)).toContainText('Te contesta Puter');
+  await button(page, 'Cambiar').click();
+  let go = () => {};
+  const held = new Promise<void>((done) => (go = done));
+  await page.route('**/api/asistente/clave', async (route) => {
+    await held;
+    await route.fallback();
+  });
+  await page.getByText('Usar tu propia clave').click();
+  await page.getByLabel('Empresa').selectOption('Google Gemini');
+  await page.getByLabel('Clave', { exact: true }).fill('clave-de-prueba');
+  await button(page, 'Usar esta clave').click();
+  await ask(page, QUESTION);
+  await expect(talk(page)).toContainText('Respuesta de Puter');
+  go();
+  await expect(card(page)).toContainText('Te contesta Google Gemini');
+  await expect(talk(page)).toContainText('Respuesta de Puter');
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter((place) => place.startsWith('puter.')))).toEqual([]);
 });
 
 test('a conversation can be taken away as a file', async ({ page }) => {

@@ -26,6 +26,9 @@ export function loadPuter() {
     // Read when the library starts. It is for files, which nobody here uses.
     scope.puter_socket_enabled = false;
     await import('@heyputer/puter.js');
+    // With no allowance left it opens a window in English that covers the whole page, phones included, even when the next
+    // model answers. It opens only one at a time: this one stays closed, and the reader is told in the conversation.
+    document.head.append(document.createElement('usage-limit-dialog'));
     return scope.puter!;
   })();
   loading.catch(() => (loading = undefined));

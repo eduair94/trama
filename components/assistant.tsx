@@ -19,7 +19,7 @@ import { eventsOf, lastOf, MAX_QUESTION, type Event as Told } from '@/lib/conver
 import { dayOf, shortDate } from '@/lib/dates';
 import { nameOf, type Engine } from '@/lib/engines';
 import { withoutMarks } from '@/lib/marks';
-import { askPuter, canReachPuter } from '@/lib/puter';
+import { askPuter, canReachPuter, leavePuter } from '@/lib/puter';
 import { Answer } from './answer';
 import { Copy } from './copy';
 import { cx } from './cx';
@@ -184,6 +184,7 @@ export function Assistant({ samples, phones, paid }: { samples: readonly string[
 
   /** The same as in the state, for what goes on while an answer comes. */
   const now = useRef({ chats, kept });
+  const place = useRef(shown);
   const change = (next: Partial<typeof now.current>) => {
     now.current = { ...now.current, ...next };
     keepChats(now.current.chats, now.current.kept);
@@ -191,6 +192,7 @@ export function Assistant({ samples, phones, paid }: { samples: readonly string[
     setKept(now.current.kept);
   };
   const setShown = (id?: string) => {
+    place.current = id;
     keepOpen(id);
     show(id);
   };
@@ -275,7 +277,7 @@ export function Assistant({ samples, phones, paid }: { samples: readonly string[
     // Only a document that began here may talk to Puter. What was asked waits in the browser.
     if (!canReachPuter()) return window.location.reload();
     load();
-    show(openedChat());
+    setShown(openedChat());
     answerWaiting();
     // When another tab stops keeping them, this one stays with those it shows.
     const onStorage = () => (now.current.kept && !readChats().kept ? change({ kept: false }) : load());
@@ -317,15 +319,19 @@ export function Assistant({ samples, phones, paid }: { samples: readonly string[
 
   const unanswered = !busy && Boolean(turns.at(-1)?.choose);
   const keep = (next?: Engine, stays = false) => {
+    // Whoever changes leaves it: nobody else on this device goes on with that account.
+    if (chosen.current?.by === 'puter' && next?.by !== 'puter') void leavePuter().catch(() => {});
     chooseEngine(next, stays);
     chosen.current = next ?? (paid ? { by: 'trama' } : undefined);
     setEngine(chosen.current);
   };
   const use = (next?: Engine, stays?: boolean) => {
     keep(next, stays);
-    if (!next) return;
+    // As the conversation is now: checking a key takes a while, and the reader may have gone on in it or opened another.
+    const here = now.current.chats.find(({ id }) => id === place.current)?.turns ?? [];
+    const at = here.findLastIndex(({ by }) => by === 'reader');
     // What was asked before choosing gets its answer now.
-    if (unanswered) again();
+    if (next && here.at(-1)?.choose && !asking.current) void ask(here[at]!.text, here.slice(0, at), place.current);
     else box.current?.focus();
   };
 

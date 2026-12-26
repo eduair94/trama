@@ -42,8 +42,8 @@ export default function AssistantPage() {
             <Box title="Quién lee lo que escribís">
               <p>
                 Trama no lo guarda. La empresa que elijas para escribir la respuesta recibe tu pregunta y lo que se habló antes, y lo trata
-                según sus condiciones. Sea cual sea, la respuesta pasa por el mismo control: salen los teléfonos, cifras y enlaces que no
-                estén en el sitio.
+                según sus condiciones. Sea cual sea, un programa de Trama revisa la respuesta y saca los teléfonos, las cifras y los enlaces
+                que no estén en el sitio.
               </p>
               <Small>
                 Las conversaciones quedan en tu navegador, y podés descargarlas o borrarlas.{' '}

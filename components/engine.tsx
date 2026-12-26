@@ -1,9 +1,9 @@
 'use client';
 
-import { useId, useState, type SubmitEvent } from 'react';
+import { useId, useRef, useState, type SubmitEvent } from 'react';
 import type { KeyAnswer } from '@/app/api/asistente/clave/route';
 import { nameOf, PROVIDER_IDS, PROVIDERS, type Engine, type ProviderId } from '@/lib/engines';
-import { canReachPuter, enterPuter, leavePuter, loadPuter } from '@/lib/puter';
+import { canReachPuter, enterPuter, loadPuter } from '@/lib/puter';
 import { Field } from './forms';
 import { input } from './search-input';
 import { Box, Button, Details, Inside, Notice, Outside, Small } from './ui';
@@ -40,8 +40,8 @@ function PuterWay({ entered, onChoose }: { entered: boolean; onChoose: Choose })
         {state.busy ? 'Esperando a Puter…' : entered ? 'Volver a entrar en Puter' : 'Usar Puter, sin clave'}
       </Button>
       <Small>
-        Puter es otra empresa. Abre una ventana, te da una cuenta de invitado y un cupo gratis por mes. Recibe lo que preguntes y se lo pasa
-        a un modelo de OpenAI o de Google. Pide tener 13 años o más.{' '}
+        Puter es otra empresa. En su ventana entrás como invitado, si te deja, o con una cuenta tuya: da un cupo gratis por mes. Recibe lo
+        que preguntes y se lo pasa a un modelo de OpenAI o de Google. Pide tener 13 años o más.{' '}
         <Inside href="/privacidad#asistente">Qué pasa con lo que escribís</Inside>
       </Small>
       {state.error && <Notice tone="alert">{state.error}</Notice>}
@@ -54,15 +54,16 @@ function KeyWay({ onChoose }: { onChoose: Choose }) {
   const [seen, setSeen] = useState(false);
   const [state, setState] = useState<{ busy?: boolean; error?: string }>({});
   const provider = PROVIDERS[by];
+  const box = useRef<HTMLInputElement>(null);
   const send = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const given = new FormData(event.currentTarget);
-    const key = String(given.get('clave')).trim();
+    const stays = new FormData(event.currentTarget).has('queda');
+    const key = box.current!.value.trim();
     if (!key || state.busy) return;
     setState({ busy: true });
     const answer = await modelsOf(by, key);
     setState('error' in answer ? { error: answer.error } : {});
-    if ('models' in answer) onChoose({ by, key }, given.has('queda'));
+    if ('models' in answer) onChoose({ by, key }, stays);
   };
   return (
     <form onSubmit={send} className="space-y-4">
@@ -80,9 +81,10 @@ function KeyWay({ onChoose }: { onChoose: Choose }) {
       <div>
         <Field label="Clave" hint={`Se hace en la página de ${provider.name}, que te cobra a vos lo que uses.`} error={state.error}>
           {(ids) => (
+            // Without a name: sent before the page is ready, the form would write the key in the address.
             <input
               {...ids}
-              name="clave"
+              ref={box}
               type={seen ? 'text' : 'password'}
               required
               maxLength={300}
@@ -201,13 +203,7 @@ export function EngineChoice({
           {!engine && <p>Trama busca en el sitio y revisa cada respuesta. La escribe el modelo que elijas.</p>}
           {withKey && <ModelOf key={withKey.key} engine={withKey} onChoose={onModel} />}
           {engine && engine.by !== 'trama' && (
-            <Button
-              type="button"
-              onClick={() => {
-                if (engine.by === 'puter') void leavePuter().catch(() => {});
-                choose();
-              }}
-            >
+            <Button type="button" onClick={() => choose()}>
               {withKey ? 'Borrar la clave' : 'Salir de Puter'}
             </Button>
           )}

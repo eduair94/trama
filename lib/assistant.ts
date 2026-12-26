@@ -57,9 +57,10 @@ export const Conversation = z.object({
 /** Only one of the engines makes sure that nothing is missing. */
 const Draft = z.object({
   answer: z.string(),
-  pages: z.array(z.string()).default([]),
-  next: z.array(z.string()).default([]),
-  danger: z.boolean().default(false),
+  pages: z.array(z.string()).catch([]),
+  next: z.array(z.string()).catch([]),
+  // Written as a word it is a yes all the same.
+  danger: z.preprocess((given) => /^(?:true|s[ií]|1)$/i.test(String(given)), z.boolean()),
 });
 type Draft = z.infer<typeof Draft>;
 const SHAPE: Opening['shape'] = {
@@ -212,6 +213,8 @@ async function write(model: Model, said: Said[], evidence: Evidence, tell: (even
     );
   }
   if (!draft) return undefined;
+  // Before anything else: written again, it could forget that it saw it.
+  if (draft.danger) return { draft, text: '' };
 
   const problems = evidence.problemsIn(draft.answer);
   if (problems.length) {

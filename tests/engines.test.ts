@@ -119,6 +119,15 @@ describe('with a key of the reader', () => {
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
   });
 
+  test('danger seen in a first writing is not forgotten in the second, however it is written', async () => {
+    script = [answers('Llamá al 099 123 456.', { danger: true }), answers('Hay ayuda.')];
+    expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
+    script = [answers('Hay ayuda.', { danger: 'true', pages: null })];
+    expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
+    script = [answers('Hay ayuda.', { danger: 'false', next: 'nada' })];
+    expect(await ask('Ya regalé mis cosas')).toMatchObject({ text: 'Hay ayuda.', next: [] });
+  });
+
   test('what is wrong with the account is said to the reader, with the pages, and nothing of it is written', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     for (const [status, words] of [
