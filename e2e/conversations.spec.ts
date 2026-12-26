@@ -97,6 +97,9 @@ test('what could not be saved waits in the tab, and is saved later', async ({ br
   await expect(page.getByText('No pudimos llegar a tu cuenta.')).toBeVisible();
   await page.reload();
   await expect(talk(page)).toContainText('Respuesta 2');
+  // One of its tries still on its way would arrive once there is a network, and then there is nothing to press.
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByText('No pudimos llegar a tu cuenta.')).toBeVisible();
   await page.unroute('**/api/cuenta/conversaciones*');
   await button(page, 'Probar de nuevo').click();
   await expect(page.getByText('No pudimos llegar a tu cuenta.')).toHaveCount(0);
