@@ -103,6 +103,10 @@ export default function Developers() {
               {snippet && <Snippet text={snippet} />}
             </Details>
           ))}
+          <p className="max-w-text">
+            En su <Outside href="https://glama.ai/mcp/connectors/io.github.eduair94/trama">ficha de Glama</Outside>, un directorio de
+            servidores MCP, podés probar las consultas sin instalar nada y ver si el servidor responde.
+          </p>
         </Section>
         <Section id="skill" title="Las instrucciones, para cualquier asistente">
           <p className="max-w-text">
