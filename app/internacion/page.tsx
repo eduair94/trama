@@ -1,9 +1,9 @@
 import { Emergency, HelpBox, Report, StepList } from '@/components/blocks';
-import { CentreCards } from '@/components/centre';
+import { CentreCards, Credits } from '@/components/centre';
 import { Filters as Narrow } from '@/components/filters';
 import { Table } from '@/components/table';
 import { Body, Box, Bullets, Columns, Day, Details, Heading, Inside, Outside, Row, Section, Small } from '@/components/ui';
-import { ADMISSION, ASK, CHECKED_ON, OWN_WARDS } from '@/content/inpatient';
+import { ADMISSION, ASK, CHECKED_ON, OTHERS } from '@/content/inpatient';
 import { choicesOf, namesOf } from '@/lib/filters';
 import {
   addressOf,
@@ -12,6 +12,7 @@ import {
   criteria,
   CRITERIA,
   filtersFrom,
+  findAmong,
   findCentres,
   HALFWAY,
   isOpen,
@@ -19,6 +20,7 @@ import {
   PENALTY,
   PLACES,
   PROVIDERS,
+  PUBLIC,
 } from '@/lib/inpatient';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
@@ -30,6 +32,8 @@ export const generateMetadata = async ({ searchParams }: { searchParams: Search 
 export default async function Inpatient({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(await searchParams);
   const { found, unsure, mayTake } = findCentres(filters);
+  const open = findAmong(PUBLIC, filters);
+  const silent = [...unsure, ...open.unsure];
   const chosen = Object.keys(filters).length > 0;
   const agreements = LISTED.flatMap((centre) => centre.agreements.map((agreement) => ({ ...agreement, centre }))).sort(
     (a, b) => a.provider.localeCompare(b.provider, 'es') || b.year - a.year,
@@ -37,11 +41,14 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
   const providers = [...new Set(agreements.map(({ provider }) => provider))];
   return (
     <>
-      <Heading title="Clínicas de internación psiquiátrica en Uruguay" symbol="casa">
-        <p>Cómo son, qué opina la gente y qué mutualistas internan en cada una.</p>
+      <Heading title="Internación psiquiátrica en Uruguay" symbol="casa">
+        <p>Clínicas y hospitales: cómo son, qué opina la gente y quién interna en cada uno.</p>
         <Small className="flex flex-wrap gap-3">
           <Inside href="#convenios" alone>
             Buscar por mutualista
+          </Inside>
+          <Inside href="#publicos" alone>
+            Hospitales públicos
           </Inside>
           <Inside href="#entrar" alone>
             Cómo se entra
@@ -52,7 +59,10 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
         </Small>
       </Heading>
       <Body className="space-y-8">
-        <Section id="lista" title={chosen ? plural(found.length, 'centro', 'centros') : 'El top, por información y opiniones'}>
+        <Section
+          id="lista"
+          title={chosen ? plural(found.length, 'clínica', 'clínicas') : 'El top de clínicas, por información y opiniones'}
+        >
           <p className="max-w-text">
             El orden sale de un puntaje de 0 a 100 con datos que cualquiera puede comprobar.{' '}
             <strong>No mide la calidad de la atención</strong>: no encontramos datos públicos para compararla.{' '}
@@ -78,10 +88,21 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
             <CentreCards centres={found} first />
           ) : (
             <p>
-              Ninguno con esos filtros. Probá con menos o <Inside href="/internacion">mirá la lista completa</Inside>.
+              Ninguna clínica con esos filtros. {open.found.length > 0 && 'Más abajo hay hospitales públicos. '}Probá con menos o{' '}
+              <Inside href="/internacion">mirá la lista completa</Inside>.
             </p>
           )}
         </Section>
+        {open.found.length > 0 && (
+          <Section id="publicos" title="Hospitales públicos">
+            <p className="max-w-text">
+              No llevan puntaje porque no se eligen: se entra por la emergencia y ASSE decide dónde. El Vilardebó y las ex Colonias ya no
+              reciben nuevas internaciones. <Inside href="/seguimiento/vilardebo">Qué se sabe del cierre</Inside>.
+            </p>
+            <CentreCards centres={open.found} />
+            <Credits photos={open.found.flatMap(({ photos }) => photos.slice(0, 1))} />
+          </Section>
+        )}
         {filters.convenio && mayTake.length > 0 && (
           <Section id="preguntar" title="Otros para preguntar">
             <p className="max-w-text">
@@ -90,10 +111,10 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
             <CentreCards centres={mayTake} />
           </Section>
         )}
-        {unsure.length > 0 && (
+        {silent.length > 0 && (
           <Section id="sin-dato" title="No aclaran qué edades reciben">
             <p className="max-w-text">Coinciden con lo demás que elegiste. Preguntá antes de ir.</p>
-            <CentreCards centres={unsure} />
+            <CentreCards centres={silent} />
           </Section>
         )}
         {!chosen && (
@@ -118,7 +139,8 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
               <p>Nadie paga por figurar ni por subir de puesto. No visitamos los centros ni llamamos a los teléfonos.</p>
               <p>No están todos. Que un lugar no figure no dice nada sobre su calidad ni su habilitación.</p>
               <p>
-                Las fotos son las que publica cada institución, con enlace a su página. Si es la tuya y no querés que estén, las sacamos.
+                Las fotos las publicó cada institución o tienen licencia libre, y cada ficha dice de quién son. Si es la tuya y no querés
+                que estén, las sacamos.
               </p>
               <p>
                 <Report about="/internacion" alone>
@@ -163,9 +185,9 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
             atención al usuario de la tuya.
           </p>
         </Section>
-        <Section id="salas-propias" title="Hospitales con sala propia">
-          <p className="max-w-text">La ley procura que la internación sea en hospitales generales. Éstos tienen una sala.</p>
-          <StepList steps={OWN_WARDS} />
+        <Section id="otros" title="Otros lugares que internan">
+          <p className="max-w-text">De éstos hay poco publicado. No alcanza para una ficha.</p>
+          <StepList steps={OTHERS} />
         </Section>
         <Section id="entrar" title="Cómo se entra y qué derechos hay">
           <StepList steps={ADMISSION} />

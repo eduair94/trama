@@ -1416,14 +1416,15 @@ export const PUBLICO: Service[] = [
     runBy: 'universidad',
     people: ['adolescentes', 'adultos', 'mayores'],
     summary:
-      'Hospital de la Universidad de la República, con psiquiatría y emergencia las 24 horas para mayores de 15 años usuarios de ASSE.',
+      'Hospital de la Universidad de la República, con emergencia las 24 horas y una sala de internación en salud mental, para mayores de 15 años usuarios de ASSE.',
     about: [
       'Atiende a usuarios de ASSE mayores de 15 años de su área de referencia.',
+      'En abril de 2026 abrió una sala de salud mental con 10 camas, para personas que entran por la emergencia y necesitan una internación breve.',
       'La emergencia abre todos los días del año. Si no sos de ASSE, te hacen la primera atención y te derivan a tu prestador.',
       'Para una consulta con especialista, la pide tu médico en la historia clínica y el hospital te llama con día y hora.',
       'La consulta particular existe para cualquier persona.',
     ],
-    offers: ['Psiquiatría (piso 3, ala este)', 'Emergencia las 24 horas', 'Consulta particular'],
+    offers: ['Psiquiatría (piso 3, ala este)', 'Emergencia las 24 horas', 'Internación breve en salud mental', 'Consulta particular'],
     access: [
       'Tener más de 15 años y ser usuario de ASSE de su área.',
       'La consulta con especialista la solicita el médico tratante.',
@@ -1467,6 +1468,10 @@ export const PUBLICO: Service[] = [
     caveat: 'Hay psiquiatría en el hospital, pero su página no describe qué ofrece ni sus horarios.',
     checkedOn: '2026-12-24',
     sources: [
+      {
+        name: 'Udelar: nueva sala de internación en salud mental (mayo de 2026)',
+        url: 'https://udelar.edu.uy/noticias/nueva-sala-de-internacion-en-salud-mental-en-el-hospital-de-clinicas',
+      },
       {
         name: 'Hospital de Clínicas: cómo agendarse',
         url: 'https://www.hc.edu.uy/categoria/Como-agendarse-atenderse-44',
@@ -1598,6 +1603,7 @@ export const PUBLICO: Service[] = [
       'La ley pide que la internación se haga en un hospital general y sea lo más breve posible.',
       'La mayoría recibe adolescentes desde los 15 años, en los mismos sectores que las personas adultas, y pide que siempre haya un acompañante. En San José solo entraban los que derivaba INAU.',
       'La Institución Nacional de Derechos Humanos visitó nueve de estas salas entre 2021 y 2023. Para Fray Bentos y Rivera, la información es de ASSE.',
+      'En 2025 volvió a visitar varias: en el interior solían estar llenas y con lista de espera.',
     ],
     offers: ['Internación en salud mental'],
     access: ['Ser usuario de ASSE.', 'Ir a la emergencia del hospital: el ingreso se decide ahí.'],
@@ -1726,9 +1732,13 @@ export const PUBLICO: Service[] = [
       'Si todos los hospitales reciben menores de 18 años hoy',
     ],
     caveat:
-      'Los teléfonos son las centrales de los hospitales. El informe de la INDDHH (febrero de 2024) hizo observaciones sobre las condiciones de varias salas, por ejemplo pocas actividades y falta de sectores para adolescentes. En esas visitas, algunas salas derivaban los casos más complejos al Hospital Vilardebó, que hoy tiene un pedido de cierre.',
+      'Los teléfonos son las centrales de los hospitales. El informe de la INDDHH (febrero de 2024) hizo observaciones sobre las condiciones de varias salas, por ejemplo pocas actividades y falta de sectores para adolescentes. En esas visitas, algunas salas derivaban los casos más complejos al Hospital Vilardebó, que desde diciembre de 2026 no recibe nuevas internaciones.',
     checkedOn: '2026-12-24',
     sources: [
+      {
+        name: 'INDDHH: Informe Anual 2025, páginas 161 a 163',
+        url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/2026-04/INFORME%20ANUAL%202025_INDDHH.pdf',
+      },
       {
         name: 'INDDHH: informe 143, salas de salud mental',
         url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/143.%20Informe%20_IP_Salas%20SM_2024-02-07.pdf',

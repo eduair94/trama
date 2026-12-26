@@ -13,8 +13,8 @@ import { MINISTRY_LIST, PARLIAMENT } from './services/inpatient';
 
 export const CHECKED_ON = '2026-12-25';
 
-const map = (name: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} Montevideo`).replaceAll('%20', '+')}`;
+const map = (name: string, town = 'Montevideo') =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${town}`).replaceAll('%20', '+')}`;
 const purchase = (id: number, name: string): Source => ({ name, url: `https://www.comprasestatales.gub.uy/consultas/detalle/id/${id}` });
 const own = (says: string): Centre['listed'] => ({ says, source: MINISTRY_LIST });
 const LISTED_IN_2024 = own(
@@ -23,10 +23,10 @@ const LISTED_IN_2024 = own(
 const LISTED_FOR_ACUTE = own(
   'Figura en la tabla de «centros habilitados» que el Ministerio de Salud Pública entregó en marzo de 2024, como internación psiquiátrica. No sabemos si la habilitación sigue vigente.',
 );
-const HUMAN_RIGHTS_2025: Source = {
-  name: 'INDDHH, Informe Anual 2025, páginas 166 y 167',
+const humanRights2025 = (pages: string): Source => ({
+  name: `INDDHH, Informe Anual 2025, páginas ${pages}`,
   url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/2026-04/INFORME%20ANUAL%202025_INDDHH.pdf',
-};
+});
 const RULING_539: Source = {
   name: 'Suprema Corte de Justicia, sentencia 539 de 2024 (cuenta cómo murió la persona)',
   url: 'https://www.poderjudicial.gub.uy/sites/default/files/2025-09/sentencia539-2024.pdf',
@@ -34,12 +34,25 @@ const RULING_539: Source = {
 
 const photosOf = (source: Source, files: Record<string, string>): Photo[] =>
   Object.entries(files).map(([file, alt]) => ({ file, alt, source }));
+/** A picture of Wikimedia Commons. */
+const commons = (file: string, alt: string, page: string, by: string, year: number): Photo => ({
+  file,
+  alt,
+  source: { name: 'Wikimedia Commons', url: `https://commons.wikimedia.org/wiki/File:${page}` },
+  licence: { by, year, name: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/deed.es' },
+});
 const ofItsOwn = (provider: string, source: Source): Agreement => ({
   provider,
   says: 'Es un centro de la propia mutualista, para sus socios. No aclara si recibe a otras personas.',
   year: 2026,
   source,
 });
+
+/** It opened in April 2026: older reports do not count it. */
+const NEW_WARD: Source = {
+  name: 'Udelar, nueva sala de internación en salud mental',
+  url: 'https://udelar.edu.uy/noticias/nueva-sala-de-internacion-en-salud-mental-en-el-hospital-de-clinicas',
+};
 
 export const CENTRES: Centre[] = [
   {
@@ -224,7 +237,7 @@ export const CENTRES: Centre[] = [
         provider: 'ASSE',
         says: 'El Hospital Vilardebó contrata lugares ahí, según la Institución Nacional de Derechos Humanos.',
         year: 2025,
-        source: HUMAN_RIGHTS_2025,
+        source: humanRights2025('166 y 167'),
       },
     ],
     listed: LISTED_IN_2024,
@@ -234,7 +247,7 @@ export const CENTRES: Centre[] = [
         year: 2025,
         stage: 'proven',
         text: 'La Institución Nacional de Derechos Humanos visitó los lugares contratados para personas presas. Encontró poco personal de enfermería: dos auxiliares para 35 personas en un ala y dos para 39 en la otra, con un licenciado por ala que no está en todos los turnos. La atención médica, psicológica y social de esas personas no es de la clínica: está a cargo del Hospital Vilardebó.',
-        sources: [HUMAN_RIGHTS_2025],
+        sources: [humanRights2025('166 y 167')],
       },
       {
         year: 2018,
@@ -299,28 +312,119 @@ export const CENTRES: Centre[] = [
     answers: ['ingreso', 'visitas', 'edades', 'equipo', 'lugar', 'dia'],
     precedents: [],
   },
+  {
+    slug: 'salas-salud-mental-hospitales',
+    publicOf: 'ASSE',
+    photos: [
+      commons(
+        'maciel-frente',
+        'Entrada del Hospital Maciel sobre la calle 25 de Mayo, con su nombre grabado en la fachada celeste.',
+        'Fachada_del_Hospital_Maciel_vista_desde_Calle_25_de_Mayo_-_panoramio.jpg',
+        'Andrés Franchi Ugart…',
+        2011,
+      ),
+    ],
+    agreements: [],
+    answers: [],
+    precedents: [],
+  },
+  {
+    slug: 'hospital-de-clinicas',
+    neighbourhood: 'Parque Batlle',
+    publicOf: 'ASSE',
+    photos: [
+      ...photosOf(NEW_WARD, {
+        'clinicas-sala-estar':
+          'Sala de estar de la internación en salud mental del Hospital de Clínicas, con sillas de madera y ventanas grandes.',
+        'clinicas-sala-puerta': 'Puerta de vidrio con el cartel «Programa de Salud Mental, Salas de internación, Hospital de Clínicas».',
+      }),
+      commons(
+        'clinicas-edificio',
+        'Edificio del Hospital de Clínicas, de muchos pisos, visto entre los árboles.',
+        'Hospital_de_Cl%C3%ADnicas._Dr._Manuel_Quintela._Montevideo_-_Uruguay.JPG',
+        'Maxima Susana Gómez Lotito',
+        2013,
+      ),
+    ],
+    agreements: [],
+    answers: [],
+    precedents: [],
+  },
+  {
+    slug: 'hospital-vilardebo',
+    neighbourhood: 'Reducto',
+    publicOf: 'ASSE',
+    closed: true,
+    photos: [
+      commons(
+        'vilardebo-frente',
+        'Entrada del Hospital Vilardebó, con tres arcos, rejas altas y una escalera ancha.',
+        'Hospital_Vilardeb%C3%B3.jpg',
+        'Hoverfish',
+        2010,
+      ),
+      commons(
+        'vilardebo-patio',
+        'Patio del Hospital Vilardebó con plantas, camino de baldosas y una galería de arcos.',
+        'Hospital_Vilardeb%C3%B3_-_panoramio.jpg',
+        'Andrés Franchi Ugart…',
+        2008,
+      ),
+    ],
+    reviews: { rating: 2.9, count: 159, stars: [50, 18, 17, 8, 66], url: map('Hospital Vilardebó'), readOn: '2026-12-26' },
+    agreements: [],
+    answers: [],
+    precedents: [
+      {
+        year: 2026,
+        stage: 'open',
+        text: 'En diciembre murió una mujer internada, en un homicidio dentro del hospital. ASSE abrió una investigación interna e interviene la Fiscalía. El Ministerio de Salud Pública citó ese hecho cuando pidió el plan de cierre.',
+        sources: [
+          {
+            name: 'UyPress, 23 de diciembre de 2026',
+            url: 'https://www.uypress.net/Secciones/FFSP-advierte-que-es-imposible-cerrar-el-Vilardebo-uc158847',
+          },
+          {
+            name: 'El Observador, 18 de diciembre de 2026',
+            url: 'https://www.elobservador.com.uy/nacional/lustemberg-convoco-urgencia-al-directorio-asse-homicidio-el-vilardebo-que-advertencias-no-fueron-escuchadas-segun-el-sindicato-n6067683',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ex-colonias-etchepare-rossi',
+    publicOf: 'ASSE',
+    closed: true,
+    photos: photosOf(
+      {
+        name: 'ASSE, recorrida por las Colonias en mayo de 2015',
+        url: 'https://www.asse.com.uy/contenido/Colonias-Etchepare-y-Santin-Carlos-Rossi-con-el-70-de-sus-instalaciones-remodeladas-7813',
+      },
+      { 'ex-colonias-edificio': 'Edificio blanco de dos pisos de las ex Colonias, con jardín y árboles podados, en 2015.' },
+    ),
+    reviews: {
+      rating: 3.3,
+      count: 27,
+      stars: [11, 2, 3, 5, 6],
+      url: map('Ex Colonia Dr. Bernardo Etchepare', 'San José'),
+      readOn: '2026-12-26',
+    },
+    agreements: [],
+    answers: [],
+    precedents: [
+      {
+        year: 2025,
+        stage: 'proven',
+        text: 'La Institución Nacional de Derechos Humanos la visitó tres veces. En la mayoría de los pabellones duermen más de 20 personas por dormitorio, y en varios los baños están deteriorados y sin privacidad. También advirtió un riesgo de abusos por la falta de espacios dignos y privados. Encontró buena higiene y personal calificado, y nadie se quejó de maltrato.',
+        sources: [humanRights2025('164 y 165')],
+      },
+    ],
+  },
 ];
 
-/** Hospitals that admit people in a ward of their own, not in one of the clinics above. */
-export const OWN_WARDS: Step[] = [
-  {
-    title: 'Hospital de Clínicas',
-    detail: 'Tiene una sala de salud mental con 10 camas, para personas que entran por su emergencia y necesitan una internación breve.',
-    source: {
-      name: 'Udelar, nueva sala de internación en salud mental',
-      url: 'https://udelar.edu.uy/noticias/nueva-sala-de-internacion-en-salud-mental-en-el-hospital-de-clinicas',
-    },
-  },
-  {
-    title: 'Hospitales de ASSE',
-    detail:
-      'Varios hospitales generales de Montevideo y del interior tienen sala de salud mental. En diciembre de 2026, ASSE anunció que el Vilardebó deja de recibir ingresos.',
-    source: {
-      name: 'Debate, 21 de diciembre de 2026',
-      url: 'https://www.debate.com.uy/actualidad/asse-cerrara-los-ingresos-al-hospital-vilardebo-tras-el-homicidio-de-una-paciente-de-47-anos-20261221-0029.html',
-    },
-    more: { href: '/servicios/salas-salud-mental-hospitales', label: 'Ver las salas, una por una' },
-  },
+/** Others that say they admit people, and that have no card: too little is published about them. */
+export const OTHERS: Step[] = [
   {
     title: 'Hospital Militar',
     detail: 'Inauguró en 2021 una sala para 16 personas. Además compra lugares en Klinos y en Clínica de los Pocitos.',
@@ -333,6 +437,18 @@ export const OWN_WARDS: Step[] = [
     title: 'CAMEC, en Colonia',
     detail: 'Su centro CITEM interna a personas con cuadros agudos, según su página, que no tiene fecha.',
     source: { name: 'CAMEC, Servicios', url: 'https://camec.com.uy/servicios/' },
+  },
+  {
+    title: '+Bienestar, en el Prado',
+    detail:
+      'Centro privado que se presentó en octubre de 2026, en Av. Millán 3958. Dice que interna por salud mental. No aclara si recibe crisis, y no encontramos su habilitación publicada.',
+    source: { name: '+Bienestar, Un lugar para sanar', url: 'https://masbienestar.com.uy/noticias/un-lugar-para-sanar/' },
+  },
+  {
+    title: 'Residencias de larga estadía',
+    detail:
+      'El Ministerio entregó en marzo de 2024 una lista de todo el país, con sus direcciones. Son lugares para vivir, y algunas clínicas de arriba también figuran así. No comprobamos cuáles siguen abiertos.',
+    source: MINISTRY_LIST,
   },
 ];
 

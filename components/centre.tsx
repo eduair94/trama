@@ -104,11 +104,22 @@ export const OpenCase = ({ children }: { children?: string }) => (
 );
 
 const MOST_TAGS = 4;
-export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: boolean }) => {
-  const { service, photos, reviews, claims, neighbourhood } = centre;
-  const position = hasPoints(centre) ? centre.position : undefined;
+const Providers = ({ centre }: { centre: Centre }) => {
   const providers = providersOf(centre);
   const shown = providers.length > MOST_TAGS + 1 ? providers.slice(0, MOST_TAGS) : providers;
+  return (
+    <div>
+      <p className="mb-1.5 text-small font-bold">{providers.length ? 'Internan acá' : 'Convenios: no encontramos ninguno actual'}</p>
+      {providers.length > 0 && (
+        <Tags items={[...shown, ...(shown.length < providers.length ? [`y ${providers.length - shown.length} más`] : [])]} />
+      )}
+      {centre.claims && <Small className="mt-1.5">Dice que recibe de muchas mutualistas, sin nombrarlas.</Small>}
+    </div>
+  );
+};
+export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: boolean }) => {
+  const { service, photos, reviews, neighbourhood } = centre;
+  const position = hasPoints(centre) ? centre.position : undefined;
   return (
     <li className="entry entry-photo">
       <div className="relative overflow-hidden">
@@ -117,8 +128,10 @@ export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: 
         ) : (
           <NoPicture />
         )}
-        {position && (
-          <p className="absolute top-3 left-3 rounded-control bg-cream px-3 py-1.5 font-display font-bold text-night">Puesto {position}</p>
+        {(position || centre.closed) && (
+          <p className="absolute top-3 left-3 rounded-control bg-cream px-3 py-1.5 font-display font-bold text-night">
+            {centre.closed ? 'Ya no recibe ingresos' : `Puesto ${position}`}
+          </p>
         )}
       </div>
       <div className="stack grow p-5">
@@ -126,15 +139,10 @@ export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: 
           {service.name}
         </TitleLink>
         <Small muted>{[neighbourhood, whereOf(service)].filter(Boolean).join(', ')}</Small>
-        {isOpen(centre) && <OpenCase>: sin puesto</OpenCase>}
-        {reviews ? <Rating reviews={reviews} /> : <Small muted>No encontramos opiniones en Google</Small>}
-        <div>
-          <p className="mb-1.5 text-small font-bold">{providers.length ? 'Internan acá' : 'Convenios: no encontramos ninguno actual'}</p>
-          {providers.length > 0 && (
-            <Tags items={[...shown, ...(shown.length < providers.length ? [`y ${providers.length - shown.length} más`] : [])]} />
-          )}
-          {claims && <Small className="mt-1.5">Dice que recibe de muchas mutualistas, sin nombrarlas.</Small>}
-        </div>
+        {isOpen(centre) && <OpenCase>{centre.publicOf ? undefined : ': sin puesto'}</OpenCase>}
+        {reviews && <Rating reviews={reviews} />}
+        {!reviews && !centre.publicOf && <Small muted>No encontramos opiniones en Google</Small>}
+        {centre.publicOf ? <Small>{service.summary}</Small> : <Providers centre={centre} />}
       </div>
       {hasPoints(centre) && (
         <div className="px-5 pb-5">
@@ -152,13 +160,47 @@ export const CentreCards = ({ centres, first }: { centres: (Shown | Listed)[]; f
   </ul>
 );
 
+/** Who took or published each picture. The free licences ask for the name, the licence and to say that it was cut. */
+export const Credits = ({ photos }: { photos: Photo[] }) => {
+  const sources = photos
+    .filter(({ licence }) => !licence)
+    .map(({ source }) => source)
+    .filter((source, index, all) => all.findIndex(({ url }) => url === source.url) === index);
+  const free = photos.flatMap(({ file, source, licence }) => (licence ? [{ file, source, ...licence }] : []));
+  return (
+    <>
+      {sources.length > 0 && (
+        <Small muted>
+          Fotos que publica la institución:{' '}
+          {sources.map((source, index) => (
+            <span key={source.url}>
+              {index > 0 && '; '}
+              <Outside href={source.url}>{source.name}</Outside>
+            </span>
+          ))}
+          .
+        </Small>
+      )}
+      {free.length > 0 && (
+        <Small muted>
+          Fotos con licencia libre, recortadas:{' '}
+          {free.map(({ file, source, by, year, name, url }, index) => (
+            <span key={file}>
+              {index > 0 && '; '}
+              <Outside href={source.url}>{source.name}</Outside>, de {by}, {year}, <Outside href={url}>{name}</Outside>
+            </span>
+          ))}
+          .
+        </Small>
+      )}
+    </>
+  );
+};
+
 /** Its pictures at the top of its page: one large and the others under it. */
 export const Gallery = ({ photos }: { photos: Photo[] }) => {
   const [main, ...others] = photos;
   if (!main) return null;
-  const sources = photos
-    .map(({ source }) => source)
-    .filter((source, index, all) => all.findIndex(({ url }) => url === source.url) === index);
   return (
     <figure className="mb-9">
       <Picture photo={main} first sizes="(width >= 75rem) 740px, (width >= 54rem) 58vw, 92vw" className="rounded-card" />
@@ -170,16 +212,7 @@ export const Gallery = ({ photos }: { photos: Photo[] }) => {
         </div>
       )}
       <figcaption className="mt-2">
-        <Small muted>
-          Fotos que publica la institución:{' '}
-          {sources.map((source, index) => (
-            <span key={source.url}>
-              {index > 0 && '; '}
-              <Outside href={source.url}>{source.name}</Outside>
-            </span>
-          ))}
-          .
-        </Small>
+        <Credits photos={photos} />
       </figcaption>
     </figure>
   );
