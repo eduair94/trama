@@ -17,8 +17,10 @@ export async function POST(request: Request) {
   const about = field(form, 'sobre', 300);
   const body = field(form, 'mensaje', 4000);
   const replyTo = field(form, 'correo', 254);
-  const back = (state: string) =>
-    answerForm(request, `/contacto?estado=${state}${about ? `&sobre=${encodeURIComponent(about)}` : ''}`, state === 'enviado');
+  const back = (state: string) => {
+    const again = new URLSearchParams({ estado: state, ...(about && { sobre: about }), ...(kind === 'revision' && { tipo: kind }) });
+    return answerForm(request, `/contacto?${again}`, state === 'enviado');
+  };
   if (field(form, 'sitio', 100)) return back('enviado');
   if (body.length < 10) return back('mensaje');
   if (replyTo && !isEmail(replyTo)) return back('correo');

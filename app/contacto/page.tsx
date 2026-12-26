@@ -15,10 +15,12 @@ const ERRORS: Record<string, string> = {
 
 const KINDS = {
   error: 'Avisar un error o pedir una corrección',
-  revision: 'Revisar una página, como profesional de la salud',
   novedad: 'Mandar una novedad, un llamado o un curso',
   otro: 'Otra cosa',
 };
+
+/** Only for who comes from the page that asks for it. */
+const REVIEW = { revision: 'Contar qué encontré al revisar una página, como profesional de la salud' };
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const estado = one((await searchParams).estado);
@@ -29,7 +31,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
   const search = await searchParams;
   const estado = one(search.estado);
   const sobre = one(search.sobre);
-  const tipo = one(search.tipo);
+  const reviews = one(search.tipo) === 'revision';
   const error = textFor(ERRORS, estado);
   const about = sobre.startsWith('/') ? sobre.slice(0, 300) : '';
   return (
@@ -59,7 +61,12 @@ export default async function Contact({ searchParams }: { searchParams: Search }
           {estado === 'enviado' && <Notice>Recibimos tu mensaje. Gracias.</Notice>}
           {error && <Notice tone="alert">No se envió: {error}</Notice>}
           <PostForm action="/api/contacto" className="space-y-5">
-            <Radios legend="¿Qué querés hacer?" name="tipo" options={KINDS} checked={Object.hasOwn(KINDS, tipo) ? tipo : 'error'} />
+            <Radios
+              legend="¿Qué querés hacer?"
+              name="tipo"
+              options={reviews ? { ...REVIEW, ...KINDS } : KINDS}
+              checked={reviews ? 'revision' : 'error'}
+            />
             <Field label="Página" hint="Si es sobre una página del sitio, su dirección. Podés dejarlo vacío.">
               {(ids) => <input {...ids} name="sobre" defaultValue={about} maxLength={300} className={input} />}
             </Field>
