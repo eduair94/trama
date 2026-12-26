@@ -1,5 +1,6 @@
 import { bodyOf } from '@/lib/api';
 import { Conversation, reply, saysDanger } from '@/lib/assistant';
+import { MAX_PICTURE, MAX_PICTURES } from '@/lib/attached';
 import type { Event } from '@/lib/conversation';
 import { takeAnswer } from '@/lib/models';
 import { isOwnForm, tooMany } from '@/lib/requests';
@@ -7,18 +8,19 @@ import { ToolError } from '@/lib/tools';
 
 const refuse = (status: number, text: string) => Response.json({ type: 'failed', text } satisfies Event, { status });
 
+const MOST = 100_000 + MAX_PICTURES * MAX_PICTURE;
 /** One question to the assistant. The answer comes in lines of JSON, one for each thing that happens (`Event`). */
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return refuse(403, 'Sólo se puede preguntar desde el sitio.');
   let body: unknown;
   try {
-    body = await bodyOf(request, 100_000);
+    body = await bodyOf(request, MOST);
   } catch (error) {
     if (error instanceof ToolError) return refuse(400, 'No se entendió la pregunta.');
     throw error;
   }
   const { data } = Conversation.safeParse(body);
-  if (!data) return refuse(400, 'La pregunta está vacía o es demasiado larga.');
+  if (!data) return refuse(400, 'La pregunta está vacía, o es demasiado larga o pesada.');
 
   const danger = data.danger || saysDanger(data.said);
   // The phones cost nothing and nobody is refused them. The limit of a day, so that no one takes the answers Trama pays for everybody.
@@ -34,7 +36,7 @@ export async function POST(request: Request) {
       const tell = (event: Event) => {
         if (!gone.signal.aborted) controller.enqueue(lines.encode(`${JSON.stringify(event)}\n`));
       };
-      await reply(data.said, tell, gone.signal, danger, data.engine);
+      await reply(data.said, tell, gone.signal, { wasInDanger: danger, engine: data.engine, pictures: data.pictures });
       if (!gone.signal.aborted) controller.close();
     },
     cancel: () => gone.abort(),

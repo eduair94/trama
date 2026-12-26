@@ -130,6 +130,10 @@ the right; an answer is plain text with who speaks over it and, under it, the pa
 (`Button quiet`) to copy it or ask again. Each new question goes to the top of the window with room below for its answer. The
 footer waits under the first screen and leaves while they talk.
 
+A picture is added with its button, pasted or dropped, and waits over the words with a cross to take it off; the note under the
+box then asks to cover the names. In the conversation it is over the question, with a line that opens what was read in it: the
+answer comes from that, so the reader can see where it went wrong.
+
 While it works it says what it is doing, step by step, beside the only thing that moves. The button that asks is the one that
 stops. On a phone, Enter makes a new line and sending puts the keyboard away.
 

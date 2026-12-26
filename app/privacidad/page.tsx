@@ -118,8 +118,14 @@ export default async function Privacy() {
         ]}
       />
       <p>
+        Si adjuntás una imagen, tu navegador la achica y le saca los datos que agrega la cámara, como el lugar. Va a quien elegiste para
+        contestar, que primero escribe lo que lee en ella: con Puter, directo desde tu navegador; con una clave o con la IA de Trama, pasa
+        por nuestro servidor, que no la guarda. En la conversación quedan una copia chica y lo que se leyó. Le pedimos que no copie nombres
+        ni cédulas, pero los ve: tapalos antes de sacar la foto.
+      </p>
+      <p>
         Antes de mandar una pregunta, un programa nuestro mira si suena a que alguien corre peligro. Si es así, no se la mandamos a nadie:
-        aparecen los teléfonos de ayuda. A veces lo nota recién el modelo, cuando ya la recibió.
+        aparecen los teléfonos de ayuda. A veces, y siempre que se trate de una imagen, lo nota recién el modelo, cuando ya la recibió.
       </p>
       <h2>Si te suscribís</h2>
       <p>

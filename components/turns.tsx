@@ -7,15 +7,35 @@ import { Answer } from './answer';
 import { Copy } from './copy';
 import { cx } from './cx';
 import { Icon, Mark, Tick } from './symbols';
-import { Button, Inside } from './ui';
+import { Button, Details, Inside } from './ui';
 
-/** What the reader wrote: to the right, on a tint. */
-export const Asked = ({ text }: { text: string }) => (
-  <div className="flex justify-end pl-10">
+/** What the reader wrote: to the right, on a tint, under the pictures that came with it. */
+export const Asked = ({ turn: { text, pictures, seen } }: { turn: Turn }) => (
+  <div className="flex flex-col items-end gap-2 pl-10">
+    {pictures && (
+      <ul className="flex flex-wrap justify-end gap-2">
+        {pictures.map((picture, index) => (
+          <li key={index}>
+            <img
+              src={picture}
+              alt={`Imagen adjunta ${index + 1}`}
+              className={cx('rounded-card border border-hair', pictures.length > 1 ? 'size-24 object-cover' : 'max-h-48 max-w-full')}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
     <p className="rounded-br-sm rounded-card bg-tint px-4 py-2.5 wrap-anywhere whitespace-pre-wrap">
       <span className="sr-only">Tu pregunta: </span>
       {text}
     </p>
+    {seen && (
+      <div className="w-full">
+        <Details summary="Qué se leyó en la imagen">
+          <p className="text-small wrap-anywhere whitespace-pre-wrap">{seen}</p>
+        </Details>
+      </div>
+    )}
   </div>
 );
 

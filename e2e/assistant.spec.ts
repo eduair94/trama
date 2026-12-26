@@ -168,10 +168,10 @@ const withPuter = (page: Page) =>
           signOut: () => (inside = false),
         },
         ai: {
-          chat: async (_: object[], { tools }: { tools?: object[] }) => ({
+          chat: async (asked: object[], { tools }: { tools?: object[] }) => ({
             message: tools
               ? { tool_calls: [{ id: 'c1', type: 'function', function: { name: 'responder', arguments: JSON.stringify(answer) } }] }
-              : { content: 'NO' },
+              : { content: JSON.stringify(asked).includes('data:image') ? 'PELIGRO: NO\nTRATA DE: BPS\nUna carta.' : 'NO' },
           }),
         },
       },
@@ -286,6 +286,110 @@ test('choosing takes a while: what was asked meanwhile stays, and Puter is left 
   await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter((place) => place.startsWith('puter.')))).toEqual([]);
 });
 
+/** A picture as a phone would give it: a sheet with something on it, each one its own. */
+const letter = async (page: Page, at: number) =>
+  Buffer.from(
+    await page.evaluate((left) => {
+      const canvas = Object.assign(document.createElement('canvas'), { width: 2400, height: 1200 });
+      const pen = canvas.getContext('2d')!;
+      pen.fillStyle = '#eee';
+      pen.fillRect(0, 0, 2400, 1200);
+      pen.fillStyle = '#222';
+      pen.fillRect(200 + left * 500, 200, 300, 300);
+      return canvas.toDataURL('image/png').split(',')[1]!;
+    }, at),
+    'base64',
+  );
+const attach = async (page: Page, count = 1) => {
+  const letters = await Promise.all(Array.from({ length: count }, (_, at) => letter(page, at)));
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), button(page, 'Agregar una imagen').click()]);
+  await chooser.setFiles(letters.map((buffer, at) => ({ name: `carta-${at}.png`, mimeType: 'image/png', buffer })));
+};
+
+test('a picture goes with the question, smaller, and what was read in it can be checked', async ({ page }) => {
+  await visit(page, '/asistente');
+  await attach(page);
+  await expect(page.getByRole('img', { name: 'Imagen 1' })).toBeVisible();
+  await expect(page.getByText('Tapá los nombres, cédulas y teléfonos que se vean.')).toBeVisible();
+  const [sent] = await Promise.all([
+    page.waitForRequest((request) => request.url().endsWith('/api/asistente') && request.method() === 'POST'),
+    // Without a word: the question is what it is.
+    button(page, 'Preguntar').click(),
+  ]);
+  const { pictures, said } = sent.postDataJSON() as { pictures: string[]; said: { text: string }[] };
+  expect(said[0]!.text).toBe('¿Qué es esto y qué puedo hacer?');
+  expect(pictures).toHaveLength(1);
+  expect(pictures[0]).toMatch(/^data:image\/jpeg/);
+  const width = await page.evaluate(async (address) => {
+    const image = Object.assign(new Image(), { src: address });
+    await image.decode();
+    return image.width;
+  }, pictures[0]!);
+  expect(width).toBe(1600);
+  await expect(talk(page)).toContainText('Respuesta 1');
+  await expect(page.getByRole('img', { name: 'Imagen adjunta 1' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Imagen 1', exact: true })).toHaveCount(0);
+  await talk(page).getByText('Qué se leyó en la imagen').click();
+  await expect(talk(page)).toContainText('Carta del BPS sobre la pensión por invalidez.');
+  await expect(talk(page)).not.toContainText('PELIGRO');
+  // The next question goes with what was read, and not with the picture again.
+  const [next] = await Promise.all([
+    page.waitForRequest((request) => request.url().endsWith('/api/asistente')),
+    ask(page, '¿Y qué papeles piden?'),
+  ]);
+  const after = next.postDataJSON() as { pictures: string[]; said: { seen?: string }[] };
+  expect(after.pictures).toEqual([]);
+  expect(after.said[0]!.seen).toContain('Carta del BPS');
+  await page.reload();
+  await expect(page.getByRole('img', { name: 'Imagen adjunta 1' })).toBeVisible();
+});
+
+test('with Puter the picture does not go through our server', async ({ page }) => {
+  await withPuter(page);
+  await visit(page, '/asistente');
+  await engine(page).click();
+  await inSheet(page, 'Seguir con Puter, sin clave').click();
+  await expect(engine(page)).toHaveAccessibleName('Te contesta Puter');
+  const sent: string[] = [];
+  page.on('request', (request) => void sent.push(request.postData() ?? ''));
+  await attach(page);
+  await ask(page, '¿Qué dice?');
+  await expect(talk(page)).toContainText('Respuesta de Puter');
+  expect(sent.join()).toContain('foto:0');
+  expect(sent.join()).not.toContain('data:image');
+});
+
+test('pictures are taken off, are not too many, and what is not one is refused', async ({ page }) => {
+  await visit(page, '/asistente');
+  await attach(page, 4);
+  const added = page.getByRole('list', { name: 'Imágenes de la pregunta' }).getByRole('listitem');
+  await expect(added).toHaveCount(3);
+  await expect(page.locator('main [role=alert]')).toHaveText('Van hasta 3 imágenes por pregunta.');
+  await button(page, 'Quitar la imagen 1').click();
+  await expect(added).toHaveCount(2);
+  await expect(box(page)).toBeFocused();
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), button(page, 'Agregar una imagen').click()]);
+  await chooser.setFiles({ name: 'rota.png', mimeType: 'image/png', buffer: Buffer.from('no es una imagen') });
+  await expect(page.locator('main [role=alert]')).toContainText('No se pudo abrir esa imagen');
+  await expect(added).toHaveCount(2);
+});
+
+test('a question sent while its picture opens goes with it', async ({ page }) => {
+  await visit(page, '/asistente');
+  await page.evaluate(() => {
+    const open = window.createImageBitmap.bind(window) as (image: ImageBitmapSource) => Promise<ImageBitmap>;
+    window.createImageBitmap = (async (image: ImageBitmapSource) => {
+      await new Promise((done) => setTimeout(done, 1_500));
+      return open(image);
+    }) as typeof createImageBitmap;
+  });
+  await attach(page);
+  await expect(page.getByText('Abriendo la imagen…')).toBeVisible();
+  await ask(page, '¿Qué dice?');
+  await expect(talk(page)).toContainText('Respuesta 1');
+  await expect(page.getByRole('img', { name: 'Imagen adjunta 1' })).toBeVisible();
+});
+
 test('a conversation can be taken away as a file', async ({ page }) => {
   await visit(page, '/asistente');
   await ask(page, QUESTION);
@@ -335,6 +439,12 @@ for (const [name, size, scheme] of [
       await page.evaluate(() => (document.documentElement.style.fontSize = ''));
     };
     await look('charla');
+    await attach(page, 3);
+    await expect(page.getByRole('img', { name: 'Imagen 3' })).toBeVisible();
+    await look('adjuntas');
+    await ask(page, '¿Qué dicen?');
+    await expect(talk(page)).toContainText('Respuesta 2');
+    await look('con-imagenes');
     await engine(page).click();
     await page.getByText('Usar tu propia clave').click();
     await look('motor');
