@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { Follow } from '@/components/account';
 import { ListLinks } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
@@ -47,7 +47,8 @@ export default async function News({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(search);
   const page = pageOf(search.pagina);
   const { stories, total, pages } = findStories({ topics: listOf(filters.tema), words: filters.q, page });
-  if (page > pages) notFound();
+  // Not `notFound()`: from here it sends an empty document, blank without JavaScript.
+  if (page > pages) redirect(addressOf(filters, pages));
   const topic = lone(filters.tema);
   return (
     <>

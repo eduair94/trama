@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { ArticleList } from '@/components/articles/list';
 import { HelpBox } from '@/components/blocks';
 import { MoreHelp, NotDiagnosis } from '@/components/concern';
@@ -28,6 +29,7 @@ export default async function Articles({ searchParams }: { searchParams: Search 
   const category = categoryFrom(one(sobre));
   const page = pageOf(pagina);
   const { articles, pages } = findArticles({ category, page });
+  if (page > pages) redirect(addressOf(category, pages));
   const counts = countByCategory();
   return (
     <>

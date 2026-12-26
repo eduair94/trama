@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { Report } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { Filters } from '@/components/filters';
@@ -48,7 +48,8 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
   const filters = filtersFrom(search);
   const page = pageOf(search.pagina);
   const { stories, total, pages } = findStories({ treatment: wantedOf(filters), page });
-  if (page > pages) notFound();
+  // Not `notFound()`: from here it sends an empty document, blank without JavaScript.
+  if (page > pages) redirect(addressOf(filters, pages));
   const readAt = get<{ ok_at: string | null }>("SELECT ok_at FROM sources WHERE id = 'msp-normativa'")?.ok_at;
   return (
     <>

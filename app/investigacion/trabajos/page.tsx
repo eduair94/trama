@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { Filters } from '@/components/filters';
 import { CatalogBox, WorkList } from '@/components/research';
 import { Columns, Heading, Pager, Small } from '@/components/ui';
@@ -40,7 +40,8 @@ export default async function Works({ searchParams }: { searchParams: Search }) 
   const works = findWorks(filters);
   const page = pageOf(search.pagina);
   const pages = Math.max(1, Math.ceil(works.length / SIZE));
-  if (page > pages) notFound();
+  // Not `notFound()`: from here it sends an empty document, blank without JavaScript.
+  if (page > pages) redirect(worksAddress(filters, pages));
   return (
     <>
       <Heading

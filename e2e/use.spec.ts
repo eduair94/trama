@@ -159,6 +159,24 @@ test('a wrong address leads to the help line without JavaScript', async ({ brows
   await page.close();
 });
 
+test('a page past the end of a list shows its last page without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, extraHTTPHeaders: { 'x-forwarded-proto': 'https' } });
+  for (const [asked, shown] of [
+    ['/noticias?tema=normas&pagina=400', /^\/noticias\?tema=normas(&pagina=\d+)?$/],
+    ['/tratamientos?pagina=400', /^\/tratamientos(\?pagina=\d+)?$/],
+    ['/investigacion/trabajos?tema=suicidio&pagina=400', /^\/investigacion\/trabajos\?tema=suicidio&pagina=\d+$/],
+    ['/temas?pagina=400', /^\/temas(\?pagina=\d+)?$/],
+  ] as const) {
+    const response = (await page.goto(asked))!;
+    const { pathname, search } = new URL(page.url());
+    expect.soft(response.status(), asked).toBe(200);
+    expect.soft(pathname + search, asked).toMatch(shown);
+    expect.soft(search, asked).not.toContain('pagina=400');
+    await expect.soft(page.getByRole('heading', { level: 1 }), asked).toBeVisible();
+  }
+  await page.close();
+});
+
 test('nobody can ask for the page of a wrong address in place of another', async ({ request }) => {
   const headers = { 'x-trama-missing': '1' };
   for (const path of ['/ayuda', '/icon.svg', '/robots.txt', '/feed.xml', '/api/health'])
@@ -233,8 +251,18 @@ test('a burst of share images does not delay the help page', async ({ request })
 });
 
 test('a page of a list that does not exist is not one more empty page', async ({ request }) => {
-  for (const path of ['/noticias?pagina=400', '/noticias?tema=normas&pagina=300', '/tratamientos?pagina=77'])
-    expect((await request.get(path)).status(), path).toBe(404);
+  for (const [path, last] of [
+    ['/noticias?pagina=400', /^\/noticias(\?pagina=\d+)?$/],
+    ['/noticias?tema=normas&pagina=300', /^\/noticias\?tema=normas(&pagina=\d+)?$/],
+    ['/tratamientos?pagina=77', /^\/tratamientos(\?pagina=\d+)?$/],
+  ] as const) {
+    const answer = await request.get(path, { maxRedirects: 0 });
+    expect(answer.status(), path).toBe(307);
+    const { location } = answer.headers();
+    expect(location, path).toMatch(last);
+    // It is there: one step, never from one page to the next.
+    expect((await request.get(location!, { maxRedirects: 0 })).status(), location).toBe(200);
+  }
   expect(await (await request.get('/tratamientos?tipo=autorizacion')).text()).toContain('content="noindex');
 });
 
