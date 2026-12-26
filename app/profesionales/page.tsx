@@ -16,6 +16,7 @@ const DOORS = [
   ['/profesionales/salud-mental', 'La salud mental de quienes trabajan en salud', 'Cómo está, según los estudios.'],
   ['/investigacion/que-falta', 'Qué falta investigar', 'Preguntas abiertas, qué estudio las respondería y quién tiene los datos.'],
   ['/apps', 'Apps', 'Para proponer a pacientes, con sus estudios.'],
+  ['/profesionales/revisar', 'Ayudanos a revisar', 'Leé una página y decinos qué está mal o puede hacer daño.'],
   ['/recursos', 'Webs y recursos', 'Páginas oficiales, observatorios, estudios y redes.'],
 ] as const;
 

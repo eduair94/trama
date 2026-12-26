@@ -240,6 +240,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'libro',
   },
+  '/profesionales/revisar': {
+    title: 'Revisar una página de Trama',
+    description:
+      'Buscamos profesionales de la salud que lean una página sobre salud mental y nos digan qué está mal o puede hacer daño. Es voluntario.',
+    headline: 'Si trabajás en salud, ayudanos a revisar una página',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/profesionales/salud-mental': {
     title: 'Burnout y salud mental del personal de salud en Uruguay',
     description:

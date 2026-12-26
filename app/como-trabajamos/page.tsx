@@ -26,7 +26,8 @@ export default function Method() {
       <h2>Todavía no hay revisión profesional</h2>
       <p>
         Ningún profesional de la salud revisa las notas antes de que salgan. Cada nota lo dice al final. Cuando una persona con formación la
-        revise, la nota va a mostrar la fecha de esa revisión.
+        revise, la nota va a mostrar la fecha de esa revisión. Si trabajás en salud,{' '}
+        <Inside href="/profesionales/revisar">ayudanos a revisar una página</Inside>.
       </p>
       <h2>Qué hace la inteligencia artificial</h2>
       <ol>

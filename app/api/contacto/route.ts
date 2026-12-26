@@ -5,7 +5,7 @@ import { mailReady } from '@/lib/settings';
 import { isEmail } from '@/lib/subscribers';
 import { sendMail } from '@/pipeline/mail';
 
-const KINDS = ['error', 'novedad', 'otro'];
+const KINDS = ['error', 'revision', 'novedad', 'otro'];
 
 /** Mails a day that say a message arrived: the newsletter shares the same quota. */
 const NOTICES_PER_DAY = 5;
