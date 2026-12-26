@@ -2,7 +2,7 @@ import { Emergency, HelpBox, Report, StepList } from '@/components/blocks';
 import { CentreCards } from '@/components/centre';
 import { Filters as Narrow } from '@/components/filters';
 import { Table } from '@/components/table';
-import { Body, Box, Bullets, Columns, Day, Details, Heading, Inside, Outside, Section, Small } from '@/components/ui';
+import { Body, Box, Bullets, Columns, Day, Details, Heading, Inside, Outside, Row, Section, Small } from '@/components/ui';
 import { ADMISSION, ASK, CHECKED_ON, OWN_WARDS } from '@/content/inpatient';
 import { choicesOf, namesOf } from '@/lib/filters';
 import {
@@ -34,6 +34,7 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
   const agreements = LISTED.flatMap((centre) => centre.agreements.map((agreement) => ({ ...agreement, centre }))).sort(
     (a, b) => a.provider.localeCompare(b.provider, 'es') || b.year - a.year,
   );
+  const providers = [...new Set(agreements.map(({ provider }) => provider))];
   return (
     <>
       <Heading title="Clínicas de internación psiquiátrica en Uruguay" symbol="casa">
@@ -136,28 +137,27 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
             No hay una lista oficial al día. Esto es lo que dicen documentos y páginas, con su año. Un convenio puede haber cambiado: la
             última palabra la tiene tu prestador.
           </p>
-          <Table
-            caption="Prestadores y centros con un convenio documentado"
-            columns={[
-              { label: 'Prestador', text: true },
-              { label: 'Centro', text: true },
-              { label: 'Qué se publicó', text: true },
-              { label: 'Año' },
-            ]}
-            rows={agreements.map(({ provider, centre, says, year, source }) => [
-              { value: `${provider}, ${centre.service.name}`, show: provider },
-              { value: centre.service.name, show: <Inside href={`/servicios/${centre.slug}`}>{centre.service.name}</Inside> },
-              {
-                value: says,
-                show: (
-                  <>
-                    {says} <Outside href={source.url}>{source.name}</Outside>
-                  </>
-                ),
-              },
-              year,
-            ])}
-          />
+          <ul>
+            {providers.map((provider) => (
+              <Row key={provider}>
+                <h3 className="text-h3">{provider}</h3>
+                <ul className="space-y-3">
+                  {agreements
+                    .filter((agreement) => agreement.provider === provider)
+                    .map(({ centre, says, year, source }) => (
+                      <li key={source.url} className="max-w-text">
+                        <p>
+                          <Inside href={`/servicios/${centre.slug}`}>{centre.service.name}</Inside>, {year}
+                        </p>
+                        <Small>
+                          {says} <Outside href={source.url}>{source.name}</Outside>
+                        </Small>
+                      </li>
+                    ))}
+                </ul>
+              </Row>
+            ))}
+          </ul>
           <p className="max-w-text">
             De las demás mutualistas y seguros no encontramos ningún documento que diga a dónde internan. Preguntalo en la oficina de
             atención al usuario de la tuya.
@@ -175,6 +175,8 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
             </Inside>
           </p>
         </Section>
+      </Columns>
+      <Body>
         <Section id="puntaje" title="Cómo se calcula el puntaje">
           <p className="max-w-text">
             Son cuatro partes que suman 100. Un puntaje bajo puede querer decir que el centro publica poco, no que atienda mal.
@@ -231,7 +233,7 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
             />
           </Details>
         </Section>
-      </Columns>
+      </Body>
     </>
   );
 }

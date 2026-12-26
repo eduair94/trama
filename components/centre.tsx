@@ -163,9 +163,9 @@ export const Gallery = ({ photos }: { photos: Photo[] }) => {
     <figure className="mb-9">
       <Picture photo={main} first sizes="(width >= 75rem) 740px, (width >= 54rem) 58vw, 92vw" className="rounded-card" />
       {others.length > 0 && (
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid grid-cols-3 gap-3">
           {others.map((photo) => (
-            <Picture key={photo.file} photo={photo} sizes="(width >= 75rem) 365px, 46vw" className="rounded-card" />
+            <Picture key={photo.file} photo={photo} sizes="(width >= 75rem) 240px, 30vw" className="rounded-card" />
           ))}
         </div>
       )}

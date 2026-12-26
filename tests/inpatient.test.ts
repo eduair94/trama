@@ -163,6 +163,8 @@ describe('filters', () => {
     for (const { service } of found) expect(service.people).toContain('adultos');
     expect(unsure.length).toBeGreaterThan(0);
     for (const { service } of unsure) expect(isSilent(service)).toBe(true);
+    // It names older people and does not say who else: read from its `unknowns`.
+    expect(unsure.map(({ slug }) => slug)).toContain('sanatorio-parque');
     expect(findCentres({ para: 'mayores' }).found.map(({ slug }) => slug)).toEqual(
       expect.arrayContaining(['sanatorio-parque', 'sanatorio-villa-carmen', 'centro-klinos']),
     );

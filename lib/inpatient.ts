@@ -48,7 +48,9 @@ export interface Precedent {
 }
 
 /**
- * What its own page answers before somebody has to call. The same measure for all: `edades` is there when it names at
+ * What its own page answers before somebody has to call. The same measure for all, and
+ * only what it says of the psychiatric admission: `ingreso` is there when it tells which papers or steps it takes,
+ * `visitas` when it tells who can visit or when, `edades` is there when it names at
  * least one age it takes, `equipo` when it says who leads or which professions work there, `dia` when it names an
  * activity or a group, `lugar` when the pictures are of the place itself.
  */
@@ -175,16 +177,16 @@ export const filtersFrom = ({ convenio, para, donde }: Record<string, string | s
   given({ convenio: chosenFrom(convenio, PROVIDERS), para: chosenFrom(para, personKeys), donde: chosenFrom(donde, PLACES) });
 export const addressOf = (filters: Filters) => withFilters('/internacion', filters);
 
-/**
- * `unsure`: nothing says which ages it takes. `mayTake`: it does not name the provider somebody chose, but says that it
- * works with many. Hiding either would read as "not for you".
- */
 /** An adult of any age is an adult: whoever looks for an older person sees those that take adults too. */
 const fitsAge = (para: Filters['para'], { people }: Service) =>
   fits(para, people) || (listOf(para).includes('mayores') && people.includes('adultos'));
 /** It names no age, or not all of them (`unknowns` of its service). */
 export const isSilent = ({ people, unknowns }: Service) =>
   people.every((person) => person === 'familias') || unknowns.some((line) => /edades recibe/.test(line));
+/**
+ * `unsure`: nothing says which ages it takes. `mayTake`: it does not name the provider somebody chose, but says that it
+ * works with many. Hiding either would read as "not for you".
+ */
 export function findCentres({ convenio, para, donde }: Filters, from = LISTED) {
   const near = from.filter((centre) => fits(donde, departmentsOf(centre.service)));
   const rest = near.filter((centre) => fits(convenio, providersOf(centre)));

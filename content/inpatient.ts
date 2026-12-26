@@ -88,7 +88,7 @@ export const CENTRES: Centre[] = [
     claims: {
       says: 'Dice que trabaja «con todas las instituciones mutuales, así como con pacientes particulares». No publica la lista.',
       year: 2026,
-      source: { name: 'Centro Klinos, inicio', url: 'https://centroklinos.com.uy/' },
+      source: { name: 'Centro Klinos, Instalaciones', url: 'https://centroklinos.com.uy/instalaciones/' },
     },
     listed: LISTED_IN_2024,
     answers: ['edades', 'equipo', 'lugar', 'dia'],
@@ -210,7 +210,8 @@ export const CENTRES: Centre[] = [
       }),
     ],
     listed: LISTED_FOR_ACUTE,
-    answers: ['equipo', 'dia'],
+    // Its page only describes the sector of addictions, not the psychiatric admission.
+    answers: [],
     precedents: [],
   },
   {
