@@ -2,37 +2,49 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
+  chatsInTab,
   chatsOnDevice,
+  dropFromDevice,
   forgetDevice,
   joined,
   keepChats,
   keepOpen,
-  keepWaiting,
   openedChat,
   readChats,
   withTurns,
   type Chat,
   type Turn,
 } from '@/lib/chats';
-import { isTrouble, remote, type Trouble } from '@/lib/remote-chats';
+import { isTrouble, remoteOf, type Trouble } from '@/lib/remote-chats';
 
-/** What the reader wants in their account: `on`, `off`, or `ask` until they say. Nothing when they are not in one. */
+/** What the reader wants in their account: `on`, `off`, or `ask` until they say. */
 export type Home = 'ask' | 'on' | 'off';
+export interface Owner {
+  id: number;
+  home: Home;
+}
 /** `twice`: it went on in two devices at once, and both stay. */
 export type News = Exclude<Trouble, 'wrong'> | 'twice';
 
+const byTime = (chats: Chat[]) => chats.toSorted((a, b) => b.at - a.at);
+const toSave = (chat: Chat): Chat => ({ ...chat, away: undefined, unsaved: true });
+
 /**
  * The conversations of the reader: in this browser, or in their account when they said so. There, each thing waits for the
- * one before, the page never waits for any, and what could not be saved stays in the tab until it is.
+ * one before, the page never waits for any, and what could not be saved stays in the tab until it is. `tests/use-chats.test.ts`
+ * tries what two devices, a lost answer or somebody else in the same browser do to them.
  */
-export function useChats(account?: Home) {
+export function useChats(owner?: Owner) {
   const [state, setState] = useState<{ chats: Chat[]; kept: boolean; shown?: string; home?: Home }>({
     chats: [],
     kept: false,
-    home: account,
+    home: owner?.home,
   });
   /** The same as in the state, for what goes on while something else does. */
   const now = useRef(state);
+  /** Also after they went out: what they say on this page is theirs, and waits for them. */
+  const who = owner?.id;
+  const remote = remoteOf(who ?? 0);
   /** What can still be brought back. */
   const [deleted, showDeleted] = useState<Chat[]>();
   const gone = useRef<Chat[]>(undefined);
@@ -40,19 +52,29 @@ export function useChats(account?: Home) {
   const [news, setNews] = useState<News>();
   /** Whether the account already said which ones there are. */
   const [listed, setListed] = useState(false);
-  /** Those that somebody kept on this device before, and are not in the account. */
+  /** Those that somebody kept on this device before. */
   const [onDevice, setOnDevice] = useState<Chat[]>([]);
+  /** Of those, the ones on their way to the account, by the `id` they have there. They leave the device when they arrive. */
+  const moving = useRef(new Map<string, Chat>());
   /** The one whose answer is on its way: it is saved with it. */
   const answering = useRef<string>(undefined);
   /** On their way out: a list asked for before does not bring them back. */
   const leaving = useRef(new Set<string>());
   /** The account did not take them as they are: they wait until something is added. */
   const stuck = useRef(new Set<string>());
+  /** New names that the account does not have yet. */
+  const names = useRef(new Map<string, string>());
 
   const change = (next: Partial<typeof state>) => {
     now.current = { ...now.current, ...next };
-    if (now.current.home === 'on') keepWaiting(now.current.chats.filter(({ unsaved }) => unsaved));
-    else keepChats(now.current.chats, now.current.kept);
+    const { chats, kept, home } = now.current;
+    if (home === 'on')
+      keepChats(
+        chats.filter(({ unsaved }) => unsaved),
+        false,
+        who,
+      );
+    else keepChats(chats, kept, who);
     setState(now.current);
   };
   const setShown = (shown?: string) => {
@@ -63,14 +85,20 @@ export function useChats(account?: Home) {
   const known = (id?: string) => now.current.chats.find((chat) => chat.id === id);
   const replace = (id: string, work: (chat: Chat) => Chat) =>
     change({ chats: now.current.chats.map((chat) => (chat.id === id ? work(chat) : chat)) });
-  /** Back to this browser, with what it has. */
-  const leaveAccount = (home?: Home) => {
-    now.current = { ...now.current, home };
-    change(readChats());
-    setOnDevice([]);
-    if (!known(now.current.shown)) setShown(undefined);
+  const add = (chats: Chat[]) => change({ chats: byTime([...chats, ...now.current.chats]) });
+  /** Those, off the screen. */
+  const without = (ids: Set<string>) => {
+    if (now.current.shown && ids.has(now.current.shown)) setShown(undefined);
+    change({ chats: now.current.chats.filter(({ id }) => !ids.has(id)) });
   };
-  /** Whether it could not be done, and what follows. What was saved is not left on the screen of whoever is out. */
+  /** Back to this browser. What the account has goes from the screen: somebody else may be looking. */
+  const leaveAccount = (home?: Home) => {
+    const saved = now.current.chats.filter(({ unsaved }) => !unsaved);
+    now.current = { ...now.current, home, kept: false };
+    without(new Set(saved.map(({ id }) => id)));
+    setOnDevice([]);
+  };
+  /** Whether it could not be done, and what follows. */
   const failed = <T extends object>(answer: T | Trouble): answer is Trouble => {
     if (!isTrouble(answer)) return false;
     setNews(answer === 'wrong' ? 'failed' : answer);
@@ -78,7 +106,6 @@ export function useChats(account?: Home) {
     if (answer === 'off') leaveAccount('off');
     return true;
   };
-
   const worked = () => setNews((before) => (before === 'failed' && !stuck.current.size ? undefined : before));
 
   const line = useRef<Promise<unknown>>(Promise.resolve());
@@ -90,20 +117,32 @@ export function useChats(account?: Home) {
         const chat = now.current.chats.find(({ id, unsaved }) => unsaved && id !== answering.current && !stuck.current.has(id));
         if (!chat) return worked();
         const answer = await remote.save(chat);
+        const before = moving.current.get(chat.id);
         if (failed(answer)) {
           if (answer !== 'wrong') return;
           stuck.current.add(chat.id);
         } else if (answer.version) {
           replace(chat.id, (mine) => ({ ...mine, version: answer.version, unsaved: mine.turns !== chat.turns }));
+          if (before) dropFromDevice(before);
+          moving.current.delete(chat.id);
         } else if (answering.current === chat.id) {
           return;
         } else {
           // Another device went on with it: this one stays as a conversation of its own.
           const id = crypto.randomUUID();
           replace(chat.id, (mine) => ({ ...mine, id, version: undefined }));
+          if (before) moving.current.set(id, before);
+          moving.current.delete(chat.id);
           if (now.current.shown === chat.id) setShown(id);
           setNews('twice');
         }
+      }
+    });
+  const saveNames = () =>
+    inLine(async () => {
+      for (const [id, title] of names.current) {
+        if (now.current.home !== 'on' || failed(await remote.rename(id, title))) return;
+        if (names.current.get(id) === title) names.current.delete(id);
       }
     });
   /** The words of one that is only in the account. */
@@ -111,66 +150,72 @@ export function useChats(account?: Home) {
     if (!id || !known(id)?.away) return;
     const answer = await remote.read(id);
     if (failed(answer)) return;
-    if (answer.chat) return replace(id, (mine) => (mine.away ? answer.chat! : mine));
-    change({ chats: now.current.chats.filter((chat) => chat.id !== id) });
-    if (now.current.shown === id) setShown(undefined);
+    if (answer.chat) replace(id, (mine) => (mine.away ? { ...answer.chat!, title: mine.title } : mine));
+    else without(new Set([id]));
   };
   const refresh = () =>
     inLine(async () => {
       if (now.current.home !== 'on') return;
       const answer = await remote.list();
       if (failed(answer)) return;
-      change({
-        chats: joined(
-          now.current.chats,
-          answer.chats.filter(({ id }) => !leaving.current.has(id)),
-        ),
-      });
-      const mine = chatsOnDevice().filter((chat) => !answer.chats.some(({ id, at }) => id === chat.id && at >= chat.at));
-      if (!mine.length) forgetDevice();
-      setOnDevice(mine);
+      const rows = answer.chats
+        .filter(({ id }) => !leaving.current.has(id))
+        .map((row) => ({ ...row, title: names.current.get(row.id) ?? row.title }));
+      change({ chats: joined(now.current.chats, rows) });
+      setOnDevice(chatsOnDevice().filter((chat) => ![...moving.current.values()].some(({ id }) => id === chat.id)));
       setListed(true);
-      if (!known(now.current.shown)) setShown(undefined);
       worked();
+      if (!known(now.current.shown)) setShown(undefined);
       await read(now.current.shown);
     });
   const sync = () => {
     save();
+    saveNames();
     refresh();
   };
-  /** They go to the account, and leave the device once they are there (`refresh`). */
+  /** They go to the account, with those that were there. */
   const move = (chats: Chat[]) => {
-    const others = now.current.chats.filter(({ id }) => !chats.some((chat) => chat.id === id));
+    const ids = new Set(chats.map(({ id }) => id));
+    for (const chat of chatsOnDevice()) if (ids.has(chat.id)) moving.current.set(chat.id, chat);
     change({
       home: 'on',
       kept: false,
-      chats: [...chats.map((chat) => ({ ...chat, version: undefined, unsaved: true })), ...others].sort((a, b) => b.at - a.at),
+      chats: byTime([...chats.map((chat) => toSave(chat)), ...now.current.chats.filter(({ id }) => !ids.has(id))]),
     });
     setOnDevice([]);
     sync();
   };
+  /** Whoever was not asked here yet may have said yes in another tab or device. */
+  const lookForYes = async () => {
+    if (now.current.home === 'ask' && !isTrouble(await remote.list()) && now.current.home === 'ask') move(now.current.chats);
+  };
 
   const load = useEffectEvent(() => {
-    const { chats, kept } = readChats();
-    if (now.current.home !== 'on') return change({ chats, kept });
-    const device = new Set(chatsOnDevice().map(({ id }) => id));
-    change({ chats: chats.filter(({ id }) => !device.has(id)).map((chat) => ({ ...chat, unsaved: true })), kept: false });
+    if (now.current.home !== 'on') return change(readChats(who));
+    change({ chats: chatsInTab(who).map((chat) => toSave(chat)), kept: false });
     sync();
   });
-  const onStorage = useEffectEvent(() => {
-    if (now.current.home === 'on') return;
-    // When another tab stops keeping them, this one stays with those it shows.
-    if (now.current.kept && !readChats().kept) change({ kept: false });
-    else change(readChats());
-  });
+  const onStorage = useEffectEvent(() =>
+    inLine(async () => {
+      await lookForYes();
+      if (now.current.home === 'on') return;
+      const there = readChats(who);
+      // When another tab stops keeping them, this one stays with those it shows.
+      change(now.current.kept && !there.kept ? { kept: false } : there);
+    }),
+  );
   /** Whoever comes back from another device finds what they said there. */
   const onBack = useEffectEvent(() => {
-    if (document.visibilityState === 'visible' && now.current.home === 'on') sync();
+    if (document.visibilityState !== 'visible') return;
+    if (now.current.home === 'on') sync();
+    else inLine(lookForYes);
   });
   useEffect(() => {
     const events = [
       [window, 'storage', () => onStorage()],
       [window, 'online', () => onBack()],
+      // A page that the browser had put away, and shows again as it was.
+      [window, 'pageshow', () => onBack()],
       [document, 'visibilitychange', () => onBack()],
     ] as const;
     for (const [where, name, work] of events) where.addEventListener(name, work);
@@ -203,7 +248,8 @@ export function useChats(account?: Home) {
       answering.current = goesOn ? id : undefined;
       stuck.current.delete(id);
       const [first, ...rest] = withTurns(now.current.chats, id, said, Date.now());
-      change({ chats: [now.current.home === 'on' ? { ...first!, unsaved: true } : first!, ...rest] });
+      // After they went out too: it is for their account.
+      change({ chats: [who === undefined ? first! : toSave(first!), ...rest] });
       if (!goesOn) return save();
       setDeleted(undefined);
       setNews((before) => (before === 'failed' ? before : undefined));
@@ -222,16 +268,12 @@ export function useChats(account?: Home) {
     rename(id: string, title: string) {
       replace(id, (mine) => ({ ...mine, title }));
       if (now.current.home !== 'on') return;
-      inLine(async () => {
-        // A list that came meanwhile has the name of before.
-        if (!failed(await remote.rename(id, title))) replace(id, (mine) => ({ ...mine, title }));
-      });
+      names.current.set(id, title);
+      saveNames();
     },
     /** In the browser, any of them. In the account, one: all of them is `removeAll`. */
     remove(chats: Chat[]) {
-      const ids = new Set(chats.map(({ id }) => id));
-      if (now.current.shown && ids.has(now.current.shown)) setShown(undefined);
-      change({ chats: now.current.chats.filter(({ id }) => !ids.has(id)) });
+      without(new Set(chats.map(({ id }) => id)));
       setDeleted(chats);
       if (now.current.home !== 'on') return;
       for (const chat of chats) {
@@ -239,28 +281,36 @@ export function useChats(account?: Home) {
         inLine(async () => {
           const answer = await remote.remove(chat.id);
           leaving.current.delete(chat.id);
-          if (!failed(answer)) {
-            // Whoever changes their mind gets all of it, also what this page had not read.
-            if (chat.away && answer.chat && gone.current === chats) setDeleted([answer.chat]);
+          if (failed(answer)) {
+            if (gone.current === chats) setDeleted(undefined);
+            // Maybe only the answer was lost. Saved again, it is there in both cases, as this page now says.
+            if (now.current.home === 'on') add([chat.away ? chat : toSave(chat)]);
             return;
           }
-          setDeleted(undefined);
-          if (now.current.home === 'on') change({ chats: [chat, ...now.current.chats].sort((a, b) => b.at - a.at) });
+          // What comes back is what the account had, that another device may have gone on with.
+          const there = answer.chat;
+          if (gone.current === chats && there && there.version !== chat.version)
+            setDeleted(chat.unsaved && !chat.away ? [there, { ...chat, id: crypto.randomUUID() }] : [there]);
         });
       }
     },
     undo() {
-      const back = (chats: Chat[] = []) => {
-        change({ chats: [...now.current.chats, ...chats].sort((a, b) => b.at - a.at) });
-        setDeleted(undefined);
-      };
-      if (now.current.home !== 'on') return back(gone.current);
+      if (now.current.home !== 'on') {
+        add(gone.current ?? []);
+        return setDeleted(undefined);
+      }
       inLine(async () => {
-        back(gone.current?.map((chat) => ({ ...chat, version: undefined, unsaved: true })));
+        // One that nobody had read and is nowhere any more has nothing to bring back.
+        const back = (gone.current ?? []).filter(({ turns }) => turns.length);
+        add(back.map((chat) => ({ ...toSave(chat), version: undefined })));
+        setDeleted(undefined);
         save();
       });
     },
-    keepOnDevice: (kept: boolean) => change({ kept }),
+    keepOnDevice(kept: boolean) {
+      if (!kept) forgetDevice();
+      change({ kept });
+    },
     /** All of one, to take it away as a file. */
     async whole(chat: Chat) {
       if (!chat.away) return chat;
@@ -268,26 +318,39 @@ export function useChats(account?: Home) {
       return failed(answer) ? undefined : answer.chat;
     },
 
-    /** Yes: what this browser has goes to the account. No: what the account has is erased. */
-    keepInAccount(on: boolean) {
+    /** What this browser has goes to the account. */
+    keepInAccount() {
       inLine(async () => {
-        if (failed(await remote.keep(on))) return;
+        if (failed(await remote.keep('si'))) return;
         setNews(undefined);
-        if (on) return move(now.current.chats);
-        const had = now.current.home === 'on';
+        move(now.current.chats);
+      });
+    },
+    /** To the question that is asked once: it erases nothing. */
+    notInAccount() {
+      inLine(async () => {
+        if (failed(await remote.keep('despues'))) return;
         now.current = { ...now.current, home: 'off' };
-        if (!had) return setState(now.current);
-        keepWaiting([]);
-        leaveAccount('off');
+        setState(now.current);
       });
     },
     /** Those that were on this device go to the account. */
     moveFromDevice: () => move(onDevice),
-    removeAll() {
+    /** Those of the account are erased. `stop`: and no more are kept there. What is asked meanwhile stays. */
+    removeAll(stop = false) {
+      const { chats } = now.current;
+      const ids = new Set(chats.map(({ id }) => id));
+      without(ids);
+      for (const id of ids) leaving.current.add(id);
       inLine(async () => {
-        if (failed(await remote.removeAll())) return;
-        change({ chats: [] });
-        setShown(undefined);
+        const answer = await (stop ? remote.keep('no') : remote.removeAll());
+        for (const id of ids) leaving.current.delete(id);
+        if (failed(answer)) {
+          if (now.current.home === 'on') add(chats);
+        } else if (stop) {
+          now.current = { ...now.current, home: 'off' };
+          setState(now.current);
+        }
       });
     },
     again: sync,

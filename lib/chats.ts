@@ -60,20 +60,31 @@ const isChat = (one: unknown): one is Chat => {
   const chat = one as Chat | null;
   return typeof chat?.id === 'string' && typeof chat.title === 'string' && typeof chat.at === 'number' && Array.isArray(chat.turns);
 };
-const read = (store: Storage) =>
+const read = (store: () => Storage, place = PLACE) =>
   safely(() => {
-    const found: unknown = JSON.parse(store.getItem(PLACE) ?? 'null');
+    const found: unknown = JSON.parse(store().getItem(place) ?? 'null');
     return Array.isArray(found) ? found.filter(isChat) : undefined;
   });
+const tab = () => sessionStorage;
+const device = () => localStorage;
+/** In a tab each account has a place of its own: whoever signs in after somebody left does not find what they said. */
+const placeOf = (who?: number) => (who === undefined ? PLACE : `${PLACE}-${who}`);
 
-/** What there is, and whether it stays on the device. */
-export const readChats = () => {
-  const kept = safely(() => read(localStorage));
-  const here = safely(() => read(sessionStorage)) ?? [];
-  if (!kept) return { chats: here, kept: false };
+/** Of two copies of one, the last to change; when neither did, the first. The last to speak goes first. */
+const newest = (chats: Chat[]) =>
+  [...Map.groupBy(chats, ({ id }) => id).values()]
+    .map((copies) => copies.reduce((best, one) => (one.at > best.at ? one : best)))
+    .sort((a, b) => b.at - a.at);
+/** What was said in this tab. What was said before signing in is of whoever signs in. */
+export const chatsInTab = (who?: number) => newest([...(read(tab, placeOf(who)) ?? []), ...(who === undefined ? [] : (read(tab) ?? []))]);
+/** What somebody chose to keep on this device. */
+export const chatsOnDevice = () => read(device) ?? [];
+/** What there is, and whether it stays on the device. `who`: the account of the reader, when they are in one. */
+export const readChats = (who?: number) => {
+  const kept = read(device);
+  const here = chatsInTab(who);
   // Another tab chose to keep them: those of this one join the rest.
-  const chats = [...kept, ...here.filter(({ id }) => !kept.some((one) => one.id === id))].sort((a, b) => b.at - a.at);
-  return { chats, kept: true };
+  return kept ? { chats: newest([...kept, ...here]), kept: true } : { chats: here, kept: false };
 };
 const hasPictures = ({ turns }: Chat) => turns.some(({ pictures }) => pictures);
 const withoutPictures = (chat: Chat): Chat => ({ ...chat, turns: chat.turns.map(({ pictures: _, ...turn }) => turn) });
@@ -95,12 +106,14 @@ export function fitted(chat: Chat): Chat {
   }
   return { ...chat, turns };
 }
-/** When they do not fit, the oldest conversations leave their pictures. */
-function write(store: () => Storage, chats: Chat[]) {
+/** On the device or in the tab. When they do not fit, the oldest conversations leave their pictures. */
+export function keepChats(chats: Chat[], kept: boolean, who?: number) {
+  if (kept) safely(() => tab().removeItem(placeOf(who)));
+  if (who !== undefined) safely(() => tab().removeItem(PLACE));
   let list = chats.slice(0, MAX_CHATS);
   const fits = () =>
     safely(() => {
-      store().setItem(PLACE, JSON.stringify(list));
+      (kept ? device() : tab()).setItem(kept ? PLACE : placeOf(who), JSON.stringify(list));
       return true;
     });
   while (!fits()) {
@@ -109,18 +122,13 @@ function write(store: () => Storage, chats: Chat[]) {
     list = list.with(last, withoutPictures(list[last]!));
   }
 }
-
-/** In one of the two places, never in both. */
-export function keepChats(chats: Chat[], kept: boolean) {
-  safely(() => (kept ? sessionStorage : localStorage).removeItem(PLACE));
-  write(() => (kept ? localStorage : sessionStorage), chats);
+export const forgetDevice = () => void safely(() => device().removeItem(PLACE));
+/** One that is in the account now, as it was here: if it changed since, it stays. */
+export function dropFromDevice({ id, at }: Pick<Chat, 'id' | 'at'>) {
+  const left = chatsOnDevice().filter((chat) => chat.id !== id || chat.at !== at);
+  if (left.length) safely(() => device().setItem(PLACE, JSON.stringify(left)));
+  else forgetDevice();
 }
-/** Those on their way to the account. What somebody kept on the device before stays as it is. */
-export const keepWaiting = (chats: Chat[]) =>
-  chats.length ? write(() => sessionStorage, chats) : void safely(() => sessionStorage.removeItem(PLACE));
-/** What somebody chose to keep on this device. */
-export const chatsOnDevice = () => safely(() => read(localStorage)) ?? [];
-export const forgetDevice = () => void safely(() => localStorage.removeItem(PLACE));
 
 export const openedChat = () => safely(() => sessionStorage.getItem(OPEN)) ?? undefined;
 export const keepOpen = (id?: string) => safely(() => (id ? sessionStorage.setItem(OPEN, id) : sessionStorage.removeItem(OPEN)));

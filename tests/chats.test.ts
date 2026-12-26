@@ -1,12 +1,13 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import {
+  chatsInTab,
   chatsOnDevice,
+  dropFromDevice,
   fitted,
   forgetDevice,
   joined,
   keepChats,
   keepOpen,
-  keepWaiting,
   leaveQuestion,
   openedChat,
   readChats,
@@ -58,15 +59,31 @@ test('when they do not fit, the oldest leave their pictures and nothing that was
   expect(second!.turns).toEqual([{ ...turns[0], seen: 'Una carta.' }]);
 });
 
-test('those that wait to be in the account leave alone what somebody kept on the device', () => {
+test('each account has its place in a tab, and what was said before signing in goes to it', () => {
+  keepChats([chat], false);
+  expect(chatsInTab(7)).toEqual([chat]);
+  keepChats([chat], false, 7);
+  expect([chatsInTab(), chatsInTab(8), chatsInTab(7)]).toEqual([[], [], [chat]]);
+});
+
+test('one leaves the device only as it was, and the others stay', () => {
+  const other = { ...chat, id: 'b', at: 5 };
+  keepChats([other, chat], true);
+  dropFromDevice({ ...other, at: 4 });
+  dropFromDevice(chat);
+  expect(chatsOnDevice()).toEqual([other]);
+  // What waits in the tab leaves alone what somebody kept on the device.
+  keepChats([chat], false);
+  expect(chatsOnDevice()).toEqual([other]);
+  // Of two copies, the last one to change.
+  const later = { ...other, at: 6 };
+  keepChats([later], false);
+  expect(readChats()).toEqual({ chats: [later], kept: true });
+  dropFromDevice(other);
+  expect(localStorage.getItem('asistente')).toBeNull();
   keepChats([chat], true);
-  keepWaiting([{ ...chat, id: 'b' }]);
-  expect(chatsOnDevice()).toEqual([chat]);
-  expect(readChats().chats).toHaveLength(2);
-  keepWaiting([]);
-  expect(sessionStorage.getItem('asistente')).toBeNull();
   forgetDevice();
-  expect(readChats()).toEqual({ chats: [], kept: false });
+  expect(readChats().kept).toBe(false);
 });
 
 test('what the account says joins what the page knows, and nothing unsaved is lost', () => {

@@ -101,7 +101,7 @@ function Kept({
 }
 
 /** Asked once: what somebody asks here may tell something about their health, so nothing goes to the account before a yes. */
-export const KeepInAccount = ({ onChoose }: { onChoose: (keep: boolean) => void }) => (
+export const KeepInAccount = ({ talks }: { talks: Conversations }) => (
   <Box title="¿Guardo tus conversaciones en tu cuenta?" tone="wash">
     <p>Así las seguís desde cualquier aparato donde entres.</p>
     <Small>
@@ -109,10 +109,10 @@ export const KeepInAccount = ({ onChoose }: { onChoose: (keep: boolean) => void 
       <Inside href="/privacidad#conversaciones">Cómo las guardamos</Inside>
     </Small>
     <div className="flex flex-wrap gap-2">
-      <Button type="button" strong onClick={() => onChoose(true)}>
+      <Button type="button" strong onClick={talks.keepInAccount}>
         Guardar en mi cuenta
       </Button>
-      <Button type="button" onClick={() => onChoose(false)}>
+      <Button type="button" onClick={talks.notInAccount}>
         Ahora no
       </Button>
     </div>
@@ -121,7 +121,7 @@ export const KeepInAccount = ({ onChoose }: { onChoose: (keep: boolean) => void 
 
 const NEWS: Record<News, string> = {
   failed: 'No pudimos llegar a tu cuenta. Lo que hables queda en esta pestaña hasta que se pueda guardar.',
-  out: 'Se cerró tu sesión. Lo que hables desde ahora queda sólo en este navegador.',
+  out: 'Se cerró tu sesión. Entrá de nuevo para ver tus conversaciones y guardar lo que hables.',
   off: 'Elegiste no guardar conversaciones en tu cuenta. Lo que hables queda sólo en este navegador.',
   twice: 'Esta conversación siguió también en otro aparato. Quedaron las dos en tu cuenta.',
 };
@@ -151,7 +151,7 @@ function Sure({ children, sure, onYes }: { children: string; sure: string; onYes
   const [asking, setAsking] = useState(false);
   if (!asking)
     return (
-      <Button type="button" quiet className="-ml-2.5" onClick={() => setAsking(true)}>
+      <Button type="button" quiet className="-ml-2.5 text-left" onClick={() => setAsking(true)}>
         {children}
       </Button>
     );
@@ -209,7 +209,7 @@ function Where({ talks, enter, onLeave }: { talks: Conversations; enter?: string
           sure="Se borran las que hay en tu cuenta y las próximas quedan sólo en el navegador. No se puede deshacer."
           onYes={() => {
             onLeave();
-            talks.keepInAccount(false);
+            talks.removeAll(true);
           }}
         >
           Dejar de guardarlas en mi cuenta
@@ -246,7 +246,7 @@ function Where({ talks, enter, onLeave }: { talks: Conversations; enter?: string
       )}
       {home && (
         <div className="space-y-2">
-          <Button type="button" onClick={() => talks.keepInAccount(true)}>
+          <Button type="button" onClick={talks.keepInAccount}>
             Guardarlas en mi cuenta
           </Button>
           <Small muted>
@@ -284,7 +284,7 @@ export function Chats({
     <div className="space-y-3">
       {deleted && (
         <div className="space-y-2">
-          <Notice>{deleted.length > 1 ? 'Borraste todas las conversaciones.' : 'Borraste la conversación.'}</Notice>
+          <Notice>{deleted.length > 1 && talks.home !== 'on' ? 'Borraste todas las conversaciones.' : 'Borraste la conversación.'}</Notice>
           <Button
             type="button"
             autoFocus

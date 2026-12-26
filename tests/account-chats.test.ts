@@ -11,7 +11,11 @@ const endpoint = await import('@/app/api/cuenta/conversaciones/route');
 
 const id = (at: number) => `00000000-0000-4000-8000-${String(at).padStart(12, '0')}`;
 const chat = (at = 1, text = '¿Cómo pido hora?'): Chat => ({ id: id(at), title: 'Hora', at, turns: [{ by: 'reader', text }] });
-const enter = (email = 'ana@example.org') => accountBy(signIn(email))!;
+const enter = (email = 'ana@example.org') => {
+  const reader = accountBy(signIn(email))!;
+  keepChatsOf(reader.id, true);
+  return reader;
+};
 const save = (account: number, one: Chat) => saveChat(account, Given.parse(one));
 
 beforeEach(() => void run('DELETE FROM accounts'));
@@ -21,7 +25,7 @@ describe('what an account holds', () => {
     const [ana, beto] = [enter(), enter('beto@example.org')];
     save(ana.id, chat());
     save(beto.id, chat(1, 'Otra cosa'));
-    expect(chatOf(ana.id, id(1))).toEqual({ ...chat(), version: 1 });
+    expect(chatOf(ana.id, id(1))).toEqual({ ...chat(), version: expect.any(Number) });
     deleteChat(beto.id, id(1));
     expect(dataOf(ana)).toMatchObject({ conversaciones: [{ title: 'Hora', turns: chat().turns }] });
     expect(chatsOf(beto.id)).toEqual([]);
@@ -31,16 +35,17 @@ describe('what an account holds', () => {
 
   test('is never written over by somebody who had not read it', () => {
     const { id: account } = enter();
-    expect(save(account, chat())).toBe(1);
+    const first = Number(save(account, chat()));
     const longer = { ...chat(), turns: [...chat().turns, { by: 'trama' as const, text: 'Llamando.' }] };
-    expect(save(account, { ...longer, version: 1 })).toBe(2);
+    const second = Number(save(account, { ...longer, version: first }));
+    expect(second).not.toBe(first);
     // The answer was lost, and it is sent again.
-    expect(save(account, { ...longer, version: 1 })).toBe(2);
-    for (const version of [undefined, 1, 3]) expect(save(account, { ...chat(1, 'Vieja'), version })).toBeUndefined();
+    expect(save(account, { ...longer, version: first })).toBe(second);
+    for (const version of [undefined, first, second + 1]) expect(save(account, { ...chat(1, 'Vieja'), version })).toBe('behind');
     expect(chatOf(account, id(1))!.turns).toHaveLength(2);
     renameChat(account, id(1), 'Mi trámite');
-    expect(save(account, { ...chat(1, 'Sigue'), version: 2 })).toBe(3);
-    expect(chatsOf(account)).toEqual([{ id: id(1), title: 'Mi trámite', at: 1, version: 3 }]);
+    const version = save(account, { ...chat(1, 'Sigue'), version: second });
+    expect(chatsOf(account)).toEqual([{ id: id(1), title: 'Mi trámite', at: 1, version }]);
   });
 
   test('has an end: the oldest leave, and never the one that arrives', () => {
@@ -71,13 +76,16 @@ test('from a browser come only words, small pictures and pages of this site', ()
 });
 
 describe('the endpoint', () => {
-  const ask = async (query = '') => {
-    const response = await endpoint.GET(new Request(`https://trama.example/api/cuenta/conversaciones${query}`));
+  /** The account that the page was opened with. */
+  const mine = () => String(accountBy(reader.token)?.id ?? 0);
+  const ask = async (query = '', cuenta = mine()) => {
+    const response = await endpoint.GET(new Request(`https://trama.example/api/cuenta/conversaciones?cuenta=${cuenta}${query}`));
     expect(response.headers.get('cache-control')).toBe('private, no-store');
     return { status: response.status, ...((await response.json()) as { chats?: object[]; chat?: Chat }) };
   };
-  const send = async (fields: Record<string, string>, origin = 'https://trama.example') => {
+  const send = async (given: Record<string, string>, origin = 'https://trama.example') => {
     const body = new FormData();
+    const fields = { cuenta: mine(), ...given };
     for (const [name, value] of Object.entries(fields)) body.set(name, value);
     const headers = {
       origin,
@@ -95,9 +103,9 @@ describe('the endpoint', () => {
     expect((await send({ hacer: 'guardar', conversacion })).status).toBe(409);
     expect((await ask()).status).toBe(409);
     await send({ hacer: 'si' });
-    expect(await send({ hacer: 'guardar', conversacion })).toEqual({ status: 200, body: { version: 1 } });
-    expect((await ask()).chats).toEqual([{ id: id(1), title: 'Hora', at: 1, version: 1 }]);
-    expect((await ask(`?id=${id(1)}`)).chat!.turns).toEqual(chat().turns);
+    expect(await send({ hacer: 'guardar', conversacion })).toEqual({ status: 200, body: { version: expect.any(Number) } });
+    expect((await ask()).chats).toEqual([{ id: id(1), title: 'Hora', at: 1, version: expect.any(Number) }]);
+    expect((await ask(`&id=${id(1)}`)).chat!.turns).toEqual(chat().turns);
     await send({ hacer: 'no' });
     expect(keepsChats(accountBy(reader.token)!)).toBe(false);
     expect(get('SELECT count(*) n FROM chats')).toEqual({ n: 0 });
@@ -116,15 +124,17 @@ describe('the endpoint', () => {
 
   test('answers nobody else', async () => {
     const ana = enter();
-    keepChatsOf(ana.id, true);
     save(ana.id, chat());
     reader.token = 'otra';
-    expect((await ask(`?id=${id(1)}`)).status).toBe(401);
+    expect((await ask(`&id=${id(1)}`)).status).toBe(401);
     expect((await send({ hacer: 'todas' })).body).toMatchObject({ to: '/cuenta?estado=entrar' });
     reader.token = signIn('beto@example.org');
     await send({ hacer: 'si' });
-    expect((await ask(`?id=${id(1)}`)).chat).toBeUndefined();
+    expect((await ask(`&id=${id(1)}`)).chat).toBeUndefined();
     await send({ hacer: 'todas' });
+    // Nor a page that was opened with another account.
+    expect((await ask('', String(ana.id))).status).toBe(401);
+    expect((await send({ hacer: 'todas', cuenta: String(ana.id) })).status).toBe(401);
     expect((await send({ hacer: 'todas' }, 'https://otro.example')).status).toBe(403);
     expect(chatsOf(ana.id)).toHaveLength(1);
   });

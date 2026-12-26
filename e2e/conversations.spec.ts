@@ -19,8 +19,16 @@ const choose = async (page: Page, what: string) => {
     .click();
   await page.getByRole('menuitem', { name: what }).click();
 };
-/** What a conversation leaves in the browser. */
-const left = (page: Page) => page.evaluate(() => [localStorage, sessionStorage].map((store) => store.getItem('asistente')));
+/** The conversations that the browser has, on the device and in the tab. In the tab each account has its place. */
+const left = (page: Page) =>
+  page.evaluate(() =>
+    [localStorage, sessionStorage].map((store) =>
+      Object.entries(store)
+        .filter(([place, value]) => /^asistente(-\d+)?$/.test(place) && value !== '[]')
+        .map(([, value]) => value as string)
+        .join(),
+    ),
+  );
 /** A device where somebody signs in, with the assistant open. */
 const device = async (browser: Browser, baseURL: string, as?: string) => {
   const page = await (await browser.newContext({ baseURL })).newPage();
@@ -39,14 +47,14 @@ test('whoever says yes goes on from another device, and nothing stays in the bro
   await button(phone, 'Guardar en mi cuenta').click();
   await expect(phone.getByText('Están en tu cuenta')).toBeVisible();
   await expect(phone.getByRole('heading', { name: /tus conversaciones en tu cuenta/ })).toHaveCount(0);
-  await expect.poll(() => left(phone)).toEqual([null, null]);
+  await expect.poll(() => left(phone)).toEqual(['', '']);
 
   const { page: desk } = await device(browser, baseURL!, name);
   await expect(list(desk)).toHaveCount(1);
   await list(desk).getByRole('button', { name: QUESTION }).first().click();
   await expect(talk(desk)).toContainText('Respuesta 1');
   await ask(desk, '¿Y qué papeles piden?', 'Respuesta 2');
-  await expect.poll(() => left(desk)).toEqual([null, null]);
+  await expect.poll(() => left(desk)).toEqual(['', '']);
 
   await comeBack(phone);
   await expect(talk(phone)).toContainText('Respuesta 2');
@@ -66,11 +74,11 @@ test('two devices at once: both conversations stay', async ({ browser, baseURL }
   const { page: phone, name } = await device(browser, baseURL!);
   await ask(phone, QUESTION, 'Respuesta 1');
   await button(phone, 'Guardar en mi cuenta').click();
-  await expect.poll(() => left(phone)).toEqual([null, null]);
+  await expect.poll(() => left(phone)).toEqual(['', '']);
   const { page: desk } = await device(browser, baseURL!, name);
   await list(desk).getByRole('button', { name: QUESTION }).first().click();
   await ask(desk, 'Desde la mesa', 'Respuesta 2');
-  await expect.poll(() => left(desk)).toEqual([null, null]);
+  await expect.poll(() => left(desk)).toEqual(['', '']);
   await ask(phone, 'Desde el teléfono', 'Respuesta 2');
   await expect(phone.getByText('Quedaron las dos en tu cuenta.')).toBeVisible();
   await expect(talk(phone)).toContainText('Desde el teléfono');
@@ -83,7 +91,7 @@ test('what could not be saved waits in the tab, and is saved later', async ({ br
   const { page, name } = await device(browser, baseURL!);
   await ask(page, QUESTION, 'Respuesta 1');
   await button(page, 'Guardar en mi cuenta').click();
-  await expect.poll(() => left(page)).toEqual([null, null]);
+  await expect.poll(() => left(page)).toEqual(['', '']);
   await page.route('**/api/cuenta/conversaciones*', (route) => route.abort());
   await ask(page, '¿Y qué papeles piden?', 'Respuesta 2');
   await expect(page.getByText('No pudimos llegar a tu cuenta.')).toBeVisible();
@@ -92,7 +100,7 @@ test('what could not be saved waits in the tab, and is saved later', async ({ br
   await page.unroute('**/api/cuenta/conversaciones*');
   await button(page, 'Probar de nuevo').click();
   await expect(page.getByText('No pudimos llegar a tu cuenta.')).toHaveCount(0);
-  await expect.poll(() => left(page)).toEqual([null, null]);
+  await expect.poll(() => left(page)).toEqual(['', '']);
   const { page: desk } = await device(browser, baseURL!, name);
   await list(desk).getByRole('button', { name: QUESTION }).first().click();
   await expect(talk(desk)).toContainText('Respuesta 2');
@@ -102,7 +110,7 @@ test('one is renamed, deleted and brought back; all of them go only after a seco
   const { page, name } = await device(browser, baseURL!);
   await ask(page, QUESTION, 'Respuesta 1');
   await button(page, 'Guardar en mi cuenta').click();
-  await expect.poll(() => left(page)).toEqual([null, null]);
+  await expect.poll(() => left(page)).toEqual(['', '']);
   // From one that did not read it.
   const { page: desk } = await device(browser, baseURL!, name);
   await choose(desk, 'Cambiar el nombre');
@@ -115,7 +123,7 @@ test('one is renamed, deleted and brought back; all of them go only after a seco
   await expect(list(desk)).toHaveCount(0);
   await button(desk, 'Deshacer').click();
   await expect(list(desk)).toHaveCount(1);
-  await expect.poll(() => left(desk)).toEqual([null, null]);
+  await expect.poll(() => left(desk)).toEqual(['', '']);
   await desk.reload();
   await list(desk)
     .getByRole('button', { name: /^Mi trámite/ })
@@ -143,7 +151,7 @@ test('whoever says no is not asked again, and one kept on the device goes to the
   await expect(button(page, 'Ahora no')).toHaveCount(0);
   await button(page, 'Guardarlas en mi cuenta').click();
   await expect(page.getByText('Están en tu cuenta')).toBeVisible();
-  await expect.poll(() => left(page)).toEqual([null, null]);
+  await expect.poll(() => left(page)).toEqual(['', '']);
   await page.evaluate(() => {
     const chat = { id: crypto.randomUUID(), title: 'De antes', at: 1, turns: [{ by: 'reader', text: 'De antes' }] };
     localStorage.setItem('asistente', JSON.stringify([chat]));
@@ -153,14 +161,14 @@ test('whoever says no is not asked again, and one kept on the device goes to the
   await expect(list(page)).toHaveCount(1);
   await button(page, 'Pasar a mi cuenta').click();
   await expect(list(page)).toHaveCount(2);
-  await expect.poll(() => left(page)).toEqual([null, null]);
+  await expect.poll(() => left(page)).toEqual(['', '']);
 });
 
 test('whoever goes out leaves nothing on the screen of another tab', async ({ browser, baseURL }) => {
   const { page } = await device(browser, baseURL!);
   await ask(page, QUESTION, 'Respuesta 1');
   await button(page, 'Guardar en mi cuenta').click();
-  await expect.poll(() => left(page)).toEqual([null, null]);
+  await expect.poll(() => left(page)).toEqual(['', '']);
   const other = await page.context().newPage();
   await other.goto('/cuenta');
   await ready(other);
@@ -191,7 +199,7 @@ for (const { name, width, dark } of [
     await ask(page, QUESTION, 'Respuesta 1');
     await look('pregunta');
     await button(page, 'Guardar en mi cuenta').click();
-    await expect.poll(() => left(page)).toEqual([null, null]);
+    await expect.poll(() => left(page)).toEqual(['', '']);
     if (width < 768) await button(page, 'Historial').click();
     await page.getByRole('button', { name: 'Borrar todas' }).click();
     await look('historial');

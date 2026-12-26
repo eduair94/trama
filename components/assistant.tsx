@@ -24,7 +24,7 @@ import { Sheet, useOpen } from './sheet';
 import { Cross, Icon } from './symbols';
 import { Again, Asked, FromTrama, Questions, Said, Steps } from './turns';
 import { Button } from './ui';
-import { useChats, type Home } from './use-chats';
+import { useChats, type Owner } from './use-chats';
 
 const FAILED = 'No se pudo contestar. Revisá la conexión y probá de nuevo.';
 const STOPPED = 'Paraste la respuesta.';
@@ -70,8 +70,8 @@ const hasKeyboard = () => matchMedia('(hover: hover)').matches;
  * nobody else keeps it: the conversations are in this browser, or in the reader's account (`useChats`). Without JavaScript the
  * form is the search.
  * `welcome`: what is said before the first question. `about`: what it does and who reads it. `phones`: the box of who to
- * call. `paid`: Trama pays for a model, so nobody has to choose one. `home`: what the reader said about keeping them in their
- * account, when they are in it. `enter`: where to go in, when they are not.
+ * call. `paid`: Trama pays for a model, so nobody has to choose one. `owner`: the account of the reader, when they are in one, and
+ * what they said about keeping conversations there. `enter`: where to go in, when they are not.
  */
 export function Assistant({
   title,
@@ -80,7 +80,7 @@ export function Assistant({
   samples,
   phones,
   paid,
-  home,
+  owner,
   enter,
 }: {
   title: string;
@@ -89,12 +89,12 @@ export function Assistant({
   samples: readonly string[];
   phones: ReactNode;
   paid: boolean;
-  home?: Home;
+  owner?: Owner;
   enter?: string;
 }) {
   const [engine, setEngine] = useState<Engine | undefined>(paid ? { by: 'trama' } : undefined);
   const chosen = useRef(engine);
-  const talks = useChats(home);
+  const talks = useChats(owner);
   const { shown, turns, opening: arriving } = talks;
   /** What it is doing, only while it does. */
   const [steps, setSteps] = useState<string[]>();
@@ -450,7 +450,7 @@ export function Assistant({
                   </div>
                 )}
                 {!busy && last?.by === 'reader' && <Again onAgain={again} />}
-                {talks.home === 'ask' && answer && !answer.failed && !answer.only && <KeepInAccount onChoose={talks.keepInAccount} />}
+                {talks.home === 'ask' && answer && !answer.failed && !answer.only && <KeepInAccount talks={talks} />}
                 <div ref={end} className="scroll-mb-44" />
               </div>
             </section>

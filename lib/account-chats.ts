@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import * as z from 'zod';
 import type { Account } from './account';
 import { MAX_PICTURES } from './attached';
@@ -78,30 +79,27 @@ export const wholeChatsOf = (account: number) =>
     whole,
   );
 
+/** Never one that was already used: after one is deleted and brought back, whoever read it before has to read it again. */
+const newVersion = () => randomInt(1, 2 ** 47);
 /**
- * Its new version, or nothing when another device wrote in it since this one read it: what is there stays as it is. The
- * name is only that of a new one: after that, `renameChat`.
+ * Its new version. `behind`: another device wrote in it since this one read it, and what is there stays as it is. `off`:
+ * they said no, maybe while this was on its way. The name is only that of a new one: after that, `renameChat`.
  */
-export const saveChat = (account: number, { id, title, at, version = 0, turns }: Given) =>
-  transaction(() => {
+export const saveChat = (account: number, { id, title, at, version, turns }: Given) =>
+  transaction((): number | 'behind' | 'off' => {
+    const reader = get<Pick<Account, 'keeps_chats'>>('SELECT keeps_chats FROM accounts WHERE id = ?', account);
+    if (!reader?.keeps_chats) return 'off';
     const text = JSON.stringify(turns);
     const known = get<{ version: number; turns: string }>('SELECT version, turns FROM chats WHERE account_id = ? AND id = ?', account, id);
     // Sent again, because the answer did not arrive.
     if (known?.turns === text) return known.version;
-    if (known && known.version !== version) return undefined;
+    if (known && known.version !== version) return 'behind';
     // The clock of a device may be ahead, and its conversation would stay the first for ever.
     const when = Math.min(at, Date.now());
-    if (known) run('UPDATE chats SET turns = ?, at = ?, version = ? WHERE account_id = ? AND id = ?', text, when, version + 1, account, id);
+    const next = newVersion();
+    if (known) run('UPDATE chats SET turns = ?, at = ?, version = ? WHERE account_id = ? AND id = ?', text, when, next, account, id);
     else {
-      run(
-        'INSERT INTO chats (account_id, id, title, at, version, turns) VALUES (?, ?, ?, ?, ?, ?)',
-        account,
-        id,
-        title,
-        when,
-        version + 1,
-        text,
-      );
+      run('INSERT INTO chats (account_id, id, title, at, version, turns) VALUES (?, ?, ?, ?, ?, ?)', account, id, title, when, next, text);
       run(
         `DELETE FROM chats WHERE account_id = ?1 AND id IN
          (SELECT id FROM chats WHERE account_id = ?1 AND id <> ?2 ORDER BY at DESC, id LIMIT -1 OFFSET ?3)`,
@@ -110,7 +108,7 @@ export const saveChat = (account: number, { id, title, at, version = 0, turns }:
         MAX_IN_ACCOUNT - 1,
       );
     }
-    return version + 1;
+    return next;
   });
 export const renameChat = (account: number, id: string, title: string) =>
   void run('UPDATE chats SET title = ? WHERE account_id = ? AND id = ?', title, account, id);
@@ -129,6 +127,8 @@ export const keepChatsOf = (account: number, on: boolean) =>
     run('UPDATE accounts SET keeps_chats = ? WHERE id = ?', on ? 1 : 0, account);
     if (!on) deleteChats(account);
   });
+/** Not now, to a question asked once: it erases nothing, because they may have said yes in another device. */
+export const notNow = (account: number) => void run('UPDATE accounts SET keeps_chats = 0 WHERE id = ? AND keeps_chats IS NULL', account);
 /** What the reader answered: `undefined` when they were not asked yet. */
 export const keepsChats = ({ keeps_chats }: Pick<Account, 'keeps_chats'>) => (keeps_chats === null ? undefined : Boolean(keeps_chats));
 

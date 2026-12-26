@@ -90,9 +90,9 @@ export default async function Privacy() {
             puede decir algo de tu salud y queda junto a tu correo, en el servidor de Trama.
           </p>
           <p>
-            En el sitio las ves sólo vos. No las leemos, no las usamos para medir ni para entrenar modelos y no se las damos a nadie. No
-            están cifradas aparte: quien administra el servidor podría abrirlas, y un juez podría pedirlas. Si eso te preocupa, dejalas en
-            tu navegador.
+            En el sitio las ves sólo vos. No las leemos y no las usamos para medir ni para entrenar modelos. En el servidor no están
+            cifradas aparte: quien lo administra podría abrirlas, y un juez podría pedirlas. Una vez por día, una copia de toda la base va a
+            un Google Drive nuestro, cifrada con una clave que Google no tiene. Si algo de esto te preocupa, dejalas en tu navegador.
           </p>
           <p>
             Podés borrar una, borrarlas todas o dejar de guardarlas desde el <Inside href="/asistente">historial del asistente</Inside>. Se

@@ -64,7 +64,7 @@ export default async function AssistantPage() {
         samples={SAMPLES}
         phones={<HelpBox />}
         paid={paysForAnswers()}
-        home={reader && (keeps === undefined ? 'ask' : keeps ? 'on' : 'off')}
+        owner={reader && { id: reader.id, home: keeps === undefined ? 'ask' : keeps ? 'on' : 'off' }}
         enter={accountsOpen() ? '/cuenta?volver=/asistente' : undefined}
       />
       <noscript>

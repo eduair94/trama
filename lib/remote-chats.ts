@@ -5,7 +5,7 @@ import { fitted, type Chat } from './chats';
 
 const PLACE = '/api/cuenta/conversaciones';
 /**
- * `out`: their session ended. `off`: they said in another device that they are not to be kept. `wrong`: what was sent cannot
+ * `out`: their session ended, or it is somebody else's now. `off`: they said in another device that they are not to be kept. `wrong`: what was sent cannot
  * be taken, now or later.
  */
 export type Trouble = 'out' | 'off' | 'wrong' | 'failed';
@@ -28,22 +28,28 @@ async function answerOf<T extends keyof Answers>(asking: Promise<Response>): Pro
     return 'failed';
   }
 }
-function send<T extends keyof Answers>(what: T, fields: Record<string, string> = {}) {
-  const body = new FormData();
-  for (const [name, value] of Object.entries({ hacer: what, ...fields })) body.set(name, value);
-  const keepalive = Object.values(fields).join('').length < LIGHT;
-  return answerOf<T>(fetch(PLACE, { method: 'POST', headers: { Accept: 'application/json' }, body, keepalive }));
+/** Those of one account: if somebody else signed in since the page opened, nothing of theirs is read nor written. */
+export function remoteOf(who: number) {
+  const account = String(who);
+  const ask = <T extends 'lista' | 'una'>(rest: Record<string, string> = {}) =>
+    answerOf<T>(fetch(`${PLACE}?${new URLSearchParams({ cuenta: account, ...rest })}`));
+  const send = <T extends keyof Answers>(what: T, fields: Record<string, string> = {}) => {
+    const body = new FormData();
+    for (const [name, value] of Object.entries({ hacer: what, cuenta: account, ...fields })) body.set(name, value);
+    const keepalive = Object.values(fields).join('').length < LIGHT;
+    return answerOf<T>(fetch(PLACE, { method: 'POST', headers: { Accept: 'application/json' }, body, keepalive }));
+  };
+  return {
+    list: () => ask<'lista'>(),
+    read: (id: string) => ask<'una'>({ id }),
+    save(chat: Chat) {
+      const { id, title, at, version, turns } = fitted(chat);
+      return send('guardar', { conversacion: JSON.stringify({ id, title, at, version, turns }) });
+    },
+    rename: (id: string, nombre: string) => send('nombre', { id, nombre }),
+    remove: (id: string) => send('borrar', { id }),
+    removeAll: () => send('todas'),
+    /** `no` erases what there is; `despues` only says not now. */
+    keep: (answer: 'si' | 'no' | 'despues') => send(answer),
+  };
 }
-
-export const remote = {
-  list: () => answerOf<'lista'>(fetch(PLACE)),
-  read: (id: string) => answerOf<'una'>(fetch(`${PLACE}?id=${encodeURIComponent(id)}`)),
-  save(chat: Chat) {
-    const { id, title, at, version, turns } = fitted(chat);
-    return send('guardar', { conversacion: JSON.stringify({ id, title, at, version, turns }) });
-  },
-  rename: (id: string, nombre: string) => send('nombre', { id, nombre }),
-  remove: (id: string) => send('borrar', { id }),
-  removeAll: () => send('todas'),
-  keep: (on: boolean) => send(on ? 'si' : 'no'),
-};
