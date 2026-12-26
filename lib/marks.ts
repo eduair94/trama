@@ -4,7 +4,8 @@ export type Bit = { text: string; strong?: boolean; href?: string };
 export type Block = { kind: 'text' | 'title'; bits: Bit[] } | { kind: 'list' | 'steps'; items: Bit[][]; from?: number };
 
 const LINK = /\[([^\]\n]+)\]\(([^()\s]+)\)/;
-const MARK = new RegExp(`${LINK.source}|\\*\\*([^*\\n]+)\\*\\*`);
+/** What is bold may begin with the star of a phone: ***0767**. */
+const MARK = new RegExp(`${LINK.source}|\\*\\*(\\*?[^*\\n]+)\\*\\*`);
 /** The words of a line, with what is bold and what is a link. */
 export function bitsOf(line: string, strong?: boolean): Bit[] {
   const found = MARK.exec(line);

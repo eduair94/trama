@@ -12,6 +12,11 @@ import { SITE } from './site';
 const PHONE = /(?<![\d$])(?:0800[ .-]?\d{4,5}|1950[ .-]?\d{4}|[24]\d{3}[ .-]?\d{4}|09\d[ .-]?\d{3}[ .-]?\d{3}|\*\d{4})(?!\d)/g;
 /** An address or a mail, also one that no mark makes a link: the reader can copy it. */
 const ADDRESS = /[^\s()[\]<>«»"]*(?:https?:\/\/|www\.|@\w|\w\.(?:uy|com|org|net|info|io|app)\b)[^\s()[\]<>«»"]*/gi;
+/** The star of *0767 is part of the number, and a model loses it among those of the bold words. */
+const withStar = (text: string) =>
+  text.replace(/(0800[ .-]?)?(\**)0767\b/g, (whole, toll: string | undefined, stars: string) =>
+    toll || stars.length % 2 ? whole : `${stars}*0767`,
+  );
 /** Digits written together, however the page parts them. */
 const joined = (text: string) => text.replace(/(\d)[ .-]+(?=\d)/g, '$1');
 const isIn = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
@@ -103,7 +108,7 @@ export class Evidence {
 
   /** The answer with links that lead somewhere, without the parts that have something wrong. */
   only(answer: string) {
-    const kept = answer
+    const kept = withStar(answer)
       .split(/\n{2,}/)
       .map((part) =>
         this.problemsIn(part).length === 0

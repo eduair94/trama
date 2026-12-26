@@ -39,6 +39,13 @@ describe('what an answer may say', () => {
     one.add(result, JSON.stringify(result));
     return one;
   };
+  test('the line of a mobile keeps its star, and is dialled whole', () => {
+    const one = new Evidence();
+    one.say('0800 0767 *0767');
+    const said = one.only('**0800 0767** o **0767**, 0767, *0767 y ***0767**');
+    expect(said).toBe('**0800 0767** o ***0767**, *0767, *0767 y ***0767**');
+    expect(blocksOf('***0767**')).toEqual([{ kind: 'text', bits: [{ text: '*0767', strong: true }] }]);
+  });
   test('an address that is there, also without the marks of a link', () => {
     expect(evidence().problemsIn('Mirá https://uno.example/a.')).toEqual([]);
     expect(evidence().problemsIn('Mirá https://uno.example/b o uno@dos.example')).toHaveLength(2);

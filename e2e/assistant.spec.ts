@@ -41,6 +41,10 @@ test('the keyboard sends it, stops it and asks again', async ({ page }) => {
   await expect(box(page)).toHaveValue('Esto tarda\n');
   await box(page).press('Enter');
   await expect(page.locator('main [role=status]')).toContainText('Busco en Trama');
+  // The second press of a double one does not stop it; one that comes later does.
+  await button(page, 'Parar').press('Enter');
+  await page.waitForTimeout(700);
+  await expect(button(page, 'Parar')).toBeVisible();
   await button(page, 'Parar').press('Enter');
   await expect(talk(page)).toContainText('Paraste la respuesta.');
   await expect(button(page, 'Volver a preguntar')).toHaveCount(1);
