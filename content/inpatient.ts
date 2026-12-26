@@ -28,7 +28,7 @@ const HUMAN_RIGHTS_2025: Source = {
   url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/2026-04/INFORME%20ANUAL%202025_INDDHH.pdf',
 };
 const RULING_539: Source = {
-  name: 'Suprema Corte de Justicia, sentencia 539 de 2024 (describe el hecho con detalle)',
+  name: 'Suprema Corte de Justicia, sentencia 539 de 2024 (cuenta cómo murió la persona)',
   url: 'https://www.poderjudicial.gub.uy/sites/default/files/2025-09/sentencia539-2024.pdf',
 };
 
@@ -74,7 +74,7 @@ export const CENTRES: Centre[] = [
       },
       {
         provider: 'ASSE',
-        says: 'El Hospital Pediátrico del Pereira Rossell le compró 900 días de internación en mayo de 2026.',
+        says: 'El Hospital Pediátrico del Pereira Rossell le compró en mayo de 2026 900 días de internación «para pacientes agudos con alta médica».',
         year: 2026,
         source: purchase(1338240, 'Compras Estatales, Compra Directa 7337/2026'),
       },
@@ -99,7 +99,7 @@ export const CENTRES: Centre[] = [
         text: 'En febrero murió una mujer que estaba internada ahí. La Fiscalía investiga y la familia demandó a la clínica, según Montevideo Portal. La clínica no respondió a las consultas de ese medio. Todavía nadie estableció si hubo responsabilidad.',
         sources: [
           {
-            name: 'Montevideo Portal, 2 de noviembre de 2026 (la nota nombra a la persona y da detalles)',
+            name: 'Montevideo Portal, 2 de noviembre de 2026 (la nota nombra a la persona y cuenta cómo murió)',
             url: 'https://www.montevideo.com.uy/Noticias/uc980498',
           },
         ],
@@ -142,7 +142,7 @@ export const CENTRES: Centre[] = [
       source: PARLIAMENT,
     },
     listed: LISTED_IN_2024,
-    answers: ['ingreso', 'visitas', 'lugar', 'dia'],
+    answers: ['ingreso', 'visitas', 'edades', 'lugar', 'dia'],
     precedents: [],
   },
   {
@@ -169,6 +169,7 @@ export const CENTRES: Centre[] = [
   },
   {
     slug: 'sanatorio-parque',
+    neighbourhood: 'Parque Carrasco',
     photos: [
       ...photosOf(
         { name: 'Sanatorio Parque, inicio', url: 'https://sanatorioparque.com.uy/' },
@@ -186,11 +187,12 @@ export const CENTRES: Centre[] = [
     reviews: { rating: 4.3, count: 18, stars: [13, 1, 2, 0, 2], url: map('Sanatorio Parque'), readOn: CHECKED_ON },
     agreements: [],
     listed: LISTED_IN_2024,
-    answers: ['lugar'],
+    answers: ['edades', 'equipo', 'lugar', 'dia'],
     precedents: [],
   },
   {
     slug: 'comeca-internacion-psiquiatrica',
+    neighbourhood: 'Santa Lucía',
     photos: [],
     agreements: [ofItsOwn('COMECA', { name: 'COMECA, Servicios', url: 'https://comeca.uy/web/servicios/' })],
     listed: LISTED_FOR_ACUTE,
@@ -208,7 +210,7 @@ export const CENTRES: Centre[] = [
       }),
     ],
     listed: LISTED_FOR_ACUTE,
-    answers: [],
+    answers: ['equipo', 'dia'],
     precedents: [],
   },
   {
@@ -230,7 +232,7 @@ export const CENTRES: Centre[] = [
       {
         year: 2025,
         stage: 'proven',
-        text: 'La Institución Nacional de Derechos Humanos visitó los lugares contratados para personas presas. Encontró poco personal de enfermería: dos auxiliares para 35 personas en un ala y dos para 39 en la otra. No vio actividades de recuperación ni de recreación.',
+        text: 'La Institución Nacional de Derechos Humanos visitó los lugares contratados para personas presas. Encontró poco personal de enfermería: dos auxiliares para 35 personas en un ala y dos para 39 en la otra, con un licenciado por ala que no está en todos los turnos. La atención médica, psicológica y social de esas personas no es de la clínica: está a cargo del Hospital Vilardebó.',
         sources: [HUMAN_RIGHTS_2025],
       },
       {
@@ -255,6 +257,7 @@ export const CENTRES: Centre[] = [
         provider: 'Asociación Española',
         says: 'Tenían un contrato que se renovó en abril de 2019, según la Suprema Corte. No sabemos si sigue.',
         year: 2019,
+        past: true,
         source: RULING_539,
       },
     ],

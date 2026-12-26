@@ -46,27 +46,26 @@ const NoPicture = () => (
 );
 
 const STAR = 'M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z';
-const FiveStars = ({ className }: { className: string }) => (
-  <svg viewBox="0 0 100 20" className={cx('h-4.5 w-22.5 max-w-none', className)}>
-    {[0, 20, 40, 60, 80].map((left) => (
-      <path key={left} d={STAR} transform={`translate(${left})`} fill="currentColor" />
-    ))}
-  </svg>
-);
+const Stars = ({ rating }: { rating: number }) => {
+  const five = [0, 20, 40, 60, 80].map((left) => <path key={left} d={STAR} transform={`translate(${left})`} fill="currentColor" />);
+  const width = rating * 20;
+  return (
+    <svg viewBox="0 0 100 20" aria-hidden="true" className="h-4.5 w-22.5 max-w-none forced-colors:hidden">
+      <g className="text-hair">{five}</g>
+      <svg viewBox={`0 0 ${width} 20`} width={width} height="20" className="text-link">
+        {five}
+      </svg>
+    </svg>
+  );
+};
 /** The figure says it; the stars only repeat it. */
 export const Rating = ({ reviews, big }: { reviews: Reviews; big?: boolean }) => (
   <p className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-    <strong className={cx('font-display leading-none', big ? 'text-h1' : 'text-h2')}>{decimal(reviews.rating, 1)}</strong>
-    <span aria-hidden="true" className="relative inline-block forced-colors:hidden">
-      <FiveStars className="text-hair" />
-      <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${(reviews.rating / 5) * 100}%` }}>
-        <FiveStars className="text-link" />
-      </span>
-    </span>
     <span className="text-small">
-      <span className="sr-only">de 5, según </span>
-      {plural(reviews.count, 'opinión', 'opiniones')} en Google
+      <strong className={cx('font-display leading-none', big ? 'text-h1' : 'text-h2')}>{decimal(reviews.rating, 1)}</strong> de 5
     </span>
+    <Stars rating={reviews.rating} />
+    <span className="text-small">{plural(reviews.count, 'opinión', 'opiniones')} en Google</span>
   </p>
 );
 
@@ -83,7 +82,7 @@ const Tags = ({ items }: { items: string[] }) => (
 
 const Meter = ({ total }: { total: number }) => (
   <div>
-    <p className="flex justify-between gap-3 text-small">
+    <p className="flex flex-wrap justify-between gap-x-3 text-small">
       <span>Puntaje</span>
       <strong className="tabular-nums">{total} de 100</strong>
     </p>
@@ -94,13 +93,13 @@ const Meter = ({ total }: { total: number }) => (
 );
 
 /** What is said of a centre that has no position, with its shape and its words. */
-const OpenCase = () => (
+export const OpenCase = ({ children }: { children?: string }) => (
   <p className="flex items-start gap-2 text-small font-bold text-alert">
     <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-0.5 size-4 shrink-0">
       <path d="M8 1.5 15 14.5H1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
       <path d="M8 6v4M8 11.5V13" stroke="currentColor" strokeWidth="2" />
     </svg>
-    Investigación abierta: sin puesto
+    Investigación abierta{children}
   </p>
 );
 
@@ -119,10 +118,7 @@ export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: 
           <NoPicture />
         )}
         {position && (
-          <p className="absolute top-3 left-3 flex h-12 min-w-12 items-center justify-center rounded-control bg-blue px-2.5 font-display text-h2 font-bold text-cream">
-            <span className="sr-only">Puesto </span>
-            {position}
-          </p>
+          <p className="absolute top-3 left-3 rounded-control bg-cream px-3 py-1.5 font-display font-bold text-night">Puesto {position}</p>
         )}
       </div>
       <div className="stack grow p-5">
@@ -130,10 +126,10 @@ export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: 
           {service.name}
         </TitleLink>
         <Small muted>{[neighbourhood, whereOf(service)].filter(Boolean).join(', ')}</Small>
-        {isOpen(centre) && <OpenCase />}
-        {reviews ? <Rating reviews={reviews} /> : <Small muted>Sin opiniones en Google</Small>}
+        {isOpen(centre) && <OpenCase>: sin puesto</OpenCase>}
+        {reviews ? <Rating reviews={reviews} /> : <Small muted>No encontramos opiniones en Google</Small>}
         <div>
-          <p className="mb-1.5 text-small font-bold">{providers.length ? 'Internan acá' : 'Convenios: no encontramos ninguno publicado'}</p>
+          <p className="mb-1.5 text-small font-bold">{providers.length ? 'Internan acá' : 'Convenios: no encontramos ninguno actual'}</p>
           {providers.length > 0 && (
             <Tags items={[...shown, ...(shown.length < providers.length ? [`y ${providers.length - shown.length} más`] : [])]} />
           )}
@@ -149,7 +145,7 @@ export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: 
   );
 };
 export const CentreCards = ({ centres, first }: { centres: (Shown | Listed)[]; first?: boolean }) => (
-  <ul className="grid grid-cols-1 gap-5 min-[40rem]:grid-cols-2 lg:grid-cols-3">
+  <ul className="grid grid-cols-1 gap-5 pt-3 min-[40rem]:grid-cols-2 lg:grid-cols-3">
     {centres.map((centre, index) => (
       <CentreCard key={centre.slug} centre={centre} first={first && index < 1} />
     ))}
@@ -189,10 +185,10 @@ export const Gallery = ({ photos }: { photos: Photo[] }) => {
   );
 };
 
-/** Goes before everything else about it: whoever is choosing has to know. */
+/** Before what the centre says of itself: whoever is choosing has to know. */
 export const Precedents = ({ centre }: { centre: Centre }) =>
   centre.precedents.length > 0 && (
-    <Section id="antecedentes" title="Hechos graves publicados" className="mb-9">
+    <Section id="antecedentes" title="Fallas y hechos graves publicados" className="mb-9">
       <ul>
         {centre.precedents.map(({ year, text, stage, sources }) => (
           <Row key={text}>
@@ -264,9 +260,9 @@ export const Score = ({ centre }: { centre: Listed }) => {
       <ul>
         {criteria.map((key) => (
           <Row key={key} compact>
-            <p className="flex justify-between gap-4">
+            <p className="flex flex-wrap justify-between gap-x-4">
               <span>{CRITERIA[key].label}</span>
-              <strong className="shrink-0 tabular-nums">
+              <strong className="tabular-nums">
                 {centre.points[key]} de {CRITERIA[key].most}
               </strong>
             </p>
@@ -274,9 +270,9 @@ export const Score = ({ centre }: { centre: Listed }) => {
         ))}
         {centre.penalty > 0 && (
           <Row compact>
-            <p className="flex justify-between gap-4">
-              <span>Problemas graves comprobados en los últimos {PENALTY.years} años</span>
-              <strong className="shrink-0 tabular-nums">−{centre.penalty}</strong>
+            <p className="flex flex-wrap justify-between gap-x-4">
+              <span>Falla encontrada por un juez u organismo público, últimos {PENALTY.years} años</span>
+              <strong className="tabular-nums">−{centre.penalty}</strong>
             </p>
           </Row>
         )}

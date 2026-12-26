@@ -28,6 +28,8 @@ export interface Agreement {
   says: string;
   /** Of the document; for a page without a date, of the day it was read. */
   year: number;
+  /** Nothing says that it goes on: it is told with its year, and neither gives points nor answers a filter. */
+  past?: true;
   source: Source;
 }
 /**
@@ -45,7 +47,11 @@ export interface Precedent {
   sources: Source[];
 }
 
-/** What its own page answers before somebody has to call. */
+/**
+ * What its own page answers before somebody has to call. The same measure for all: `edades` is there when it names at
+ * least one age it takes, `equipo` when it says who leads or which professions work there, `dia` when it names an
+ * activity or a group, `lugar` when the pictures are of the place itself.
+ */
 export const ANSWERS = {
   ingreso: 'Cómo se entra',
   visitas: 'Cómo son las visitas',
@@ -59,6 +65,7 @@ export type AnswerKey = keyof typeof ANSWERS;
 /** One entry of `content/inpatient.ts`. The rest (address, phones, how to get in) is in its service, with the same slug. */
 export interface Centre {
   slug: string;
+  /** Or the town, when it is not in the capital. */
   neighbourhood?: string;
   /** The first one is the one of its card. */
   photos: Photo[];
@@ -104,7 +111,7 @@ export const opinionPoints = ({ rating, count }: Pick<Reviews, 'rating' | 'count
   const fair = (START.count * START.rating + count * rating) / (START.count + count);
   return Math.round(((fair - 1) / 4) * CRITERIA.opiniones.most);
 };
-export const providersOf = (centre: Centre) => [...new Set(centre.agreements.map(({ provider }) => provider))];
+export const providersOf = (centre: Centre) => [...new Set(centre.agreements.filter(({ past }) => !past).map(({ provider }) => provider))];
 export const pointsOf = (centre: Centre): Record<Criterion, number> => ({
   opiniones: opinionPoints(centre.reviews),
   informacion: centre.answers.length * 5,
@@ -144,9 +151,11 @@ export function ranked(centres: Centre[]): Listed[] {
     })
     .sort((a, b) => b.total - a.total || a.service.name.localeCompare(b.service.name, 'es'));
   const placed = listed.filter((centre) => !isOpen(centre));
-  return listed.map((centre) =>
-    isOpen(centre) ? centre : { ...centre, position: placed.findIndex(({ total }) => total === centre.total) + 1 },
-  );
+  // The first card reads as the first of the order, so whoever has no position goes after those that do.
+  return [
+    ...placed.map((centre) => ({ ...centre, position: placed.findIndex(({ total }) => total === centre.total) + 1 })),
+    ...listed.filter(isOpen),
+  ];
 }
 export const LISTED = ranked(CENTRES.filter(({ halfway }) => !halfway));
 export const HALFWAY = CENTRES.filter(({ halfway }) => halfway).map(withService);
@@ -170,14 +179,21 @@ export const addressOf = (filters: Filters) => withFilters('/internacion', filte
  * `unsure`: nothing says which ages it takes. `mayTake`: it does not name the provider somebody chose, but says that it
  * works with many. Hiding either would read as "not for you".
  */
+/** An adult of any age is an adult: whoever looks for an older person sees those that take adults too. */
+const fitsAge = (para: Filters['para'], { people }: Service) =>
+  fits(para, people) || (listOf(para).includes('mayores') && people.includes('adultos'));
+/** It names no age, or not all of them (`unknowns` of its service). */
+export const isSilent = ({ people, unknowns }: Service) =>
+  people.every((person) => person === 'familias') || unknowns.some((line) => /edades recibe/.test(line));
 export function findCentres({ convenio, para, donde }: Filters, from = LISTED) {
   const near = from.filter((centre) => fits(donde, departmentsOf(centre.service)));
   const rest = near.filter((centre) => fits(convenio, providersOf(centre)));
-  const silent = ({ service }: Listed) => service.people.every((person) => person === 'familias');
   return {
-    found: rest.filter(({ service }) => fits(para, service.people)),
-    unsure: listOf(para).length ? rest.filter((centre) => !fits(para, centre.service.people) && silent(centre)) : [],
-    mayTake: near.filter((centre) => centre.claims && !rest.includes(centre) && (fits(para, centre.service.people) || silent(centre))),
+    found: rest.filter(({ service }) => fitsAge(para, service)),
+    unsure: listOf(para).length ? rest.filter((centre) => !fitsAge(para, centre.service) && isSilent(centre.service)) : [],
+    mayTake: near.filter(
+      (centre) => centre.claims && !rest.includes(centre) && (fitsAge(para, centre.service) || isSilent(centre.service)),
+    ),
   };
 }
 /** The ages that at least one centre names. */

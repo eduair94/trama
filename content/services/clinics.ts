@@ -213,7 +213,7 @@ export const CLINICA: Service[] = [
     mail: 'info@clinicadelospocitos.com.uy',
     site: 'https://clinicadelospocitos.com.uy/',
     hours: 'Administración: lunes a viernes de 9 a 18. Enfermería: las 24 horas.',
-    cost: 'No publica precios. Como referencia, Sanidad Militar le contrató en marzo de 2026 la internación de menores a $ 19.000 más impuestos por unidad. No es lo que se le cobra a una persona.',
+    cost: 'No publica precios. Como referencia, Sanidad Militar le contrató en marzo de 2026 la internación de menores a $ 19.000 más impuestos por día. No es lo que se le cobra a una persona.',
     unknowns: ['Precio', 'Si hace falta orden de un psiquiatra', 'Con qué mutualistas y seguros trabaja', 'Horario de visitas'],
     checkedOn: '2026-12-25',
     sources: [

@@ -2,7 +2,7 @@ import { Emergency, HelpBox, Report, StepList } from '@/components/blocks';
 import { CentreCards } from '@/components/centre';
 import { Filters as Narrow } from '@/components/filters';
 import { Table } from '@/components/table';
-import { Body, Box, Bullets, Columns, Day, Heading, Inside, Outside, Section, Small } from '@/components/ui';
+import { Body, Box, Bullets, Columns, Day, Details, Heading, Inside, Outside, Section, Small } from '@/components/ui';
 import { ADMISSION, ASK, CHECKED_ON, OWN_WARDS } from '@/content/inpatient';
 import { choicesOf, namesOf } from '@/lib/filters';
 import {
@@ -197,37 +197,39 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
             .
           </p>
           <p className="max-w-text">
-            Se restan {PENALTY.points} puntos si un juez o un organismo público comprobó un problema grave en su atención en los últimos{' '}
+            Se restan {PENALTY.points} puntos si un juez o un organismo público encontró una falla en su atención en los últimos{' '}
             {PENALTY.years} años.
           </p>
           <p className="max-w-text">
             Un centro con una investigación abierta por un daño grave durante la internación no tiene puesto hasta que se cierre. Lo
-            mostramos igual, con el dato a la vista.
+            mostramos al final, con el dato a la vista.
           </p>
-          <Table
-            sortable
-            caption="Puntos de cada centro"
-            columns={[
-              { label: 'Centro', text: true },
-              { label: 'Total' },
-              ...criteria.map((key) => ({ label: CRITERIA[key].label })),
-              { label: 'Resta' },
-            ]}
-            rows={LISTED.map((centre) => [
-              {
-                value: centre.service.name,
-                show: (
-                  <>
-                    <Inside href={`/servicios/${centre.slug}`}>{centre.service.name}</Inside>
-                    {isOpen(centre) && <span className="block text-small font-normal">sin puesto</span>}
-                  </>
-                ),
-              },
-              centre.total,
-              ...criteria.map((key) => centre.points[key]),
-              -centre.penalty || 0,
-            ])}
-          />
+          <Details summary="Ver los puntos de cada centro">
+            <Table
+              sortable
+              caption="Puntos de cada centro"
+              columns={[
+                { label: 'Centro', text: true },
+                { label: 'Total' },
+                ...criteria.map((key) => ({ label: CRITERIA[key].label })),
+                { label: 'Resta' },
+              ]}
+              rows={LISTED.map((centre) => [
+                {
+                  value: centre.service.name,
+                  show: (
+                    <>
+                      <Inside href={`/servicios/${centre.slug}`}>{centre.service.name}</Inside>
+                      {isOpen(centre) && <span className="block text-small font-normal">sin puesto</span>}
+                    </>
+                  ),
+                },
+                centre.total,
+                ...criteria.map((key) => centre.points[key]),
+                -centre.penalty || 0,
+              ])}
+            />
+          </Details>
         </Section>
       </Columns>
     </>

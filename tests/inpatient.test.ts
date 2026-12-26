@@ -12,10 +12,12 @@ import {
   findCentres,
   HALFWAY,
   isOpen,
+  isSilent,
   LISTED,
   opinionPoints,
   PENALTY,
   PROVIDERS,
+  providersOf,
   ranked,
   type Centre,
 } from '@/lib/inpatient';
@@ -116,9 +118,9 @@ describe('the order', () => {
       centre({ slug: c }),
     ]);
     expect(list.map(({ slug, position }) => [slug, position])).toEqual([
-      [a, undefined],
       [b, 1],
       [c, 2],
+      [a, undefined],
     ]);
   });
   test('the same points are the same position, and the same provider counts once', () => {
@@ -127,6 +129,7 @@ describe('the order', () => {
       centre({ slug: a, agreements: [agreement('A'), agreement('A')] }),
       centre({ slug: b, agreements: [agreement('B')] }),
     ]);
+    expect(providersOf(centre({ agreements: [{ ...agreement('A'), past: true }] }))).toEqual([]);
     expect(list.map(({ position, total }) => [position, total])).toEqual([
       [1, 25],
       [1, 25],
@@ -158,7 +161,11 @@ describe('filters', () => {
   test('whoever does not say its ages is shown apart, not hidden', () => {
     const { found, unsure } = findCentres({ para: 'adultos' });
     for (const { service } of found) expect(service.people).toContain('adultos');
-    for (const { service } of unsure) expect(service.people.filter((person) => person !== 'familias')).toEqual([]);
+    expect(unsure.length).toBeGreaterThan(0);
+    for (const { service } of unsure) expect(isSilent(service)).toBe(true);
+    expect(findCentres({ para: 'mayores' }).found.map(({ slug }) => slug)).toEqual(
+      expect.arrayContaining(['sanatorio-parque', 'sanatorio-villa-carmen', 'centro-klinos']),
+    );
     expect(findCentres({}).unsure).toEqual([]);
     expect(findCentres({}).found).toEqual(LISTED);
   });
