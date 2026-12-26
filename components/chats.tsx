@@ -43,7 +43,7 @@ function Kept({
   if (naming)
     return (
       <li className="py-2">
-        <form onSubmit={rename} className="space-y-2">
+        <form onSubmit={rename} data-in-place className="space-y-2">
           <div>
             <label htmlFor={id} className="mb-1 block font-bold">
               Nombre nuevo

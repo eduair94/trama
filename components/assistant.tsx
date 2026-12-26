@@ -362,7 +362,7 @@ export function Assistant({
         </div>
         <div
           className={cx(
-            'mx-auto w-full max-w-[calc(var(--container-text)+40px)] flex-1 px-5',
+            'chat-said mx-auto w-full max-w-[calc(var(--container-text)+40px)] flex-1 px-5',
             talking ? 'pt-4 pb-4 md:pt-8' : 'flex flex-col justify-center gap-6 py-6',
           )}
         >
@@ -409,7 +409,7 @@ export function Assistant({
                   </div>
                 )}
                 {!busy && last?.by === 'reader' && <Again onAgain={again} />}
-                <div ref={end} />
+                <div ref={end} className="scroll-mb-44" />
               </div>
             </section>
           )}

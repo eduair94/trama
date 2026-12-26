@@ -68,7 +68,7 @@ function KeyWay({ onChoose }: { onChoose: Choose }) {
     if ('models' in answer) onChoose({ by, key }, stays);
   };
   return (
-    <form onSubmit={send} className="space-y-4">
+    <form onSubmit={send} data-in-place className="space-y-4">
       <Field label="Empresa">
         {(ids) => (
           <select {...ids} value={by} onChange={({ target }) => setBy(target.value as ProviderId)} className={input}>

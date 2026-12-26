@@ -821,18 +821,19 @@
 }
 /* The conversation with the assistant (components/assistant.tsx). */
 @layer components {
-  /* The box covers the foot of the window: what the keyboard gets to stops over it, and the box itself does not move. */
+  /* The box covers the foot of the window: what the keyboard gets to in the conversation stops over it. */
+  .chat-said :is(a, button) {
+    @variant pinned {
+      scroll-margin-bottom: 11rem;
+    }
+  }
+  /* On a phone there is a bar under the header too. */
   html:has(.composer) {
     @variant pinned {
-      scroll-padding-bottom: 11rem;
-      /* On a phone there is a bar under the header too. */
       @media (width < 54rem) {
         --covered: calc(var(--spacing-header) + 4.5rem);
       }
     }
-  }
-  .composer :is(textarea, button) {
-    scroll-margin-bottom: -11rem;
   }
   /* The box and its buttons are one piece, and the whole of it says that somebody is writing. */
   .composer {

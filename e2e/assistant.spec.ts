@@ -100,6 +100,7 @@ test('conversations are renamed, deleted and brought back, and stay only where t
   await page.getByLabel('Nombre nuevo').fill('Mi trámite');
   await page.keyboard.press('Enter');
   await expect(list.last()).toContainText('Mi trámite');
+  await expect(page.locator('[data-arriving]')).toHaveCount(0);
   await choose('Borrar');
   await expect(list).toHaveCount(1);
   await expect(button(page, 'Deshacer')).toBeFocused();
@@ -148,6 +149,9 @@ test('without JavaScript the question goes to the search', async ({ browser, bas
 /** By the question: it says who answers, and opens where to change it. */
 const inSheet = (page: Page, name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true });
 const engine = (page: Page) => page.locator('form').getByRole('button', { name: /^Te contesta/ });
+/** Whether a key stays on the device, and whether it is only of this tab. */
+const keptKey = (page: Page) =>
+  page.evaluate(() => [localStorage, sessionStorage].map((store) => Boolean(store.getItem('asistente-motor'))));
 /** Stands for Puter: a guest gets in at once, and the model says the same to everybody. */
 const withPuter = (page: Page) =>
   page.addInitScript(() => {
@@ -206,17 +210,18 @@ test('a key of the reader is tried, answers what was waiting and is forgotten', 
   await inSheet(page, 'Usar esta clave').click();
   await expect(page.getByText('Google Gemini no aceptó esa clave')).toBeVisible();
   await page.getByLabel('Clave', { exact: true }).fill('clave-de-prueba');
+  await page.getByLabel('Recordar la clave en este aparato').check();
   await inSheet(page, 'Usar esta clave').click();
+  await expect(page.locator('[data-arriving]')).toHaveCount(0);
   await expect(talk(page)).toContainText('Respuesta con tu clave');
   await expect(talk(page)).toContainText('Escrita con Google Gemini');
-  const kept = () => page.evaluate(() => [localStorage, sessionStorage].map((store) => Boolean(store.getItem('asistente-motor'))));
-  expect(await kept()).toEqual([false, true]);
+  expect(await keptKey(page)).toEqual([true, false]);
   await engine(page).click();
   await inSheet(page, 'Elegir otro modelo').click();
   await page.getByLabel('Modelo').selectOption('gemini-3.5-pro');
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('asistente-motor'))).toContain('gemini-3.5-pro');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('asistente-motor'))).toContain('gemini-3.5-pro');
   await inSheet(page, 'Borrar la clave').click();
-  expect(await kept()).toEqual([false, false]);
+  expect(await keptKey(page)).toEqual([false, false]);
 });
 
 test('setting a key sends nothing else: neither a draft nor a stop', async ({ page }) => {
@@ -244,6 +249,8 @@ test('setting a key sends nothing else: neither a draft nor a stop', async ({ pa
   await expect(page.locator('main [role=status]')).toContainText('Busco en Trama');
   await setKey('clave-de-prueba');
   await expect(engine(page)).toHaveAccessibleName('Te contesta Google Gemini');
+  // Nobody said that it stays.
+  expect(await keptKey(page)).toEqual([false, true]);
   await expect(button(page, 'Parar')).toBeVisible();
   await expect(talk(page)).not.toContainText('Paraste la respuesta.');
   expect(asked).toHaveLength(1);
