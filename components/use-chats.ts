@@ -66,6 +66,8 @@ export function useChats(owner?: Owner) {
   const stuck = useRef(new Set<string>());
   /** New names that the account does not have yet. */
   const names = useRef(new Map<string, string>());
+  /** Another tab took these off the device: maybe because they are in the account now, which is being asked. */
+  const taken = useRef(new Set<Chat>());
 
   const change = (next: Partial<typeof state>) => {
     now.current = { ...now.current, ...next };
@@ -200,7 +202,8 @@ export function useChats(owner?: Owner) {
     const waits = () => now.current.home === 'ask' || (now.current.home === 'off' && !declined.current);
     if (!waits() || isTrouble(await remote.list()) || !waits()) return;
     const { chats, kept } = now.current;
-    change({ home: 'on', kept: false, chats: chats.filter(({ id }) => !kept || id === answering.current).map((chat) => toSave(chat)) });
+    const ofDevice = (chat: Chat) => (kept || taken.current.has(chat)) && chat.id !== answering.current;
+    change({ home: 'on', kept: false, chats: chats.filter((chat) => !ofDevice(chat)).map((chat) => toSave(chat)) });
     sync();
   };
 
@@ -214,15 +217,24 @@ export function useChats(owner?: Owner) {
     change({ chats: chatsInTab(who).map((chat) => toSave(chat)), kept: false });
     sync();
   });
-  const onStorage = useEffectEvent(() =>
+  const onStorage = useEffectEvent(() => {
+    const { home, kept, chats } = now.current;
+    if (home === 'on') return;
+    // At once: what this tab says next is written over what the other one just did.
+    const there = readChats(who);
+    if (!there.kept) {
+      if (kept) {
+        // This one stays with those it shows.
+        taken.current = new Set(chats);
+        change({ kept: false });
+      }
+      // In a page of an account, only its reader chooses the device: somebody else may be in now, and the choice be theirs.
+    } else if (kept || who === undefined) change(there);
     inLine(async () => {
       await lookForYes();
-      if (now.current.home === 'on') return;
-      const there = readChats(who);
-      // When another tab stops keeping them, this one stays with those it shows.
-      change(now.current.kept && !there.kept ? { kept: false } : there);
-    }),
-  );
+      taken.current.clear();
+    });
+  });
   /** Whoever comes back from another device finds what they said there. */
   const onBack = useEffectEvent(() => {
     if (document.visibilityState !== 'visible') return;

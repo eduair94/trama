@@ -392,6 +392,58 @@ describe('a device that others use too', () => {
   });
 });
 
+test.each([undefined, true, false])('what one said stays off the device when somebody else chooses it (%s)', async (keeps) => {
+  const reader = enter('carla@example.org', keeps);
+  const beto = enter('beto@example.org');
+  const hers = await open(reader);
+  hers.net = (what) => (what === 'guardar' ? 'fails' : 'ok');
+  await say(hers, 'secreto de carla');
+  hers.cookie = beto.token;
+  const his = await open(beto, { local: hers.local });
+  await say(his, 'de beto', Y);
+  on(his).keepOnDevice(true);
+  await hear(hers, 'storage');
+  await hear(hers, 'visibilitychange');
+  // Also once her page knows that she is out.
+  await hear(hers, 'storage');
+  await say(hers, 'secreto de carla y más');
+  await hear(his, 'storage');
+  expect([screen(his), wordsOf(JSON.parse(his.local.getItem('asistente')!))]).toEqual([['de beto'], ['de beto']]);
+  expect(screen(hers)).toEqual(['secreto de carla y más']);
+  expect(screen(await open(reader, { session: hers.session }))).toEqual(['secreto de carla y más']);
+});
+
+test.each([undefined, false])('two tabs that keep them on the device do not write over each other (%s)', async (keeps) => {
+  const beto = enter('beto@example.org', keeps);
+  const one = await open(beto);
+  await say(one, 'uno a');
+  on(one).keepOnDevice(true);
+  const two = await open(beto, { local: one.local });
+  await say(one, 'uno a sigue b');
+  // The other tab says something before the account answers it.
+  on(two);
+  heard.get('storage')!();
+  on(two).put(Y, turns('dos c'));
+  await rest();
+  expect(wordsOf(JSON.parse(one.local.getItem('asistente')!))).toEqual(['dos c', 'uno a sigue b']);
+});
+
+test('what is said while the account is asked is kept, off the device that another tab stopped using', async () => {
+  const beto = enter('beto@example.org');
+  const one = await open(beto);
+  await say(one, 'uno a');
+  on(one).keepOnDevice(true);
+  const two = await open(beto, { local: one.local });
+  on(one).keepInAccount();
+  await rest();
+  on(two);
+  heard.get('storage')!();
+  on(two).put(X, turns('uno a dos b'));
+  await rest();
+  expect(saved(beto)).toContain('uno a dos b');
+  expect([two.local.all(), two.session.all()]).toEqual([[], []]);
+});
+
 test('the one that was open of somebody else is not gone on with', async () => {
   const beto = enter('beto@example.org');
   const tab = await open(beto);
