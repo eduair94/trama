@@ -10,7 +10,8 @@ export const sideways = (inside: string) => {
   const page = document.documentElement.scrollWidth - width;
   if (page > 0) note('page', document.documentElement, page);
   for (const node of document.querySelectorAll<HTMLElement>(`${inside} *`)) {
-    if (node.parentElement?.closest('svg') || !node.checkVisibility({ visibilityProperty: true })) continue;
+    // Words only for who listens are one pixel wide on purpose.
+    if (node.closest('.sr-only') || node.parentElement?.closest('svg') || !node.checkVisibility({ visibilityProperty: true })) continue;
     const { left, right } = node.getBoundingClientRect();
     if (right === left) continue;
     const off = Math.max(right - width, -left);

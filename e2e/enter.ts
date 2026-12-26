@@ -6,7 +6,7 @@ export async function asSomebodyElse(page: Page) {
   // Only to this site: the other hosts of a test do not expect it.
   await page.route('**/*', (route) =>
     route.fallback(
-      new URL(route.request().url()).pathname.startsWith('/api/cuenta/')
+      /^\/api\/(cuenta\/|asistente)/.test(new URL(route.request().url()).pathname)
         ? { headers: { ...route.request().headers(), 'cf-connecting-ip': name } }
         : {},
     ),

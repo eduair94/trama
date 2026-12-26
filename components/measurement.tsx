@@ -8,6 +8,7 @@ import {
   GA_COOKIE_SECONDS,
   mayMeasure,
   stillAgrees,
+  UNMEASURED,
   withoutClickIds,
   type Tools,
 } from '@/lib/measurement';
@@ -174,6 +175,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
     // Where the browser has no cookieStore, and for a page the back button brings back.
     for (const name of ['pageshow', 'focus', 'visibilitychange']) window.addEventListener(name, stopUnlessAgreed, true);
     window.addEventListener('popstate', onBack, true);
+    window.addEventListener(UNMEASURED, close);
     window.addEventListener('pageshow', onShow);
     for (const name of PRESSES) window.addEventListener(name, onPress, true);
     window.addEventListener('click', onClick, true);
@@ -185,6 +187,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       store?.removeEventListener('change', stopUnlessAgreed);
       for (const name of ['pageshow', 'focus', 'visibilitychange']) window.removeEventListener(name, stopUnlessAgreed, true);
       window.removeEventListener('popstate', onBack, true);
+      window.removeEventListener(UNMEASURED, close);
       window.removeEventListener('pageshow', onShow);
       for (const name of PRESSES) window.removeEventListener(name, onPress, true);
       window.removeEventListener('click', onClick, true);

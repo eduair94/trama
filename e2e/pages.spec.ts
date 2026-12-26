@@ -84,6 +84,7 @@ const PAGES = [
   '/contacto?sobre=/ayuda',
   '/desarrolladores',
   '/buscar',
+  '/asistente',
   '/buscar?q=ansiedad',
   '/buscar?q=me+quiero+morir',
   '/buscar?q=nadaquever',
