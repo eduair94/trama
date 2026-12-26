@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { cardAddress, cardOf, CARD_SIZE, type Card } from './cards';
 import { PAGES, pageInfo, type PagePath } from './pages';
-import { absolute, SITE } from './site';
+import { absolute, SITE, TITLE_ROOM } from './site';
 
 interface Options {
   /** What the address asks for when it differs from the page's own: a filter or a page number. */
@@ -15,8 +15,7 @@ interface Options {
   article?: { published: string; modified: string };
 }
 
-/** What a search result shows of a title. One that fills it goes without the name of the site, which would only cut it. */
-const TITLE_ROOM = 60;
+/** A title that fills a search result goes without the name of the site, which would only cut it. */
 const fits = (title: string) => `${title} | ${SITE.name}`.length <= TITLE_ROOM;
 
 const image = (path: string, card: Card) => ({

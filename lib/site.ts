@@ -90,3 +90,6 @@ export const treatmentKeys = Object.keys(TREATMENTS) as [Treatment, ...Treatment
 
 /** What a health professional comes for; the general front page leaves the last two out. */
 export const PROFESSIONAL_TOPICS: Topic[] = ['normas', 'investigacion', 'llamados', 'agenda', 'trabajo'];
+
+/** Letters that a search result shows of a title. */
+export const TITLE_ROOM = 60;

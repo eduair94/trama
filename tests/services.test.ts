@@ -12,6 +12,7 @@ import {
   isOwnPage,
   kindKeys,
   ONLINE,
+  searchTitleOf,
   unsureServices,
   whereOf,
   type Service,
@@ -102,6 +103,35 @@ const LIST = [
   service({ slug: 'a', name: 'Ánfora', places: [{ department: 'Salto', city: 'Salto' }] }),
 ];
 const slugs = (filters: Parameters<typeof findServices>[0]) => findServices(filters, LIST).map((found) => found.slug);
+
+describe('the title for search results', () => {
+  const of = (over: Partial<Service>) => searchTitleOf(service({ slug: 'a', name: 'Aleros', places: [], phones: [], ...over }));
+  const salto = { department: 'Salto', address: 'Uruguay 1' };
+  test('names the phone and the address that its page has, and nothing else', () => {
+    expect(of({})).toBe('Aleros');
+    expect(of({ phones: [{ number: '2900 0000' }] })).toBe('Aleros: teléfono');
+    expect(of({ places: [{ department: 'Salto' }] })).toBe('Aleros');
+    expect(of({ places: [salto] })).toBe('Aleros: dirección');
+    expect(of({ places: [{ ...salto, phones: [{ number: '4730 0000' }] }] })).toBe('Aleros: teléfono y dirección');
+    expect(of({ places: [salto, { ...salto, address: 'Artigas 2' }], phones: [{ number: '1' }, { number: '2' }] })).toBe(
+      'Aleros: teléfonos y direcciones',
+    );
+  });
+  test('a number of another team, or that takes no calls, is not promised', () => {
+    expect(of({ phones: [{ number: '2900 0000', other: true }] })).toBe('Aleros');
+    expect(of({ phones: [{ number: '098 000 000', note: 'WhatsApp, sólo mensajes' }] })).toBe('Aleros');
+  });
+  test('what is added to a name of the directory never fills the result', () => {
+    const added = SERVICES.filter((entry) => !entry.searchTitle && searchTitleOf(entry) !== entry.name);
+    expect(added.length).toBeGreaterThan(50);
+    for (const entry of added) expect(searchTitleOf(entry).length, entry.slug).toBeLessThanOrEqual(60);
+  });
+  test('a name that fills the result or already explains itself stays alone', () => {
+    expect(of({ name: 'Helpers: apoyo emocional', places: [salto] })).toBe('Helpers: apoyo emocional');
+    expect(of({ name: 'N'.repeat(55), places: [salto] })).toBe('N'.repeat(55));
+    expect(of({ searchTitle: 'Otro', places: [salto] })).toBe('Otro');
+  });
+});
 
 describe('search', () => {
   test('without filters gives everything in alphabetical order, accents aside', () => expect(slugs({})).toEqual(['a', 'b', 'z']));

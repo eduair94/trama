@@ -1,6 +1,7 @@
 import { SERVICES } from '@/content/services';
 import type { Source } from './processes';
 import { chosenFrom, fits, given, listOf, lone, withFilters, wordsFrom, type Several } from './filters';
+import { TITLE_ROOM } from './site';
 import { plain } from './text';
 import { alsoCalled, isCrisis, stem, wordsOf } from './words';
 
@@ -124,6 +125,22 @@ export interface Service {
 export const ONLINE = 'En línea';
 const byName = (a: string, b: string) => a.localeCompare(b, 'es');
 export const departmentsOf = (service: Service) => [...new Set(service.places.map((place) => place.department))].sort(byName);
+/**
+ * The name and what most people look for next to it, when the page has it: "Aleros: teléfonos y direcciones". A name that
+ * fills a search result, or that already explains itself after a colon, stays alone.
+ */
+export function searchTitleOf({ name, searchTitle, phones, places }: Service) {
+  if (searchTitle) return searchTitle;
+  const numbers = new Set(
+    [...phones, ...places.flatMap((place) => place.phones ?? [])].flatMap(({ number, note, other }) =>
+      other || note?.includes('sólo mensajes') ? [] : number,
+    ),
+  );
+  const addresses = places.filter((place) => place.address).length;
+  const has = [numbers.size && (numbers.size > 1 ? 'teléfonos' : 'teléfono'), addresses && (addresses > 1 ? 'direcciones' : 'dirección')];
+  const title = `${name}: ${has.filter(Boolean).join(' y ')}`;
+  return !has.some(Boolean) || name.includes(':') || title.length > TITLE_ROOM ? name : title;
+}
 /** Departments with a place, and online last. */
 export const WHERE = [...[...new Set(SERVICES.flatMap(departmentsOf))].sort(byName), ONLINE];
 

@@ -1871,6 +1871,7 @@ export const DROGAS: Service[] = [
   {
     slug: 'narcoticos-anonimos',
     name: 'Narcóticos Anónimos Uruguay',
+    searchTitle: 'Narcóticos Anónimos Uruguay: teléfono las 24 horas',
     kind: 'drogas',
     runBy: 'sociedad-civil',
     people: [],
@@ -1935,6 +1936,7 @@ export const DROGAS: Service[] = [
   {
     slug: 'portal-amarillo',
     name: 'Portal Amarillo',
+    searchTitle: 'Portal Amarillo: teléfono, dirección y cómo se entra',
     kind: 'drogas',
     runBy: 'publico',
     people: ['adolescentes', 'adultos', 'familias'],

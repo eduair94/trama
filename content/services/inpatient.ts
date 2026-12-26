@@ -264,6 +264,7 @@ export const INTERNACION: Service[] = [
   {
     slug: 'hospital-vilardebo',
     name: 'Hospital Vilardebó',
+    searchTitle: 'Hospital Vilardebó: qué cambió, teléfono y dirección',
     kind: 'publico',
     runBy: 'publico',
     people: ['adultos'],
