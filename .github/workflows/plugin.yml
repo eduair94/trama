@@ -3,7 +3,7 @@ name: Plugin
 # What other programs install to ask Trama: the skill and plugin of plugins/trama, and the entry of the official MCP
 # registry (server.json). The zip stays at one address:
 # https://github.com/eduair94/trama/releases/download/skill/trama-skill.zip
-# A new version = the same number in server.json, both manifests, SKILL.md and lib/mcp.ts (tests/plugin.test.ts).
+# A new version = the same number in server.json, both manifests, SKILL.md and lib/tools.ts (tests/plugin.test.ts).
 
 on:
   push:
@@ -15,7 +15,22 @@ permissions:
   contents: read
 
 jobs:
+  # What the registry takes cannot be changed afterwards.
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx vitest run tests/plugin.test.ts tests/tools.test.ts
+
   skill:
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -34,6 +49,7 @@ jobs:
           gh release upload skill "$RUNNER_TEMP/trama-skill.zip" --clobber
 
   registry:
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # The registry takes GitHub's word for whose repository this is: there is no key.

@@ -22,9 +22,10 @@ as a therapist: help them reach a person.
 
 ## How to ask
 
-With the MCP server connected, call its tools. Without it, ask the same over HTTP:
-`GET https://tramasalud.uy/api/v1/<path>?<parameters>`, which answers JSON. `https://tramasalud.uy/api/openapi.json`
-describes every parameter. Write the words to look for in Spanish.
+With the MCP server connected, call its tools. Without it, ask the same over HTTP: `POST` to
+`https://tramasalud.uy/api/v1/<path>` with the parameters as a JSON body, so that what somebody asks about their health
+does not stay in an address. Only a client that cannot do it uses `GET` with the parameters in the address.
+`https://tramasalud.uy/api/openapi.json` describes every parameter. Write the words to look for in Spanish.
 
 | Somebody asks                                       | Tool                          | Path                          |
 | --------------------------------------------------- | ----------------------------- | ----------------------------- |
@@ -42,8 +43,8 @@ describes every parameter. Write the words to look for in Spanish.
 | apps, and what their studies found                  | `find_apps`                   | `apps`                        |
 | what the site has                                   | `site_sections`               | `sections`                    |
 
-`search` returns the passage that answers and an `id`; `fetch` with that `id` gives the page whole. For a procedure, read
-the page before listing papers or steps.
+`search` returns the passage that answers and an `id`; `fetch` with that `id` gives the page. When its `metadata.parts` is
+more than 1, ask for the rest with `part`. For a procedure, read the page before listing papers or steps.
 
 ## Rules for the answer
 
@@ -51,8 +52,9 @@ the page before listing papers or steps.
 - Link the page of Trama and, for a procedure or a right, the official source that the result names. Amounts and
   requirements change: tell the person to confirm them with the institution.
 - Never say that a psychiatrist, service or app is the best. The points that the page of inpatient centres gives come
-  from facts anybody can check and do not measure care: say so when you quote them. When a service comes with
-  `known_problems`, tell them with their status. Somebody who is only in the public register may not be seeing patients.
+  from facts anybody can check and do not measure care: say so when you quote them. Before you name one of those
+  centres, look it up with `find_services`: when it comes with `known_problems`, tell them with their status. One without a
+  position has an open investigation, whatever its total is. Somebody who is only in the public register may not be seeing patients.
 - No diagnosis from symptoms, no treatment, medicine or dose, and no advice to start, stop or change one. That is for
   whoever treats the person: show how to reach them.
 - Nothing about private people: patients, relatives, victims or accused.

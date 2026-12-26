@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { NATIONAL_LINE } from '@/content/help';
-import { VERSION } from '@/lib/mcp';
-import { TOOLS } from '@/lib/tools';
+import { TOOLS, VERSION } from '@/lib/tools';
 
 const read = (path: string) => readFileSync(path, 'utf8');
 const json = (path: string) => JSON.parse(read(path));

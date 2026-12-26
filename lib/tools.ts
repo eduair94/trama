@@ -608,6 +608,9 @@ export function answerOf({ run, name }: Tool, input: Record<string, unknown>): o
 export const inputProblems = (error: z.ZodError) =>
   error.issues.map(({ path, message }) => `${path.join('.') || 'input'}: ${message}`).join('; ');
 
+/** What the plugin, the skill and the MCP registry say too (`tests/plugin.test.ts`). It goes up when a tool or the skill changes. */
+export const VERSION = '1.0.0';
+
 /** For whoever uses any of the tools, a model above all. */
 export const INSTRUCTIONS = `${SITE.name} (${SITE.url}) publishes information on mental health in Uruguay: where to get help, services, benefits, rights, psychiatrists, official commitments, research and news, each fact with its source. Everything here is read only and in Spanish.
 

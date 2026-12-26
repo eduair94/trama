@@ -222,7 +222,7 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
                   show: (
                     <>
                       <Inside href={`/servicios/${centre.slug}`}>{centre.service.name}</Inside>
-                      {isOpen(centre) && <span className="block text-small font-normal">sin puesto</span>}
+                      {isOpen(centre) && <span className="block text-small font-normal">investigación abierta, sin puesto</span>}
                     </>
                   ),
                 },
