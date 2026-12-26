@@ -5,7 +5,7 @@ import { Doors, Emergency, HelpBox, Numbered } from '../blocks';
 import { ServiceList } from '../service';
 import { Table } from '../table';
 import { Box, Bullets, Card, Details, Inside, Row, Small } from '../ui';
-import { BarsChart, LinesChart, MapChart, NO_DATA, ShareChart } from './charts';
+import { BarsChart, cellOf, LinesChart, MapChart, ShareChart } from './charts';
 import { Cite, Rich } from './rich';
 
 interface Around {
@@ -105,11 +105,11 @@ const VIEWS: Views = {
   paths: ({ block, numbers }) => (
     <Box title={block.question} level={3}>
       <ul>
-        {block.options.map(({ when, then, href, label }) => (
+        {block.options.map(({ when, answer, href, label }) => (
           <Row key={when} compact>
             <h4 className="font-bold">{when}</h4>
             <p>
-              <Rich numbers={numbers}>{then}</Rich>
+              <Rich numbers={numbers}>{answer}</Rich>
             </p>
             {href && (
               <p>
@@ -169,12 +169,7 @@ const VIEWS: Views = {
   ),
   table: ({ block, ...rest }) => (
     <div>
-      <Table
-        caption={block.caption}
-        columns={block.columns}
-        rows={block.rows.map((row) => row.map((cell) => cell ?? NO_DATA))}
-        sortable={block.sortable}
-      />
+      <Table caption={block.caption} columns={block.columns} rows={block.rows.map((row) => row.map(cellOf))} sortable={block.sortable} />
       <Small muted>
         Fuente: <Named source={block.source} {...rest} />
       </Small>

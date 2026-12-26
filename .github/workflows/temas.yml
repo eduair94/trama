@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 26
@@ -27,3 +29,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx prettier --check content/temas
       - run: npm run temas --silent
+      # The quotes of what changed, word for word in the page they come from.
+      - name: Sources
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ]; then npm run temas --silent -- --fuentes; exit; fi
+          git diff -z --name-only --diff-filter=AMR "$BASE" HEAD -- ':(glob)content/temas/*.json' |
+            xargs -0 -r npm run temas --silent -- --fuentes

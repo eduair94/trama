@@ -33,6 +33,7 @@ Si no hay fuentes para responderlo bien, no se escribe: se elige otro tema.
 - Dosis, órdenes sobre la medicación, y decirle a quien lee que tiene algo.
 - Suicidio o autolesiones sin `"sensitive": true`. Nunca método, lugar, nota ni causa única.
 - Un enlace interno que no existe, o uno de afuera que no está entre las fuentes.
+- Unidades de dosis (mg, ml, gotas) en un gráfico o una columna.
 - Rayas largas, signos de exclamación y menos de 400 palabras o más de 3500.
 
 Y lo que ningún control ve: que la frase citada diga de verdad lo que la página afirma. Eso lo lee una persona u otro agente.
@@ -44,22 +45,22 @@ Se habla de personas, no de diagnósticos: «una persona con esquizofrenia». Nu
 
 ## Bloques
 
-| Tipo                            | Para                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------- |
-| `text`, `list`, `note`, `quote` | Párrafos, listas (`ordered`), un aviso aparte, una cita textual                 |
-| `steps`, `timeline`             | Qué hacer en orden; qué pasó y cuándo                                           |
-| `checklist`                     | Para llevar o preguntar                                                         |
-| `compare`                       | De dos a cuatro opciones lado a lado                                            |
-| `paths`                         | «Si te pasa esto, seguí por acá»                                                |
-| `questions`                     | Preguntas que se despliegan: lo importante no va sólo ahí                       |
-| `facts`                         | De una a cuatro cifras grandes                                                  |
-| `table`                         | Datos que se consultan; `null` es «sin datos», nunca 0                          |
-| `bars`, `lines`                 | Comparar cantidades; ver cómo cambian (el eje empieza en 0)                     |
-| `share`                         | Partes de un total que suman 100                                                |
-| `map`                           | Una cifra por departamento, mejor por habitante que en total                    |
-| `image`                         | Archivo de `imagenes/`, con `alt` que la describa y `credit`                    |
-| `help`, `emergency`             | La línea de ayuda; el 911 con señales                                           |
-| `services`, `links`             | Fichas del directorio por su dirección; páginas del sitio o fuentes para seguir |
+| Tipo                            | Para                                                                             |
+| ------------------------------- | -------------------------------------------------------------------------------- |
+| `text`, `list`, `note`, `quote` | Párrafos, listas (`ordered`), un aviso aparte, una cita textual                  |
+| `steps`, `timeline`             | Qué hacer en orden; qué pasó y cuándo                                            |
+| `checklist`                     | Para llevar o preguntar                                                          |
+| `compare`                       | De dos a cuatro opciones lado a lado                                             |
+| `paths`                         | «Si te pasa esto, seguí por acá»                                                 |
+| `questions`                     | Preguntas que se despliegan: lo importante no va sólo ahí                        |
+| `facts`                         | De una a cuatro cifras grandes                                                   |
+| `table`                         | Datos que se consultan; `null` es «sin datos», nunca 0; un número va como número |
+| `bars`, `lines`                 | Comparar cantidades; ver cómo cambian (el eje empieza en 0)                      |
+| `share`                         | Partes de un total que suman 100                                                 |
+| `map`                           | Una cifra por departamento (tres o más), mejor por habitante que en total        |
+| `image`                         | Archivo de `imagenes/`, con `alt` que la describa y `credit`                     |
+| `help`, `emergency`             | La línea de ayuda; el 911 con señales                                            |
+| `services`, `links`             | Fichas del directorio por su dirección; páginas del sitio o fuentes para seguir  |
 
 Un gráfico dice en su título qué mide, de quién y de cuándo. Dos cifras que cuentan cosas distintas no van en el mismo gráfico.
 
@@ -80,4 +81,4 @@ npm run temas -- --cargar                # a la base local, para verla con npm r
 ## Cambiar una que ya está
 
 Se corrige el archivo, con `checkedOn` de hoy y una línea en `updates` si cambió algo que alguien pudo haber leído. Si cambia de
-dirección, la anterior va en `formerly`. Borrar el archivo retira la página.
+dirección, la anterior va en `formerly`: sigue publicada hasta que la nueva pasa los controles. Borrar el archivo retira la página.

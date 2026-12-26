@@ -65,7 +65,11 @@ const linksOf = (piece: unknown): string[] => {
 
 /** What a page of the site is known by; `siblings` are the articles that come together with this one. */
 function leadsSomewhere(href: string, siblings: ReadonlySet<string>) {
-  const { pathname, searchParams } = new URL(href, 'https://example.org');
+  const here = 'https://example.org';
+  // `//other.site` and `/\other.site` start like ours and are not.
+  if (!URL.canParse(href, here)) return false;
+  const { origin, pathname, searchParams } = new URL(href, here);
+  if (origin !== here) return false;
   if (pageInfo(pathname)) return true;
   const list = pathname.slice(0, pathname.lastIndexOf('/'));
   if (list === '/temas' && siblings.has(pathname.slice('/temas/'.length))) return true;
@@ -73,6 +77,8 @@ function leadsSomewhere(href: string, siblings: ReadonlySet<string>) {
 }
 
 const DOSE = /\b\d+(?:[.,]\d+)? ?(?:mg|mcg|ug|ml|miligramos?|microgramos?|gotas|comprimidos?|pastillas?)\b/;
+/** What a figure of a chart or a column of a table can be measured in. */
+const DOSE_UNIT = /\b(?:mg|mcg|ug|ml|miligramos?|microgramos?|gotas)\b/;
 /** Said to a reader, it is a diagnosis or an order that only a professional can give. */
 const PRESCRIBES =
   /\b(?:deja|suspende|baja|subi|aumenta|cambia) (?:de tomar |la dosis|la medicacion|el antidepresivo|las pastillas)|\btenes (?:depresion|ansiedad|tdah|autismo|un trastorno)\b/;
@@ -187,6 +193,10 @@ export function problemsOfArticle(article: Article, { slugs, images, others }: A
     const found = pattern.exec(plainText);
     if (found) say(`El texto ${why}: «${found[0]}».`);
   }
+  const units = blocks.flatMap((block) =>
+    block.type === 'table' ? block.columns.map(({ label }) => label) : 'unit' in block ? [block.unit ?? ''] : [],
+  );
+  for (const unit of units.filter((one) => DOSE_UNIT.test(plain(one)))) say(`Mide en dosis: «${unit.trim()}».`);
   for (const line of written.filter((one) => NOT_OUR_STYLE.test(one))) say(`Sin rayas ni signos de exclamación: «${line.slice(0, 80)}».`);
 
   // Worth a page of its own.
@@ -211,8 +221,11 @@ export function problemsOfArticle(article: Article, { slugs, images, others }: A
   return problems;
 }
 
-/** Letters and digits only: a page puts spaces, line ends and marks where the reader does not see them, and a PDF joins "fi" in one sign. */
-const joined = (text: string) => plain(text.normalize('NFKD')).replace(/[^a-z0-9]+/g, '');
+/**
+ * Letters and digits only: a page puts spaces, line ends and marks where the reader does not see them, and a PDF joins "fi"
+ * in one sign. What stands between two digits stays, or "1,5" would be found in "15".
+ */
+const joined = (text: string) => plain(text.normalize('NFKD')).replace(/(?!(?<=\d)[.,]\d)[^a-z0-9]/g, '');
 /** The quotes that are not, word for word, in the text of the page they come from. */
 export function quotesNotIn(pageText: string, quotes: string[]) {
   const page = joined(pageText);

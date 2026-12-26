@@ -73,29 +73,29 @@
           "options": [
             {
               "when": "No sabés a quién pedirle hora",
-              "then": "Pedí la entrevista de salud mental en tu prestador. Después de escucharte, deciden si corresponde un tratamiento y cuál.[^msp-plazos]",
+              "answer": "Pedí la entrevista de salud mental en tu prestador. Después de escucharte, deciden si corresponde un tratamiento y cuál.[^msp-plazos]",
               "href": "/ayuda",
               "label": "Cómo pedir ayuda"
             },
             {
               "when": "Querés hablar de lo que te pasa y trabajarlo con tiempo",
-              "then": "Una psicóloga o un psicólogo. Todos los prestadores de salud tienen la obligación de dar atención psicológica.[^msp-prestaciones]",
+              "answer": "Una psicóloga o un psicólogo. Todos los prestadores de salud tienen la obligación de dar atención psicológica.[^msp-prestaciones]",
               "href": "/beneficios/psicoterapia-gratis-o-con-copago",
               "label": "Psicoterapia en tu prestador"
             },
             {
               "when": "Ya tomás medicación, o querés saber si te serviría",
-              "then": "Una o un psiquiatra. No dejes ni cambies lo que tomás por tu cuenta antes de esa consulta.",
+              "answer": "Una o un psiquiatra. No dejes ni cambies lo que tomás por tu cuenta antes de esa consulta.",
               "href": "/consulta",
               "label": "Cómo preparar la consulta"
             },
             {
               "when": "También tenés síntomas en el cuerpo",
-              "then": "Contáselo a tu médico de cabecera. Ningún análisis diagnostica un trastorno mental, pero algunos muestran si hay otra causa, como un problema de tiroides.[^medline]"
+              "answer": "Contáselo a tu médico de cabecera. Ningún análisis diagnostica un trastorno mental, pero algunos muestran si hay otra causa, como un problema de tiroides.[^medline]"
             },
             {
               "when": "No puede esperar",
-              "then": "Andá a una emergencia o llamá. No hace falta tener hora ni saber qué profesional corresponde.",
+              "answer": "Andá a una emergencia o llamá. No hace falta tener hora ni saber qué profesional corresponde.",
               "href": "/ayuda",
               "label": "Teléfonos para llamar ahora"
             }

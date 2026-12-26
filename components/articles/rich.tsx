@@ -10,7 +10,12 @@ const PIECE = /(\*\*[^*]+\*\*|\[\^[a-z0-9-]+\]|\[[^\]]+\]\([^)\s]+\))/;
 export const Rich = ({ children, numbers }: { children: string; numbers: ReadonlyMap<string, number> }): ReactNode =>
   children.split(PIECE).map((piece, index) => {
     if (index % 2 === 0) return <Dialable key={index}>{piece}</Dialable>;
-    if (piece.startsWith('**')) return <strong key={index}>{piece.slice(2, -2)}</strong>;
+    if (piece.startsWith('**'))
+      return (
+        <strong key={index}>
+          <Rich numbers={numbers}>{piece.slice(2, -2)}</Rich>
+        </strong>
+      );
     if (piece.startsWith('[^')) return <Cite key={index} id={piece.slice(2, -1)} numbers={numbers} />;
     const [, words, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(piece)!;
     return href!.startsWith('/') ? (

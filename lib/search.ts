@@ -11,7 +11,7 @@ import { SITES } from '@/content/sites';
 import { MEANINGS } from '@/content/treatments';
 import * as visit from '@/content/visit';
 import { NEEDS } from './apps';
-import { allArticles, articlePath, articlesVersion, CATEGORIES } from './articles';
+import { allArticles, articlePath, articlesVersion, labelOf } from './articles';
 import { AREAS, whereOf as whereGiven } from './benefits';
 import { pathOf } from './concerns';
 import { lone, withFilters } from './filters';
@@ -149,7 +149,7 @@ function articleEntries() {
           articlePath(article.slug),
           article.heading,
           article.description,
-          textsIn([article.searches, article.title, CATEGORIES[article.category].label, article.summary, article.sections]).join(' '),
+          textsIn([article.searches, article.title, labelOf(article.category), article.summary, article.sections]).join(' '),
         ),
       ),
     };

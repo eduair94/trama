@@ -140,8 +140,8 @@ export default function Method() {
       <p>
         Las páginas de <Inside href="/temas">Temas</Inside> responden preguntas que la gente hace en los buscadores de Uruguay. Las escribe
         la inteligencia artificial, que suma algunas cada día. Un programa comprueba que cada cifra y cada gráfico salgan de una frase
-        copiada de la fuente que se enlaza, y que no haya dosis ni diagnósticos. Antes de publicar, se vuelve a abrir cada fuente para ver
-        que esa frase esté. Ninguna persona las revisa antes de que salgan. Las ilustraciones hechas con IA lo dicen al pie.
+        copiada de la fuente que se enlaza, y que no haya dosis ni diagnósticos. Al sumar o cambiar una, otro programa abre cada fuente y
+        busca esa frase. Ninguna persona las revisa antes de que salgan. Las ilustraciones hechas con IA lo dicen al pie.
       </p>
       <h2>Guías de consulta y apps</h2>
       <p>

@@ -212,7 +212,7 @@ CREATE TABLE IF NOT EXISTS article_files (
   error TEXT NOT NULL DEFAULT ''
 );
 
--- What the site makes once for itself: the keys that sign its notices.
+-- What the site keeps for itself: the keys that sign its notices, and when it last read the pages of /temas.
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY,
   value TEXT NOT NULL

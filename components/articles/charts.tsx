@@ -20,11 +20,13 @@ interface Measure {
   unit?: string;
   digits?: number;
 }
-/** 1436 as "1.436" and 21.8 as "21,8". Its unit comes after. */
-export const written = (value: number, { unit = '', digits }: Measure) =>
-  (digits === undefined && Number.isInteger(value)
-    ? thousands(value)
-    : decimal(value, digits ?? 1).replace(/^\d+/, (whole) => thousands(Number(whole)))) + unit;
+/** 1436 as "1.436" and 21.8 as "21,8": every decimal it has, because what is shown is what the source says. Its unit comes after. */
+export function written(value: number, { unit = '', digits = 0 }: Measure = {}) {
+  const own = String(value).split('.')[1]?.length ?? 0;
+  const [whole, rest] = decimal(Math.abs(value), Math.max(digits, own)).split(',');
+  // "22 %" is never cut in two lines.
+  return (value < 0 ? '-' : '') + [thousands(Number(whole)), ...(rest ? [rest] : [])].join(',') + (unit === ' %' ? '\u00a0%' : unit);
+}
 
 const Chart = ({
   caption,
@@ -48,7 +50,13 @@ const Chart = ({
   </figure>
 );
 /** What a table shows where there is no figure: never a 0. */
-export const NO_DATA: Cell = { show: 'sin datos', value: null };
+const NO_DATA: Cell = { show: 'sin datos', value: null };
+/** A cell of a table of an article. What may be a year has no point in it. */
+export const cellOf = (cell: string | number | null): Cell => {
+  if (cell === null) return NO_DATA;
+  if (typeof cell === 'string' || (Number.isInteger(cell) && cell >= 1900 && cell <= 2100)) return cell;
+  return { show: written(cell), value: cell };
+};
 
 interface Around {
   note?: ReactNode;

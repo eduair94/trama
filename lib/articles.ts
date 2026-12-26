@@ -16,6 +16,8 @@ export const CATEGORIES = {
   datos: { label: 'Datos', about: 'Cifras oficiales y cómo leerlas.' },
 } as const;
 export type Category = keyof typeof CATEGORIES;
+/** The words for one that a version of the site before it does not know yet. */
+export const labelOf = (category: Category) => (CATEGORIES[category] as { label: string } | undefined)?.label ?? 'Otros temas';
 export const categoryKeys = Object.keys(CATEGORIES) as [Category, ...Category[]];
 
 /** Text with `**strong**`, `[words](address)` and `[^source]`, which becomes the number of that source. */
@@ -28,7 +30,8 @@ const words = z
   .refine((text) => !/\*\*|\]\(|\[\^/.test(text), 'va sin formato');
 const day = z.iso.date();
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const address = z.string().regex(/^(?:https:\/\/\S+|\/(?!\/)\S*)$/);
+/** A browser reads `\` as `/`: `/\other.site` would leave this one. */
+const address = z.string().regex(/^(?:https:\/\/[^\s\\]+|\/(?!\/)[^\s\\]*)$/);
 /** The `id` of a source: the figures of the block have to be in what is quoted from it. */
 const source = slug;
 const number = z.number().finite();
@@ -48,7 +51,7 @@ const BLOCKS = [
   z.strictObject({
     type: z.literal('paths'),
     question: words,
-    options: z.array(z.strictObject({ when: words, then: rich, href: address.optional(), label: words.optional() })).min(2),
+    options: z.array(z.strictObject({ when: words, answer: rich, href: address.optional(), label: words.optional() })).min(2),
   }),
   z.strictObject({
     type: z.literal('questions'),
@@ -116,7 +119,7 @@ const BLOCKS = [
     type: z.literal('map'),
     caption: words,
     /** One figure for each department that has one. The rest are shown as "sin datos". */
-    values: z.record(z.string(), number.nonnegative()),
+    values: z.record(z.string(), number.nonnegative()).refine((all) => Object.keys(all).length >= 3, 'hacen falta tres departamentos'),
     unit: z.string().max(16).optional(),
     digits: z.int().min(0).max(2).optional(),
     note: rich.optional(),
@@ -241,6 +244,9 @@ export const countByCategory = () =>
 /** Changes whenever an article does: for what is worth keeping in memory between two readers. */
 export const articlesVersion = () => get<{ v: string }>("SELECT count(*) || '-' || coalesce(max(loaded_at), '') v FROM articles")!.v;
 export const allArticles = () => all<Row>(`SELECT slug, doc FROM articles ${NEWEST}`).map(parsed);
+
+/** The setting that says when the files were last read whole. */
+export const ARTICLES_READ = 'articles_read_at';
 
 export const ARTICLE_IMAGES = '/imagenes';
 export interface ArticleImage {

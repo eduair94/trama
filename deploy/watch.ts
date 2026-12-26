@@ -14,6 +14,8 @@ export interface Health {
   ok: boolean;
   lastRead: string | null;
   failingSources: number;
+  /** When the files of /temas were last read whole. The version that is live may not say it yet. */
+  lastArticles?: string | null;
   /** `articles` came later: the version that is live may not say it yet. */
   waiting: Record<Waiting | 'unsorted' | 'unsent', number> & { articles?: number };
   newest?: Record<Waiting, number | null>;
@@ -21,16 +23,20 @@ export interface Health {
 
 /** What is wrong, by name: how much of it there is and, when it waits for a person, the last one. */
 export type Problems = Partial<
-  Record<Waiting | 'down' | 'reading' | 'sources' | 'unsorted' | 'unsent' | 'articles', { count: number; last?: number }>
+  Record<Waiting | 'down' | 'reading' | 'sources' | 'unsorted' | 'unsent' | 'articles' | 'pages', { count: number; last?: number }>
 >;
 type Name = keyof Problems;
 
 /** The site reads its sources every half hour. */
 const HOURS_WITHOUT_READING = 3;
+/** GitHub, where the pages of /temas come from, can fail for a while without anybody missing them. */
+const HOURS_WITHOUT_PAGES = 6;
 
 export function problemsOf(health: Health | undefined, at = new Date()): Problems {
   if (!health?.ok) return { down: { count: 1 } };
-  const isReading = at.getTime() - Date.parse(health.lastRead ?? '') < HOURS_WITHOUT_READING * 3_600_000;
+  const hoursSince = (moment: string) => (at.getTime() - Date.parse(moment)) / 3_600_000;
+  const isReading = hoursSince(health.lastRead ?? '') < HOURS_WITHOUT_READING;
+  const isWithoutPages = health.lastArticles && hoursSince(health.lastArticles) > HOURS_WITHOUT_PAGES;
   const { waiting, newest } = health;
   const person = (name: Waiting) => ({ count: waiting[name], last: newest?.[name] ?? 0 });
   const all: Problems = {
@@ -39,6 +45,7 @@ export function problemsOf(health: Health | undefined, at = new Date()): Problem
     unsorted: { count: waiting.unsorted },
     unsent: { count: waiting.unsent },
     articles: { count: waiting.articles ?? 0 },
+    pages: { count: isWithoutPages ? 1 : 0 },
     unwritten: person('unwritten'),
     held: person('held'),
     messages: person('messages'),
@@ -57,6 +64,8 @@ const SAYS: Record<Name, (count: number) => string> = {
     `Notas que no se pudieron escribir y no se vuelven a intentar solas: ${count}. El motivo está en el registro de «write», en el servidor.`,
   articles: (count) =>
     `Archivos de /temas que no pasan los controles y no se publicaron: ${count}. El motivo está en el registro de «collect», en el servidor.`,
+  pages: () =>
+    `Hace más de ${HOURS_WITHOUT_PAGES} horas que no se pueden traer las páginas de /temas. El motivo está en el registro de «collect», en el servidor.`,
   held: (count) => `Notas frenadas por los controles, para que las mires: ${count}.`,
   messages: (count) => `Mensajes sin leer: ${count}.`,
 };
@@ -68,6 +77,7 @@ const NOW_FINE: Partial<Record<Name, string>> = {
   sources: 'Todas las fuentes responden.',
   unsorted: 'Ya no hay publicaciones demoradas.',
   articles: 'Todos los archivos de /temas están publicados.',
+  pages: 'Las páginas de /temas se traen otra vez.',
 };
 const IN_PANEL: Name[] = ['held', 'messages'];
 

@@ -90,13 +90,13 @@
           "options": [
             {
               "when": "Hablar con alguien",
-              "then": "Buscá los teléfonos.[^plan]",
+              "answer": "Buscá los teléfonos.[^plan]",
               "href": "/ayuda",
               "label": "Ver los teléfonos"
             },
             {
               "when": "Entender una palabra",
-              "then": "Seguí leyendo esta página."
+              "answer": "Seguí leyendo esta página."
             }
           ]
         },

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { allArticles, type Article } from '@/lib/articles';
+import { allArticles, ARTICLES_READ, type Article } from '@/lib/articles';
 import { all, now, run, transaction } from '@/lib/db';
 import { SITE } from '@/lib/site';
 import { problemsOfArticle, readArticle } from './article-check';
@@ -33,7 +33,6 @@ export function fromFolder(folder = FOLDER): Files {
   return {
     list: [...names(''), ...names(IMAGES)]
       .filter((path) => isArticle(path) || isImage(path))
-      .sort()
       .map((path) => ({ path, sha: gitSha(read(path)) })),
     read,
   };
@@ -56,6 +55,8 @@ const MAX_IMAGE_BYTES = 400_000;
 /** Width and height of a WebP, from its header. */
 export function webpSize(bytes: Uint8Array) {
   const view = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  // Shorter than its own header: it was cut.
+  if (view.length < 30) return undefined;
   if (view.toString('latin1', 0, 4) !== 'RIFF' || view.toString('latin1', 8, 12) !== 'WEBP') return undefined;
   switch (view.toString('latin1', 12, 16)) {
     case 'VP8 ':
@@ -78,6 +79,15 @@ function problemOfImage(bytes: Uint8Array) {
   return undefined;
 }
 
+/** A check that breaks on what somebody wrote says no to that file, and the others go on. */
+function problemsBy(look: () => string[]) {
+  try {
+    return look();
+  } catch (error) {
+    return [`no se pudo revisar: ${(error as Error).message}.`];
+  }
+}
+
 /** Everything wrong with the files of a folder, by file. */
 export async function check(files: Files) {
   const problems = new Map<string, string[]>();
@@ -97,7 +107,7 @@ export async function check(files: Files) {
   }
   const slugs = new Set(files.list.filter(({ path }) => isArticle(path)).map(({ path }) => slugOf(path)));
   for (const article of articles) {
-    const found = problemsOfArticle(article, { slugs, images, others: articles });
+    const found = problemsBy(() => problemsOfArticle(article, { slugs, images, others: articles }));
     if (found.length) problems.set(`${article.slug}.json`, found);
   }
   return { articles, problems };
@@ -139,7 +149,8 @@ function saveImage(file: string, sha: string, bytes: Uint8Array) {
 
 /**
  * Brings what changed. A page that fails a check is not published, and one that was already there stays as it was; its
- * file is tried again each time, because the code it waits for may have come. A file that is gone takes its page away.
+ * file is tried again each time, because the code it waits for may have come. A file that is gone takes its page away,
+ * unless it only changed its name and the new one is not here yet.
  */
 export async function loadArticles(files: Files) {
   const known = new Map(
@@ -164,9 +175,11 @@ export async function loadArticles(files: Files) {
     }
   });
   const ready = came.filter((file) => file !== undefined);
+  const complete = ready.length === changed.length;
 
   const refuse = (path: string, sha: string, problems: string[]) => {
-    setFile(path, sha, problems.join('\n'));
+    // What it lacks may be in a file that did not arrive: nobody is told until all of them do.
+    if (complete) setFile(path, sha, problems.join('\n'));
     lines.push(`${path}: NO SE PUBLICA. ${problems.join(' ')}`);
   };
   for (const { path, sha, bytes } of ready.filter(({ path }) => isImage(path))) {
@@ -181,15 +194,33 @@ export async function loadArticles(files: Files) {
 
   const read = ready
     .filter(({ path }) => isArticle(path))
-    .map((file) => ({ ...file, ...readArticle(slugOf(file.path), new TextDecoder().decode(file.bytes)) }));
+    .map((file) => {
+      const text = new TextDecoder().decode(file.bytes);
+      return { ...file, text, ...readArticle(slugOf(file.path), text) };
+    });
   const images = new Set(all<{ file: string }>('SELECT file FROM article_images').map(({ file }) => file));
-  const slugs = new Set(files.list.filter(({ path }) => isArticle(path)).map(({ path }) => slugOf(path)));
-  const coming = read.flatMap(({ article }) => article ?? []);
-  const others = [...allArticles().filter(({ slug }) => slugs.has(slug) && !coming.some((one) => one.slug === slug)), ...coming];
-  for (const { path, sha, article, problems } of read) {
-    const found = article ? problemsOfArticle(article, { slugs, images, others }) : problems;
-    if (!article || found.length) {
-      refuse(path, sha, found);
+  const stored = allArticles().filter(({ slug }) => listed.has(`${slug}.json`));
+  const refused = new Map(read.filter(({ article }) => !article).map(({ path, problems }) => [path, problems]));
+  const isStored = ({ slug }: { slug: string }) => stored.some((one) => one.slug === slug);
+  // Those that readers already have go first: when two compete, the new one is refused.
+  const coming = read.flatMap(({ article }) => article ?? []).sort((one, other) => Number(isStored(other)) - Number(isStored(one)));
+  const alone = stored.filter(({ slug }) => !coming.some((one) => one.slug === slug));
+  // One that is refused is not there for the others to lead to: they are looked at again without it.
+  for (let before = -1; before < refused.size;) {
+    before = refused.size;
+    const left = coming.filter(({ slug }) => !refused.has(`${slug}.json`));
+    const slugs = new Set([...stored, ...left].map(({ slug }) => slug));
+    const others = [...alone];
+    for (const article of left) {
+      const found = problemsBy(() => problemsOfArticle(article, { slugs, images, others }));
+      if (found.length) refused.set(`${article.slug}.json`, found);
+      else others.push(article);
+    }
+  }
+  for (const { path, sha, article } of read) {
+    const found = refused.get(path);
+    if (!article || found) {
+      refuse(path, sha, found ?? []);
       continue;
     }
     transaction(() => {
@@ -199,12 +230,27 @@ export async function loadArticles(files: Files) {
     lines.push(`${path}: publicada`);
   }
 
-  for (const path of gone)
+  const waitsFor = (slug: string) => !complete || read.some(({ path, text }) => refused.has(path) && text.includes(`"${slug}"`));
+  const kept = gone.filter((path) => isArticle(path) && waitsFor(slugOf(path)));
+  for (const path of gone.filter((path) => isArticle(path) && !kept.includes(path)))
     transaction(() => {
-      if (isArticle(path)) run('DELETE FROM articles WHERE slug = ?', slugOf(path));
-      else run('DELETE FROM article_images WHERE file = ?', path.slice(IMAGES.length));
+      run('DELETE FROM articles WHERE slug = ?', slugOf(path));
       run('DELETE FROM article_files WHERE path = ?', path);
       lines.push(`${path}: retirada`);
     });
+  // A picture leaves after the last page that shows it.
+  const shown = new Set(
+    allArticles().flatMap(({ sections }) =>
+      sections.flatMap(({ blocks }) => blocks.flatMap((one) => (one.type === 'image' ? one.file : []))),
+    ),
+  );
+  for (const path of gone.filter((path) => isImage(path) && !shown.has(path.slice(IMAGES.length))))
+    transaction(() => {
+      run('DELETE FROM article_images WHERE file = ?', path.slice(IMAGES.length));
+      run('DELETE FROM article_files WHERE path = ?', path);
+      lines.push(`${path}: retirada`);
+    });
+  for (const path of kept) lines.push(`${path}: sigue publicada hasta que llegue la que la reemplaza`);
+  if (complete) run('INSERT INTO settings (name, value) VALUES (?1, ?2) ON CONFLICT (name) DO UPDATE SET value = ?2', ARTICLES_READ, now());
   return lines;
 }

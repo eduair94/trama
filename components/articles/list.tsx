@@ -1,4 +1,4 @@
-import { articlePath, CATEGORIES, type ArticleCard } from '@/lib/articles';
+import { articlePath, labelOf, type ArticleCard } from '@/lib/articles';
 import { Day, Entries, Entry, Section, Small, TitleLink } from '../ui';
 
 export const ArticleList = ({ articles, level = 3 }: { articles: ArticleCard[]; level?: 2 | 3 }) => (
@@ -10,7 +10,7 @@ export const ArticleList = ({ articles, level = 3 }: { articles: ArticleCard[]; 
         </TitleLink>
         <p>{article.description}</p>
         <Small muted>
-          {CATEGORIES[article.category].label}. Revisada el <Day day={article.checked_on} />.
+          {labelOf(article.category)}. Revisada el <Day day={article.checked_on} />.
         </Small>
       </Entry>
     ))}

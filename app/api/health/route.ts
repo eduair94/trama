@@ -1,3 +1,4 @@
+import { ARTICLES_READ } from '@/lib/articles';
 import { get } from '@/lib/db';
 import { today } from '@/lib/dates';
 import { fridayOf, waitingFor } from '@/lib/newsletter';
@@ -20,8 +21,11 @@ export function GET() {
     MAX_ATTEMPTS,
     new Date(Date.now() - 86_400_000).toISOString(),
   );
-  const articles = get<{ published: number; refused: number }>(
-    "SELECT (SELECT count(*) FROM articles) published, (SELECT count(*) FROM article_files WHERE error <> '') refused",
+  const articles = get<{ published: number; refused: number; last: string | null }>(
+    `SELECT (SELECT count(*) FROM articles) published,
+            (SELECT count(*) FROM article_files WHERE error <> '') refused,
+            (SELECT value FROM settings WHERE name = ?) last`,
+    ARTICLES_READ,
   );
   // The issue goes out on its Friday; the day after, whoever is still waiting for it is a problem.
   const friday = fridayOf(today());
@@ -40,6 +44,7 @@ export function GET() {
       stories: stories?.n ?? 0,
       lastStory: stories?.last ?? null,
       articles: articles?.published ?? 0,
+      lastArticles: articles?.last ?? null,
       lastRead: sources?.last ?? null,
       failingSources: sources?.failing ?? 0,
       waiting: { ...waiting, unwritten: (waiting?.unwritten ?? 0) + uncorrected(), unsent, articles: articles?.refused ?? 0 },

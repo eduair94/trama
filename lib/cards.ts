@@ -5,7 +5,7 @@ import { THEMES } from '@/content/research-vocabulary';
 import { longDate, shortDate, today } from './dates';
 import { EDITIONS, issueOf } from './newsletter';
 import { pageInfo, type Tone } from './pages';
-import { articleBySlug, CATEGORIES } from './articles';
+import { articleBySlug, labelOf } from './articles';
 import { AREAS, benefitBySlug, whereOf as whereGiven } from './benefits';
 import { concernAt, SECTIONS, type SectionKey } from './concerns';
 import { deadlines } from './processes';
@@ -118,7 +118,7 @@ const article = (slug: string): Card | undefined => {
   const found = articleBySlug(slug);
   return (
     found && {
-      kicker: CATEGORIES[found.category].label,
+      kicker: labelOf(found.category),
       title: found.heading,
       tone: 'blue',
       symbol: 'libro',
