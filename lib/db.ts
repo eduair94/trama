@@ -147,6 +147,16 @@ CREATE TABLE IF NOT EXISTS saved (
   created_at TEXT NOT NULL,
   PRIMARY KEY (account_id, story_id)
 );
+-- Conversations with the assistant, only of who asked for them to be kept here (accounts.keeps_chats).
+CREATE TABLE IF NOT EXISTS chats (
+  account_id INTEGER NOT NULL REFERENCES accounts (id) ON DELETE CASCADE,
+  id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  version INTEGER NOT NULL,
+  turns TEXT NOT NULL,
+  PRIMARY KEY (account_id, id)
+);
 -- Browsers that asked for notices. They go with the session they were asked in.
 CREATE TABLE IF NOT EXISTS devices (
   id INTEGER PRIMARY KEY,
@@ -234,6 +244,8 @@ const LATER_COLUMNS: { table: string; name: string; type: string; fill?: string 
   // What the reviewer answers to a message, and since when it is on its way: kept before sending, so a cut loses nothing.
   { table: 'messages', name: 'answer', type: "TEXT NOT NULL DEFAULT ''" },
   { table: 'messages', name: 'sending_at', type: 'TEXT' },
+  // Whether the conversations with the assistant are kept: 1 yes, 0 no, and nothing until the reader answers.
+  { table: 'accounts', name: 'keeps_chats', type: 'INTEGER' },
 ];
 
 function addLaterColumns(file: DatabaseSync) {

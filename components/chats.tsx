@@ -6,7 +6,8 @@ import { textOf, type Chat } from '@/lib/chats';
 import { dayOf, shortDate } from '@/lib/dates';
 import { input } from './search-input';
 import { Icon } from './symbols';
-import { Button, Notice, Small } from './ui';
+import { Box, Button, Inside, Notice, Small } from './ui';
+import type { Conversations, News } from './use-chats';
 
 /** Leaves it as a file of the reader. */
 function save(chat: Chat) {
@@ -25,12 +26,14 @@ function Kept({
   onOpen,
   onRename,
   onDelete,
+  onSave,
 }: {
   chat: Chat;
   open: boolean;
   onOpen: () => void;
   onRename: (title: string) => void;
   onDelete: () => void;
+  onSave: () => void;
 }) {
   const [naming, setNaming] = useState(false);
   const id = useId();
@@ -83,7 +86,7 @@ function Kept({
               <Menu.Item className={ITEM} onClick={() => setNaming(true)}>
                 Cambiar el nombre
               </Menu.Item>
-              <Menu.Item className={ITEM} onClick={() => save(chat)}>
+              <Menu.Item className={ITEM} onClick={onSave}>
                 Descargar
               </Menu.Item>
               <Menu.Item className={ITEM} onClick={onDelete}>
@@ -97,63 +100,128 @@ function Kept({
   );
 }
 
-/** The conversations of this browser, and whether they stay in it. `deleted`: what can still be brought back. */
-export function Chats({
-  chats,
-  shown,
-  kept,
-  deleted,
-  onOpen,
-  onRename,
-  onDelete,
-  onUndo,
-  onKeep,
-}: {
-  chats: Chat[];
-  shown?: string;
-  kept: boolean;
-  deleted?: Chat[];
-  onOpen: (id: string) => void;
-  onRename: (id: string, title: string) => void;
-  onDelete: (gone: Chat[]) => void;
-  onUndo: () => void;
-  onKeep: (kept: boolean) => void;
-}) {
-  const list = useRef<HTMLUListElement>(null);
+/** Asked once: what somebody asks here may tell something about their health, so nothing goes to the account before a yes. */
+export const KeepInAccount = ({ talks }: { talks: Conversations }) => (
+  <Box title="¿Guardo tus conversaciones en tu cuenta?" tone="wash">
+    <p>Así las seguís desde cualquier aparato donde entres.</p>
+    <Small>
+      Pueden decir algo de tu salud. Quedan en el servidor de Trama, nadie más las ve en el sitio y las podés borrar cuando quieras.{' '}
+      <Inside href="/privacidad#conversaciones">Cómo las guardamos</Inside>
+    </Small>
+    <div className="flex flex-wrap gap-2">
+      <Button type="button" strong onClick={talks.keepInAccount}>
+        Guardar en mi cuenta
+      </Button>
+      <Button type="button" onClick={talks.notInAccount}>
+        Ahora no
+      </Button>
+    </div>
+  </Box>
+);
+
+const NEWS: Record<News, string> = {
+  failed: 'No pudimos llegar a tu cuenta. Lo que hables queda en esta pestaña hasta que se pueda guardar.',
+  out: 'Se cerró tu sesión. Entrá de nuevo para ver tus conversaciones y guardar lo que hables.',
+  off: 'Elegiste no guardar conversaciones en tu cuenta. Lo que hables queda sólo en este navegador.',
+  twice: 'Esta conversación siguió también en otro aparato. Quedaron las dos en tu cuenta.',
+};
+/** What happened with the account, over the box where they write. */
+export const NewsOfChats = ({ news, enter, onAgain }: { news?: News; enter?: string; onAgain: () => void }) => (
+  <div aria-live="polite" className="text-small not-empty:pb-2">
+    {news && (
+      <p className="flex flex-wrap items-center gap-x-2">
+        {NEWS[news]}
+        {news === 'failed' && (
+          <Button type="button" quiet onClick={onAgain}>
+            Probar de nuevo
+          </Button>
+        )}
+        {news === 'out' && enter && (
+          <Inside href={enter} alone>
+            Entrar de nuevo
+          </Inside>
+        )}
+      </p>
+    )}
+  </div>
+);
+
+/** What cannot be brought back is asked twice. */
+function Sure({ children, sure, onYes }: { children: string; sure: string; onYes: () => void }) {
+  const [asking, setAsking] = useState(false);
+  if (!asking)
+    return (
+      <Button type="button" quiet className="-ml-2.5 text-left" onClick={() => setAsking(true)}>
+        {children}
+      </Button>
+    );
   return (
-    <div className="space-y-3">
-      {deleted && (
-        <div className="space-y-2">
-          <Notice>{deleted.length > 1 ? 'Borraste todas las conversaciones.' : 'Borraste la conversación.'}</Notice>
-          <Button
-            type="button"
-            autoFocus
-            onClick={() => {
-              onUndo();
-              list.current?.focus();
+    <div className="space-y-2 py-2">
+      <Notice tone="alert">{sure}</Notice>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          strong
+          onClick={() => {
+            setAsking(false);
+            onYes();
+          }}
+        >
+          Sí, borrarlas
+        </Button>
+        <Button type="button" autoFocus onClick={() => setAsking(false)}>
+          No
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/** Where they are, and how to change it. */
+function Where({ talks, enter, onLeave }: { talks: Conversations; enter?: string; onLeave: () => void }) {
+  const { chats, home, kept, onDevice } = talks;
+  if (home === 'on')
+    return (
+      <div className="space-y-1">
+        <Small muted>Están en tu cuenta: las seguís desde cualquier aparato donde entres.</Small>
+        {onDevice.length > 0 && (
+          <div className="space-y-2 py-2">
+            <p>
+              En este aparato {onDevice.length === 1 ? 'hay una conversación guardada' : `hay ${onDevice.length} conversaciones guardadas`}.
+            </p>
+            <Button type="button" onClick={talks.moveFromDevice}>
+              Pasar a mi cuenta
+            </Button>
+          </div>
+        )}
+        {chats.length > 0 && (
+          <Sure
+            sure="Se borran todas de tu cuenta. No se puede deshacer."
+            onYes={() => {
+              onLeave();
+              talks.removeAll();
             }}
           >
-            Deshacer
-          </Button>
-        </div>
-      )}
-      {!chats.length && !deleted && <p>Todavía no hay ninguna. Lo que preguntes queda acá, para volver a leerlo.</p>}
-      <ul ref={list} tabIndex={-1} aria-label="Tus conversaciones" className="space-y-1 outline-none focus-visible:shadow-none">
-        {chats.map((chat) => (
-          <Kept
-            key={chat.id}
-            chat={chat}
-            open={chat.id === shown}
-            onOpen={() => onOpen(chat.id)}
-            onRename={(title) => onRename(chat.id, title)}
-            onDelete={() => onDelete([chat])}
-          />
-        ))}
-      </ul>
+            Borrar todas
+          </Sure>
+        )}
+        <Sure
+          sure="Se borran las que hay en tu cuenta y las próximas quedan sólo en el navegador. No se puede deshacer."
+          onYes={() => {
+            onLeave();
+            talks.removeAll(true);
+          }}
+        >
+          Dejar de guardarlas en mi cuenta
+        </Sure>
+      </div>
+    );
+  return (
+    <div className="space-y-2">
       {chats.length > 0 && (
-        <div className="border-t border-hair pt-2">
+        <div>
           <label className="flex min-h-11 items-center gap-2.5">
-            <input type="checkbox" checked={kept} onChange={({ target }) => onKeep(target.checked)} className="tick" />
+            <input type="checkbox" checked={kept} onChange={({ target }) => talks.keepOnDevice(target.checked)} className="tick" />
             Guardarlas en este aparato
           </label>
           <Small muted>
@@ -162,12 +230,100 @@ export function Chats({
               : 'Se borran al cerrar la pestaña. Guardalas sólo si nadie más usa este aparato.'}
           </Small>
           {chats.length > 1 && (
-            <Button type="button" quiet className="mt-1 -ml-2.5" onClick={() => onDelete(chats)}>
+            <Button
+              type="button"
+              quiet
+              className="mt-1 -ml-2.5"
+              onClick={() => {
+                onLeave();
+                talks.remove(chats);
+              }}
+            >
               Borrar todas
             </Button>
           )}
         </div>
       )}
+      {home && (
+        <div className="space-y-2">
+          <Button type="button" onClick={talks.keepInAccount}>
+            Guardarlas en mi cuenta
+          </Button>
+          <Small muted>
+            Para seguirlas desde otro aparato. Pueden decir algo de tu salud.{' '}
+            <Inside href="/privacidad#conversaciones">Cómo las guardamos</Inside>
+          </Small>
+        </div>
+      )}
+      {!home && enter && (
+        <p>
+          <Inside href={enter} alone>
+            Entrá para seguirlas desde otro aparato
+          </Inside>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The conversations of the reader, and where they are. `enter`: where to sign in. `onLeave`: before the open one goes. */
+export function Chats({
+  talks,
+  enter,
+  onOpen,
+  onLeave,
+}: {
+  talks: Conversations;
+  enter?: string;
+  onOpen: (id: string) => void;
+  onLeave: () => void;
+}) {
+  const { chats, shown, deleted } = talks;
+  const list = useRef<HTMLUListElement>(null);
+  return (
+    <div className="space-y-3">
+      {deleted && (
+        <div className="space-y-2">
+          <Notice>{deleted.length > 1 && talks.home !== 'on' ? 'Borraste todas las conversaciones.' : 'Borraste la conversación.'}</Notice>
+          <Button
+            type="button"
+            autoFocus
+            onClick={() => {
+              talks.undo();
+              list.current?.focus();
+            }}
+          >
+            Deshacer
+          </Button>
+        </div>
+      )}
+      {!chats.length && !deleted && (
+        <p>
+          {talks.looking ? 'Buscando tus conversaciones…' : 'Todavía no hay ninguna. Lo que preguntes queda acá, para volver a leerlo.'}
+        </p>
+      )}
+      <ul ref={list} tabIndex={-1} aria-label="Tus conversaciones" className="space-y-1 outline-none focus-visible:shadow-none">
+        {chats.map((chat) => (
+          <Kept
+            key={chat.id}
+            chat={chat}
+            open={chat.id === shown}
+            onOpen={() => onOpen(chat.id)}
+            onRename={(title) => talks.rename(chat.id, title)}
+            onDelete={() => {
+              if (chat.id === shown) onLeave();
+              talks.remove([chat]);
+            }}
+            onSave={async () => {
+              const whole = await talks.whole(chat);
+              if (whole) save(whole);
+            }}
+          />
+        ))}
+      </ul>
+      <div className="border-t border-hair pt-2">
+        <Where talks={talks} enter={enter} onLeave={onLeave} />
+      </div>
     </div>
   );
 }

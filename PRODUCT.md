@@ -38,8 +38,8 @@ Boletín semanal, consulta rápida en guardia o consultorio, llegada desde Googl
 - `/temas` responde lo que la gente busca en Uruguay sobre salud mental. La tarea diaria suma al menos dos páginas por día (pedido del responsable, 2026-12-25). Una página que no agrega nada a lo que el sitio ya dice, o sin fuentes que la prueben, no se publica: se elige otro tema.
 - Contenido sobre suicidio: sigue las recomendaciones OPS/OMS para medios. Sin métodos, lugares, fotos ni causas simplificadas.
 - No diagnostica, no recomienda tratamientos, no hay chatbot de apoyo emocional. El asistente `/asistente` (pedido por el responsable el 2026-12-25) informa con lo que publica el sitio y enlaza cada página; ante un posible peligro muestra los teléfonos y no contesta el modelo. Quien pregunta elige quién escribe: la IA de Trama si la hay, Puter o su propia clave (pedido el 2026-12-26).
-- Nunca se guarda ni se infiere información de salud de una persona identificable.
-- La cuenta es optativa: sirve para seguir temas y compromisos públicos, guardar notas, recibir avisos y manejar el boletín. Leer no la necesita.
+- Nunca se infiere información de salud de una persona identificable, y no se guarda ninguna con una sola excepción: las conversaciones con el asistente de quien tiene cuenta y pide guardarlas ahí, para seguirlas desde otro aparato (pedido por el responsable el 2026-12-26). Sin ese sí quedan en su navegador; nadie las lee, no se miden y se borran en el momento.
+- La cuenta es optativa: sirve para seguir temas y compromisos públicos, guardar notas, recibir avisos, manejar el boletín y, si se pide, seguir las conversaciones con el asistente. Leer no la necesita.
 - Responsable visible en el sitio: Eduardo Airaudo.
 - Se publica sin revisión profesional, con un aviso visible en cada nota, hasta que haya quien revise. Los controles automáticos frenan lo que falla; el panel `/revision` marca lo revisado.
 
