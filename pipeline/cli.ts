@@ -1,4 +1,5 @@
 import { closeIssues } from '@/lib/newsletter';
+import { bringArticles } from './articles';
 import { collect } from './collect';
 import { sendIssues } from './newsletter';
 import { notify } from './notify';
@@ -17,7 +18,11 @@ const orTell = (what: string, lines: Promise<string[]>) =>
 
 /** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists` and `references` run every week in .github/workflows, and `research` has none: a person runs it and reads what changed. */
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
-  collect,
+  // The pages of /temas ride along: the timer that runs `collect` is on the server and knows no other name.
+  collect: async () => {
+    const pages = await orTell('temas', bringArticles());
+    return [...pages, ...(await collect())];
+  },
   triage,
   // The notices go right after what they are about, and then what the search of the pages knows. The timer that runs
   // `write` is on the server and knows no other name.

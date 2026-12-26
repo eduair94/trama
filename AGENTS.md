@@ -5,18 +5,18 @@ What the product is and is not: [PRODUCT.md](PRODUCT.md). Site text is Spanish f
 
 ## Map
 
-| Folder            | Holds                                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------------- |
-| `content/`        | Facts written by hand: commitments, help, data series, what is missing in research, corrections. No code |
-| `lib/`            | Rules without a framework: dates, database, stories, commitments, newsletter, requests                   |
-| `pipeline/`       | Scheduled jobs: read sources, sort, write, check, send. `cli.ts` lists them                              |
-| `components/`     | The only place with style. `ui.tsx` has the pieces every page is made of                                 |
-| `app/`            | Pages and form endpoints: they read `lib/` and compose `components/`                                     |
-| `tests/`          | Offline tests (vitest)                                                                                   |
-| `assets/`         | The font of the share images                                                                             |
-| `e2e/`            | The real build in a browser with made-up stories: accessibility, narrow screens, keyboard, no JavaScript |
-| `deploy/box13/`   | Server units, timers and the deploy gate                                                                 |
-| `deploy/watch.ts` | Looks at the live site from GitHub every half hour (`watch.yml`) and tells the owner what is wrong       |
+| Folder            | Holds                                                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/`        | Facts written by hand: commitments, help, data series, what is missing in research, corrections. No code. `temas/` is not part of the build |
+| `lib/`            | Rules without a framework: dates, database, stories, commitments, newsletter, requests                                                      |
+| `pipeline/`       | Scheduled jobs: read sources, sort, write, check, send. `cli.ts` lists them                                                                 |
+| `components/`     | The only place with style. `ui.tsx` has the pieces every page is made of                                                                    |
+| `app/`            | Pages and form endpoints: they read `lib/` and compose `components/`                                                                        |
+| `tests/`          | Offline tests (vitest)                                                                                                                      |
+| `assets/`         | The font of the share images                                                                                                                |
+| `e2e/`            | The real build in a browser with made-up stories: accessibility, narrow screens, keyboard, no JavaScript                                    |
+| `deploy/box13/`   | Server units, timers and the deploy gate                                                                                                    |
+| `deploy/watch.ts` | Looks at the live site from GitHub every half hour (`watch.yml`) and tells the owner what is wrong                                          |
 
 ## Rules that do not bend
 
@@ -68,6 +68,8 @@ What each piece is for and why it looks like that: [DESIGN.md](DESIGN.md).
 - **An app:** an entry in `content/apps.ts`, after reading that day its page in both stores for Uruguay, its maker's page, its privacy text and its studies in PubMed. It needs a known maker, a free way to use it, and a study, a public or non-profit maker, or a use that is only to communicate or organise. No chatbots that act as a therapist. A study counts only when it is about that app, and `improved` only with a comparison group of people like those it is for.
 - **A site of the directory `/recursos`:** an entry in `content/sites.ts`, after reading that day the page it links to and one that says who makes it. It informs, sells no treatment, and does not tell readers to leave one. One that already has an entry in `content/services/` is `withEntry`, so that its words live once. A place that sees people is a service, not a site.
 - **A step or question of the two care guides:** `content/visit.ts` (for the person) and `content/families.ts` (for relatives), with its page in `content/care-sources.ts`. What the law says goes with the law; a foreign guide is named as foreign.
+- **A page of `/temas`:** a file in `content/temas/`, by its [guide](content/temas/README.md); nothing is built or restarted. The job `collect` brings the folder from `main` every half hour and publishes what passes `pipeline/article-check.ts`; a version that fails leaves the one before, and the health page counts it. Before pushing: `npm run temas -- --fuentes <slug>`, which opens each source and looks for every quote, and somebody who did not write it reads that each quote says what the page says. A push that only touches that folder skips `ci.yml` and runs `temas.yml`, so the commit that is live stays the one before.
+- **A kind of block for those pages:** its shape in `BLOCKS` (`lib/articles.ts`), its look in `VIEWS` (`components/articles/`), its row in the guide and one of it in `e2e/temas/`. It goes live before the first page that uses it. Charts are drawn on the server with d3, without a script, and carry their figures as text or in a table.
 - **A psychiatrist:** never by hand in `content/psychiatrists.json`: `npm run jobs -- psychiatrists` writes it from the pages of the institutions and the register of the Ministry. `directory.yml` runs it every Monday, commits to `main` and starts CI; a red run lists what a person has to look at (lines with REVISAR). MP needs copies of its pages saved from a browser in `data/mp`. An institution is an entry in `content/institutions.ts` and a reader in `pipeline/psychiatrists.ts`; a private practice, an entry in `content/private-practice.ts`. The names the job rejects are for you, not for publishing. In the file, `people` have a known place of work and `others` are only in the register: their page says so and search engines skip it. The list on the page and `/api/psiquiatras` are the same function, `listingOf`.
 - **A LinkedIn profile:** an entry in `content/linkedin.ts`, only when it is open, names one person of the register and says they work in psychiatry. The page says that we only matched the name. Take nothing else from there.
 - **The map of psychiatrists:** the one of the page is made of links and works without JavaScript; `components/map-window.tsx` opens the same shapes over the whole window, and what a gesture does there a button or the list does too. Counts come from the directory by themselves; the figures of the survey and of other countries are in `content/coverage.ts`, and the text of the page draws conclusions from them that `tests/coverage.test.ts` checks.
