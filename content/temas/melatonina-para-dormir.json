@@ -1,0 +1,363 @@
+{
+  "title": "Melatonina para dormir: qué es, si sirve y cómo se vende",
+  "description": "Qué hace la melatonina, para qué hay pruebas y para qué no, si necesita receta en Uruguay, efectos, quién tiene que consultar antes y qué probar primero.",
+  "heading": "Melatonina: para qué sirve, para qué no y cómo se vende en Uruguay",
+  "summary": [
+    "La melatonina es una hormona que el cuerpo produce cuando oscurece y que ayuda a ordenar el sueño.[^nccih] En personas con insomnio parece adelantar el momento de dormirse, pero solo unos 7 a 12 minutos.[^medline]",
+    "En 2023, los siete medicamentos con melatonina registrados en Uruguay eran de «control médico recomendado»: para esa categoría no se exige receta.[^msp-2023][^decreto-categorias] Esa lista tiene más de tres años y puede haber cambiado: preguntá en la farmacia y consultá antes de tomarla."
+  ],
+  "category": "medicacion",
+  "searches": [
+    "melatonina",
+    "melatonina para dormir",
+    "melatonina para que sirve",
+    "melatonina uruguay",
+    "melatonina niños uruguay",
+    "melatonina gomitas uruguay",
+    "melatonina que es"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 5400 búsquedas por mes «melatonina», 720 «melatonina para dormir» y 50 «melatonina uruguay»; Google sugiere las demás",
+  "publishedOn": "2026-12-26",
+  "checkedOn": "2026-12-26",
+  "related": ["/trastornos/insomnio", "/adicciones/tranquilizantes", "/consulta", "/ayuda"],
+  "sections": [
+    {
+      "id": "que-es",
+      "title": "Qué es y qué hace",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "La produce el cerebro en respuesta a la oscuridad y ayuda a marcar la hora del reloj interno. La luz de noche puede frenarla.[^nccih] También puede dar sueño, y junto con sedantes puede causar demasiada somnolencia o problemas para respirar.[^medline]",
+            "La que se compra casi siempre está hecha en un laboratorio.[^nccih]"
+          ]
+        },
+        {
+          "type": "image",
+          "file": "dormitorio-de-noche.webp",
+          "alt": "Grabado de un dormitorio a oscuras: una persona duerme tapada, la lámpara está apagada, el celular quedó lejos, boca abajo sobre una silla, y por la ventana se ven la luna y los techos de la ciudad.",
+          "caption": "El cuerpo hace su propia melatonina cuando oscurece. La luz a la noche la frena.",
+          "credit": "Ilustración hecha con IA para Trama. No muestra a personas ni lugares reales."
+        }
+      ]
+    },
+    {
+      "id": "sirve",
+      "title": "Para qué hay pruebas y para qué no",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Puede ayudar",
+              "points": [
+                "En el síndrome de fase de sueño retrasada, cuando el sueño recién llega muy tarde: parece acortar lo que tardan en dormirse adultos jóvenes y niños.[^medline] No está claro que los beneficios superen los riesgos.[^nccih]",
+                "Con algunos síntomas del cambio de horario de un viaje largo en avión.[^medline]",
+                "En algunos niños con problemas de sueño, por poco tiempo y con seguimiento médico.[^nccih]"
+              ]
+            },
+            {
+              "title": "Ayuda poco o no está claro",
+              "points": [
+                "Insomnio: acorta un poco lo que se tarda en dormirse, y no está claro que se duerma más tiempo.[^medline]",
+                "Insomnio de un mes o más: dos guías médicas de Estados Unidos no vieron pruebas suficientes para recomendarla.[^nccih]"
+              ]
+            },
+            {
+              "title": "No parece servir",
+              "points": [
+                "Para dormir mejor cuando se trabaja en turnos rotativos o de noche.[^medline]",
+                "Para aliviar los síntomas al dejar las benzodiacepinas.[^medline]",
+                "Para la depresión: no parece mejorarla y en algunas personas podría empeorarla.[^medline]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "7 a 12 minutos",
+              "label": "es lo que parece adelantar el sueño en personas con insomnio, según MedlinePlus",
+              "source": "medline"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-uruguay",
+      "title": "Cómo se vende en Uruguay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "En julio de 2023 el Ministerio de Salud Pública respondió qué productos con melatonina tenía registrados.[^msp-2023] Es la lista oficial más nueva que pudimos leer."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Productos con melatonina registrados en el MSP en 2023, según cómo están clasificados",
+          "columns": [
+            {
+              "label": "Registrado como",
+              "text": true
+            },
+            {
+              "label": "Condición de venta",
+              "text": true
+            },
+            {
+              "label": "Qué quiere decir",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Medicamento", "Control médico recomendado", "Es una categoría de la norma uruguaya: la explicamos abajo"],
+            ["Suplemento dietario (un solo producto)", "Venta libre", "No se le pueden atribuir efectos terapéuticos"]
+          ],
+          "source": "msp-2023"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Eran siete medicamentos y un solo suplemento: un comprimido de triptófano con melatonina, magnesio y vitamina B6. El registro de ese suplemento valía hasta julio de 2024 y no pudimos confirmar si se renovó.[^msp-2023]",
+            "«Control médico recomendado» es una categoría de la norma uruguaya. Para comprar esos medicamentos no se exige receta, pero su consumo prolongado o inoportuno puede traer algún perjuicio, aunque no grave ni irreversible.[^decreto-categorias]",
+            "Un suplemento dietario es otra cosa: está pensado para completar la dieta de personas sanas. No puede atribuirse efectos de tratamiento ni llevar ingredientes con propiedades terapéuticas, y el ministerio aclaró que con la melatonina también debe cumplirse esa regla.[^msp-2023]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Gomitas y productos comprados por internet",
+          "text": [
+            "En Estados Unidos, un estudio de 2023 analizó 25 productos de gomitas con melatonina: en 22 la etiqueta no era exacta, y la mayoría tenía más de lo que decía.[^nccih] No encontramos un análisis así de lo que se vende en Uruguay. Mirá que el envase tenga número de registro del MSP y preguntá en la farmacia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuidados",
+      "title": "Efectos y con quién hablar antes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Los efectos más comunes son dolor de cabeza, somnolencia, mareos y náuseas.[^medline] Como puede dar sueño, no manejes ni uses máquinas o bicicleta después de tomarla, y evitá el alcohol.[^nhs] Los efectos de usarla mucho tiempo no están claros.[^nccih]"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Consultá antes de tomarla si",
+          "items": [
+            "Estás embarazada o buscás un embarazo: hasta que se sepa más, es mejor no usarla.[^medline] Amamantando tampoco se suele usar.[^nhs]",
+            "Tenés epilepsia, problemas de hígado o de riñón, o una enfermedad autoinmune.[^nhs]",
+            "Te diagnosticaron depresión: puede empeorar los síntomas.[^medline]",
+            "Tenés demencia, o cuidás a alguien que la tiene: una guía médica de Estados Unidos recomienda no usarla.[^nccih]",
+            "Te hicieron un trasplante o te diagnosticaron un problema de coagulación.[^medline]",
+            "Tomás otra medicación, como ibuprofeno u otros antiinflamatorios, anticoagulantes, algunos antidepresivos, remedios para las convulsiones, otros que dan sueño o pastillas anticonceptivas.[^nhs]",
+            "Tomás medicación para la presión o para la diabetes.[^medline]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Si ya tomás medicación para dormir, no la cambies ni la dejes por tu cuenta para pasar a la melatonina: hablalo con quien te la recetó."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ninos",
+      "title": "Niñas, niños y adolescentes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "No es un caramelo. Solo se usa cuando hay una necesidad médica,[^medline] y antes hay que hablar con su pediatra. Falta información sobre qué pasa si la usan mucho tiempo y, como es una hormona, no se sabe si puede afectar la pubertad.[^nccih]",
+            "No hay una guía general para el sueño infantil. Las que existen para algunas condiciones recomiendan empezar por los hábitos de sueño y orientar a la familia; si hace falta, se suma un medicamento.[^nccih]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Guardala lejos de su alcance",
+          "text": [
+            "Las gomitas parecen golosinas. En Estados Unidos hubo unas 11.000 consultas en emergencia entre 2019 y 2022 por niños de hasta 5 años que tomaron melatonina sin que nadie los viera; muchos casos fueron con productos saborizados, como las gomitas.[^nccih] Si pasa, llamá enseguida al CIAT, el centro de toxicología, al 1722, aunque parezca estar bien y con el envase a mano.[^ciat] Si le cuesta respirar o no se despierta, llamá a tu emergencia móvil, al 105 o al 911.[^inau]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-probar",
+      "title": "Si te cuesta dormir, por dónde empezar",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Qué te está pasando?",
+          "options": [
+            {
+              "when": "Dormís mal hace unos días",
+              "answer": "Probá con horarios fijos y menos luz a la noche: la luz frena la melatonina que hace tu cuerpo.[^nccih]",
+              "href": "/trastornos/insomnio",
+              "label": "Qué ayuda a dormir mejor"
+            },
+            {
+              "when": "Hace un mes o más",
+              "answer": "Pedí hora con tu médico de cabecera. Lo que se recomienda primero para el insomnio que dura es una terapia psicológica, la terapia cognitivo conductual para el insomnio.[^nccih]",
+              "href": "/consulta",
+              "label": "Cómo preparar la consulta"
+            },
+            {
+              "when": "Tomás pastillas para dormir y querés dejarlas",
+              "answer": "No las dejes de golpe. Hacelo con quien te las recetó. Si son benzodiacepinas, la melatonina no parece aliviar los síntomas de dejarlas.[^medline]",
+              "href": "/adicciones/tranquilizantes",
+              "label": "Tranquilizantes y pastillas para dormir"
+            },
+            {
+              "when": "No dormís y además estás muy mal de ánimo",
+              "answer": "No esperes a que se arregle el sueño: podés hablar hoy con alguien, gratis y a toda hora.",
+              "href": "/ayuda",
+              "label": "Teléfonos para llamar ahora"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuántos productos con melatonina están registrados hoy. El listado en línea del MSP no abrió el día que escribimos esta página, y la respuesta oficial que usamos es de 2023.",
+    "Si cambió la forma de venta después de 2023, y si hoy algún producto pide receta.",
+    "Cuánto cuesta. Los precios cambian entre farmacias y no encontramos una lista oficial.",
+    "Un análisis de la cantidad real de melatonina en los productos que se venden en Uruguay."
+  ],
+  "sources": [
+    {
+      "id": "msp-2023",
+      "name": "Respuesta 1/3333/2023 a un pedido de información sobre productos con melatonina",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-08/RESPUesta%20y%20resoluci%C3%B3n3333_removed.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Montevideo, 27 de julio de 2023.",
+        "especialidad farmacéutica, control médico recomendado, registro vigente",
+        "Sub clasificación: Suplemento dietario",
+        "Condiciones de venta: venta libre",
+        "formulados para complementar la dieta normal de personas sanas",
+        "A los suplementos dietarios no pueden atribuirse efectos terapéuticos",
+        "En el caso específico de la melatonina, debe cumplirse lo expresado anteriormente.",
+        "Período de validez del registro: 05/07/2019- 05/07/2024",
+        "ni contener en su formulación ingredientes a los cuales se les pueda adjudicar propiedades terapéuticas",
+        "el único producto registrado con melatonina en Sector Alimentos",
+        "TRIPTOFANO CON MELATONINA+MAGNESIO Y VITAMINA B6"
+      ]
+    },
+    {
+      "id": "decreto-categorias",
+      "name": "Decreto 18/989, categorías de venta de los medicamentos, artículo 5",
+      "url": "https://www.impo.com.uy/bases/decretos/18-1989",
+      "by": "IMPO, en la redacción del Decreto 493/990",
+      "kind": "norma",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Medicamentos de control médico recomendado.",
+        "incluirán aquellos medicamentos para cuya dispensación no será exigible receta profesional",
+        "un cierto riesgo de perjuicio para la salud, aunque no grave ni irreversible, puede derivar de su consumo prolongado o inoportuno"
+      ]
+    },
+    {
+      "id": "nccih",
+      "name": "Melatonin: What You Need To Know",
+      "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+      "by": "Centro Nacional de Salud Complementaria e Integral, Institutos Nacionales de Salud de Estados Unidos",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Melatonin is a hormone that your brain produces in response to darkness.",
+        "Being exposed to light at night can block melatonin production.",
+        "most often they’re made synthetically",
+        "When symptoms last a month or longer, it’s called chronic insomnia.",
+        "there’s not enough strong evidence on the effectiveness or safety of melatonin supplementation for chronic insomnia to recommend its use",
+        "strongly recommend the use of cognitive behavioral therapy for insomnia (CBT-I) as an initial treatment for insomnia",
+        "guidelines for specific conditions recommend behavioral treatments, such as good bedtime habits and parent education, as an initial treatment that may be supplemented with medicines",
+        "it’s possible that melatonin supplements could affect hormonal development, including puberty",
+        "Parents considering giving their children melatonin should first speak with a health care provider",
+        "A 2023 study found that 22 out of 25 over-the-counter melatonin gummy products were inaccurately labeled.",
+        "Most had more than the label said",
+        "estimated that from 2019 to 2022, 11,000 emergency department visits were for unsupervised melatonin ingestion by children 5 years and younger",
+        "The possible long-term side effects of melatonin use are unclear.",
+        "it’s uncertain whether the benefits outweigh the possible harms",
+        "recommend against melatonin use by people with dementia",
+        "There are no overall guidelines on the best approach to improving sleep in children.",
+        "many of the incidents involved ingestion of flavored products such as gummies"
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Melatonina",
+      "url": "https://medlineplus.gov/spanish/druginfo/natural/940.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "parece acortar el tiempo que tardan en conciliar el sueño las personas con insomnio, pero solo unos 7 a 12 minutos",
+        "No está claro si afecta la cantidad de tiempo que pasa durmiendo.",
+        "Tomar melatonina por vía oral parece acortar el tiempo necesario para conciliar el sueño en adultos jóvenes y niños con esta condición.",
+        "puede mejorar ciertos síntomas del desfase horario",
+        "no parece mejorar los problemas para dormir en las personas que trabajan por turnos",
+        "no reduce los síntomas de abstinencia en personas con insomnio que han dejado de tomar estos medicamentos",
+        "no parece reducir los síntomas de la depresión y podría empeorarlos en algunas personas",
+        "puede causar algunos efectos secundarios como dolor de cabeza, somnolencia, mareos y náuseas",
+        "La melatonina solo debe usarse en niños con una necesidad médica",
+        "puede hacer que el azúcar en sangre baje demasiado",
+        "puede hacer que la presión arterial baje demasiado",
+        "Tomar melatonina con medicamentos sedantes puede causar problemas respiratorios y / o demasiada somnolencia",
+        "Receptores de trasplantes",
+        "podría empeorar la hemorragia en personas con trastornos hemorrágicos",
+        "Hasta que se sepa más, es mejor no usar melatonina durante el embarazo o intentar quedar embarazada.",
+        "mientras se intenta quedar embarazada"
+      ]
+    },
+    {
+      "id": "nhs",
+      "name": "Melatonin",
+      "url": "https://www.nhs.uk/medicines/melatonin/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Do not drive, ride a bike or use machinery after you take melatonin because it can make you sleepy.",
+        "you have epilepsy",
+        "you have liver or kidney problems",
+        "you have an autoimmune condition, such as lupus or psoriasis",
+        "Melatonin is not usually used while breastfeeding",
+        "Melatonin is not usually used during pregnancy.",
+        "medicines that can cause drowsiness, such as zopiclone",
+        "some types of antidepressants, such as fluvoxamine",
+        "medicines used to treat seizures, such as carbamazepine",
+        "the combined contraceptive pill",
+        "Try to avoid alcohol while taking melatonin",
+        "such as ibuprofen"
+      ]
+    },
+    {
+      "id": "ciat",
+      "name": "Intoxicaciones: araneismo y ofidismo, con el teléfono del CIAT",
+      "url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/intoxicaciones",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": ["Urgencias CIAT (Hospital de Clínicas): Teléfono: 1722"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    }
+  ]
+}

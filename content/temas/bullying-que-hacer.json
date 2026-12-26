@@ -1,0 +1,459 @@
+{
+  "title": "Bullying en Uruguay: qué hacer y dónde pedir ayuda",
+  "description": "Cómo reconocer el acoso escolar, qué señales mirar, qué tiene que hacer la escuela o el liceo según la ANEP y a dónde ir si no responden.",
+  "heading": "Bullying: cómo reconocerlo, qué hacer y a quién reclamarle en Uruguay",
+  "summary": [
+    "Hay bullying, o acoso escolar, cuando uno o varios estudiantes agreden a propósito a otro, se repite en el tiempo y hay un desequilibrio de poder.[^anep-primaria]",
+    "Contale a un adulto de la escuela o del liceo. En los públicos tienen que avisar a la dirección, y la dirección a la inspección.[^anep-primaria][^anep-media] Si no se puede resolver ahí, hay otros lugares."
+  ],
+  "category": "acompanar",
+  "searches": [
+    "bullying",
+    "bullying uruguay",
+    "protocolo bullying uruguay",
+    "bullying escolar uruguay",
+    "ciberbullying",
+    "acoso escolar",
+    "que hacer si mi hijo sufre bullying"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 5400 búsquedas por mes «bullying», 1300 «ciberbullying» y 10 «bullying uruguay»; Google sugiere «protocolo bullying uruguay»",
+  "sensitive": true,
+  "publishedOn": "2026-12-26",
+  "checkedOn": "2026-12-26",
+  "related": ["/trastornos/infancia-y-adolescencia", "/trastornos/autolesiones", "/familias", "/ayuda"],
+  "sections": [
+    {
+      "id": "que-es",
+      "title": "Cuándo es acoso y cuándo no",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "No toda pelea es acoso. La ANEP, que dirige la educación pública, pide que se den cuatro cosas a la vez:[^anep-primaria]"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Es a propósito.** Uno o varios estudiantes agreden a un compañero o una compañera.[^anep-primaria]",
+            "**Hay un desequilibrio de poder,** o así lo vive quien lo sufre.[^anep-primaria]",
+            "**Se repite.** No es un episodio aislado. Para la ANEP es una pista clave.[^anep-primaria]",
+            "**Pasa en un grupo.** Hay quienes acompañan, quienes se ríen, quienes miran y quienes pueden defender.[^anep-primaria]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Puede ser con golpes, pero también con burlas y apodos, rompiendo o escondiendo cosas, o dejando a alguien afuera a propósito.[^anep-primaria] Si pasó una sola vez, igual hay que contarlo: la escuela también tiene que mirar esas situaciones para que no crezcan.[^anep-primaria]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Ciberbullying",
+          "text": [
+            "Es el que pasa por redes, chats o mensajes: insultos, amenazas, hacerse pasar por otra persona, sacar a alguien de un grupo o difundir imágenes o videos sexuales, o que humillan.[^anep-primaria] Llega a cualquier hora y a cualquier lugar.[^unicef]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "senales",
+      "title": "Señales para mirar en casa",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "No es lo más común que lo cuenten.[^unicef-uy] Una señal sola no alcanza para saberlo, pero sí para preguntar. UNICEF nombra, entre otras:"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Puede estar pasando si",
+          "items": [
+            "Tiene miedo de ir a la escuela o falta seguido.[^unicef]",
+            "Vuelve con golpes que no explica, o con ropa y útiles rotos o perdidos.[^unicef]",
+            "Pierde amigos de golpe o evita juntarse.[^unicef]",
+            "Duerme mal o tiene pesadillas.[^unicef]",
+            "Le duele la cabeza o la panza.[^unicef]",
+            "Queda angustiado después de usar el celular, o esconde lo que hace ahí.[^unicef]",
+            "Le bajan las notas.[^unicef]",
+            "Está agresivo o tiene ataques de enojo.[^unicef]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-hacer",
+      "title": "Si le pasa a tu hija o a tu hijo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Escuchá con calma",
+              "text": "Más que buscar la causa o resolverlo en el momento, que sepa que lo escuchás y lo apoyás.[^unicef]"
+            },
+            {
+              "title": "Decile que le creés y que no es su culpa",
+              "text": "También que te alegra que te lo haya contado y que vas a hacer lo posible por ayudar.[^unicef]"
+            },
+            {
+              "title": "Hablá con la maestra, la adscripta o la dirección",
+              "text": "Contá qué pasó, cuándo y quiénes estaban. Las capturas de pantalla, los videos y las fotos sirven: la ANEP los nombra como formas de detectar lo que pasa.[^anep-media] Preguntá qué van a hacer y cuándo se vuelven a ver."
+            },
+            {
+              "title": "Dejá algo por escrito",
+              "text": "La ANEP acepta que el primer aviso adentro del centro sea de palabra y que después quede constancia escrita.[^anep-media] Te conviene hacer lo mismo: una nota o un mail con la fecha."
+            },
+            {
+              "title": "Pedí ayuda para él o para ella",
+              "text": "El acoso puede traer depresión o ansiedad.[^unicef] Si está mal, contáselo a su pediatra o pedí una entrevista de salud mental en tu prestador. Si habla de morirse o se lastima, no esperes la consulta: llamá al 0800 0767 o al *0767, a cualquier hora. Si hay peligro ahora, al 911 o al 105.[^inau]"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "file": "acompanar-en-el-recreo.webp",
+          "alt": "Grabado del patio de una escuela: una niña está sentada en un banco debajo de un árbol, un compañero se sentó a su lado y una maestra se acerca con las manos abiertas.",
+          "caption": "Quien mira también puede ayudar: sentarse al lado y avisarle a un adulto.",
+          "credit": "Ilustración hecha con IA para Trama. No muestra a personas ni lugares reales."
+        }
+      ]
+    },
+    {
+      "id": "el-centro",
+      "title": "Qué tiene que hacer la escuela o el liceo",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "La Ley 19098, de 2013, dice que en todos los centros de preescolar, primaria y secundaria, públicos y privados, se tiene que aplicar un protocolo contra el maltrato físico, psicológico o social. Los contenidos los fija la ANEP.[^ley]"
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Qué dicen los documentos de la ANEP para cada caso",
+          "columns": [
+            {
+              "label": "Dónde estudia",
+              "text": true
+            },
+            {
+              "label": "Qué dice que se haga",
+              "text": true
+            }
+          ],
+          "rows": [
+            [
+              "Escuela pública",
+              "Avisar en forma inmediata a la dirección o a la inspección, y que la dirección llame al equipo del Programa Escuelas Disfrutables"
+            ],
+            ["Escuela privada", "El mismo documento le sugiere actuar de acuerdo con ese marco"]
+          ],
+          "source": "anep-primaria"
+        },
+        {
+          "type": "text",
+          "text": [
+            "En los liceos públicos y la UTU rige otro documento, sobre violencia hacia adolescentes, que incluye la que pasa entre pares. Toda situación que se detecte va a la dirección, y de ahí a la inspección, que tiene que pedir el apoyo de los equipos psicosociales. Si quien está involucrado es la propia dirección, se va directo a la inspección.[^anep-media]",
+            "Ese documento es para los centros públicos.[^anep-media] Para los liceos privados no encontramos uno equivalente, aunque la ley también los incluye.[^ley]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Juntarlos a hablar no siempre es lo primero",
+          "text": [
+            "Cuando hay hostigamiento, una guía de la ANEP de 2017 para liceos y UTU dice que al principio se evite enfrentar a las partes, porque puede generar más violencia. También pide informar a las familias sin culpar ni juzgar.[^anep-convivencia] Si te proponen una reunión con todos, podés pedir que antes hablen por separado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "si-no-responden",
+      "title": "Si no responden, o no podés hablarlo ahí",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Cuál es tu situación?",
+          "options": [
+            {
+              "when": "Hay peligro ahora",
+              "answer": "Llamá al 911. Si hay una emergencia médica, al 105.[^inau]"
+            },
+            {
+              "when": "Va al liceo público o a la UTU",
+              "answer": "En la página Derechos de Estudiantes se puede reportar un hecho grave que no se resolvió en el centro, o que no podés plantear ahí. El nombre es opcional. Lo recibe la ANEP, Secundaria o la UTU, no el liceo, y no queda visible. Pueden tardar hasta 7 días; si es urgente, el teléfono es 2908 5743.[^derechos]",
+              "href": "https://derechosdeestudiantes.edu.uy/denuncias/nueva",
+              "label": "Reportar un hecho grave"
+            },
+            {
+              "when": "Va a la escuela pública",
+              "answer": "Pedí hablar con la inspección que le corresponde a esa escuela: es a quien la dirección tiene que avisar.[^anep-primaria]"
+            },
+            {
+              "when": "Va a un colegio privado",
+              "answer": "No encontramos un procedimiento público para reclamar. Pedí la respuesta del colegio por escrito."
+            },
+            {
+              "when": "Ya avisaste y el centro público no hizo nada",
+              "answer": "Podés consultar o denunciar en la Institución Nacional de Derechos Humanos: 1948, opción 2, o denuncias@inddhh.gub.uy. Es gratis y también puede hacerlo un menor de edad. No es anónima, pero podés pedir que reserven tu identidad. Hay seis meses desde que supiste lo que pasó.[^inddhh]",
+              "href": "https://www.gub.uy/tramites/consulta-denuncia-institucion-nacional-derechos-humanos-defensoria-pueblo",
+              "label": "Cómo denunciar en la INDDHH"
+            },
+            {
+              "when": "Sospechás que alguien lo maltrata, lo abusa o lo descuida",
+              "answer": "Llamá a la Línea Azul del INAU, 0800 5050 o *5050. Es gratis y podés no dar tu nombre. Atienden de lunes a viernes de 8 a 20, los sábados y domingos de 9 a 19 y los feriados laborables de 10 a 16.[^inau]"
+            }
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "si-te-pasa-a-vos",
+      "title": "Si te pasa a vos",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "No es tu culpa.[^unicef]",
+            "Contáselo a un adulto en quien confíes: alguien de tu familia, una profe, el adscripto, una entrenadora. Si el primero no hace nada, contáselo a otro.",
+            "Guardá los mensajes y las capturas. No hace falta que los contestes.",
+            "Podés pedir que lo que cuentes no circule. Te lo tienen que respetar, aunque van a compartir lo necesario para protegerte.[^anep-media]",
+            "Si pensás en hacerte daño, no esperes a que se arregle lo del liceo: llamá al 0800 0767 o al *0767, a cualquier hora.[^inau]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "si-acosa",
+      "title": "Si es tu hijo quien acosa",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "No quiere decir que sea malo. Muchas veces quiere integrarse, necesita atención o no sabe qué hacer con lo que siente, y a veces sufre o ve violencia en otro lado.[^unicef]"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hablá para entender qué pasa y ayudalo a ponerse en el lugar del otro.[^unicef]",
+            "Mostrale las consecuencias sin violencia, y dale la oportunidad de reparar.[^unicef]",
+            "Mirá qué ve en casa: muchas veces repiten lo que ven.[^unicef]",
+            "Si le cuesta explicar lo que hace, un profesional de la salud mental puede ayudar.[^unicef]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuanto-pasa",
+      "title": "Cuánto pasa en Uruguay",
+      "blocks": [
+        {
+          "type": "bars",
+          "caption": "Estudiantes que dijeron sufrir acoso al menos algunas veces por mes, PISA 2022",
+          "rows": [
+            {
+              "label": "Chicas, Uruguay",
+              "value": 24,
+              "strong": true
+            },
+            {
+              "label": "Chicas, promedio de la OCDE",
+              "value": 20
+            },
+            {
+              "label": "Varones, Uruguay",
+              "value": 21,
+              "strong": true
+            },
+            {
+              "label": "Varones, promedio de la OCDE",
+              "value": 21
+            }
+          ],
+          "unit": " %",
+          "note": "PISA encuesta a estudiantes de 15 años. Es lo que ellos cuentan, no casos denunciados.",
+          "source": "ocde"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Una parte bajó: en 2018, el 13 % decía que otros estudiantes habían hecho correr rumores feos sobre ellos; en 2022 fue el 8 %.[^ocde]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cómo reclamar por acoso en un colegio privado que no responde. Primaria tiene un Departamento de Educación Privada, pero su página no explica un procedimiento ni un plazo; para los liceos privados no encontramos a dónde ir.",
+    "Si la ANEP aprobó el protocolo específico sobre acoso entre pares que en 2024 tenía en construcción. No encontramos la aprobación.",
+    "Cuántas situaciones de acoso atendió la ANEP cada año.",
+    "Un plazo para que el centro le responda a la familia. No lo encontramos en los documentos de la ANEP que leímos."
+  ],
+  "sources": [
+    {
+      "id": "anep-primaria",
+      "name": "Mapa de ruta ante situaciones de violencia hacia niñas, niños y adolescentes, Inicial y Primaria (2024)",
+      "url": "https://anep.edu.uy/sites/default/files/images/Archivos/publicaciones-direcciones/convivencia-protocolos-mapas-ruta/Protocolos/Mapa%20de%20ruta%202024%20Primaria%20.pdf",
+      "by": "ANEP, Dirección General de Educación Inicial y Primaria",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Agresión intencional de uno o varios estudiantes hacia un compañero o compañera.",
+        "se da un desequilibrio de poder, o al menos así es percibido por la víctima",
+        "este hecho es un indicador clave a la hora de determinar que se está ante una situación de acoso",
+        "Las situaciones de agresión se dan en un contexto grupal.",
+        "la agresión verbal (burlas, insultos, apodos agraviantes)",
+        "Es un fenómeno virtual caracterizado por insultos, amenazas, sustitución de identidad, exclusión de grupos formados a través de las redes sociales",
+        "Poner en conocimiento a las jerarquías correspondientes en forma inmediata (dirección o inspección)",
+        "La dirección del centro educativo convocará la pronta intervención del equipo técnico del Programa Escuelas Disfrutables",
+        "sugerir a los centros educativos del ámbito privado que conduzcan su actuación de acuerdo con el marco conceptual y operativo que se establece en el presente documento",
+        "serán comunicadas a la dirección y esta las comunicará a la inspección",
+        "imágenes o videos de índole sexual"
+      ]
+    },
+    {
+      "id": "anep-media",
+      "name": "Mapa de ruta ante situaciones de violencia hacia adolescentes de Educación Media (2023, publicado en enero de 2024)",
+      "url": "https://anep.edu.uy/sites/default/files/images/Archivos/publicaciones-direcciones/convivencia-protocolos-mapas-ruta/Protocolos/Mapa%20de%20ruta%20ante%20situaciones%20de%20violencia%20hacia%20adolescentes%20de%20Educaci%C3%B3n%20Media%20-%20enero%202024%20-%20FINAL.pdf",
+      "by": "ANEP, Codicen, Secundaria y UTU",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "serán comunicadas a la Dirección y de esta a la Inspección",
+        "se recurrirá en forma directa a la Inspección que corresponda",
+        "se puede comunicar de manera verbal en primera instancia, y más adelante dejar constancia escrita",
+        "ción correspondiente debe solicitar el apoyo de los equipos psicosociales",
+        "como capturas de pantallas, videos, fotos",
+        "Si solicita confidencialidad, se le debe aclarar que se respetará su planteo, pero que es preciso realizar lo necesario para su protección.",
+        "Este documento debe aplicarse en el accionar de los centros educativos públicos"
+      ]
+    },
+    {
+      "id": "anep-convivencia",
+      "name": "Mapa de Ruta de Promoción de la Convivencia para instituciones de Educación Media, versión enmarcada en la Ley 19.098 (marzo de 2017)",
+      "url": "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/uruguay_protocolo_convivencia_2017.pdf",
+      "by": "ANEP, copia en el archivo de la UNESCO",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Versión enmarcada en Ley 19.098 Marzo 2017",
+        "evitar en primera instancia enfrentar a las partes",
+        "informar a las familias de los alumnos involucrados, sin culpabilizar ni juzgar"
+      ]
+    },
+    {
+      "id": "ley",
+      "name": "Ley 19.098, protocolo de prevención, detección e intervención de maltratos en centros educativos",
+      "url": "https://www.impo.com.uy/bases/leyes/19098-2013",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Promulgación: 21/06/2013",
+        "Se dispondrá en todos los centros educativos del país, públicos y privados, habilitados y no habilitados",
+        "la aplicación del referido protocolo de prevención, detección e intervención respecto al maltrato físico, psicológico o social",
+        "determinará los contenidos del referido protocolo",
+        "niveles preescolares, de primaria y de secundaria"
+      ]
+    },
+    {
+      "id": "unicef",
+      "name": "Acoso escolar: qué es y cómo ponerle fin",
+      "url": "https://www.unicef.org/parenting/es/cuidado-infantil/acoso-escolar",
+      "by": "UNICEF",
+      "kind": "organizacion",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "el ciberacoso puede llegar a la víctima en cualquier lugar y en cualquier momento",
+        "el acoso puede ocasionar problemas emocionales y de salud mental, como depresión o ansiedad",
+        "Marcas físicas, como moretones inexplicables, arañazos, huesos rotos o heridas.",
+        "Miedo de ir a la escuela o de participar en eventos escolares.",
+        "Pierde amigos de repente o evita situaciones sociales.",
+        "No duerme bien y tiene pesadillas.",
+        "Parece angustiado después de pasar tiempo en Internet o en el móvil",
+        "céntrate en hacerle saber que lo escuchas y lo apoyas. Asegúrate de que sepa que no ha sido su culpa.",
+        "Dile que le crees, que te alegras de que te lo haya contado",
+        "Muchas veces, los niños que perpetran el acoso quieren integrarse, necesitan atención",
+        "Es común que los niños que acosan estén imitando lo que ven en casa.",
+        "es importante mostrarle las consecuencias de forma adecuada y no violenta"
+      ]
+    },
+    {
+      "id": "derechos",
+      "name": "Derechos de Estudiantes: reportar un hecho grave",
+      "url": "https://derechosdeestudiantes.edu.uy/denuncias/nueva",
+      "by": "ANEP, Secundaria, UTU, UNICEF Uruguay y DATA Uruguay",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "que no fueron o no pueden ser abordadas en tu centro de estudio",
+        "La información será recibida por ANEP, Secundaria o UTU, y no en tu centro de estudio.",
+        "pueden tardar hasta 7 días, por urgencias llamar al 2908 5743",
+        "Lo que escribas en este formulario no quedará visible en el sitio web.",
+        "Nombre (opcional)"
+      ]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Llamá si sabés que un niño, niña o adolescente está siendo maltratado, abusado o descuidado.",
+        "0800 5050 desde celular *5050",
+        "de lunes a viernes de 8 a 20 horas, sábados y domingos de 9 a 19 horas",
+        "Llamá al 911 (Policía) o al 105 (emergencia médica).",
+        "0800 0767 · *0767",
+        "feriados laborables de 10 a 16 horas"
+      ]
+    },
+    {
+      "id": "ocde",
+      "name": "PISA 2022 Results: Factsheets, Uruguay",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/11/pisa-2022-results-volume-i-and-ii-country-notes_2fca04b9/uruguay_1990c173/020b6715-en.pdf",
+      "by": "Organización para la Cooperación y el Desarrollo Económicos (OCDE)",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "How well did 15-year-old students in Uruguay do on the test?",
+        "Some 24% of girls and 21% of boys reported being the victim of bullying acts at least a few times a month (OECD average: 20% of girls and 21% of boys).",
+        "the corresponding proportions shrank (8% in 2022 compared to 13% in 2018)"
+      ]
+    },
+    {
+      "id": "unicef-uy",
+      "name": "Acoso escolar: orientaciones para las familias",
+      "url": "https://www.unicef.org/uruguay/media/12806/file/Acoso%20escolar%20-%20Orientaciones%20para%20las%20familias.pdf",
+      "by": "UNICEF Uruguay",
+      "kind": "organizacion",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Si bien no es lo más común que niños, niñas y adolescentes se animen a relatar en persona que están sufriendo agresiones recurrentes",
+        "Protocolo de actuación ante situaciones de acoso entre pares en el ámbito educativo, ANEP, versión en construcción, 2024."
+      ]
+    },
+    {
+      "id": "inddhh",
+      "name": "Consulta o denuncia ante la Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "url": "https://www.gub.uy/tramites/consulta-denuncia-institucion-nacional-derechos-humanos-defensoria-pueblo",
+      "by": "INDDHH",
+      "kind": "oficial",
+      "readOn": "2026-12-26",
+      "quotes": [
+        "Teléfono: 1948 opción 2.",
+        "No resulta impedimento ser menor de edad",
+        "La INDDHH no puede recibir denuncias anónimas",
+        "El trámite es gratuito",
+        "no podrá ser mayor a seis meses, contado a partir de haber tomado conocimiento de los actos o hechos que la motivan"
+      ]
+    }
+  ]
+}
