@@ -77,10 +77,29 @@ export default async function Privacy() {
       )}
       <h2 id="asistente">Si le preguntás a la IA</h2>
       <p>
-        Trama no guarda las preguntas, las respuestas ni tu clave, y tampoco las mide. Las conversaciones quedan en tu navegador y se borran
-        al cerrar la pestaña, salvo que elijas guardarlas en ese aparato. Tampoco van a tu cuenta, si tenés una. Contamos cuántas preguntas
-        hace cada dirección de internet, hasta por un día y sin escribirlo en ningún lado, para que alcance para todos.
+        No medimos lo que preguntás y nunca guardamos tu clave. Las conversaciones quedan en tu navegador y se borran al cerrar la pestaña,
+        salvo que elijas guardarlas en ese aparato{accountsOpen() && ' o en tu cuenta'}. Contamos cuántas preguntas hace cada dirección de
+        internet, hasta por un día y sin escribirlo en ningún lado, para que alcance para todos.
       </p>
+      {accountsOpen() && (
+        <>
+          <h3 id="conversaciones">Si las guardás en tu cuenta</h3>
+          <p>
+            Es para seguirlas desde otro aparato, y sólo pasa si apretás «Guardar en mi cuenta». Guardamos lo que escribís, las respuestas,
+            la copia chica de cada imagen y lo que se leyó en ella, hasta 50 conversaciones: al pasar ese número se van las más viejas. Eso
+            puede decir algo de tu salud y queda junto a tu correo, en el servidor de Trama.
+          </p>
+          <p>
+            En el sitio las ves sólo vos. No las leemos, no las usamos para medir ni para entrenar modelos y no se las damos a nadie. No
+            están cifradas aparte: quien administra el servidor podría abrirlas, y un juez podría pedirlas. Si eso te preocupa, dejalas en
+            tu navegador.
+          </p>
+          <p>
+            Podés borrar una, borrarlas todas o dejar de guardarlas desde el <Inside href="/asistente">historial del asistente</Inside>. Se
+            borran en el momento; pueden quedar hasta 30 días en las copias de respaldo.
+          </p>
+        </>
+      )}
       <p>
         Quien escribe la respuesta recibe tu pregunta, lo que se habló antes en esa conversación y lo que encontramos en este sitio. Lo que
         escribas puede hablar de tu salud: no pongas nombres, cédulas, teléfonos ni nada que permita saber quién sos. Qué pasa con eso
@@ -120,8 +139,8 @@ export default async function Privacy() {
       <p>
         Si adjuntás una imagen, tu navegador la achica y le saca los datos que agrega la cámara, como el lugar. Va a quien elegiste para
         contestar, que primero escribe lo que lee en ella: con Puter, directo desde tu navegador; con una clave o con la IA de Trama, pasa
-        por nuestro servidor, que no la guarda. En la conversación quedan una copia chica y lo que se leyó. Le pedimos que no copie nombres
-        ni cédulas, pero los ve: tapalos antes de sacar la foto.
+        por nuestro servidor, que no guarda la imagen entera. En la conversación quedan una copia chica y lo que se leyó. Le pedimos que no
+        copie nombres ni cédulas, pero los ve: tapalos antes de sacar la foto.
       </p>
       <p>
         Antes de mandar una pregunta, un programa nuestro mira si suena a que alguien corre peligro. Si es así, no se la mandamos a nadie:
@@ -145,12 +164,13 @@ export default async function Privacy() {
           <h2 id="cuenta">Si entrás con una cuenta</h2>
           <p>
             Es opcional: todo lo que publicamos se lee sin entrar. Guardamos tu correo, los temas y compromisos que seguís, las notas que
-            guardás, cuándo entraste a tu cuenta por última vez y, si pediste avisos, la dirección que da tu navegador para mandarlos. No
-            guardamos tu nombre, tu foto ni qué páginas leés.
+            guardás, cuándo entraste a tu cuenta por última vez y, si pediste avisos, la dirección que da tu navegador para mandarlos. Si
+            elegís guardarlas, también <Inside href="/privacidad#conversaciones">tus conversaciones con la IA</Inside>. No guardamos tu
+            nombre, tu foto ni qué páginas leés.
           </p>
           <p>
-            Sólo se pueden seguir temas públicos, no un trastorno ni un servicio, para que la cuenta no diga nada sobre tu salud. Las notas
-            que guardás sí podrían decir algo de vos: las ves sólo vos y las podés sacar cuando quieras.
+            Sólo se pueden seguir temas públicos, no un trastorno ni un servicio, para que lo que seguís no diga nada sobre tu salud. Las
+            notas y las conversaciones que guardás sí podrían decir algo de vos: las ves sólo vos y las podés sacar cuando quieras.
           </p>
           <p>
             Quién entra lo comprueba Firebase, un servicio de Google que trabaja en Estados Unidos. Guarda tu correo, cuándo creaste la

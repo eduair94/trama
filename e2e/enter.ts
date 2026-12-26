@@ -14,9 +14,10 @@ export async function asSomebodyElse(page: Page) {
   return name;
 }
 
-/** Signs in through the page that stands for Google (e2e/identity.ts). */
-export async function enter(page: Page, back = '/cuenta') {
-  const name = await asSomebodyElse(page);
+/** Signs in through the page that stands for Google (e2e/identity.ts). `as`: who already has an account. */
+export async function enter(page: Page, back = '/cuenta', as?: string) {
+  const other = await asSomebodyElse(page);
+  const name = as ?? other;
   await page.goto(`/cuenta?volver=${encodeURIComponent(back)}`);
   await page.getByRole('link', { name: 'Entrar con Google' }).click();
   await page.getByLabel('Nombre').fill(name);

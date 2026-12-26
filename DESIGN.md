@@ -134,6 +134,11 @@ A picture is added with its button, pasted or dropped, and waits over the words 
 box then asks to cover the names. In the conversation it is over the question, with a line that opens what was read in it: the
 answer comes from that, so the reader can see where it went wrong.
 
+Where the conversations are is said at the foot of their list. Whoever is in their account is asked once, under an answer
+and never under the phones, whether they go there (`KeepInAccount`), with both answers in sight and what it means for
+their health in one line; no box comes ticked. What happens with the account is a line over the box to write
+(`NewsOfChats`), and never stops the talk. What cannot be brought back asks twice, with the focus on "No".
+
 While it works it says what it is doing, step by step, beside the only thing that moves. The button that asks is the one that
 stops. On a phone, Enter makes a new line and sending puts the keyboard away.
 

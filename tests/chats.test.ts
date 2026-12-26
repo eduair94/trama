@@ -1,7 +1,12 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import {
+  chatsOnDevice,
+  fitted,
+  forgetDevice,
+  joined,
   keepChats,
   keepOpen,
+  keepWaiting,
   leaveQuestion,
   openedChat,
   readChats,
@@ -51,6 +56,40 @@ test('when they do not fit, the oldest leave their pictures and nothing that was
   const [first, second] = readChats().chats;
   expect(first!.turns[0]!.pictures).toHaveLength(1);
   expect(second!.turns).toEqual([{ ...turns[0], seen: 'Una carta.' }]);
+});
+
+test('those that wait to be in the account leave alone what somebody kept on the device', () => {
+  keepChats([chat], true);
+  keepWaiting([{ ...chat, id: 'b' }]);
+  expect(chatsOnDevice()).toEqual([chat]);
+  expect(readChats().chats).toHaveLength(2);
+  keepWaiting([]);
+  expect(sessionStorage.getItem('asistente')).toBeNull();
+  forgetDevice();
+  expect(readChats()).toEqual({ chats: [], kept: false });
+});
+
+test('what the account says joins what the page knows, and nothing unsaved is lost', () => {
+  const read = { ...chat, version: 2 };
+  const row = { id: 'a', title: 'Otro nombre', at: 1, version: 2 };
+  expect(joined([read], [row])).toEqual([{ ...read, title: 'Otro nombre' }]);
+  // Another device went on: these turns are still of the version before, so they cannot be saved over the new ones.
+  expect(joined([read], [{ ...row, at: 5, version: 3 }])).toEqual([{ ...row, at: 5, version: 2, turns, away: true }]);
+  expect(joined([], [row])).toEqual([{ ...row, version: undefined, turns: [], away: true }]);
+  const mine = { ...read, at: 9, unsaved: true };
+  const fresh = { ...chat, id: 'b', at: 7, unsaved: true };
+  expect(joined([fresh, mine, { ...read, id: 'c' }], [{ ...row, version: 3 }])).toEqual([mine, fresh]);
+});
+
+test('one that is too big for an account leaves its pictures first, and then its oldest questions', () => {
+  const heavy: Turn[] = Array.from({ length: 10 }, (_, at) => ({ by: at % 2 ? 'trama' : 'reader', text: `${at} ${'x'.repeat(30_000)}` }));
+  const drawn = { ...chat, turns: [{ ...heavy[0]!, pictures: ['y'.repeat(150_000)] }, ...heavy.slice(1)] };
+  expect(fitted(drawn).turns).toEqual(heavy);
+  const long = fitted({ ...chat, turns: [...heavy, ...heavy] }).turns;
+  expect(long[0]!.by).toBe('reader');
+  expect(long.at(-1)).toEqual(heavy.at(-1));
+  expect(JSON.stringify(long).length).toBeLessThanOrEqual(400_000);
+  expect(fitted(chat)).toEqual(chat);
 });
 
 test('when another tab chose to keep them, those of this one join the rest', () => {

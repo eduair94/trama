@@ -19,15 +19,17 @@ export const visitor = cache(async () => {
   return token ? accountBy(token) : undefined;
 });
 
-/** For what is on every page: if this cannot be told, the page still comes, as for whoever is not in. Help never waits for it. */
-export async function isSomebodyIn() {
+/** The same for a page that is of use without it: if it cannot be told, the page still comes, as for whoever is not in. */
+export async function visitorIfKnown() {
   try {
-    return Boolean(await visitor());
+    return await visitor();
   } catch (error) {
     captureException(error);
-    return false;
+    return undefined;
   }
 }
+/** For what is on every page: help never waits for it. */
+export const isSomebodyIn = async () => Boolean(await visitorIfKnown());
 
 /**
  * What this browser needs to remember while its owner is away signing in: at Google, or looking for the mail. `state`

@@ -2,8 +2,11 @@ import { Assistant } from '@/components/assistant';
 import { HelpBox } from '@/components/blocks';
 import { Body, Bullets, Inside, Phone, Section, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
+import { keepsChats } from '@/lib/account-chats';
+import { accountsOpen } from '@/lib/identity';
 import { staticMetadata } from '@/lib/metadata';
 import { paysForAnswers } from '@/lib/settings';
+import { visitorIfKnown } from '@/lib/visitor';
 
 export const metadata = staticMetadata('/asistente');
 
@@ -30,19 +33,21 @@ const About = () => (
     </Section>
     <Section title="Quién lee lo que escribís" level={3}>
       <p>
-        Trama no lo guarda. La empresa que elijas para escribir la respuesta recibe tu pregunta, las imágenes y lo que se habló antes, y lo
-        trata según sus condiciones. Sea cual sea, un programa de Trama revisa la respuesta y saca los teléfonos, las cifras y los enlaces
-        que no estén en el sitio.
+        La empresa que elijas para escribir la respuesta recibe tu pregunta, las imágenes y lo que se habló antes, y lo trata según sus
+        condiciones. Sea cual sea, un programa de Trama revisa la respuesta y saca los teléfonos, las cifras y los enlaces que no estén en
+        el sitio.
       </p>
       <Small>
-        Las conversaciones quedan en tu navegador, y podés descargarlas o borrarlas.{' '}
-        <Inside href="/privacidad#asistente">Más sobre privacidad</Inside>
+        Las conversaciones quedan en tu navegador{accountsOpen() && ' o, si vos querés, en tu cuenta de Trama'}. Podés descargarlas o
+        borrarlas. <Inside href="/privacidad#asistente">Más sobre privacidad</Inside>
       </Small>
     </Section>
   </div>
 );
 
-export default function AssistantPage() {
+export default async function AssistantPage() {
+  const reader = await visitorIfKnown();
+  const keeps = reader && keepsChats(reader);
   return (
     <>
       <Assistant
@@ -59,6 +64,8 @@ export default function AssistantPage() {
         samples={SAMPLES}
         phones={<HelpBox />}
         paid={paysForAnswers()}
+        home={reader && (keeps === undefined ? 'ask' : keeps ? 'on' : 'off')}
+        enter={accountsOpen() ? '/cuenta?volver=/asistente' : undefined}
       />
       <noscript>
         <Body className="max-w-text">

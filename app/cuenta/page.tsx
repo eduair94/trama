@@ -139,7 +139,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
               <Details summary="Borrar mi cuenta">
                 <PostForm action="/api/cuenta/borrar" className="stack">
                   <p>
-                    Borramos en el momento tu correo, lo que seguís, tus notas guardadas, los avisos y el boletín. No se puede deshacer.
+                    Borramos en el momento tu correo, lo que seguís, tus notas y conversaciones guardadas, los avisos y el boletín. No se
+                    puede deshacer.
                   </p>
                   <Button strong>Borrar todo</Button>
                 </PostForm>
@@ -246,14 +247,15 @@ const SignedOut = ({ state, back, forget }: { state: string; back: string; forge
                   'Seguir temas de las noticias y compromisos, y ver qué cambió desde tu última visita.',
                   'Recibir avisos en el navegador, sin que digan sobre qué tema.',
                   'Guardar notas para leer después.',
+                  'Seguir desde otro aparato lo que hablaste con la IA, si querés.',
                   'Elegir o dejar el boletín sin buscar el correo.',
                 ]}
               />
             </Box>
             <Box title="Qué guardamos" tone="wash">
               <p>
-                Tu correo, lo que elegís seguir y las notas que guardás. No guardamos tu nombre ni tu foto, ni qué páginas leés. Podés bajar
-                o borrar todo cuando quieras.
+                Tu correo, lo que elegís seguir y las notas que guardás. Tus conversaciones con la IA, sólo si lo pedís. No guardamos tu
+                nombre ni tu foto, ni qué páginas leés. Podés bajar o borrar todo cuando quieras.
               </p>
               <p>
                 <Inside href="/privacidad#cuenta" alone>
