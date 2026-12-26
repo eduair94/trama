@@ -19,6 +19,8 @@ const ALSO = new Map<string, string[]>(
       [DISORDERS, ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
       [DISTRESS, ['psicoterapia', 'atencion psicologica']],
       ['suicidio suicida suicidas autolesion autolesiones', ['suicid']],
+      ['internar internado internada', ['internacion']],
+      ['manejar', ['conducir']],
     ] as const
   ).flatMap(([typed, used]) => typed.split(' ').map((word): [string, string[]] => [word, [...used]])),
 );
@@ -83,5 +85,23 @@ export const helpGoesFirst = (q = '', poor = false) => Boolean(q) && (poor || is
 /** The word without its ending, so "psicólogo" finds "psicología" and "talleres" finds "taller". What is left keeps five letters. */
 export const stem = (word: string) => word.replace(/^(.{5,}?)(es|[aeo]s|[aeos])$/, '$1');
 
+/** Shorter still, for a search that puts the best first instead of asking for every word: "internar" and "internación" meet. */
+export const root = (word: string) =>
+  word.replace(/^(.{5,}?)(aciones|acion|amientos?|imientos?|ando|iendo|ad[ao]s?|id[ao]s?|[aei]r(se|me|lo|la)?|es|[aeo]s|[aeos])$/, '$1');
+
 /** What was typed, word by word. */
 export const wordsOf = (q = '') => bare(q).split(' ').filter(Boolean);
+
+/** They are in almost every page, or say nothing about what is looked for. */
+const EMPTY = new Set(
+  'a al ante busco buscar con cual cuales como cuando de del desde donde e el ella en es esta este hay la las le lo los me mi mis o para pero pedir pido por puedo que quien quiero necesito solicitar tramitar se si sin sobre soy su sus te tengo tu tus un una uruguay y ya yo'.split(
+    ' ',
+  ),
+);
+export const isEmpty = (word: string) => EMPTY.has(word);
+/** The words that say what is looked for, once each; all of them when none does. More than `max` would only take time. */
+export function tellingOf(q: string, max = 8) {
+  const typed = wordsOf(q);
+  const telling = typed.filter((word) => !isEmpty(word));
+  return [...new Set(telling.length ? telling : typed)].slice(0, max);
+}

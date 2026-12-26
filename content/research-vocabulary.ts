@@ -104,6 +104,7 @@ export const FORMATS = {
   datos: 'Base de datos',
 } as const;
 export type FormatKey = keyof typeof FORMATS;
+export const formatKeys = Object.keys(FORMATS) as [FormatKey, ...FormatKey[]];
 
 /** Each department with the places that stand for it in a text. Names that are also something else need "departamento de" or a neighbour. */
 export const PLACES: Record<string, RegExp> = {

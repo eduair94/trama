@@ -79,6 +79,7 @@ const PAGES = [
   '/boletin/confirmar?t=x',
   '/boletin/baja?t=x',
   '/contacto?sobre=/ayuda',
+  '/desarrolladores',
   '/buscar',
   '/buscar?q=ansiedad',
   '/buscar?q=me+quiero+morir',

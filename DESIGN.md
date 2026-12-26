@@ -48,6 +48,7 @@ A status always has a shape and words too.
 | to send the page, or print it            | `Share`, which `Heading` already has        | a tinted button; opens the ways to send it    |
 | the questions that narrow a list         | `Filters` (made of `Picker`)                | a box with the answer in it and a chevron     |
 | views of one page                        | `Choices`                                   | buttons; the chosen one has a tick and a tint |
+| something to paste in a program          | `Snippet`                                   | a sheet of text that wraps, with its copy     |
 | something that is on or off              | `Button pressed`                            | a button; on, it has a tick and a tint        |
 | a number to call                         | `Phone`                                     | a tinted button with a phone                  |
 | a number to call now                     | `Phone strong`                              | a dark button with a phone                    |
