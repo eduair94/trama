@@ -1,12 +1,11 @@
 'use client';
 
-import { useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent, type SubmitEvent } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent, type ReactNode, type SubmitEvent } from 'react';
 import { ASKED, keepChats, keepOpen, openedChat, readChats, saidIn, takeQuestion, withTurns, type Chat, type Turn } from '@/lib/chats';
 import { eventsOf, lastOf, MAX_QUESTION } from '@/lib/conversation';
 import { dayOf, shortDate } from '@/lib/dates';
 import { withoutMarks } from '@/lib/marks';
 import { Answer } from './answer';
-import { HelpBox } from './blocks';
 import { Copy } from './copy';
 import { cx } from './cx';
 import { input } from './search-input';
@@ -124,8 +123,9 @@ const STOPPED = 'Paraste la respuesta.';
 /**
  * The conversation with the assistant. Each question goes whole to `/api/asistente` with what was said before, because
  * nobody else keeps it: the conversations are in this browser (`lib/chats.ts`). Without JavaScript the form is the search.
+ * `phones`: the box of who to call.
  */
-export function Assistant({ samples }: { samples: readonly string[] }) {
+export function Assistant({ samples, phones }: { samples: readonly string[]; phones: ReactNode }) {
   const [chats, setChats] = useState<Chat[]>([]);
   const [kept, setKept] = useState(false);
   const [shown, show] = useState<string>();
@@ -271,7 +271,7 @@ export function Assistant({ samples }: { samples: readonly string[] }) {
               </div>
             ) : (
               <div key={index} className="max-w-text space-y-4">
-                {turn.help && <HelpBox />}
+                {turn.help && phones}
                 <Said turn={turn} onAsk={last ? ask : undefined} onAgain={last ? again : undefined} />
               </div>
             );
@@ -286,7 +286,7 @@ export function Assistant({ samples }: { samples: readonly string[] }) {
       <div role="status" className="max-w-text space-y-4">
         {busy && (
           <>
-            {inDanger && <HelpBox />}
+            {inDanger && phones}
             <ul className="space-y-1.5">
               {steps!.map((step, index) => (
                 <li key={index} className={cx('flex items-baseline gap-2 wrap-anywhere', index < steps!.length - 1 && 'text-muted')}>

@@ -56,7 +56,7 @@ export default function AssistantPage() {
           </>
         }
       >
-        <Assistant samples={SAMPLES} />
+        <Assistant samples={SAMPLES} phones={<HelpBox />} />
       </Columns>
     </>
   );
