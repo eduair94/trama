@@ -6,6 +6,8 @@ import { nameOf, PROVIDER_IDS, PROVIDERS, type Engine, type ProviderId } from '@
 import { canReachPuter, enterPuter, loadPuter } from '@/lib/puter';
 import { Field } from './forms';
 import { input } from './search-input';
+import { Sheet } from './sheet';
+import { Icon } from './symbols';
 import { Box, Button, Details, Inside, Notice, Outside, Small } from './ui';
 
 type Choose = (engine?: Engine, stays?: boolean) => void;
@@ -37,11 +39,11 @@ function PuterWay({ entered, onChoose }: { entered: boolean; onChoose: Choose })
   return (
     <div className="space-y-2">
       <Button strong type="button" disabled={state.busy} onPointerEnter={preload} onFocus={preload} onClick={enter}>
-        {state.busy ? 'Esperando a Puter…' : entered ? 'Volver a entrar en Puter' : 'Usar Puter, sin clave'}
+        {state.busy ? 'Esperando a Puter…' : entered ? 'Volver a entrar en Puter' : 'Seguir con Puter, sin clave'}
       </Button>
       <Small>
-        Puter es otra empresa. En su ventana entrás como invitado, si te deja, o con una cuenta tuya: da un cupo gratis por mes. Recibe lo
-        que preguntes y se lo pasa a un modelo de OpenAI o de Google. Pide tener 13 años o más.{' '}
+        Es otra empresa y da un cupo gratis por mes. En su ventana entrás como invitado, si te deja, o con una cuenta tuya. Recibe lo que
+        preguntes y se lo pasa a un modelo de OpenAI o de Google. Pide tener 13 años o más.{' '}
         <Inside href="/privacidad#asistente">Qué pasa con lo que escribís</Inside>
       </Small>
       {state.error && <Notice tone="alert">{state.error}</Notice>}
@@ -160,64 +162,86 @@ function ModelOf({ engine, onChoose }: { engine: Extract<Engine, { key: string }
   );
 }
 
+/** In the conversation, when there is no answer until somebody is chosen, or what was chosen has to be put right. */
+export const EngineWanted = ({ engine, onChoose, onKey }: { engine?: Engine; onChoose: Choose; onKey: () => void }) => (
+  <Box title="Elegí quién te contesta" level={2}>
+    <p>Trama busca en el sitio y revisa cada respuesta. La escribe el modelo que elijas.</p>
+    <PuterWay entered={engine?.by === 'puter'} onChoose={onChoose} />
+    <Button type="button" onClick={onKey}>
+      {engine && 'key' in engine ? 'Cambiar la clave o el modelo' : 'Usar una clave de OpenAI, Gemini o Claude'}
+    </Button>
+  </Box>
+);
+
 /**
- * Who answers: Trama's model while it pays for one, the reader's account of Puter, or a key of their own. `wanted`: there
- * is no answer until somebody is chosen, or what was chosen has to be put right.
+ * Who answers: Trama's model while it pays for one, the reader's account of Puter, or a key of their own. A small button by
+ * the question says who it is, and opens where to change it. `open`: `key` goes straight to the reader's own.
  */
 export function EngineChoice({
   engine,
   paid,
-  wanted,
+  open,
+  onOpen,
   onChoose,
   onModel,
+  after,
 }: {
   engine?: Engine;
   paid: boolean;
-  wanted: boolean;
+  open: false | 'ways' | 'key';
+  onOpen: (open: false | 'ways') => void;
   onChoose: Choose;
   onModel: (model: string) => void;
+  after: () => HTMLElement | null | undefined;
 }) {
-  const [changing, setChanging] = useState(false);
-  const open = wanted || changing;
-  const choose: Choose = (next, stays) => {
-    setChanging(false);
-    onChoose(next, stays);
-  };
   const withKey = engine && 'key' in engine ? engine : undefined;
   return (
-    <Box title={engine ? undefined : 'Elegí quién te contesta'} className="max-w-text scriptless:hidden">
-      {engine && (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p>
-            Te contesta <b>{nameOf(engine)}</b>
-          </p>
-          {!wanted && (
-            <Button type="button" aria-expanded={open} onClick={() => setChanging(!changing)}>
-              {open ? 'Cerrar' : 'Cambiar'}
-            </Button>
+    <Sheet
+      title="Quién te contesta"
+      open={Boolean(open)}
+      onOpenChange={(next) => onOpen(next && 'ways')}
+      after={after}
+      button={
+        <Button quiet className="min-w-0 text-left wrap-anywhere scriptless:hidden">
+          <span>
+            {engine ? (
+              <>
+                <span className="sr-only">Te contesta </span>
+                {nameOf(engine)}
+              </>
+            ) : (
+              'Elegí quién contesta'
+            )}
+          </span>
+          <Icon name="open" className="size-4" />
+        </Button>
+      }
+    >
+      <div className="min-h-0 space-y-5 overflow-y-auto overscroll-contain px-5 pt-1 pb-5">
+        <p>
+          {engine && (
+            <>
+              Te contesta <b>{nameOf(engine)}</b>.{' '}
+            </>
           )}
-        </div>
-      )}
-      {open && (
-        <div className="space-y-5">
-          {!engine && <p>Trama busca en el sitio y revisa cada respuesta. La escribe el modelo que elijas.</p>}
-          {withKey && <ModelOf key={withKey.key} engine={withKey} onChoose={onModel} />}
-          {engine && engine.by !== 'trama' && (
-            <Button type="button" onClick={() => choose()}>
-              {withKey ? 'Borrar la clave' : 'Salir de Puter'}
-            </Button>
-          )}
-          {paid && engine && engine.by !== 'trama' && (
-            <Button type="button" onClick={() => choose({ by: 'trama' })}>
-              Usar la IA de Trama
-            </Button>
-          )}
-          <PuterWay entered={engine?.by === 'puter'} onChoose={choose} />
-          <Details summary={withKey ? 'Usar otra clave' : 'Usar tu propia clave de OpenAI, Gemini, Claude y otras'}>
-            <KeyWay onChoose={choose} />
-          </Details>
-        </div>
-      )}
-    </Box>
+          Trama busca en el sitio y revisa cada respuesta. La escribe el modelo que elijas.
+        </p>
+        {withKey && <ModelOf key={withKey.key} engine={withKey} onChoose={onModel} />}
+        {engine && engine.by !== 'trama' && (
+          <Button type="button" onClick={() => onChoose()}>
+            {withKey ? 'Borrar la clave' : 'Salir de Puter'}
+          </Button>
+        )}
+        {paid && engine && engine.by !== 'trama' && (
+          <Button type="button" onClick={() => onChoose({ by: 'trama' })}>
+            Usar la IA de Trama
+          </Button>
+        )}
+        <PuterWay entered={engine?.by === 'puter'} onChoose={onChoose} />
+        <Details open={open === 'key'} summary={withKey ? 'Usar otra clave' : 'Usar tu propia clave de OpenAI, Gemini, Claude y otras'}>
+          <KeyWay onChoose={onChoose} />
+        </Details>
+      </div>
+    </Sheet>
   );
 }

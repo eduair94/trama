@@ -126,3 +126,35 @@ export const Cross = ({ className }: { className: string }) => (
     <path d="M2 2l12 12M14 2L2 14" />
   </svg>
 );
+
+/** What the small buttons do, on a 20 by 20 grid. Always beside its words, or with a name for who listens. */
+const ICONS = {
+  share: 'M10 12.5V2.5M6 6l4-4 4 4M4 10v7h12v-7',
+  link: 'M8.5 11.5l3-3M9 6l1.8-1.8a3.5 3.5 0 0 1 5 5L14 11M11 14l-1.8 1.8a3.5 3.5 0 0 1-5-5L6 9',
+  whatsapp: 'M3 17l1.2-3.6A7 7 0 1 1 7 16.1zM7.5 8c0 2.6 2 4.5 4.5 4.5',
+  mail: 'M2.5 4.5h15v11h-15zM2.5 5l7.5 6 7.5-6',
+  more: 'M4 10h.01M10 10h.01M16 10h.01',
+  print: 'M6 7.5v-5h8v5M6 14H3V7.5h14V14h-3M6 11.5h8v6H6z',
+  chats: 'M3 3.5h14v10H9.5L6 17v-3.5H3zM6.5 7h7M6.5 10h4.5',
+  add: 'M10 4v12M4 10h12',
+  info: 'M10 2.8a7.2 7.2 0 1 0 .1 0M10 9.3v4.5M10 6.2h.01',
+  copy: 'M7.5 7h9v10h-9zM12.5 7V3h-9v10h4',
+  again: 'M15.8 7A6.6 6.6 0 1 0 16.6 11M16.3 3v4.2h-4.2',
+  up: 'M10 16.5v-13M4.5 9L10 3.5 15.5 9',
+  down: 'M10 3.5v13M4.5 11l5.5 5.5 5.5-5.5',
+  open: 'M5.5 8l4.5 4.5L14.5 8',
+} as const;
+export const Icon = ({ name, className = 'size-5' }: { name: keyof typeof ICONS; className?: string }) => (
+  <svg
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={name === 'more' ? 3 : 1.8}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className={`shrink-0 ${className}`}
+  >
+    <path d={ICONS[name]} />
+  </svg>
+);

@@ -84,25 +84,33 @@ test('conversations are renamed, deleted and brought back, and stay only where t
   await ask(page, '¿Y la jubilación?');
   await expect(talk(page)).toContainText('Respuesta 1');
 
-  await page.getByText('Tus conversaciones (2)').click();
-  const list = page.locator('details[open]').getByRole('listitem');
+  const list = page.getByRole('list', { name: 'Tus conversaciones' }).getByRole('listitem');
+  const choose = async (what: string) => {
+    await list
+      .last()
+      .getByRole('button', { name: /^Opciones de/ })
+      .click();
+    await page.getByRole('menuitem', { name: what }).click();
+  };
   await expect(list.first()).toContainText('¿Y la jubilación?');
-  await list.last().getByRole('button', { name: 'Cambiar el nombre' }).click();
+  await choose('Cambiar el nombre');
+  await expect(page.getByLabel('Nombre nuevo')).toBeFocused();
   await page.getByLabel('Nombre nuevo').fill('Mi trámite');
   await page.keyboard.press('Enter');
   await expect(list.last()).toContainText('Mi trámite');
-  await list.last().getByRole('button', { name: 'Borrar' }).click();
+  await choose('Borrar');
   await expect(list).toHaveCount(1);
   await expect(button(page, 'Deshacer')).toBeFocused();
   await button(page, 'Deshacer').click();
   await expect(list).toHaveCount(2);
+  await list.last().getByRole('button', { name: 'Mi trámite' }).click();
+  await expect(talk(page)).toContainText(QUESTION);
 
   const stored = () => page.evaluate(() => [Boolean(localStorage.getItem('asistente')), Boolean(sessionStorage.getItem('asistente'))]);
   expect(await stored()).toEqual([false, true]);
   await page.getByLabel('Guardarlas en este aparato').check();
   expect(await stored()).toEqual([true, false]);
   await page.reload();
-  await page.getByText('Tus conversaciones (2)').click();
   await expect(page.getByLabel('Guardarlas en este aparato')).toBeChecked();
   await button(page, 'Borrar todas').click();
   await expect(page.getByText('Borraste todas las conversaciones.')).toBeVisible();
@@ -132,7 +140,9 @@ test('without JavaScript the question goes to the search', async ({ browser, bas
   await context.close();
 });
 
-const card = (page: Page) => page.locator('main section').filter({ hasText: 'Te contesta' });
+/** By the question: it says who answers, and opens where to change it. */
+const inSheet = (page: Page, name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true });
+const engine = (page: Page) => page.locator('form').getByRole('button', { name: /^Te contesta/ });
 /** Stands for Puter: a guest gets in at once, and the model says the same to everybody. */
 const withPuter = (page: Page) =>
   page.addInitScript(() => {
@@ -162,21 +172,21 @@ const withPuter = (page: Page) =>
 test('Puter answers in the browser, and leaving it leaves nothing', async ({ page }) => {
   await withPuter(page);
   await visit(page, '/asistente');
-  await button(page, 'Cambiar').click();
-  await button(page, 'Usar Puter, sin clave').click();
-  await expect(card(page)).toContainText('Te contesta Puter');
+  await engine(page).click();
+  await inSheet(page, 'Seguir con Puter, sin clave').click();
+  await expect(engine(page)).toHaveAccessibleName('Te contesta Puter');
   await expect(box(page)).toBeFocused();
   await ask(page, QUESTION);
   await expect(talk(page)).toContainText('Respuesta de Puter: se pide en el BPS.');
   await expect(talk(page)).toContainText('Escrita con Puter');
   // It is still chosen in another visit, and words of danger do not get to it.
   await page.reload();
-  await expect(card(page)).toContainText('Te contesta Puter');
+  await expect(engine(page)).toHaveAccessibleName('Te contesta Puter');
   await ask(page, 'me quiero morir');
   await expect(talk(page)).toContainText('Lo que contás puede ser urgente');
-  await button(page, 'Cambiar').click();
-  await button(page, 'Salir de Puter').click();
-  await expect(card(page)).toContainText('Te contesta la IA de Trama');
+  await engine(page).click();
+  await inSheet(page, 'Salir de Puter').click();
+  await expect(engine(page)).toHaveAccessibleName('Te contesta la IA de Trama');
   expect(await page.evaluate(() => Object.keys(localStorage).filter((place) => /puter|motor/.test(place)))).toEqual([]);
 });
 
@@ -185,35 +195,35 @@ test('a key of the reader is tried, answers what was waiting and is forgotten', 
   await ask(page, 'Si se cae, ¿dónde leo de la pensión por invalidez?');
   await expect(talk(page)).toContainText('Esto es lo que encontré en el sitio');
   // Nobody has to look for who else can answer.
-  await page.getByText('Usar tu propia clave').click();
+  await button(page, 'Usar una clave de OpenAI, Gemini o Claude').click();
   await page.getByLabel('Empresa').selectOption('Google Gemini');
   await page.getByLabel('Clave', { exact: true }).fill('una-equivocada');
-  await button(page, 'Usar esta clave').click();
+  await inSheet(page, 'Usar esta clave').click();
   await expect(page.getByText('Google Gemini no aceptó esa clave')).toBeVisible();
   await page.getByLabel('Clave', { exact: true }).fill('clave-de-prueba');
-  await button(page, 'Usar esta clave').click();
+  await inSheet(page, 'Usar esta clave').click();
   await expect(talk(page)).toContainText('Respuesta con tu clave');
   await expect(talk(page)).toContainText('Escrita con Google Gemini');
   const kept = () => page.evaluate(() => [localStorage, sessionStorage].map((store) => Boolean(store.getItem('asistente-motor'))));
   expect(await kept()).toEqual([false, true]);
-  await button(page, 'Cambiar').click();
-  await button(page, 'Elegir otro modelo').click();
+  await engine(page).click();
+  await inSheet(page, 'Elegir otro modelo').click();
   await page.getByLabel('Modelo').selectOption('gemini-3.5-pro');
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('asistente-motor'))).toContain('gemini-3.5-pro');
-  await button(page, 'Borrar la clave').click();
+  await inSheet(page, 'Borrar la clave').click();
   expect(await kept()).toEqual([false, false]);
 });
 
 test('choosing takes a while: what was asked meanwhile stays, and Puter is left behind', async ({ page }) => {
   await withPuter(page);
   await visit(page, '/asistente');
-  await button(page, 'Cambiar').click();
+  await engine(page).click();
   // Nothing sends the key in an address, not even a page that is not ready.
   await page.getByText('Usar tu propia clave').click();
   await expect(page.getByLabel('Clave', { exact: true })).not.toHaveAttribute('name');
-  await button(page, 'Usar Puter, sin clave').click();
-  await expect(card(page)).toContainText('Te contesta Puter');
-  await button(page, 'Cambiar').click();
+  await inSheet(page, 'Seguir con Puter, sin clave').click();
+  await expect(engine(page)).toHaveAccessibleName('Te contesta Puter');
+  await engine(page).click();
   let go = () => {};
   const held = new Promise<void>((done) => (go = done));
   await page.route('**/api/asistente/clave', async (route) => {
@@ -223,11 +233,13 @@ test('choosing takes a while: what was asked meanwhile stays, and Puter is left 
   await page.getByText('Usar tu propia clave').click();
   await page.getByLabel('Empresa').selectOption('Google Gemini');
   await page.getByLabel('Clave', { exact: true }).fill('clave-de-prueba');
-  await button(page, 'Usar esta clave').click();
+  await inSheet(page, 'Usar esta clave').click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await ask(page, QUESTION);
   await expect(talk(page)).toContainText('Respuesta de Puter');
   go();
-  await expect(card(page)).toContainText('Te contesta Google Gemini');
+  await expect(engine(page)).toHaveAccessibleName('Te contesta Google Gemini');
   await expect(talk(page)).toContainText('Respuesta de Puter');
   await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter((place) => place.startsWith('puter.')))).toEqual([]);
 });
@@ -236,8 +248,8 @@ test('a conversation can be taken away as a file', async ({ page }) => {
   await visit(page, '/asistente');
   await ask(page, QUESTION);
   await expect(talk(page)).toContainText('Respuesta 1');
-  await page.getByText('Tus conversaciones (1)').click();
-  const [file] = await Promise.all([page.waitForEvent('download'), button(page, 'Descargar').click()]);
+  await page.getByRole('button', { name: /^Opciones de/ }).click();
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('menuitem', { name: 'Descargar' }).click()]);
   expect(file.suggestedFilename()).toBe('conversacion-con-trama.txt');
 });
 
@@ -265,16 +277,67 @@ for (const [name, size, scheme] of [
     await visit(page, '/asistente');
     await ask(page, QUESTION);
     await expect(talk(page)).toContainText('Respuesta 1');
-    await page.getByText('Tus conversaciones (1)').click();
-    await button(page, 'Cambiar el nombre').click();
-    await button(page, 'Cambiar').click();
+    const look = async (what: string) => {
+      await page.screenshot({ path: `e2e/shots/conversacion-${name}-${what}.png` });
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect
+        .soft(
+          violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(' | ')}`),
+          what,
+        )
+        .toEqual([]);
+      for (const text of ['', '200%']) {
+        await page.evaluate((value) => (document.documentElement.style.fontSize = value), text);
+        expect.soft(await page.evaluate(sideways, 'body'), `${what} ${text}`).toEqual([]);
+      }
+      await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+    };
+    await look('charla');
+    await engine(page).click();
     await page.getByText('Usar tu propia clave').click();
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.screenshot({ path: `e2e/shots/conversacion-${name}.png`, fullPage: true });
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(' | ')}`)).toEqual([]);
-    for (const text of ['', '200%']) {
-      await page.evaluate((value) => (document.documentElement.style.fontSize = value), text);
-      expect(await page.evaluate(sideways, 'main'), text).toEqual([]);
-    }
+    await look('motor');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    if (name !== 'escritorio') await button(page, 'Historial').click();
+    await page.getByRole('button', { name: /^Opciones de/ }).click();
+    await page.getByRole('menuitem', { name: 'Cambiar el nombre' }).click();
+    await look('historial');
   });
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const inSight = (page: Page, what: string) =>
+    page.locator(what).evaluate((node) => {
+      const { top, bottom } = node.getBoundingClientRect();
+      return top >= 0 && bottom <= window.innerHeight;
+    });
+
+  test('it is a chat: the box stays at the foot, the question goes to the top and nothing comes after', async ({ page }) => {
+    await visit(page, '/asistente');
+    // The way to ask, and something to ask, without moving the page.
+    expect(await inSight(page, '#pregunta')).toBe(true);
+    await expect(page.getByRole('button', { name: '¿Pueden internar a alguien sin su acuerdo?' })).toBeInViewport({ ratio: 1 });
+    for (const [index, question] of [QUESTION, '¿Y la jubilación?', '¿Y el boleto?'].entries()) {
+      await box(page).fill(question);
+      await button(page, 'Preguntar').tap();
+      await expect(talk(page)).toContainText(`Respuesta ${index + 1}`);
+    }
+    const asked = page.locator('main p', { hasText: '¿Y el boleto?' });
+    await expect.poll(() => asked.evaluate((node) => Math.round(node.getBoundingClientRect().top))).toBeLessThan(160);
+    await expect(asked).toBeInViewport({ ratio: 1 });
+    expect(await inSight(page, '#pregunta')).toBe(true);
+    // The keyboard of the phone is not over the answer.
+    await expect(box(page)).not.toBeFocused();
+    await expect(page.locator('footer')).toBeHidden();
+    // A new one is empty, and the first one is still in the list.
+    await page.getByRole('button', { name: 'Nueva conversación' }).tap();
+    await expect(page.getByRole('heading', { name: 'Preguntale a Trama' })).toBeInViewport();
+    await button(page, 'Historial').tap();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /^¿Cómo pido la pensión/ })
+      .tap();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(asked).toBeInViewport();
+  });
+});

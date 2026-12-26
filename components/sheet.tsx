@@ -2,7 +2,7 @@
 
 import { Drawer } from '@base-ui/react/drawer';
 import { Popover } from '@base-ui/react/popover';
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { cx } from './cx';
 import { Cross } from './symbols';
@@ -52,7 +52,8 @@ export const SheetHead = ({ title, Kit = Drawer, grip = true }: { title: string;
 /**
  * A button that shows its answer and opens where to change it: a sheet from the lower edge on a phone, which a finger
  * takes away, and a panel beside the button on a wide screen. `tall`: what it holds changes while it is open, so it
- * keeps its height. `first`: what takes the focus where there is no keyboard to cover the page.
+ * keeps its height. `first`: what takes the focus where there is no keyboard to cover the page. `button`: another one than
+ * the box with the answer. `after`: what takes the focus when it closes, if it is not that button.
  */
 export function Sheet({
   title,
@@ -61,14 +62,18 @@ export function Sheet({
   onOpenChange,
   tall,
   first,
+  button,
+  after,
   children,
 }: {
   title: string;
-  summary: string;
+  summary?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   tall?: boolean;
   first?: RefObject<HTMLElement | null>;
+  button?: ReactElement;
+  after?: () => HTMLElement | null | undefined;
   children: ReactNode;
 }) {
   const wide = useWide();
@@ -80,6 +85,7 @@ export function Sheet({
       ref={box}
       // With a finger, the sheet itself: no keyboard over the answers, and no ring around a button.
       initialFocus={(by) => (by === 'touch' ? box.current : (first?.current ?? true))}
+      finalFocus={() => after?.() ?? true}
       className={cx(wide ? 'panel' : 'sheet', tall && !wide && 'sheet-tall', 'flex flex-col border border-hair bg-surface text-ink')}
     >
       <SheetHead title={title} Kit={Kit} grip={!wide} />
@@ -88,11 +94,15 @@ export function Sheet({
   );
   return (
     <Kit.Root open={open} onOpenChange={onOpenChange} modal>
-      <Kit.Trigger className="picker press">
-        <span className="min-w-0 wrap-anywhere">
-          <span className="block text-small text-muted">{title}</span> <span className="block font-bold">{summary}</span>
-        </span>
-      </Kit.Trigger>
+      {button ? (
+        <Kit.Trigger render={button} />
+      ) : (
+        <Kit.Trigger className="picker press">
+          <span className="min-w-0 wrap-anywhere">
+            <span className="block text-small text-muted">{title}</span> <span className="block font-bold">{summary}</span>
+          </span>
+        </Kit.Trigger>
+      )}
       <Kit.Portal>
         {wide ? (
           <Popover.Positioner align="start" sideOffset={6} collisionPadding={8} className="z-40">

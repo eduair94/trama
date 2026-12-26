@@ -265,6 +265,8 @@ export const Box = ({
 
 const button =
   'inline-flex min-h-11 items-center justify-center rounded-control border-2 px-4 py-2 leading-tight font-bold press hover:underline hover:underline-offset-3';
+const QUIET =
+  'press inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-control px-2.5 text-small leading-tight font-bold text-link hover:bg-tint';
 const BUTTONS = {
   plain: 'border-line bg-surface text-ink hover:border-link',
   strong: 'border-transparent bg-blue text-cream',
@@ -274,19 +276,24 @@ const BUTTONS = {
   cream: 'border-transparent bg-cream text-night',
 } as const;
 
-/** `pressed`: it is on or off, and says so with a tick. Its words stay the same. */
+/** `pressed`: it is on or off, and says so with a tick. Its words stay the same. `quiet`: beside what matters, with an `Icon`. */
 export const Button = ({
   className,
   strong,
   onField,
   pressed,
+  quiet,
   children,
   ...rest
-}: ComponentProps<'button'> & { strong?: boolean; onField?: boolean; pressed?: boolean }) => (
+}: ComponentProps<'button'> & { strong?: boolean; onField?: boolean; pressed?: boolean; quiet?: boolean }) => (
   <button
     {...rest}
     aria-pressed={pressed}
-    className={cx(button, 'cursor-pointer gap-2', BUTTONS[onField ? 'cream' : strong ? 'strong' : pressed ? 'chosen' : 'plain'], className)}
+    className={
+      quiet
+        ? cx(QUIET, className)
+        : cx(button, 'cursor-pointer gap-2', BUTTONS[onField ? 'cream' : strong ? 'strong' : pressed ? 'chosen' : 'plain'], className)
+    }
   >
     {pressed && <Tick />}
     {children}

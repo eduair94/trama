@@ -6,30 +6,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { addressToShare, isPrivate, waysToSend } from '@/lib/share';
 import { SITE } from '@/lib/site';
 import { SheetHead, useOpen } from './sheet';
-import { Tick } from './symbols';
-
-const ICONS = {
-  share: 'M10 12.5V2.5M6 6l4-4 4 4M4 10v7h12v-7',
-  link: 'M8.5 11.5l3-3M9 6l1.8-1.8a3.5 3.5 0 0 1 5 5L14 11M11 14l-1.8 1.8a3.5 3.5 0 0 1-5-5L6 9',
-  whatsapp: 'M3 17l1.2-3.6A7 7 0 1 1 7 16.1zM7.5 8c0 2.6 2 4.5 4.5 4.5',
-  mail: 'M2.5 4.5h15v11h-15zM2.5 5l7.5 6 7.5-6',
-  more: 'M4 10h.01M10 10h.01M16 10h.01',
-  print: 'M6 7.5v-5h8v5M6 14H3V7.5h14V14h-3M6 11.5h8v6H6z',
-} as const;
-const Icon = ({ name }: { name: keyof typeof ICONS }) => (
-  <svg
-    viewBox="0 0 20 20"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={name === 'more' ? 3 : 1.8}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    className="size-5 shrink-0"
-  >
-    <path d={ICONS[name]} />
-  </svg>
-);
+import { Icon, Tick } from './symbols';
 
 const row =
   'press flex min-h-12 w-full cursor-pointer items-center gap-3.5 rounded-control px-3 py-2 text-left leading-tight font-bold text-link hover:bg-tint';
