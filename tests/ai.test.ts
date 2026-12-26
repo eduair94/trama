@@ -44,6 +44,11 @@ test('the pictures go before the question, the shape is asked for, and the same 
   expect(sent[0]!.messages[0]!.content.map(({ type }) => type)).toEqual(['image', 'text']);
   expect(sent[0]!.output_config.format.type).toBe('json_schema');
 });
+test('another turn asks the same question again, once', async () => {
+  const { ask } = await newRun();
+  for (const turn of [undefined, '2026-12-25', '2026-12-26', '2026-12-26']) await ask('write', 'sonnet', Answer, 's', 'turns', [], turn);
+  expect(sent).toHaveLength(3);
+});
 
 test.each([
   ['an answer cut short', { text: '{"rows":["Li', stop: 'max_tokens' }, true],

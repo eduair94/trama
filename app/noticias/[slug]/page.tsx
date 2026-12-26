@@ -88,6 +88,11 @@ export default async function StoryPage({ params, searchParams }: Props) {
             <Unknowns items={story.unknowns} />
             <Section title="Fuentes">
               <StorySources sources={sources} />
+              {process && (
+                <Small className="mt-3">
+                  La nota puede sumar hechos que estas publicaciones no cuentan. Están, con sus documentos, en el proceso de acá abajo.
+                </Small>
+              )}
             </Section>
             {process && <Ways title="Es parte de un proceso que seguimos" ways={[[`/seguimiento/${process.slug}`, process.title]]} />}
           </>
@@ -104,6 +109,12 @@ export default async function StoryPage({ params, searchParams }: Props) {
         </div>
         {claims.length > 0 && (
           <Details className="mt-8 max-w-text" summary="En qué se basa cada afirmación">
+            {process && (
+              <Small className="mb-4">
+                Una afirmación puede sumar algo que su cita no dice, como lo que pasó después. Eso está, con sus documentos, en{' '}
+                <Inside href={`/seguimiento/${process.slug}`}>{process.title}</Inside>.
+              </Small>
+            )}
             <Claims claims={claims} sources={sources} />
           </Details>
         )}
