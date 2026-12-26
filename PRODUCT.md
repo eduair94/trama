@@ -22,7 +22,7 @@ Next.js, TypeScript, Tailwind con tokens propios y SQLite. Un solo servidor, bú
 
 Hub público de noticias y seguimiento de la salud mental en Uruguay. Reúne medios, organismos, sociedades científicas, investigación y redes sociales; la IA ayuda a clasificar, resumir y armar un boletín semanal. Éxito: que profesionales y público lo usen como referencia y que quien busca ayuda llegue a un canal real en segundos.
 
-Incluye un directorio de servicios de salud mental y rehabilitación, y una guía de derechos y trámites para la persona, la familia y los profesionales. Informa: no recomienda ni puntúa.
+Incluye un directorio de servicios de salud mental y rehabilitación, y una guía de derechos y trámites para la persona, la familia y los profesionales. Informa: no recomienda. Sólo los centros con internación psiquiátrica (`/internacion`) llevan un puntaje, hecho con datos que cualquiera puede comprobar, con los criterios a la vista y el aviso de que no mide la calidad de la atención.
 
 ## Positioning
 

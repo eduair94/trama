@@ -118,6 +118,15 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'casa',
   },
+  '/internacion': {
+    title: 'Clínicas de internación psiquiátrica en Uruguay',
+    description:
+      'Clínicas psiquiátricas con internación en Uruguay: fotos, opiniones, qué mutualistas tienen convenio, cómo se entra y un puntaje con criterios a la vista.',
+    headline: 'Internación psiquiátrica: qué centros hay y quién interna en cada uno',
+    tone: 'blue',
+    symbol: 'casa',
+    sensitive: true,
+  },
   '/guia': {
     title: 'Derechos y trámites en salud mental en Uruguay',
     description:

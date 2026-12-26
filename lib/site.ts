@@ -31,6 +31,7 @@ export const SECTIONS = [
     title: 'Atención y apoyo',
     links: [
       { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
+      { href: '/internacion', label: 'Internación', about: 'Clínicas, fotos, opiniones y convenios' },
       { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },
       { href: '/adicciones', label: 'Adicciones', about: 'Por dónde empezar, teléfonos y grupos' },
       { href: '/trastornos', label: 'Trastornos', about: 'Por dónde empezar y qué grupos hay' },

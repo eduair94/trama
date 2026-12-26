@@ -24,6 +24,7 @@ import { BY_DEPARTMENT, COUNTRY_RATE } from './coverage';
 import { cardOf } from './cards';
 import { isAboutSuicide } from './careful';
 import { today } from './dates';
+import { centreBySlug } from './inpatient';
 import { PAGES, type PagePath } from './pages';
 import { findPassages, isIndexed, readPage } from './passages';
 import { processStatus, statusOf, STATUSES, type Source } from './processes';
@@ -137,6 +138,14 @@ export function searchAll(query: string, size: number): Hit[] {
 }
 
 const phoneText = ({ number, note }: { number: string; note?: string }) => (note ? `${number} (${note})` : number);
+/** What a judge, a public body or the prosecutor has said of its care: an assistant must not name the place without it. */
+const problemsOf = (service: Service) =>
+  centreBySlug(service.slug)?.precedents.map(({ year, text, stage, sources }) => ({
+    year,
+    status: { open: 'investigation open', proven: 'established', unclear: 'outcome not found' }[stage],
+    text,
+    sources: sources.map(({ url }) => url),
+  })) ?? [];
 const serviceCard = (service: Service) => ({
   id: `/servicios/${service.slug}`,
   url: absolute(`/servicios/${service.slug}`),
@@ -151,6 +160,7 @@ const serviceCard = (service: Service) => ({
   free: service.free ?? false,
   phones: [...service.phones, ...service.places.flatMap(({ phones }) => phones ?? [])].slice(0, 6).map(phoneText),
   website: service.site ?? null,
+  ...(problemsOf(service).length > 0 && { known_problems: problemsOf(service) }),
   checked_on: service.checkedOn,
 });
 
@@ -290,7 +300,7 @@ export const TOOLS: Tool[] = [
     path: 'services',
     title: 'Buscar servicios',
     description:
-      'Finds mental health services in Uruguay: public care, clinics, rehabilitation centres, addiction treatment, low cost psychotherapy, support groups and official information. Returns how to contact each one, who it sees and what it costs when its page says so. The site does not rate or recommend services.',
+      'Finds mental health services in Uruguay: public care, clinics, rehabilitation centres, addiction treatment, low cost psychotherapy, support groups and official information. Returns how to contact each one, who it sees and what it costs when its page says so. `known_problems`, when it is there, has to be told together with the name of the service. The site does not recommend services; the score of the inpatient centres at /internacion does not measure the quality of care.',
     input: z.object({
       query: text('Words in the name or description, in Spanish: "alcohol", "duelo", "esquizofrenia".').optional(),
       kind: oneOf(

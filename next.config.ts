@@ -18,7 +18,7 @@ const config: NextConfig = {
     return {
       beforeFiles: [
         {
-          source: '/((?!api|mcp$|sw\\.js$|_next/static|_next/image|icon|.*\\.(?:png|webp|svg|csv|xml|txt|webmanifest)$).*)',
+          source: '/((?!api|mcp$|sw\\.js$|_next/static|_next/image|icon|.*\\.(?:png|svg|webp|csv|xml|txt|webmanifest)$).*)',
           has: [{ type: 'header', key: MISSING_HEADER, value: '1' }],
           destination: '/no-encontrada',
         },
@@ -41,6 +41,8 @@ const config: NextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],
       },
+      // A new picture has a new name. A week, so that one a centre asks us to take down is soon gone from every cache.
+      { source: '/fotos/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];
   },
 };

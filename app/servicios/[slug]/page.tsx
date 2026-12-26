@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Emergency, HelpBox, Part, Report } from '@/components/blocks';
+import { Agreements, Gallery, Opinions, Precedents, Score } from '@/components/centre';
 import { Phones } from '@/components/service';
 import { Box, Columns, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
+import { centreBySlug, hasPoints } from '@/lib/inpatient';
 import { pageMetadata } from '@/lib/metadata';
 import { addressOf, findServices, KINDS, PEOPLE, RUN_BY, serviceBySlug, whereOf, type Service } from '@/lib/services';
 import { serviceData } from '@/lib/structured';
@@ -47,13 +49,17 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
   const path = `/servicios/${service.slug}`;
   const kind = KINDS[service.kind];
+  const centre = centreBySlug(service.slug);
   const families = service.people.includes('familias');
   const ages = service.people.filter((person) => person !== 'familias').map((person) => PEOPLE[person].toLowerCase());
   const others = findServices({ tipo: service.kind }).length - 1;
   return (
     <>
       <JsonLd data={serviceData(service)} />
-      <Heading title={service.name} trail={{ section: '/servicios', label: 'Servicios', path }}>
+      <Heading
+        title={service.name}
+        trail={centre ? { section: '/internacion', label: 'Internación', path } : { section: '/servicios', label: 'Servicios', path }}
+      >
         <p>{service.summary}</p>
         <Small>{[kind.label, RUN_BY[service.runBy], whereOf(service)].filter(Boolean).join('. ')}.</Small>
         {(ages.length > 0 || families) && (
@@ -89,6 +95,12 @@ export default async function ServicePage({ params }: Props) {
       >
         {/* First, not in the side column: on a phone that column comes last, and most people come for the number. */}
         <Contact service={service} />
+        {centre && (
+          <>
+            <Gallery photos={centre.photos} />
+            <Precedents centre={centre} />
+          </>
+        )}
         {service.caveat && (
           <Box title="Para tener en cuenta" tone="wash" className="mb-9">
             <p>{service.caveat}</p>
@@ -97,6 +109,7 @@ export default async function ServicePage({ params }: Props) {
         <Part id="que-hace" title="Qué hace" items={service.about} />
         <Part id="ofrece" title="Qué ofrece" items={service.offers} />
         <Part id="entrar" title="Cómo se entra" items={service.access} />
+        {centre && <Agreements centre={centre} />}
         <Section id="costo" title="Cuánto cuesta">
           <p>{service.cost ?? 'Su página no lo dice. Preguntalo antes de empezar.'}</p>
         </Section>
@@ -119,6 +132,12 @@ export default async function ServicePage({ params }: Props) {
               ))}
             </ul>
           </Section>
+        )}
+        {centre && (
+          <>
+            <Opinions reviews={centre.reviews} />
+            {hasPoints(centre) && <Score centre={centre} />}
+          </>
         )}
         <Part id="profesionales" title="Para profesionales" items={service.professionals} />
         <Part id="falta" title="Qué no dice su página" items={service.unknowns} />
