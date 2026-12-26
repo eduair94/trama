@@ -251,5 +251,20 @@ test('the texts for models name every page and hold what they say', async () => 
   const text = await llms.GET().text();
   for (const word of ['0800 0767', 'https://trama.invalid/mcp', '/ayuda', '/api/openapi.json']) expect(text).toContain(word);
   expect(text).not.toContain('/revision');
+  // Without a model there is no assistant to offer.
+  expect(text).not.toContain('/asistente');
+  expect(JSON.stringify(toolNamed('site_sections')!.run({}))).not.toContain('/asistente');
+  vi.stubEnv('OPENAI_API_KEY', 'prueba');
+  expect(await llms.GET().text()).toContain('/asistente');
+  vi.stubEnv('OPENAI_API_KEY', '');
   expect(await full.GET().text()).toContain('La firman dos médicos.');
+});
+
+test('the box of the header sees danger in all that was typed, and takes anything', async () => {
+  const { POST } = await import('@/app/api/buscar/route');
+  const type = (body: string) =>
+    POST(new Request('https://trama.invalid/api/buscar', { method: 'POST', body, headers: { origin: 'https://trama.invalid' } }));
+  const long = await type(JSON.stringify({ q: `${'palabra '.repeat(15)}suicidio` }));
+  expect(await long.json()).toMatchObject({ help: true });
+  for (const body of ['null', '{', '[]']) expect(await (await type(body)).json()).toEqual({ help: false, found: [] });
 });

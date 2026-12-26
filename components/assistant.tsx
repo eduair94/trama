@@ -134,6 +134,8 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
   const [inDanger, setInDanger] = useState(false);
   const [deleted, setDeleted] = useState<Chat[]>();
   const asking = useRef<AbortController>(undefined);
+  /** When the form was last sent. */
+  const sent = useRef(-Infinity);
   const box = useRef<HTMLTextAreaElement>(null);
   const lastQuestion = useRef<HTMLDivElement>(null);
   const turns = chats.find(({ id }) => id === shown)?.turns ?? [];
@@ -212,14 +214,17 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
   });
   const answerWaiting = useEffectEvent(() => {
     const waiting = takeQuestion();
-    // It starts a conversation: the one that was open stays as it is.
-    if (waiting && !asking.current) void ask(waiting, [], crypto.randomUUID());
+    if (!waiting) return;
+    // It starts a conversation: the one that was open stays as it is, and an answer on its way stops.
+    leave();
+    void ask(waiting, [], crypto.randomUUID());
   });
   useEffect(() => {
     load();
     show(openedChat());
     answerWaiting();
-    const onStorage = () => load();
+    // When another tab stops keeping them, this one stays with those it shows.
+    const onStorage = () => (now.current.kept && !readChats().kept ? change({ kept: false }) : load());
     const onAsked = () => answerWaiting();
     window.addEventListener('storage', onStorage);
     window.addEventListener(ASKED, onAsked);
@@ -238,13 +243,18 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
     lastQuestion.current?.scrollIntoView({ block: 'start' });
     // The button that asked it is gone.
     if (document.activeElement === document.body) lastQuestion.current?.focus({ preventScroll: true });
-  }, [busy]);
+  }, [busy, shown]);
 
   const send = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     // The same button stops it: the focus has nowhere to go if one takes the place of the other.
-    if (asking.current) return asking.current.abort();
+    if (asking.current) {
+      // The second press of a double one is not to stop it.
+      if (event.timeStamp - sent.current > 600) asking.current.abort();
+      return;
+    }
     if (!box.current!.value.trim()) return;
+    sent.current = event.timeStamp;
     void ask(box.current!.value);
     box.current!.value = '';
   };

@@ -9,8 +9,9 @@ const refuse = (status: number, text: string) => Response.json({ type: 'failed',
 /** One question to the assistant. The answer comes in lines of JSON, one for each thing that happens (`Event`). */
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return refuse(403, 'Sólo se puede preguntar desde el sitio.');
-  if (tooMany(request, 'asistente', 20))
-    return refuse(429, 'Hiciste muchas preguntas seguidas. Esperá unos minutos, o usá el buscador mientras tanto.');
+  // The second one, so that nobody takes the answers of a day for everybody.
+  if (tooMany(request, 'asistente', 20) || tooMany(request, 'asistente-dia', 40, 24 * 60))
+    return refuse(429, 'Hiciste muchas preguntas seguidas. Probá más tarde, o usá el buscador mientras tanto.');
   let body: unknown;
   try {
     body = await bodyOf(request, 100_000);

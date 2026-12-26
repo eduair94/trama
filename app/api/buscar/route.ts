@@ -13,10 +13,12 @@ export interface Finding {
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
   if (tooMany(request, 'buscar', 400)) return new Response('Demasiadas búsquedas', { status: 429 });
-  const { q } = (await bodyOf(request, 2_000).catch(() => ({}))) as { q?: unknown };
-  const words = wordsFrom(typeof q === 'string' ? q : undefined);
+  const body = (await bodyOf(request, 2_000).catch(() => null)) as { q?: unknown } | null;
+  const typed = typeof body?.q === 'string' ? body.q : undefined;
+  const words = wordsFrom(typed);
   const found = words ? searchAll(words, 8).map(({ id, title, text }) => ({ href: id, title, text })) : [];
-  return Response.json({ help: helpGoesFirst(words, !found.length), found } satisfies Finding, {
+  // The search takes the first words; who may be in danger can say it in the last ones.
+  return Response.json({ help: helpGoesFirst(typed?.trim(), !found.length), found } satisfies Finding, {
     headers: { 'Cache-Control': 'private, no-store' },
   });
 }

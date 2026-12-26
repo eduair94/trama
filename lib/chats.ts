@@ -51,7 +51,11 @@ const read = (store: Storage) =>
 /** What there is, and whether it stays on the device. */
 export const readChats = () => {
   const kept = safely(() => read(localStorage));
-  return { chats: kept ?? safely(() => read(sessionStorage)) ?? [], kept: Boolean(kept) };
+  const here = safely(() => read(sessionStorage)) ?? [];
+  if (!kept) return { chats: here, kept: false };
+  // Another tab chose to keep them: those of this one join the rest.
+  const chats = [...kept, ...here.filter(({ id }) => !kept.some((one) => one.id === id))].sort((a, b) => b.at - a.at);
+  return { chats, kept: true };
 };
 /** In one of the two places, never in both. */
 export function keepChats(chats: Chat[], kept: boolean) {

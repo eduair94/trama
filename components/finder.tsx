@@ -3,12 +3,14 @@
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import type { Finding } from '@/app/api/buscar/route';
 import { NATIONAL_LINE } from '@/content/help';
 import { leaveQuestion } from '@/lib/chats';
 import { UNMEASURED } from '@/lib/measurement';
 import { ACCOUNT_BUTTON } from './account-button';
+import { isElsewhere } from './ask-link';
 import { cx } from './cx';
 import { useOpen } from './sheet';
 import { Cross, Lens } from './symbols';
@@ -42,13 +44,17 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
   const [words, setWords] = useState('');
   const [finding, setFinding] = useState<Finding & { for: string }>();
   const box = useRef<HTMLInputElement>(null);
+  const router = useRouter();
   const q = words.trim();
   const known = finding?.for === q ? finding : undefined;
 
   const change = (next: boolean) => {
     // Nobody measures what is typed here, whatever page is behind.
     if (next) window.dispatchEvent(new Event(UNMEASURED));
-    else setWords('');
+    else {
+      setWords('');
+      setFinding(undefined);
+    }
     setOpen(next);
   };
   useEffect(() => {
@@ -72,9 +78,11 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
           body: JSON.stringify({ q }),
           signal: stop.signal,
         });
-        if (response.ok) setFinding({ ...((await response.json()) as Finding), for: q });
+        if (!response.ok) throw new Error(String(response.status));
+        setFinding({ ...((await response.json()) as Finding), for: q });
       } catch {
-        // The row that leads to the page of the search is still there.
+        // What was found for other words goes. The row that leads to the page of the search is still there.
+        if (!stop.signal.aborted) setFinding(undefined);
       }
     }, PAUSE);
     return () => {
@@ -101,6 +109,20 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
   const found = finding?.found ?? [];
   const ways = !q ? [...USUAL, ...ask] : isQuestion(q) ? [...ask, ...found, everything] : [...found, everything, ...ask];
 
+  const leave = (way: Way) => {
+    if (way.question) leaveQuestion(way.question);
+    change(false);
+  };
+  /** Faster than the answer: what is marked is of other words, so Enter goes to where these ones are answered. */
+  const onEarly = (event: KeyboardEvent) => {
+    if (event.key !== 'Enter' || !q || known || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const way = (isQuestion(q) && ask[0]) || everything;
+    leave(way);
+    router.push(way.href);
+  };
+
   return (
     <Dialog.Root open={open} onOpenChange={change}>
       <Link
@@ -112,7 +134,7 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
         className={cx(ACCOUNT_BUTTON, 'hover:bg-wash', className)}
         onClick={(event: MouseEvent) => {
           // In another tab, it is the page.
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (isElsewhere(event)) return;
           event.preventDefault();
           change(true);
         }}
@@ -137,7 +159,7 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
               autoHighlight="always"
               keepHighlight
             >
-              <div className="flex shrink-0 items-center gap-2 border-b border-hair p-2 pl-4">
+              <div onKeyDownCapture={onEarly} className="flex shrink-0 items-center gap-2 border-b border-hair p-2 pl-4">
                 <Lens className="size-5 text-muted" />
                 <Autocomplete.Input
                   ref={box}
@@ -154,7 +176,7 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
                 </Dialog.Close>
               </div>
               <div className="min-h-0 overflow-y-auto overscroll-contain p-2">
-                {known?.help && (
+                {q && (known ?? finding)?.help && (
                   <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-control bg-yellow px-4 py-2 text-night field">
                     <span>Si necesitás hablar con alguien ahora:</span>
                     <Phone strong number={NATIONAL_LINE.number} />
@@ -170,9 +192,8 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
                       key={`${way.href} ${way.question === undefined}`}
                       value={way}
                       render={<Link href={way.href} prefetch={false} tabIndex={-1} />}
-                      onClick={() => {
-                        if (way.question) leaveQuestion(way.question);
-                        change(false);
+                      onClick={(event) => {
+                        if (!isElsewhere(event)) leave(way);
                       }}
                       className="block rounded-control px-3 py-2 wrap-anywhere data-highlighted:bg-tint"
                     >

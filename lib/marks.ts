@@ -1,7 +1,7 @@
 /* The few marks an answer of the assistant may carry, read into pieces: nothing a model writes gets to the page as HTML. */
 
 export type Bit = { text: string; strong?: boolean; href?: string };
-export type Block = { kind: 'text' | 'title'; bits: Bit[] } | { kind: 'list' | 'steps'; items: Bit[][] };
+export type Block = { kind: 'text' | 'title'; bits: Bit[] } | { kind: 'list' | 'steps'; items: Bit[][]; from?: number };
 
 const LINK = /\[([^\]\n]+)\]\(([^()\s]+)\)/;
 const MARK = new RegExp(`${LINK.source}|\\*\\*([^*\\n]+)\\*\\*`);
@@ -15,16 +15,16 @@ export function bitsOf(line: string, strong?: boolean): Bit[] {
 }
 
 const ITEM = /^\s*[-*•]\s+(.*)$/;
-const STEP = /^\s*\d{1,2}[.)]\s+(.*)$/;
+const STEP = /^\s*(\d{1,2})[.)]\s+(.*)$/;
 const TITLE = /^#{1,6}\s+(.*)$/;
 export function blocksOf(text: string): Block[] {
   const blocks: Block[] = [];
   /** Whether the line follows the one above it, or an empty one came between them. */
   let together = false;
-  const add = (kind: 'list' | 'steps', words: string) => {
+  const add = (kind: 'list' | 'steps', words: string, from?: number) => {
     const last = blocks.at(-1);
     if (last?.kind === kind) last.items.push(bitsOf(words));
-    else blocks.push({ kind, items: [bitsOf(words)] });
+    else blocks.push({ kind, items: [bitsOf(words)], ...(from && { from }) });
   };
   for (const line of text.split('\n')) {
     const words = line.trim();
@@ -34,10 +34,10 @@ export function blocksOf(text: string): Block[] {
     }
     const last = blocks.at(-1);
     const item = ITEM.exec(line)?.[1];
-    const step = STEP.exec(line)?.[1];
+    const [, number, step] = STEP.exec(line) ?? [];
     const title = TITLE.exec(words)?.[1];
     if (item) add('list', item);
-    else if (step) add('steps', step);
+    else if (step) add('steps', step, Number(number));
     else if (title) blocks.push({ kind: 'title', bits: bitsOf(title.replaceAll('**', '')) });
     else if (together && last?.kind === 'text') last.bits.push({ text: ' ' }, ...bitsOf(words));
     else if (together && last && 'items' in last) last.items.at(-1)!.push({ text: ' ' }, ...bitsOf(words));

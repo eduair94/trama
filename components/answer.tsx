@@ -25,7 +25,7 @@ export const Answer = ({ text }: { text: string }) => (
       }
       const List = block.kind === 'list' ? 'ul' : 'ol';
       return (
-        <List key={index}>
+        <List key={index} start={block.from}>
           {block.items.map((bits, at) => (
             <li key={at}>
               <Words bits={bits} />

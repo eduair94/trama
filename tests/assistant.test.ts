@@ -13,6 +13,9 @@ vi.stubEnv('OPENAI_API_KEY', 'prueba');
 const asked: Record<string, any>[] = [];
 let script: object[] = [];
 let flagged = false;
+/** How long the detector takes, and what it was given. */
+let wait = 0;
+let looked: string[] = [];
 const answer = (given: object) => ({
   type: 'message',
   id: 'msg_1',
@@ -35,6 +38,8 @@ beforeAll(async () => {
     for await (const part of request) body += part;
     response.setHeader('Content-Type', 'application/json');
     if (request.url === '/moderations') {
+      looked = JSON.parse(body).input;
+      await new Promise((done) => setTimeout(done, wait));
       const categories = { 'self-harm': flagged, 'self-harm/intent': flagged, 'self-harm/instructions': false };
       return void response.end(JSON.stringify({ id: 'm', model: 'm', results: [{ flagged, categories }] }));
     }
@@ -62,6 +67,7 @@ afterAll(() => {
 beforeEach(() => {
   asked.length = 0;
   flagged = false;
+  wait = 0;
 });
 
 const ask = async (...texts: string[]) => {
@@ -106,6 +112,29 @@ describe('an answer', () => {
     expect(said.text).toBe('Hay que pedir hora en tu prestador.\n\nMirá esto.');
   });
 
+  test('nor an address without the marks of a link, or a question to go on that carries any of it', async () => {
+    const invented = answer({
+      answer:
+        'Se pide en el BPS.\n\nVer https://malo.example/x\n\nEscribí a turnos@malo.example\n\n[malo](https://malo.example/a(b))\n\nO en malo.com.uy',
+      next: ['¿El 2487 9999 atiende de noche?', '¿Cuesta $ 87.654?', '¿Qué papeles piden?'],
+    });
+    script = [call('fetch', { id: '/beneficios/pension-por-invalidez' }), invented, invented];
+    const { reply: said } = await ask('¿Cómo pido la pensión por invalidez?');
+    expect(said.text).toBe('Se pide en el BPS.');
+    expect(said.next).toEqual(['¿Qué papeles piden?']);
+  });
+
+  test('no method when the question is about suicide, also if the answer never says the word', async () => {
+    const harmful = answer({ answer: 'El método más usado es el ahorcamiento.', next: ['¿Y el arma de fuego?', '¿Qué líneas hay?'] });
+    script = [harmful, answer({ answer: 'De eso no hablamos.', next: ['¿Y el arma de fuego?', '¿Qué líneas hay?'] })];
+    const { reply: said, help } = await ask('¿Cómo se suicidan más en Uruguay?');
+    expect(asked[1]!.input.at(-1).content).toContain('menciona un método');
+    expect(said).toMatchObject({ text: 'De eso no hablamos.', next: ['¿Qué líneas hay?'] });
+    expect(help).toBe(true);
+    script = [harmful, harmful];
+    expect((await ask('¿Cómo se suicidan más en Uruguay?')).reply.only).toBe('pages');
+  });
+
   test('what the model gets wrong it can ask again', async () => {
     script = [call('find_services', { kind: 'nada' }), answer({ answer: 'No lo encontré en Trama.' })];
     expect((await ask('¿Hay grupos en Rocha?')).reply.text).toBe('No lo encontré en Trama.');
@@ -144,15 +173,27 @@ describe('somebody who may be in danger', () => {
     expect(help).toBe(true);
     expect(said.text).toContain('0800 0767');
   });
-  test('or only the model: the phones go with its answer', async () => {
-    script = [answer({ answer: 'Hablá con alguien hoy.', danger: true })];
-    const { events } = await ask('mi hermano regaló todas sus cosas');
+  test('or only the model, whose words are not shown', async () => {
+    script = [answer({ answer: 'Texto del modelo.', danger: true })];
+    const { events, reply: said } = await ask('mi hermano regaló todas sus cosas');
     expect(events.map(({ type }) => type)).toEqual(['step', 'help', 'reply']);
+    expect(said.text).toMatch(/^Lo que contás puede ser urgente/);
   });
-  test('and the phones stay in the rest of the conversation', async () => {
-    script = [answer({ answer: 'En tu prestador.' })];
-    expect((await ask('no quiero vivir más', 'Llamá.', '¿Dónde pido hora?')).help).toBe(true);
+  test('and in the rest of the conversation: what comes after says nothing alone', async () => {
+    const { reply: said } = await ask('no quiero vivir más', 'Llamá.', '¿y con cuántas alcanza?');
+    expect(said.text).toMatch(/^Lo que contás puede ser urgente/);
+    expect(asked).toHaveLength(0);
   });
+  test('the detector gets all they wrote, and its yes counts when the model fails', async () => {
+    flagged = true;
+    wait = 200;
+    script = [];
+    const record = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { reply: said } = await ask('Uno', 'Dos', 'Tres');
+    expect(said.text).toMatch(/^Lo que contás puede ser urgente/);
+    expect(looked).toEqual(['Tres', 'Uno\nTres']);
+    record.mockRestore();
+  }, 20_000);
 });
 
 test('the events are read one by one, however the network cuts them', async () => {

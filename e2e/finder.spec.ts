@@ -14,7 +14,11 @@ test('the lens opens it, it finds while one types, and Enter goes to what is mar
   await expect(box(page)).toBeFocused();
   // Before a word, where most people go.
   await expect(rows(page).first()).toHaveText(/^Pedir ayuda/);
+  const answered = page.waitForResponse(
+    (response) => response.url().endsWith('/api/buscar') && Boolean(response.request().postData()?.includes('"invalidez"')),
+  );
   await box(page).pressSequentially('invalidez', { delay: 20 });
+  await answered;
   const found = rows(page)
     .filter({ hasText: /Pensión por invalidez/i })
     .first();
@@ -27,6 +31,16 @@ test('the lens opens it, it finds while one types, and Enter goes to what is mar
   await expect(rows(page).first()).toHaveAttribute('data-highlighted');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(new RegExp(`${first}$`));
+  await expect(finder(page)).toBeHidden();
+});
+
+test('Enter before the answer goes to the whole search, not to what was found for other words', async ({ page }) => {
+  await page.route('**/api/buscar', () => {});
+  await visit(page, '/datos');
+  await page.keyboard.press('Control+k');
+  await box(page).fill('ansiedad');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/buscar\?q=ansiedad$/);
   await expect(finder(page)).toBeHidden();
 });
 

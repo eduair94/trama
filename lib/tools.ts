@@ -42,6 +42,7 @@ import {
   serviceBySlug,
   type Service,
 } from './services';
+import { isOffered } from './settings';
 import { PRIVATE_PAGES } from './share';
 import { absolute, SITE, topicKeys, TOPICS, TREATMENTS, treatmentKeys } from './site';
 import { sourceName } from './sources';
@@ -268,7 +269,7 @@ export const TOOLS: Tool[] = [
     input: z.object({}),
     run: () => ({
       results: (Object.keys(PAGES) as PagePath[])
-        .filter(isPublic)
+        .filter((path) => isPublic(path) && isOffered(path))
         .map((path) => ({ id: path, url: absolute(path), title: PAGES[path].title, description: PAGES[path].description })),
     }),
   }),

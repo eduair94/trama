@@ -10,3 +10,5 @@ export const postalAddress = () => URL.parse(process.env.SMTP_URL ?? '')?.search
 
 /** The assistant writes answers (`lib/assistant.ts`). Without it, it shows what the search finds, and no page offers it. */
 export const assistantReady = () => Boolean(process.env.OPENAI_API_KEY);
+/** Whether a list of the pages of the site has this one. */
+export const isOffered = (path: string) => path !== '/asistente' || assistantReady();

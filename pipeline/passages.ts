@@ -110,7 +110,7 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
 }
 
 /** The pages worth reading: not the people, the lists that only narrow another one, nor the issues, which repeat the stories. */
-const isRead = (path: string) => !path.includes('?') && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|cuenta)/.test(path);
+const isRead = (path: string) => !path.includes('?') && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|asistente|cuenta)/.test(path);
 /** What is due changes with the day, without anybody touching the page. */
 const DAILY = /^\/(?:$|seguimiento)/;
 

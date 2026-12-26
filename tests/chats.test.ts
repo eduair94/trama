@@ -39,6 +39,13 @@ test('conversations are in one place of the browser, never in both', () => {
   expect(readChats()).toEqual({ chats: [chat], kept: true });
 });
 
+test('when another tab chose to keep them, those of this one join the rest', () => {
+  const other = { ...chat, id: 'b', at: 2 };
+  localStorage.setItem('asistente', JSON.stringify([chat]));
+  sessionStorage.setItem('asistente', JSON.stringify([other, { ...chat, title: 'Vieja' }]));
+  expect(readChats()).toEqual({ chats: [other, chat], kept: true });
+});
+
 test('what an older version left, or a closed storage, is no history and breaks nothing', () => {
   sessionStorage.setItem('asistente', '[{"id":1},null]');
   expect(readChats().chats).toEqual([]);

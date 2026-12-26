@@ -11,9 +11,11 @@ describe('the marks of an answer', () => {
       },
       { kind: 'text', bits: [{ text: 'Llevá:' }] },
       { kind: 'list', items: [[{ text: 'Cédula' }], [{ text: 'Certificado', href: '/a' }]] },
-      { kind: 'steps', items: [[{ text: 'Uno' }], [{ text: 'Dos' }]] },
+      { kind: 'steps', from: 1, items: [[{ text: 'Uno' }], [{ text: 'Dos' }]] },
     ]);
   });
+  test('steps with a list in between go on counting', () =>
+    expect(blocksOf('1. Uno\n- a\n2. Dos').map((block) => 'from' in block && block.from)).toEqual([1, false, 2]));
   test('a bold link is both, and HTML is only text', () => {
     expect(blocksOf('**[Ayuda](/ayuda)** <b>x</b>')).toEqual([
       { kind: 'text', bits: [{ text: 'Ayuda', href: '/ayuda', strong: true }, { text: ' <b>x</b>' }] },
@@ -37,6 +39,10 @@ describe('what an answer may say', () => {
     one.add(result, JSON.stringify(result));
     return one;
   };
+  test('an address that is there, also without the marks of a link', () => {
+    expect(evidence().problemsIn('Mirá https://uno.example/a.')).toEqual([]);
+    expect(evidence().problemsIn('Mirá https://uno.example/b o uno@dos.example')).toHaveLength(2);
+  });
   test('figures and phones that are there, however they are written', () =>
     expect(evidence().problemsIn('Llamá al **2487 2222**. Sale **1500 pesos**, 2 veces.\n\n1. Uno\n2. Dos\n3. Tres')).toEqual([]));
   test('not others, nor a phone made of two that are', () => {

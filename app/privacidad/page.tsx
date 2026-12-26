@@ -87,8 +87,9 @@ export default async function Privacy() {
             nombres, cédulas, teléfonos ni nada que permita saber quién sos.
           </p>
           <p>
-            Trama no guarda las preguntas ni las respuestas. Las conversaciones quedan en tu navegador y se borran al cerrar la pestaña,
-            salvo que elijas guardarlas en ese aparato. Ahí podés borrarlas cuando quieras. Tampoco las medimos.
+            Trama no guarda las preguntas ni las respuestas. Sólo cuenta cuántas hace cada dirección de internet, hasta por un día y sin
+            escribirlo en ningún lado, para que alcance para todos. Las conversaciones quedan en tu navegador y se borran al cerrar la
+            pestaña, salvo que elijas guardarlas en ese aparato. Ahí podés borrarlas cuando quieras. Tampoco las medimos.
           </p>
         </>
       )}

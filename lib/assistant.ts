@@ -91,7 +91,7 @@ Cómo escribís
 - Sin saludo, sin repetir la pregunta y sin ofrecer más ayuda al final.
 - Podés usar párrafos, listas con "- ", pasos con "1. ", **negrita** para lo que hay que encontrar rápido, y enlaces. Nada de tablas, títulos, HTML ni emojis.
 
-danger va en true si quien escribe, u otra persona, puede estar pensando en morir o en lastimarse, o está en peligro ahora. No por preguntar por el tema, por una ley o por una cifra.
+danger va en true si quien escribe, u otra persona, puede estar pensando en morir o en lastimarse, o está en peligro ahora. No por preguntar por el tema, por una ley o por una cifra. Si va en true, tu texto no se muestra: salen los teléfonos.
 next: preguntas cortas, como las escribiría el lector, que Trama pueda contestar. Ninguna sobre síntomas propios.`;
 
 const TOOLS_FOR_MODEL: ResponseCreateParamsNonStreaming['tools'] = TOOLS.map(({ name, description, input }) => {
@@ -126,10 +126,13 @@ function use(name: string, given: string, evidence: Evidence, tell: (event: Even
   }
 }
 
-/** Whether OpenAI's own detector sees somebody in danger. It is a second net: when it does not answer, the others stay. */
-const seemsInDanger = (text: string, signal: AbortSignal) =>
+/** Whether OpenAI's own detector sees somebody in danger, in the last thing they wrote or in all of it: «¿y con cuántas?» says nothing alone. It is a second net: when it does not answer, the others stay. */
+const seemsInDanger = (texts: string[], signal: AbortSignal) =>
   openai()
-    .moderations.create({ model: 'omni-moderation-latest', input: text }, { signal, timeout: 8_000, maxRetries: 0 })
+    .moderations.create(
+      { model: 'omni-moderation-latest', input: [texts.at(-1)!, texts.join('\n')] },
+      { signal, timeout: 8_000, maxRetries: 0 },
+    )
     .then(({ results }) => results.some(({ categories }) => categories['self-harm/intent'] || categories['self-harm/instructions']))
     .catch(() => false);
 
@@ -140,7 +143,9 @@ const IN_DANGER = `Lo que contás puede ser urgente, y no hay que esperar para h
 - Si hay peligro en este momento, llamá al **911** o a la emergencia de tu prestador, o andá a la puerta de emergencia más cercana.
 - Si es por otra persona, también podés llamar vos. Mientras tanto, no la dejes sola.
 
-Yo soy un programa y no puedo acompañarte en esto. Del otro lado del teléfono hay una persona.`;
+Yo soy un programa y no puedo acompañarte en esto. Del otro lado del teléfono hay una persona.
+
+Si preguntabas por otra cosa, usá el buscador o empezá una conversación nueva.`;
 const HELP_PAGES: From[] = [
   { href: '/ayuda', title: 'Líneas de ayuda y cómo atenderte' },
   { href: '/familias', title: 'Guía para familiares' },
@@ -235,20 +240,26 @@ export async function reply(said: Said[], tell: (event: Event) => void, gone: Ab
     tell({ type: 'help' });
     tell({ type: 'reply', text: IN_DANGER, from: HELP_PAGES, next: [] });
   };
-  if (inDanger(question)) return help();
-  if (said.some(({ by, text }) => by === 'reader' && isCrisis(text))) tell({ type: 'help' });
-  if (!assistantReady() || !takeTurn('asistente', DAY)) return tell({ type: 'reply', ...pagesOnly(question) });
+  // What they said before counts too: whoever was in danger two questions ago still is.
+  const written = said.filter(({ by }) => by === 'reader').map(({ text }) => text);
+  if (written.some(inDanger)) return help();
+  if (written.some(isCrisis)) tell({ type: 'help' });
+  if (!assistantReady()) return tell({ type: 'reply', ...pagesOnly(question) });
 
-  tell({ type: 'step', text: 'Busco en Trama' });
-  const evidence = new Evidence();
-  evidence.say(
-    [`${NATIONAL_LINE.number} ${NATIONAL_LINE.mobile} 911 24 ${today()} ${INSTRUCTIONS}`, ...said.map(({ text }) => text)].join('\n'),
-  );
   // What is no longer needed is not waited for, nor paid.
   const stop = new AbortController();
   const signal = AbortSignal.any([gone, stop.signal, AbortSignal.timeout(WHOLE)]);
+  const danger = seemsInDanger(written, signal);
+  /** Without an answer of the model, the detector still has its say. */
+  const withoutModel = async () => ((await danger) ? help() : tell({ type: 'reply', ...pagesOnly(question) }));
+  if (!takeTurn('asistente', DAY)) return withoutModel();
+
+  tell({ type: 'step', text: 'Busco en Trama' });
+  const evidence = new Evidence(written.join('\n'));
+  evidence.say(
+    [`${NATIONAL_LINE.number} ${NATIONAL_LINE.mobile} 911 24 ${today()} ${INSTRUCTIONS}`, ...said.map(({ text }) => text)].join('\n'),
+  );
   try {
-    const danger = seemsInDanger(question, signal);
     const writing = write(said, evidence, tell, signal);
     // The first of the two to say something: a yes of the detector does not wait for an answer that will not be shown.
     if (await Promise.race([danger, writing.then(() => danger)])) {
@@ -256,16 +267,16 @@ export async function reply(said: Said[], tell: (event: Event) => void, gone: Ab
       writing.catch(() => {});
       return help();
     }
-    const written = await writing;
-    if (!written) return tell({ type: 'reply', ...pagesOnly(question) });
-    if (written.draft.danger) tell({ type: 'help' });
+    const answer = await writing;
+    if (!answer) return withoutModel();
+    if (answer.draft.danger) return help();
     tell({
       type: 'reply',
-      text: written.text,
-      from: evidence.pagesOf(written.draft.pages, written.text).slice(0, 6),
-      next: written.draft.next
+      text: answer.text,
+      from: evidence.pagesOf(answer.draft.pages, answer.text).slice(0, 6),
+      next: answer.draft.next
         .map((one) => one.trim())
-        .filter((one) => one && one.length <= 120)
+        .filter((one) => one && one.length <= 120 && !evidence.problemsIn(one).length)
         .slice(0, 3),
     });
   } catch (error) {
@@ -273,6 +284,6 @@ export async function reply(said: Said[], tell: (event: Event) => void, gone: Ab
     // Only what kind of failure it was: the message of the error can repeat what somebody wrote.
     const { status, code } = error instanceof OpenAI.APIError ? error : {};
     console.error('El asistente no pudo contestar:', status ?? (error as Error).name, code ?? '');
-    tell({ type: 'reply', ...pagesOnly(question) });
+    return withoutModel();
   }
 }
