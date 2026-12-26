@@ -72,8 +72,9 @@ const FROM_FIFTEEN =
   'Recibe adolescentes desde los 15 años, en los mismos sectores que las personas adultas. Tiene que haber un acompañante todo el tiempo.';
 const ALONE_IN_THE_ROOM = 'Tiene una habitación individual para adolescentes. Tiene que haber un acompañante todo el tiempo.';
 const HOW_LONG = 'La mayoría de las personas se queda entre 15 y 30 días, según el informe 143.';
-/** Nobody says it of this ward, only of most of them. `isSilent` reads this line. */
-const AGES_UNKNOWN = 'Qué edades recibe: la mayoría de las salas de ASSE lo hace desde los 15 años';
+/** Nobody says it of this ward, only of the wards of ASSE as a whole (`WARDS_IN_2025`). `isSilent` reads this line. */
+const AGES_UNKNOWN = 'Qué edades recibe: las salas de ASSE lo hacen desde los 15 años, según la Institución Nacional de Derechos Humanos';
+const EMERGENCY = 'Emergencia psiquiátrica, en la emergencia del hospital';
 
 interface Ward {
   slug: string;
@@ -85,13 +86,15 @@ interface Ward {
   /** How many beds, of when, and for whom: the card shows it. */
   summary: string;
   about: string[];
+  /** When its ward is not open for sure. */
+  offers?: string[];
   /** Its ages are not published. */
   adultsOnly?: true;
   unknowns?: string[];
   caveat?: string;
   sources: Source[];
 }
-const ward = ({ slug, name, place, phone, page, summary, about, adultsOnly, unknowns = [], caveat, sources }: Ward): Service => ({
+const ward = ({ slug, name, place, phone, page, summary, about, offers, adultsOnly, unknowns = [], caveat, sources }: Ward): Service => ({
   slug,
   name,
   searchTitle: `${name}: internación en salud mental`,
@@ -100,15 +103,15 @@ const ward = ({ slug, name, place, phone, page, summary, about, adultsOnly, unkn
   people: adultsOnly ? ['adultos', 'mayores'] : ['adolescentes', 'adultos', 'mayores'],
   summary,
   about,
-  offers: ['Internación breve en salud mental, con psiquiatra y enfermería', 'Emergencia psiquiátrica, en la emergencia del hospital'],
+  offers: offers ?? ['Internación breve en salud mental, con psiquiatra y enfermería', EMERGENCY],
   access: ['Ser usuario de ASSE.', 'Ir a la emergencia del hospital: ahí te evalúan y deciden si hace falta internar.'],
-  places: [{ name, ...place, phones: [{ number: phone, note: 'Central del hospital: pedí por salud mental' }] }],
-  phones: [],
+  places: [{ name, ...place }],
+  phones: [{ number: phone, note: 'Central del hospital: pedí por salud mental' }],
   site: `https://www.asse.com.uy/contenido/${page}`,
   unknowns: ['Horarios de visita', 'Si hay lugar hoy', ...(adultsOnly ? [AGES_UNKNOWN] : []), ...unknowns],
   caveat,
   checkedOn: '2026-12-26',
-  sources: [asse(name, page), ...sources],
+  sources: [asse(name, page), ...sources, ...(adultsOnly ? [WARDS_IN_2025] : [])],
 });
 
 export const WARDS: Service[] = [
@@ -171,14 +174,15 @@ export const WARDS: Service[] = [
   ward({
     slug: 'hospital-de-florida',
     name: 'Hospital de Florida',
-    place: { address: 'Baltasar Brum 414 esquina Lavalleja', department: 'Florida' },
+    place: { address: 'Baltasar Brum 414 esquina Lavalleja', department: 'Florida', note: 'La sala está en obras.' },
     phone: '4352 2021',
     page: 'Hospital-de-Florida-2307',
     summary: 'Sala de salud mental en obras: va a tener 9 camas. En diciembre de 2026 ASSE dijo que abre pronto.',
     about: [
-      'La reforma suma una sala de aislamiento, un consultorio, enfermería propia y un lugar de recreación.',
+      'La reforma de la sala de internación suma un lugar de aislamiento, un consultorio, enfermería propia y un lugar de recreación.',
       'Antes de la obra tenía 8 camas, en dormitorios de dos personas, y recibía desde los 15 años.',
     ],
+    offers: [EMERGENCY],
     unknowns: ['Qué día abre', 'Dónde internan mientras dura la obra'],
     sources: [NOTES.florida, CHANGES_OF_DECEMBER, WARDS_REPORT],
   }),
@@ -227,7 +231,8 @@ export const WARDS: Service[] = [
     page: 'HOSPITAL-DEPARTAMENTAL-PAYSANDU-Escuela-del-Litoral-Galan-y-Rocha--2313',
     summary: 'Sala de salud mental con 14 camas (2023). Desde los 15 años.',
     about: [
-      'Seis camas son para varones, seis para mujeres y hay dos habitaciones individuales.',
+      'Seis camas son para varones y seis para mujeres. Otras dos están en habitaciones individuales que se usan como apartados, según el informe 143.',
+      'En las visitas de 2021 a 2023 había dormitorios de cinco camas o más.',
       FROM_FIFTEEN,
       'Tiene patio. El edificio es antiguo y sólo una parte está reformada.',
       HOW_LONG,
@@ -315,15 +320,21 @@ export const WARDS: Service[] = [
   ward({
     slug: 'hospital-de-san-jose',
     name: 'Hospital de San José',
-    place: { address: 'Dámaso A. Larrañaga entre Vidal y Di Martino', city: 'San José de Mayo', department: 'San José' },
+    place: {
+      address: 'Dámaso A. Larrañaga entre Vidal y Di Martino',
+      city: 'San José de Mayo',
+      department: 'San José',
+      note: 'Llamá antes: no está claro si la sala funciona hoy.',
+    },
     phone: '4342 3621',
     page: 'Hospital-de-San-Jose-de-Mayo-San-Jose-5266',
-    summary: 'Sala de salud mental con 8 camas (2023). Llamá antes: no está claro si hoy funciona.',
+    summary: 'Sala de salud mental con 8 camas (2023), casi sólo para personas adultas. Llamá antes: no está claro si hoy funciona.',
     about: [
       'La sala abrió en setiembre de 2022, con dormitorios de dos personas, baño privado y patio.',
       'Los adolescentes se internan en las salas generales del hospital. En la de salud mental sólo entran los que manda INAU.',
       HOW_LONG,
     ],
+    offers: ['Internación breve en salud mental, si la sala está abierta', EMERGENCY],
     unknowns: ['Si la sala está abierta hoy'],
     caveat:
       'El presidente de ASSE la nombró en diciembre de 2026 entre las que van a abrir. Días antes, una nota local contaba la internación en salud mental entre lo que el hospital ya ofrece.',
@@ -357,7 +368,7 @@ export const WARDS_TOGETHER: Service = {
   offers: ['Internación en salud mental', 'Emergencia psiquiátrica en el hospital'],
   access: ['Ser usuario de ASSE.', 'Ir a la emergencia del hospital: el ingreso se decide ahí.'],
   professionals: ['El informe 143 del Mecanismo Nacional de Prevención describe nueve salas: plazas, equipo y condiciones.'],
-  places: WARDS.flatMap(({ places }) => places.map((place) => ({ ...place, phones: place.phones?.map(({ number }) => ({ number })) }))),
+  places: WARDS.flatMap(({ places, phones }) => places.map((place) => ({ ...place, phones: phones.map(({ number }) => ({ number })) }))),
   phones: [],
   site: 'https://www.asse.com.uy/',
   unknowns: ['Horarios de visita de cada sala', 'Si hay lugar hoy', 'Si todos los hospitales reciben menores de 18 años hoy'],

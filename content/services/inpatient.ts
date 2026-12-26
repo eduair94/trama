@@ -334,7 +334,11 @@ export const INTERNACION: Service[] = [
       { number: '4338 9171', note: 'interno 212, Atención al Usuario, lunes a viernes de 7.30 a 12.30' },
     ],
     site: 'https://www.asse.com.uy/contenido/Centro-De-Rehabilitacion-Medico-Ocupacional-y-Sicosocial-5230',
-    unknowns: ['Horario de visitas', 'Cuántas personas viven ahí hoy', 'Cuándo cierra: la ley pone 2029 como límite para los asilos'],
+    unknowns: [
+      'Horario de visitas',
+      'Cuántas personas viven ahí hoy',
+      'Si cierra y cuándo: la ley pone 2029 como límite para los asilos, y ASSE dijo en junio de 2024 que no lo va a cerrar',
+    ],
     caveat: 'No es la clínica Casa Fuente del Prado, ex Sanatorio Etchepare, que es privada y queda en Montevideo.',
     checkedOn: '2026-12-26',
     sources: [

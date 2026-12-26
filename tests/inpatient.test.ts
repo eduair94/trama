@@ -195,6 +195,9 @@ describe('filters', () => {
       if (closed) expect(service.summary).toMatch(/no recibe|no admite/i);
     }
     expect(PUBLIC.map(({ slug }) => slug)).toEqual(expect.arrayContaining(WARDS.map(({ slug }) => slug)));
+    // Its page opens with them.
+    for (const { service } of PUBLIC) expect(service.phones, service.name).not.toEqual([]);
+    for (const { service } of PUBLIC.filter(({ works }) => works)) expect(service.offers.join(), service.name).not.toMatch(/internación/i);
     expect(findAmong(PUBLIC, { convenio: 'ASSE' }).found).toEqual(PUBLIC);
     expect(findAmong(PUBLIC, { convenio: 'COMECA' }).found).toEqual([]);
     expect(findAmong(PUBLIC, { donde: 'San José' }).found.map(({ slug }) => slug)).toContain('ex-colonias-etchepare-rossi');
@@ -206,6 +209,9 @@ describe('filters', () => {
     expect(found.map(({ slug }) => slug)).toContain('hospital-maciel');
     // Nothing says from which age it takes people.
     expect(unsure.map(({ slug }) => slug)).toContain('hospital-de-rivera');
+    // The wards for adults start at 15: nobody sends a child there.
+    expect(findAmong(PUBLIC, { para: 'ninos' })).toMatchObject({ found: [], unsure: [] });
+    expect(findAmong(PUBLIC, { para: ['ninos', 'adolescentes'] }).unsure).toEqual(unsure);
   });
   test('an address with values that do not exist is the whole list', () => {
     expect(filtersFrom({ convenio: 'constructor', para: 'nadie', donde: 'Marte' })).toEqual({});

@@ -1416,7 +1416,7 @@ export const PUBLICO: Service[] = [
     runBy: 'universidad',
     people: ['adolescentes', 'adultos', 'mayores'],
     summary:
-      'Hospital de la Universidad de la República, con emergencia las 24 horas y una sala de internación en salud mental, para mayores de 15 años usuarios de ASSE.',
+      'Hospital de la Universidad de la República, con emergencia las 24 horas y una sala de salud mental de 10 camas (2026), para mayores de 15 años usuarios de ASSE.',
     about: [
       'Atiende a usuarios de ASSE mayores de 15 años de su área de referencia.',
       'En abril de 2026 abrió una sala de salud mental con 10 camas, para personas que entran por la emergencia y necesitan una internación breve.',
@@ -1470,7 +1470,7 @@ export const PUBLICO: Service[] = [
       'Cuánto demora la consulta con psiquiatría',
       'Qué zonas entran en el área de referencia',
     ],
-    caveat: 'Hay psiquiatría en el hospital, pero su página no describe qué ofrece ni sus horarios.',
+    caveat: 'Su página no describe la atención psiquiátrica ni sus horarios. Lo que contamos de la sala lo publicó la Universidad.',
     checkedOn: '2026-12-26',
     sources: [
       {

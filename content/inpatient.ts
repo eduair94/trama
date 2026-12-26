@@ -499,7 +499,7 @@ export const CENTRES: Centre[] = [
         name: 'ASSE, recorrida por las Colonias en mayo de 2015',
         url: 'https://www.asse.com.uy/contenido/Colonias-Etchepare-y-Santin-Carlos-Rossi-con-el-70-de-sus-instalaciones-remodeladas-7813',
       },
-      { 'ex-colonias-edificio': 'Edificio blanco de dos pisos de las ex Colonias, con jardín y árboles podados, en 2015.' },
+      { 'ex-colonias-edificio': 'Edificio blanco de dos pisos de las ex Colonias, con un árbol delante, en 2015.' },
     ),
     reviews: {
       rating: 3.3,
