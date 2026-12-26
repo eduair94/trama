@@ -26,6 +26,10 @@ describe('pages', () => {
     for (const process of PROCESSES) expect(process.searchTitle.length, process.slug).toBeLessThanOrEqual(60);
   });
 
+  test('the name of the site never goes before a colon: Google turns it around and leaves the rest in lower case', () => {
+    for (const [path, { title }] of Object.entries(PAGES)) expect(title, path).toMatch(/^(?!Trama:)¿?\p{Lu}/u);
+  });
+
   /** What `components/` already has. A page that writes it again is how pages start to look different. */
   const SHARED = {
     Inside: /className="(link|way)"|<(a|Link)\b[^>]*className="[^"]*\b(link|action|way)\b|items-center[^"]* link"/,

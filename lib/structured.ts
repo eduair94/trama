@@ -1,4 +1,4 @@
-import { PAGES, type PagePath } from './pages';
+import type { PagePath } from './pages';
 import { shareImage } from './metadata';
 import type { Service } from './services';
 import { absolute, SITE } from './site';
@@ -12,7 +12,8 @@ export const websiteData = () => ({
   ...CONTEXT,
   '@type': 'WebSite',
   name: SITE.name,
-  alternateName: PAGES['/'].title,
+  // For when Google finds the name too common to show it: in the order we prefer.
+  alternateName: ['Trama Salud', new URL(SITE.url).host],
   url: SITE.url,
   description: SITE.description,
   inLanguage: 'es-UY',

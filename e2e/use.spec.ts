@@ -205,6 +205,7 @@ test('feeds, sitemap and data answer', async ({ request }) => {
     ['/robots.txt', 'text/plain'],
     ['/datos/muertes-por-suicidio.csv', 'text/csv'],
     ['/icon.svg', 'svg'],
+    ['/favicon.ico', 'image/x-icon'],
   ] as const) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(200);
