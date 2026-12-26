@@ -1272,7 +1272,7 @@ export const DISORDERS: Concern[] = [
       'Sé claro y directo, sin hacer sentir culpa. No esquives las preguntas difíciles.',
       'Escuchá más de lo que hablás. No juzgues ni pongas etiquetas.',
       'Si no quiere hablar contigo, decile que estás y ayudalo a elegir a otra persona de confianza.',
-      'Si le hacen acoso, escuchá sin juzgar y practiquen juntos cómo decir basta, alejarse y contarle a un adulto. Si no para, hablá con la dirección.',
+      'Si le hacen acoso, escuchá sin juzgar y practiquen juntos cómo decir basta, alejarse y contarle a un adulto. Si no para, hablá con la dirección. Si el liceo público o la UTU no lo resuelve, se puede reportar en Derechos de Estudiantes.',
       'Si es quien acosa, poné límites firmes, sin golpes ni humillación, y buscá qué le está pasando.',
       'Cuidá el sueño: los adolescentes necesitan entre 8 y 10 horas.',
     ],
@@ -1308,6 +1308,13 @@ export const DISORDERS: Concern[] = [
         from: 'UNICEF Uruguay',
       },
       {
+        title: 'Reportar un hecho grave que el liceo o la UTU no resolvió',
+        detail:
+          'Formulario de Derechos de Estudiantes. Lo recibe la ANEP, no el liceo. Pueden tardar hasta 7 días; si lo que reportás es urgente, 2908 5743.',
+        url: 'https://derechosdeestudiantes.edu.uy/denuncias/nueva',
+        from: 'ANEP, Secundaria, UTU, UNICEF Uruguay y DATA Uruguay',
+      },
+      {
         title: 'El acoso afecta a todos los niños: qué pueden hacer los padres',
         detail: 'Signos y pasos, también si tu hijo es quien acosa. De Estados Unidos, en español.',
         url: 'https://www.healthychildren.org/Spanish/safety-prevention/at-play/Paginas/Bullying-Its-Not-Ok.aspx',
@@ -1321,7 +1328,7 @@ export const DISORDERS: Concern[] = [
       },
     ],
     unknowns: [
-      'El protocolo vigente de la ANEP sobre acoso entre estudiantes y a quién reclamar si el centro no actúa.',
+      'Si la ANEP aprobó un protocolo específico sobre acoso entre estudiantes, y a dónde reclamar si pasa en una escuela o un liceo privados.',
       'Cuánto se demora hoy un psiquiatra de niños en cada prestador.',
       'Grupos para madres y padres fuera de los prestadores de salud.',
     ],
@@ -1350,6 +1357,10 @@ export const DISORDERS: Concern[] = [
       {
         name: 'MedlinePlus, acoso y ciberacoso',
         url: 'https://medlineplus.gov/spanish/bullyingandcyberbullying.html',
+      },
+      {
+        name: 'Derechos de Estudiantes, reportar un hecho grave',
+        url: 'https://derechosdeestudiantes.edu.uy/denuncias/nueva',
       },
       {
         name: 'Programa Ni Silencio Ni Tabú, consejos para hablar con adolescentes',
