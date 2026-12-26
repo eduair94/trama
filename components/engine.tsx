@@ -164,8 +164,7 @@ function ModelOf({ engine, onChoose }: { engine: Extract<Engine, { key: string }
 
 /** In the conversation, when there is no answer until somebody is chosen, or what was chosen has to be put right. */
 export const EngineWanted = ({ engine, onChoose, onKey }: { engine?: Engine; onChoose: Choose; onKey: () => void }) => (
-  <Box title="Elegí quién te contesta" level={2}>
-    <p>Trama busca en el sitio y revisa cada respuesta. La escribe el modelo que elijas.</p>
+  <Box title="Elegí quién te contesta">
     <PuterWay entered={engine?.by === 'puter'} onChoose={onChoose} />
     <Button type="button" onClick={onKey}>
       {engine && 'key' in engine ? 'Cambiar la clave o el modelo' : 'Usar una clave de OpenAI, Gemini o Claude'}

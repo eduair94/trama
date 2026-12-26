@@ -76,6 +76,9 @@ export const Questions = ({
   </div>
 );
 
+/** Neither what went wrong nor a list of pages is an answer to take away. */
+const canCopy = ({ failed, only }: Turn) => !failed && only !== 'pages';
+
 /** What the assistant said, what it comes from, and what can be asked after it. */
 export const Said = ({ turn, onAsk, onAgain }: { turn: Turn; onAsk?: (question: string) => void; onAgain?: () => void }) => (
   <FromTrama by={turn.with}>
@@ -97,9 +100,9 @@ export const Said = ({ turn, onAsk, onAgain }: { turn: Turn; onAsk?: (question: 
         </ul>
       </div>
     )}
-    {(!turn.failed || onAgain) && (
+    {(canCopy(turn) || onAgain) && (
       <div className="-ml-2.5 flex flex-wrap">
-        {!turn.failed && <Copy quiet text={withoutMarks(turn.text, window.location.origin)} />}
+        {canCopy(turn) && <Copy quiet text={withoutMarks(turn.text, window.location.origin)} />}
         {onAgain && <Again onAgain={onAgain} />}
       </div>
     )}

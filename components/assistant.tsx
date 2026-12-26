@@ -367,7 +367,7 @@ export function Assistant({
           )}
         >
           <div className={talking ? 'sr-only' : 'stack'}>
-            <h1 ref={heading} tabIndex={-1} className="text-h2 outline-none">
+            <h1 ref={heading} tabIndex={-1} className="text-h2 outline-none focus-visible:shadow-none">
               {title}
             </h1>
             {!talking && welcome}
@@ -387,7 +387,7 @@ export function Assistant({
               )}
               {/* As tall as the room there is, so that the question can be at its top. */}
               <div key="last" className="min-h-[calc(100dvh-var(--spacing-header)-11rem)] space-y-5">
-                <div ref={lastQuestion} tabIndex={-1} className="scroll-mt-12 outline-none md:scroll-mt-0">
+                <div ref={lastQuestion} tabIndex={-1} className="scroll-mt-12 outline-none focus-visible:shadow-none md:scroll-mt-0">
                   <Asked text={turns[question]!.text} />
                 </div>
                 <div role="status" className={cx('space-y-4', !busy && 'mb-0!')}>
@@ -404,7 +404,7 @@ export function Assistant({
                 {answer && (
                   <div className="arrives space-y-4">
                     {answer.help && phones}
-                    <Said turn={answer} onAsk={ask} onAgain={again} />
+                    <Said turn={answer} onAsk={ask} onAgain={!answer.choose || engine ? again : undefined} />
                     {unanswered && <EngineWanted engine={engine} onChoose={use} onKey={() => setChoosing('key')} />}
                   </div>
                 )}
@@ -426,7 +426,8 @@ export function Assistant({
                 <Icon name="down" />
               </Button>
             )}
-            <form action="/buscar" onSubmit={send}>
+            {/* It answers here: without the mark, the notice of a page on its way would cover the answer. */}
+            <form action="/buscar" onSubmit={send} data-in-place>
               <div className="composer">
                 <label htmlFor="pregunta" className="sr-only">
                   {talking ? 'Otra pregunta' : 'Tu pregunta'}

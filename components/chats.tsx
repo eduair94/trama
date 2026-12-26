@@ -138,7 +138,7 @@ export function Chats({
         </div>
       )}
       {!chats.length && !deleted && <p>Todavía no hay ninguna. Lo que preguntes queda acá, para volver a leerlo.</p>}
-      <ul ref={list} tabIndex={-1} aria-label="Tus conversaciones" className="space-y-1 outline-none">
+      <ul ref={list} tabIndex={-1} aria-label="Tus conversaciones" className="space-y-1 outline-none focus-visible:shadow-none">
         {chats.map((chat) => (
           <Kept
             key={chat.id}

@@ -41,6 +41,8 @@ test('the keyboard sends it, stops it and asks again', async ({ page }) => {
   await expect(box(page)).toHaveValue('Esto tarda\n');
   await box(page).press('Enter');
   await expect(page.locator('main [role=status]')).toContainText('Busco en Trama');
+  // The notice of a page that is on its way would cover the answer, and the phones.
+  await expect(page.locator('[data-arriving]')).toHaveCount(0);
   await button(page, 'Parar').press('Enter');
   await expect(talk(page)).toContainText('Paraste la respuesta.');
   await expect(button(page, 'Volver a preguntar')).toHaveCount(1);

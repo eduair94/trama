@@ -7,7 +7,7 @@ import { Mark } from './symbols';
 
 /** A page that never arrives must not leave its notice on the screen. */
 const PATIENCE = 20_000;
-/** The directory of psychiatrists answers without leaving the page, and says so by itself. */
+/** What answers without leaving the page, and says so by itself: the directory of psychiatrists and the assistant. */
 const IN_PLACE = '[data-in-place]';
 
 /**

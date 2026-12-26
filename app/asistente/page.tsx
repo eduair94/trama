@@ -48,7 +48,7 @@ export default function AssistantPage() {
         title="Preguntale a Trama"
         welcome={
           <>
-            <p>Una inteligencia artificial busca en este sitio, te contesta y te muestra de qué página lo sacó.</p>
+            <p>Una inteligencia artificial busca en este sitio, te contesta y te muestra de dónde lo sacó.</p>
             <Small>
               Para hablar con una persona: <Phone inline number={NATIONAL_LINE.number} />, gratis, las 24 horas.
             </Small>
