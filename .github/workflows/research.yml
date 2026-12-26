@@ -41,8 +41,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --app github-actions --state open --json title,url \
-            --jq "map(select(.title | startswith(\"$ISSUE\")))[0].url // empty")
+          # Straight from the list: the filters of `gh issue list` go through the search, which misses issues of a bot.
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "map(select(.title | startswith(\"$ISSUE\")))[0].html_url // empty")
           [ -z "$open" ] || { echo "::error::La lectura anterior sigue sin revisar: $open"; exit 1; }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
