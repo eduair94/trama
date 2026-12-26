@@ -3,7 +3,7 @@
   "description": "Cómo acompañar a alguien que acaba de pasar por algo muy difícil: qué hacer, qué decir, qué evitar y cuándo pedir ayuda en Uruguay.",
   "heading": "Primeros auxilios psicológicos: cómo acompañar a alguien en un momento muy difícil",
   "summary": [
-    "Son una forma de ayudar a quien acaba de vivir algo muy angustiante, como un accidente, un incendio o una pérdida. Los puede dar cualquier persona: no hace falta ser profesional.[^guia-oms]",
+    "Son una forma de ayudar a quien acaba de vivir algo muy angustiante, como un accidente, un incendio o una pérdida. Según la OMS, no hace falta ser profesional para darlos.[^guia-oms]",
     "Se resumen en tres verbos: observar, escuchar y conectar.[^guia-oms]"
   ],
   "category": "acompanar",
@@ -39,7 +39,7 @@
             {
               "title": "No son",
               "points": [
-                "Una terapia ni un asesoramiento profesional.[^guia-oms]",
+                "Un asesoramiento profesional.[^guia-oms]",
                 "Pedirle que analice lo que pasó o que lo cuente en orden.[^guia-oms]",
                 "Algo para imponer: no todas las personas los necesitan o los quieren.[^guia-oms]"
               ]
@@ -92,7 +92,7 @@
                 "Mostrar que lamentás lo que le pasó: «Lo siento mucho».[^guia-oms]",
                 "Decir la verdad sobre lo que no sabés: «No lo sé, pero lo voy a averiguar».[^guia-oms]",
                 "Dejar lugar para el silencio.[^guia-oms]",
-                "Guardar su privacidad.[^guia-oms]"
+                "Guardar su privacidad, salvo que haya peligro: si puede hacerse daño, pedí ayuda aunque te pida que no lo cuentes.[^guia-oms]"
               ]
             },
             {
@@ -117,7 +117,7 @@
         {
           "type": "text",
           "text": [
-            "Después de un golpe así, el cuerpo reacciona: puede haber temblores, falta de aire o el corazón muy acelerado.[^guia-oms] Si tiene sensación de irrealidad, la guía de la OMS propone ayudarla a volver al lugar donde está:"
+            "Después de algo así, el cuerpo reacciona: puede haber temblores, falta de aire o el corazón muy acelerado.[^guia-oms] Si tiene sensación de irrealidad, la guía de la OMS propone ayudarla a volver al lugar donde está:"
           ]
         },
         {
@@ -152,11 +152,23 @@
           ]
         },
         {
+          "type": "text",
+          "text": [
+            "Mientras llega la ayuda, no la dejes sola, si vos estás a salvo.[^guia-oms] También podés llamar vos al 0800 0767 para que te orienten.[^msp]"
+          ]
+        },
+        {
           "type": "table",
           "caption": "Líneas gratuitas de Uruguay, las 24 horas, todos los días",
           "columns": [
-            { "label": "Para qué", "text": true },
-            { "label": "Número", "text": true }
+            {
+              "label": "Para qué",
+              "text": true
+            },
+            {
+              "label": "Número",
+              "text": true
+            }
           ],
           "rows": [
             ["Prevención de suicidio", "0800 0767 o *0767"],
@@ -181,18 +193,28 @@
           "type": "bars",
           "caption": "Personas afectadas por conflictos que tienen un problema de salud mental, según la OMS",
           "rows": [
-            { "label": "Cualquiera de los que cuenta el estudio", "value": 22, "strong": true },
-            { "label": "Leve", "value": 13 },
-            { "label": "Grave", "value": 9 }
+            {
+              "label": "Cualquiera de los que cuenta el estudio",
+              "value": 22,
+              "strong": true
+            },
+            {
+              "label": "Leve",
+              "value": 13
+            },
+            {
+              "label": "Moderado o grave",
+              "value": 9
+            }
           ],
           "unit": " %",
-          "note": "Son datos de guerras y conflictos armados, no de Uruguay ni de un accidente. Sirven para ver que, aun en lo más duro, la mayoría no desarrolla un trastorno.",
-          "source": "oms-emergencias"
+          "note": "Son datos de guerras y conflictos armados, no de Uruguay ni de un accidente. Sirven para ver que, aun en lo más duro, en un momento dado la mayoría no tiene un trastorno. La página en español de la OMS dice «graves» donde la original dice «moderados o graves»: usamos la original.",
+          "source": "oms-emergencias-original"
         },
         {
           "type": "text",
           "text": [
-            "Si pasan las semanas y a la persona le cuesta dormir, trabajar o estar con otros, puede pedir una entrevista de salud mental en su prestador. Está explicado en [cómo pedir ayuda](/ayuda)."
+            "Si pasan las semanas y sigue igual, conviene consultar: puede pedir una entrevista de salud mental en su prestador. Si no puede con su día a día o piensa en hacerse daño, no hay que esperar. Está explicado en [cómo pedir ayuda](/ayuda)."
           ]
         }
       ]
@@ -214,7 +236,7 @@
     }
   ],
   "unknowns": [
-    "Una guía de primeros auxilios psicológicos hecha en Uruguay y abierta a cualquier persona. Usamos la de la OMS.",
+    "La guía de la Facultad de Psicología de la Udelar no se pudo abrir en su sitio el día que escribimos esta página. Por eso usamos la de la OMS.",
     "Cursos gratuitos con fecha confirmada. Preguntá en tu prestador, en tu trabajo o en la intendencia."
   ],
   "sources": [
@@ -236,7 +258,9 @@
         "personas que pueden hacerse daño a sí mismas",
         "Hable con un tono de voz tranquilo y suave.",
         "Ponga los pies en el suelo y note ese contacto.",
-        "No hable demasiado, deje lugar para el silencio."
+        "No hable demasiado, deje lugar para el silencio.",
+        "mantenga la confidencialidad de la historia",
+        "gravemente afectadas no se queden solas"
       ]
     },
     {
@@ -250,6 +274,19 @@
         "Este sufrimiento psicológico suele mejorar con el tiempo, pero algunas personas desarrollan una afección de salud mental.",
         "Se calcula que el 22 % puede sufrir depresión, ansiedad, trastorno de estrés postraumático, trastorno bipolar o esquizofrenia",
         "Se estima que el 13 % de las poblaciones afectadas por conflictos padecen una forma leve de depresión, ansiedad o trastorno de estrés postraumático, mientras que un 9 % sufre trastornos mentales graves."
+      ]
+    },
+    {
+      "id": "oms-emergencias-original",
+      "name": "Mental health in emergencies",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+      "by": "Organización Mundial de la Salud, página original en inglés",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "An estimated 22% may have depression, anxiety, post-traumatic stress disorder, bipolar disorder or schizophrenia",
+        "An estimated 13% of conflict-affected populations have mild forms of depression, anxiety and post-traumatic stress disorder, while moderate or severe mental disorders affect 9%."
       ]
     },
     {

@@ -1,9 +1,9 @@
 {
   "title": "Psicólogo o psiquiatra: diferencias y a quién consultar",
-  "description": "Qué hace cada uno, quién puede recetar en Uruguay, cómo llegar a los dos por tu mutualista o ASSE, qué se paga y cómo comprobar el título.",
+  "description": "Qué hace cada uno, quién puede recetar en Uruguay, cómo pedir atención por tu mutualista o ASSE, qué se paga y cómo comprobar el título.",
   "heading": "Psicólogo o psiquiatra: en qué se diferencian y a quién consultar en Uruguay",
   "summary": [
-    "El psiquiatra es médico y puede recetar medicamentos.[^medline] El psicólogo tiene un título universitario en psicología, no receta y trabaja sobre todo con la palabra.[^ley-psicologos][^ley-recetas]",
+    "El psiquiatra es médico y puede recetar medicamentos.[^medline] El psicólogo tiene un título universitario en psicología, no receta y trabaja en sesiones, individuales o en grupo.[^ley-psicologos][^ley-recetas][^medline]",
     "No hace falta que lo resuelvas antes de pedir ayuda: en tu mutualista o en ASSE podés pedir una entrevista y ahí te orientan.[^msp-plazos]"
   ],
   "category": "atencion",
@@ -15,6 +15,7 @@
     "diferencia psicologo psicoanalista terapeuta"
   ],
   "demand": "DataForSEO, Uruguay, diciembre de 2026: 50 búsquedas por mes la principal, 1300 «psiquiatra» y 1600 «psicologo en montevideo»; Google sugiere las demás",
+  "sensitive": true,
   "publishedOn": "2026-12-25",
   "checkedOn": "2026-12-25",
   "related": ["/psiquiatras", "/consulta", "/beneficios/psicoterapia-gratis-o-con-copago", "/servicios", "/ayuda"],
@@ -31,7 +32,7 @@
               "points": [
                 "Tiene título de licenciado en psicología o equivalente. La ley lo exige para ejercer en Uruguay.[^ley-psicologos]",
                 "Trabaja en sesiones, individuales o en grupo.[^medline]",
-                "No es médico y no hace recetas. Si hace falta medicación, puede trabajar junto con alguien que sí receta.[^medline]"
+                "No es médico y no hace recetas.[^ley-recetas] Si hace falta medicación, puede trabajar junto con alguien que sí receta.[^medline]"
               ],
               "href": "/servicios?tipo=psicoterapia",
               "label": "Dónde hay psicoterapia"
@@ -40,8 +41,8 @@
               "title": "Psiquiatra",
               "points": [
                 "Es médico y se especializó en salud mental.[^medline]",
-                "Puede recetar medicamentos y seguir cómo te caen.[^medline]",
-                "Como médico, puede pedir análisis para ver si una enfermedad del cuerpo está causando los síntomas.[^medline]"
+                "Puede recetar medicamentos.[^medline]",
+                "Conviene volver para contarle cómo te cae lo que recetó."
               ],
               "href": "/psiquiatras",
               "label": "Buscar psiquiatras"
@@ -52,7 +53,7 @@
           "type": "image",
           "file": "dos-consultas.webp",
           "alt": "Grabado de un pasillo con dos puertas abiertas: en una, dos personas conversan sentadas; en la otra, una médica escribe mientras escucha a alguien. En el medio, una persona de espaldas elige.",
-          "caption": "Los dos trabajos se complementan: muchas personas consultan en los dos lugares a la vez.",
+          "caption": "Los dos trabajos se complementan: se puede consultar en los dos lugares a la vez.",
           "credit": "Ilustración hecha con IA para Trama. No muestra a personas ni lugares reales."
         },
         {
@@ -79,19 +80,19 @@
             },
             {
               "when": "Querés hablar de lo que te pasa y trabajarlo con tiempo",
-              "answer": "Una psicóloga o un psicólogo. Todos los prestadores de salud tienen la obligación de dar atención psicológica.[^msp-prestaciones]",
+              "answer": "Una psicóloga o un psicólogo. Los prestadores del Sistema Nacional Integrado de Salud tienen que dar atención psicológica, y la psicoterapia gratis o con copago es para algunos grupos: fijate si estás en uno.[^msp-prestaciones]",
               "href": "/beneficios/psicoterapia-gratis-o-con-copago",
               "label": "Psicoterapia en tu prestador"
             },
             {
               "when": "Ya tomás medicación, o querés saber si te serviría",
-              "answer": "Una o un psiquiatra. No dejes ni cambies lo que tomás por tu cuenta antes de esa consulta.",
+              "answer": "Una o un psiquiatra. No dejes ni cambies por tu cuenta lo que tomás. Si algo te cae mal, llamá a tu prestador.",
               "href": "/consulta",
               "label": "Cómo preparar la consulta"
             },
             {
-              "when": "También tenés síntomas en el cuerpo",
-              "answer": "Contáselo a tu médico de cabecera. Ningún análisis diagnostica un trastorno mental, pero algunos muestran si hay otra causa, como un problema de tiroides.[^medline]"
+              "when": "Tenés además otros síntomas en el cuerpo",
+              "answer": "Contáselo a tu médico de cabecera. Ningún análisis diagnostica un trastorno mental, pero algunos pueden mostrar si una enfermedad del cuerpo, como una de la tiroides, está causando los síntomas.[^medline] Si son fuertes o aparecieron de golpe, andá a una emergencia."
             },
             {
               "when": "No puede esperar",
@@ -116,12 +117,19 @@
             },
             {
               "title": "Andá a la entrevista",
-              "text": "Te tienen que recibir en 15 días. Ahí se define si corresponde empezar y de qué manera.[^msp-plazos]"
+              "text": "Te tienen que recibir en 15 días. Ahí se define si corresponde empezar y de qué manera.[^msp-plazos] En una mutualista puede tener un copago, que no puede pasar el del Modo 3.[^decreto-copagos]"
             },
             {
               "title": "Empezá el tratamiento",
               "text": "Desde la indicación, la institución tiene otros 15 días para comenzar. Si consultás por consumo problemático de drogas, cada espera es de 7 días como máximo.[^msp-plazos]"
             }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Después de un intento de suicidio",
+          "text": [
+            "La primera consulta con alguien del equipo de salud mental tiene que ser en 7 días como máximo, y el seguimiento dura por lo menos 6 meses.[^msp-plazos] Si hay peligro ahora, no esperes: andá a una emergencia o llamá al 0800 0767, gratis y a toda hora.[^msp-prestaciones]"
           ]
         },
         {
@@ -141,17 +149,22 @@
               "text": true
             },
             {
-              "label": "Qué se paga",
+              "label": "Qué se paga en una mutualista",
               "text": true
             }
           ],
           "rows": [
-            ["Modo 1, en grupo", "Familiares, personas en duelo, situaciones de violencia doméstica", "Hasta 16", "Nada"],
+            [
+              "Modo 1, en grupo",
+              "Familiares de personas con esquizofrenia, trastorno bipolar grave o consumo de cocaína; quienes perdieron a un familiar de forma inesperada; situaciones de violencia doméstica",
+              "Hasta 16",
+              "Nada"
+            ],
             [
               "Modo 2, individual, de pareja, familia o grupo",
-              "Jóvenes de 15 a 30 años, docentes, trabajadores de la salud",
+              "Quienes tuvieron un intento de suicidio, jóvenes de 15 a 30 años, docentes, trabajadores de la salud",
               "48 individuales o 16 en grupo",
-              "Un copago"
+              "Un copago; después de un intento de suicidio, el del Modo 3"
             ],
             [
               "Modo 3, individual o en grupo",
@@ -165,7 +178,7 @@
         {
           "type": "text",
           "text": [
-            "Hasta los 19 años hay otra lista de situaciones y otra cantidad de sesiones.[^msp-prestaciones] La explicamos en [psicoterapia gratis o con copago](/beneficios/psicoterapia-gratis-o-con-copago)."
+            "Los copagos son de las mutualistas.[^decreto-copagos] En ASSE, con afiliación gratuita o por FONASA, no se pagan órdenes ni tickets.[^asse] Para niñas, niños y adolescentes de hasta 19 años hay además otra lista de situaciones y otra cantidad de sesiones.[^msp-prestaciones] La explicamos en [psicoterapia gratis o con copago](/beneficios/psicoterapia-gratis-o-con-copago)."
           ]
         }
       ]
@@ -177,7 +190,7 @@
         {
           "type": "text",
           "text": [
-            "Todo profesional de la psicología tiene que registrar su título en el Ministerio de Salud Pública.[^ley-psicologos] El Ministerio ofrece Infotítulos, una consulta pública sobre el registro de los profesionales de la salud.[^msp-prestaciones]",
+            "Todo profesional de la psicología tiene que registrar su título en el Ministerio de Salud Pública.[^ley-psicologos] Con [Infotítulos](https://www.gub.uy/tramites/infotitulos-consultas-registro-profesionales-salud), del Ministerio, podés consultar qué títulos tiene un profesional de la salud.[^infotitulos] No tiene costo.",
             "Si es psiquiatra, también podés buscar su nombre en [nuestro listado](/psiquiatras), que sale del registro del Ministerio."
           ]
         },
@@ -214,7 +227,7 @@
             },
             {
               "value": "8.652",
-              "label": "personas egresadas de psicología hasta 2011. Es el dato más completo que encontramos y no dice cuántas ejercen hoy.",
+              "label": "personas egresadas de psicología hasta 2011. No dice cuántas ejercen.",
               "source": "psicologos"
             }
           ]
@@ -222,8 +235,8 @@
         {
           "type": "text",
           "text": [
-            "Las dos cifras no se pueden comparar una con otra: una cuenta a quienes trabajan y la otra a quienes se recibieron.",
-            "De esos 361 psiquiatras, 264 viven en Montevideo.[^spu] Si estás en el interior, el [mapa de psiquiatras](/psiquiatras/mapa) muestra dónde atiende cada uno."
+            "Las dos cifras no se pueden comparar una con otra: una cuenta a quienes trabajan y la otra a quienes se recibieron. El mismo estudio calculó, con datos de 2014, que ejercían la psicología entre 3.991 y 8.921 personas: es una estimación amplia, no un conteo.[^psicologos]",
+            "De esos 361 psiquiatras, 264 viven en Montevideo.[^spu] Si estás en el interior, el [mapa de psiquiatras](/psiquiatras/mapa) muestra dónde encontramos psiquiatras que atienden."
           ]
         }
       ]
@@ -238,7 +251,7 @@
             {
               "question": "¿Un psicólogo puede recetar?",
               "answer": [
-                "No. En Uruguay los psicofármacos se venden con receta médica, odontológica o veterinaria.[^ley-recetas] El título de psicología no es ninguno de esos."
+                "No. La ley pide receta médica, odontológica o veterinaria para los psicofármacos controlados.[^ley-recetas] Con el título de psicología no se hace ninguna de esas."
               ]
             },
             {
@@ -254,6 +267,12 @@
             {
               "question": "¿Necesito que me derive un médico?",
               "answer": ["No para el Comité de Recepción de salud mental: se puede ir por iniciativa propia.[^msp-plazos]"]
+            },
+            {
+              "question": "¿Cuánto puede tardar la hora con un psiquiatra?",
+              "answer": [
+                "La fecha para una especialidad médica no puede pasar de 30 días corridos desde que la pedís.[^decreto-plazos] El decreto no nombra a la psiquiatría en esa regla: entendemos que la incluye. Si te dan una fecha más lejana, preguntá por escrito."
+              ]
             }
           ]
         }
@@ -261,8 +280,8 @@
     }
   ],
   "unknowns": [
-    "Cuántos psicólogos ejercen hoy en Uruguay.",
-    "Cuánto cuesta en promedio una consulta particular: ningún organismo público lo publica.",
+    "Cuántos psicólogos ejercen hoy en Uruguay. Encontramos una estimación con datos de 2014.",
+    "Cuánto cuesta en promedio una consulta particular: no encontramos que un organismo público lo publique.",
     "El valor del copago en cada prestador, reunido en un solo lugar."
   ],
   "sources": [
@@ -299,6 +318,7 @@
       "kind": "norma",
       "readOn": "2026-12-25",
       "quotes": [
+        "las drogas sicotrópicas de las listas II, III y IV del Convenio sobre Sustancias Sicotrópicas",
         "No podrán ser vendidas, entregadas o suministradas sin la previa presentación de la receta médica, odontológica o veterinaria original, de acuerdo a la reglamentación que se dictará."
       ]
     },
@@ -325,7 +345,9 @@
         "luego de una entrevista determinará si corresponde o no el inicio de la prestación, así como su modalidad.",
         "El plazo para ser recibido por el Comité de Recepción es de 15 días.",
         "Luego de realizada la indicación la institución tiene 15 días para dar inicio a la prestación.",
-        "Para los usuarios con consumo problemático de drogas el tiempo de espera para cada una de las instancias no será mayor a 7 días."
+        "Para los usuarios con consumo problemático de drogas el tiempo de espera para cada una de las instancias no será mayor a 7 días.",
+        "Los usuarios con Intento de Autoeliminación (IAE) deben recibir la primera consulta con un integrante del equipo de salud mental en un plazo máximo de 7 días.",
+        "Se asegurará el seguimiento activo de todos los usuarios, durante un mínimo de 6 meses"
       ]
     },
     {
@@ -337,6 +359,10 @@
       "readOn": "2026-12-25",
       "quotes": [
         "establece la obligatoriedad de brindar atención psicológica en todos los prestadores del Sistema Nacional Integrado de Salud",
+        "Prevención de Suicidio 0800 0767 / *0767",
+        "Gratuitas, atención las 24 horas, todos los días.",
+        "Familiares de usuarios que tengan diagnóstico de esquizofrenia o trastorno bipolar grave.",
+        "Usuarios que hayan sufrido la muerte inesperada de un familiar",
         "Modo 1: intervenciones grupales",
         "Hasta 16 sesiones anuales para cada usuario",
         "Modo 2: psicoterapia individual, de pareja, familiar o grupo",
@@ -346,8 +372,53 @@
         "Prestación con un copago menor al establecido en el modo 2.",
         "La prestación podrá renovarse para usuarios que requieran mayor tiempo que el estipulado en este Modo.",
         "Prestaciones para niños, adolescentes (hasta los 19 años), sus referentes afectivos y cuidadores",
-        "Infotítulos: consultas sobre registro de profesionales de la salud"
+        "El copago para los usuarios con IAE se equipara al del Modo 3.",
+        "La atención grupal incluye 16 sesiones anuales."
       ]
+    },
+    {
+      "id": "decreto-copagos",
+      "name": "Decreto 366/011, artículo 8",
+      "url": "https://www.impo.com.uy/bases/decretos/366-2011",
+      "by": "IMPO, Centro de Información Oficial",
+      "kind": "norma",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "se autoriza a las Instituciones de Asistencia Médica Colectiva el cobro de una tasa Moderadora",
+        "La tasa moderadora para acceder a la consulta con el Comité de Recepción así como para la entrevista con el coordinador en los grupos del Modo 1, no podrá exceder el valor máximo autorizado para el Modo 3."
+      ]
+    },
+    {
+      "id": "asse",
+      "name": "Afiliación a ASSE",
+      "url": "https://www.gub.uy/tramites/afiliacion-asse",
+      "by": "Administración de los Servicios de Salud del Estado",
+      "kind": "oficial",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "Las personas con afiliación Gratuita tienen derecho a la atención integral de su salud de manera gratuita",
+        "Las personas con afiliación Fonasa tienen derecho a la atención integral de su salud de manera gratuita en cualquiera de los servicios de salud de ASSE. Esto quiere decir que no pagan órdenes ni tickets, por ningún concepto de su atención."
+      ]
+    },
+    {
+      "id": "decreto-plazos",
+      "name": "Decreto 44/026, artículo 8",
+      "url": "https://www.impo.com.uy/bases/decretos/44-2026",
+      "by": "IMPO, Centro de Información Oficial",
+      "kind": "norma",
+      "readOn": "2026-12-25",
+      "quotes": [
+        "La fecha agendada para la consulta con otras especialidades médicas o quirúrgicas no incluidas en los artículos anteriores, no podrá exceder los 30 días corridos desde la fecha de solicitud."
+      ]
+    },
+    {
+      "id": "infotitulos",
+      "name": "Infotítulos, consultas sobre registro de profesionales de la salud",
+      "url": "https://www.gub.uy/tramites/infotitulos-consultas-registro-profesionales-salud",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-25",
+      "quotes": ["es posible consultar información sobre la formación académica de los profesionales de la salud"]
     },
     {
       "id": "spu",
@@ -368,7 +439,12 @@
       "by": "Revista Psicología, Conocimiento y Sociedad, Universidad de la República",
       "kind": "cientifica",
       "readOn": "2026-12-25",
-      "quotes": ["Argentina, con 85.669 egresados al año 2011", "Uruguay con 8.652 egresados a esa misma fecha"]
+      "quotes": [
+        "Argentina, con 85.669 egresados al año 2011",
+        "Uruguay con 8.652 egresados a esa misma fecha",
+        "tomando como base el universo censal estimado para el Censo 2014",
+        "un mínimo de 3.991 y un máximo de 8.921, con un número intermedio de 6.456 psicólogos activos"
+      ]
     }
   ]
 }
