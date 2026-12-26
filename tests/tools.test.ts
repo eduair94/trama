@@ -32,6 +32,9 @@ beforeAll(() => {
     title: 'Una nota',
     pieces: [{ heading: '', anchor: '', text: 'Pensamientos de muerte, equivocados.', sources: [] }],
   });
+  keep('/trastornos/ansiedad', 'x', { title: 'Ansiedad', pieces: [{ heading: '', anchor: '', text: 'Por dónde empezar.', sources: [] }] });
+  keep('/beneficios/ya-no-existe', 'x', { title: 'Viejo', pieces: [{ heading: '', anchor: '', text: 'Nada.', sources: [] }] });
+  keep('/', 'x', { title: 'Inicio', pieces: [{ heading: '', anchor: 'muertes', text: 'Pensamientos, muerte, cifras.', sources: [] }] });
   keep('/datos', 'x', { title: 'Datos', pieces: [{ heading: '', anchor: '', text: 'Muertes por suicidio.', sources: [] }] });
   keep('/guia', 'x', {
     title: 'Derechos y trámites',
@@ -96,12 +99,14 @@ describe('what they answer', () => {
     expect(ask('find_services', { query: 'me quiero morir' }).help_first).toBeDefined();
     expect(ask('find_benefits', { query: 'xyzxyz' }).help_first).toBeDefined();
     expect(ask('fetch', { id: '/datos' }).help_first).toBeDefined();
-    expect(ask('fetch', { id: '/guia' }).help_first).toBeUndefined();
+    expect(ask('fetch', { id: '/trastornos/ansiedad' }).help_first).toBeDefined();
+    expect(ask('fetch', { id: '/guia?para=profesionales' }).help_first).toBeUndefined();
     expect(INSTRUCTIONS).toContain('0800 0767');
   });
   test('and no news nor figures among what was found', () => {
     const ids = ask('search', { query: 'pensamientos de muerte', limit: 20 }).results.map(({ id }: Any) => id);
     expect(ids).not.toContain('/noticias/vieja');
+    expect(ids).not.toContain('/#muertes');
     expect(ids.length).toBeGreaterThan(0);
   });
   test('a story corrected after it was read is told as it is now', () => {
@@ -230,6 +235,16 @@ describe('the MCP server', () => {
     expect([open.status, open.headers.get('location')]).toEqual([303, '/desarrolladores']);
     expect(mcp.GET(new Request('https://trama.invalid/mcp', { headers: { Accept: 'text/event-stream' } })).status).toBe(405);
   });
+});
+
+test('before the pages are read, nobody is told that they do not exist', async () => {
+  const all = db().prepare('SELECT * FROM pages_read').all();
+  db().exec('PRAGMA foreign_keys = OFF; DELETE FROM pages_read');
+  expect(full.GET().status).toBe(503);
+  expect(() => ask('fetch', { id: '/guia' })).toThrow('first time');
+  const put = db().prepare('INSERT INTO pages_read (path, version, title, read_at) VALUES (?, ?, ?, ?)');
+  for (const row of all as Any[]) put.run(row.path, row.version, row.title, row.read_at);
+  db().exec('PRAGMA foreign_keys = ON');
 });
 
 test('the texts for models name every page and hold what they say', async () => {

@@ -26,7 +26,7 @@ test('the API and the texts for models answer any site', async ({ request }) => 
     expect(response.headers()['access-control-allow-origin'], path).toBe('*');
   }
   expect(await (await request.get('/llms.txt')).text()).toContain('/mcp');
-  expect((await request.get('/llms-full.txt')).status()).toBe(200);
+  expect(await (await request.get('/llms-full.txt')).text()).toContain('Internación involuntaria');
 });
 
 test('of the real pages, the index reads what they say under the title it is in', async ({ request }) => {

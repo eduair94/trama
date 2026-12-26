@@ -21,6 +21,7 @@ import { ATTEMPTS, SUICIDE_BY_DEPARTMENT, SUICIDE_DEATHS, VITAL_STATISTICS } fro
 import { EVIDENCE, findApps, NEEDS, needKeys, storesOf } from './apps';
 import { AREAS, areaKeys, benefitBySlug, findBenefits, whereOf as whereGiven } from './benefits';
 import { BY_DEPARTMENT, COUNTRY_RATE } from './coverage';
+import { cardOf } from './cards';
 import { isAboutSuicide } from './careful';
 import { today } from './dates';
 import { PAGES, type PagePath } from './pages';
@@ -129,7 +130,7 @@ export function searchAll(query: string, size: number): Hit[] {
   });
   const danger = inDanger(query);
   return [...votes.values()]
-    .filter(({ hit }) => !(danger && NOT_NOW.test(hit.id)))
+    .filter(({ hit }) => !(danger && (NOT_NOW.test(hit.id) || pageAt(hit.id) === '/')))
     .sort((a, b) => b.worth - a.worth)
     .slice(0, size)
     .map(({ hit }) => ({ ...hit, url: absolute(hit.id) }));
@@ -182,12 +183,13 @@ const personCard = (person: Person) => ({
 });
 
 const FETCH_SIZE = 12_000;
+const LISTS = /^\/(?:psiquiatras|servicios|beneficios|noticias|apps|buscar|investigacion\/trabajos)$/;
 /** The address of a page as somebody pastes it: whole, or only its path, with or without the place in it. */
 function pathOf(id: string) {
   const url = URL.parse(id.trim(), SITE.url);
   if (!url || url.origin !== new URL(SITE.url).origin) throw new ToolError(`That is not a page of ${SITE.url}. Use an id from search.`);
-  // Read without its filter, a list would pass for the answer.
-  if (url.search)
+  // Read without its filter, a list would pass for the answer. In any other page what follows the "?" is only a way to see it.
+  if (url.search && LISTS.test(url.pathname))
     throw new ToolError(
       `${url.pathname}${url.search} is a filtered list, not a page: ask for the same with find_psychiatrists, find_services, find_benefits, find_research or latest_news.`,
     );
@@ -580,13 +582,14 @@ export const toolAt = (path: string) => TOOLS.find((one) => one.path === path);
 
 /**
  * What a tool answers, with who to call before it whenever the site would show it: to words that tell of somebody in
- * trouble, when nothing was found for them, and to anything about suicide.
+ * trouble, when nothing was found for them, to anything about suicide, and with a page that never travels without it.
  */
 export function answerOf({ run, name }: Tool, input: Record<string, unknown>): object {
-  const result = run(input) as { results?: unknown[] };
+  const result = run(input) as { results?: unknown[]; id?: string };
   if (name === 'help_lines') return result;
   const words = typeof input.query === 'string' ? input.query : undefined;
-  const first = helpGoesFirst(words, result.results?.length === 0) || isAboutSuicide(JSON.stringify(result));
+  const delicate = name === 'fetch' && cardOf(result.id!)?.sensitive;
+  const first = delicate || helpGoesFirst(words, result.results?.length === 0) || isAboutSuicide(JSON.stringify(result));
   return first ? { help_first: HELP_FIRST, ...result } : result;
 }
 

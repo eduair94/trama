@@ -3,6 +3,7 @@ import { all, get, now, run } from '@/lib/db';
 import { closeIssues } from '@/lib/newsletter';
 import { topicKeys, TOPICS, type Treatment } from '@/lib/site';
 import { saveItem } from '@/pipeline/collect';
+import { keep } from '@/pipeline/passages';
 import { applyVerdicts } from '@/pipeline/triage';
 import { save } from '@/pipeline/write';
 
@@ -75,3 +76,9 @@ for (const name of ['ana', 'beto'])
     `${name}@example.org`,
     now(),
   );
+
+// What the job `index` leaves (e2e/open.spec.ts): one page is enough to know that it was read.
+keep('/guia', 'prueba', {
+  title: 'Derechos y trámites',
+  pieces: [{ heading: 'Internación involuntaria', anchor: 'familia', text: 'La firman dos médicos del servicio.', sources: [] }],
+});

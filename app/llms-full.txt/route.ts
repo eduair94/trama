@@ -1,7 +1,7 @@
 import { get } from '@/lib/db';
 import { isIndexed, pagesRead } from '@/lib/passages';
 import { absolute, SITE } from '@/lib/site';
-import { pageText } from '@/lib/tools';
+import { pageText, ToolError } from '@/lib/tools';
 
 /** The pages that explain. Lists that change, such as services and news, are asked for one by one. */
 const EXPLAINS =
@@ -14,9 +14,15 @@ function whole() {
   if (made?.of === of) return made.text;
   const pages = pagesRead()
     .filter((path) => EXPLAINS.test(path))
-    .map((path) => {
-      const { title, text } = pageText(path);
-      return `# ${title}\n${absolute(path)}\n\n${text}`;
+    .flatMap((path) => {
+      try {
+        const { title, text } = pageText(path);
+        return [`# ${title}\n${absolute(path)}\n\n${text}`];
+      } catch (error) {
+        // It left the site, and the job has not been here since.
+        if (error instanceof ToolError) return [];
+        throw error;
+      }
     });
   const text = [`${SITE.name}, ${SITE.url}. Licencia CC BY 4.0.`, ...pages].join('\n\n---\n\n');
   made = { of, text };
