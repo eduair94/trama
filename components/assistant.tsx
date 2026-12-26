@@ -157,6 +157,8 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
     const asked = text.trim().slice(0, MAX_QUESTION);
     if (!asked || asking.current) return;
     const said: Turn[] = [...before, { by: 'reader', text: asked }];
+    // Also when it is the answer with the phones that is asked for again.
+    const danger = now.current.chats.some((chat) => chat.id === id && chat.turns.some(({ only }) => only === 'phones'));
     const stop = new AbortController();
     asking.current = stop;
     setShown(id);
@@ -170,7 +172,7 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
       const response = await fetch('/api/asistente', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ said: lastOf(saidIn(said)), danger: before.some(({ only }) => only === 'phones') }),
+        body: JSON.stringify({ said: lastOf(saidIn(said)), danger }),
         signal: stop.signal,
       });
       for await (const event of eventsOf(response)) {

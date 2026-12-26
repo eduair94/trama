@@ -16,7 +16,7 @@ const PHONE = /(?<![\d$])(?:0800[ .-]?\d{4,5}|1950[ .-]?\d{4}|[24]\d{3}[ .-]?\d{
 const GAP = /([\s()[\]<>«»"]+)/;
 /** An address or a mail, also one that no mark makes a link: the reader can copy it. */
 const ENDINGS = 'uy|com|org|net|info|io|app|es|ar|br|cl|co|mx|ly|link|site|online';
-const ADDRESS = new RegExp(`https?://|www\\.|@\\w|\\w\\.[a-z]{2,}/|\\w\\.(?:${ENDINGS})\\b`);
+const ADDRESS = new RegExp(`https?://|www\\.|@\\w|\\w\\.[a-z]{2,}/|\\w\\.(?:${ENDINGS})\\b`, 'i');
 const isAddress = (word: string) => ADDRESS.test(word.slice(0, 300));
 /** Only of a suicide does an answer speak with these words. */
 const SURELY = /ahorc|degoll|estrangul/;

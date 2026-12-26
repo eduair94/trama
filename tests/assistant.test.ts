@@ -115,7 +115,7 @@ describe('an answer', () => {
   test('nor an address without the marks of a link, or a question to go on that carries any of it', async () => {
     const invented = answer({
       answer:
-        'Se pide en el BPS.\n\nVer https://malo.example/x\n\nEscribí a turnos@malo.example\n\n[malo](https://malo.example/a(b))\n\nO en malo.com.uy\n\nO en bit.ly/abc',
+        'Se pide en el BPS.\n\nVer https://malo.example/x\n\nEscribí a turnos@malo.example\n\n[malo](https://malo.example/a(b))\n\nO en malo.com.uy\n\nO en bit.ly/abc\n\nO en WWW.MALO.COM',
       next: ['¿Viste [esto](https://malo.example/x)?', '¿El 2487 9999 atiende de noche?', '¿Cuesta $ 87.654?', '¿Qué papeles piden?'],
     });
     script = [call('fetch', { id: '/beneficios/pension-por-invalidez' }), invented, invented];
