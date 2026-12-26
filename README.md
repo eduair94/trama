@@ -1,4 +1,6 @@
 # Trama
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-eduair94-trama-cafd377d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-eduair94-trama-cafd377d)
+
 
 Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.
 
