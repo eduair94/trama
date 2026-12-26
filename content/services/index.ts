@@ -7,12 +7,15 @@ import { INTERNACION } from './inpatient';
 import { PSICOTERAPIA } from './psychotherapy';
 import { PUBLICO } from './public-care';
 import { REHABILITACION } from './rehabilitation';
+import { WARDS, WARDS_TOGETHER } from './wards';
 
-/** Every service of the directory, one file per kind, and one for the places with psychiatric admission. Each fact was read on a page listed in its `sources`. */
+/** Every service of the directory, one file per kind, and two for the places with psychiatric admission: the wards of the general hospitals and the rest. Each fact was read on a page listed in its `sources`. */
 export const SERVICES: Service[] = [
   ...REHABILITACION,
   ...DROGAS,
   ...PUBLICO,
+  WARDS_TOGETHER,
+  ...WARDS,
   ...CLINICA,
   ...INTERNACION,
   ...PSICOTERAPIA,
