@@ -27,6 +27,8 @@ const AT_ONCE = 4;
 /** Of what one tool returned, as much as goes to the model. */
 const READ = 14_000;
 const WHOLE = 90_000;
+/** What an answer that is ready waits for the second look for danger. */
+const LAST_LOOK = 6_000;
 
 /** What a key looks like in a header, whoever made it. */
 export const ReaderKey = z.string().regex(/^[\x21-\x7e]{8,300}$/);
@@ -56,7 +58,8 @@ export const Conversation = z.object({
 
 /** Only one of the engines makes sure that nothing is missing. */
 const Draft = z.object({
-  answer: z.string(),
+  // Danger may come without one, because it would not be shown.
+  answer: z.string().catch(''),
   pages: z.array(z.string()).catch([]),
   next: z.array(z.string()).catch([]),
   // Written as a word it is a yes all the same.
@@ -190,7 +193,7 @@ const draftOf = (text: string): Draft | undefined => {
   }
 };
 
-/** The answer of the model, checked, or nothing when it did not write one that can go out. */
+/** The answer of the model, checked; `danger` when it saw some; or nothing when it did not write one that can go out. */
 async function write(model: Model, said: Said[], evidence: Evidence, tell: (event: Event) => void) {
   const question = said.at(-1)!.text;
   const found = searchAll(question, 6);
@@ -214,13 +217,14 @@ async function write(model: Model, said: Said[], evidence: Evidence, tell: (even
   }
   if (!draft) return undefined;
   // Before anything else: written again, it could forget that it saw it.
-  if (draft.danger) return { draft, text: '' };
+  if (draft.danger) return 'danger';
 
   const problems = evidence.problemsIn(draft.answer);
   if (problems.length) {
     tell({ type: 'step', text: 'Reviso los datos' });
     talk.tell(`La respuesta no puede salir así:\n- ${problems.join('\n- ')}\nEscribila de nuevo sin eso y sin agregar datos nuevos.`);
     draft = draftOf((await talk.ask(false)).text) ?? draft;
+    if (draft.danger) return 'danger';
   }
   const text = evidence.only(draft.answer).trim();
   return text ? { draft, text } : undefined;
@@ -254,8 +258,9 @@ export async function reply(
   const signal = AbortSignal.any([gone, stop.signal, AbortSignal.timeout(WHOLE)]);
   const model = modelOf(engine, tell, signal);
   const danger = model.seesDanger(written);
+  const lastLook = () => Promise.race([danger, new Promise<boolean>((done) => setTimeout(done, LAST_LOOK, false).unref())]);
   /** Without an answer of the model, the detector still has its say. */
-  const withoutModel = async (why = WHY.failed('')) => ((await danger) ? help() : without(why));
+  const withoutModel = async (why = WHY.failed('')) => ((await lastLook()) ? help() : without(why));
   if (engine.by === 'trama' && !takeTurn('asistente', DAY))
     return withoutModel('Por hoy se terminaron las respuestas que paga Trama. Podés elegir otra forma de contestar acá abajo.');
 
@@ -267,14 +272,14 @@ export async function reply(
   try {
     const writing = write(model, said, evidence, tell);
     // The first of the two to say something: a yes of the detector does not wait for an answer that will not be shown.
-    if (await Promise.race([danger, writing.then(() => danger)])) {
+    if (await Promise.race([danger, writing.then(lastLook)])) {
       stop.abort();
       writing.catch(() => {});
       return help();
     }
     const answer = await writing;
     if (!answer) return withoutModel();
-    if (answer.draft.danger) return help();
+    if (answer === 'danger') return help();
     tell({
       type: 'reply',
       text: answer.text,

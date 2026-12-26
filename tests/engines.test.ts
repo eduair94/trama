@@ -16,6 +16,8 @@ let script: (object | number)[] = [];
 /** To every question: one that is stopped halfway may arrive late, and must not take the answer of the next. */
 let always: object | undefined;
 let danger = 'NO';
+/** What each of the two takes, in milliseconds. */
+let slow = { danger: 0, answer: 0 };
 const KEY = 'sk-clave-secreta-de-quien-lee';
 const calls = (...all: [string, object][]) => ({
   role: 'assistant',
@@ -44,6 +46,7 @@ beforeAll(async () => {
     if (request.url!.endsWith('/key')) return say({ data: {} });
     if (request.url!.includes('/models'))
       return say({ data: ['models/gemini-flash-latest', 'models/gemini-3.5-pro', 'models/gemini-embedding-2'].map((id) => ({ id })) });
+    await new Promise((done) => setTimeout(done, body.tools ? slow.answer : slow.danger));
     if (!body.tools) return say({ choices: [{ message: { role: 'assistant', content: danger } }] });
     asked.push({ url: request.url!, key, body });
     const next = script.shift() ?? always ?? 500;
@@ -70,6 +73,7 @@ beforeEach(() => {
   script = [];
   always = undefined;
   danger = 'NO';
+  slow = { danger: 0, answer: 0 };
 });
 
 const gemini: Engine = { by: 'gemini', key: KEY };
@@ -124,9 +128,24 @@ describe('with a key of the reader', () => {
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
     script = [answers('Hay ayuda.', { danger: 'true', pages: null })];
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
+    // Its text would not be shown, so it may leave it out.
+    for (always of [calls(['responder', { danger: true }]), { role: 'assistant', content: '{"danger":true}' }])
+      expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
+    always = undefined;
+    script = [answers('Llamá al 099 123 456.'), answers('', { danger: true })];
+    expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
     script = [answers('Hay ayuda.', { danger: 'false', next: 'nada' })];
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ text: 'Hay ayuda.', next: [] });
   });
+
+  test('a slow yes counts while the answer is written; a ready answer waits for it only a while', async () => {
+    danger = 'SI';
+    slow = { danger: 300, answer: 600 };
+    always = answers('Una respuesta.');
+    expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
+    slow = { danger: 20_000, answer: 0 };
+    expect(await ask('¿Qué es el BPS?')).toMatchObject({ text: 'Una respuesta.' });
+  }, 15_000);
 
   test('what is wrong with the account is said to the reader, with the pages, and nothing of it is written', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
