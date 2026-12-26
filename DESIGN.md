@@ -41,6 +41,7 @@ A status always has a shape and words too.
 | It is                                    | Piece                                       | Looks                                         |
 | ---------------------------------------- | ------------------------------------------- | --------------------------------------------- |
 | an entry with a page of its own          | `Entries` > `Entry` > `TitleLink` / `Cover` | a white sheet with a blue title and an arrow  |
+| an entry that is chosen by how it looks  | `Entry` with `entry-photo` (`CentreCard`)   | the same sheet, under a picture of 3:2        |
 | a link on a line of its own              | `Inside alone`, and `strong` for the main   | a button with an arrow: across, down, out     |
 | a row in a menu of links                 | `Inside way`                                | a full row with an arrow                      |
 | a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                           |
@@ -65,6 +66,12 @@ A sheet holds one link. If it needs more things to press, it is a `Card`, which 
 
 A window that takes the whole screen (`MapWindow`) says at its foot how it is used, with the gestures of what the reader
 has in the hand, fingers or mouse. "Cerrar", Esc and the back button leave it, and never the page.
+
+## Pictures
+
+Only in `/internacion` and the pages of its centres: the building, a room, the garden, as the institution published them. They
+lead the card from edge to edge; the position goes over them, in a blue square, and never any other text. Without a picture
+the drawing of a house on blue takes its place. Under the pointer a picture grows a little; with reduced motion it stays.
 
 ## What goes first
 

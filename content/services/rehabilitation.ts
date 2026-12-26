@@ -1,4 +1,5 @@
 import type { Service } from '@/lib/services';
+import { MINISTRY_LIST } from './inpatient';
 
 export const REHABILITACION: Service[] = [
   {
@@ -829,9 +830,10 @@ export const REHABILITACION: Service[] = [
     hours: 'Centro de día: todos los días del año de 8 a 20.',
     unknowns: ['Cuánto sale por mes', 'Cuántos lugares tiene', 'Si se puede ir al centro de día algunos días sueltos'],
     caveat:
-      'En una lista del Ministerio de Salud Pública de marzo de 2023 figura con la habilitación pedida, todavía no otorgada. No encontramos una lista más nueva: pedí que te muestren la habilitación. No atiende urgencias. Ante una crisis, la propia clínica indica llamar a la emergencia de tu prestador o al 911.',
-    checkedOn: '2026-12-24',
+      'En marzo de 2023, una lista del Ministerio de Salud Pública la daba con la habilitación pedida, todavía no otorgada. En otra de marzo de 2024 figura entre los centros habilitados. Pedí que te muestren la habilitación. No atiende urgencias. Ante una crisis, la propia clínica indica llamar a la emergencia de tu prestador o al 911.',
+    checkedOn: '2026-12-25',
     sources: [
+      MINISTRY_LIST,
       {
         name: 'Clínica Senderos, Preguntas frecuentes',
         url: 'https://clinicasenderos.uy/preguntas-frecuentes/',

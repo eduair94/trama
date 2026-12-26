@@ -61,7 +61,7 @@ test.describe('the menu on a phone', () => {
     await opener(page).click();
     await expect(drawer(page).locator('[aria-current]')).toHaveText('Noticias');
     const sections = drawer(page).getByRole('navigation').getByRole('link');
-    await expect(sections).toHaveCount(18);
+    await expect(sections).toHaveCount(19);
     expect(
       new Set(await sections.evaluateAll((all) => all.map((link) => getComputedStyle(link).fontSize))).size,
       'one size of letter',
