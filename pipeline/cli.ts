@@ -16,7 +16,7 @@ let failed = false;
 const orTell = (what: string, lines: Promise<string[]>) =>
   lines.catch((error: Error) => ((failed = true), [`FALLÓ ${what}: ${error.stack}`]));
 
-/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists` and `references` run every week in .github/workflows, and `research` has none: a person runs it and reads what changed. */
+/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists` and `references` run every week and `research` every month in .github/workflows. */
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   // The pages of /temas ride along: the timer that runs `collect` is on the server and knows no other name.
   collect: async () => {

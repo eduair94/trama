@@ -5,6 +5,8 @@ import { findWorks, RESEARCH, workFilters, worksAddress, WORKS, type Work } from
 import {
   candidatesOf,
   catalogOf,
+  changesOf,
+  cutShort,
   fromJournal,
   fromNetwork,
   fromOpenAlex,
@@ -15,6 +17,7 @@ import {
   mayBelong,
   merge,
   placesIn,
+  readingsOf,
   refresh,
   safeAbout,
   toWork,
@@ -193,6 +196,51 @@ describe('a second run', () => {
     const catalog = catalogOf(state);
     expect(catalog).toMatchObject({ works: [], withheld: 1 });
     expect(refresh(catalog, [quiet]).pending).toEqual([]);
+  });
+});
+
+describe('what somebody reads before a new reading is published', () => {
+  const listed = (rest: Partial<Work>) => ({ ...WORKS[0]!, ...rest });
+  test('a catalog cut short is told, and one that grew or lost a few is not', () => {
+    const before = { repositories: 800, pubmed: 900, openalex: 2000, journal: 200, candidates: 2700 };
+    expect(cutShort(before, { ...before, pubmed: 950, journal: 190 })).toEqual([]);
+    expect(cutShort(before, { ...before, openalex: 200, journal: 0 })).toEqual(['openalex', 'journal']);
+  });
+  test('what came in and what left, and not a work that only changed its id', () => {
+    const [stays, moves, leaves, comes] = ['Uno', 'Dos', 'Tres', 'Cuatro'].map((title) => listed({ id: title, title }));
+    const changes = changesOf([stays!, moves!, leaves!], [stays!, { ...moves!, id: 'UY_9' }, comes!]);
+    expect(changes.map((line) => line.split(']')[0])).toEqual(['NUEVO [Cuatro', 'SALE [Tres']);
+  });
+  test('two works of one title are two, and a new title, author or link is told', () => {
+    const old = listed({ id: 'a', title: 'Prevención', year: 2009, authors: ['Ana Prueba'], url: 'https://ejemplo.uy/1' });
+    const other = { ...old, id: 'b', year: 2026 };
+    expect(changesOf([old], [old, other])).toMatchObject([expect.stringContaining('NUEVO')]);
+    expect(changesOf([old, other], [other])).toMatchObject([expect.stringContaining('SALE')]);
+    for (const change of [{ title: 'Otro' }, { authors: ['Eva Prueba'] }, { url: 'https://ejemplo.uy/2' }])
+      expect(changesOf([old], [{ ...old, ...change }])).toMatchObject([expect.stringContaining('CAMBIA')]);
+    expect(changesOf([old], [{ ...old, where: 'Otra revista' }])).toEqual([]);
+  });
+  test('a work the model skips is asked again, once', async () => {
+    const [one, two] = [found({ id: 'UY_1' }), found({ id: 'UY_2', title: 'Otro trabajo' })];
+    const reading = { mental: true, country: 'uruguay' as const, themes: [], ages: [], groups: [], methods: [], departments: [] };
+    const asked: string[] = [];
+    const turns: (string | undefined)[] = [];
+    const first = async (prompt: string, turn?: string) => (
+      asked.push(prompt),
+      turns.push(turn),
+      { works: [{ n: 1, about: `Respuesta ${asked.length}.`, ...reading }] }
+    );
+    const readings = await readingsOf([one, two], first);
+    expect([readings.get(one)?.about, readings.get(two)?.about]).toEqual(['Respuesta 1.', 'Respuesta 2.']);
+    expect(asked[1]).not.toContain(one.title);
+    // The stored answer is the one that skipped it.
+    expect(turns).toEqual([undefined, expect.any(String)]);
+    const silent = await readingsOf([one], async () => ({ works: [] }));
+    expect(silent.size).toBe(0);
+  });
+  test('a title cannot write a link or call somebody', () => {
+    const [line] = changesOf([], [listed({ title: 'Ver [acá](https://ejemplo.uy) @alguien' })]);
+    expect(line).toContain('Ver \\[acá\\](https://ejemplo.uy) @\u200balguien');
   });
 });
 

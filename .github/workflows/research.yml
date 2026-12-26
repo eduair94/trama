@@ -1,0 +1,124 @@
+name: Research catalog
+
+# On the 5th of each month: reads the catalogs of theses and studies again and asks the model about the works nobody
+# sorted yet. It publishes nothing: the result waits in a branch, and an issue says what changed and what to read before
+# merging it. A pull request that touches the job runs it without leaving a branch or an issue.
+
+on:
+  schedule:
+    - cron: '20 10 5 * *' # 7:20 in Montevideo
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: Catalogs whose loss of works you looked at and is real (repositories, pubmed, openalex, journal, candidates)
+        default: ''
+  pull_request:
+    paths: [pipeline/research.ts, .github/workflows/research.yml]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: research-${{ github.ref }}
+
+env:
+  ISSUE: Catálogo de investigaciones
+  BRANCH: data/research-${{ github.run_id }}
+
+jobs:
+  read:
+    # A fork has no key for the model.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Is the last reading still waiting?
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --app github-actions --state open --json title,url \
+            --jq "map(select(.title | startswith(\"$ISSUE\")))[0].url // empty")
+          [ -z "$open" ] || { echo "::error::La lectura anterior sigue sin revisar: $open"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # What the model answered. A run cut short asks only for the rest.
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: research-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: research-
+      - name: Read the catalogs
+        env:
+          CLAUDE_CLI_API_KEY: ${{ secrets.CLAUDE_CLI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          ACCEPT: ${{ inputs.accept }}
+        run: |
+          npm run jobs --silent -- research | tee "$RUNNER_TEMP/log.txt"
+          # As the rest of the repository, so that only what changed shows as changed.
+          npx prettier --write content/research.json
+          git diff --stat
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data
+          key: research-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stop if the model left works unread
+        run: |
+          if grep '^REVISAR' "$RUNNER_TEMP/log.txt" | sed 's/^/::error::/'; then exit 1; fi
+      # A test that fails here is not a fault of the run: it names a text the catalog has outgrown. The issue lists them,
+      # and CI fails on the pull request until they are written again.
+      - name: Write the issue
+        run: |
+          npx vitest run tests/research.test.ts tests/research-gaps.test.ts --reporter=json --outputFile="$RUNNER_TEMP/tests.json" > /dev/null || echo 'Some tests fail: the issue names them.'
+          cd "$RUNNER_TEMP"
+          jq -r '.testResults[].assertionResults[] | select(.status == "failed") | "- \(.title)"' tests.json > outgrown.txt
+          section() { [ ! -s "$2" ] || printf '\n## %s (%s)\n\n%s\n' "$1" "$(wc -l < "$2")" "$(cat "$2")"; }
+          sed -n 's/^NUEVO /- /p' log.txt > new.txt
+          sed -n 's/^CAMBIA /- /p' log.txt > changed.txt
+          sed -n 's/^SALE /- /p' log.txt > gone.txt
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"
+          {
+            sed -n '2,3p' log.txt
+            printf '\nNada de esto está en el sitio todavía. Para publicarlo: [abrir el pull request](%s). Al terminar, cerrar este issue: mientras siga abierto no hay otra lectura.\n\n' "$link"
+            echo '1. Leer los trabajos nuevos. El que nombra a un paciente, está mal en su catálogo o repite otro va en `content/research-exceptions.ts`, y se corre el trabajo de nuevo en la rama.'
+            echo '2. Si hay textos superados, leer esos trabajos, escribir de nuevo lo que falta en `content/research-gaps.ts` y recién entonces subir el número.'
+            section 'Textos superados por el catálogo' outgrown.txt
+            section 'Trabajos nuevos' new.txt
+            section 'Trabajos con otro título, autores o enlace' changed.txt
+            section 'Trabajos que salen' gone.txt
+          } > issue.md
+          # The longest body GitHub takes is 65,536 characters.
+          if [ "$(wc -m < issue.md)" -gt 60000 ]; then
+            head -c 58000 issue.md | sed '$d' > short.md
+            printf '\nLa lista sigue en los cambios de la rama.\n' >> short.md
+            mv short.md issue.md
+          fi
+          cat issue.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Leave it for somebody to read
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- content/research.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git commit -m 'data: monthly reading of the research catalog' -- content/research.json
+          git push --force origin "$BRANCH"
+          gh issue create --title "$ISSUE: lectura del $(date +%F)" --body-file "$RUNNER_TEMP/issue.md"
+      # The cache is gone after a week that nobody reads it. This copy stays, for whoever goes on with the run at home.
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: answers-${{ github.run_attempt }}
+          path: data
+          retention-days: 90
