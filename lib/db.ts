@@ -168,6 +168,24 @@ CREATE TABLE IF NOT EXISTS day_counts (
   PRIMARY KEY (name, day)
 );
 
+-- What the pages of the site say, in pieces with their title: the 'index' job reads them, and lib/passages.ts searches them.
+CREATE TABLE IF NOT EXISTS pages_read (
+  path TEXT PRIMARY KEY,
+  version TEXT NOT NULL,
+  title TEXT NOT NULL,
+  read_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS passages (
+  id INTEGER PRIMARY KEY,
+  path TEXT NOT NULL REFERENCES pages_read (path) ON DELETE CASCADE,
+  heading TEXT NOT NULL,
+  anchor TEXT NOT NULL,
+  text TEXT NOT NULL,
+  sources TEXT NOT NULL DEFAULT '[]'
+);
+CREATE INDEX IF NOT EXISTS passages_path ON passages (path, id);
+CREATE VIRTUAL TABLE IF NOT EXISTS passages_fts USING fts5 (title, heading, text, tokenize = 'unicode61 remove_diacritics 2');
+
 -- What the site makes once for itself: the keys that sign its notices.
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY,

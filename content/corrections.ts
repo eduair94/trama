@@ -10,7 +10,7 @@ export interface Correction {
 }
 const FIRST_CHECK = '2026-12-26T00:00:00.000Z';
 /** When the writer starts to receive the verified facts: what the second look at every story found is written with them. */
-const WITH_FACTS = '2026-12-26T00:30:00.000Z';
+const WITH_FACTS = '2026-12-26T01:00:00.000Z';
 export const CORRECTIONS: Correction[] = [
   {
     day: '2026-12-25',

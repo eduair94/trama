@@ -109,6 +109,12 @@ export default async function StoryPage({ params, searchParams }: Props) {
         </div>
         {claims.length > 0 && (
           <Details className="mt-8 max-w-text" summary="En qué se basa cada afirmación">
+            {process && (
+              <Small className="mb-4">
+                Una afirmación puede sumar algo que su cita no dice, como lo que pasó después. Eso está, con sus documentos, en{' '}
+                <Inside href={`/seguimiento/${process.slug}`}>{process.title}</Inside>.
+              </Small>
+            )}
             <Claims claims={claims} sources={sources} />
           </Details>
         )}

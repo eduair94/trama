@@ -122,6 +122,7 @@ const footer = (): Record<string, readonly { href: string; label: string }[]> =>
     { href: '/contacto', label: 'Contacto' },
     { href: '/privacidad', label: 'Privacidad' },
     { href: '/accesibilidad', label: 'Accesibilidad' },
+    { href: '/desarrolladores', label: 'API y conexión con IA' },
     { href: '/feed.xml', label: 'RSS' },
     ...(accountsOpen() ? [ACCOUNT] : []),
   ],

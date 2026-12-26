@@ -72,8 +72,36 @@ export function ownPath(address: string) {
     : undefined;
 }
 
+/**
+ * What came with a request, up to `max` bytes, or nothing when there is more. It stops there: whoever sends without end
+ * would fill the memory of the server before anybody looked at the size.
+ */
+export async function bytesOf(request: Request, max: number) {
+  if (Number(request.headers.get('content-length')) > max) return undefined;
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  const reader = request.body?.getReader();
+  for (let next = await reader?.read(); next?.value; next = await reader!.read()) {
+    size += next.value.length;
+    if (size > max) {
+      // Not waited for: whoever sends without end may never answer this either.
+      void reader!.cancel().catch(() => {});
+      return undefined;
+    }
+    parts.push(next.value);
+  }
+  return Buffer.concat(parts);
+}
+
+/** More than the longest message of the site, in any letters. */
+const MAX_FORM = 100_000;
 /** What a form sent. A body that is no form counts as an empty one: each endpoint already says what is missing. */
-export const formOf = (request: Request) => request.formData().catch(() => new FormData());
+export async function formOf(request: Request) {
+  const body = await bytesOf(request, MAX_FORM).catch(() => undefined);
+  if (!body) return new FormData();
+  const headers = { 'Content-Type': request.headers.get('content-type') ?? '' };
+  return new Response(body, { headers }).formData().catch(() => new FormData());
+}
 
 export const field = (form: FormData, name: string, max: number) => {
   const value = form.get(name);

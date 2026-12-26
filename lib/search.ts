@@ -19,7 +19,7 @@ import { addressOf as psychiatristsAt, DEPARTMENT_PAGES, PSYCHIATRISTS } from '.
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
 import { findStories } from './stories';
 import { plain } from './text';
-import { alsoCalled, inDanger, isCrisis, stem, wordsOf } from './words';
+import { alsoCalled, inDanger, isCrisis, isEmpty, stem, tellingOf } from './words';
 
 /* One search over the whole site. What is written by hand is read once into memory; the news have their own index. */
 
@@ -137,12 +137,6 @@ let entries: Entry[] | undefined;
 const all = () => (entries ??= build());
 const shown = ({ href, title, text }: Entry): Found => ({ href, title, text });
 
-/** They are in almost every page, or say nothing about what is looked for. */
-const EMPTY = new Set(
-  'a al ante busco buscar con cual cuales como cuando de del desde donde e el ella en es esta este hay la las le lo los me mi mis o para pero pedir pido por puedo que quien quiero necesito solicitar tramitar se si sin sobre soy su sus te tengo tu tus un una uruguay y ya yo'.split(
-    ' ',
-  ),
-);
 /** In the title, in the summary, in the rest. A word that only means nearly the same counts less than any of them. */
 const WORTH = [8, 3, 1];
 const ALMOST = 0.4;
@@ -168,7 +162,7 @@ const named = ({ href, title }: Entry, words: string[]) =>
     ...[title, href.slice(href.lastIndexOf('/'))].map((name) => {
       const parts = comparable(name)
         .split(' ')
-        .filter((part) => part && !EMPTY.has(part));
+        .filter((part) => part && !isEmpty(part));
       return parts.filter((part) => words.some((word) => inside(` ${part} `, stem(word)))).length / Math.max(1, parts.length);
     }),
   );
@@ -218,7 +212,7 @@ function whoHelps(): Part[] {
 }
 
 /** What somebody in danger does not get: figures, news, commitments, or a person by name. */
-const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
+export const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
 
 export function searchSite(q: string): Answer {
   const { groups, total, nearly } = searchWords(q);
@@ -242,10 +236,7 @@ export function searchSite(q: string): Answer {
 }
 
 function searchWords(q: string): Answer {
-  const typed = wordsOf(q);
-  const telling = typed.filter((word) => !EMPTY.has(word));
-  // Enough for any question; more words would only take time.
-  const words = [...new Set(telling.length ? telling : typed)].slice(0, 8);
+  const words = tellingOf(q);
   if (!words.length) return { groups: [], total: 0, nearly: false };
 
   const scored = all().map((candidate) => {

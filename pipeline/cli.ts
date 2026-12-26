@@ -2,6 +2,7 @@ import { closeIssues } from '@/lib/newsletter';
 import { collect } from './collect';
 import { sendIssues } from './newsletter';
 import { notify } from './notify';
+import { index } from './passages';
 import { psychiatrists } from './psychiatrists';
 import { references } from './references';
 import { research } from './research';
@@ -18,12 +19,14 @@ const orTell = (what: string, lines: Promise<string[]>) =>
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   collect,
   triage,
-  // The notices go right after what they are about. The timer that runs `write` is on the server and knows no other name.
+  // The notices go right after what they are about, and then what the search of the pages knows. The timer that runs
+  // `write` is on the server and knows no other name.
   write: async () => {
     const lines = await write();
-    return [...lines, ...(await orTell('avisos', notify()))];
+    return [...lines, ...(await orTell('avisos', notify())), ...(await orTell('índice', index()))];
   },
   notify: () => notify(),
+  index: () => index(),
   issue: () => closeIssues(),
   send: () => sendIssues(),
   clean,
