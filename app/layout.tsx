@@ -23,7 +23,8 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: PAGES['/'].title, template: `%s | ${SITE.name}` },
-  // Named here, both: with one of them Next no longer adds app/icon.svg by itself.
+  // Named here, both: with one of them Next no longer adds app/icon.svg by itself. It does add app/favicon.ico, the same
+  // mark for whoever asks for that address without reading the page, as search engines do.
   icons: { icon: { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' }, apple: '/icons/apple.png' },
 };
 export const viewport: Viewport = {

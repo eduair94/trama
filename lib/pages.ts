@@ -24,7 +24,8 @@ const last = SUICIDE_DEATHS.at(-1)!.year;
 /** Every page with a fixed address. The sitemap, the metadata and the share images read it from here. */
 export const PAGES = {
   '/': {
-    title: 'Trama: salud mental en Uruguay',
+    // The subject first: Google turns "Trama: salud…" around, and what it shows begins in lower case.
+    title: `Salud mental en Uruguay | ${SITE.name}`,
     description: SITE.description,
     headline: 'Salud mental en Uruguay: qué pasa, qué se prometió y para cuándo',
     tone: 'blue',
