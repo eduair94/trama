@@ -1,13 +1,29 @@
 'use client';
 
 import { useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent, type ReactNode, type SubmitEvent } from 'react';
-import { ASKED, keepChats, keepOpen, openedChat, readChats, saidIn, takeQuestion, withTurns, type Chat, type Turn } from '@/lib/chats';
-import { eventsOf, lastOf, MAX_QUESTION } from '@/lib/conversation';
+import {
+  ASKED,
+  keepChats,
+  keepOpen,
+  openedChat,
+  readChats,
+  saidIn,
+  takeQuestion,
+  textOf,
+  withTurns,
+  type Chat,
+  type Turn,
+} from '@/lib/chats';
+import { chooseEngine, chosenEngine, isKept } from '@/lib/chosen';
+import { eventsOf, lastOf, MAX_QUESTION, type Event as Told } from '@/lib/conversation';
 import { dayOf, shortDate } from '@/lib/dates';
+import { nameOf, type Engine } from '@/lib/engines';
 import { withoutMarks } from '@/lib/marks';
+import { askPuter, canReachPuter } from '@/lib/puter';
 import { Answer } from './answer';
 import { Copy } from './copy';
 import { cx } from './cx';
+import { EngineChoice } from './engine';
 import { input } from './search-input';
 import { Tick } from './symbols';
 import { Box, Bullets, Button, Details, Inside, Notice, Row, Small } from './ui';
@@ -36,6 +52,7 @@ const Said = ({ turn, onAsk, onAgain }: { turn: Turn; onAsk?: (question: string)
         </Button>
       )}
     </div>
+    {turn.with && <Small muted>Escrita con {turn.with} y revisada por Trama.</Small>}
     {onAsk && Boolean(turn.next?.length) && <Questions title="También podés preguntar" questions={turn.next!} onAsk={onAsk} />}
   </Box>
 );
@@ -55,7 +72,15 @@ const Questions = ({ title, questions, onAsk }: { title: string; questions: read
   </div>
 );
 
-/** One conversation of the list: to open it, call it another way or delete it. */
+/** Leaves it as a file of the reader. */
+function save(chat: Chat) {
+  const address = URL.createObjectURL(new Blob([textOf(chat, window.location.origin)], { type: 'text/plain' }));
+  const link = Object.assign(document.createElement('a'), { href: address, download: 'conversacion-con-trama.txt' });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(address), 60_000);
+}
+
+/** One conversation of the list: to open it, call it another way, take it away or delete it. */
 function Kept({
   chat,
   open,
@@ -108,6 +133,9 @@ function Kept({
           <Button type="button" onClick={() => setNaming(true)}>
             Cambiar el nombre
           </Button>
+          <Button type="button" onClick={() => save(chat)}>
+            Descargar
+          </Button>
           <Button type="button" onClick={onDelete}>
             Borrar
           </Button>
@@ -120,12 +148,27 @@ function Kept({
 const FAILED = 'No se pudo contestar. Revisá la conexión y probá de nuevo.';
 const STOPPED = 'Paraste la respuesta.';
 
+/** The model runs here: what the server wants to ask it goes to Puter, and what it says goes back. */
+async function answerHere({ id, ask }: Extract<Told, { type: 'model' }>, stopped: AbortSignal) {
+  const answer = await askPuter(ask);
+  if (stopped.aborted) return;
+  // When it does not arrive, neither does the rest of the answer, and that says so.
+  await fetch('/api/asistente', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, ...answer }),
+    signal: stopped,
+  }).catch(() => {});
+}
+
 /**
  * The conversation with the assistant. Each question goes whole to `/api/asistente` with what was said before, because
  * nobody else keeps it: the conversations are in this browser (`lib/chats.ts`). Without JavaScript the form is the search.
- * `phones`: the box of who to call.
+ * `phones`: the box of who to call. `paid`: Trama pays for a model, so nobody has to choose one.
  */
-export function Assistant({ samples, phones }: { samples: readonly string[]; phones: ReactNode }) {
+export function Assistant({ samples, phones, paid }: { samples: readonly string[]; phones: ReactNode; paid: boolean }) {
+  const [engine, setEngine] = useState<Engine | undefined>(paid ? { by: 'trama' } : undefined);
+  const chosen = useRef(engine);
   const [chats, setChats] = useState<Chat[]>([]);
   const [kept, setKept] = useState(false);
   const [shown, show] = useState<string>();
@@ -168,18 +211,23 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
     put(id, said);
     let help = false;
     let answer: Turn | undefined;
+    const by: Engine = chosen.current ?? { by: 'trama' };
     try {
       const response = await fetch('/api/asistente', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ said: lastOf(saidIn(said)), danger }),
+        body: JSON.stringify({ said: lastOf(saidIn(said)), danger, engine: by }),
         signal: stop.signal,
       });
       for await (const event of eventsOf(response)) {
         if (event.type === 'step') setSteps((all) => all && [...all, event.text]);
         else if (event.type === 'help') setInDanger((help = true));
+        else if (event.type === 'model') void answerHere(event, stop.signal);
         else if (event.type === 'failed') answer = { by: 'trama', text: event.text, failed: true };
-        else answer = { by: 'trama', text: event.text, from: event.from, next: event.next, only: event.only };
+        else {
+          const { text, from, next, only, choose } = event;
+          answer = { by: 'trama', text, from, next, only, choose, with: by.by === 'trama' || only ? undefined : nameOf(by) };
+        }
       }
     } catch {
       answer = { by: 'trama', text: stop.signal.aborted ? STOPPED : FAILED, failed: true };
@@ -209,6 +257,10 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
 
   const load = useEffectEvent(() => {
     now.current = readChats();
+    const before = chosenEngine();
+    // Trama's may not be there any more.
+    chosen.current = before && (before.by !== 'trama' || paid) ? before : paid ? { by: 'trama' } : undefined;
+    setEngine(chosen.current);
     setChats(now.current.chats);
     setKept(now.current.kept);
   });
@@ -220,6 +272,8 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
     void ask(waiting, [], crypto.randomUUID());
   });
   useEffect(() => {
+    // Only a document that began here may talk to Puter. What was asked waits in the browser.
+    if (!canReachPuter()) return window.location.reload();
     load();
     show(openedChat());
     answerWaiting();
@@ -260,6 +314,20 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
     if (!asking.current) event.currentTarget.form!.requestSubmit();
   };
   const again = () => void ask(turns[question]!.text, turns.slice(0, question));
+
+  const unanswered = !busy && Boolean(turns.at(-1)?.choose);
+  const keep = (next?: Engine, stays = false) => {
+    chooseEngine(next, stays);
+    chosen.current = next ?? (paid ? { by: 'trama' } : undefined);
+    setEngine(chosen.current);
+  };
+  const use = (next?: Engine, stays?: boolean) => {
+    keep(next, stays);
+    if (!next) return;
+    // What was asked before choosing gets its answer now.
+    if (unanswered) again();
+    else box.current?.focus();
+  };
 
   return (
     <div className="space-y-6">
@@ -306,6 +374,14 @@ export function Assistant({ samples, phones }: { samples: readonly string[]; pho
           <span className="sr-only">Llegó la respuesta.</span>
         )}
       </div>
+      <EngineChoice
+        engine={engine}
+        paid={paid}
+        wanted={!engine || unanswered}
+        onChoose={use}
+        // Going through the list neither asks nor takes the focus away.
+        onModel={(model) => engine && 'key' in engine && keep({ ...engine, model }, isKept())}
+      />
       <form action="/buscar" onSubmit={send} className="max-w-text space-y-3">
         <div>
           <label htmlFor="pregunta" className="mb-1 block font-bold">

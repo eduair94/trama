@@ -1,10 +1,12 @@
+import { Fragment } from 'react';
 import { cookies, headers } from 'next/headers';
 import { MeasurementForm } from '@/components/measurement-question';
-import { Inside, Mail, Outside, TextPage } from '@/components/ui';
+import { Bullets, Inside, Mail, Outside, TextPage } from '@/components/ui';
+import { PROVIDER_IDS, PROVIDERS } from '@/lib/engines';
 import { accountsOpen } from '@/lib/identity';
 import { ANSWER_COOKIE, companies, measurementTools, refusesSharing, YES } from '@/lib/measurement';
 import { staticMetadata } from '@/lib/metadata';
-import { assistantReady, mailReady } from '@/lib/settings';
+import { mailReady, paysForAnswers } from '@/lib/settings';
 import { SITE } from '@/lib/site';
 
 export const metadata = staticMetadata('/privacidad');
@@ -73,26 +75,52 @@ export default async function Privacy() {
           </p>
         </>
       )}
-      {assistantReady() && (
-        <>
-          <h2 id="asistente">Si le preguntás a la IA</h2>
-          <p>
-            Para contestarte, nuestro servidor le manda a OpenAI, una empresa de Estados Unidos, tu pregunta, lo que se habló antes en esa
-            conversación y lo que encontró en este sitio. No le manda tu dirección de internet, tu cuenta ni nada de tu navegador. Un
-            detector de OpenAI mira también si la pregunta suena a que alguien corre peligro.
-          </p>
-          <p>
-            Según sus <Outside href="https://developers.openai.com/api/docs/guides/your-data">condiciones</Outside>, OpenAI no usa eso para
-            entrenar sus modelos y puede guardarlo hasta 30 días para detectar abusos. Lo que escribas puede hablar de tu salud: no pongas
-            nombres, cédulas, teléfonos ni nada que permita saber quién sos.
-          </p>
-          <p>
-            Trama no guarda las preguntas ni las respuestas. Sólo cuenta cuántas hace cada dirección de internet, hasta por un día y sin
-            escribirlo en ningún lado, para que alcance para todos. Las conversaciones quedan en tu navegador y se borran al cerrar la
-            pestaña, salvo que elijas guardarlas en ese aparato. Ahí podés borrarlas cuando quieras. Tampoco las medimos.
-          </p>
-        </>
-      )}
+      <h2 id="asistente">Si le preguntás a la IA</h2>
+      <p>
+        Trama no guarda las preguntas, las respuestas ni tu clave, y tampoco las mide. Las conversaciones quedan en tu navegador y se borran
+        al cerrar la pestaña, salvo que elijas guardarlas en ese aparato. Tampoco van a tu cuenta, si tenés una. Contamos cuántas preguntas
+        hace cada dirección de internet, hasta por un día y sin escribirlo en ningún lado, para que alcance para todos.
+      </p>
+      <p>
+        Quien escribe la respuesta recibe tu pregunta, lo que se habló antes en esa conversación y lo que encontramos en este sitio. Lo que
+        escribas puede hablar de tu salud: no pongas nombres, cédulas, teléfonos ni nada que permita saber quién sos. Qué pasa con eso
+        depende de quién conteste:
+      </p>
+      <Bullets
+        items={[
+          ...(paysForAnswers()
+            ? [
+                <>
+                  <b>La IA de Trama</b> es un modelo de OpenAI, una empresa de Estados Unidos. No le llegan tu dirección de internet, tu
+                  cuenta ni nada de tu navegador. Según sus <Outside href={PROVIDERS.openai.terms}>condiciones</Outside>, no usa eso para
+                  entrenar sus modelos y puede guardarlo hasta 30 días para detectar abusos.
+                </>,
+              ]
+            : []),
+          <>
+            <b>Puter</b>, si lo elegís. Tu navegador habla directo con esa empresa, que ve tu dirección de internet y le pasa la
+            conversación a un modelo de OpenAI o de Google. Su <Outside href="https://puter.com/privacy">política de privacidad</Outside> no
+            dice qué hace con lo que se le pregunta a una IA ni por cuánto tiempo lo guarda. Deja en tu navegador la entrada a tu cuenta,
+            hasta que aprietes «Salir de Puter». Antes de elegirlo, Trama no le manda nada.
+          </>,
+          <>
+            <b>Tu propia clave</b>, si ponés una. La conversación sale de nuestro servidor, sin tu dirección de internet, hacia la empresa
+            de esa clave, que sabe de quién es la cuenta:{' '}
+            {PROVIDER_IDS.map((id, at) => (
+              <Fragment key={id}>
+                {at > 0 && ', '}
+                <Outside href={PROVIDERS[id].terms}>{PROVIDERS[id].name}</Outside>
+              </Fragment>
+            ))}
+            . Con las claves gratis de Gemini, Google usa lo que escribas para mejorar sus productos y puede leerlo una persona. La clave
+            queda en tu navegador; nuestro servidor la usa para cada pregunta y la olvida.
+          </>,
+        ]}
+      />
+      <p>
+        Antes de mandar una pregunta, un programa nuestro mira si suena a que alguien corre peligro. Si es así, no se la mandamos a nadie:
+        aparecen los teléfonos de ayuda. A veces lo nota recién el modelo, cuando ya la recibió.
+      </p>
       <h2>Si te suscribís</h2>
       <p>
         Guardamos tu correo, la edición que elegiste, la fecha en que confirmaste y qué boletines te mandamos. Sirve sólo para enviarte el

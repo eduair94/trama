@@ -4,7 +4,7 @@ import { SECTIONS, SITE } from '@/lib/site';
 import type { ReactNode } from 'react';
 import type { Edition } from '@/lib/newsletter';
 import { accountsOpen } from '@/lib/identity';
-import { assistantReady, mailReady } from '@/lib/settings';
+import { mailReady } from '@/lib/settings';
 import { isSomebodyIn } from '@/lib/visitor';
 import { ACCOUNT_BUTTON, Person } from './account-button';
 import { AccountMenu, SignOut } from './account-menu';
@@ -103,7 +103,7 @@ export async function Header() {
           Páginas
         </a>
         {/* A phone has no room for these here, or not for both: they are in the menu. */}
-        <Finder asks={assistantReady()} className="max-sm:hidden" />
+        <Finder className="max-sm:hidden" />
         {accounts && <Account reader={reader} className="max-[24rem]:hidden" />}
         <HelpLink />
       </div>
@@ -119,7 +119,7 @@ const footer = (): Record<string, readonly { href: string; label: string }[]> =>
   ),
   Trama: [
     { href: '/buscar', label: 'Buscar en Trama' },
-    ...(assistantReady() ? [{ href: '/asistente', label: 'Preguntarle a la IA' }] : []),
+    { href: '/asistente', label: 'Preguntarle a la IA' },
     { href: '/como-trabajamos', label: 'Cómo trabajamos' },
     { href: '/correcciones', label: 'Correcciones' },
     { href: '/contacto', label: 'Contacto' },

@@ -254,12 +254,8 @@ test('the texts for models name every page and hold what they say', async () => 
   const text = await llms.GET().text();
   for (const word of ['0800 0767', 'https://trama.invalid/mcp', '/ayuda', '/api/openapi.json']) expect(text).toContain(word);
   expect(text).not.toContain('/revision');
-  // Without a model there is no assistant to offer.
-  expect(text).not.toContain('/asistente');
-  expect(JSON.stringify(toolNamed('site_sections')!.run({}))).not.toContain('/asistente');
-  vi.stubEnv('OPENAI_API_KEY', 'prueba');
-  expect(await llms.GET().text()).toContain('/asistente');
-  vi.stubEnv('OPENAI_API_KEY', '');
+  // Also without a model of ours: the reader brings one.
+  expect(text).toContain('/asistente');
   expect(await full.GET().text()).toContain('La firman dos médicos.');
 });
 

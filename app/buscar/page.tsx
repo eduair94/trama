@@ -6,7 +6,6 @@ import { Box, Columns, Details, Entries, Entry, Heading, Inside, Section, Small,
 import { wordsFrom } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
-import { assistantReady } from '@/lib/settings';
 import { GROUPS, searchSite, type Found } from '@/lib/search';
 import { plural } from '@/lib/text';
 import { helpGoesFirst, inDanger, isCrisis } from '@/lib/words';
@@ -84,7 +83,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                     ? 'Nada tiene todas esas palabras. Esto es lo que más se acerca:'
                     : `${plural(total, 'resultado', 'resultados')} con «${q}».`}
             </p>
-            {!danger && assistantReady() && <AskLink question={q}>Preguntarle a la IA de Trama</AskLink>}
+            {!danger && <AskLink question={q}>Preguntarle a la IA de Trama</AskLink>}
           </div>
         )}
         {groups.map(({ group, found, more }) => {

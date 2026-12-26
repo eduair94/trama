@@ -123,6 +123,10 @@ What is chosen and the cards of the directory come in, go out and make room for 
 What the reader wrote is on a tint, to the right; an answer is a `Box`, with the pages it comes from under it. While it
 works it says what it is doing, step by step, instead of a moving ornament. The button that asks is the one that stops.
 
+Who answers is one line over the question (`EngineChoice`), and opens by itself only when nobody was chosen or what was
+chosen failed: then the way out is next to what went wrong, and the question that waited is asked again. An answer says
+who wrote it when it was not Trama's model.
+
 ## A line that opens
 
 `Details` is the only one. Its spaces are the same everywhere: 8 px between two of them, 12 px from the line to what it

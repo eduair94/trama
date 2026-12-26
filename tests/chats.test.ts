@@ -7,6 +7,7 @@ import {
   readChats,
   saidIn,
   takeQuestion,
+  textOf,
   titleOf,
   withTurns,
   type Chat,
@@ -84,4 +85,21 @@ test('what failed does not go back to the assistant', () => {
     { by: 'reader', text: turns[0]!.text },
     { by: 'reader', text: 'Otra' },
   ]);
+});
+
+test('a conversation goes to a file with its pages, who wrote it and nothing that failed', () => {
+  const text = textOf(
+    {
+      ...chat,
+      turns: [
+        { by: 'reader', text: '¿Dónde pido hora?' },
+        { by: 'trama', text: 'No se pudo.', failed: true },
+        { by: 'trama', text: 'En **tu prestador**.', from: [{ title: 'Ayuda', href: '/ayuda' }], with: 'Puter' },
+      ],
+    },
+    'https://trama.example',
+  );
+  expect(text).toContain('Pregunta\n¿Dónde pido hora?');
+  expect(text).toContain('Respuesta (Puter)\nEn tu prestador.\nPáginas:\n- Ayuda: https://trama.example/ayuda');
+  expect(text).not.toContain('No se pudo.');
 });

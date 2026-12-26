@@ -29,7 +29,6 @@ import { SUICIDE_DEATHS } from '@/content/series';
 import { addDays, today } from '@/lib/dates';
 import { staticMetadata } from '@/lib/metadata';
 import { deadlines, processStatus } from '@/lib/processes';
-import { assistantReady } from '@/lib/settings';
 import { findStories, leadStory } from '@/lib/stories';
 import { websiteData } from '@/lib/structured';
 
@@ -105,11 +104,9 @@ export default function Home() {
       <Page className="pt-10 md:pt-14">
         <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
           <SiteSearch />
-          {assistantReady() && (
-            <p>
-              <AskLink>O preguntale a la IA de Trama con tus palabras</AskLink>
-            </p>
-          )}
+          <p>
+            <AskLink>O preguntale a la IA de Trama con tus palabras</AskLink>
+          </p>
           <Doors doors={DOORS} className="sm:grid-cols-2 lg:grid-cols-3" />
         </Section>
       </Page>

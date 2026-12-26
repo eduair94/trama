@@ -41,6 +41,8 @@ const config: NextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],
       },
+      // The window where a reader enters Puter has to answer the page that opened it. Of two rules, the last one counts.
+      { source: '/asistente', headers: [{ key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' }] },
       // A new picture has a new name. A week, so that one a centre asks us to take down is soon gone from every cache.
       { source: '/fotos/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];

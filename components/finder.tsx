@@ -37,9 +37,9 @@ const PAUSE = 160;
 
 /**
  * The lens of the header. It leads to `/buscar`; with JavaScript it opens a box over the page that finds while one types,
- * also with Ctrl+K. `asks`: there is an assistant to ask.
+ * also with Ctrl+K.
  */
-export function Finder({ asks, className }: { asks: boolean; className?: string }) {
+export function Finder({ className }: { className?: string }) {
   const [open, setOpen] = useOpen();
   const [words, setWords] = useState('');
   const [finding, setFinding] = useState<Finding & { for: string }>();
@@ -97,19 +97,15 @@ export function Finder({ asks, className }: { asks: boolean; className?: string 
     href: `/buscar?q=${encodeURIComponent(q.slice(0, 80))}`,
     title: known?.help && known.found.length ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
   };
-  const ask: Way[] = asks
-    ? [
-        {
-          href: '/asistente',
-          title: 'Preguntarle a la IA de Trama',
-          text: q ? 'Con lo que escribiste' : 'Contesta con lo que publica el sitio',
-          question: q,
-        },
-      ]
-    : [];
+  const ask: Way = {
+    href: '/asistente',
+    title: 'Preguntarle a la IA de Trama',
+    text: q ? 'Con lo que escribiste' : 'Contesta con lo que publica el sitio',
+    question: q,
+  };
   // What was found for the letters before stays while the next ones are looked for: the list does not flicker.
   const found = finding?.found ?? [];
-  const ways = !q ? [...USUAL, ...ask] : isQuestion(q) ? [...ask, ...found, everything] : [...found, everything, ...ask];
+  const ways = !q ? [...USUAL, ask] : isQuestion(q) ? [ask, ...found, everything] : [...found, everything, ask];
 
   const leave = (way: Way) => {
     if (way.question) leaveQuestion(way.question);
