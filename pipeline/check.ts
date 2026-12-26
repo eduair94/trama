@@ -72,10 +72,10 @@ export function harmfulWords(draft: Draft) {
   return HARMFUL.filter(([pattern]) => pattern.test(text)).map(([, why]) => why);
 }
 
-/** Everything code can tell is wrong, as sentences the writer can act on. */
-export function problemsOf(draft: Draft, evidence: Evidence[]) {
+/** Everything code can tell is wrong, as sentences the writer can act on. A figure may come from `facts`; a quote may not. */
+export function problemsOf(draft: Draft, evidence: Evidence[], facts: Evidence[] = []) {
   const problems = [
-    ...inventedFigures(draft, evidence).map((figure) => `La cifra «${figure}» no está en ninguna fuente.`),
+    ...inventedFigures(draft, [...evidence, ...facts]).map((figure) => `La cifra «${figure}» no está en ninguna fuente.`),
     ...unprovedClaims(draft, evidence).map(
       (claim) => `La cita «${claim.quote.slice(0, 90)}» no aparece textual en la fuente ${claim.source}.`,
     ),

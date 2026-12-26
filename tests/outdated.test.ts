@@ -1,4 +1,4 @@
-import { beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { PROCESSES } from '@/content/processes';
 import { today } from '@/lib/dates';
 import { get, run } from '@/lib/db';
@@ -18,33 +18,40 @@ const questions: string[] = [];
 let corrects = true;
 /** Whether the judge finds a title that does not match the verified facts. */
 let wrongTitle = false;
+/** The answers already given: the same question on the same turn gets the same one, as in the real store. */
+const stored = new Map<string, unknown>();
 /** Stands for the model: a writer that leaves the change out the first time, and a judge that notices. */
 vi.mock('@/pipeline/ai', async (original) => ({
   ...(await original<typeof import('@/pipeline/ai')>()),
-  ask: async (purpose: string, _tier: string, _schema: unknown, _system: string, prompt: string) => {
+  ask: async (purpose: string, _tier: string, _schema: unknown, _system: string, prompt: string, _pictures?: unknown, turn?: string) => {
     if (purpose === 'twins') return { groups: [] };
-    if (purpose === 'judge') {
-      const outdated = prompt.includes(RESTORED) ? [] : ['claims: falta que se votó restituirla'];
-      const contradicts = wrongTitle ? ['título: la prohibición es para los asilos'] : [];
-      return { unsupported: [], outdated, contradicts, harms: [], sensitive: [], treatment: null };
-    }
-    questions.push(prompt);
-    const text = corrects && prompt.includes('falta que se votó restituirla') ? RESTORED : BAN;
-    const quote = 'Diputados votó restituirla días después';
-    return {
-      title: 'La internación en hospitales',
-      summary: text,
-      plain: [text],
-      pro: [text],
-      unknowns: [],
-      disagreement: '',
-      claims: [
-        { text, quote, source: 1 },
-        { text, quote: 'El presupuesto eliminó la prohibición de internar', source: 1 },
-      ],
-    };
+    const key = JSON.stringify([purpose, prompt, turn]);
+    if (!stored.has(key)) stored.set(key, answer(purpose, prompt));
+    return stored.get(key);
   },
 }));
+function answer(purpose: string, prompt: string) {
+  if (purpose === 'judge') {
+    const outdated = prompt.includes(RESTORED) ? [] : ['claims: falta que se votó restituirla'];
+    const contradicts = wrongTitle ? ['título: la prohibición es para los asilos'] : [];
+    return { unsupported: [], outdated, contradicts, harms: [], sensitive: [], treatment: null };
+  }
+  questions.push(prompt);
+  const text = corrects && prompt.includes('falta que se votó restituirla') ? RESTORED : BAN;
+  const quote = 'Diputados votó restituirla días después';
+  return {
+    title: 'La internación en hospitales',
+    summary: text,
+    plain: [text],
+    pro: [text],
+    unknowns: [],
+    disagreement: '',
+    claims: [
+      { text, quote, source: 1 },
+      { text, quote: 'El presupuesto eliminó la prohibición de internar', source: 1 },
+    ],
+  };
+}
 
 const note = () => get<{ status: string; summary: string; hold_reason: string }>('SELECT status, summary, hold_reason FROM stories')!;
 function addStory(status = 'draft', updated = '2026-12-20T22:00:00.000Z') {
@@ -61,7 +68,9 @@ function addStory(status = 'draft', updated = '2026-12-20T22:00:00.000Z') {
   run("UPDATE items SET story_id = 1, state = 'used'");
 }
 
+afterEach(() => vi.useRealTimers());
 beforeEach(() => {
+  stored.clear();
   questions.length = 0;
   corrections.length = 0;
   corrects = true;
@@ -119,7 +128,16 @@ test('a correction that does not pass the checks keeps the old text, and is told
   expect([hoursLater(1), hoursLater(3)]).toEqual([0, 1]);
   corrects = true;
   await write();
+  expect(hoursLater(3)).toBe(1);
+  vi.setSystemTime(Date.now() + 24 * 3_600_000);
+  await write();
   expect(hoursLater(3)).toBe(0);
+});
+test('a correction waits for its moment, so its story is not written twice', async () => {
+  corrections.push({ ...correction, rewrite: new Date(Date.now() + 3_600_000).toISOString() });
+  addStory('published');
+  await write();
+  expect(questions).toHaveLength(0);
 });
 
 test('the writer gets what was verified on the commitment a story follows, and not what is only promised', async () => {

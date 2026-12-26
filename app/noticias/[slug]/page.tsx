@@ -88,6 +88,11 @@ export default async function StoryPage({ params, searchParams }: Props) {
             <Unknowns items={story.unknowns} />
             <Section title="Fuentes">
               <StorySources sources={sources} />
+              {process && (
+                <Small className="mt-3">
+                  La nota puede sumar hechos que estas publicaciones no cuentan. Están, con sus documentos, en el proceso de acá abajo.
+                </Small>
+              )}
             </Section>
             {process && <Ways title="Es parte de un proceso que seguimos" ways={[[`/seguimiento/${process.slug}`, process.title]]} />}
           </>

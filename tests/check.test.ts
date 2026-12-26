@@ -48,5 +48,12 @@ test('method, notes and judging words stop a text about suicide, and only that',
 });
 test('a good draft has no problems and one without claims does', () => {
   expect(problemsOf(draft(), evidence)).toEqual([]);
+  const facts = [{ title: '', body: 'El límite para cerrar esos lugares se corrió al año 2077.', published: '' }];
+  expect(problemsOf(draft({ summary: 'El límite es 2077.' }), evidence)).toHaveLength(1);
+  expect(problemsOf(draft({ summary: 'El límite es 2077.' }), evidence, facts)).toEqual([]);
+  const quoted = { text: 'Cambió el límite.', quote: 'El límite para cerrar esos lugares se corrió', source: evidence.length + 1 };
+  expect(problemsOf(draft({ claims: [...draft().claims, quoted] }), evidence, facts)).toEqual([
+    expect.stringContaining('no aparece textual'),
+  ]);
   expect(problemsOf(draft({ claims: [] }), evidence)).toEqual(['Faltan afirmaciones con su cita textual.']);
 });

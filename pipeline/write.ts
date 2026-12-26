@@ -137,24 +137,24 @@ export const factsFor = ({ slug, process }: Pick<Pending, 'slug' | 'process'>) =
 ];
 
 /** Asks for a draft, checks it with code and with a second reading, and allows one correction. */
-async function compose(items: Item[], facts: string[]) {
+async function compose(items: Item[], facts: string[], turn?: string) {
   const sources = [
     evidenceText(items),
     ...(facts.length ? [`HECHOS VERIFICADOS\n${facts.map((fact) => `- ${fact}`).join('\n')}`] : []),
   ].join('\n\n');
-  const known = [...items, ...facts.map((body) => ({ title: '', body, published: '' }))];
+  const verified = facts.map((body) => ({ title: '', body, published: '' }));
   let feedback = '';
   let problems: string[] = [];
   let draft: Draft | undefined;
   let sensitive: string[] = [];
   let treatment: Treatment | null = null;
   for (let round = 0; round < 2; round++) {
-    draft = await ask('write', 'sonnet', Written, WRITER, `${sources}${feedback}`);
-    const judged = await ask('judge', 'sonnet', Judged, JUDGE, `${sources}\n\nBORRADOR:\n${JSON.stringify(draft)}`);
+    draft = await ask('write', 'sonnet', Written, WRITER, `${sources}${feedback}`, [], turn);
+    const judged = await ask('judge', 'sonnet', Judged, JUDGE, `${sources}\n\nBORRADOR:\n${JSON.stringify(draft)}`, [], turn);
     sensitive = [...new Set(judged.sensitive)];
     treatment = judged.treatment;
     problems = [
-      ...problemsOf(draft, known),
+      ...problemsOf(draft, items, verified),
       ...judged.unsupported.map((text) => `Sin respaldo: ${text}`),
       ...judged.outdated.map((text) => `Cambió después y no lo dice: ${text}`),
       ...judged.contradicts.map((text) => `No coincide con los hechos verificados: ${text}`),
@@ -228,7 +228,9 @@ async function writeOne(story: Pending) {
     run('UPDATE stories SET written_from = ? WHERE id = ?', story.sources, story.id);
     return `#${story.id}: sin una fuente que se pueda leer, espera`;
   }
-  const { draft, problems, sensitive, treatment } = await compose(items, factsFor(story));
+  // What is live and gets no better version is tried again another day, not answered from the store for ever.
+  const turn = story.status === 'published' ? today() : undefined;
+  const { draft, problems, sensitive, treatment } = await compose(items, factsFor(story), turn);
   if (isAboutSuicide(JSON.stringify(draft)) && !sensitive.includes('suicidio')) sensitive.push('suicidio');
   if (problems.length && story.status === 'published') {
     // The text that is live passed its checks; a worse one does not replace it.
@@ -285,12 +287,12 @@ export async function mergeTwins() {
 }
 
 /**
- * A correction with `rewrite` has its story written again, once: until it is saved after that moment. A version that
- * does not pass the checks is not saved, and `uncorrected` tells the health page.
+ * A correction with `rewrite` has its story written again after that moment, once. A version that does not pass the
+ * checks is not saved: `uncorrected` tells the health page, and another one is asked for the next day.
  */
 function reopenCorrected() {
   for (const { page, rewrite } of CORRECTIONS)
-    if (rewrite)
+    if (rewrite && rewrite <= now())
       run(
         "UPDATE stories SET written_from = 0, attempts = 0 WHERE slug = ? AND status = 'published' AND updated_at < ?",
         slugOf(page),

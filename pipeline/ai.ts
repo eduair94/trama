@@ -41,7 +41,8 @@ function claude() {
 
 /**
  * Asks Claude for an answer with the shape of `schema`. The answer is stored before anybody uses it, and the
- * same question is answered from there: a run that is cut short does not ask again. `pictures` are PNG files.
+ * same question is answered from there: a run that is cut short does not ask again. `pictures` are PNG files. With
+ * another `turn` the same question is asked again.
  */
 export async function ask<T>(
   purpose: string,
@@ -50,8 +51,9 @@ export async function ask<T>(
   system: string,
   prompt: string,
   pictures: Uint8Array[] = [],
+  turn?: string,
 ): Promise<T> {
-  const question = createHash('sha256').update(JSON.stringify([tier, system, prompt]));
+  const question = createHash('sha256').update(JSON.stringify([tier, system, prompt, ...(turn ? [turn] : [])]));
   for (const picture of pictures) question.update(picture);
   const key = question.digest('hex');
   const known = get<{ answer: string }>('SELECT answer FROM answers WHERE key = ?', key);
