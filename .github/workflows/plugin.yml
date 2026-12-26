@@ -1,0 +1,57 @@
+name: Plugin
+
+# What other programs install to ask Trama: the skill and plugin of plugins/trama, and the entry of the official MCP
+# registry (server.json). The zip stays at one address:
+# https://github.com/eduair94/trama/releases/download/skill/trama-skill.zip
+# A new version = the same number in server.json, both manifests, SKILL.md and lib/mcp.ts (tests/plugin.test.ts).
+
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**', '.claude-plugin/**', 'server.json', '.github/workflows/plugin.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip with SKILL.md in a folder of its own
+        run: cd plugins/trama/skills && zip -r -X "$RUNNER_TEMP/trama-skill.zip" trama && unzip -l "$RUNNER_TEMP/trama-skill.zip"
+      - name: Upload to the release `skill`
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view skill > /dev/null 2>&1 ||
+            gh release create skill --title "Agent Skill (always current)" --latest=false \
+              --notes "Download trama-skill.zip and upload it where your assistant takes skills. More ways: https://tramasalud.uy/desarrolladores"
+          gh release upload skill "$RUNNER_TEMP/trama-skill.zip" --clobber
+
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The registry takes GitHub's word for whose repository this is: there is no key.
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the version that is not there yet
+        run: |
+          name=$(jq -r .name server.json) version=$(jq -r .version server.json)
+          address="https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg n "$name" '$n|@uri')/versions/$version"
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "$address")" = 200 ]; then
+            echo "$name $version is already there"
+            exit 0
+          fi
+          curl -fsSL "$PUBLISHER" | tar -xz -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

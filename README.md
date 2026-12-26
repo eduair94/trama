@@ -15,6 +15,17 @@ Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién
 
 Los textos los escribe una IA con controles automáticos. Todavía no los revisa un profesional de la salud, y el sitio lo dice en cada nota. El método completo está en [Cómo trabajamos](https://tramasalud.uy/como-trabajamos).
 
+## Usarlo desde una IA o un programa
+
+Todo se puede consultar sin clave: servidor MCP en `https://tramasalud.uy/mcp`, [API](https://tramasalud.uy/api/openapi.json) y una skill para agentes.
+
+```bash
+claude plugin marketplace add eduair94/trama && claude plugin install trama@trama   # Claude Code
+npx skills add eduair94/trama                                                        # Codex, Cursor, Copilot y otros
+```
+
+Los demás clientes: [tramasalud.uy/desarrolladores](https://tramasalud.uy/desarrolladores).
+
 ## Colaborar
 
 No hace falta programar. Podés [abrir un aviso](https://github.com/eduair94/trama/issues) para:

@@ -1,0 +1,15 @@
+{
+  "name": "trama",
+  "owner": { "name": "Trama", "url": "https://tramasalud.uy" },
+  "metadata": { "description": "Mental health information from Uruguay for Claude Code." },
+  "plugins": [
+    {
+      "name": "trama",
+      "source": "./plugins/trama",
+      "description": "Mental health in Uruguay: help lines, services, benefits, rights, psychiatrists, research and commitments, with sources.",
+      "version": "1.0.0",
+      "category": "health",
+      "homepage": "https://tramasalud.uy/desarrolladores"
+    }
+  ]
+}
