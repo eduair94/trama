@@ -70,11 +70,12 @@ const device = () => localStorage;
 /** In a tab each account has a place of its own: whoever signs in after somebody left does not find what they said. */
 const placeOf = (who?: number) => (who === undefined ? PLACE : `${PLACE}-${who}`);
 
+export const byTime = (chats: Chat[]) => chats.toSorted((a, b) => b.at - a.at);
 /** Of two copies of one, the last to change; when neither did, the first. The last to speak goes first. */
-const newest = (chats: Chat[]) =>
-  [...Map.groupBy(chats, ({ id }) => id).values()]
-    .map((copies) => copies.reduce((best, one) => (one.at > best.at ? one : best)))
-    .sort((a, b) => b.at - a.at);
+export const newest = (chats: Chat[]) => [...Map.groupBy(byTime(chats), ({ id }) => id).values()].map(([last]) => last!);
+/** Whether one says all that the other does, and maybe goes on. */
+export const goesOn = (chat: Chat, from: Chat) =>
+  from.turns.every(({ by, text }, at) => chat.turns[at]?.by === by && chat.turns[at].text === text);
 /** What was said in this tab. What was said before signing in is of whoever signs in. */
 export const chatsInTab = (who?: number) => newest([...(read(tab, placeOf(who)) ?? []), ...(who === undefined ? [] : (read(tab) ?? []))]);
 /** What somebody chose to keep on this device. */
@@ -158,7 +159,7 @@ export function joined(chats: Chat[], listed: Pick<Chat, 'id' | 'title' | 'at' |
     return { ...row, version: mine?.version, turns: mine?.turns ?? [], away: true };
   });
   const ours = chats.filter(({ id, unsaved }) => unsaved && !listed.some((row) => row.id === id));
-  return [...ours, ...there].sort((a, b) => b.at - a.at);
+  return byTime([...ours, ...there]);
 }
 
 /** The chat with these turns, first in the list. */

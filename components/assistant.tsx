@@ -122,7 +122,8 @@ export function Assistant({
   async function ask(
     text: string,
     before: Turn[] = turns,
-    id: string = shown ?? crypto.randomUUID(),
+    // One that is not there, or whose words did not arrive, is not gone on with: it could be somebody else's.
+    id: string = (turns.length ? shown : undefined) ?? crypto.randomUUID(),
     { pictures, seen }: Pick<Turn, 'pictures' | 'seen'> = {},
   ) {
     const asked = (text.trim() || (pictures ? ABOUT_IT : '')).slice(0, MAX_QUESTION);

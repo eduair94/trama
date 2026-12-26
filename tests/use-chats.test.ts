@@ -1,4 +1,4 @@
-import { beforeEach, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { accountBy, signIn } from '@/lib/account';
 import { chatOf, chatsOf, keepChatsOf, keepsChats } from '@/lib/account-chats';
 import type { Turn } from '@/lib/chats';
@@ -19,7 +19,8 @@ vi.mock('react', () => {
   };
   return {
     cache: (work: unknown) => work,
-    useEffect: () => {},
+    // The page itself says here when it is seen again (`seen`).
+    useEffect: (work: () => void) => void work(),
     useEffectEvent: (work: unknown) => work,
     useRef(first: unknown) {
       const [kept, at] = keep(() => ({ current: first }));
@@ -37,6 +38,11 @@ vi.mock('@/lib/identity', async (original) => ({ ...(await original<object>()), 
 const { useChats } = await import('@/components/use-chats');
 const endpoint = await import('@/app/api/cuenta/conversaciones/route');
 
+/** What the page listens to, by its name. */
+const heard = new Map<string, () => void>();
+const ear = { addEventListener: (name: string, work: () => void) => void heard.set(name, work), removeEventListener: () => {} };
+vi.stubGlobal('window', ear);
+vi.stubGlobal('document', { ...ear, visibilityState: 'visible' });
 const store = () => {
   const kept = new Map<string, string>();
   return {
@@ -116,6 +122,12 @@ const say = async (tab: Tab, words: string, id = X) => {
   await rest();
 };
 const remove = (tab: Tab, id = X) => on(tab).remove(on(tab).chats.filter((chat) => chat.id === id));
+/** What the browser tells a page: that it is seen again, or that another tab wrote on the device. */
+const hear = async (tab: Tab, name: 'visibilitychange' | 'storage') => {
+  on(tab);
+  heard.get(name)!();
+  await rest();
+};
 const come = async (tab: Tab) => {
   on(tab).again();
   await rest();
@@ -331,4 +343,108 @@ test('what is asked while all of them are deleted stays', async () => {
   on(phone).removeAll();
   await say(phone, 'nueva', Y);
   expect([screen(phone), saved(ana)]).toEqual([['nueva'], ['nueva']]);
+});
+
+describe('a device that others use too', () => {
+  const HER = { id: Y, title: 'De mamá', at: 1, turns: turns('de mamá') };
+  const shared = () => {
+    const local = store();
+    local.setItem('asistente', JSON.stringify([HER]));
+    return local;
+  };
+
+  test('keeps what it had when somebody chooses to keep theirs there', async () => {
+    const tab = await open(ana, { local: shared() });
+    await say(tab, 'q1 a1');
+    on(tab).removeAll(true);
+    await rest();
+    await say(tab, 'q2 a2');
+    on(tab).keepOnDevice(true);
+    expect(wordsOf(JSON.parse(tab.local.getItem('asistente')!))).toEqual(['de mamá', 'q2 a2']);
+  });
+
+  test('gives nothing of it to an account because of a yes somewhere else', async () => {
+    const beto = enter('beto@example.org');
+    const tab = await open(beto, { local: shared() });
+    keepChatsOf(beto.id, true);
+    await hear(tab, 'visibilitychange');
+    expect([on(tab).home, saved(beto), wordsOf(on(tab).onDevice)]).toEqual(['on', [], ['de mamá']]);
+    expect(tab.local.all()).toHaveLength(1);
+    on(tab).moveFromDevice();
+    await rest();
+    expect([saved(beto), tab.local.all()]).toEqual([['de mamá'], []]);
+  });
+
+  test.each(['ask', 'off'])('two tabs, and a yes in one: the other (%s) keeps no copies', async (home) => {
+    const beto = enter('beto@example.org', home === 'off' ? false : undefined);
+    const one = await open(beto);
+    await say(one, 'q1 a1');
+    on(one).keepOnDevice(true);
+    const two = await open(beto, { local: one.local });
+    on(one).keepInAccount();
+    await rest();
+    await hear(two, 'storage');
+    expect([on(two).home, two.session.all()]).toEqual(['on', []]);
+    remove(one);
+    await rest();
+    await open(beto, two);
+    expect(saved(beto)).toEqual([]);
+  });
+});
+
+test('the one that was open of somebody else is not gone on with', async () => {
+  const beto = enter('beto@example.org');
+  const tab = await open(beto);
+  await say(tab, 'charla de beto');
+  const next = await open(undefined, tab);
+  expect(on(next).shown).toBeUndefined();
+});
+
+test('a session that ended before they answered loses nothing', async () => {
+  for (const answer of ['keepInAccount', 'notInAccount'] as const) {
+    const beto = enter(`${answer}@example.org`);
+    const before = await open();
+    await say(before, 'q1 a1');
+    const tab = await open(beto, before);
+    tab.cookie = '';
+    on(tab)[answer]();
+    await rest();
+    expect([on(tab).news, screen(tab)]).toEqual(['out', ['q1 a1']]);
+    expect(screen(await open(beto, tab))).toEqual(['q1 a1']);
+  }
+});
+
+test('a list on its way when they say no leaves no names on the page', async () => {
+  const [phone, desk] = [await open(ana), await open(ana)];
+  await say(phone, 'q1 a1');
+  on(desk).again();
+  on(desk).removeAll(true);
+  await rest();
+  expect([on(desk).home, on(desk).chats]).toEqual(['off', []]);
+});
+
+test('one deleted while it was being saved comes back once', async () => {
+  const phone = await open(ana);
+  on(phone).put(X, turns('q1 a1'));
+  // Its save is on its way.
+  await Promise.resolve();
+  remove(phone);
+  await rest();
+  on(phone).undo();
+  await rest();
+  expect(saved(ana)).toEqual(['q1 a1']);
+});
+
+test('an old copy of the device does not take the place of what waits here', async () => {
+  const phone = await open(ana);
+  await say(phone, 'q1 a1 q2 a2');
+  phone.net = (what) => (what === 'guardar' ? 'fails' : 'ok');
+  await say(phone, 'q1 a1 q3 a3');
+  phone.local.setItem('asistente', JSON.stringify([{ id: X, title: 'x', at: 1, turns: turns('q1 a1') }]));
+  await come(phone);
+  phone.net = () => 'ok';
+  on(phone).moveFromDevice();
+  await rest();
+  expect(saved(ana)).toContain('q1 a1 q3 a3');
+  expect(phone.local.all()).toEqual([]);
 });
