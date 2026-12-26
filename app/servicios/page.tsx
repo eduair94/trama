@@ -69,7 +69,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
       <WayList
         ways={[
           ['/ayuda#atenderte', 'Cómo pedirla y en cuánto tiempo'],
-          ['/internacion', 'Clínicas con internación: fotos, opiniones y convenios'],
+          ['/internacion', 'Clínicas y hospitales con internación: fotos, opiniones y convenios'],
           ['/psiquiatras', 'Lista de psiquiatras, con título comprobado'],
           ['/recursos', 'Webs oficiales y otras para informarse'],
         ]}

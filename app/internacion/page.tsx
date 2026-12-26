@@ -1,5 +1,5 @@
 import { Emergency, HelpBox, Report, StepList } from '@/components/blocks';
-import { CentreCards, Credits } from '@/components/centre';
+import { CentreCards } from '@/components/centre';
 import { Filters as Narrow } from '@/components/filters';
 import { Table } from '@/components/table';
 import { Body, Box, Bullets, Columns, Day, Details, Heading, Inside, Outside, Row, Section, Small } from '@/components/ui';
@@ -47,9 +47,11 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
           <Inside href="#convenios" alone>
             Buscar por mutualista
           </Inside>
-          <Inside href="#publicos" alone>
-            Hospitales públicos
-          </Inside>
+          {open.found.length > 0 && (
+            <Inside href="#publicos" alone>
+              Hospitales públicos
+            </Inside>
+          )}
           <Inside href="#entrar" alone>
             Cómo se entra
           </Inside>
@@ -96,11 +98,14 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
         {open.found.length > 0 && (
           <Section id="publicos" title="Hospitales públicos">
             <p className="max-w-text">
-              No llevan puntaje porque no se eligen: se entra por la emergencia y ASSE decide dónde. El Vilardebó y las ex Colonias ya no
-              reciben nuevas internaciones. <Inside href="/seguimiento/vilardebo">Qué se sabe del cierre</Inside>.
+              No llevan puntaje porque no se eligen: se entra por la emergencia del hospital y ASSE decide dónde. Hay pocas camas, y en el
+              interior suelen estar llenas. <Inside href="/servicios/salas-salud-mental-hospitales">Cómo son estas salas</Inside>.
+            </p>
+            <p className="max-w-text">
+              El Vilardebó y las ex Colonias ya no reciben nuevas internaciones.{' '}
+              <Inside href="/seguimiento/vilardebo">Qué se sabe del cierre</Inside>.
             </p>
             <CentreCards centres={open.found} />
-            <Credits photos={open.found.flatMap(({ photos }) => photos.slice(0, 1))} />
           </Section>
         )}
         {filters.convenio && mayTake.length > 0 && (
@@ -148,7 +153,7 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
                 </Report>
               </p>
               <Small muted>
-                Leído el <Day day={CHECKED_ON} long />.
+                Última lectura: <Day day={CHECKED_ON} long />.
               </Small>
             </Box>
           </>

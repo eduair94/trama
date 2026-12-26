@@ -86,6 +86,8 @@ export interface Centre {
   publicOf?: string;
   /** It admits nobody new: its card says it before anything else. */
   closed?: true;
+  /** Its ward is being rebuilt, and we do not know whether it admits people meanwhile. */
+  works?: true;
   /** Its line in the table of licensed centres that the Ministry gave out. */
   listed?: { says: string; source: Source };
   answers: AnswerKey[];
@@ -196,7 +198,7 @@ const fitsAge = (para: Filters['para'], { people }: Service) =>
 export const isSilent = ({ people, unknowns }: Service) =>
   people.every((person) => person === 'familias') || unknowns.some((line) => /edades recibe/.test(line));
 /**
- * `unsure`: nothing says which ages it takes. `mayTake`: it does not name the provider somebody chose, but says that it
+ * `unsure`: nothing says which ages it takes; one that admits nobody is not somewhere to ask. `mayTake`: it does not name the provider somebody chose, but says that it
  * works with many. Hiding either would read as "not for you".
  */
 export function findAmong<One extends Shown>(from: One[], { convenio, para, donde }: Filters) {
@@ -204,7 +206,9 @@ export function findAmong<One extends Shown>(from: One[], { convenio, para, dond
   const rest = near.filter((centre) => fits(convenio, providersOf(centre)));
   return {
     found: rest.filter(({ service }) => fitsAge(para, service)),
-    unsure: listOf(para).length ? rest.filter((centre) => !fitsAge(para, centre.service) && isSilent(centre.service)) : [],
+    unsure: listOf(para).length
+      ? rest.filter((centre) => !centre.closed && !fitsAge(para, centre.service) && isSilent(centre.service))
+      : [],
     mayTake: near.filter(
       (centre) => centre.claims && !rest.includes(centre) && (fitsAge(para, centre.service) || isSilent(centre.service)),
     ),

@@ -2,6 +2,7 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { ADMISSION, ASK, CENTRES, CHECKED_ON, OTHERS } from '@/content/inpatient';
 import { SERVICES } from '@/content/services';
+import { WARDS } from '@/content/services/wards';
 import {
   addressOf,
   ANSWERS,
@@ -193,9 +194,18 @@ describe('filters', () => {
       expect(centreBySlug(slug)).toBeDefined();
       if (closed) expect(service.summary).toMatch(/no recibe|no admite/i);
     }
+    expect(PUBLIC.map(({ slug }) => slug)).toEqual(expect.arrayContaining(WARDS.map(({ slug }) => slug)));
     expect(findAmong(PUBLIC, { convenio: 'ASSE' }).found).toEqual(PUBLIC);
     expect(findAmong(PUBLIC, { convenio: 'COMECA' }).found).toEqual([]);
     expect(findAmong(PUBLIC, { donde: 'San José' }).found.map(({ slug }) => slug)).toContain('ex-colonias-etchepare-rossi');
+  });
+  test('nobody is sent to ask at a place that admits nobody', () => {
+    for (const para of ['ninos', 'adolescentes'] as const)
+      for (const { slug, closed } of findAmong(PUBLIC, { para }).unsure) expect(closed, slug).toBeUndefined();
+    const { found, unsure } = findAmong(PUBLIC, { para: 'adolescentes' });
+    expect(found.map(({ slug }) => slug)).toContain('hospital-maciel');
+    // Nothing says from which age it takes people.
+    expect(unsure.map(({ slug }) => slug)).toContain('hospital-de-rivera');
   });
   test('an address with values that do not exist is the whole list', () => {
     expect(filtersFrom({ convenio: 'constructor', para: 'nadie', donde: 'Marte' })).toEqual({});

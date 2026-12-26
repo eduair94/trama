@@ -267,7 +267,8 @@ export const INTERNACION: Service[] = [
     kind: 'publico',
     runBy: 'publico',
     people: ['adultos'],
-    summary: 'Hospital psiquiátrico público de ASSE en Montevideo. Desde el 21 de diciembre de 2026 no recibe nuevas internaciones.',
+    summary:
+      'Hospital psiquiátrico público de Montevideo. No recibe nuevas internaciones desde el 21 de diciembre de 2026. Su emergencia no recibe ambulancias ni derivaciones: andá a la de otro hospital de ASSE.',
     about: [
       'Quien necesita internarse ahora va a otros hospitales de ASSE.',
       'El Ministerio de Salud Pública le pidió a ASSE un plan para que deje de ser un hospital sólo psiquiátrico. La ley pone 2029 como límite.',
@@ -286,7 +287,7 @@ export const INTERNACION: Service[] = [
     ],
     site: 'https://www.asse.com.uy/contenido/Hospital-Vilardebo-5227',
     unknowns: [
-      'Qué edades recibe la emergencia',
+      'Desde qué edad atiende la emergencia',
       'Horario de visitas',
       'Cuántas personas siguen internadas',
       'Qué va a pasar con quienes ya están internados',
@@ -300,7 +301,7 @@ export const INTERNACION: Service[] = [
         url: 'https://elecodigital.com.uy/politica/cuales-son-los-cambios-que-se-anunciaron-para-el-hospital-vilardebo/',
       },
       {
-        name: 'Debate, 21 de diciembre de 2026',
+        name: 'Debate, 21 de diciembre de 2026 (cuenta cómo murió una persona)',
         url: 'https://www.debate.com.uy/actualidad/asse-cerrara-los-ingresos-al-hospital-vilardebo-tras-el-homicidio-de-una-paciente-de-47-anos-20261221-0029.html',
       },
       {

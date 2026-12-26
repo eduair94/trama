@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { GUIDE } from '@/content/guide';
 import { SERVICES } from '@/content/services';
+import { WARDS } from '@/content/services/wards';
 import {
   addressOf,
   departmentsOf,
@@ -116,6 +117,15 @@ describe('search', () => {
     expect(slugs({ q: 'ANFORA' })).toEqual(['a']);
     expect(slugs({ q: 'huerta salto' })).toEqual(['a']);
     expect(slugs({ q: 'nada' })).toEqual([]);
+  });
+  test('a hospital with a ward is found by its name, its town and as an emergency', () => {
+    const find = (q: string) => findServices({ q }).map((found) => found.slug);
+    for (const { slug, name, places } of WARDS) {
+      expect(find(name), name).toContain(slug);
+      expect(find(`internación ${places[0]!.department}`), name).toContain(slug);
+      expect(find('emergencia psiquiátrica'), name).toContain(slug);
+    }
+    expect(find('emergencia psiquiátrica')).toContain('hospital-de-clinicas');
   });
   test('people find a service with their own words', () => {
     const own = [

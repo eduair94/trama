@@ -110,9 +110,12 @@ export default async function ServicePage({ params }: Props) {
         <Part id="ofrece" title="Qué ofrece" items={service.offers} />
         <Part id="entrar" title="Cómo se entra" items={service.access} />
         {centre && !centre.publicOf && <Agreements centre={centre} />}
-        <Section id="costo" title="Cuánto cuesta">
-          <p>{service.cost ?? 'Su página no lo dice. Preguntalo antes de empezar.'}</p>
-        </Section>
+        {/* Nobody asks the price of a public ward before going in. */}
+        {(service.cost || !centre?.publicOf) && (
+          <Section id="costo" title="Cuánto cuesta">
+            <p>{service.cost ?? 'Su página no lo dice. Preguntalo antes de empezar.'}</p>
+          </Section>
+        )}
         {service.places.length > 0 && (
           <Section id="lugares" title="Dónde queda">
             <ul>
