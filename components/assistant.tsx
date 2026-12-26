@@ -236,6 +236,8 @@ export function Assistant({
   }, [talking]);
 
   const send = (event: SubmitEvent<HTMLFormElement>) => {
+    // The form of a key opens from here, and React tells its parents: that one is not a question.
+    if (event.target !== event.currentTarget) return;
     event.preventDefault();
     // The same button stops it: the focus has nowhere to go if one takes the place of the other.
     if (asking.current) return asking.current.abort();
@@ -407,7 +409,7 @@ export function Assistant({
                   </div>
                 )}
                 {!busy && last?.by === 'reader' && <Again onAgain={again} />}
-                <div ref={end} className="scroll-mb-36" />
+                <div ref={end} />
               </div>
             </section>
           )}

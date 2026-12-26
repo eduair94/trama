@@ -217,6 +217,36 @@ test('a key of the reader is tried, answers what was waiting and is forgotten', 
   expect(await kept()).toEqual([false, false]);
 });
 
+test('setting a key sends nothing else: neither a draft nor a stop', async ({ page }) => {
+  await visit(page, '/asistente');
+  const asked: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/api/asistente')) asked.push(request.postData() ?? '');
+  });
+  const setKey = async (key: string) => {
+    await engine(page).click();
+    if (!(await page.getByLabel('Empresa').isVisible())) await page.getByText('Usar tu propia clave').click();
+    await page.getByLabel('Empresa').selectOption('Google Gemini');
+    await page.getByLabel('Clave', { exact: true }).fill(key);
+    await inSheet(page, 'Usar esta clave').click();
+  };
+  await box(page).fill('Un borrador');
+  await setKey('una-equivocada');
+  await expect(page.getByText('Google Gemini no aceptó esa clave')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(box(page)).toHaveValue('Un borrador');
+  expect(asked).toEqual([]);
+  // While an answer comes.
+  await ask(page, 'Esto tarda');
+  await expect(page.locator('main [role=status]')).toContainText('Busco en Trama');
+  await setKey('clave-de-prueba');
+  await expect(engine(page)).toHaveAccessibleName('Te contesta Google Gemini');
+  await expect(button(page, 'Parar')).toBeVisible();
+  await expect(talk(page)).not.toContainText('Paraste la respuesta.');
+  expect(asked).toHaveLength(1);
+});
+
 test('choosing takes a while: what was asked meanwhile stays, and Puter is left behind', async ({ page }) => {
   await withPuter(page);
   await visit(page, '/asistente');
@@ -305,7 +335,33 @@ for (const [name, size, scheme] of [
     await page.getByRole('button', { name: /^Opciones de/ }).click();
     await page.getByRole('menuitem', { name: 'Cambiar el nombre' }).click();
     await look('historial');
+    // With nobody to answer: the pages of the site, and the ways to go on.
+    if (name !== 'escritorio') await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await ask(page, 'Si se cae, ¿dónde leo de la pensión por invalidez?');
+    await expect(page.getByRole('heading', { name: 'Elegí quién te contesta' })).toBeVisible();
+    await look('elegir');
   });
+
+test('the box never covers what the keyboard is on', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 560 });
+  await visit(page, '/asistente');
+  await ask(page, QUESTION);
+  await expect(talk(page)).toContainText('Respuesta 1');
+  await ask(page, '¿Y la jubilación?');
+  await expect(talk(page)).toContainText('Respuesta 2');
+  for (const way of ['Shift+Tab', 'Tab'])
+    for (let stop = 0; stop < 14; stop++) {
+      await page.keyboard.press(way);
+      const hidden = await page.evaluate(() => {
+        const node = document.activeElement as HTMLElement;
+        const { left, top, width, height } = node.getClientRects()[0] ?? node.getBoundingClientRect();
+        const over = document.elementFromPoint(left + width / 2, top + height / 2);
+        return node === document.body || (over && (node.contains(over) || over.contains(node))) ? undefined : node.outerHTML.slice(0, 150);
+      });
+      expect(hidden, `${way} ${stop + 1}`).toBeUndefined();
+    }
+});
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

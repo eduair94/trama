@@ -820,6 +820,15 @@
 }
 /* The conversation with the assistant (components/assistant.tsx). */
 @layer components {
+  /* The box covers the foot of the window: what the keyboard gets to stops over it, and the box itself does not move. */
+  html:has(.composer) {
+    @variant pinned {
+      scroll-padding-bottom: 11rem;
+    }
+  }
+  .composer :is(textarea, button) {
+    scroll-margin-bottom: -11rem;
+  }
   /* The box and its buttons are one piece, and the whole of it says that somebody is writing. */
   .composer {
     border: 2px solid var(--color-line);
