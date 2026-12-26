@@ -1,4 +1,5 @@
 import type { Service } from '@/lib/services';
+import { BEDS_REPORT, PARLIAMENT } from './inpatient';
 
 export const CLINICA: Service[] = [
   {
@@ -185,11 +186,15 @@ export const CLINICA: Service[] = [
     name: 'Clínica de los Pocitos',
     kind: 'clinica',
     runBy: 'privado',
-    people: [],
+    searchTitle: 'Clínica de los Pocitos: opiniones, convenios y teléfono',
+    people: ['ninos', 'adolescentes', 'adultos', 'mayores'],
     summary: 'Clínica privada de internación psiquiátrica para cuadros agudos, con pocas camas.',
     about: [
       'Tiene un número reducido de camas y enfermería las 24 horas, en cuatro turnos.',
       'La dirección técnica está a cargo de una psiquiatra. El tratamiento lo indica el médico de cada paciente.',
+      'En el Parlamento dijo que recibió a personas de 8 a 83 años, y que la internación dura 15 días en promedio.',
+      'Los niños están en una habitación aparte, siempre con un acompañante.',
+      'Un informe para OPS de 2022 le cuenta 31 camas.',
     ],
     offers: ['Internación psiquiátrica', 'Actividades dirigidas', 'Rehabilitación'],
     access: ['La página invita a agendar una entrevista por teléfono. No explica cómo es el ingreso.'],
@@ -208,8 +213,9 @@ export const CLINICA: Service[] = [
     mail: 'info@clinicadelospocitos.com.uy',
     site: 'https://clinicadelospocitos.com.uy/',
     hours: 'Administración: lunes a viernes de 9 a 18. Enfermería: las 24 horas.',
-    unknowns: ['Precio', 'Si hace falta orden de un psiquiatra', 'Convenios con mutualistas o seguros', 'Edades', 'Horario de visitas'],
-    checkedOn: '2026-12-24',
+    cost: 'No publica precios. Como referencia, Sanidad Militar le contrató en marzo de 2026 la internación de menores a $ 19.000 más impuestos por unidad. No es lo que se le cobra a una persona.',
+    unknowns: ['Precio', 'Si hace falta orden de un psiquiatra', 'Con qué mutualistas y seguros trabaja', 'Horario de visitas'],
+    checkedOn: '2026-12-25',
     sources: [
       {
         name: 'Clínica de los Pocitos, inicio',
@@ -219,6 +225,9 @@ export const CLINICA: Service[] = [
         name: 'Clínica de los Pocitos, Servicios',
         url: 'https://clinicadelospocitos.com.uy/servicios/',
       },
+      PARLIAMENT,
+      { name: 'Compras Estatales, Licitación Abreviada 591/2025', url: 'https://www.comprasestatales.gub.uy/consultas/detalle/id/1282545' },
+      BEDS_REPORT,
     ],
   },
   {
@@ -273,12 +282,15 @@ export const CLINICA: Service[] = [
     name: 'Sanatorio Villa Carmen',
     kind: 'clinica',
     runBy: 'privado',
-    people: [],
+    searchTitle: 'Sanatorio Villa Carmen: fotos, opiniones y convenios',
+    people: ['adolescentes', 'adultos'],
     summary: 'Sanatorio psiquiátrico privado para cuadros agudos, con internación completa, de día o de noche.',
     about: [
       'Funciona desde 1943 y se dedica a pacientes agudos o que se agudizaron.',
       'La internación de día es de lunes a viernes, de mañana o hasta las 17. La de noche es para quien puede hacer su vida durante el día y necesita contención para dormir.',
       'Tiene sectores separados para mujeres y varones, y un centro de rehabilitación.',
+      'En el Parlamento dijo que recibe desde los 15 años, y que hasta los 18 hace falta un acompañante permanente.',
+      'Tiene 65 camas y unos 55 pacientes en promedio. La internación dura 15 días en promedio, según la clínica.',
     ],
     offers: [
       'Internación por cuadros agudos',
@@ -314,17 +326,12 @@ export const CLINICA: Service[] = [
     site: 'https://www.sanatoriovillacarmen.com.uy/',
     hours:
       'Enfermería: las 24 horas. Administración: lunes a viernes de 9 a 19 y sábados de 9 a 12 (otra página dice lunes a viernes de 9 a 12)',
-    unknowns: [
-      'Precio',
-      'Con qué mutualistas y seguros trabaja',
-      'Horario de visitas',
-      'Desde qué edad recibe menores',
-      'Qué profesionales forman el equipo',
-    ],
+    unknowns: ['Precio', 'Con qué mutualistas y seguros trabaja', 'Horario de visitas', 'Qué profesionales forman el equipo'],
     caveat:
       'El sitio parece no actualizarse seguido (pie de página de 2018) y da dos horarios distintos de administración: llamá antes de ir.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-25',
     sources: [
+      PARLIAMENT,
       {
         name: 'Sanatorio Villa Carmen, Servicios',
         url: 'https://www.sanatoriovillacarmen.com.uy/servicios',
