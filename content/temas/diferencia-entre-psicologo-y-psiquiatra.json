@@ -133,15 +133,23 @@
           ]
         },
         {
+          "type": "text",
+          "text": ["La atención psicológica para jóvenes y adultos tiene tres modos. Cada uno es, entre otros, para:"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Modo 1:** familiares de personas con esquizofrenia, trastorno bipolar grave o consumo de cocaína; quienes perdieron a un familiar de forma inesperada; situaciones de violencia doméstica.[^msp-prestaciones]",
+            "**Modo 2:** quienes tuvieron un intento de suicidio, jóvenes de 15 a 30 años, docentes, trabajadores de la salud.[^msp-prestaciones]",
+            "**Modo 3:** personas con esquizofrenia, trastorno bipolar o consumo de cocaína o pasta base.[^msp-prestaciones]"
+          ]
+        },
+        {
           "type": "table",
-          "caption": "Atención psicológica para jóvenes y adultos en el sistema de salud",
+          "caption": "Sesiones y pago de cada modo, para jóvenes y adultos",
           "columns": [
             {
               "label": "Modo",
-              "text": true
-            },
-            {
-              "label": "Para quién, entre otros",
               "text": true
             },
             {
@@ -154,24 +162,13 @@
             }
           ],
           "rows": [
-            [
-              "Modo 1, en grupo",
-              "Familiares de personas con esquizofrenia, trastorno bipolar grave o consumo de cocaína; quienes perdieron a un familiar de forma inesperada; situaciones de violencia doméstica",
-              "Hasta 16",
-              "Nada"
-            ],
+            ["Modo 1, en grupo", "Hasta 16", "Nada"],
             [
               "Modo 2, individual, de pareja, familia o grupo",
-              "Quienes tuvieron un intento de suicidio, jóvenes de 15 a 30 años, docentes, trabajadores de la salud",
               "48 individuales o 16 en grupo",
               "Un copago; después de un intento de suicidio, el del Modo 3"
             ],
-            [
-              "Modo 3, individual o en grupo",
-              "Esquizofrenia, trastorno bipolar, consumo de cocaína o pasta base",
-              "48 individuales, con posible renovación",
-              "Un copago menor"
-            ]
+            ["Modo 3, individual o en grupo", "48 individuales, con posible renovación", "Un copago menor"]
           ],
           "source": "msp-prestaciones"
         },
