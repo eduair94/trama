@@ -2,11 +2,12 @@ import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { longDate, shortDate } from '@/lib/dates';
 import type { Tone } from '@/lib/pages';
+import { DIALLED } from '@/lib/phones';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
 import { trailData, type Trail } from '@/lib/trail';
 import { cx } from './cx';
-import { Share } from './share';
 import { Drawing, Tick, type SymbolName } from './symbols';
+import { PageTools } from './page-tools';
 import { Waiting } from './waiting';
 
 export { cx };
@@ -87,7 +88,7 @@ export const Heading = ({
               )}
             </ol>
           </nav>
-          {!alone && <Share />}
+          <PageTools alone={alone} />
         </div>
         {symbol && (
           <Drawing
@@ -107,13 +108,13 @@ export const Heading = ({
  * before everything, because whoever needs it will not scroll that far. The space between their blocks is set here.
  */
 export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside: ReactNode }) => (
-  <Body className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-14">
+  <Body className="grid grid-cols-1 gap-8 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:grid-rows-[auto_1fr] beside:gap-x-14">
     {/* `gap`, not `space-y`: that one also counts what is hidden on a phone. */}
-    {first && <div className="flex min-w-0 flex-col gap-5 max-md:-mb-2 md:col-start-2">{first}</div>}
-    <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
+    {first && <div className="-mb-2 flex min-w-0 flex-col gap-5 beside:col-start-2 beside:mb-0">{first}</div>}
+    <div className="min-w-0 beside:col-start-1 beside:row-span-2 beside:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
       {children}
     </div>
-    <div className="min-w-0 space-y-8 md:col-start-2">{aside}</div>
+    <div className="min-w-0 space-y-8 beside:col-start-2">{aside}</div>
   </Body>
 );
 
@@ -431,7 +432,8 @@ export const Outside = ({
 );
 
 export const Sources = ({ sources, className }: { sources: Source[]; className?: string }) => (
-  <Small muted className={className}>
+  // Read aloud, they would come after every step.
+  <Small muted className={className} data-unread>
     {sources.length === 1 ? 'Fuente: ' : 'Fuentes: '}
     {sources.map((source, index) => (
       <span key={source.url}>
@@ -479,8 +481,6 @@ export const Phone = ({
   </a>
 );
 
-/** Numbers with enough digits to be nothing but a phone. Short ones (1997, 1934) could be a year, so they stay as text, but for the emergency (911) and the poison centre (1722). */
-const DIALLED = /((?:\*|\b)(?:0800 \d{4,5}|1950 \d{4}|(?:2|4)\d{3} \d{4}|09\d \d{3} \d{3})\b|\*\d{4}\b|\b911\b|\b1722\b)/;
 /** Text whose phone numbers can be tapped. */
 export const Dialable = ({ children }: { children: string }) =>
   children.split(DIALLED).map((part, index) => (index % 2 ? <Phone key={index} inline number={part} /> : part));

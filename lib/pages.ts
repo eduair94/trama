@@ -61,6 +61,15 @@ export const PAGES = {
     symbol: 'sol',
     sensitive: true,
   },
+  '/que-hacer': {
+    title: 'Crisis de salud mental: qué hacer, paso a paso',
+    description:
+      'Qué hacer ante una crisis de enojo, ideas de morir, consumo o un trastorno mental, si te pasa a vos o a alguien cercano. Cada paso dice por qué y con qué fuente.',
+    headline: 'Qué hacer en una crisis, si te pasa a vos o a alguien cercano',
+    tone: 'blue',
+    symbol: 'persona',
+    sensitive: true,
+  },
   '/adicciones': {
     title: 'Adicciones en Uruguay: ayuda, teléfonos y grupos',
     description:
@@ -325,8 +334,9 @@ export const PAGES = {
     symbol: 'casa',
   },
   '/accesibilidad': {
-    title: 'Accesibilidad',
-    description: 'Qué hacemos para que cualquier persona pueda usar Trama, y qué falta probar.',
+    title: 'Accesibilidad y herramientas para leer mejor',
+    description:
+      'Escuchá las páginas, cambiá letra y colores, y conocé herramientas gratis para leer, ver y oír mejor. Qué hace Trama para ser accesible y qué falta.',
     headline: 'Un sitio que le sirva a cualquier persona',
     tone: 'blue',
     symbol: 'persona',

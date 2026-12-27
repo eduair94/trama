@@ -33,6 +33,11 @@ beforeAll(() => {
     pieces: [{ heading: '', anchor: '', text: 'Pensamientos de muerte, equivocados.', sources: [] }],
   });
   keep('/trastornos/ansiedad', 'x', { title: 'Ansiedad', pieces: [{ heading: '', anchor: '', text: 'Por dónde empezar.', sources: [] }] });
+  for (const [path, title] of [
+    ['/que-hacer/ideas-de-morir', 'Alguien cercano habla de morir'],
+    ['/que-hacer/ideas-de-morir?para=mi', 'Pienso en morir'],
+  ] as const)
+    keep(path, 'x', { title, pieces: [{ heading: '', anchor: '', text: title, sources: [] }] });
   keep('/beneficios/ya-no-existe', 'x', { title: 'Viejo', pieces: [{ heading: '', anchor: '', text: 'Nada.', sources: [] }] });
   keep('/', 'x', { title: 'Inicio', pieces: [{ heading: '', anchor: 'muertes', text: 'Pensamientos, muerte, cifras.', sources: [] }] });
   keep('/datos', 'x', { title: 'Datos', pieces: [{ heading: '', anchor: '', text: 'Muertes por suicidio.', sources: [] }] });
@@ -101,6 +106,12 @@ describe('what they answer', () => {
     expect(ask('fetch', { id: '/datos' }).help_first).toBeDefined();
     expect(ask('fetch', { id: '/trastornos/ansiedad' }).help_first).toBeDefined();
     expect(ask('fetch', { id: '/guia?para=profesionales' }).help_first).toBeUndefined();
+    // The two sides of a guide are two texts, and nobody gets the one for the other.
+    for (const [id, title] of [
+      ['/que-hacer/ideas-de-morir?para=mi', 'Pienso en morir'],
+      ['/que-hacer/ideas-de-morir?para=cerca', 'Alguien cercano habla de morir'],
+    ])
+      expect(ask('fetch', { id }).title).toBe(title);
     expect(INSTRUCTIONS).toContain('0800 0767');
   });
   test('and no news nor figures among what was found', () => {

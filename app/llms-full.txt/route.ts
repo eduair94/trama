@@ -5,7 +5,7 @@ import { pageText, ToolError } from '@/lib/tools';
 
 /** The pages that explain. Lists that change, such as services and news, are asked for one by one. */
 const EXPLAINS =
-  /^\/(?:$|ayuda|guia|ley-de-salud-mental|consulta|familias|apps|tratamientos|datos|como-trabajamos|(?:trastornos|adicciones|beneficios)(?:\/|$))/;
+  /^\/(?:$|ayuda|guia|ley-de-salud-mental|consulta|familias|apps|tratamientos|datos|como-trabajamos|(?:que-hacer|trastornos|adicciones|beneficios)(?:\/|$))/;
 
 /** Made once for each time the pages are read: joining it all takes longer than any page of the site. */
 let made: { of: string; text: string } | undefined;

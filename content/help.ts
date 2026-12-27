@@ -27,7 +27,7 @@ export interface Step {
   more?: { href: string; label: string };
 }
 
-const MSP_HELP: Source = {
+export const MSP_HELP: Source = {
   name: 'MSP, recursos de ayuda',
   url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/normativa-sobre-prevencion-del-suicidio',
 };
@@ -38,7 +38,8 @@ const MSP_TERMS: Source = {
 const MSP_SERVICES: Source = { name: 'MSP, prestaciones en salud mental', url: 'https://www.gub.uy/ministerio-salud-publica/salud-mental' };
 const PAHO: Source = { name: 'OPS/OMS Uruguay, salud mental', url: 'https://www.paho.org/es/uruguay/salud-mental' };
 const DECREE_2024: Source = { name: 'IMPO, Decreto 114/024', url: 'https://www.impo.com.uy/bases/decretos/114-2024' };
-const INAU: Source = { name: 'INAU, Línea Azul', url: 'https://inau.gub.uy/linea-azul' };
+/** Its page also names the two emergency numbers, 911 and 105. */
+export const INAU: Source = { name: 'INAU, Línea Azul', url: 'https://inau.gub.uy/linea-azul' };
 const WOMEN: Source = {
   name: 'MIDES, orientación a mujeres en situación de violencia doméstica',
   url: 'https://www.gub.uy/ministerio-desarrollo-social/tramites-y-servicios/servicios/servicio-orientacion-telefonica-mujeres-situacion-violencia',

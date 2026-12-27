@@ -204,7 +204,9 @@ function pathOf(id: string) {
     throw new ToolError(
       `${url.pathname}${url.search} is a filtered list, not a page: ask for the same with find_psychiatrists, find_services, find_benefits, find_research or latest_news.`,
     );
-  return url.pathname.length > 1 ? url.pathname.replace(/\/$/, '') : '/';
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/$/, '') : '/';
+  // The two sides of a guide are two texts.
+  return path.startsWith('/que-hacer/') && url.searchParams.get('para') === 'mi' ? `${path}?para=mi` : path;
 }
 /** The whole text of a page, by its titles. */
 export function pageText(path: string) {

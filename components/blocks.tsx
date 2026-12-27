@@ -83,7 +83,7 @@ export const StepText = ({ step }: { step: Step }) => (
         Correo: <Mail address={step.mail} />
       </p>
     )}
-    <Small>
+    <Small data-unread>
       {/* A phone at the end of the text above reaches down to here: a full-size target keeps the two apart. */}
       <Outside href={step.source.url} alone>
         {step.source.name}

@@ -25,6 +25,8 @@ declare global {
 
 /** Where the reader sends a page is theirs alone: neither tool hears of those links. */
 const isToSend = (element: Element) => Boolean(element.closest('[data-share]'));
+/** What says by itself how this person reads (components/page-tools.tsx): the way out closes before the tools note the press. */
+const isPrivate = (event: Event) => event.target instanceof Element && Boolean(event.target.closest('[data-unmeasured]'));
 const PRESSES = ['mousedown', 'mouseup', 'touchstart', 'touchend'];
 /** Whether this document holds a script of theirs, running or not. */
 const loaded = () => Boolean(window.gtag || window.clarity);
@@ -135,6 +137,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
     };
     /** Clarity notes what is pressed before the click comes: not when it is a link to a page that is not measured, or a phone. */
     const onPress = (event: Event) => {
+      if (isPrivate(event)) return close();
       const link = pressedLink(event);
       if (!link || !loaded()) return;
       const otherSite = link.to.protocol.startsWith('http') && link.to.origin !== origin;
@@ -143,6 +146,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
     /** A left or a right click on a link: Clarity would note where it goes. */
     const onClick = (event: MouseEvent) => {
       stopUnlessAgreed();
+      if (isPrivate(event)) return close();
       const link = pressedLink(event);
       if (!link || !loaded()) return;
       const { element, to, leaves } = link;

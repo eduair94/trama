@@ -1,14 +1,17 @@
+import { READING_COOKIE } from './reading';
+
 /**
  * What may be measured, and only after the reader says yes. Reading about a treatment, a psychiatrist or how to
  * get help says something about a person's health, so the list names the pages that are measured: a new page is
  * not until someone adds it here, and neither is an address with a parameter that is not named (what a person
- * searches for, the key of a mail link).
+ * searches for, the key of a mail link). How somebody reads says it too: `/accesibilidad` is out, whoever keeps reading
+ * settings is not measured (`stillAgrees`, app/layout.tsx), and what is marked `data-unmeasured` ends the measurement when it is pressed.
  */
 const MEASURED = [
   /^\/$/,
   /^\/(?:noticias|seguimiento)(?:\/[a-z0-9-]+)?$/,
   /^\/boletin(?:\/\d{4}-\d\d-\d\d)?$/,
-  /^\/(?:datos|profesionales|como-trabajamos|correcciones|privacidad|accesibilidad)$/,
+  /^\/(?:datos|profesionales|como-trabajamos|correcciones|privacidad)$/,
 ];
 const PAGE_STATE = ['tema', 'pagina', 'para', 'edicion'];
 /** Of the newsletter page, only what the form itself answers: that somebody confirmed or left is between them and us. */
@@ -59,10 +62,18 @@ export const hasAnswered = (cookie: string | undefined) => cookie === YES || coo
 /** A browser that asks sites not to share data (`Sec-GPC: 1`) has answered no, whatever was answered before. */
 export const refusesSharing = (headers: Pick<Headers, 'get'>) => headers.get('sec-gpc') === '1';
 export const hasAgreed = (answer: string | undefined, headers: Pick<Headers, 'get'>) => answer === YES && !refusesSharing(headers);
-/** The same, asked in the page: a no given in another tab counts here from that moment. */
-export const stillAgrees = () =>
-  document.cookie.split('; ').includes(`${ANSWER_COOKIE}=${YES}`) &&
-  !(navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl;
+/**
+ * The same, asked in the page: a no given in another tab counts here from that moment. So do the reading settings, which
+ * somebody may choose on a page that is not measured before opening one that is, without loading the site again.
+ */
+export const stillAgrees = () => {
+  const kept = document.cookie.split('; ');
+  return (
+    kept.includes(`${ANSWER_COOKIE}=${YES}`) &&
+    !kept.some((cookie) => cookie.startsWith(`${READING_COOKIE}=`)) &&
+    !(navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl
+  );
+};
 
 /** Analytics' own cookies carry this prefix and stay on this host: cambio-uruguay.com and its other sites never see them. */
 export const GA_COOKIE_PREFIX = 'trama';

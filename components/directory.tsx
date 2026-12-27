@@ -200,14 +200,14 @@ export function Directory({ initial }: { initial: Listing }) {
   const more = addressOf(listing.filters, page + 1);
   const idOf = (index: number) => `persona-${index + 1}`;
   return (
-    <div className="grid grid-cols-1 gap-8 md:grid-cols-[17rem_minmax(0,1fr)] md:gap-10">
+    <div className="grid grid-cols-1 gap-8 beside:grid-cols-[17rem_minmax(0,1fr)] beside:gap-10">
       <section aria-labelledby="buscar" className="min-w-0">
         <form
           action="/psiquiatras"
           role="search"
           data-in-place
           aria-labelledby="buscar"
-          className="space-y-4 md:sticky md:top-[calc(var(--spacing-header)+1.5rem)]"
+          className="space-y-4 beside:sticky beside:top-[calc(var(--spacing-header)+1.5rem)]"
           onSubmit={(event: FormEvent<HTMLFormElement>) => {
             event.preventDefault();
             const answers = new FormData(event.currentTarget);
@@ -216,7 +216,7 @@ export function Directory({ initial }: { initial: Listing }) {
             choose(Object.fromEntries(CHOSEN.map((name) => [name, several(answers.getAll(name) as string[])])), 1, 'sent');
           }}
         >
-          <h2 id="buscar" className="text-h2 max-md:hidden">
+          <h2 id="buscar" className="hidden text-h2 beside:block">
             Buscar
           </h2>
           <Field label="Nombre o apellido">

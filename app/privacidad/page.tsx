@@ -31,6 +31,11 @@ export default async function Privacy() {
         Cuando una página falla, guardamos el error en Sentry, un servicio para encontrar fallas: qué página fue y qué se rompió. Va sin tu
         dirección de internet, sin tu navegador y sin lo que buscaste.
       </p>
+      <p>
+        Si cambiás la letra, los colores u otra cosa en <Inside href="/accesibilidad#ajustes">Leer mejor</Inside>, tu navegador guarda esa
+        elección un año en una cookie de este sitio. Dice cómo leés, no qué leés, y se borra cuando volvés todo a lo normal. «Escuchar» usa
+        una voz de tu equipo: ni el texto ni el sonido pasan por nosotros o por otra empresa.
+      </p>
       {companies(tools) && (
         <>
           <h2 id="medicion">Si aceptás la medición</h2>
@@ -54,9 +59,10 @@ export default async function Privacy() {
             )}
           </ul>
           <p>
-            Aunque aceptes, no medimos Ayuda, Adicciones, Trastornos, Temas, Beneficios, Servicios, Derechos y trámites, las guías de
-            consulta y para familiares, Apps, Psiquiatras, Tratamientos ni Contacto, ni lo que buscás. Tampoco mandamos tu nombre ni tu
-            correo, y apagamos las funciones de publicidad de Google.
+            Aunque aceptes, no medimos Ayuda, Qué hacer, Adicciones, Trastornos, Temas, Beneficios, Servicios, Derechos y trámites, las
+            guías de consulta y para familiares, Apps, Psiquiatras, Tratamientos, Accesibilidad ni Contacto, ni lo que buscás. Si usás
+            «Escuchar» o «Leer mejor», ahí termina la medición, y mientras tengas ajustes de lectura guardados no te medimos. Tampoco
+            mandamos tu nombre ni tu correo, y apagamos las funciones de publicidad de Google.
           </p>
           <p>
             {refused

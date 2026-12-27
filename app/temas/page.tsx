@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { ArticleList } from '@/components/articles/list';
 import { HelpBox } from '@/components/blocks';
-import { MoreHelp, NotDiagnosis } from '@/components/concern';
+import { MoreHelp, NotDiagnosis } from '@/components/about-health';
 import { Choices, Columns, Heading, Inside, Pager, Section } from '@/components/ui';
 import { CATEGORIES, categoryKeys, countByCategory, findArticles, type Category } from '@/lib/articles';
 import { withFilters } from '@/lib/filters';

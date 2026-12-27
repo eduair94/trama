@@ -1,8 +1,10 @@
 import { ALSO_NAMED, PAGE_NAMES } from '@/content/also-named';
 import { BENEFITS } from '@/content/benefits';
 import { CONCERNS } from '@/content/concerns';
+import { SITUATIONS } from '@/content/situations';
 import { allArticles, articlePath } from './articles';
 import { pathOf } from './concerns';
+import { guidePath } from './situations';
 import { plain } from './text';
 
 /** A line of the index from A to Z. `within`: what its page is called, when the reader knows it by another name. */
@@ -14,6 +16,7 @@ export interface Subject {
 
 const written: Subject[] = [
   ...CONCERNS.map((concern) => ({ href: pathOf(concern), name: concern.name })),
+  ...SITUATIONS.map((situation) => ({ href: guidePath(situation), name: situation.name })),
   ...BENEFITS.map(({ slug, name }) => ({ href: `/beneficios/${slug}`, name })),
   ...Object.entries(PAGE_NAMES).map(([href, name]) => ({ href, name })),
 ];

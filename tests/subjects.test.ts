@@ -6,8 +6,10 @@ import { ALSO_NAMED, PAGE_NAMES } from '@/content/also-named';
 import { BENEFITS } from '@/content/benefits';
 import { CONCERNS } from '@/content/concerns';
 import { AUDIENCES, GUIDE } from '@/content/guide';
+import { SITUATIONS } from '@/content/situations';
 import { pathOf } from '@/lib/concerns';
 import { PAGES } from '@/lib/pages';
+import { guidePath } from '@/lib/situations';
 import { stem, tellingOf, wordsOf } from '@/lib/words';
 
 const folder = mkdtempSync(join(tmpdir(), 'trama-'));
@@ -25,16 +27,22 @@ const lines = () => subjectsByLetter().flatMap(([, subjects]) => subjects);
 const lineOf = (name: string) => lines().find((line) => line.name === name);
 
 describe('the index from A to Z', () => {
-  test('has every trastorno, adicción and benefit under its own name', () => {
+  test('has every trastorno, adicción, benefit and guide under its own name', () => {
     const listed = new Set(lines().map(({ href, name }) => `${href} ${name}`));
     const missing = [
       ...CONCERNS.map((concern) => `${pathOf(concern)} ${concern.name}`),
       ...BENEFITS.map(({ slug, name }) => `/beneficios/${slug} ${name}`),
+      ...SITUATIONS.map((situation) => `${guidePath(situation)} ${situation.name}`),
     ].filter((line) => !listed.has(line));
     expect(missing).toEqual([]);
   });
   test('every line leads to a page that exists', () => {
-    const real = new Set([...Object.keys(PAGES), ...CONCERNS.map(pathOf), ...BENEFITS.map(({ slug }) => `/beneficios/${slug}`)]);
+    const real = new Set([
+      ...Object.keys(PAGES),
+      ...CONCERNS.map(pathOf),
+      ...BENEFITS.map(({ slug }) => `/beneficios/${slug}`),
+      ...SITUATIONS.map((situation) => guidePath(situation)),
+    ]);
     const places = new Set(Object.keys(AUDIENCES).map((id) => `/guia#${id}`));
     for (const href of [...Object.keys(ALSO_NAMED), ...Object.keys(PAGE_NAMES)])
       expect(real.has(href) || places.has(href), href).toBe(true);
@@ -55,6 +63,7 @@ describe('the index from A to Z', () => {
     const texts = new Map<string, unknown>([
       ...CONCERNS.map((concern) => [pathOf(concern), concern] as const),
       ...BENEFITS.map((benefit) => [`/beneficios/${benefit.slug}`, benefit] as const),
+      ...SITUATIONS.map((situation) => [guidePath(situation), situation] as const),
       ...Object.entries(GUIDE).map(([audience, steps]) => [`/guia#${audience}`, steps] as const),
     ]);
     const silent = [...texts].flatMap(([href, content]) => {

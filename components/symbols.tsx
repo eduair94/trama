@@ -144,6 +144,12 @@ const ICONS = {
   down: 'M10 3.5v13M4.5 11l5.5 5.5 5.5-5.5',
   open: 'M5.5 8l4.5 4.5L14.5 8',
   picture: 'M2.5 4h15v12h-15zM2.5 13.5l4-4 4 4 2.5-2.5 4 4M13 7.6h.01',
+  listen: 'M3 8v4h3l4 3.5v-11L6 8zM13 7.5a3.6 3.6 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10',
+  letters: 'M2 15.5L6.5 4.5 11 15.5M3.6 11.8h5.8M12 15.5l3-7 3 7M13 13.2h4',
+  play: 'M6 4l10 6-10 6z',
+  pause: 'M7 4v12M13 4v12',
+  back: 'M15 5l-7 5 7 5zM5 5v10',
+  next: 'M5 5l7 5-7 5zM15 5v10',
   whole: 'M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4',
 } as const;
 export const Icon = ({ name, className = 'size-5' }: { name: keyof typeof ICONS; className?: string }) => (

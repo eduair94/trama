@@ -53,6 +53,11 @@ const shareOf = ({ title, heading, text }: Row, words: string[]) => {
   return words.filter((word) => [word.length > 3 ? root(word) : word, ...alsoCalled(word)].some(has)).length / words.length;
 };
 
+/** The second side of a guide is kept with what follows its "?". */
+function isGone(path: string) {
+  const [page = '', search] = path.split('?');
+  return isMissing(page, new URLSearchParams(search));
+}
 /** A story whose text changed after its page was read. */
 const isOld = (path: string) =>
   path.startsWith('/noticias/') &&
@@ -79,7 +84,7 @@ export function findPassages(q: string, limit = 8, each = 2): Passage[] {
     .filter(({ path }) => {
       const before = taken.get(path) ?? 0;
       // A story withdrawn or corrected since the pages were read is not quoted.
-      if (before >= each || (!before && (isMissing(path) || isOld(path)))) return false;
+      if (before >= each || (!before && (isGone(path) || isOld(path)))) return false;
       taken.set(path, before + 1);
       return true;
     })
@@ -96,7 +101,7 @@ export const isIndexed = () => Boolean(get('SELECT 1 FROM pages_read LIMIT 1'));
 /** Everything one page says, in its order. */
 export function readPage(path: string): { title: string; readAt: string; passages: Passage[] } | undefined {
   const page = get<{ title: string; read_at: string }>('SELECT title, read_at FROM pages_read WHERE path = ?', path);
-  if (!page || isMissing(path)) return undefined;
+  if (!page || isGone(path)) return undefined;
   const rows = all<Row>('SELECT * FROM passages WHERE path = ? ORDER BY id', path);
   return { title: page.title, readAt: page.read_at, passages: rows.map((row) => read({ ...row, title: page.title })) };
 }

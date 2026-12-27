@@ -44,11 +44,12 @@ interface Options {
   inline?: boolean;
 }
 const Ticks = ({ legend, name, options, checked, inline, type }: Options & { checked: string[]; type: 'radio' | 'checkbox' }) => (
-  <fieldset>
+  // A fieldset is as wide as its longest word unless told otherwise.
+  <fieldset className="min-w-0">
     <legend className="font-bold">{legend}</legend>
     <div className={cx(inline && 'flex flex-wrap gap-x-6')}>
       {Object.entries(options).map(([value, label]) => (
-        <label key={value} className="flex min-h-11 items-center gap-2.5">
+        <label key={value} className="flex min-h-11 max-w-full items-center gap-2.5 wrap-anywhere">
           <input type={type} name={name} value={value} defaultChecked={checked.includes(value)} className="tick" />
           {label}
         </label>

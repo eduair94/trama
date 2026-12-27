@@ -75,6 +75,24 @@
 
 /* No room for the buttons of the sections: they are in the menu. */
 @custom-variant folded (@media (width < 64rem));
+/*
+ * Room for a side column. Letters of double size need double the width: the rem of a media query is the one of the
+ * browser, which does not know of them. `:where` leaves it with the weight of any other variant.
+ */
+@custom-variant usual-letters (:where(html:not([data-letra='doble'])) &);
+@custom-variant double-letters (:where(html[data-letra='doble']) &);
+@custom-variant beside {
+  @media (width >= 54rem) {
+    @variant usual-letters {
+      @slot;
+    }
+  }
+  @media (width >= 108rem) {
+    @variant double-letters {
+      @slot;
+    }
+  }
+}
 /* Without JavaScript no menu opens: a link takes its place. */
 @custom-variant scriptless (@media (scripting: none));
 /*
@@ -833,6 +851,12 @@
       @media (width < 54rem) {
         --covered: calc(var(--spacing-header) + 4.5rem);
       }
+      /* The same bar stays where the letters leave no room for the side column (`beside`). */
+      @media (width < 108rem) {
+        &[data-letra='doble'] {
+          --covered: calc(var(--spacing-header) + 4.5rem);
+        }
+      }
     }
   }
   /* The box and its buttons are one piece, and the whole of it says that somebody is writing. */
@@ -980,6 +1004,95 @@
       background-image: linear-gradient(color-mix(in srgb, currentColor 14%, transparent) 0 0);
     }
   }
+}
+/*
+ * How somebody asked to read the site (lib/reading.ts): each answer is an attribute of the page. The sizes are in rem, so
+ * the letters grow with one line; the spaces are those of WCAG 1.4.12 with more height.
+ */
+html[data-letra='grande'] {
+  font-size: 118.75%;
+}
+html[data-letra='mayor'] {
+  font-size: 143.75%;
+}
+html[data-letra='doble'] {
+  font-size: 200%;
+}
+/* On a computer the header has more than fits in one row of these letters: it takes two, and goes up with the page. */
+@media (width >= 64rem) {
+  html:is([data-letra='mayor'], [data-letra='doble']) {
+    --spacing-header: 0rem;
+    & body > header {
+      position: relative;
+      & > div {
+        flex-wrap: wrap;
+      }
+    }
+  }
+}
+html[data-espacio='amplio'] {
+  --text-small--line-height: 1.8;
+  --text-body--line-height: 2;
+  --text-lead--line-height: 1.9;
+  --text-h3--line-height: 1.5;
+  --text-h2--line-height: 1.4;
+  --text-h1--line-height: 1.3;
+  & body {
+    letter-spacing: 0.08em;
+    word-spacing: 0.16em;
+  }
+}
+/* On paper, always as it is printed for everybody. */
+@media screen {
+  html[data-colores='claro'] {
+    color-scheme: light;
+  }
+  html:is([data-colores='oscuro'], [data-colores='contraste']) {
+    color-scheme: dark;
+  }
+  html[data-colores='contraste'] {
+    --color-paper: #000;
+    --color-surface: #000;
+    --color-ink: #fff;
+    --color-muted: #fff;
+    --color-line: #fff;
+    --color-hair: #fff;
+    --color-wash: #1c1c1c;
+    --color-tint: #262626;
+    --color-link: #ffe45c;
+    --color-alert: #ffc2b5;
+    --color-blue: #00205c;
+    --color-red: #5c0f00;
+    --color-black: #000;
+    --color-cream: #fff;
+  }
+}
+html[data-enlaces='subrayados'] a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+/* The sentence that is being said (components/listen.tsx). */
+::highlight(leyendo) {
+  background-color: var(--color-yellow);
+  color: var(--color-night);
+}
+/* Its buttons cover the foot of the window: what the keyboard gets to stops over them, and the end of the page is not under. */
+html:has(.reader-bar) {
+  scroll-padding-bottom: 6rem;
+  & body {
+    padding-bottom: 5rem;
+  }
+}
+.reading-ruler {
+  position: fixed;
+  inset-inline: 0;
+  top: 45%;
+  z-index: 25;
+  height: 6rem;
+  translate: 0 -50%;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.5);
+  pointer-events: none;
 }
 /*
  * The vertical rhythm of a block: its container sets it, not each child. Preflight already leaves every margin at zero.

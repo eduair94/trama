@@ -30,6 +30,7 @@ export const SECTIONS = [
   {
     title: 'Atención y apoyo',
     links: [
+      { href: '/que-hacer', label: 'Qué hacer', about: 'Paso a paso en una crisis, para vos o tu familia' },
       { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
       { href: '/internacion', label: 'Internación', about: 'Clínicas y hospitales, fotos y convenios' },
       { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },
@@ -39,7 +40,6 @@ export const SECTIONS = [
       { href: '/consulta', label: 'Tu consulta', about: 'Qué contar y qué preguntar al psiquiatra' },
       { href: '/familias', label: 'Para familiares', about: 'Cómo acompañar y cómo cuidarte' },
       { href: '/apps', label: 'Apps', about: 'Qué dicen los estudios y cuánto cuestan' },
-      { href: '/recursos', label: 'Webs y recursos', about: 'Páginas oficiales y fuentes confiables' },
     ],
   },
   {
@@ -58,6 +58,7 @@ export const SECTIONS = [
       { href: '/tratamientos', label: 'Tratamientos', about: 'Qué se autoriza, qué se cubre y quién lo indica' },
       { href: '/datos', label: 'Datos', about: 'Cifras oficiales y cómo leerlas' },
       { href: '/investigacion', label: 'Investigación', about: 'Tesis, artículos y qué falta estudiar' },
+      { href: '/recursos', label: 'Webs y recursos', about: 'Páginas oficiales y fuentes confiables' },
       { href: '/profesionales', label: 'Profesionales', about: 'Normativa, llamados y cursos' },
       { href: '/boletin', label: 'Boletín', about: 'Lo importante de la semana, los viernes' },
     ],

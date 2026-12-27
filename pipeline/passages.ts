@@ -21,7 +21,15 @@ const LONG = 1300;
 /** What is in a page and is not what the page says: controls, drawings, cards that lead to another page. */
 const NOT_TEXT = '[data-chrome], nav, form, button, script, style, svg, template, [hidden], [aria-hidden=true], .entry, .sr-only';
 /** Boxes that many pages repeat (components/blocks.tsx). In every page, they would answer every question. */
-const REPEATED = new Set(['Si este tema te toca de cerca', 'Si es urgente', 'En esta página', 'También puede servirte', 'Temas cercanos']);
+const REPEATED = new Set([
+  'Si está pasando ahora',
+  'Para saber más',
+  'Si este tema te toca de cerca',
+  'Si es urgente',
+  'En esta página',
+  'También puede servirte',
+  'Temas cercanos',
+]);
 /** What a page says about itself: it is read with the page, and answers no question about its subject. */
 const ABOUT_ITSELF = /^(?:De dónde sale|Fuentes|Qué es esta (?:ficha|página|guía|lista)|Antes de elegir)$/;
 /** A text in more pages than this belongs to none of them. */
@@ -113,8 +121,12 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
   };
 }
 
-/** The pages worth reading: not the people, the lists that only narrow another one, nor the issues, which repeat the stories. */
-const isRead = (path: string) => !path.includes('?') && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|asistente|cuenta)/.test(path);
+/**
+ * The pages worth reading: not the people, the lists that only narrow another one, nor the issues, which repeat the
+ * stories. The guides of /que-hacer say other things to each of their two readers.
+ */
+const isRead = (path: string) =>
+  (!path.includes('?') || path.startsWith('/que-hacer/')) && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|asistente|cuenta)/.test(path);
 /** What is due changes with the day, without anybody touching the page. */
 const DAILY = /^\/(?:$|seguimiento)/;
 

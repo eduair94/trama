@@ -3,6 +3,7 @@ import { BENEFITS } from '@/content/benefits';
 import { CONCERNS } from '@/content/concerns';
 import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
+import { SITUATIONS } from '@/content/situations';
 import { articlePath, categoryKeys, countByCategory } from '@/lib/articles';
 import { all } from '@/lib/db';
 import { addressOf as benefitsAt, FILTER_PAGES as BENEFIT_PAGES } from '@/lib/benefits';
@@ -13,6 +14,7 @@ import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psych
 import { addressOf as servicesAt, FILTER_PAGES } from '@/lib/services';
 import { RESEARCH, THEME_COUNTS, themeAddress } from '@/lib/research';
 import { absolute, type Topic } from '@/lib/site';
+import { guidePath, readerKeys } from '@/lib/situations';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const stories = all<{ slug: string; updated_at: string }>(
@@ -37,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
     ...FILTER_PAGES.map((filters) => page(servicesAt(filters))),
     ...SERVICES.map((service) => page(`/servicios/${service.slug}`, service.checkedOn)),
+    ...SITUATIONS.flatMap((situation) => readerKeys.map((reader) => page(guidePath(situation, reader), situation.checkedOn))),
     ...CONCERNS.map((concern) => page(pathOf(concern), concern.checkedOn)),
     ...categoryKeys.filter((key) => shelves.has(key)).map((key) => page(`/temas?sobre=${key}`)),
     ...articles.map(({ slug, loaded_at }) => page(articlePath(slug), loaded_at)),

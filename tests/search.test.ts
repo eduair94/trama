@@ -38,6 +38,11 @@ describe('what people type leads to its page', () => {
     ['historia clínica', '/guia'],
     ['ludopatía', '/adicciones/juego-y-apuestas'],
     ['vilardebó', '/seguimiento/vilardebo'],
+    ['mi hijo rompe cosas', '/que-hacer/crisis-de-enojo'],
+    ['oye voces', '/que-hacer/oye-voces'],
+    ['coma etílico', '/que-hacer/consumio-de-mas'],
+    ['borracho', '/que-hacer/consumio-de-mas'],
+    ['no quiere ir al psiquiatra', '/que-hacer/no-quiere-ayuda'],
     ['insomnio', '/apps'],
   ])('%s is among what is found', (q, href) => expect(all(q).some((found) => found.startsWith(href))).toBe(true));
 });
@@ -86,6 +91,8 @@ describe('whoever may be in danger gets who can help first', () => {
     expect(inDanger(q)).toBe(true);
     const { groups } = searchSite(q);
     expect(groups.slice(0, 3).map(({ found }) => found[0]!.href)).toEqual(FIRST);
+    // And next to it, what to do in the next hours.
+    expect(groups[2]!.found[1]!.href).toBe('/que-hacer/ideas-de-morir');
     expect(all(q).filter((href) => /^\/(datos|noticias|seguimiento|psiquiatras)/.test(href))).toEqual([]);
   });
   test.each([
@@ -104,6 +111,9 @@ describe('whoever may be in danger gets who can help first', () => {
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
 });
 
+test.each(['sobredosis', 'mi hijo tomó muchas pastillas', 'se tomó todas las pastillas'])('%s: with what to do until help comes', (q) =>
+  expect(searchSite(q).groups[2]!.found[2]!.href).toBe('/que-hacer/consumio-de-mas'),
+);
 test.each([
   ['siento que me voy a morir ataque de pánico', '/trastornos/ataques-de-panico'],
   ['me cortó el bps la pensión', '/beneficios/pension-por-invalidez'],

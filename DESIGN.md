@@ -47,6 +47,8 @@ A status always has a shape and words too.
 | a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                           |
 | the way back to where this page belongs  | `Heading trail`                             | "Inicio / Servicios" over the title           |
 | to send the page, or print it            | `Share`, which `Heading` already has        | a tinted button; opens the ways to send it    |
+| to hear the page                         | `Listen`, in `PageTools` (`Heading`)        | a tinted button; opens a bar at the foot      |
+| to read with other letters or colours    | `ReadingButton`, in `PageTools`             | a tinted button; opens a sheet of questions   |
 | the questions that narrow a list         | `Filters` (made of `Picker`)                | a box with the answer in it and a chevron     |
 | views of one page                        | `Choices`                                   | buttons; the chosen one has a tick and a tint |
 | something to paste in a program          | `Snippet`                                   | a sheet of text that wraps, with its copy     |
@@ -82,7 +84,8 @@ arrows or the buttons, and closer with two fingers, a double tap or the buttons,
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide
 screen. `Heading symbol` puts the drawing of a subject on its band, only on a wide screen. A long list shows the first few
-and says how many there are; on a phone, `Ways`, `PageIndex` and the footer fold.
+and says how many there are; on a phone, `Ways`, `PageIndex` and the footer fold. What stands beside something uses the variant
+`beside`, not `md`: with letters of double size it waits for a wider screen.
 
 ## Type
 
@@ -111,6 +114,10 @@ menu to its side, a sheet downwards; a sheet with many answers goes over the hea
 with room below the header (640 px of height) a `Sheet` is a panel that grows from its button. Opened with a finger, they bring neither the keyboard nor a focus ring.
 
 `Share` opens a sheet too; on a wide screen, with no button to grow from, it is in the middle of the page.
+
+While a page is read aloud (`Listen`) a bar stays at the foot of the window with what a hand needs: back, stop or go on,
+forward, end. The sentence that is said is marked in yellow, and the page follows it. The page keeps room under its end for
+the bar. The ruler of `ReadingRuler` leaves a strip of light and never takes a press.
 
 On a wide screen the header has three buttons (`Sections`), one for each thing a reader comes for. They share one panel,
 which goes from one to the next and says in a few words what each page holds. Under 64rem the same three groups are in

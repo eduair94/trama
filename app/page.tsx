@@ -2,7 +2,7 @@ import { AskLink } from '@/components/ask-link';
 import { Bars } from '@/components/bars';
 import { Doors, LineTerms } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
-import { Share } from '@/components/share';
+import { PageTools } from '@/components/page-tools';
 import { SiteSearch } from '@/components/site-search';
 import { StoryList } from '@/components/story';
 import {
@@ -61,7 +61,7 @@ export default function Home() {
       <Band tone="blue">
         <Page
           className={cx(
-            'grid grid-cols-1 gap-7 py-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-center md:gap-14 md:py-14',
+            'grid grid-cols-1 gap-7 py-8 md:py-14 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:items-center beside:gap-14',
             lead ? 'max-md:pb-24 md:pb-32' : 'max-lg:pb-12',
           )}
         >
@@ -70,7 +70,7 @@ export default function Home() {
             <p className="max-w-text text-lead">
               Dónde pedir ayuda, noticias con sus fuentes y seguimiento de lo que se prometió: quién, qué y para cuándo.
             </p>
-            <Share />
+            <PageTools />
           </section>
           <Box tone="yellow" title="Si necesitás hablar ahora" className="md:p-7">
             <Phone strong number={NATIONAL_LINE.number} className="text-h1" />
@@ -107,6 +107,15 @@ export default function Home() {
           <p>
             <AskLink>O preguntale a la IA de Trama con tus palabras</AskLink>
           </p>
+          <Doors
+            doors={[
+              [
+                '/que-hacer',
+                'Qué hacer, paso a paso',
+                'Una crisis de enojo, ideas de morir, consumo, un trastorno. Elegí si te pasa a vos o a alguien cercano: cada paso dice por qué sirve.',
+              ],
+            ]}
+          />
           <Doors doors={DOORS} className="sm:grid-cols-2 lg:grid-cols-3" />
         </Section>
       </Page>
