@@ -111,6 +111,7 @@ const Places = ({ places }: { places: Place[] }) => (
       const service = 'service' in place ? serviceBySlug(place.service) : undefined;
       // One that left the directory leaves this list too.
       if ('service' in place && !service) return null;
+      const where = service && whereOf(service);
       const [href, name] = 'service' in place ? [`/servicios/${service!.slug}`, service!.name] : [place.href, place.name];
       return (
         <Entry key={href}>
@@ -119,7 +120,7 @@ const Places = ({ places }: { places: Place[] }) => (
           </TitleLink>
           <p>
             {place.why}
-            {service && ` ${whereOf(service)}.`}
+            {where && ` ${where}.`}
           </p>
         </Entry>
       );

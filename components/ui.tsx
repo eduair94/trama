@@ -108,13 +108,13 @@ export const Heading = ({
  * before everything, because whoever needs it will not scroll that far. The space between their blocks is set here.
  */
 export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside: ReactNode }) => (
-  <Body className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-14">
+  <Body className="grid grid-cols-1 gap-8 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:grid-rows-[auto_1fr] beside:gap-x-14">
     {/* `gap`, not `space-y`: that one also counts what is hidden on a phone. */}
-    {first && <div className="flex min-w-0 flex-col gap-5 max-md:-mb-2 md:col-start-2">{first}</div>}
-    <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
+    {first && <div className="-mb-2 flex min-w-0 flex-col gap-5 beside:col-start-2 beside:mb-0">{first}</div>}
+    <div className="min-w-0 beside:col-start-1 beside:row-span-2 beside:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
       {children}
     </div>
-    <div className="min-w-0 space-y-8 md:col-start-2">{aside}</div>
+    <div className="min-w-0 space-y-8 beside:col-start-2">{aside}</div>
   </Body>
 );
 

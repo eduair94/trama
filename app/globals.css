@@ -75,6 +75,22 @@
 
 /* No room for the buttons of the sections: they are in the menu. */
 @custom-variant folded (@media (width < 64rem));
+/*
+ * Room for a side column. Letters of double size need double the width: the rem of a media query is the one of the
+ * browser, which does not know of them.
+ */
+@custom-variant beside {
+  @media (width >= 54rem) {
+    html:not([data-letra='doble']) & {
+      @slot;
+    }
+  }
+  @media (width >= 108rem) {
+    html[data-letra='doble'] & {
+      @slot;
+    }
+  }
+}
 /* Without JavaScript no menu opens: a link takes its place. */
 @custom-variant scriptless (@media (scripting: none));
 /*
@@ -993,6 +1009,15 @@ html[data-letra='mayor'] {
 }
 html[data-letra='doble'] {
   font-size: 200%;
+  /* On a computer the header has more than fits in one row of these letters: it takes two, and goes up with the page. */
+  @media (width >= 64rem) {
+    & body > header {
+      position: relative;
+      & > div {
+        flex-wrap: wrap;
+      }
+    }
+  }
 }
 html[data-espacio='amplio'] {
   --text-small--line-height: 1.8;

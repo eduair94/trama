@@ -17,7 +17,7 @@ import {
 
 const CIUDADELA = {
   service: 'ciudadela',
-  why: 'La puerta de entrada gratis a la red pública, en los 19 departamentos. Se va sin cita previa, también la familia.',
+  why: 'La puerta de entrada gratis a la red pública. Se va sin cita previa, también la familia.',
 } as const;
 
 /* It says "consumió de más" and never the clinical word: a text about suicide must not carry it, and the two meet in lists. */

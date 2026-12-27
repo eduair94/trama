@@ -11,7 +11,7 @@ import { Wave } from '@/components/wave';
 import { MeasurementQuestion } from '@/components/measurement-question';
 import { ANSWER_COOKIE, companies, hasAgreed, hasAnswered, measurementTools, refusesSharing } from '@/lib/measurement';
 import { PAGES } from '@/lib/pages';
-import { READING_COOKIE, readingFrom, readingMarks } from '@/lib/reading';
+import { changesIn, READING_COOKIE, readingFrom, readingMarks } from '@/lib/reading';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -51,14 +51,14 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const tools = measurementTools();
   const kept = await cookies();
   const answer = kept.get(ANSWER_COOKIE)?.value;
-  const reading = readingMarks(readingFrom(kept.get(READING_COOKIE)?.value));
+  const reading = readingFrom(kept.get(READING_COOKIE)?.value);
   const asked = await headers();
   // How somebody reads can say that they see little or find it hard: whoever keeps it is neither measured nor asked.
-  const reads = Object.keys(reading).length > 0;
+  const reads = changesIn(reading).length > 0;
   const ask = companies(tools) && !reads && !hasAnswered(answer) && !refusesSharing(asked);
   return (
     // The mark is for Next: a new page starts at its top at once, and only an #anchor inside a page moves smoothly.
-    <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${atkinson.variable}`} {...reading}>
+    <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${atkinson.variable}`} {...readingMarks(reading)}>
       {/* The mark is for Clarity: it records shapes and movement, never the words. */}
       <body data-clarity-mask="true" className="flex min-h-dvh flex-col">
         <AsWritten mark="email_off" />

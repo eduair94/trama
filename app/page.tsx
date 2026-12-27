@@ -61,7 +61,7 @@ export default function Home() {
       <Band tone="blue">
         <Page
           className={cx(
-            'grid grid-cols-1 gap-7 py-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:items-center md:gap-14 md:py-14',
+            'grid grid-cols-1 gap-7 py-8 md:py-14 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:items-center beside:gap-14',
             lead ? 'max-md:pb-24 md:pb-32' : 'max-lg:pb-12',
           )}
         >

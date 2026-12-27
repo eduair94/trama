@@ -414,6 +414,22 @@ test('how somebody reads is not told: neither what they press nor what they chos
     expect([await sent(page), await question(page).count()], path).toEqual([[], 0]);
   }
   expect(outside.slice(heard)).toEqual([]);
+  // Nor when they choose on a page that is not measured, where nothing was loaded, and go on by a link. The voice counts too.
+  for (const answer of ['Contraste máximo', 'Lenta']) {
+    await context.clearCookies({ name: 'lectura' });
+    await page.goto('/accesibilidad');
+    await page.locator('main').getByRole('radio', { name: answer }).check();
+    await page.evaluate(() => Object.assign(window, { same: true }));
+    await page.locator('body > header').getByRole('link', { name: 'Trama' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => 'same' in window)).toBe(true);
+    expect(await sent(page), answer).toEqual([]);
+    await page.goto('/noticias');
+    await page.waitForTimeout(300);
+    expect(await sent(page), answer).toEqual([]);
+  }
+  expect(outside.slice(heard)).toEqual([]);
   await context.clearCookies({ name: 'lectura' });
   await page.goto('/noticias');
   await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);

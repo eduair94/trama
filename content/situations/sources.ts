@@ -160,5 +160,5 @@ export const YOUTH: Place = {
 };
 export const PUBLIC_TEAMS: Place = {
   service: 'equipos-salud-mental-asse',
-  why: 'Si te atendés en ASSE: el equipo de tu zona, en los 19 departamentos. Se llega con derivación de tu policlínica o desde una emergencia.',
+  why: 'Si te atendés en ASSE: el equipo de tu zona. Se llega con derivación de tu policlínica o desde una emergencia.',
 };

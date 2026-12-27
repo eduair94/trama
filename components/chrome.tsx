@@ -168,7 +168,7 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
               </Details>
             ))}
           </div>
-          <ul className="grid grid-cols-4 gap-x-8 max-md:hidden">
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(11rem,100%),1fr))] gap-x-8 gap-y-6 max-md:hidden">
             {Object.entries(footer()).map(([title, links]) => (
               <li key={title}>
                 <h2 className="mb-2 border-b border-hair pb-3 font-display text-h3 font-bold">{title}</h2>
