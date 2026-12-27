@@ -121,9 +121,18 @@ export const PROCESSES: Process[] = [
         date: '2026-12-29',
         kind: 'promise',
         title: 'El MSP y ASSE van a la Comisión de Salud de Diputados',
-        detail: 'La visita estaba prevista para el 22 de diciembre y se pasó al 29.',
+        detail:
+          'Empieza a la hora 11, aunque el Parlamento está en receso. La pidieron Nibia Reisch (Partido Colorado) y José Luis Satdjian (Partido Nacional) por el homicidio en el hospital, la contratación de camas de salud mental y el seguimiento del protocolo de intentos de suicidio y salud mental. Estaba prevista para el 22 de diciembre y se pasó al 29.',
         owner: 'MSP y ASSE',
         sources: [
+          {
+            name: 'Montevideo Portal, 26/12/2026',
+            url: 'https://www.montevideo.com.uy/auc.aspx?986819',
+          },
+          {
+            name: 'Subrayado, 26/12/2026',
+            url: 'https://www.subrayado.com.uy/lustemberg-y-danza-compareceran-el-martes-comision-diputados-homicidio-el-vilardebo-n1026933',
+          },
           {
             name: 'Diario La R, 23/12/2026',
             url: 'https://grupormultimedio.com/reisch-cuestiona-la-gestion-de-salud-publica-tras-el-homicidio-en-el-hospital-vilardebo-id214566/',
