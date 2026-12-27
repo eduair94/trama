@@ -153,7 +153,7 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (isToSend(element)) return event.stopPropagation();
       const web = to.protocol.startsWith('http');
       if (web && to.origin !== origin) {
-        // The other two sites of the family are not sources.
+        // The other sites of the family are not sources.
         if (!running.current || event.type !== 'click' || element.closest('[data-family]')) return;
         window.gtag?.('event', 'source_open', { link_domain: to.hostname });
         window.clarity?.('event', 'source_open');

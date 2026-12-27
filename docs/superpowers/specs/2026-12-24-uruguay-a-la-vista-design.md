@@ -1,6 +1,9 @@
 # Uruguay a la vista: una familia visible para los tres sitios
 
-Estado: pendiente de aprobación del responsable.
+Estado: publicado el 24/12/2026.
+
+> **27/12/2026.** El responsable sumó Antojo (`antojate.uy`), que este diseño dejaba afuera: son cuatro sitios, en el orden Cambio
+> Uruguay, Con la tuya, Trama, Antojo, y Antojo también lleva la franja. Trama ya está en `tramasalud.uy`. Lo de abajo es el diseño original.
 
 ## Para qué
 

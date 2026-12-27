@@ -2,7 +2,7 @@ import { FAMILY } from '@/lib/site';
 
 const item = 'inline-flex min-h-11 items-center gap-1.5';
 
-/** "Uruguay a la vista": this site is one of three, and here are the other two. It closes the footer. */
+/** "Uruguay a la vista": this site is one of four, and here are the other three. It closes the footer. */
 export const Family = () => (
   <nav aria-label={FAMILY.name} data-chrome data-family translate="no" className="mt-7 border-t border-hair pt-3">
     <ul className="flex flex-wrap gap-x-6">
