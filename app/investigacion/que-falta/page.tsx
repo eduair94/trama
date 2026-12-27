@@ -1,8 +1,10 @@
+import { MoreToRead } from '@/components/articles/list';
 import { HelpBox, Report } from '@/components/blocks';
 import { CatalogBox, GapLinks, WorkList } from '@/components/research';
 import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Section, Small, Sources } from '@/components/ui';
 import { GAPS, GAPS_CHECKED_ON, type Gap } from '@/content/research-gaps';
 import { THEMES } from '@/content/research-vocabulary';
+import { articlesAbout } from '@/lib/articles';
 import { staticMetadata } from '@/lib/metadata';
 import { findWorks, themeAddress, WORKS, worksAddress } from '@/lib/research';
 
@@ -143,6 +145,7 @@ export default function Missing() {
             </Inside>
           </p>
         </Section>
+        <MoreToRead articles={articlesAbout('/investigacion/que-falta')} />
         <Footnote>
           Fuentes leídas el <Day day={GAPS_CHECKED_ON} long />. Los números de trabajos se cuentan solos y llevan a la lista. «No
           encontramos» quiere decir eso: puede haber algo que no vimos.
