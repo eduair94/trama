@@ -1,0 +1,578 @@
+{
+  "title": "Electroshock en Uruguay: qué es y qué no se informa",
+  "description": "Qué es la electroconvulsoterapia o micronarcosis, qué te tienen que explicar antes de aceptar, quién firma y qué contestó el Estado cuando le preguntaron.",
+  "heading": "Electroshock en Uruguay: qué es, qué te tienen que explicar y qué no se informa",
+  "summary": [
+    "La electroconvulsoterapia, también llamada electroshock o micronarcosis, se sigue usando en Uruguay, con anestesia, para cuadros graves.[^mnp-2021] Puede ayudar cuando otros tratamientos no alcanzan, y puede afectar la memoria.[^nimh]",
+    "Buscamos una guía nacional del Ministerio de Salud Pública que diga cuándo y cómo usarla, y no la encontramos. En 2022 la recibieron en ASSE 328 adultos y 4 adolescentes, y ASSE no sabía cuántos firmaron ellos mismos el permiso.[^asse-2023] De todo el país, el Ministerio contestó que no tenía la cantidad de sesiones ni los motivos.[^msp-2023]"
+  ],
+  "category": "atencion",
+  "searches": [
+    "electroshock uruguay",
+    "micronarcosis",
+    "electroconvulsoterapia uruguay",
+    "terapia electroconvulsiva uruguay",
+    "micronarcosis efectos secundarios",
+    "electroshock vilardebó"
+  ],
+  "demand": "No medimos cuánto se busca. La página responde a lo que el catálogo de investigaciones del sitio dejaba como «qué falta».",
+  "sensitive": true,
+  "publishedOn": "2026-12-27",
+  "checkedOn": "2026-12-27",
+  "related": [
+    "/investigacion/que-falta",
+    "/temas/internacion-psiquiatrica-lo-que-no-se-informa",
+    "/guia",
+    "/ley-de-salud-mental",
+    "/internacion",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "que-es",
+      "title": "Qué es y para qué se usa",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Es una corriente eléctrica breve que pasa por la cabeza y provoca una convulsión controlada. Se hace con anestesia general y un relajante muscular, así que la persona está dormida y el cuerpo casi no se mueve.[^vilardebo-2006] Se repite en varias sesiones.",
+            "No es lo que muestran las películas. Sin anestesia ni relajante puede ser una forma de maltrato o de tortura.[^noticia-2021] La INDDHH revisó cómo se hacía en ASSE entre 2019 y 2020: todos los centros dijeron que usaban las dos cosas, y lo comprobó en el Vilardebó y en el Ceremos, las ex colonias.[^mnp-2021]"
+          ]
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Lo que puede dar",
+              "points": [
+                "En una depresión grave, se puede considerar si otros tratamientos no dieron resultado o si hace falta una respuesta rápida, por ejemplo porque la persona no come ni toma líquidos. Es lo que dice la guía de Inglaterra.[^nice-depresion]",
+                "Otra guía inglesa, de 2003, la acepta en la catatonia y en episodios de manía graves o muy largos, cuando lo demás no funcionó o hay riesgo de vida, y sólo para una mejoría rápida y de corto plazo.[^nice]",
+                "Suele empezar a hacer efecto antes que los antidepresivos, según el instituto de salud mental de Estados Unidos.[^nimh]"
+              ]
+            },
+            {
+              "title": "Lo que puede costar",
+              "points": [
+                "Dolor de cabeza, malestar de estómago, dolor muscular, confusión y pérdida de memoria.[^nimh]",
+                "La memoria suele mejorar en los días y semanas siguientes, pero a veces el problema es más grave.[^nimh]",
+                "Una hoja del Vilardebó para pacientes, de hace más de veinte años, que el Ministerio adjuntó en 2023, dice más: la mayoría la recupera del todo a los seis a nueve meses, algunos recuerdos se pueden perder para siempre y a unos pocos les quedan problemas graves por meses o años.[^msp-2023]",
+                "Los riesgos de una anestesia general.[^nice-depresion] La muerte es muy poco frecuente, pero puede pasar.[^vilardebo-2006]",
+                "Suele hacer falta seguir con otro tratamiento para que la mejoría dure.[^nimh]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "No hay acuerdo en todo. La Organización Mundial de la Salud (OMS) y la oficina de derechos humanos de la ONU dicen que su uso genera una gran controversia y que hay quienes piden prohibirla. Si está permitida, piden que sea sólo con el consentimiento escrito, libre e informado de la persona.[^oms]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si ya estás en tratamiento",
+          "text": [
+            "Esta página no dice si te conviene. Si estás en medio de una serie y algo de lo que leés acá te preocupa, llevalo escrito a tu psiquiatra antes de cambiar nada. Más abajo hay preguntas para eso."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuanto-se-usa",
+      "title": "Cuánto se usa: no hay un dato de todo el país",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "En 2023 una persona le pidió al Ministerio la cantidad de sesiones de 2022, los centros y los motivos. El Ministerio nombró dos centros de ASSE, el Vilardebó y el Ceremos, y esperaba la respuesta de otros. De la cantidad y los motivos contestó: «se carece de la información solicitada». También explicó que los prestadores no están obligados a informarla de forma rutinaria.[^msp-2023] Ese mismo año, cuando preguntó una diputada, ASSE sí dio la cantidad de pacientes que atendió.[^asse-2023]",
+            "Con la tuya, otro sitio del mismo responsable que Trama, [reunió el caso](https://conlatuya.checkleaked.cc/investigaciones/casos/electroconvulsivoterapia-asse-sin-guia) y de ahí salió esta página. Cita a la diaria, que informó más de 3.300 sesiones en ASSE en 2022.[^con-la-tuya] No encontramos el documento de ASSE con ese número de sesiones. Estos son los datos que sí encontramos en documentos:"
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "328",
+              "label": "adultos en ASSE en 2022, en Montevideo y el interior. Además, 4 adolescentes",
+              "source": "asse-2023"
+            },
+            {
+              "value": "1.103",
+              "label": "procedimientos en el Hospital Vilardebó en la primera mitad de 2020, con unos tres meses en que sólo se hicieron los urgentes, por la pandemia",
+              "source": "mnp-2021"
+            },
+            {
+              "value": "10.000",
+              "label": "sesiones por año en el área metropolitana, estimadas por un estudio para 2015",
+              "source": "mnp-2021"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "No se pueden comparar entre sí: uno cuenta personas y los otros sesiones, en lugares y años distintos, y cada persona recibe varias. Tampoco dicen si se usa mucho o poco. Un artículo anterior, sobre pacientes de 2006, estimaba entre 14.000 y 15.000 sesiones por año entre Montevideo y el interior.[^vilardebo-2006] Ninguna de esas estimaciones es un registro oficial."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**En ASSE.** En las visitas de la INDDHH de 2021 a 2023, los hospitales de Mercedes, Paysandú, Rocha y Salto la hacían ahí mismo. San José derivaba al Ceremos, y Florida, San Carlos, el Maciel y el Pasteur, al Vilardebó.[^salas]",
+            "**En las mutualistas.** El Ministerio dijo en 2023 que contratan el servicio afuera, salvo una que tiene el suyo.[^msp-2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sin-guia",
+      "title": "Una guía que se pidió y no encontramos",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "2004",
+              "title": "Las últimas pautas publicadas en el país",
+              "text": "Las publicó la Revista de Psiquiatría del Uruguay. No son del Ministerio.[^noticia-2021]"
+            },
+            {
+              "when": "Marzo de 2021",
+              "title": "La INDDHH pide una guía nacional",
+              "text": "No encontró guías aprobadas y publicadas por el Ministerio. Le recomienda promover una, junto con datos nacionales sobre cuánto se usa y con qué resultado.[^noticia-2021]"
+            },
+            {
+              "when": "Setiembre de 2023",
+              "title": "El Ministerio contesta con protocolos de otros",
+              "text": "Le preguntan si existe una guía. Adjunta el protocolo del Vilardebó y el de un equipo privado, y no nombra ninguna del Ministerio.[^msp-2023]"
+            },
+            {
+              "when": "Noviembre de 2023",
+              "title": "ASSE dice que le pregunten al Ministerio",
+              "text": "Una diputada pregunta si hay guías nacionales. ASSE, que aplica el tratamiento, contesta que esa respuesta le toca al Área de Salud Mental del Ministerio. El Ministerio mandó esa respuesta al Parlamento en mayo de 2024. En el documento no figura una del Área.[^asse-2023]"
+            },
+            {
+              "when": "Hoy",
+              "title": "Seguimos sin encontrarla",
+              "text": "Buscamos en la web del Ministerio y en la Estrategia de Salud Mental 2025-2030, que no nombra este tratamiento.[^estrategia] Si la guía existe, [mandanos el enlace](/contacto)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Que falte una guía nacional no quiere decir que no haya ninguna pauta, pero eran desparejas.** En 2020 el Ceremos tenía protocolo y el Vilardebó, uno de enfermería. Seis hospitales del interior dijeron que no tenían protocolo médico: Paysandú, Durazno, Melo, Rocha, Salto y Mercedes. Tres de ellos tenían pautas de enfermería.[^mnp-2021]",
+            "Un ejemplo de lo que una guía tendría que resolver es la esquizofrenia. En el Vilardebó era uno de los principales motivos para indicarla.[^mnp-2021] La guía inglesa de 2003 dice que la evidencia no permite recomendar su uso general en la esquizofrenia.[^nice] El protocolo privado que mandó el Ministerio, que sigue a la asociación de psiquiatría de Estados Unidos, la pone entre las primeras indicaciones para algunas formas.[^msp-2023] Eso no prueba que esté mal indicada: muestra que las referencias no coinciden."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "El equipo tampoco estaba completo",
+          "text": [
+            "En 2020, en el servicio del Vilardebó no participaba un psiquiatra desde hacía más de diez años, y en el del Ceremos no había anestesista: la anestesia la daba el psiquiatra.[^mnp-2021] No encontramos si se corrigió. Al Vilardebó llegaban pacientes de todo el país."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quien-firma",
+      "title": "Quién da el permiso",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "La regla es que el permiso lo da la propia persona. Un familiar puede darlo en su lugar si ella está en «manifiesta imposibilidad» de hacerlo o no está psíquicamente apta. Si fue declarada incapaz, firma su representante legal.[^decreto-24] O sea: que firme otro puede ser legal, pero tendría que ser la excepción.",
+            "En los centros de ASSE que revisó en 2019 y 2020, la INDDHH vio lo contrario. En la mayoría de los casos autorizaba un familiar o la dirección del hospital, y en la mayoría la información no mostró que se cumpliera del todo la ley.[^mnp-2021] El Ceremos lo contó año por año:"
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Quién autorizó el tratamiento en el Ceremos, en cantidad de pacientes (2020: sólo de enero a junio)",
+          "columns": [
+            {
+              "label": "Quién autorizó",
+              "text": true
+            },
+            {
+              "label": "2018"
+            },
+            {
+              "label": "2019"
+            },
+            {
+              "label": "2020"
+            }
+          ],
+          "rows": [
+            ["La persona que lo recibió", 0, 0, 0],
+            ["Un familiar de referencia", 0, 0, 0],
+            ["Curador de afuera de la institución (familiares)", 6, 4, 1],
+            ["Dirección, como curadora", 7, 8, 5],
+            ["Dirección, como representante legal", 17, 23, 16],
+            ["Total de pacientes", 30, 35, 22]
+          ],
+          "source": "mnp-2021"
+        },
+        {
+          "type": "text",
+          "text": [
+            "No quedó en 2020. En las salas de hospitales generales que visitó entre 2021 y 2023, la INDDHH vio que en algunas el psiquiatra le explicaba el tratamiento a la persona, cuando era posible, pero firmaba la familia.[^salas] En 2025, en los pabellones del Ceremos que visitó, el permiso para los tratamientos que lo necesitan no lo daba «nunca» la persona usuaria. El informe dice que allí este tratamiento se usaba poco, con muy pocos casos. También reconoció acciones puntuales de respeto cuando alguien se negó.[^inddhh-2025]",
+            "ASSE describe la misma regla: firma el paciente y, si la gravedad del cuadro se lo impide, un familiar, un referente o el tutor. Le preguntaron qué porcentaje firma cada uno y contestó que no contaba con ese dato.[^asse-2023] La lista de control del Vilardebó, de 2021, pide otra cosa: el consentimiento «por familiar o tutor», sin nombrar al paciente.[^msp-2023]",
+            "**Lo que no se puede decir.** Estos informes no prueban que se haya hecho a la fuerza ni que cada firma fuera ilegal. Muestran que, en los servicios de ASSE que se revisaron, pocas veces decidía quien recibía el tratamiento.[^mnp-2021] De las mutualistas no encontramos datos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adolescentes",
+      "title": "Adolescentes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "ASSE informó que en 2022 se la aplicó a 4 adolescentes de 15 a 17 años.[^asse-2023] Antes, el Vilardebó había informado cinco varones de esas edades entre enero de 2018 y julio de 2020. En 2021 la INDDHH recomendó revisar esa práctica hasta eliminarla en menores de 18 años.[^noticia-2021] En sus visitas de 2021 a 2023 encontró que varias salas la aplicaban a adolescentes.[^salas]",
+            "Tampoco acá hay una sola respuesta. La OMS y la ONU no la recomiendan en niñas y niños y piden prohibirla por ley.[^oms] En Estados Unidos está autorizada para la depresión grave desde los 13 años.[^nimh] No encontramos ninguna norma de Uruguay que fije una edad.",
+            "Si se la proponen a tu hijo o hija, la ley pide el permiso del padre, la madre o el tutor, y también el suyo según su edad y cómo esté.[^ley-23]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "si-te-lo-proponen",
+      "title": "Si te lo proponen a vos o a alguien cercano",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Podés preguntar todo lo que quieras, negarte a recibirlo y cambiar de idea en cualquier momento, aunque ya hayas firmado. Sin tu acuerdo sólo pueden actuar si una urgencia impide pedirlo, si hay un riesgo grave para tu salud que no permite esperar o si la enfermedad implica un riesgo cierto para la sociedad. Tiene que quedar escrito en la historia clínica.[^ley-11] Si consideran que no estás en condiciones de decidir, pueden pedirle la firma a un familiar.[^decreto-24]"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Para preguntar antes de firmar",
+          "items": [
+            "¿Qué se busca con esto en mi caso, y qué puede pasar si no lo hago?[^decreto-25]",
+            "¿Qué otras opciones hay, incluso en otra institución?[^decreto-25]",
+            "¿Qué riesgos tengo yo, por mi edad, mi corazón, un embarazo u otra enfermedad?[^decreto-25]",
+            "¿Cómo van a controlar mi memoria durante el tratamiento?",
+            "¿Dónde ponen los electrodos? De un solo lado de la cabeza hay menos problemas de memoria que de los dos.[^nimh]",
+            "¿Quién va a estar? ¿Hay anestesista y psiquiatra en cada sesión?",
+            "¿Cuántas sesiones son, cuándo se decide si seguir y qué tratamiento viene después?",
+            "¿Me dan una copia de lo que firmo?[^decreto-26]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Las primeras tres respuestas no son un favor. El decreto de derechos de los pacientes las pide por escrito, con la firma del profesional y del paciente, en los procedimientos invasivos.[^decreto-25] La INDDHH usó ese decreto para evaluar los permisos de este tratamiento.[^mnp-2021]",
+            "Si firma un familiar, preguntá por qué no puede firmar la persona y pedí que igual se lo expliquen. En [la guía de derechos](/guia) está cómo reclamar y en [la ley explicada](/ley-de-salud-mental), qué te corresponde."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "investigacion",
+      "title": "Qué se investigó acá y qué falta",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "El estudio más grande que encontramos con pacientes de Uruguay revisó las historias de 323 personas tratadas en el Vilardebó en 2006. Respondió bien el 82,7 %, según lo que anotó en la historia el psiquiatra tratante, y hubo complicaciones en el 13,3 % de las series.[^vilardebo-2006]",
+            "No alcanza para saber cuánto sirve. No se comparó con pacientes que no la recibieron, y los propios autores aclaran que no pueden atribuir la mejoría sólo a esto, porque todos tomaban también medicación. Dos de los pacientes fallecieron ese año y la causa no estaba en la historia clínica, así que no se pudo saber si hubo relación. El mismo artículo cita datos de los años 80, presentados en un congreso: 2 muertes en 100.425 tratamientos. No pudimos leer el original.[^vilardebo-2006]",
+            "Entre 2018 y 2020 los servicios de ASSE no registraron muertes durante la aplicación ni enseguida después. El Vilardebó informó que en 2019 un paciente tuvo un evento adverso, fue trasladado a otro centro y falleció. La INDDHH no dice la causa.[^mnp-2021]",
+            "Por eso está entre las preguntas de [qué falta investigar](/investigacion/que-falta#electroconvulsoterapia), con los trabajos que hay y un estudio posible. Lo primero que hace falta no es un ensayo: es un registro nacional que cuente a cuántas personas se les hace, por qué, quién autorizó y cómo quedaron."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "respuestas",
+      "title": "Si trabajás en esto, o lo viviste",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Si sos del Ministerio, de ASSE o de un servicio que la aplica y hay una guía, un registro o un cambio que no vimos, [escribinos](/contacto) con el documento y lo sumamos. Esta página no acusa a ninguna persona: describe lo que dicen informes públicos, con su fecha. El principal es el de la INDDHH.[^mnp-2021]",
+            "Si la recibiste y querés contar cómo fue, también podés presentarte ante la INDDHH. Pidió que se estudie este tema con lo que saben quienes pasaron por él.[^noticia-2021]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuántas personas reciben este tratamiento por año en las mutualistas y en todo el país, y por qué motivo.",
+    "Si el Ministerio está preparando una guía nacional.",
+    "Cuántas veces firmó la propia persona. ASSE dijo en 2023 que no tenía ese dato.",
+    "Si el Vilardebó tiene hoy un psiquiatra en ese servicio y el Ceremos un anestesista.",
+    "Dónde se va a hacer cuando el Vilardebó deje de ser un hospital sólo psiquiátrico, si hasta ahora le derivaban pacientes de todo el país.",
+    "Cuántas personas, y cuántas de ellas adolescentes, lo recibieron en ASSE después de 2022."
+  ],
+  "sources": [
+    {
+      "id": "mnp-2021",
+      "name": "Terapia electroconvulsiva en Uruguay, informe de 2021, páginas 34, 41 a 45, 52, 54, 56, 59, 60, 62, 66, 70 y 71",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/Terapia%20electroconvulsiva%20en%20Uruguay_0.pdf",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "en 2015 la dimensión de la aplicación de la ect en el área metropolitana del país alcanzaba a 10.000 sesiones anuales",
+        "se realizaron 1103 procedimientos",
+        "En 2019 y 2020 se realizó el monitoreo específico de los servicios de ect",
+        "Tanto en el Hospital Vilardebó como en ceremos, según la evidencia constatada, la administración de la ect se realizaba en",
+        "En el caso de algunos establecimientos, se cuenta con protocolos institucionales de ect",
+        "los principales diagnósticos de indicación de ect eran esquizofrenia (F20), trastorno bipolar (F31) y trastornos psicóticos agudos",
+        "recibe diariamente a pacientes externos, provenientes de diferentes departamentos del país",
+        "La aplicación de ect se realizaba sin participación de médico psiquiatra desde hacía más de diez años",
+        "No se contaba con médico anestesista. La aplicación de la anestesia y relajantes musculares la realizaba el psiquiatra",
+        "en la mayoría de los casos son familiares o las direcciones de los establecimientos quienes brindan la autorización",
+        "¿Quién brindó el consentimiento? 2018 2019 2020*",
+        "Usuario/a que recibió ect 0 0 0",
+        "Familiares de referencia 0 0 0",
+        "Curadores externos a la institución 6 4 1",
+        "Curadores internos (Dirección de la institución) 7 8 5",
+        "Representante legal (Dirección de la institución) 17 23 16",
+        "Total de pacientes que recibieron ect 30 35 22",
+        "en 2019 un paciente presentó un evento adverso que requirió su traslado a otro centro, donde ocurrió el fallecimiento",
+        "reportaron que no contaban con protocolos médicos para la aplicación de la ect",
+        "las sesiones de terapia electroconvulsiva fueron suspendidas, excepto ante situaciones de urgencia",
+        "la información obtenida no evidenció el cumplimiento cabal de la normativa vigente",
+        "pocas veces inciden en la decisión terapéutica"
+      ]
+    },
+    {
+      "id": "noticia-2021",
+      "name": "Sobre aplicación de la terapia electroconvulsiva en ASSE, marzo de 2021",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/comunicacion/noticias/sobre-aplicacion-terapia-electroconvulsiva-instituciones-salud-mental",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "no se identificó la disponibilidad de guías clínicas aprobadas y publicadas por el Ministerio de Salud Pública (MSP) para la aplicación de la terapia electroconvulsiva",
+        "data de 2004 y fue realizada por la Revista de Psiquiatría del Uruguay",
+        "suele provocar dolor, sufrimiento y ocasionar secuelas, por lo que puede constituir situaciones de tortura y otros malos tratos",
+        "cinco adolescentes varones de entre 15 y 17 años de edad, entre enero de 2018 y julio de 2020",
+        "Promover la elaboración y aprobación de una guía de prácticas clínicas y protocolo de terapia electroconvulsiva actualizada, de carácter nacional, por parte del MSP",
+        "Generar sistemas de información que permitan monitorear y evaluar la aplicación de la terapia electroconvulsiva en las políticas de salud mental a nivel nacional",
+        "erradicar su aplicación en personas menores de 18 años de edad",
+        "incluido el saber por la experiencia de las personas usuarias de los servicios de salud mental"
+      ]
+    },
+    {
+      "id": "msp-2023",
+      "name": "Respuesta a un pedido de acceso a la información, expediente 5304 de 2023, páginas 7, 8, 18, 19 y 20 (las tres últimas, escaneadas)",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-10/respuesta%20y%20resoluci%C3%B3n%205304_removed%20%281%29.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "si existe guía de aplicación del tratamiento y cantidad de veces aplicado durante 2022, centro y motivo de aplicación",
+        "Se carece de la información solicitada con respecto a la cantidad de veces que se aplicó este procedimiento",
+        "Los prestadores no están obligados a informar al Programa de Salud Mental de forma rutinaria sobre estos procedimientos",
+        "las mutualistas tienen tercerizado este servicio, que se realiza a nivel de los sanatorios, a excepción de una que cuenta con un dispositivo propio",
+        "Adjuntamos los protocolos enviados por Hospital Vilardebó y por equipo privado",
+        "Esquizofrenia Paranoide descompensada",
+        "Montevideo, 20 de setiembre 2023"
+      ]
+    },
+    {
+      "id": "asse-2023",
+      "name": "Respuesta de ASSE a un pedido de informes, noviembre de 2023, enviada al Parlamento en mayo de 2024",
+      "url": "https://documentos.diputados.gub.uy/docs/L49/Original/11488.pdf",
+      "by": "ASSE y Ministerio de Salud Pública, en la web de la Cámara de Representantes",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "aplicó a un total de 328 usuarios mayores de 18 años (en",
+        "realizó a un total de 4 usuarios, en franja etaria de 15 a 17 años",
+        "No se cuenta con dicha discriminación a nivel estadístico al momento actual",
+        "a quien se deben de dirigir para esta respuesta es al Área de Salud Mental de MSP",
+        "informado y firmado por el paciente, y en el caso de que la agudeza del cuadro mental lo incapacite",
+        "Montevideo, 7 de noviembre de 2023",
+        "2 2 MAYO 2024"
+      ]
+    },
+    {
+      "id": "salas",
+      "name": "Informe 143 sobre las salas de salud mental, páginas 16 y 18",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/143.%20Informe%20_IP_Salas%20SM_2024-02-07.pdf",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "visitas no anunciadas entre noviembre de 2021 y octubre de 2023",
+        "Las salas de Mercedes, Paysandú, Rocha y Salto contaban con equipos y aplicaban TEC en el hospital",
+        "éstas no realizaban la firma del consentimiento sino que lo hacían sus familiares",
+        "varias salas realizan aplicaciones de TEC a adolescentes"
+      ]
+    },
+    {
+      "id": "inddhh-2025",
+      "name": "Informe Anual 2025, páginas 164 y 165",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/2026-04/INFORME%20ANUAL%202025_INDDHH.pdf",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "en muchos casos, la dirección del Hospital para personas declaradas incapaces), nunca por la persona usuaria",
+        "se reconocen acciones puntuales de respeto de la voluntad de los usuarios",
+        "El uso de tec es limitado, con muy pocos casos reportados en tratamiento",
+        "Durante 2025, no se registró la presencia de abogados defensores"
+      ]
+    },
+    {
+      "id": "estrategia",
+      "name": "Estrategia Nacional de Salud Mental y Bienestar 2025-2030",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/MSP_ESTRATEGIA_SALUD_MENTAL_BIENESTAR_2025_2030_16_04_2026.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["Estrategia Nacional de Salud Mental y Bienestar 2025-2030"]
+    },
+    {
+      "id": "ley-11",
+      "name": "Ley 18.335 de derechos de los pacientes, artículo 11",
+      "url": "https://www.impo.com.uy/bases/leyes/18335-2008/11",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Este puede ser revocado en cualquier momento",
+        "El paciente tiene derecho a negarse a recibir atención médica y a que se le expliquen las consecuencias de la negativa para su salud",
+        "cuando las circunstancias no permitan demora por existir riesgo grave para la salud del paciente, o cuando se esté frente a patologías que impliquen riesgo cierto para la sociedad que integra",
+        "de todo lo cual se dejará precisa constancia en la historia clínica"
+      ]
+    },
+    {
+      "id": "ley-23",
+      "name": "Ley 19.529 de Salud Mental, artículo 23",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017/23",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "se requerirá el consentimiento informado del padre, madre o tutor y de acuerdo a la edad y condición mental del sujeto, se solicitará su consentimiento"
+      ]
+    },
+    {
+      "id": "decreto-24",
+      "name": "Decreto 274/010, artículo 24",
+      "url": "https://www.impo.com.uy/bases/decretos/274-2010/24",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "El consentimiento informado será otorgado personalmente por el paciente, salvo en los siguientes casos",
+        "Los pacientes legalmente capaces pero en situación de manifiesta imposibilidad de otorgar el consentimiento o que no se encuentren psíquicamente aptos para ello, serán representados por su cónyuge o concubino o, en su defecto, por su pariente más próximo"
+      ]
+    },
+    {
+      "id": "decreto-25",
+      "name": "Decreto 274/010, artículo 25",
+      "url": "https://www.impo.com.uy/bases/decretos/274-2010/25",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "el consentimiento informado deberá otorgarse por escrito, firmado conjuntamente por el profesional de la salud y el paciente",
+        "Consecuencias probables de la realización y de la no realización del procedimiento",
+        "Riesgos personalizados de acuerdo con la situación clínica del paciente",
+        "Procedimientos alternativos, incluso los no disponibles en la institución pública o privada donde se realiza la atención de salud"
+      ]
+    },
+    {
+      "id": "decreto-26",
+      "name": "Decreto 274/010, artículo 26",
+      "url": "https://www.impo.com.uy/bases/decretos/274-2010/26",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["Constancia de que el paciente o el representante recibe una copia de dicho documento"]
+    },
+    {
+      "id": "vilardebo-2006",
+      "name": "Estudio de los pacientes que recibieron ECT en el Hospital Vilardebó en el año 2006",
+      "url": "https://www.spu.org.uy/_files/ugd/6910d8_27fe859dde974dcb9388593f34f3a752.pdf",
+      "by": "Revista de Psiquiatría del Uruguay",
+      "kind": "cientifica",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Se realiza bajo anestesia general y relajación muscular",
+        "Se realizó un estudio descriptivo retrospectivo basado en la revisión de 323 historias de pacientes que recibieron electroconvulsoterapia (ECT) entre el 1º de enero y el 31 de diciembre de 2006 en el Hospital Vilardebó",
+        "El 82,7% de los pacientes respondió al tratamiento, no pudiendo afirmar que esta respuesta se deba exclusivamente a la ECT",
+        "Un 13,3% de las series presentó complicaciones",
+        "Dos de los pacientes de la muestra fallecieron en el transcurso de 2006, no pudiendo atribuir la causa de estas muertes al tratamiento, ya que esta información no fue consignada en la historia",
+        "en 100.425 tratamientos realizados en 15 años en la década del 80, hubo 2 muertes",
+        "la tasa de mortalidad es muy baja",
+        "se realizan entre 14.000-15.000 sesiones por año entre Montevideo y el interior"
+      ]
+    },
+    {
+      "id": "oms",
+      "name": "Salud mental, derechos humanos y legislación: orientación y práctica, edición en español de 2024",
+      "url": "https://uchile.cl/dam/jcr:8cc1e8de-7db5-4d97-a7d5-804ea377e686/guia%20DDHH,%20SM%20y%20Legislaci%C3%B3n.pdf",
+      "by": "OMS y ONU Derechos Humanos, en la web de la Universidad de Chile",
+      "kind": "salud",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "El uso de la TEC y sus riesgos asociados suscitan una gran controversia",
+        "la TEC sólo debe administrarse con el consentimiento escrito o documentado, libre e informado",
+        "La TEC no está recomendada en niños y niñas, y debería prohibirse por ley"
+      ]
+    },
+    {
+      "id": "nice",
+      "name": "Guía sobre la electroconvulsoterapia, Inglaterra, 2003 (parte sin cambios en 2009)",
+      "url": "https://www.nice.org.uk/guidance/ta59/chapter/1-Guidance",
+      "by": "NICE",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "after an adequate trial of other treatment options has proven ineffective and/or when the condition is considered to be potentially life-threatening",
+        "a prolonged or severe manic episode",
+        "26 April 2003",
+        "is used only to achieve rapid and short-term improvement of severe symptoms",
+        "The current state of the evidence does not allow the general use of ECT in the management of schizophrenia to be recommended"
+      ]
+    },
+    {
+      "id": "nice-depresion",
+      "name": "Guía sobre la depresión en adultos, Inglaterra, parte 1.13",
+      "url": "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations",
+      "by": "NICE",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Consider electroconvulsive therapy (ECT) for the treatment of severe depression if",
+        "a rapid response is needed (for example, if the depression is life-threatening because the person is not eating or drinking)",
+        "the risks associated with a general anaesthetic"
+      ]
+    },
+    {
+      "id": "nimh",
+      "name": "Terapias de estimulación cerebral, Estados Unidos",
+      "url": "https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies",
+      "by": "Instituto Nacional de la Salud Mental de Estados Unidos",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "The FDA has cleared ECT to treat severe depressive episodes in people 13 years and older with depression or bipolar disorder",
+        "ECT also begins working more rapidly than antidepressant medications",
+        "Sometimes the memory problems are more severe, but usually they improve over the days and weeks following the end of an ECT course",
+        "is usually required to sustain the clinical improvement",
+        "unilateral ECT has a lower risk of memory loss"
+      ]
+    },
+    {
+      "id": "con-la-tuya",
+      "name": "3.300 sesiones de electroshock sin guía clínica nacional",
+      "url": "https://conlatuya.checkleaked.cc/investigaciones/casos/electroconvulsivoterapia-asse-sin-guia",
+      "by": "Con la tuya, del mismo responsable que Trama",
+      "kind": "organizacion",
+      "readOn": "2026-12-27",
+      "quotes": ["la diaria informó que en 2022 ASSE había realizado más de 3.300 sesiones"]
+    }
+  ]
+}

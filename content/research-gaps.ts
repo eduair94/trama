@@ -420,9 +420,60 @@ export const GAPS: Gap[] = [
     data: 'La Junta Nacional de Drogas, por la red de tratamiento, y los prestadores.',
   },
   {
-    id: 'internacion-y-ect',
-    title: 'Internación involuntaria y electroconvulsoterapia',
-    themes: ['servicios', 'otros-tratamientos'],
+    id: 'electroconvulsoterapia',
+    title: 'Electroconvulsoterapia: a cuántas personas, por qué y con qué resultado',
+    themes: ['otros-tratamientos', 'servicios'],
+    processes: ['vilardebo'],
+    why: [
+      {
+        text: 'En 2023 el MSP contestó que no tenía cuántas veces se aplicó ni por qué, y que los prestadores no están obligados a informarlo de forma rutinaria.',
+        source: {
+          name: 'MSP, respuesta 5304/2023, págs. 7 y 28',
+          url: `${MSP}/2023-10/respuesta%20y%20resoluci%C3%B3n%205304_removed%20%281%29.pdf`,
+        },
+      },
+      {
+        text: 'ASSE informó que en 2022 la recibieron 328 adultos y 4 adolescentes de 15 a 17 años. No tenía el dato de cuántos consentimientos firmó el paciente y cuántos la familia.',
+        source: {
+          name: 'ASSE, respuesta a un pedido de informes, noviembre de 2023',
+          url: 'https://documentos.diputados.gub.uy/docs/L49/Original/11488.pdf',
+        },
+      },
+      {
+        text: 'La Institución Nacional de Derechos Humanos no encontró en 2021 una guía clínica del MSP. Recomendó hacer una y generar datos nacionales sobre cuánto se usa y con qué resultado. Cita una estimación de 10.000 sesiones por año en el área metropolitana, de 2015.',
+        source: {
+          name: 'INDDHH, Terapia electroconvulsiva en Uruguay, págs. 34, 73 y 74',
+          url: `${INDDHH}/Terapia%20electroconvulsiva%20en%20Uruguay_0.pdf`,
+        },
+      },
+      {
+        text: 'En los pabellones del Ceremos que visitó en 2025, el consentimiento para este tratamiento lo daba un familiar, un referente o un curador, nunca la persona usuaria.',
+        source: {
+          name: 'INDDHH, Informe Anual 2025, págs. 164 y 165',
+          url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/2026-04/INFORME%20ANUAL%202025_INDDHH.pdf',
+        },
+      },
+    ],
+    counts: [{ label: 'que nombran la electroconvulsoterapia', filters: { q: 'electroconvulsoterapia' }, atMost: 6 }],
+    found:
+      'Hay revisiones de historias clínicas en dos hospitales, un estudio sobre el tiempo hasta la reinternación en el primer episodio de esquizofrenia, que no llegó a un resultado concluyente, y otro con pacientes, familiares y psiquiatras. En la del Vilardebó respondió bien la mayoría, pero no hubo grupo de comparación y todos tomaban también medicación.',
+    works: [
+      'spu:2016-electroconvulsoterapia-en-el-primer-episodio-de',
+      'spu:2009-estudio-de-los-pacientes-que-recibieron-ect-en-el-hospital',
+      'spu:2015-electroconvulsoterapia-en-adultos-mayores-en-el-hospital',
+      'UY_fd586387136d59e7574c2bef641f13bd',
+    ],
+    missing:
+      'Cuántas personas la reciben en las mutualistas y, después de 2022, en ASSE; por qué indicación, quién dio el consentimiento, qué efectos tuvo en la memoria y cómo estaban meses después.',
+    question: '¿Cómo están, a los seis meses, las personas que recibieron electroconvulsoterapia, en síntomas, memoria y reinternaciones?',
+    design:
+      'Registro nacional de cada serie, público y privado, con indicación, quién consintió, efectos adversos y resultado. Sobre ese registro, seguimiento a seis meses con las mismas medidas de memoria antes y después, y comparación con personas de cuadros parecidos que no la recibieron. Con usuarios en el equipo que lo diseña.',
+    data: 'Los servicios de ASSE que la aplican y los equipos que contratan las mutualistas. El Vilardebó tenía en 2020 un registro informatizado.',
+  },
+  {
+    id: 'internacion-involuntaria',
+    title: 'Internación involuntaria: cuántas, cuánto duran y cómo terminan',
+    themes: ['servicios'],
     processes: ['vilardebo'],
     why: [
       {
@@ -432,32 +483,13 @@ export const GAPS: Gap[] = [
           url: `${INDDHH}/Informe%20web%20notificaciones%20internaciones%20salud%20mental.pdf`,
         },
       },
-      {
-        text: 'El MSP no genera estadísticas nacionales sobre la aplicación de la electroconvulsoterapia. El informe cita una estimación de 10.000 sesiones por año en el área metropolitana, de 2015.',
-        source: {
-          name: 'INDDHH, Terapia electroconvulsiva en Uruguay, pág. 34',
-          url: `${INDDHH}/Terapia%20electroconvulsiva%20en%20Uruguay_0.pdf`,
-        },
-      },
     ],
-    counts: [
-      { label: 'que nombran la internación involuntaria', filters: { q: 'internación involuntaria' }, atMost: 4 },
-      { label: 'que nombran la electroconvulsoterapia', filters: { q: 'electroconvulsoterapia' }, atMost: 6 },
-    ],
-    found:
-      'De la internación involuntaria hay un análisis del proceso judicial y una experiencia para mejorar las notificaciones. De la electroconvulsoterapia hay revisiones de historias clínicas en dos hospitales, un estudio sobre el tiempo hasta la reinternación en el primer episodio de esquizofrenia, que no llegó a un resultado concluyente, y otro con pacientes, familiares y psiquiatras.',
-    works: [
-      'openalex:W7225289983',
-      'spu:2016-electroconvulsoterapia-en-el-primer-episodio-de',
-      'spu:2009-estudio-de-los-pacientes-que-recibieron-ect-en-el-hospital',
-      'spu:2015-electroconvulsoterapia-en-adultos-mayores-en-el-hospital',
-      'UY_fd586387136d59e7574c2bef641f13bd',
-    ],
-    missing:
-      'Cuántas internaciones son involuntarias, cuánto duran y cómo terminan. Cuántas personas reciben electroconvulsoterapia, por qué indicación, con qué consentimiento y con qué resultado.',
+    counts: [{ label: 'que nombran la internación involuntaria', filters: { q: 'internación involuntaria' }, atMost: 4 }],
+    found: 'Hay un análisis del proceso judicial y una experiencia para mejorar las notificaciones.',
+    works: ['openalex:W7225289983'],
+    missing: 'Cuántas internaciones son involuntarias, cuánto duran y cómo terminan.',
     question: '¿En qué se diferencian la duración, el alta y la reinternación cuando el ingreso es involuntario?',
-    design:
-      'Registro único por episodio en los servicios que internan, con criterios acordados, y seguimiento a seis meses. Para la electroconvulsoterapia, un registro nacional con indicación, consentimiento, efectos adversos y resultado.',
+    design: 'Registro único por episodio en los servicios que internan, con criterios acordados, y seguimiento a seis meses.',
     data: 'Los hospitales y sanatorios que internan, y la INDDHH, por las notificaciones.',
   },
   {

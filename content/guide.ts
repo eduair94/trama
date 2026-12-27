@@ -33,7 +33,7 @@ export const GUIDE: Record<Audience, Step[]> = {
     {
       title: 'Aceptar o rechazar un tratamiento',
       detail:
-        'Tu consentimiento queda escrito en la historia clínica y lo podés retirar cuando quieras. También podés negarte y que te expliquen qué puede pasar. En una urgencia o con riesgo grave pueden actuar sin ese acuerdo.',
+        'Tu consentimiento queda escrito en la historia clínica y lo podés retirar cuando quieras. También podés negarte y que te expliquen qué puede pasar. Si no estás en condiciones de decidir, puede acordarlo tu representante. Sin ningún acuerdo sólo pueden actuar si una urgencia impide pedirlo, si hay un riesgo grave para tu salud que no permite esperar o si la enfermedad implica un riesgo cierto para la sociedad.',
       source: PATIENTS_LAW,
     },
     {
