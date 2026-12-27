@@ -1,0 +1,460 @@
+{
+  "title": "Sertralina: para qué sirve, efectos y quién la receta",
+  "description": "Para qué se usa la sertralina, cuánto tarda en hacer efecto, efectos secundarios, por qué no dejarla de golpe, quién la receta en Uruguay y qué se paga.",
+  "heading": "Sertralina: para qué sirve, qué efectos puede tener y cómo se consigue en Uruguay",
+  "summary": [
+    "La sertralina es un antidepresivo. Se usa para la depresión y también para el trastorno obsesivo compulsivo, los ataques de pánico, el estrés postraumático y la ansiedad social.[^nhs][^medline] Puede tardar unas semanas o más en hacer todo su efecto, y no se deja de golpe.[^medline]",
+    "En Uruguay ya no hace falta un especialista para que te la indiquen: desde 2026 también puede hacerlo medicina general.[^ordenanza] En las mutualistas no lleva copago, solo el timbre profesional.[^decreto]"
+  ],
+  "category": "medicacion",
+  "searches": [
+    "sertralina",
+    "sertralina para que sirve",
+    "sertralina efectos secundarios",
+    "sertralina uruguay",
+    "sertralina precio uruguay",
+    "sertralina sirve para dormir"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 5400 búsquedas por mes «sertralina», 1300 «sertralina para que sirve» y 390 «sertralina efectos secundarios»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2026-12-27",
+  "checkedOn": "2026-12-27",
+  "related": ["/beneficios/medicacion-psiquiatrica-copago", "/trastornos/depresion", "/trastornos/ansiedad", "/consulta", "/ayuda"],
+  "sections": [
+    {
+      "id": "para-que",
+      "title": "Para qué se usa",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Es parte de un grupo de antidepresivos, los inhibidores selectivos de la recaptación de serotonina (ISRS). Aumenta la cantidad de serotonina, una sustancia del cerebro.[^medline]"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Depresión.[^nhs]",
+            "Trastorno obsesivo compulsivo (TOC).[^nhs]",
+            "Trastorno de pánico.[^nhs]",
+            "Estrés postraumático.[^nhs]",
+            "Ansiedad social.[^nhs]",
+            "Trastorno disfórico premenstrual.[^medline]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "No siempre es lo primero",
+          "text": [
+            "La OMS dice que los tratamientos psicológicos son el primer tratamiento contra la depresión. Los antidepresivos se pueden sumar cuando es moderada o grave, y no son necesarios cuando es leve.[^oms] Qué corresponde en cada caso lo decide quien te atiende, con vos."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**¿Sirve para dormir?** El sueño no está entre los usos que nombran estas guías, y dormir mal es uno de sus efectos frecuentes.[^nhs] Si ese es el problema, mirá [qué ayuda con el insomnio](/trastornos/insomnio)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "En Uruguay: quién la receta y qué se paga",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Sertralina en el sistema de salud de Uruguay, según las normas que leímos",
+          "columns": [
+            {
+              "label": "Pregunta",
+              "text": true
+            },
+            {
+              "label": "Respuesta",
+              "text": true
+            },
+            {
+              "label": "Desde cuándo",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Quién la puede indicar", "También medicina general, en consulta ambulatoria", "Abril de 2026"],
+            ["Copago en mutualistas", "No tiene: solo el timbre profesional", "2024"]
+          ],
+          "source": "ordenanza"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Antes, el Formulario Terapéutico de Medicamentos pedía que en la consulta ambulatoria la indicara un especialista. El Ministerio de Salud Pública lo cambió para la sertralina, la fluoxetina y el escitalopram.[^ordenanza]",
+            "Un decreto de 2024 eliminó la tasa moderadora, que es el copago o «ticket», de la fluoxetina y la sertralina.[^decreto] El decreto habla de personas con un trastorno del estado de ánimo: si te lo cobran por otro diagnóstico, preguntá por qué.[^decreto] Para reclamar, mirá [qué podés hacer](/beneficios/medicacion-psiquiatrica-copago).",
+            "Se vende solo con receta. Desde 2026 una receta puede cubrir hasta 180 días de tratamiento, la farmacia la entrega mes a mes y tu prestador no puede fijar un máximo menor.[^decreto-receta] Fijate que la receta diga la duración del tratamiento: si falta, te pueden entregar menos.[^msp-receta]",
+            "No es un medicamento raro. Un estudio de la Udelar encontró que fue el antidepresivo más consumido en Uruguay entre 2010 y 2014.[^rmu]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tiempos",
+      "title": "Qué esperar con el tiempo",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Al empezar",
+              "title": "Suele arrancar de a poco",
+              "text": "Es común que se indique poco al principio y se aumente después, para reducir los efectos.[^nhs] En los primeros meses conviene estar atento al ánimo: más abajo decimos a qué señales.[^medline]"
+            },
+            {
+              "when": "Las primeras semanas",
+              "title": "Pueden aparecer efectos",
+              "text": "La mayoría debería aflojar en un par de semanas, aunque algunos duran más.[^nhs]"
+            },
+            {
+              "when": "Unas semanas o más",
+              "title": "Se nota el beneficio completo",
+              "text": "Que no haga efecto enseguida no quiere decir que no sirva.[^medline] Si pasa el tiempo y no mejorás, contalo en la consulta."
+            },
+            {
+              "when": "Varios meses",
+              "title": "Se sigue aunque te sientas bien",
+              "text": "En la depresión se suele tomar durante varios meses o más.[^nhs] Cuándo parar se decide con quien te la indicó."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efectos",
+      "title": "Efectos secundarios",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Frecuentes",
+              "points": [
+                "Dolor de cabeza, náuseas o diarrea.[^nhs]",
+                "Boca seca, mareos o somnolencia.[^nhs]",
+                "Dormir mal.[^nhs]",
+                "Menos deseo sexual u otros problemas sexuales. En algunas personas siguen después de dejarla.[^nhs]",
+                "Aumento de peso.[^nhs]"
+              ]
+            },
+            {
+              "title": "Llamá a tu médico enseguida",
+              "points": [
+                "Ansiedad, agitación, insomnio o irritabilidad que aparecen o empeoran.[^medline]",
+                "Una energía fuera de lo común, o arriesgarte como no lo hacés nunca.[^nhs]",
+                "Sangrados o moretones que no son habituales.[^medline]"
+              ]
+            },
+            {
+              "title": "Es una emergencia",
+              "points": [
+                "Convulsiones.[^medline]",
+                "Hinchazón de la garganta o la lengua, o dificultad para respirar.[^nhs]",
+                "Fiebre, confusión, latidos rápidos, temblores y rigidez muscular fuerte.[^medline]",
+                "Dolor en el ojo con cambios en la vista.[^medline]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Para una emergencia médica llamá a tu emergencia móvil o al 105.[^inau] Si tomaste más de lo indicado, llamá enseguida al CIAT, el centro de toxicología, al 1722, aunque te sientas bien.[^ciat] Si la persona se desmayó, tiene convulsiones, respira mal o no se despierta, llamá primero al 105 o a tu emergencia móvil.[^medline][^inau] Esta lista no tiene todos los efectos: leé el prospecto."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Pensamientos de suicidio al empezar o al cambiar la dosis",
+          "text": [
+            "No es común, pero algunas personas tienen pensamientos de suicidio o ganas de hacerse daño cuando empiezan un antidepresivo. El riesgo puede ser mayor hasta los 24 años y en quienes ya los tuvieron antes.[^nhs-antidepresivos] También puede ser mayor en los primeros meses y al subir la dosis.[^medline]",
+            "Si te pasa, llamá a tu médico enseguida y no te quedes a solas con eso.[^nhs-antidepresivos] Si no lo ubicás o necesitás hablar ya, llamá al 0800 0767, o al *0767 desde el celular: es gratis, a toda hora. Si estás en peligro, llamá al 911 o al 105, o andá a la emergencia más cercana.[^inau]",
+            "Conviene que alguien cercano sepa que empezaste el tratamiento y a qué señales prestar atención.[^medline]"
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "dejarla",
+      "title": "No la dejes de golpe",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Dejarla de un día para otro puede dar náuseas, mareos, irritabilidad, ansiedad, cansancio, hormigueo y problemas para dormir, entre otros síntomas.[^medline] El médico la reduce de a poco, durante semanas o meses.[^nhs]"
+          ]
+        },
+        {
+          "type": "paths",
+          "question": "¿Qué te está pasando?",
+          "options": [
+            {
+              "when": "Te sentís bien y querés parar",
+              "answer": "Es una buena charla para la consulta. Sentirte bien puede ser parte del efecto: seguí hasta hablarlo.[^medline]",
+              "href": "/consulta",
+              "label": "Cómo preparar la consulta"
+            },
+            {
+              "when": "Los efectos te molestan",
+              "answer": "No la cortes por tu cuenta. Contalo: puede haber formas de reducirlos.[^nhs]",
+              "href": "/consulta",
+              "label": "Qué llevar anotado"
+            },
+            {
+              "when": "Te olvidaste de una toma",
+              "answer": "Nunca tomes el doble para compensar.[^nhs][^medline] Las guías que leímos no coinciden en si tomarla más tarde o saltearla: preguntá qué hacer en tu caso."
+            },
+            {
+              "when": "Se te está por terminar",
+              "answer": "Pedí la receta antes de quedarte sin nada, o hablá con tu prestador para no cortar el tratamiento."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antes",
+      "title": "Qué contar antes de tomarla",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Decile a tu médico si",
+          "items": [
+            "Tomás otra medicación, sobre todo otros antidepresivos, anticoagulantes, aspirina, ibuprofeno u otros antiinflamatorios.[^nhs][^medline]",
+            "Tomás un antidepresivo del tipo IMAO, selegilina o el antibiótico linezolid, o los dejaste en las últimas dos semanas.[^medline]",
+            "Tomás hierba de San Juan o triptófano, aunque se vendan sin receta.[^medline] La hierba de San Juan no se usa junto con sertralina.[^nhs]",
+            "Alguna vez tuviste un episodio de manía, con el ánimo muy acelerado.[^nhs]",
+            "Tenés epilepsia, diabetes, glaucoma, problemas del corazón o de sangrado.[^nhs]",
+            "Tenés una enfermedad del hígado o del riñón.[^medline]",
+            "Estás embarazada, buscás un embarazo o amamantás.[^medline]"
+          ]
+        },
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Se puede tomar en el embarazo o la lactancia?",
+              "answer": [
+                "Puede usarse en el embarazo si hace falta, y muchas veces también al amamantar. Se decide con el médico, que mira riesgos y beneficios.[^nhs] Si te enterás de un embarazo mientras la tomás, no la cortes por tu cuenta: avisá.[^medline]"
+              ]
+            },
+            {
+              "question": "¿Y el alcohol? ¿Y el pomelo?",
+              "answer": [
+                "Es mejor no tomar alcohol: puede hacer que el medicamento no funcione bien[^nhs] y empeorar sus efectos secundarios.[^medline] Tampoco tomes jugo de pomelo.[^nhs]"
+              ]
+            },
+            {
+              "question": "¿Puedo manejar?",
+              "answer": ["Si te da mareos o sueño, no manejes, no andes en bicicleta ni uses máquinas hasta que se te pase.[^nhs]"]
+            },
+            {
+              "question": "¿La toman niños y adolescentes?",
+              "answer": [
+                "En el Reino Unido se usa desde los 6 años para el TOC, y a veces para la depresión grave entre los 12 y los 17.[^nhs] La OMS dice que los antidepresivos no se deben usar para la depresión en niños. En adolescentes no son la primera elección y piden suma cautela.[^oms] Preguntá quién lo va a indicar y cada cuánto lo va a controlar. Si ya la toma, no la corten sin hablar con su médico.[^medline]"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuánto cuesta comprarla sin pasar por tu prestador. No encontramos una lista oficial de precios por marca.",
+    "Qué marcas están registradas hoy en Uruguay. El listado en línea del MSP no abrió el día que escribimos esta página.",
+    "Cuántas personas la toman hoy. Los datos nacionales que encontramos tienen años y cuentan dosis, no personas."
+  ],
+  "sources": [
+    {
+      "id": "nhs",
+      "name": "Sertraline",
+      "url": "https://www.nhs.uk/medicines/sertraline/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Sertraline is an antidepressant medicine used to treat depression and other mental health conditions",
+        "obsessive compulsive disorder (OCD) panic disorder post-traumatic stress disorder (PTSD) social anxiety disorder",
+        "Your doctor may prescribe a low dose to start with and increase it after a week or more. This reduces the chances of side effects.",
+        "you'll probably need to continue to take it for several months or more",
+        "Do not take 2 doses to make up for a missed dose.",
+        "skip the missed dose and take your next dose the next day as usual",
+        "do not suddenly stop taking it because it may cause withdrawal symptoms",
+        "Your doctor will gradually reduce your dose over several weeks or months.",
+        "Most side effects should ease after a couple of weeks as your body gets used to the medicine, but some can last longer.",
+        "headaches feeling sick (nausea) and being sick (vomiting) dizziness or drowsiness dry mouth diarrhoea problems sleeping sexual problems, such as low sex drive",
+        "these side effects may continue after you stop taking the medicine",
+        "putting on weight",
+        "They may be able to give you advice about how to reduce any side effects.",
+        "a swollen throat or tongue, a raised, itchy rash and difficulty breathing",
+        "feeling unusually high or like you have lots of energy (mania)",
+        "If you feel dizzy or drowsy after taking sertraline, do not drive, ride a bike or use machinery until you no longer have these symptoms.",
+        "Children aged 6 to 17 can take it for obsessive compulsive disorder (OCD).",
+        "It's also sometimes used to treat severe depression in children aged 12 to 17.",
+        "you've ever had mania",
+        "diabetes epilepsy heart disease glaucoma a bleeding disorder",
+        "Sertraline can often be used while breastfeeding",
+        "Sertraline can be used during pregnancy if needed.",
+        "such as warfarin and apixaban",
+        "such as aspirin and ibuprofen",
+        "Do not use the herbal supplement St John's wort when taking sertraline.",
+        "It's also best not to drink alcohol while taking sertraline because it can stop the medicine working properly.",
+        "Do not drink grapefruit juice while taking sertraline."
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Sertralina",
+      "url": "https://medlineplus.gov/spanish/druginfo/meds/a697048-es.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "La sertralina se utiliza para tratar la depresión, el trastorno obsesivo-compulsivo",
+        "También se usa para aliviar los síntomas de trastorno disfórico premestrual",
+        "inhibidores selectivos de recaptación de la serotonina",
+        "Su acción consiste en aumentar la cantidad de serotonina, una sustancia natural del cerebro",
+        "Puede tardar unas pocas semanas o más antes de que sienta el beneficio completo de la sertralina.",
+        "Continúe tomando sertralina incluso si se siente bien. No deje de tomar sertralina sin hablar con su médico.",
+        "puede experimentar síntomas de abstinencia como náusea, sudoración, depresión, cambios de humor",
+        "adormecimiento u hormigueo en los brazos, piernas, manos o pies, dificultad para conciliar el sueño",
+        "Tome la dosis que omitió tan pronto como lo recuerde.",
+        "No duplique la dosis para compensar la que omitió.",
+        "El riesgo puede ser mayor durante los primeros meses de tratamiento y cuando se incrementa la dosis.",
+        "preocupación extrema, agitación, ataques de pánico, ansiedad nueva o agravada",
+        "Asegúrese de que su familia o cuidador conozcan los síntomas que pudieran ser graves",
+        "convulsiones sangrado o moretones inusuales",
+        "agitación, alucinaciones, fiebre, sudoración, confusión, ritmo cardiaco rápido, temblores, espasmos o rigidez muscular intensa",
+        "Si tiene náusea, dolor de ojos, cambios en la visión",
+        "hierba de San Juan; triptófano; aspirina y antiinflamatorios no esteroideos (AINE) como ibuprofeno y naproxeno",
+        "enfermedades del hígado, del riñón o del corazón",
+        "informe a su médico si está embarazada, especialmente si está en los últimos meses de su embarazo o si planea quedar embarazada, o bien, si está amamantando",
+        "Llame a su médico si queda embarazada mientras toma sertralina.",
+        "El alcohol puede empeorar los efectos secundarios de la sertralina.",
+        "si dejó de tomarlos en las últimas dos semanas: inhibidores de la monoaminooxidasa (IMAO)",
+        "linezolid, azul de metileno, fenelzina, selegilina",
+        "presenta dificultades respiratorias o resulta imposible despertarla, contacte sin demora a los servicios de emergencia"
+      ]
+    },
+    {
+      "id": "nhs-antidepresivos",
+      "name": "Antidepressants",
+      "url": "https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/medicines-and-psychiatry/ssri-antidepressants/overview/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "It's not common, but some people may have suicidal thoughts or an urge to self-harm when they start taking an antidepressant medicine.",
+        "People aged 24 or under, or who have had these thoughts before, may be most at risk.",
+        "Speak to your doctor straight away if this happens."
+      ]
+    },
+    {
+      "id": "oms",
+      "name": "Depresión",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/depression",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Los tratamientos psicológicos son el primer tratamiento contra la depresión.",
+        "Pueden combinarse con antidepresivos en casos de depresión moderada y grave. Los antidepresivos no son necesarios en caso de depresión leve.",
+        "Los antidepresivos no se deben utilizar para tratar la depresión en niños ni como tratamiento de primera elección en adolescentes, en quienes hay que utilizarlos con suma cautela."
+      ]
+    },
+    {
+      "id": "ordenanza",
+      "name": "Ordenanza 426/026, nivel de prescripción de sertralina, fluoxetina y escitalopram",
+      "url": "https://www.gub.uy/ministerio-salud-publica/institucional/normativa/ordenanza-n-426026-cambio-nivel-prescripcion-del-formulario-terapeutico",
+      "by": "Ministerio de Salud Pública",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Formulario Terapéutico de Medicamentos 30/04/2026",
+        "modificando el nivel de prescripción de sertralina, fluoxetina y escitalopram, que podrán ser indicados por medicina general en atención ambulatoria",
+        "indicación por especialista en asistencia ambulatoria"
+      ]
+    },
+    {
+      "id": "decreto",
+      "name": "Decreto 114/024, artículo 3",
+      "url": "https://www.impo.com.uy/bases/decretos/114-2024",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Elimínanse las tasas moderadoras asociadas a los antidepresivos Fluoxetina y Sertralina, sin perjuicio del cobro del timbre profesional.",
+        "Promulgación: 23/04/2024",
+        "para todas las personas con un trastorno del estado de ánimo que requieran dicha medicación"
+      ]
+    },
+    {
+      "id": "decreto-receta",
+      "name": "Decreto 454/976, recetas de psicofármacos, con los cambios del Decreto 66/026",
+      "url": "https://www.impo.com.uy/bases/decretos/454-1976",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "se realizará únicamente previa presentación de receta profesional",
+        "Ciento ochenta (180) días de tratamiento para el resto de los psicofármacos",
+        "Los prestadores de salud no podrán imponer restricciones que reduzcan los límites establecidos",
+        "exclusivamente podrán realizar dispensaciones mensuales",
+        "Decreto Nº 66/026 de 19/03/2026"
+      ]
+    },
+    {
+      "id": "msp-receta",
+      "name": "Adecuación de la prescripción de psicofármacos, Decreto 66/026",
+      "url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/comunicados/adecuacion-prescripcion-psicofarmacos-decreto-66026",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "La omisión de datos esenciales, en particular la duración del tratamiento impedirá la correcta interpretación de la prescripción",
+        "debiendo la dispensación ajustarse a criterios de tratamiento agudo"
+      ]
+    },
+    {
+      "id": "rmu",
+      "name": "Evaluación del uso de antidepresivos en la población uruguaya entre 2010 y 2014",
+      "url": "https://revista.rmu.org.uy/index.php/rmu/article/download/741/726/1663",
+      "by": "Facultad de Medicina, Udelar, en la Revista Médica del Uruguay",
+      "kind": "cientifica",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "conocer el consumo de antidepresivos en la población uruguaya en el período 2010-2014",
+        "Los ISRS fueron el grupo de antidepresivos más consumidos.",
+        "Sertralina fue el antidepresivo más consumido en los 5 años de estudio"
+      ]
+    },
+    {
+      "id": "ciat",
+      "name": "Intoxicaciones: araneismo y ofidismo, con el teléfono del CIAT",
+      "url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/intoxicaciones",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["Urgencias CIAT (Hospital de Clínicas): Teléfono: 1722"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica).", "0800 0767 · *0767"]
+    }
+  ]
+}

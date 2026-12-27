@@ -1,0 +1,500 @@
+{
+  "title": "Acoso laboral en Uruguay: qué dice la ley y cómo denunciar",
+  "description": "Qué se considera acoso laboral, qué normas hay en Uruguay, en qué cambia el acoso sexual, cómo se denuncia ante la Inspección del Trabajo y qué no resuelve.",
+  "heading": "Acoso laboral: qué es, qué dice la ley y cómo se denuncia en Uruguay",
+  "summary": [
+    "Si en el trabajo te humillan, te amenazan, te aíslan o te hostigan, podés pedir asesoramiento o denunciarlo gratis ante la Inspección General del Trabajo.[^tramite] La denuncia lleva tu nombre y tu firma: no es anónima.[^tramite]",
+    "Uruguay aprobó por ley el Convenio 190, que cubre la violencia y el acoso en el trabajo aunque pasen una sola vez.[^ley-190][^convenio] El acoso sexual tiene además una ley propia, con plazos y protección contra el despido.[^ley-sexual] Sobre el acoso moral no encontramos una ley así."
+  ],
+  "category": "derechos",
+  "searches": [
+    "acoso laboral uruguay",
+    "acoso laboral",
+    "mobbing",
+    "ley acoso laboral uruguay",
+    "denuncia acoso laboral uruguay",
+    "acoso moral laboral",
+    "acoso laboral ejemplos"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 320 búsquedas por mes «acoso laboral», 260 «mobbing» y 170 «acoso laboral uruguay»; Google sugiere las demás",
+  "publishedOn": "2026-12-27",
+  "checkedOn": "2026-12-27",
+  "related": [
+    "/trastornos/estres-laboral-y-burnout",
+    "/beneficios/salud-mental-y-enfermedad-profesional",
+    "/beneficios/consultorio-juridico-udelar",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "que-es",
+      "title": "Qué se considera acoso",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "El Convenio 190 habla de «violencia y acoso»: comportamientos, prácticas o amenazas inaceptables que buscan causar un daño físico, psicológico, sexual o económico, que lo causan o que pueden causarlo. Vale si pasa una sola vez o si se repite.[^convenio]",
+            "El **acoso moral**, que también se llama «mobbing», se suele definir por la repetición. El protocolo de Presidencia cita esta definición: un comportamiento hostil y reiterado, de una persona o de un grupo, que puede dañar a quien trabaja o perjudicar el ambiente de trabajo.[^presidencia] Puede ser algo que se hace o algo que se deja de hacer.[^presidencia]"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Aislarte o marginarte para que no te comuniques con los demás.[^proyecto]",
+            "Insultos, gritos o críticas repetidas y sin fundamento.[^proyecto]",
+            "Rumores para dañar tu reputación.[^proyecto]",
+            "Burlas o sobrenombres hirientes, una y otra vez.[^proyecto]",
+            "No darte tareas a propósito, habiendo trabajo, o darte tareas absurdas o imposibles.[^proyecto]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "De dónde salen esos ejemplos",
+          "text": [
+            "De un proyecto de ley presentado en Diputados, repartido en marzo de 2025.[^proyecto] No es una ley: sirven para reconocer lo que pasa, no para saber si un caso se va a probar. El proyecto dice que puede venir de un jefe, de un compañero o de alguien a tu cargo.[^proyecto]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "El Convenio protege también a pasantes, a quienes buscan empleo y a quienes fueron despedidos, en el sector público y en el privado, con trabajo formal o informal.[^convenio] Alcanza a lo que pasa en viajes, en actividades sociales del trabajo y en mensajes o llamadas de trabajo.[^convenio]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "normas",
+      "title": "Qué normas hay hoy",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Acoso moral y otras violencias",
+              "points": [
+                "La Ley 19.849 aprobó el Convenio 190.[^ley-190]",
+                "Un decreto de 2024 reconoce el derecho a un trabajo libre de violencia y acoso.[^decreto-politica]",
+                "En setiembre de 2026 el Ministerio de Trabajo todavía trabajaba en la reglamentación del Convenio, con sindicatos y cámaras empresariales.[^reglamentacion]",
+                "La directora general de Secretaría del ministerio dijo que la falta de reglamentación «no impide que se aplique».[^cifras-2025]"
+              ]
+            },
+            {
+              "title": "Acoso sexual",
+              "points": [
+                "Tiene ley propia, la 18.561, para el trabajo público y privado y para la relación entre docentes y estudiantes.[^ley-sexual]",
+                "Un único incidente grave puede alcanzar.[^ley-sexual]",
+                "Podés denunciar en tu empresa u organismo, o directamente en la Inspección.[^ley-sexual]",
+                "Si la empresa privada investiga, tiene hasta treinta días para resolver. Si no lo hace, o si no estás de acuerdo con cómo investigó o resolvió, podés ir a la Inspección. En el segundo caso tenés diez días hábiles.[^ley-sexual]",
+                "Para ir a la Justicia el plazo puede ser muy corto, de treinta días: hablá enseguida con un abogado.[^ley-sexual][^ley-amparo]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Protección contra el despido en el acoso sexual",
+          "text": [
+            "La Ley 18.561 prohíbe despedir o sancionar a quien fue afectado y a quienes declararon como testigos. Si pasa dentro de los ciento ochenta días de la denuncia administrativa o judicial, se presume que es una represalia, salvo prueba en contrario. La ley deja a salvo los casos de notoria mala conducta.[^ley-sexual] También da derecho a reclamar una indemnización mínima de seis sueldos.[^ley-sexual]",
+            "Esas reglas están escritas para el acoso sexual. No encontramos una norma que diga lo mismo para el acoso moral: preguntalo antes de decidir. Lo que sí hay es reserva para quienes declaran: la Inspección los interroga por separado y no pone sus datos en el expediente. Los guarda aparte, por si los pide la Justicia.[^ley-testigos]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "denunciar",
+      "title": "Cómo se denuncia",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Escribí lo que pasó",
+              "text": "La Inspección pide contar los hechos con ejemplos concretos, y decir quién fue, su cargo, su horario y el lugar.[^tramite] Ayuda anotar cada hecho cuando pasa, con la fecha y quién estaba."
+            },
+            {
+              "title": "Juntá lo que tengas",
+              "text": "Tu recibo de sueldo y las pruebas: podés presentarlas con la denuncia o esperar a que te las pidan. Si te falta algún dato, igual podés denunciar.[^tramite]"
+            },
+            {
+              "title": "Pensá si avisar en la empresa",
+              "text": "Te van a preguntar si la empresa sabe lo que denunciás.[^tramite] Si hay protocolo, pedilo. Si tenés sindicato, preguntale si te puede acompañar. A las audiencias de la Inspección podés ir con abogado.[^decreto-inspeccion]"
+            },
+            {
+              "title": "Presentala",
+              "text": "En línea, con usuario gub.uy, o en persona y por escrito, con cédula, correo y teléfono. En Montevideo es en Juncal 1511, primer piso, de 9 a 15. También la reciben las Oficinas de Trabajo del interior.[^tramite]"
+            },
+            {
+              "title": "Consultá si dudás",
+              "text": "La Inspección también asesora, sin que denuncies.[^tramite] Teléfono: 1928.[^tramite] Desde un celular de Antel, *7171.[^cifras-2025]"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "file": "hablarlo-en-el-trabajo.webp",
+          "alt": "Grabado de una oficina al final del día: una mujer escribe en un cuaderno bajo una lámpara y un compañero sentado a su lado la escucha. Detrás hay escritorios vacíos y una ventana con techos bajos.",
+          "caption": "Anotar lo que pasa y contárselo a alguien de confianza ayuda a no quedarse a solas con esto.",
+          "credit": "Ilustración hecha con IA para Trama. No muestra a personas ni lugares reales."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "https://www.gub.uy/tramites/denuncia-acoso-violencia-trabajo",
+              "title": "Denuncia de acoso y violencia en el trabajo",
+              "text": "El trámite oficial, gratis, para hacerlo en línea o ver los requisitos."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Qué pasa después de denunciar",
+          "text": [
+            "Si la Inspección admite la denuncia, se la muestra a la parte denunciada, que tiene diez días hábiles para responder. Puede pedirle a la empresa que diga qué medidas tomó para protegerte.[^decreto-inspeccion]",
+            "Si trabajás en el Estado, en general le comunica a tu organismo que tiene que investigar.[^decreto-inspeccion]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Lo que la denuncia no hace",
+          "text": [
+            "La Inspección no repara en dinero los daños ni paga sueldos, licencias o despidos pendientes. Eso va por otro camino, y la denuncia es independiente de lo que inicies en el Poder Judicial.[^tramite]",
+            "Ojo con los plazos: los reclamos laborales prescriben al año de terminada la relación de trabajo. La ley dice que ese plazo se corta al pedir la audiencia de conciliación en el ministerio o al ir a la Justicia, y no nombra la denuncia ante la Inspección.[^ley-prescripcion] Consultá cuanto antes.",
+            "Antes de renunciar o de firmar algo, hablalo con un abogado laboral o con tu sindicato. Si no podés pagar uno, mirá el [consultorio jurídico de la Udelar](/beneficios/consultorio-juridico-udelar) o la [Defensoría Pública](/beneficios/defensoria-publica)."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Si trabajás en el Estado, preguntá si tu organismo tiene un protocolo propio. Presidencia, por ejemplo, tiene uno desde 2020, con consulta, denuncia y medidas de reparación.[^presidencia]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuantas",
+      "title": "Cuántas denuncias hay",
+      "blocks": [
+        {
+          "type": "bars",
+          "caption": "Denuncias por acoso laboral recibidas por la Inspección General del Trabajo, por año",
+          "rows": [
+            {
+              "label": "2019",
+              "value": 357
+            },
+            {
+              "label": "2020",
+              "value": 238
+            },
+            {
+              "label": "2021",
+              "value": 298
+            },
+            {
+              "label": "2022",
+              "value": 432
+            },
+            {
+              "label": "2023",
+              "value": 512
+            },
+            {
+              "label": "2024 (hasta noviembre)",
+              "value": 598,
+              "strong": true
+            }
+          ],
+          "note": "No incluye las de acoso sexual, que se cuentan aparte: fueron 80 hasta noviembre de 2024.[^cifras-por-anio] El dato de ese año llega hasta el 30 de noviembre.[^indicador]",
+          "source": "cifras-por-anio"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Son denuncias recibidas, no casos comprobados. Que suban puede querer decir que hay más acoso, que más gente se anima a denunciar, o las dos cosas.",
+            "En noviembre de 2025 el ministerio informó que ese año ya sumaba 713 denuncias por derechos fundamentales, un total más amplio que el del gráfico. El 76 % era por violencia, acoso o ambos.[^cifras-2025]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salud",
+      "title": "Si te está afectando",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "El ministerio nombra entre los efectos el estrés, los trastornos del sueño y la fatiga crónica.[^cifras-2025] No hace falta esperar el resultado de una denuncia para pedir ayuda."
+          ]
+        },
+        {
+          "type": "paths",
+          "question": "¿Qué necesitás ahora?",
+          "options": [
+            {
+              "when": "Dormís mal, estás agotado o no podés ir a trabajar",
+              "answer": "Pedí hora en tu prestador y contá lo que pasa en el trabajo. Solo un médico puede certificarte.",
+              "href": "/trastornos/estres-laboral-y-burnout",
+              "label": "Estrés laboral y burnout"
+            },
+            {
+              "when": "Querés saber si la licencia va por el BPS o por el Banco de Seguros",
+              "answer": "Los trastornos mentales no están en la lista de enfermedades profesionales.",
+              "href": "/beneficios/salud-mental-y-enfermedad-profesional",
+              "label": "Salud mental por el trabajo"
+            },
+            {
+              "when": "Estás muy mal y necesitás hablar hoy",
+              "answer": "Llamá al 0800 0767, o al *0767 desde el celular: es gratis, a toda hora.[^inau] No hace falta que sea una emergencia.",
+              "href": "/ayuda",
+              "label": "Teléfonos para llamar ahora"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si hay violencia física o amenazas",
+          "text": ["Si estás en peligro ahora, llamá al 911.[^inau]"]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Si el proyecto de ley sobre acoso moral avanzó después de marzo de 2025. No encontramos una votación.",
+    "Cuándo se aprueba la reglamentación del Convenio 190.",
+    "Cuánto demora en la práctica una denuncia. El decreto fija un plazo de 12 meses, que se puede prorrogar una vez por otro tanto.[^decreto-inspeccion] Tampoco encontramos en cuántas se comprueba lo denunciado.",
+    "Si la Inspección recibe la denuncia de alguien que ya dejó el empleo: la página del trámite no lo aclara."
+  ],
+  "sources": [
+    {
+      "id": "tramite",
+      "name": "Denuncia de acoso y violencia en el trabajo",
+      "url": "https://www.gub.uy/tramites/denuncia-acoso-violencia-trabajo",
+      "by": "Ministerio de Trabajo y Seguridad Social",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "(ej. violencia en el trabajo, acoso sexual, acoso moral, discriminación, represión sindical, etc)",
+        "a los efectos de presentar una denuncia y/o recibir asesoramiento",
+        "debe tener la firma del trabajador o la trabajadora afectada en tanto no es anónima",
+        "No tiene costo",
+        "Describir los hechos que denuncia, de ser posible brindar ejemplos concreto",
+        "establecer nombre y apellido, cargo, horario y lugar de trabajo",
+        "de contar con recibo de sueldo adjuntar una copia",
+        "Establecer si puso en conocimiento a la empresa de los hechos que denuncia",
+        "Puede agregar toda la prueba al momento de presentar la denuncia o esperar a que la misma le sea solicitada por el abogado instructor",
+        "si no cuenta con toda la información detallada puede igualmente presentar la denuncia",
+        "primer piso del MTSS sito en Juncal 1511) en el horario de 9 a 15 hs",
+        "También puede presentarse en Oficinas de Trabajo del Interior",
+        "Contar con Usuario gub.uy u otro medio de identificación electrónica",
+        "Debe tener Cédula de Identidad, un correo electrónico y algún teléfono",
+        "Teléfono: (+598) 1928",
+        "es independiente de todo trámite y/o procedimiento que sea necesario iniciar en el Poder Judicial",
+        "no repara económicamente los daños y perjuicios que la parte trabajadora entienda corresponde"
+      ]
+    },
+    {
+      "id": "ley-190",
+      "name": "Ley 19.849, aprobación del Convenio 190",
+      "url": "https://www.impo.com.uy/bases/leyes/19849-2019",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["Ley N° 19849", "Apruébase el Convenio Internacional del Trabajo sobre la violencia y el acoso, 2019 (núm. 190)"]
+    },
+    {
+      "id": "convenio",
+      "name": "Convenio 190 sobre la violencia y el acoso, texto completo",
+      "url": "https://www.impo.com.uy/bases/leyes-internacional/19849-2019",
+      "by": "Organización Internacional del Trabajo, publicado por IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "conjunto de comportamientos y prácticas inaceptables, o de amenazas de tales comportamientos y prácticas, ya sea que se manifiesten una sola vez o de manera repetida",
+        "susceptibles de causar, un daño físico, psicológico, sexual o económico",
+        "las personas en formación, incluidos los pasantes y los aprendices, los trabajadores despedidos, los voluntarios, las personas en busca de empleo",
+        "público o privado, de la economía tanto formal como informal",
+        "en los desplazamientos, viajes, eventos o actividades sociales o de formación relacionados con el trabajo",
+        "en el marco de las comunicaciones que estén relacionadas con el trabajo"
+      ]
+    },
+    {
+      "id": "ley-sexual",
+      "name": "Ley 18.561, acoso sexual en el trabajo y en la relación docente alumno",
+      "url": "https://www.impo.com.uy/bases/leyes/18561-2009",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Ley N° 18561",
+        "Esta ley se aplicará en el ámbito público y en el privado",
+        "Un único incidente grave puede constituir acoso sexual",
+        "El trabajador/a afectado puede optar por realizar la denuncia en el ámbito de su empresa u organismo del Estado o ante la Inspección General del Trabajo y de la Seguridad Social",
+        "su resolución deberá emitirse en un plazo no mayor de treinta días",
+        "quienes hayan prestado declaración como testigos, no podrán ser objeto de despido, ni de sanciones disciplinarias",
+        "Se presume -salvo prueba en contrario- que el despido o las sanciones obedecen a motivos de represalia cuando tengan lugar dentro del plazo de ciento ochenta días de interpuesta la denuncia de acoso en sede administrativa o judicial",
+        "indemnización por daño moral mínima equivalente a seis mensualidades",
+        "dentro del plazo de diez días hábiles, podrá presentarse ante la Inspección General del Trabajo",
+        "en caso que la empresa no haya dictado resolución dentro del plazo de treinta días",
+        "con la salvaguarda de la notoria mala conducta",
+        "se diligenciarán por el procedimiento y en los plazos establecidos para la acción de amparo"
+      ]
+    },
+    {
+      "id": "decreto-inspeccion",
+      "name": "Decreto 224/026, procedimientos de la Inspección General del Trabajo",
+      "url": "https://www.impo.com.uy/bases/decretos/224-2026",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "se conferirá vista del inicio de las actuaciones y de la denuncia presentada por el término de 10 (diez) días hábiles a efectos que se efectúen los descargos por parte de la denunciada",
+        "las medidas preventivas o cautelares que ha adoptado - o adoptará - el empleador para la protección",
+        "Los involucrados podrán comparecer con asistencia letrada.",
+        "comunicará de inmediato al mismo que debe realizar la investigación correspondiente",
+        "deberá completarse dentro del plazo de 12 (doce) meses contados a partir de la primera Resolución que inicia el procedimiento. Dicho plazo podrá prorrogarse por única vez por igual término.",
+        "entrará en vigencia a los sesenta (60) días de publicado"
+      ]
+    },
+    {
+      "id": "ley-testigos",
+      "name": "Ley 19.854, investigación de la Inspección General del Trabajo",
+      "url": "https://www.impo.com.uy/bases/leyes/19854-2019",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "afectación a la libertad sindical, acoso moral o discriminación en el ámbito laboral",
+        "Se hará en forma individual y reservada, y sin identificar en el expediente los datos de los deponentes.",
+        "permanecerá a resguardo de la Inspección por el plazo de cinco años, para el caso que sean solicitados por la justicia competente"
+      ]
+    },
+    {
+      "id": "ley-prescripcion",
+      "name": "Ley 18.091, prescripción de los reclamos laborales",
+      "url": "https://www.impo.com.uy/bases/leyes/18091-2007",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Las acciones originadas en las relaciones de trabajo prescriben al año, a partir del día siguiente a aquél en que haya cesado la relación laboral en que se fundan.",
+        "solicitando audiencia de conciliación prevista en el artículo 10 del decreto-ley Nº 14.188, de 5 de abril de 1974, interrumpe la prescripción",
+        "interrumpen con la mera presentación de la demanda"
+      ]
+    },
+    {
+      "id": "ley-amparo",
+      "name": "Ley 16.011, acción de amparo, artículo 4",
+      "url": "https://www.impo.com.uy/bases/leyes/16011-1988",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["En todos los casos deberá ser interpuesta dentro de los treinta días a partir de la fecha en que se produjo el acto"]
+    },
+    {
+      "id": "decreto-politica",
+      "name": "Decreto 246/024, política nacional de seguridad y salud en el trabajo",
+      "url": "https://www.impo.com.uy/bases/decretos/246-2024",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["el derecho a un trabajo libre de violencia y acoso", "Promulgación: 09/09/2024"]
+    },
+    {
+      "id": "presidencia",
+      "name": "Decreto 62/020, protocolo de Presidencia sobre acoso y violencia laboral",
+      "url": "https://www.impo.com.uy/bases/decretos-originales/62-2020",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "cualquier comportamiento (acción u omisión) hostil, reiterado, realizado por un individuo o un grupo de individuos",
+        "susceptible de causar daño al trabajador o perjudicar el ambiente de trabajo",
+        "Medidas reparatorias",
+        "Consulta y asesoramiento",
+        "Decreto N° 62/020"
+      ]
+    },
+    {
+      "id": "proyecto",
+      "name": "Proyecto de ley «Acoso moral en el ámbito laboral», Repartido 153, carpeta 66 de 2025",
+      "url": "https://documentos.diputados.gub.uy/docs/L50/Repartid/R0153.pdf",
+      "by": "Cámara de Representantes",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Marzo de 2025",
+        "Aislar o marginar al trabajador para limitar su comunicación con el entorno",
+        "Proferir insultos, gritos, o realizar críticas reiteradas e infundadas",
+        "Difundir rumores tendientes a afectar la reputación del trabajador",
+        "Realizar bromas o burlas recurrentes",
+        "utilizar sobrenombres hirientes",
+        "No adjudicar tareas intencionalmente al trabajador, existiendo trabajo para realizar",
+        "tareas absurdas, innecesarias o peligrosas",
+        "de realización imposible",
+        "puede ser vertical descendente y ascendente, u horizontal"
+      ]
+    },
+    {
+      "id": "reglamentacion",
+      "name": "Avanza la reglamentación del Convenio 190",
+      "url": "https://www.gub.uy/presidencia/comunicacion/noticias/avanza-reglamentacion-del-convenio-190-oit-sobre-violencia-acoso-laboral",
+      "by": "Presidencia de la República",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "violencia y acoso laboral 04/09/2026",
+        "trabaja junto con el PIT-CNT y las cámaras empresariales en la reglamentación del Convenio 190",
+        "actualmente se encuentra en proceso de reglamentarlo"
+      ]
+    },
+    {
+      "id": "cifras-2025",
+      "name": "Bajac: erradicar la violencia y el acoso laboral exige un enfoque integrado",
+      "url": "https://www.gub.uy/ministerio-trabajo-seguridad-social/comunicacion/noticias/bajac-erradicacion-violencia-acoso-laboral-exigen-enfoque-integrado",
+      "by": "Ministerio de Trabajo y Seguridad Social",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "exigen un enfoque integrado 21/11/2025",
+        "en 2025, aún sin cerrar, ya se alcanzaron 713 denuncias",
+        "denuncias por vulneración de derechos fundamentales",
+        "el 76% corresponde a situaciones vinculadas a violencia, acoso o ambos",
+        "no impide que se aplique",
+        "estrés, ausentismo, trastornos del sueño, fatiga crónica",
+        "*7171 desde celulares Antel"
+      ]
+    },
+    {
+      "id": "indicador",
+      "name": "Cantidad de denuncias por acoso laboral y sexual recibidas por la Inspección General del Trabajo",
+      "url": "https://www.gub.uy/ministerio-desarrollo-social/indicador/cantidad-denuncias-acoso-laboral-sexual-recibidas-inspeccion-general-del-trabajo",
+      "by": "Ministerio de Desarrollo Social, con datos del Ministerio de Trabajo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["El dato de 2024 corresponde al período entre el 1 de enero y el 30 de noviembre"]
+    },
+    {
+      "id": "cifras-por-anio",
+      "name": "Las mismas denuncias por año, en una planilla para descargar",
+      "url": "https://www.gub.uy/ministerio-desarrollo-social/export-table/13017/csv",
+      "by": "Ministerio de Desarrollo Social, con datos del Ministerio de Trabajo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "\"Tipo\";\"2019\";\"2020\";\"2021\";\"2022\";\"2023\";\"2024\"",
+        "\"Acoso laboral\";\"357\";\"238\";\"298\";\"432\";\"512\";\"598\"",
+        "\"Acoso sexual\";\"48\";\"33\";\"27\";\"82\";\"41\";\"80\""
+      ]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica).", "0800 0767 · *0767"]
+    }
+  ]
+}
