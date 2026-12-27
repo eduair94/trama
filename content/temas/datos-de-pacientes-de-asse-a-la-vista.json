@@ -1,0 +1,247 @@
+{
+  "title": "Alerta: datos de pacientes de ASSE a la vista",
+  "description": "Encontramos nombres y cédulas de pacientes de ASSE en páginas públicas. Avisamos a ASSE en privado. Qué dice la ley y qué podés hacer si te preocupa.",
+  "heading": "Alerta: hay datos de pacientes de ASSE a la vista en páginas públicas",
+  "summary": [
+    "Encontramos páginas públicas del Estado que muestran el nombre y la cédula de pacientes de ASSE, junto con el servicio que recibieron. Ese mismo día le avisamos a ASSE en privado, con la lista exacta, para que lo corrija.",
+    "No decimos dónde están ni de qué hospitales son, para no exponer más a nadie. Los datos de salud son datos sensibles[^ley-datos-4] y sólo se pueden usar con consentimiento o en los casos que marca la ley.[^ley-datos-18] Si te preocupa que haya algo tuyo, acá está cómo preguntarlo y cómo reclamar."
+  ],
+  "category": "derechos",
+  "searches": [
+    "datos personales salud uruguay",
+    "protección de datos personales uruguay",
+    "denuncia urcdp",
+    "ley 18331",
+    "habeas data uruguay"
+  ],
+  "demand": "No medimos cuánto se busca. Es un aviso.",
+  "publishedOn": "2026-12-27",
+  "checkedOn": "2026-12-27",
+  "updates": [
+    {
+      "on": "2026-12-27",
+      "what": "Le avisamos a ASSE en privado y publicamos esta alerta."
+    }
+  ],
+  "related": ["/temas/internacion-psiquiatrica-lo-que-no-se-informa", "/ley-de-salud-mental", "/guia", "/ayuda"],
+  "sections": [
+    {
+      "id": "que-encontramos",
+      "title": "Qué encontramos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Son varias publicaciones. En casi todas se lee el nombre de una persona, su cédula y la atención que recibió.",
+            "No revisamos todo, así que puede haber más. Tampoco sabemos quién las vio ni desde cuándo.",
+            "Lo encontramos nosotros, leyendo información pública. En este sitio no hay ningún dato de esas personas. Quien usa servicios de salud mental tiene derecho, por ley, a que se preserve su identidad.[^ley-salud-mental]"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Avisamos a ASSE en privado.** Le escribimos a su Unidad de Transparencia con cada publicación. Abajo está lo que pedimos.",
+            "**Después publicamos esta alerta.** Sin decir dónde están los datos. Cuando ASSE conteste o lo corrija, lo sumamos acá con la fecha."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-dice-la-ley",
+      "title": "Qué dice la ley",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Tu salud es un dato sensible.** La ley pone en ese grupo las informaciones referentes a la salud.[^ley-datos-4]",
+            "**Los hospitales pueden usarlos, con límites.** Tienen que respetar el secreto profesional y lo que dice la ley.[^ley-datos-19]",
+            "**Quien tiene los datos los tiene que cuidar.** Debe tomar las medidas necesarias para garantizar que sean seguros y confidenciales.[^ley-datos-10]",
+            "**Hay un organismo que controla.** Es la Unidad Reguladora y de Control de Datos Personales (URCDP). Puede aplicar desde una observación hasta una multa. También puede pedirle a la Justicia que cierre la base de datos.[^ley-datos-35]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-podes-hacer",
+      "title": "Si te preocupa que haya algo tuyo",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Preguntale a ASSE, por escrito",
+              "text": "Con tu documento, tenés derecho a saber qué información tuya hay en una base de datos. Es gratis cada seis meses y te tienen que contestar dentro de los cinco días hábiles.[^ley-datos-14] Preguntá si tu nombre o tu cédula aparecen en alguna publicación, y aclará que pedís tus datos personales por la ley de protección de datos. No encontramos un correo de ASSE sólo para esto. Para saber a quién escribirle, el teléfono de su Unidad de Transparencia es el 2486 5008, internos 6302 y 6303.[^asse]"
+            },
+            {
+              "title": "Pedí que lo saquen",
+              "text": "Podés pedir que corrijan o supriman datos tuyos cuando hay un error o cuando tenerlos así va contra una obligación legal. El plazo es de cinco días hábiles y es sin cargo. Si creen que no corresponde, te tienen que decir por qué.[^ley-datos-15]"
+            },
+            {
+              "title": "Denunciá ante la URCDP",
+              "text": "El trámite no tiene costo. Piden tu nombre, tu cédula, tu dirección, a quién denunciás y una nota que cuente lo que pasó, con las pruebas que tengas. Se hace por internet, con usuario gub.uy u otra identificación digital, o en persona, con agenda previa. Consultas: 2901 0065, opción 3.[^urcdp]"
+            },
+            {
+              "title": "Si no te responden, está la Justicia",
+              "text": "Se llama acción de protección de datos personales, o habeas data. Podés iniciarla si no te contestan en plazo qué datos tuyos tienen, o si pediste corregirlos o suprimirlos y no lo hicieron ni te dieron razones suficientes.[^ley-datos-38]"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si encontrás datos de otra persona",
+          "text": [
+            "No los compartas ni saques capturas para mostrar. Avisale al organismo que los publicó, con la dirección de la página y sin copiar los datos."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Nada de esto tiene que frenarte para consultar o para seguir un tratamiento. La responsabilidad es del organismo, no de quien pidió ayuda. Si usás servicios de salud mental, la ley también dice que tenés derecho a que no te identifiquen ni te discriminen por un diagnóstico.[^ley-salud-mental] Si hoy estás mal, en [ayuda](/ayuda) están los teléfonos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-pedimos",
+      "title": "Qué le pedimos a ASSE",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Que quite u oculte los datos cuanto antes.",
+            "Que revise las publicaciones de todos sus hospitales y centros.",
+            "Que haga lo necesario para que no vuelva a pasar.",
+            "Que nos confirme que recibió el aviso y cuándo quedó corregido."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Esto no acusa a ninguna persona que trabaje en ASSE. El deber de cuidar estos datos es del organismo que los tiene.[^ley-datos-10] Si trabajás en la Unidad de Transparencia de ASSE o en la URCDP y necesitás la lista, [escribinos](/contacto) desde tu correo institucional."
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuántas personas tienen datos a la vista en total.",
+    "Desde cuándo se publican así y quién los vio.",
+    "Si ASSE ya lo sabía o les avisó a las personas afectadas."
+  ],
+  "sources": [
+    {
+      "id": "ley-datos-4",
+      "name": "Ley 18.331 de protección de datos personales, artículo 4",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/4",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["informaciones referentes a la salud o a la vida sexual"]
+    },
+    {
+      "id": "ley-datos-10",
+      "name": "Ley 18.331 de protección de datos personales, artículo 10",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/10",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "debe adoptar las medidas que resultaren necesarias para garantizar la seguridad y confidencialidad de los datos personales"
+      ]
+    },
+    {
+      "id": "ley-datos-14",
+      "name": "Ley 18.331 de protección de datos personales, artículo 14",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/14",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "tendrá derecho a obtener toda la información que sobre sí mismo se halle en bases de datos públicas o privadas",
+        "La información debe ser proporcionada dentro de los cinco días hábiles de haber sido solicitada",
+        "en forma gratuita a intervalos de seis meses"
+      ]
+    },
+    {
+      "id": "ley-datos-15",
+      "name": "Ley 18.331 de protección de datos personales, artículo 15",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/15",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "en un plazo máximo de cinco días hábiles de recibida la solicitud por el titular del dato o, en su caso, informar de las razones por las que estime no corresponde",
+        "se efectuará sin cargo alguno para el titular"
+      ]
+    },
+    {
+      "id": "ley-datos-18",
+      "name": "Ley 18.331 de protección de datos personales, artículo 18",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/18",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Estos sólo podrán ser objeto de tratamiento con el consentimiento expreso y escrito del titular",
+        "cuando medien razones de interés general autorizadas por ley"
+      ]
+    },
+    {
+      "id": "ley-datos-19",
+      "name": "Ley 18.331 de protección de datos personales, artículo 19",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/19",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["respetando los principios del secreto profesional, la normativa específica y lo establecido en la presente ley"]
+    },
+    {
+      "id": "ley-datos-35",
+      "name": "Ley 18.331 de protección de datos personales, artículo 35",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/35",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["El órgano de control podrá aplicar las siguientes sanciones", "Clausura de la base de datos respectiva"]
+    },
+    {
+      "id": "ley-datos-38",
+      "name": "Ley 18.331 de protección de datos personales, artículo 38",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008/38",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "éste no hubiese procedido a ello o dado razones suficientes por las que no corresponde lo solicitado",
+        "dicha información le haya sido denegada, o no le hubiese sido proporcionada por el responsable de la base de datos"
+      ]
+    },
+    {
+      "id": "ley-salud-mental",
+      "name": "Ley 19.529 de salud mental, artículo 6",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017/6",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": ["Que se preserve su identidad y a no ser identificada o discriminada por un diagnóstico actual o pasado"]
+    },
+    {
+      "id": "urcdp",
+      "name": "Denuncias ante la Unidad Reguladora y de Control de Datos Personales",
+      "url": "https://tramites.gub.uy/ampliados?id=1671",
+      "by": "gub.uy",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["Teléfono de consulta: 2901 0065 opción 3", "El denunciante debe agendarse previamente", "No tiene costo"]
+    },
+    {
+      "id": "asse",
+      "name": "Transparencia",
+      "url": "https://www.asse.com.uy/auc.aspx?8491",
+      "by": "ASSE",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["2486 5008* int. 6302 - 6303"]
+    }
+  ]
+}

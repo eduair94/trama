@@ -19,7 +19,7 @@
   "sensitive": true,
   "publishedOn": "2026-12-27",
   "checkedOn": "2026-12-27",
-  "related": ["/internacion", "/ley-de-salud-mental", "/seguimiento", "/guia", "/ayuda"],
+  "related": ["/temas/datos-de-pacientes-de-asse-a-la-vista", "/internacion", "/ley-de-salud-mental", "/seguimiento", "/guia", "/ayuda"],
   "sections": [
     {
       "id": "que-tiene-que-pasar",
