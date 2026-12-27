@@ -27,7 +27,7 @@ export interface Step {
   more?: { href: string; label: string };
 }
 
-const MSP_HELP: Source = {
+export const MSP_HELP: Source = {
   name: 'MSP, recursos de ayuda',
   url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/normativa-sobre-prevencion-del-suicidio',
 };

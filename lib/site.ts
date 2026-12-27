@@ -30,6 +30,7 @@ export const SECTIONS = [
   {
     title: 'Atención y apoyo',
     links: [
+      { href: '/que-hacer', label: 'Qué hacer', about: 'Paso a paso en una crisis, para vos o tu familia' },
       { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
       { href: '/internacion', label: 'Internación', about: 'Clínicas y hospitales, fotos y convenios' },
       { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },

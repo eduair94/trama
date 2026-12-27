@@ -1,6 +1,7 @@
 import { ALSO_NAMED } from '@/content/also-named';
 import { APPS } from '@/content/apps';
 import { BENEFITS } from '@/content/benefits';
+import { TOOLS } from '@/content/accessibility';
 import { CONCERNS } from '@/content/concerns';
 import * as families from '@/content/families';
 import { GUIDE } from '@/content/guide';
@@ -10,6 +11,7 @@ import { LAW_PARTS } from '@/content/law';
 import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
 import { SITES } from '@/content/sites';
+import { SITUATIONS } from '@/content/situations';
 import { MEANINGS } from '@/content/treatments';
 import * as visit from '@/content/visit';
 import { NEEDS } from './apps';
@@ -20,6 +22,7 @@ import { lone, withFilters } from './filters';
 import { PAGES, type PagePath } from './pages';
 import { addressOf as psychiatristsAt, DEPARTMENT_PAGES, PSYCHIATRISTS } from './psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
+import { guidePath } from './situations';
 import { nearest, oneAway, sameSound } from './spelling';
 import { findStories } from './stories';
 import { plain } from './text';
@@ -84,10 +87,28 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/familias': families,
   '/tratamientos': MEANINGS,
   '/recursos': SITES,
+  '/accesibilidad': TOOLS,
   '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista'],
 };
 
 const build = (): Entry[] => [
+  ...SITUATIONS.map((situation) =>
+    entry(
+      'temas',
+      guidePath(situation),
+      situation.name,
+      situation.summary,
+      // What it is for and its steps. The reasons speak of many other things, and would hide the page of each.
+      Object.values(situation.sides)
+        .flatMap(({ title, heading, lead, moments }) => [
+          title,
+          heading,
+          lead,
+          ...moments.flatMap(({ tips }) => tips.map((tip) => tip.title)),
+        ])
+        .join(' '),
+    ),
+  ),
   ...CONCERNS.map((concern) =>
     entry(
       'temas',
@@ -222,25 +243,19 @@ function newsWith(words: string[]) {
 
 /** Who helps now goes before who helps later, such as the groups for whoever lost somebody. */
 const HELP_WORDS = ['suicidio', 'prevencion', 'crisis'];
+/** What to know now, before whatever says those words more times: a guide for another crisis, or for the days after. */
+const KNOW_FIRST = ['/trastornos/autolesiones', guidePath({ slug: 'ideas-de-morir' })];
 /** For somebody who may be in danger: where to call, who sees people, what to know. */
 function whoHelps(): Part[] {
   const worth = (one: Entry) => HELP_WORDS.reduce((sum, word) => sum + worthOf(one, word), 0);
   const about = all().filter((one) => worthOf(one, HELP_WORDS[0]!) > 0);
-  const best = (group: Group) =>
-    about
-      .filter((one) => one.group === group)
-      .sort((a, b) => worth(b) - worth(a))
-      .map(shown);
+  const best = (group: Group) => about.filter((one) => one.group === group).sort((a, b) => worth(b) - worth(a));
+  const pages = (hrefs: string[]) => hrefs.flatMap((href) => all().filter((one) => one.href === href));
   return [
-    {
-      group: 'paginas' as const,
-      found: all()
-        .filter(({ href }) => href === '/ayuda')
-        .map(shown),
-    },
+    { group: 'paginas' as const, found: pages(['/ayuda']) },
     { group: 'servicios' as const, found: best('servicios') },
-    { group: 'temas' as const, found: best('temas') },
-  ].filter(({ found }) => found.length);
+    { group: 'temas' as const, found: [...new Set([...pages(KNOW_FIRST), ...best('temas')])] },
+  ].flatMap(({ group, found }) => (found.length ? [{ group, found: found.map(shown) }] : []));
 }
 
 /** What somebody in danger does not get: figures, news, commitments, or a person by name. */

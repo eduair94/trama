@@ -49,6 +49,7 @@ export default function Families() {
             <Ways
               title="También puede servirte"
               ways={[
+                ['/que-hacer', 'Qué hacer en una crisis, paso a paso'],
                 ['/consulta', 'Guía para quien va a la consulta'],
                 ['/guia#familia', 'Internación, grupos gratis y ayuda del BPS'],
                 ['/guia#persona', 'Licencias, pensiones e historia clínica'],
@@ -83,6 +84,11 @@ export default function Families() {
           <p className="max-w-text">
             <strong>Si hay peligro ahora</strong>, no la dejes sola. Llamá al <Phone inline number="911" /> o a la emergencia de su
             prestador. Para orientarte, <Phone inline number={NATIONAL_LINE.number} />: podés llamar por otra persona.
+          </p>
+          <p>
+            <Inside href="/que-hacer" alone>
+              Qué hacer según lo que está pasando
+            </Inside>
           </p>
           <StepList steps={CRISIS} />
           <p className="max-w-text">

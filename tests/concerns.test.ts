@@ -9,26 +9,7 @@ import { cardOf } from '@/lib/cards';
 import { concernsIn, pathOf, SECTIONS, servicesFor, type SectionKey, type Shelf } from '@/lib/concerns';
 
 import { harmfulWords } from '@/pipeline/check';
-import { DEPARTMENTS, DIALLABLE } from './support';
-
-const draft = (plain: string[]) => ({ title: '', summary: '', plain, pro: [], unknowns: [], disagreement: '', claims: [] });
-/** The name of a group, in its own words. */
-const OWN_NAMES = /Adictos a Internet y la Tecnología Anónimos/g;
-/** What any text of these pages must pass. Suicide is checked page by page, as a reader meets it. */
-const wellWritten = (written: string[]) => {
-  const texts = written.map((text) => text.replace(OWN_NAMES, 'ITAA'));
-  expect(harmfulWords(draft(texts))).toEqual([]);
-  expect(texts.filter((text) => /[—–!¡]|\*\*/.test(text))).toEqual([]);
-  expect(texts.filter((text) => /\b(adict[oa]s?|loc[oa]s?|enferm[oa]s? mental(es)?|minusv[aá]lid[oa]s?|sufren? de)\b/i.test(text))).toEqual(
-    [],
-  );
-  expect(texts.filter((text) => !text.trim())).toEqual([]);
-};
-const unique = (list: string[]) => expect(new Set(list).size).toBe(list.length);
-const linked = (urls: string[]) => {
-  unique(urls);
-  for (const url of urls) expect(url).toMatch(/^https?:\/\/[^\s]+$/);
-};
+import { DEPARTMENTS, DIALLABLE, draft, linked, unique, wellWritten } from './support';
 
 describe('addictions and disorders', () => {
   test('addresses are unique and every shelf has something', () => {

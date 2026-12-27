@@ -4,7 +4,7 @@ import { Blocks } from '@/components/articles/blocks';
 import { ArticleList } from '@/components/articles/list';
 import { Rich } from '@/components/articles/rich';
 import { HelpBox, PageIndex, Part, Report, Ways } from '@/components/blocks';
-import { MoreHelp, NotDiagnosis } from '@/components/concern';
+import { MoreHelp, NotDiagnosis } from '@/components/about-health';
 import { Bullets, Columns, Day, Footnote, Heading, JsonLd, Outside, Section, Small } from '@/components/ui';
 import { articleBySlug, articleMovedTo, articlePath, findArticles } from '@/lib/articles';
 import { longDate } from '@/lib/dates';

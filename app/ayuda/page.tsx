@@ -109,7 +109,10 @@ export default function Help() {
           <Steps steps={COMPANY} />
           <Doors
             className="mt-6"
-            doors={[['/familias', 'Guía para familiares', 'Cómo acompañar un trastorno mental y cómo hablar con su psiquiatra.']]}
+            doors={[
+              ['/que-hacer', 'Qué hacer en una crisis', 'Enojo, ideas de morir, consumo, voces: paso a paso, y por qué sirve cada paso.'],
+              ['/familias', 'Guía para familiares', 'Cómo acompañar un trastorno mental y cómo hablar con su psiquiatra.'],
+            ]}
           />
         </Part>
         <Part id="reclamar">

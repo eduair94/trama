@@ -4,6 +4,10 @@
  */
 export const ALSO_NAMED: Record<string, readonly string[]> = {
   '/ayuda': ['Suicidio', 'Líneas de ayuda', 'Crisis'],
+  '/que-hacer/crisis-de-enojo': ['Ataque de ira', 'Crisis clástica', 'Enojo'],
+  '/que-hacer/despues-de-un-intento': ['Intento de suicidio'],
+  '/que-hacer/oye-voces': ['Delirios', 'Brote psicótico'],
+  '/que-hacer/consumio-de-mas': ['Intoxicación por alcohol u otras drogas'],
   '/guia#persona': ['Historia clínica', 'Libreta de conducir', 'Rechazar un tratamiento'],
   '/guia#familia': ['Internación involuntaria', 'Internación por orden de un juez'],
   '/guia#profesional': ['Receta de psicofármacos', 'Efectos adversos: cómo avisar'],
@@ -40,6 +44,7 @@ export const ALSO_NAMED: Record<string, readonly string[]> = {
 
 /** What the index calls the pages with a fixed address: shorter than their title. */
 export const PAGE_NAMES = {
+  '/accesibilidad': 'Accesibilidad: escuchar y leer mejor',
   '/adicciones': 'Adicciones',
   '/apps': 'Apps de salud mental',
   '/ayuda': 'Cómo pedir ayuda',
@@ -49,6 +54,7 @@ export const PAGE_NAMES = {
   '/internacion': 'Internación en clínicas y hospitales',
   '/ley-de-salud-mental': 'Ley de Salud Mental',
   '/psiquiatras': 'Psiquiatras',
+  '/que-hacer': 'Qué hacer en una crisis',
   '/servicios': 'Servicios de salud mental',
   '/tratamientos': 'Tratamientos aprobados',
 } as const;

@@ -2,13 +2,16 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CONCERNS } from '@/content/concerns';
 import { articlesAbout } from '@/lib/articles';
-import { concernAt, concernsIn, pathOf, SECTIONS, servicesFor, type Concern, type SectionKey, type Shelf } from '@/lib/concerns';
+import { concernAt, concernsIn, pathOf, SECTIONS, servicesFor, waysInto, type Concern, type SectionKey, type Shelf } from '@/lib/concerns';
 import { pageMetadata } from '@/lib/metadata';
 import type { PagePath } from '@/lib/pages';
 import { clip } from '@/lib/text';
-import { Doors, Emergency, HelpBox, PageIndex, Part, Report } from './blocks';
+import { situationsAbout } from '@/lib/situations';
+import { MoreHelp, NotDiagnosis } from './about-health';
+import { Emergency, HelpBox, PageIndex, Part } from './blocks';
 import { MoreToRead } from './articles/list';
 import { ServiceList } from './service';
+import { Doorways, HappeningNow } from './situation';
 import { Box, Bullets, Columns, Day, Dialable, Entries, Entry, Heading, Outside, Row, Section, Small, Sources, TitleLink } from './ui';
 
 /* The two sections of what a person may be going through, `/adicciones` and `/trastornos`, are the same pages. */
@@ -33,32 +36,6 @@ export const ConcernShelves = ({ section }: { section: SectionKey }) =>
       <ConcernList concerns={concernsIn(section, shelf as Shelf)} level={3} />
     </Section>
   ));
-
-/** What a page about health must say about itself. */
-export const NotDiagnosis = ({ about, children }: { about: string; children?: React.ReactNode }) => (
-  <Box title="Qué es esta página" tone="wash">
-    <p>Información para orientarte. No sirve para diagnosticar ni reemplaza una consulta: el tratamiento lo decidís con un profesional.</p>
-    {children}
-    <p>
-      <Report about={about} alone>
-        Corregir o sumar algo
-      </Report>
-    </p>
-  </Box>
-);
-
-/** The other doors, from any of these pages. */
-const DOORS = [
-  ['/ayuda#atenderte', 'Cómo pedir atención', 'En tu prestador, y en cuánto tiempo te tienen que ver.'],
-  ['/beneficios', 'Beneficios', 'Boletos, subsidios, pensiones, trabajo y estudio.'],
-  ['/beneficios/con-tu-psiquiatra', 'Trámites con tu psiquiatra', 'Cómo empezarlos en la consulta.'],
-  ['/guia', 'Derechos', 'Consentimiento, internación e historia clínica.'],
-] as const;
-export const MoreHelp = () => (
-  <Section title="También puede servirte">
-    <Doors doors={DOORS} />
-  </Section>
-);
 
 export function concernMetadata(section: SectionKey, slug: string): Metadata {
   const concern = concernAt(section, slug);
@@ -94,6 +71,7 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
     <>
       <Heading title={concern.name} trail={{ section: `/${section}` as PagePath, label, path }}>
         <p>{concern.summary}</p>
+        {concern.shelf !== 'familia' && <Doorways about={concern.name} ways={waysInto(concern)} />}
       </Heading>
       <Columns
         first={
@@ -123,6 +101,7 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
             />
           </Emergency>
         ) : null}
+        <HappeningNow situations={situationsAbout(path)} />
         {concern.notice && (
           <Box title="Para tener en cuenta" tone="wash" className="mb-9">
             <p>

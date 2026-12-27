@@ -12,6 +12,7 @@ import { deadlines } from './processes';
 import { KINDS, serviceBySlug, whereOf } from './services';
 import { isDelicateTheme, isTheme } from './research';
 import { TOPICS } from './site';
+import { situationBySlug } from './situations';
 import { movedTo, storyBySlug } from './stories';
 import { clip } from './text';
 
@@ -109,6 +110,20 @@ const concern = (section: SectionKey, slug: string): Card | undefined => {
   );
 };
 
+const situation = (slug: string): Card | undefined => {
+  const found = situationBySlug(slug);
+  return (
+    found && {
+      kicker: 'Qué hacer',
+      title: found.name,
+      note: 'Paso a paso, para vos o para alguien cercano',
+      tone: 'blue',
+      symbol: 'persona',
+      sensitive: true,
+    }
+  );
+};
+
 const benefit = (slug: string): Card | undefined => {
   const found = benefitBySlug(slug);
   return found && { kicker: `Beneficios. ${AREAS[found.area]}`, title: found.name, note: whereGiven(found), tone: 'blue', symbol: 'ley' };
@@ -152,6 +167,7 @@ function wordsOf(path: string): Card | undefined {
   if (section === 'seguimiento' && !edition) return commitment(slug);
   if (section === 'servicios' && !edition) return service(slug);
   if ((section === 'adicciones' || section === 'trastornos') && !edition) return concern(section, slug);
+  if (section === 'que-hacer' && !edition) return situation(slug);
   if (section === 'temas' && !edition) return article(slug);
   if (section === 'beneficios' && !edition) return benefit(slug);
   if (section === 'boletin') return issue(slug, edition);

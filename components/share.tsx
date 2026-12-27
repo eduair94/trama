@@ -66,7 +66,8 @@ export function Share() {
         className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3 scriptless:hidden"
       >
         <Icon name="share" />
-        Compartir
+        {/* The three buttons of a page fit in one row of a phone. */}
+        <span className="max-sm:sr-only">Compartir</span>
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Backdrop className="veil" />

@@ -66,6 +66,14 @@ export const concernsIn = (section: SectionKey, shelf?: Shelf, from = CONCERNS) 
 export const concernAt = (section: SectionKey, slug: string) =>
   CONCERNS.find((concern) => concern.section === section && concern.slug === slug);
 export const pathOf = ({ section, slug }: Pick<Concern, 'section' | 'slug'>) => `/${section}/${slug}`;
+/** Where each of the two readers of a page begins: the person, and somebody close (`READERS` in lib/situations.ts). */
+export function waysInto(concern: Concern): { cerca?: string; mi?: string } {
+  const path = pathOf(concern);
+  // The page for families is about nobody else.
+  if (concern.shelf === 'familia') return { cerca: path };
+  const near = concern.near?.length ? `${path}#acompanar` : concern.section === 'adicciones' ? '/adicciones/familiares' : undefined;
+  return { mi: `${path}#empezar`, cerca: near };
+}
 /** A service that asked to leave the directory leaves these lists too. */
 export const servicesFor = (concern: Concern) =>
   concern.services.map(serviceBySlug).filter((service): service is Service => service !== undefined);

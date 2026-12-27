@@ -7,6 +7,7 @@ import { pageInfo } from './pages';
 import { PSYCHIATRISTS } from './psychiatrists';
 import { isTheme } from './research';
 import { serviceBySlug } from './services';
+import { situationBySlug } from './situations';
 import { movedTo, storyBySlug } from './stories';
 
 /** What each list of pages has, by the last part of the address and what follows its "?". */
@@ -17,6 +18,7 @@ export const HAS: Record<string, (slug: string, search: URLSearchParams) => unkn
   '/servicios': serviceBySlug,
   '/adicciones': (slug) => CONCERNS.some((concern) => concern.section === 'adicciones' && concern.slug === slug),
   '/trastornos': (slug) => CONCERNS.some((concern) => concern.section === 'trastornos' && concern.slug === slug),
+  '/que-hacer': situationBySlug,
   '/temas': (slug) => articleBySlug(slug) ?? articleMovedTo(slug),
   '/beneficios': benefitBySlug,
   '/boletin': (day, search) => {

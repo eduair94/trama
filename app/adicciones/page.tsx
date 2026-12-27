@@ -1,4 +1,5 @@
-import { ConcernShelves, MoreHelp, NotDiagnosis } from '@/components/concern';
+import { MoreHelp, NotDiagnosis } from '@/components/about-health';
+import { ConcernShelves } from '@/components/concern';
 import { Emergency, HelpBox } from '@/components/blocks';
 import { Box, Columns, Heading, Inside, Phone, Small } from '@/components/ui';
 import { staticMetadata } from '@/lib/metadata';
