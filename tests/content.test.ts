@@ -47,12 +47,13 @@ describe('commitments', () => {
   });
 });
 
-test('the three sites are named alike, and in the same order, in their three repositories', () => {
+test('the four sites are named alike, and in the same order, in their four repositories', () => {
   expect([FAMILY.name, FAMILY.page]).toEqual(['Uruguay a la vista', 'https://cambio-uruguay.com/proyectos']);
   expect(FAMILY.sites.map(({ name, href }) => [name, href])).toEqual([
     ['Cambio Uruguay', 'https://cambio-uruguay.com/'],
     ['Con la tuya', 'https://conlatuya.checkleaked.cc/'],
     ['Trama', null],
+    ['Antojo', 'https://antojate.uy/'],
   ]);
 });
 

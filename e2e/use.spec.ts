@@ -10,7 +10,7 @@ test('the first stop of the keyboard jumps over the header', async ({ page }) =>
   expect(await page.evaluate(() => Boolean(document.activeElement?.closest('main')))).toBe(true);
 });
 
-test('the strip of the three sites goes away on the way to the help page', async ({ page }) => {
+test('the strip of the four sites goes away on the way to the help page', async ({ page }) => {
   await page.goto('/');
   const strip = page.getByRole('navigation', { name: 'Uruguay a la vista' });
   await expect(strip.locator('[aria-current="true"]')).toHaveText('Trama');
