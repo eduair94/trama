@@ -359,12 +359,12 @@ export function Assistant({
   return (
     <div
       data-talking={talking || undefined}
-      className="mx-auto w-full max-w-page md:grid md:grid-cols-[17rem_minmax(0,1fr)] md:gap-5 scriptless:block"
+      className="mx-auto w-full max-w-page beside:grid beside:grid-cols-[17rem_minmax(0,1fr)] beside:gap-5 scriptless:block"
     >
       <section
         data-chrome
         aria-labelledby="conversaciones"
-        className="top-header max-h-[calc(100dvh-var(--spacing-header))] space-y-3 self-start overflow-y-auto overscroll-contain py-6 pl-5 max-md:hidden md:sticky scriptless:hidden"
+        className="top-header hidden max-h-[calc(100dvh-var(--spacing-header))] space-y-3 self-start overflow-y-auto overscroll-contain py-6 pl-5 beside:sticky beside:block scriptless:hidden"
       >
         <Button type="button" className="w-full" onClick={begin}>
           <Icon name="add" />
@@ -379,7 +379,7 @@ export function Assistant({
       <div className="flex min-h-[calc(100dvh-var(--spacing-header))] min-w-0 flex-col">
         <div
           data-chrome
-          className="chat-bar top-header z-10 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 md:hidden scriptless:hidden pinned:sticky"
+          className="chat-bar top-header z-10 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 beside:hidden scriptless:hidden pinned:sticky"
         >
           <Aside
             title="Tus conversaciones"

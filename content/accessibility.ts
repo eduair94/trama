@@ -12,6 +12,10 @@ export interface Tool {
   source: Source;
 }
 
+const google = (page: string): Source => ({ name: 'Ayuda de Google', url: `https://support.google.com/${page}` });
+const microsoft = (page: string): Source => ({ name: 'Soporte de Microsoft', url: `https://support.microsoft.com/es-es/${page}` });
+const iphone = (page: string): Source => ({ name: 'Manual del iPhone', url: `https://support.apple.com/es-lamr/guide/iphone/${page}` });
+
 export const TOOLS: { title: string; tools: Tool[] }[] = [
   {
     title: 'Que te lean la pantalla',
@@ -19,27 +23,24 @@ export const TOOLS: { title: string; tools: Tool[] }[] = [
       {
         name: 'Seleccionar para pronunciar (Android)',
         detail: 'Tocás un texto y el teléfono lo lee. Se activa en Configuración, Accesibilidad. Puede no andar en algunos navegadores.',
-        source: { name: 'Ayuda de Google', url: 'https://support.google.com/accessibility/android/answer/7349565?hl=es-419' },
+        source: google('accessibility/android/answer/7349565?hl=es-419'),
       },
       {
         name: 'Leer pantalla (iPhone)',
         detail:
           'Lee todo lo que hay en la pantalla cuando deslizás dos dedos desde arriba hacia abajo. Se activa en Configuración, Accesibilidad, Lectura y voz.',
-        source: { name: 'Manual del iPhone', url: 'https://support.apple.com/es-lamr/guide/iphone/iph96b214f0/ios' },
+        source: iphone('iph96b214f0/ios'),
       },
       {
         name: 'Modo de lectura de Chrome (computadora)',
         detail:
           'Saca lo que distrae, cambia letra y colores, y lee en voz alta. Clic derecho en la página, "Abrir en modo de lectura". No anda en todos los sitios.',
-        source: { name: 'Ayuda de Google', url: 'https://support.google.com/chrome/answer/14218344?hl=es-419' },
+        source: google('chrome/answer/14218344?hl=es-419'),
       },
       {
         name: 'Modo de lectura de Edge (computadora)',
         detail: 'Lo mismo en el navegador de Windows: se abre con la tecla F9 en las páginas compatibles y tiene "Leer en voz alta".',
-        source: {
-          name: 'Soporte de Microsoft',
-          url: 'https://support.microsoft.com/es-es/topic/usar-lector-inmersivo-en-microsoft-edge-78a7a17d-52e1-47ee-b0ac-eff8539015e1',
-        },
+        source: microsoft('topic/usar-lector-inmersivo-en-microsoft-edge-78a7a17d-52e1-47ee-b0ac-eff8539015e1'),
       },
     ],
   },
@@ -49,7 +50,7 @@ export const TOOLS: { title: string; tools: Tool[] }[] = [
       {
         name: 'Tamaño de fuente (Android)',
         detail: 'Agranda la letra del teléfono. En Configuración, buscá "Tamaño de fuente". Algunas aplicaciones no lo respetan.',
-        source: { name: 'Ayuda de Google', url: 'https://support.google.com/accessibility/android/answer/11183305?hl=es-419' },
+        source: google('accessibility/android/answer/11183305?hl=es-419'),
       },
       {
         name: 'Texto más grande (iPhone)',
@@ -59,10 +60,7 @@ export const TOOLS: { title: string; tools: Tool[] }[] = [
       {
         name: 'Lupa (Windows)',
         detail: 'Agranda toda la pantalla o una parte, en cualquier programa.',
-        source: {
-          name: 'Soporte de Microsoft',
-          url: 'https://support.microsoft.com/es-es/windows/usar-la-lupa-para-ver-mejor-los-elementos-de-la-pantalla-414948ba-8b1c-d3bd-8615-0e5e32204198',
-        },
+        source: microsoft('windows/usar-la-lupa-para-ver-mejor-los-elementos-de-la-pantalla-414948ba-8b1c-d3bd-8615-0e5e32204198'),
       },
     ],
   },
@@ -72,20 +70,17 @@ export const TOOLS: { title: string; tools: Tool[] }[] = [
       {
         name: 'TalkBack (Android)',
         detail: 'Lector de pantalla que ya viene en el teléfono: te permite usarlo sin mirar.',
-        source: { name: 'Ayuda de Google', url: 'https://support.google.com/accessibility/android/answer/6283677?hl=es-419' },
+        source: google('accessibility/android/answer/6283677?hl=es-419'),
       },
       {
         name: 'VoiceOver (iPhone)',
         detail: 'El lector de pantalla del iPhone, también incluido.',
-        source: { name: 'Manual del iPhone', url: 'https://support.apple.com/es-lamr/guide/iphone/iph3e2e415f/ios' },
+        source: iphone('iph3e2e415f/ios'),
       },
       {
         name: 'Narrador (Windows)',
         detail: 'Lector de pantalla incluido en Windows: no hay que instalar nada.',
-        source: {
-          name: 'Soporte de Microsoft',
-          url: 'https://support.microsoft.com/es-es/windows/gu%C3%ADa-completa-del-narrador-e4397a0d-ef4f-b386-d8ae-c172f109bdb1',
-        },
+        source: microsoft('windows/gu%C3%ADa-completa-del-narrador-e4397a0d-ef4f-b386-d8ae-c172f109bdb1'),
       },
       {
         name: 'NVDA (Windows)',
@@ -95,7 +90,7 @@ export const TOOLS: { title: string; tools: Tool[] }[] = [
       {
         name: 'Lookout (Android)',
         detail: 'Usa la cámara para leer en voz alta un papel o decir qué objetos hay. Está en español y hay que descargarla.',
-        source: { name: 'Ayuda de Google', url: 'https://support.google.com/accessibility/android/answer/9031274?hl=es-419' },
+        source: google('accessibility/android/answer/9031274?hl=es-419'),
       },
       {
         name: 'Be My Eyes',
@@ -110,7 +105,7 @@ export const TOOLS: { title: string; tools: Tool[] }[] = [
       {
         name: 'Transcripción instantánea (Android)',
         detail: 'Escribe en la pantalla lo que se habla cerca del teléfono. Sirve en una consulta, si la otra persona está de acuerdo.',
-        source: { name: 'Ayuda de Google', url: 'https://support.google.com/accessibility/android/answer/9158064?hl=es-419' },
+        source: google('accessibility/android/answer/9158064?hl=es-419'),
       },
       {
         name: 'Intérprete de lengua de señas del Mides',

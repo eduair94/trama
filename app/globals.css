@@ -77,16 +77,18 @@
 @custom-variant folded (@media (width < 64rem));
 /*
  * Room for a side column. Letters of double size need double the width: the rem of a media query is the one of the
- * browser, which does not know of them.
+ * browser, which does not know of them. `:where` leaves it with the weight of any other variant.
  */
+@custom-variant usual-letters (:where(html:not([data-letra='doble'])) &);
+@custom-variant double-letters (:where(html[data-letra='doble']) &);
 @custom-variant beside {
   @media (width >= 54rem) {
-    html:not([data-letra='doble']) & {
+    @variant usual-letters {
       @slot;
     }
   }
   @media (width >= 108rem) {
-    html[data-letra='doble'] & {
+    @variant double-letters {
       @slot;
     }
   }
@@ -849,6 +851,12 @@
       @media (width < 54rem) {
         --covered: calc(var(--spacing-header) + 4.5rem);
       }
+      /* The same bar stays where the letters leave no room for the side column (`beside`). */
+      @media (width < 108rem) {
+        &[data-letra='doble'] {
+          --covered: calc(var(--spacing-header) + 4.5rem);
+        }
+      }
     }
   }
   /* The box and its buttons are one piece, and the whole of it says that somebody is writing. */
@@ -1009,8 +1017,11 @@ html[data-letra='mayor'] {
 }
 html[data-letra='doble'] {
   font-size: 200%;
-  /* On a computer the header has more than fits in one row of these letters: it takes two, and goes up with the page. */
-  @media (width >= 64rem) {
+}
+/* On a computer the header has more than fits in one row of these letters: it takes two, and goes up with the page. */
+@media (width >= 64rem) {
+  html:is([data-letra='mayor'], [data-letra='doble']) {
+    --spacing-header: 0rem;
     & body > header {
       position: relative;
       & > div {

@@ -217,13 +217,14 @@ test.describe('each one reads as they want', () => {
   /** The most that can be asked for at once, in the pages with more things side by side. */
   for (const [name, marks] of [
     ['big letters and wide spaces', 'letra.doble_espacio.amplio'],
+    ['the size before it and wide spaces', 'letra.mayor_espacio.amplio'],
     ['the highest contrast', 'letra.grande_espacio.amplio_colores.contraste_enlaces.subrayados'],
   ] as const)
-    for (const path of ['/', '/que-hacer', '/que-hacer/crisis-de-enojo', '/servicios', '/accesibilidad'])
+    for (const path of ['/', '/que-hacer', '/que-hacer/crisis-de-enojo', '/servicios', '/psiquiatras', '/asistente', '/accesibilidad'])
       test(`with ${name}, ${path} is whole`, async ({ page, context, baseURL }) => {
         await context.addCookies([{ name: 'lectura', value: marks, url: baseURL! }]);
         await page.goto(path);
-        for (const width of [320, 390, 900, 1100, 1440]) {
+        for (const width of [320, 390, 900, 1024, 1100, 1440]) {
           await page.setViewportSize({ width, height: 900 });
           expect.soft(await page.evaluate(sideways, 'body'), `${width}`).toEqual([]);
         }

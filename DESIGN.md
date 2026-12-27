@@ -84,7 +84,8 @@ arrows or the buttons, and closer with two fingers, a double tap or the buttons,
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide
 screen. `Heading symbol` puts the drawing of a subject on its band, only on a wide screen. A long list shows the first few
-and says how many there are; on a phone, `Ways`, `PageIndex` and the footer fold.
+and says how many there are; on a phone, `Ways`, `PageIndex` and the footer fold. What stands beside something uses the variant
+`beside`, not `md`: with letters of double size it waits for a wider screen.
 
 ## Type
 
