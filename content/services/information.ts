@@ -1,4 +1,15 @@
+import type { Source } from '@/lib/processes';
 import type { Service } from '@/lib/services';
+
+/** Why the Comisión de Contralor carries a caveat: since when it did not work, and who was named to it. */
+const COMMISSION_STOPPED: Source = {
+  name: 'INDDHH, internaciones en salud mental, abril de 2026, página 11 (menciona muertes de personas internadas)',
+  url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/Informe%20web%20notificaciones%20internaciones%20salud%20mental.pdf',
+};
+const COMMISSION_NAMED: Source = {
+  name: 'Presidencia, designación de integrantes, marzo de 2026',
+  url: 'https://www.gub.uy/presidencia/institucional/normativa/resolucion-sn026-designacion-para-integrar-comision-nacional-contralor',
+};
 
 export const INFORMACION: Service[] = [
   {
@@ -91,14 +102,8 @@ export const INFORMACION: Service[] = [
       'No funcionó desde agosto de 2025 hasta por lo menos marzo de 2026, cuando se nombró a nuevos integrantes. No encontramos si ya volvió a atender. La página del trámite se actualizó por última vez en diciembre de 2020.',
     checkedOn: '2026-12-27',
     sources: [
-      {
-        name: 'INDDHH, internaciones en salud mental, abril de 2026, página 11 (menciona muertes de personas internadas)',
-        url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/Informe%20web%20notificaciones%20internaciones%20salud%20mental.pdf',
-      },
-      {
-        name: 'Presidencia, designación de integrantes, marzo de 2026',
-        url: 'https://www.gub.uy/presidencia/institucional/normativa/resolucion-sn026-designacion-para-integrar-comision-nacional-contralor',
-      },
+      COMMISSION_STOPPED,
+      COMMISSION_NAMED,
       {
         name: 'gub.uy: denuncia sobre atención en salud mental',
         url: 'https://www.gub.uy/tramites/denuncia-atencion-salud-mental',
