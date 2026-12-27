@@ -46,7 +46,7 @@
               "title": "Lo que puede dar",
               "points": [
                 "En una depresión grave, se puede considerar si otros tratamientos no dieron resultado o si hace falta una respuesta rápida, por ejemplo porque la persona no come ni toma líquidos. Es lo que dice la guía de Inglaterra.[^nice-depresion]",
-                "La misma guía la acepta para la catatonia y para episodios de manía graves o muy largos, cuando lo demás no funcionó o hay riesgo de vida.[^nice]",
+                "Otra guía inglesa, de 2003, la acepta en la catatonia y en episodios de manía graves o muy largos, cuando lo demás no funcionó o hay riesgo de vida, y sólo para una mejoría rápida y de corto plazo.[^nice]",
                 "Suele empezar a hacer efecto antes que los antidepresivos, según el instituto de salud mental de Estados Unidos.[^nimh]"
               ]
             },
@@ -55,7 +55,8 @@
               "points": [
                 "Dolor de cabeza, malestar de estómago, dolor muscular, confusión y pérdida de memoria.[^nimh]",
                 "La memoria suele mejorar en los días y semanas siguientes, pero a veces el problema es más grave.[^nimh]",
-                "Los riesgos de una anestesia general.[^nice-depresion]",
+                "Una hoja del Vilardebó para pacientes, de hace más de veinte años, que el Ministerio adjuntó en 2023, dice más: la mayoría la recupera del todo a los seis a nueve meses, algunos recuerdos se pueden perder para siempre y a unos pocos les quedan problemas graves por meses o años.[^msp-2023]",
+                "Los riesgos de una anestesia general.[^nice-depresion] La muerte es muy poco frecuente, pero puede pasar.[^vilardebo-2006]",
                 "Suele hacer falta seguir con otro tratamiento para que la mejoría dure.[^nimh]"
               ]
             }
@@ -83,7 +84,7 @@
         {
           "type": "text",
           "text": [
-            "En 2023 una persona le pidió al Ministerio la cantidad de sesiones de 2022, los centros y los motivos. La respuesta: «se carece de la información solicitada». También explicó que los prestadores no están obligados a informarla de forma rutinaria.[^msp-2023] Ese mismo año, cuando preguntó una diputada, ASSE sí dio la cantidad de pacientes que atendió.[^asse-2023]",
+            "En 2023 una persona le pidió al Ministerio la cantidad de sesiones de 2022, los centros y los motivos. El Ministerio nombró dos centros de ASSE, el Vilardebó y el Ceremos, y esperaba la respuesta de otros. De la cantidad y los motivos contestó: «se carece de la información solicitada». También explicó que los prestadores no están obligados a informarla de forma rutinaria.[^msp-2023] Ese mismo año, cuando preguntó una diputada, ASSE sí dio la cantidad de pacientes que atendió.[^asse-2023]",
             "Con la tuya, otro sitio del mismo responsable que Trama, [reunió el caso](https://conlatuya.checkleaked.cc/investigaciones/casos/electroconvulsivoterapia-asse-sin-guia) y de ahí salió esta página. Cita a la diaria, que informó más de 3.300 sesiones en ASSE en 2022.[^con-la-tuya] No encontramos el documento de ASSE con ese número de sesiones. Estos son los datos que sí encontramos en documentos:"
           ]
         },
@@ -97,7 +98,7 @@
             },
             {
               "value": "1.103",
-              "label": "procedimientos en el Hospital Vilardebó en la primera mitad de 2020",
+              "label": "procedimientos en el Hospital Vilardebó en la primera mitad de 2020, con unos tres meses en que sólo se hicieron los urgentes, por la pandemia",
               "source": "mnp-2021"
             },
             {
@@ -110,7 +111,7 @@
         {
           "type": "text",
           "text": [
-            "No se pueden comparar entre sí: uno cuenta personas y los otros sesiones, en lugares y años distintos, y cada persona recibe varias. Tampoco dicen si se usa mucho o poco."
+            "No se pueden comparar entre sí: uno cuenta personas y los otros sesiones, en lugares y años distintos, y cada persona recibe varias. Tampoco dicen si se usa mucho o poco. Un artículo anterior, sobre pacientes de 2006, estimaba entre 14.000 y 15.000 sesiones por año entre Montevideo y el interior.[^vilardebo-2006] Ninguna de esas estimaciones es un registro oficial."
           ]
         },
         {
@@ -159,8 +160,8 @@
         {
           "type": "text",
           "text": [
-            "**Que falte una guía nacional no quiere decir que se haga sin reglas.** El Vilardebó y el Ceremos tenían protocolos propios, y varios hospitales, pautas de enfermería.[^mnp-2021] El problema es que cada lugar tiene las suyas.",
-            "Un ejemplo de lo que una guía tendría que resolver es la esquizofrenia. En el Vilardebó era uno de los principales motivos para indicarla.[^mnp-2021] La guía de Inglaterra dice que la evidencia no permite recomendar su uso general en la esquizofrenia.[^nice] El protocolo privado que mandó el Ministerio, que sigue a la asociación de psiquiatría de Estados Unidos, la pone entre las primeras indicaciones para algunas formas.[^msp-2023] Eso no prueba que esté mal indicada: muestra que las referencias no coinciden."
+            "**Que falte una guía nacional no quiere decir que no haya ninguna pauta, pero eran desparejas.** En 2020 el Ceremos tenía protocolo y el Vilardebó, uno de enfermería. Seis hospitales del interior dijeron que no tenían protocolo médico: Paysandú, Durazno, Melo, Rocha, Salto y Mercedes. Tres de ellos tenían pautas de enfermería.[^mnp-2021]",
+            "Un ejemplo de lo que una guía tendría que resolver es la esquizofrenia. En el Vilardebó era uno de los principales motivos para indicarla.[^mnp-2021] La guía inglesa de 2003 dice que la evidencia no permite recomendar su uso general en la esquizofrenia.[^nice] El protocolo privado que mandó el Ministerio, que sigue a la asociación de psiquiatría de Estados Unidos, la pone entre las primeras indicaciones para algunas formas.[^msp-2023] Eso no prueba que esté mal indicada: muestra que las referencias no coinciden."
           ]
         },
         {
@@ -180,7 +181,7 @@
           "type": "text",
           "text": [
             "La regla es que el permiso lo da la propia persona. Un familiar puede darlo en su lugar si ella está en «manifiesta imposibilidad» de hacerlo o no está psíquicamente apta. Si fue declarada incapaz, firma su representante legal.[^decreto-24] O sea: que firme otro puede ser legal, pero tendría que ser la excepción.",
-            "La INDDHH vio lo contrario. En la mayoría de los casos autorizaba un familiar o la dirección del hospital.[^mnp-2021] El Ceremos lo contó año por año:"
+            "En los centros de ASSE que revisó en 2019 y 2020, la INDDHH vio lo contrario. En la mayoría de los casos autorizaba un familiar o la dirección del hospital, y en la mayoría la información no mostró que se cumpliera del todo la ley.[^mnp-2021] El Ceremos lo contó año por año:"
           ]
         },
         {
@@ -204,7 +205,7 @@
           "rows": [
             ["La persona que lo recibió", 0, 0, 0],
             ["Un familiar de referencia", 0, 0, 0],
-            ["Curador de afuera de la institución", 6, 4, 1],
+            ["Curador de afuera de la institución (familiares)", 6, 4, 1],
             ["Dirección, como curadora", 7, 8, 5],
             ["Dirección, como representante legal", 17, 23, 16],
             ["Total de pacientes", 30, 35, 22]
@@ -214,9 +215,9 @@
         {
           "type": "text",
           "text": [
-            "No quedó en 2020. En las salas de hospitales generales que visitó entre 2021 y 2023, la INDDHH vio que en algunas el psiquiatra le explicaba el tratamiento a la persona, cuando era posible, pero firmaba la familia.[^salas] En 2025, en los pabellones del Ceremos que visitó, el permiso para los tratamientos que lo necesitan no lo daba «nunca» la persona usuaria. También reconoció acciones puntuales de respeto cuando alguien se negó.[^inddhh-2025]",
-            "ASSE describe la misma regla: firma el paciente y, si la gravedad del cuadro se lo impide, un familiar, un referente o el tutor. Le preguntaron qué porcentaje firma cada uno y contestó que no contaba con ese dato.[^asse-2023]",
-            "**Lo que no se puede decir.** Estos informes no prueban que se haya hecho a la fuerza ni que cada firma fuera ilegal. Muestran que la decisión casi nunca queda en manos de quien recibe el tratamiento."
+            "No quedó en 2020. En las salas de hospitales generales que visitó entre 2021 y 2023, la INDDHH vio que en algunas el psiquiatra le explicaba el tratamiento a la persona, cuando era posible, pero firmaba la familia.[^salas] En 2025, en los pabellones del Ceremos que visitó, el permiso para los tratamientos que lo necesitan no lo daba «nunca» la persona usuaria. El informe dice que allí este tratamiento se usaba poco, con muy pocos casos. También reconoció acciones puntuales de respeto cuando alguien se negó.[^inddhh-2025]",
+            "ASSE describe la misma regla: firma el paciente y, si la gravedad del cuadro se lo impide, un familiar, un referente o el tutor. Le preguntaron qué porcentaje firma cada uno y contestó que no contaba con ese dato.[^asse-2023] La lista de control del Vilardebó, de 2021, pide otra cosa: el consentimiento «por familiar o tutor», sin nombrar al paciente.[^msp-2023]",
+            "**Lo que no se puede decir.** Estos informes no prueban que se haya hecho a la fuerza ni que cada firma fuera ilegal. Muestran que, en los servicios de ASSE que se revisaron, pocas veces decidía quien recibía el tratamiento.[^mnp-2021] De las mutualistas no encontramos datos."
           ]
         }
       ]
@@ -228,7 +229,7 @@
         {
           "type": "text",
           "text": [
-            "ASSE informó que en 2022 se la aplicó a 4 adolescentes de 15 a 17 años.[^asse-2023] Antes, el Vilardebó había informado cinco varones de esas edades entre enero de 2018 y julio de 2020. En 2021 la INDDHH recomendó revisar esa práctica hasta eliminarla en menores de 18 años.[^noticia-2021]",
+            "ASSE informó que en 2022 se la aplicó a 4 adolescentes de 15 a 17 años.[^asse-2023] Antes, el Vilardebó había informado cinco varones de esas edades entre enero de 2018 y julio de 2020. En 2021 la INDDHH recomendó revisar esa práctica hasta eliminarla en menores de 18 años.[^noticia-2021] En sus visitas de 2021 a 2023 encontró que varias salas la aplicaban a adolescentes.[^salas]",
             "Tampoco acá hay una sola respuesta. La OMS y la ONU no la recomiendan en niñas y niños y piden prohibirla por ley.[^oms] En Estados Unidos está autorizada para la depresión grave desde los 13 años.[^nimh] No encontramos ninguna norma de Uruguay que fije una edad.",
             "Si se la proponen a tu hijo o hija, la ley pide el permiso del padre, la madre o el tutor, y también el suyo según su edad y cómo esté.[^ley-23]"
           ]
@@ -242,7 +243,7 @@
         {
           "type": "text",
           "text": [
-            "Podés preguntar todo lo que quieras, negarte a recibirlo y cambiar de idea en cualquier momento, aunque ya hayas firmado. Pueden actuar sin tu acuerdo en una urgencia o si hay riesgo grave para tu salud, y tiene que quedar escrito en la historia clínica.[^ley-11]"
+            "Podés preguntar todo lo que quieras, negarte a recibirlo y cambiar de idea en cualquier momento, aunque ya hayas firmado. Sin tu acuerdo sólo pueden actuar si una urgencia impide pedirlo, si hay un riesgo grave para tu salud que no permite esperar o si la enfermedad implica un riesgo cierto para la sociedad. Tiene que quedar escrito en la historia clínica.[^ley-11] Si consideran que no estás en condiciones de decidir, pueden pedirle la firma a un familiar.[^decreto-24]"
           ]
         },
         {
@@ -262,7 +263,7 @@
         {
           "type": "text",
           "text": [
-            "Las primeras tres respuestas no son un favor. El decreto de derechos de los pacientes las pide en todo procedimiento invasivo, por escrito y con la firma del profesional y del paciente.[^decreto-25]",
+            "Las primeras tres respuestas no son un favor. El decreto de derechos de los pacientes las pide por escrito, con la firma del profesional y del paciente, en los procedimientos invasivos.[^decreto-25] La INDDHH usó ese decreto para evaluar los permisos de este tratamiento.[^mnp-2021]",
             "Si firma un familiar, preguntá por qué no puede firmar la persona y pedí que igual se lo expliquen. En [la guía de derechos](/guia) está cómo reclamar y en [la ley explicada](/ley-de-salud-mental), qué te corresponde."
           ]
         }
@@ -275,8 +276,9 @@
         {
           "type": "text",
           "text": [
-            "El estudio más grande que encontramos con pacientes de Uruguay revisó las historias de 323 personas tratadas en el Vilardebó en 2006. Respondió bien el 82,7 %, y hubo complicaciones en el 13,3 % de las series.[^vilardebo-2006]",
-            "No alcanza para saber cuánto sirve. No se comparó con pacientes que no la recibieron, y los propios autores aclaran que no pueden atribuir la mejoría sólo a esto, porque todos tomaban también medicación. Dos de los pacientes fallecieron ese año y la causa no estaba en la historia clínica, así que no se pudo saber si hubo relación. El mismo artículo cita un registro nacional anterior: 2 muertes en 100.425 tratamientos.[^vilardebo-2006]",
+            "El estudio más grande que encontramos con pacientes de Uruguay revisó las historias de 323 personas tratadas en el Vilardebó en 2006. Respondió bien el 82,7 %, según lo que anotó en la historia el psiquiatra tratante, y hubo complicaciones en el 13,3 % de las series.[^vilardebo-2006]",
+            "No alcanza para saber cuánto sirve. No se comparó con pacientes que no la recibieron, y los propios autores aclaran que no pueden atribuir la mejoría sólo a esto, porque todos tomaban también medicación. Dos de los pacientes fallecieron ese año y la causa no estaba en la historia clínica, así que no se pudo saber si hubo relación. El mismo artículo cita datos de los años 80, presentados en un congreso: 2 muertes en 100.425 tratamientos. No pudimos leer el original.[^vilardebo-2006]",
+            "Entre 2018 y 2020 los servicios de ASSE no registraron muertes durante la aplicación ni enseguida después. El Vilardebó informó que en 2019 un paciente tuvo un evento adverso, fue trasladado a otro centro y falleció. La INDDHH no dice la causa.[^mnp-2021]",
             "Por eso está entre las preguntas de [qué falta investigar](/investigacion/que-falta#electroconvulsoterapia), con los trabajos que hay y un estudio posible. Lo primero que hace falta no es un ensayo: es un registro nacional que cuente a cuántas personas se les hace, por qué, quién autorizó y cómo quedaron."
           ]
         }
@@ -307,7 +309,7 @@
   "sources": [
     {
       "id": "mnp-2021",
-      "name": "Terapia electroconvulsiva en Uruguay, informe de 2021, páginas 34, 41 a 45, 52, 56, 59, 62 y 71",
+      "name": "Terapia electroconvulsiva en Uruguay, informe de 2021, páginas 34, 41 a 45, 52, 54, 56, 59, 60, 62, 66, 70 y 71",
       "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/Terapia%20electroconvulsiva%20en%20Uruguay_0.pdf",
       "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
       "kind": "oficial",
@@ -329,7 +331,12 @@
         "Curadores externos a la institución 6 4 1",
         "Curadores internos (Dirección de la institución) 7 8 5",
         "Representante legal (Dirección de la institución) 17 23 16",
-        "Total de pacientes que recibieron ect 30 35 22"
+        "Total de pacientes que recibieron ect 30 35 22",
+        "en 2019 un paciente presentó un evento adverso que requirió su traslado a otro centro, donde ocurrió el fallecimiento",
+        "reportaron que no contaban con protocolos médicos para la aplicación de la ect",
+        "las sesiones de terapia electroconvulsiva fueron suspendidas, excepto ante situaciones de urgencia",
+        "la información obtenida no evidenció el cumplimiento cabal de la normativa vigente",
+        "pocas veces inciden en la decisión terapéutica"
       ]
     },
     {
@@ -352,7 +359,7 @@
     },
     {
       "id": "msp-2023",
-      "name": "Respuesta a un pedido de acceso a la información, expediente 5304 de 2023",
+      "name": "Respuesta a un pedido de acceso a la información, expediente 5304 de 2023, páginas 7, 8, 18, 19 y 20 (las tres últimas, escaneadas)",
       "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-10/respuesta%20y%20resoluci%C3%B3n%205304_removed%20%281%29.pdf",
       "by": "Ministerio de Salud Pública",
       "kind": "oficial",
@@ -408,6 +415,7 @@
       "quotes": [
         "en muchos casos, la dirección del Hospital para personas declaradas incapaces), nunca por la persona usuaria",
         "se reconocen acciones puntuales de respeto de la voluntad de los usuarios",
+        "El uso de tec es limitado, con muy pocos casos reportados en tratamiento",
         "Durante 2025, no se registró la presencia de abogados defensores"
       ]
     },
@@ -430,6 +438,7 @@
       "quotes": [
         "Este puede ser revocado en cualquier momento",
         "El paciente tiene derecho a negarse a recibir atención médica y a que se le expliquen las consecuencias de la negativa para su salud",
+        "cuando las circunstancias no permitan demora por existir riesgo grave para la salud del paciente, o cuando se esté frente a patologías que impliquen riesgo cierto para la sociedad que integra",
         "de todo lo cual se dejará precisa constancia en la historia clínica"
       ]
     },
@@ -492,7 +501,9 @@
         "El 82,7% de los pacientes respondió al tratamiento, no pudiendo afirmar que esta respuesta se deba exclusivamente a la ECT",
         "Un 13,3% de las series presentó complicaciones",
         "Dos de los pacientes de la muestra fallecieron en el transcurso de 2006, no pudiendo atribuir la causa de estas muertes al tratamiento, ya que esta información no fue consignada en la historia",
-        "en 100.425 tratamientos realizados en 15 años en la década del 80, hubo 2 muertes"
+        "en 100.425 tratamientos realizados en 15 años en la década del 80, hubo 2 muertes",
+        "la tasa de mortalidad es muy baja",
+        "se realizan entre 14.000-15.000 sesiones por año entre Montevideo y el interior"
       ]
     },
     {
@@ -510,7 +521,7 @@
     },
     {
       "id": "nice",
-      "name": "Guía sobre la electroconvulsoterapia, Inglaterra",
+      "name": "Guía sobre la electroconvulsoterapia, Inglaterra, 2003 (parte sin cambios en 2009)",
       "url": "https://www.nice.org.uk/guidance/ta59/chapter/1-Guidance",
       "by": "NICE",
       "kind": "salud",
@@ -519,6 +530,8 @@
       "quotes": [
         "after an adequate trial of other treatment options has proven ineffective and/or when the condition is considered to be potentially life-threatening",
         "a prolonged or severe manic episode",
+        "26 April 2003",
+        "is used only to achieve rapid and short-term improvement of severe symptoms",
         "The current state of the evidence does not allow the general use of ECT in the management of schizophrenia to be recommended"
       ]
     },
