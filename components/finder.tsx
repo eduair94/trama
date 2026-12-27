@@ -184,6 +184,7 @@ export function Finder({ className }: { className?: string }) {
                 <p role="status" className="sr-only">
                   {q && known && (known.found.length ? `${known.found.length} resultados` : 'No encontramos nada con esas palabras')}
                 </p>
+                {q && known?.instead && <p className="px-3 py-2 wrap-anywhere">Lo que encontramos con «{known.instead}»:</p>}
                 {q && known && !known.found.length && <p className="px-3 py-2">No encontramos nada con esas palabras.</p>}
                 <Autocomplete.List aria-label="Resultados">
                   {(way: Way) => (

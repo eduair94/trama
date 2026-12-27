@@ -179,7 +179,7 @@ const HELP_PAGES: From[] = [
   { href: '/familias', title: 'Guía para familiares' },
 ];
 
-const pagesFor = (question: string, size = 6): From[] => searchAll(question, size).map(({ id, title }) => ({ href: id, title }));
+const pagesFor = (question: string, size = 6): From[] => searchAll(question, size).hits.map(({ id, title }) => ({ href: id, title }));
 /** What the reader can do about it. */
 const WHY: Record<Reason, (name: string) => string> = {
   key: (name) => `${name} no aceptó tu clave. Revisala, o elegí otra forma de contestar acá abajo.`,
@@ -253,7 +253,7 @@ async function write(
   tell: (event: Event) => void,
 ) {
   // Apart: the words of «¿qué es esto y qué puedo hacer?» would hide those of the picture.
-  const both = topic ? [...searchAll(topic, 4), ...searchAll(question, 3)] : searchAll(question, 6);
+  const both = topic ? [...searchAll(topic, 4).hits, ...searchAll(question, 3).hits] : searchAll(question, 6).hits;
   const found = both.filter(({ id }, at) => both.findIndex((one) => one.id === id) === at);
   const first = JSON.stringify(found);
   evidence.add(found, first);

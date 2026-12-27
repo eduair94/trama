@@ -95,6 +95,7 @@ const PAGES = [
   '/buscar?q=ansiedad',
   '/buscar?q=me+quiero+morir',
   '/buscar?q=nadaquever',
+  '/buscar?q=deprecion',
   '/cuenta',
   '/cuenta?estado=correo',
   '/cuenta?estado=borrada',

@@ -111,17 +111,17 @@ export interface Hit {
   text: string;
 }
 const pageAt = (href: string) => href.split('#')[0]!;
-/** The whole site: the entries that carry the words, and the passages of the pages that answer. */
-export function searchAll(query: string, size: number): Hit[] {
+/** The whole site: the entries that carry the words, and the passages of the pages that answer. With `instead`, for those words. */
+export function searchAll(query: string, size: number): { hits: Hit[]; instead?: string } {
   const votes = new Map<string, { worth: number; hit: Omit<Hit, 'url'> }>();
-  const { groups, nearly } = searchSite(query);
+  const { groups, nearly, instead } = searchSite(query);
   groups.forEach(({ found }, group) =>
     found.slice(0, size).forEach(({ href, title, text: summary }, at) => {
       const worth = vote(group + at) * (nearly ? 0.5 : 1);
       votes.set(href, { worth, hit: { id: href, title, text: summary ?? '' } });
     }),
   );
-  findPassages(query, size * 2, 1).forEach(({ href, title, heading, text: said }, at) => {
+  findPassages(instead ?? query, size * 2, 1).forEach(({ href, title, heading, text: said }, at) => {
     const known = votes.get(href) ?? votes.get(pageAt(href));
     if (known) votes.delete(known.hit.id);
     votes.set(href, {
@@ -129,12 +129,13 @@ export function searchAll(query: string, size: number): Hit[] {
       hit: { id: href, title: heading ? `${title}: ${heading}` : title, text: clip(said.replaceAll('\n', ' '), 500) },
     });
   });
-  const danger = inDanger(query);
-  return [...votes.values()]
+  const danger = inDanger(query) || inDanger(instead);
+  const hits = [...votes.values()]
     .filter(({ hit }) => !(danger && (NOT_NOW.test(hit.id) || pageAt(hit.id) === '/')))
     .sort((a, b) => b.worth - a.worth)
     .slice(0, size)
     .map(({ hit }) => ({ ...hit, url: absolute(hit.id) }));
+  return { hits, instead };
 }
 
 const phoneText = ({ number, note }: { number: string; note?: string }) => (note ? `${number} (${note})` : number);
@@ -244,7 +245,10 @@ export const TOOLS: Tool[] = [
     title: 'Buscar en todo el sitio',
     description: `Searches everything ${SITE.name} publishes about mental health in Uruguay: how to get help, services, benefits and paperwork, rights, the mental health law, disorders and addictions, psychiatrists, apps, research, official commitments and news. Returns pages with the passage that answers, best first. Start here; then use fetch to read a page whole. Write the query in Spanish, with the few words that matter ("internación involuntaria", "pensión por invalidez requisitos").`,
     input: z.object({ query: text('What to look for, in Spanish.'), limit: limit(20, 8) }),
-    run: ({ query, limit: size }) => ({ results: searchAll(query, size) }),
+    run: ({ query, limit: size }) => {
+      const { hits, instead } = searchAll(query, size);
+      return { results: hits, instead };
+    },
   }),
   tool({
     name: 'fetch',
@@ -592,14 +596,15 @@ export const toolAt = (path: string) => TOOLS.find((one) => one.path === path);
 
 /**
  * What a tool answers, with who to call before it whenever the site would show it: to words that tell of somebody in
- * trouble, when nothing was found for them, to anything about suicide, and with a page that never travels without it.
+ * trouble, when nothing was found for them as they were typed, to anything about suicide, and with a page that never travels without it.
  */
 export function answerOf({ run, name }: Tool, input: Record<string, unknown>): object {
-  const result = run(input) as { results?: unknown[]; id?: string };
+  const { instead, ...result } = run(input) as { results?: unknown[]; id?: string; instead?: string };
   if (name === 'help_lines') return result;
   const words = typeof input.query === 'string' ? input.query : undefined;
   const delicate = name === 'fetch' && cardOf(result.id!)?.sensitive;
-  const first = delicate || helpGoesFirst(words, result.results?.length === 0) || isAboutSuicide(JSON.stringify(result));
+  const first =
+    delicate || helpGoesFirst(words, result.results?.length === 0 || Boolean(instead)) || isAboutSuicide(JSON.stringify(result));
   return first ? { help_first: HELP_FIRST, ...result } : result;
 }
 

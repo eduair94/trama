@@ -265,5 +265,14 @@ test('the box of the header sees danger in all that was typed, and takes anythin
     POST(new Request('https://trama.invalid/api/buscar', { method: 'POST', body, headers: { origin: 'https://trama.invalid' } }));
   const long = await type(JSON.stringify({ q: `${'palabra '.repeat(15)}suicidio` }));
   expect(await long.json()).toMatchObject({ help: true });
+  // With a letter wrong something is found: the help line stays, and it says for which words.
+  for (const [q, instead] of [
+    ['sucidio', 'suicidio'],
+    ['autolecion', 'autolesión'],
+    ['nesesito alluda', undefined],
+  ])
+    expect(await (await type(JSON.stringify({ q }))).json(), q).toMatchObject({ help: true, ...(instead && { instead }) });
+  expect(ask('search', { query: 'sucidio' })).toHaveProperty('help_first');
+  expect(ask('search', { query: 'deprecion' })).toHaveProperty('help_first');
   for (const body of ['null', '{', '[]']) expect(await (await type(body)).json()).toEqual({ help: false, found: [] });
 });

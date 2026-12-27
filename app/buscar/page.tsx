@@ -42,9 +42,9 @@ const SHOWN = 4;
 
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
   const q = wordsFrom((await searchParams).q);
-  const danger = inDanger(q);
-  const { groups, total, nearly } = searchSite(q ?? '');
-  const helpFirst = helpGoesFirst(q, !total || nearly);
+  const { groups, total, nearly, instead } = searchSite(q ?? '');
+  const danger = inDanger(q) || inDanger(instead);
+  const helpFirst = helpGoesFirst(q, !total || nearly || Boolean(instead));
   return (
     <>
       <Heading title={q && !danger ? `«${q}»` : 'Buscar en Trama'}>
@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           helpFirst ? (
             <>
               <HelpBox />
-              {isCrisis(q) && <Emergency />}
+              {(isCrisis(q) || isCrisis(instead)) && <Emergency />}
             </>
           ) : undefined
         }
@@ -79,9 +79,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 ? 'No tenés que resolverlo a solas. Acá hay quien puede ayudar:'
                 : !total
                   ? `No encontramos nada con «${q}».`
-                  : nearly
-                    ? 'Nada tiene todas esas palabras. Esto es lo que más se acerca:'
-                    : `${plural(total, 'resultado', 'resultados')} con «${q}».`}
+                  : instead
+                    ? `No hay nada con «${q}». Esto es lo que encontramos con «${instead}»:`
+                    : nearly
+                      ? 'Nada tiene todas esas palabras. Esto es lo que más se acerca:'
+                      : `${plural(total, 'resultado', 'resultados')} con «${q}».`}
             </p>
             {!danger && <AskLink question={q}>Preguntarle a la IA de Trama</AskLink>}
           </div>

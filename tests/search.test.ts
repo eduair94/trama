@@ -8,7 +8,7 @@ const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
 const { searchSite } = await import('@/lib/search');
-const { helpGoesFirst, inDanger } = await import('@/lib/words');
+const { helpGoesFirst, inDanger, isCrisis } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -78,6 +78,10 @@ describe('whoever may be in danger gets who can help first', () => {
     'mi hijo se corta',
     'quiero dormir y no despertar',
     'quiero dormir para siempre',
+    'no kiero vivir',
+    'no qiero vibir mas',
+    'kiero desaparecer',
+    'me kiero aorcar',
   ])('%s', (q) => {
     expect(inDanger(q)).toBe(true);
     const { groups } = searchSite(q);
@@ -135,6 +139,61 @@ test('with a word that nothing has, what has the others is shown and said', () =
   expect(nearly).toBe(true);
   expect(total).toBeGreaterThan(0);
   expect(searchSite('xyzxyz')).toEqual({ groups: [], total: 0, nearly: false });
+});
+
+describe('a word as it sounds, or typed in a hurry, still leads to its page', () => {
+  test.each([
+    ['deprecion', 'depresión', '/trastornos/depresion'],
+    ['anciedad', 'ansiedad', '/trastornos/ansiedad'],
+    ['esquisofrenia', 'esquizofrenia', '/trastornos/esquizofrenia-y-psicosis'],
+    ['trastorno vipolar', 'trastorno bipolar', '/trastornos/trastorno-bipolar'],
+    ['burnaut', 'burnout', '/trastornos/estres-laboral-y-burnout'],
+    ['Pencion por invalidez', 'pensión por invalidez', '/beneficios/pension-por-invalidez'],
+  ])('%s', (q, instead, href) => {
+    expect(searchSite(q).instead).toBe(instead);
+    expect(first(q)).toBe(href);
+  });
+  test('the everyday names lead there too', () => {
+    expect(first('TLP')).toBe('/trastornos/trastorno-limite-de-la-personalidad');
+    expect(all('ludopatia')).toContain('/adicciones/juego-y-apuestas');
+  });
+  test.each(['suicidio', 'autolesión', 'suicidarme'])('%s with a letter wrong is never taken for anything else', (right) => {
+    const letters = [...right];
+    const wrong = letters.flatMap((letter, at) => [
+      letters.toSpliced(at, 1),
+      letters.toSpliced(at, 0, letter),
+      letters.toSpliced(at, 2, letters[at + 1] ?? '', letter),
+      letters.toSpliced(at, 1, 'x'),
+    ]);
+    for (const typed of wrong.map((one) => one.join(''))) {
+      const { instead, groups } = searchSite(typed);
+      expect(isCrisis(typed) || isCrisis(instead), `${typed}: ${instead}`).toBe(true);
+      expect(groups.length, typed).toBeGreaterThan(0);
+    }
+    expect(all('sucidio')).not.toContain('/beneficios/subsidio-por-enfermedad');
+  });
+  test('an ordinary word that the site does not have is not taken for another, nor for a person', () => {
+    for (const q of [
+      'rabia',
+      'perro',
+      'porro',
+      'carrera',
+      'quiniela',
+      'viuda',
+      'preso',
+      'matemática',
+      'película',
+      'mascota',
+      'viaje',
+      'presión alta',
+      'atarse los cordones',
+      'matear',
+    ])
+      expect(searchSite(q).instead, q).toBeUndefined();
+  });
+  test('a word that the site has, or that is like none, is left alone', () => {
+    for (const q of ['depresión', 'toc', 'xyzxyz', 'pensión invalidez xyzxyz', '']) expect(searchSite(q).instead, q).toBeUndefined();
+  });
 });
 
 test('nothing typed, signs and words that say nothing do not fail', () => {

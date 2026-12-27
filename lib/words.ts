@@ -32,6 +32,15 @@ const bare = (q: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+/** The same as it is written in a hurry: "kiero", "qiero", "no keria", "vibir", "aorcarme". */
+const HURRY: [RegExp, string][] = [
+  [/\b(?:k|q(?!u))(?=[ei])/g, 'qu'],
+  [/\baorc/g, 'ahorc'],
+  [/\b[bv]i[bv]i(?=r|en)/g, 'vivi'],
+  [/\bbida\b/g, 'vida'],
+];
+const heard = (q: string) => HURRY.reduce((text, [typed, word]) => text.replace(typed, word), bare(q));
+
 const HARM = '(matar|cortar|lastimar|ahorcar|colgar|tirar|envenenar)';
 const WISH = '(quiero|quisiera|quise|queria|voy a|iba a|intente|pienso|pense en|gustaria|dan? ganas de|trate de)';
 /** What people cut that is not themselves: this site is also about pensions and medicines. */
@@ -73,15 +82,36 @@ const IN_DANGER = new RegExp(DANGER.join('|'));
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') => IN_DANGER.test(bare(q));
+export const inDanger = (q = '') => IN_DANGER.test(heard(q));
 /** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
 export const isCrisis = (q = '') =>
   inDanger(q) || /sui[sc]id|autoles|autoelimin|\bse mat(a|an|en|o|aron)\b|mano propia|propia mano/.test(bare(q));
 
+/** The words of a crisis, for the search to know them with a letter wrong before it takes them for any other. */
+export const CRISIS_WORDS = [
+  ...[
+    'suicidio',
+    'suicidios',
+    'suicida',
+    'suicidar',
+    'suicidarme',
+    'suicidarse',
+    'suicidó',
+    'autolesión',
+    'autolesiones',
+    'autolesionarse',
+  ],
+  ...['morir', 'morirme', 'matar', 'matarme', 'matarse', 'ahorcarme', 'ahorcarse', 'sobredosis'],
+];
+
+/** One letter from those, and right as they are. */
+const ORDINARY = new Set('atar atarse atarme catar marear matear mutar natar tatar morar morin'.split(' '));
+export const isOrdinary = (word: string) => ORDINARY.has(word);
+
 /** Whoever writes about themselves or theirs, and not the name of something. */
 const PERSONAL = /\b(me|mi|mis|yo|no|quiero|quisiera|soy|estoy|siento|tengo)\b/;
 /** Whether the help line goes before the answer: in a crisis, when the answer is `poor`, and to whoever tells what happens to them. */
-export const helpGoesFirst = (q = '', poor = false) => Boolean(q) && (poor || isCrisis(q) || PERSONAL.test(bare(q)));
+export const helpGoesFirst = (q = '', poor = false) => Boolean(q) && (poor || isCrisis(q) || PERSONAL.test(heard(q)));
 
 /** The word without its ending, so "psicólogo" finds "psicología" and "talleres" finds "taller". What is left keeps five letters. */
 export const stem = (word: string) => word.replace(/^(.{5,}?)(es|[aeo]s|[aeos])$/, '$1');

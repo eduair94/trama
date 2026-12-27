@@ -1,3 +1,4 @@
+import { ALSO_NAMED } from '@/content/also-named';
 import { APPS } from '@/content/apps';
 import { BENEFITS } from '@/content/benefits';
 import { CONCERNS } from '@/content/concerns';
@@ -19,9 +20,10 @@ import { lone, withFilters } from './filters';
 import { PAGES, type PagePath } from './pages';
 import { addressOf as psychiatristsAt, DEPARTMENT_PAGES, PSYCHIATRISTS } from './psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
+import { nearest, oneAway, sameSound } from './spelling';
 import { findStories } from './stories';
 import { plain } from './text';
-import { alsoCalled, inDanger, isCrisis, isEmpty, stem, tellingOf } from './words';
+import { alsoCalled, CRISIS_WORDS, inDanger, isCrisis, isEmpty, isOrdinary, stem, tellingOf } from './words';
 
 /* One search over the whole site. What is written by hand is read once into memory; the news have their own index. */
 
@@ -62,12 +64,15 @@ const textsIn = (content: unknown): string[] =>
       : [];
 /** Letters and numbers, with a space before each word: " centro diurno ". */
 const comparable = (text: string) => ` ${plain(text).replace(/[^a-z0-9]+/g, ' ')} `;
+/** The other names of the index from A to Z are as good as its title. */
+const namesOf = (href: string) =>
+  Object.entries(ALSO_NAMED).flatMap(([address, names]) => (address.replace(/#.*/, '') === href ? names : []));
 const entry = (group: Group, href: string, title: string, text: string | undefined, rest = ''): Entry => ({
   group,
   href,
   title,
   text,
-  parts: [comparable(title), comparable(text ?? ''), comparable(rest)],
+  parts: [comparable([title, ...namesOf(href)].join(' ')), comparable(text ?? ''), comparable(rest)],
 });
 
 /** What the pages with a fixed address say beyond their description. */
@@ -198,6 +203,8 @@ export interface Answer {
   total: number;
   /** Nothing has all the words: this is what has the most of them. */
   nearly: boolean;
+  /** Nothing has a word as it was typed: this is the search that was answered. */
+  instead?: string;
 }
 
 const STORIES = 5;
@@ -239,7 +246,71 @@ function whoHelps(): Part[] {
 /** What somebody in danger does not get: figures, news, commitments, or a person by name. */
 export const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
 
+/** Words as they are written, by how they are compared. Of two ways to write one, the first. */
+type Words = Map<string, string>;
+function written(words: Iterable<string>): Words {
+  const known: Words = new Map();
+  for (const word of words) if (!known.has(plain(word))) known.set(plain(word), word);
+  return known;
+}
+const CRISIS = written(CRISIS_WORDS);
+/** The words of the titles: those of the subjects, the most used before, and apart the names of people. */
+let vocabulary: { version: string; subjects: Words; people: Words } | undefined;
+function knownWords() {
+  const version = articlesVersion();
+  if (vocabulary?.version !== version) {
+    const times = new Map<string, number>();
+    const people = new Set<string>();
+    for (const { group, href, title } of all())
+      for (const word of [title, ...namesOf(href)]
+        .join(' ')
+        .toLowerCase()
+        .match(/[\p{L}\p{N}]+/gu) ?? []) {
+        if (plain(word).length < 4 || isEmpty(plain(word))) continue;
+        if (group === 'psiquiatras') people.add(word);
+        else times.set(word, (times.get(word) ?? 0) + 1);
+      }
+    const subjects = [...times].sort(([, a], [, b]) => b - a).map(([word]) => word);
+    vocabulary = { version, subjects: written(subjects), people: written(people) };
+  }
+  return vocabulary;
+}
+/**
+ * The word that was meant. A crisis goes before whatever is as close: "sucidio" is one letter from "suicidio" and from
+ * "subsidio". Nobody who types an ordinary word is sent to a person by name, unless it sounds the same.
+ */
+function meant(word: string) {
+  if (isOrdinary(word)) return undefined;
+  const { subjects, people } = knownWords();
+  const from = (words: Words, find: (word: string, known: string[]) => string | undefined) => {
+    const found = find(word, [...words.keys()]);
+    return found && words.get(found);
+  };
+  return (
+    from(CRISIS, sameSound) ?? from(subjects, sameSound) ?? from(CRISIS, oneAway) ?? from(subjects, nearest) ?? from(people, sameSound)
+  );
+}
+/** What was typed, with the words that nothing has changed for the ones that were meant. Nothing when there are none. */
+function mended(q: string) {
+  const mends = new Map<string, string>();
+  for (const word of tellingOf(q)) {
+    if (all().some((candidate) => worthOf(candidate, word)) || findStories({ words: word, size: 1 }).total) continue;
+    const right = meant(word);
+    if (right) mends.set(word, right);
+  }
+  return mends.size ? q.replace(/[\p{L}\p{N}]+/gu, (typed) => mends.get(plain(typed)) ?? typed) : undefined;
+}
+
 export function searchSite(q: string): Answer {
+  const typed = answerTo(q);
+  // Whoever may be in danger gets who can help, whatever the spelling.
+  if (inDanger(q) || (typed.total && !typed.nearly)) return typed;
+  const instead = mended(q);
+  const better = instead ? answerTo(instead) : undefined;
+  return better?.total && (!better.nearly || !typed.total || isCrisis(instead)) ? { ...better, instead } : typed;
+}
+
+function answerTo(q: string): Answer {
   const { groups, total, nearly } = searchWords(q);
   if (!isCrisis(q)) return { groups, total, nearly };
   // Who helps, and after it what the site says with those words: they may be about a panic attack, or a pension.
