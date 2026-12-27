@@ -1,6 +1,6 @@
 import type { Source } from '@/lib/processes';
 import type { Place } from '@/lib/situations';
-import { NATIONAL_LINE } from '../help';
+import { INAU, LINES, NATIONAL_LINE } from '../help';
 
 /* The pages the guides of `/que-hacer` summarise, and the places most of them send to. */
 
@@ -105,39 +105,47 @@ export const NIDA: Source = {
   url: 'https://nida.nih.gov/es/publicaciones/las-drogas-el-cerebro-y-la-conducta-la-ciencia-de-la-adiccion/tratamiento-y-recuperacion',
 };
 
-/* Phones: read on the pages of `content/help.ts`; the 105, on https://inau.gub.uy/linea-azul. */
+/** The page of a line of `/ayuda`. */
+const sourceOf = (number: string) => LINES.find(({ numbers }) => numbers.includes(number))!.source;
 export const MEDICAL_EMERGENCY: Place = {
   phone: '105',
+  source: INAU,
   name: 'Emergencia médica',
   why: 'Atiende urgencias de salud las 24 horas. Si tenés emergencia móvil, también podés llamar a la tuya.',
 };
 export const CRISIS_LINE: Place = {
   phone: NATIONAL_LINE.number,
+  source: sourceOf(NATIONAL_LINE.number),
   name: 'Línea de Prevención del Suicidio',
   why: 'Atienden profesionales las 24 horas. También podés llamar por alguien que te preocupa.',
 };
 export const SUPPORT_LINE: Place = {
   phone: '0800 1920',
+  source: sourceOf('0800 1920'),
   name: 'Apoyo emocional',
   why: 'Para hablar cuando la estás pasando mal, aunque no haya una emergencia. Las 24 horas.',
 };
 export const DRUGS_LINE: Place = {
   phone: '*1020',
+  source: sourceOf('*1020'),
   name: 'Drogas: información y apoyo',
   why: 'Orienta las 24 horas a quien consume, a su familia y a cualquiera que tenga dudas. Es desde un celular: de un teléfono fijo, 2309 1020.',
 };
 export const VIOLENCE_LINE: Place = {
   phone: '0800 4141',
+  source: sourceOf('0800 4141'),
   name: 'Violencia doméstica hacia mujeres',
   why: 'Si en tu casa hay golpes, amenazas o miedo, te ayudan a pensar cómo cuidarte. También puede llamar alguien cercano.',
 };
 export const CHILDREN_LINE: Place = {
   phone: '0800 5050',
+  source: sourceOf('0800 5050'),
   name: 'Línea Azul',
   why: 'Si alguien menor de 18 está siendo maltratado o descuidado. De lunes a viernes de 8 a 20; sábados y domingos de 9 a 19. Fuera de ese horario, si hay peligro, al 911.',
 };
 export const ELDERS_LINE: Place = {
   phone: '098 846 943',
+  source: sourceOf('098 846 943'),
   name: 'Maltrato a personas mayores',
   why: 'Si tenés más de 65 años y alguien de tu familia te maltrata. De lunes a viernes de 9 a 15: no es una línea de crisis.',
 };

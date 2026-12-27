@@ -53,7 +53,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const answer = kept.get(ANSWER_COOKIE)?.value;
   const reading = readingMarks(readingFrom(kept.get(READING_COOKIE)?.value));
   const asked = await headers();
-  const ask = companies(tools) && !hasAnswered(answer) && !refusesSharing(asked);
+  // How somebody reads can say that they see little or find it hard: whoever keeps it is neither measured nor asked.
+  const reads = Object.keys(reading).length > 0;
+  const ask = companies(tools) && !reads && !hasAnswered(answer) && !refusesSharing(asked);
   return (
     // The mark is for Next: a new page starts at its top at once, and only an #anchor inside a page moves smoothly.
     <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${atkinson.variable}`} {...reading}>
@@ -81,7 +83,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <Wave />
         <ReadingRuler />
         <AsWritten mark="/email_off" />
-        {hasAgreed(answer, asked) && <Measurement {...tools} />}
+        {!reads && hasAgreed(answer, asked) && <Measurement {...tools} />}
       </body>
     </html>
   );

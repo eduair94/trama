@@ -388,3 +388,33 @@ test('nobody is asked for anything on the pages for asking for help, nor when th
   expect((await context.cookies()).map(({ name, value }) => [name, value])).toEqual([['medicion', 'no']]);
   await context.close();
 });
+
+test('how somebody reads is not told: neither what they press nor what they chose', async ({ page, context }) => {
+  const outside = await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  for (const name of ['Leer mejor', 'Escuchar']) {
+    await page.goto('/noticias');
+    await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
+    expect(await refused(page)).toBe(false);
+    // Whoever listens at the page, as Clarity does, does not get to hear of the press before the way out is closed.
+    const button = page.locator('main').getByRole('button', { name });
+    await button.dispatchEvent('mousedown');
+    expect(await refused(page), name).toBe(true);
+    expect([await off(page), (await clarity(page)).at(-1)], name).toEqual([true, 'stop']);
+  }
+  await page.goto('/noticias');
+  await page.locator('main').getByRole('button', { name: 'Leer mejor' }).click();
+  await page.getByRole('dialog', { name: 'Leer mejor' }).getByRole('radio', { name: 'El doble', exact: true }).check();
+  // While they keep it, no page begins to measure.
+  const heard = outside.length;
+  for (const path of ['/noticias', '/', '/accesibilidad']) {
+    await page.goto(path);
+    await page.waitForTimeout(300);
+    expect([await sent(page), await question(page).count()], path).toEqual([[], 0]);
+  }
+  expect(outside.slice(heard)).toEqual([]);
+  await context.clearCookies({ name: 'lectura' });
+  await page.goto('/noticias');
+  await expect.poll(() => sent(page)).toEqual([['page_view', '/noticias']]);
+});

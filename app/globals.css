@@ -1006,13 +1006,14 @@ html[data-espacio='amplio'] {
     word-spacing: 0.16em;
   }
 }
-html[data-colores='claro'] {
-  color-scheme: light;
-}
-html:is([data-colores='oscuro'], [data-colores='contraste']) {
-  color-scheme: dark;
-}
+/* On paper, always as it is printed for everybody. */
 @media screen {
+  html[data-colores='claro'] {
+    color-scheme: light;
+  }
+  html:is([data-colores='oscuro'], [data-colores='contraste']) {
+    color-scheme: dark;
+  }
   html[data-colores='contraste'] {
     --color-paper: #000;
     --color-surface: #000;

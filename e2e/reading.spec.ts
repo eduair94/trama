@@ -68,6 +68,7 @@ test.describe('the page is read aloud', () => {
       for (let count = 0; fake.talking() && count < 2000; count++) fake.endOne();
     });
     await expect(bar(page)).toHaveCount(0);
+    await expect(listen(page)).toBeFocused();
     const texts = (await said(page)).map(({ text }) => text);
     expect(texts.length).toBeGreaterThan(80);
     const all = texts.join('\n');
@@ -104,6 +105,18 @@ test.describe('the page is read aloud', () => {
     await expect(page).toHaveURL(/\/que-hacer$/);
     await expect(bar(page)).toHaveCount(0);
     expect(await talking(page)).toBeUndefined();
+  });
+
+  test('and when they change to the other side of a guide, which has the same address', async ({ page }) => {
+    await withVoices(page, SPANISH);
+    await visit(page, '/que-hacer/crisis-de-enojo');
+    await listen(page).click();
+    await expect(bar(page)).toBeVisible();
+    await page.locator('main').getByRole('link', { name: 'Me pasa a mí' }).first().click();
+    await expect(page).toHaveURL(/\?para=mi$/);
+    await expect(bar(page)).toHaveCount(0);
+    await listen(page).click();
+    expect(await talking(page)).toBe('Exploté, o siento que voy a explotar');
   });
 
   test('without a voice of the device it says so, and never uses one from the internet', async ({ page }) => {
@@ -165,9 +178,23 @@ test.describe('each one reads as they want', () => {
     await better(page).click();
     await expect(panel(page).getByRole('radio', { name: 'El doble' })).toBeChecked();
     await panel(page).getByRole('button', { name: 'Volver todo a lo normal' }).click();
+    await expect(panel(page).getByRole('button', { name: 'Volver todo a lo normal' })).toBeFocused();
     expect([await size(), await paper()]).toEqual([usualSize, usualPaper]);
     await expect(panel(page).getByRole('radio', { name: 'Los de tu equipo' })).toBeChecked();
     expect((await context.cookies()).map(({ name }) => name)).not.toContain('lectura');
+  });
+
+  test('on paper, letters are dark whatever was chosen for the screen', async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: 'lectura', value: 'colores.contraste', url: baseURL! }]);
+    await page.goto('/que-hacer');
+    const ink = () => page.evaluate(() => getComputedStyle(document.body).color);
+    const chosen = await ink();
+    await page.emulateMedia({ media: 'print' });
+    const printed = await ink();
+    await context.clearCookies({ name: 'lectura' });
+    await page.goto('/que-hacer');
+    expect(await ink()).toBe(printed);
+    expect(chosen).not.toBe(printed);
   });
 
   test('the ruler follows the pointer, and does not get in the way', async ({ page }) => {
@@ -218,4 +245,11 @@ test('without JavaScript neither button shows, and the guide is whole', async ({
   await page.getByRole('link', { name: 'Es alguien cercano' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alguien cercano habla de morir');
   await page.close();
+});
+
+test('on a phone, first aid begins with the ambulance', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await visit(page, '/que-hacer/consumio-de-mas');
+  const first = await page.locator('main a[href^="tel:"]').evaluateAll((all) => all.slice(0, 3).map((link) => link.getAttribute('href')));
+  expect(first).toEqual(['tel:105', 'tel:911', 'tel:911']);
 });

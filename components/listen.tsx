@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { spansOf, spoken, voiceFrom } from '@/lib/aloud';
@@ -90,7 +90,8 @@ type State = 'off' | 'reading' | 'paused' | 'mute';
  * in general or today. It marks each sentence, and stops when the reader goes to another page.
  */
 export function Listen() {
-  const path = usePathname();
+  // With what it asks for: the two sides of a guide are the same address with another question.
+  const place = `${usePathname()}?${useSearchParams()}`;
   const [reading] = useReading();
   const [state, setState] = useState<State>('off');
   const pieces = useRef<Piece[]>([]);
@@ -99,6 +100,7 @@ export function Listen() {
   const turn = useRef(0);
   const voice = useRef<SpeechSynthesisVoice>(undefined);
   const opener = useRef<HTMLButtonElement>(null);
+  const bar = useRef<HTMLElement>(null);
   const main = useRef<HTMLButtonElement>(null);
   const rate = useRef(1);
   /** Held here while it is said: Chrome forgets one that nobody holds, and never tells that it ended. */
@@ -112,6 +114,8 @@ export function Listen() {
     hush();
     show(undefined);
     setState('off');
+    // The bar goes away: whoever was on one of its buttons goes back to where they began.
+    if (bar.current?.contains(document.activeElement)) opener.current?.focus({ preventScroll: true });
   }, [hush]);
 
   const say = useCallback(
@@ -152,23 +156,22 @@ export function Listen() {
       window.removeEventListener('pagehide', stop);
       stop();
     };
-  }, [path, stop]);
+  }, [place, stop]);
+  // Only when the bar appears: later the reader may be anywhere.
+  const open = state !== 'off';
   useEffect(() => {
-    if (state !== 'off') main.current?.focus({ preventScroll: true });
-    // Only when the bar appears: later the reader may be anywhere.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state === 'off']);
+    if (open) main.current?.focus({ preventScroll: true });
+  }, [open]);
 
   const start = async () => {
-    if (state !== 'off') return close();
+    if (open) return stop();
+    const asked = ++turn.current;
     voice.current = 'speechSynthesis' in window ? voiceFrom(await voicesOf()) : undefined;
+    // They went to another page while the voices came.
+    if (asked !== turn.current) return;
     pieces.current = piecesOf(document.querySelector('main')!);
     if (voice.current && pieces.current.length) say(0);
     else setState('mute');
-  };
-  const close = () => {
-    stop();
-    opener.current?.focus({ preventScroll: true });
   };
   const pause = () => {
     hush();
@@ -182,17 +185,20 @@ export function Listen() {
         ref={opener}
         type="button"
         data-chrome
-        aria-pressed={state !== 'off'}
+        data-unmeasured
+        aria-pressed={open}
         onClick={() => void start()}
         className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3 scriptless:hidden"
       >
         <Icon name="listen" />
         Escuchar
       </button>
-      {state !== 'off' &&
+      {open &&
         createPortal(
           <section
+            ref={bar}
             data-chrome
+            data-unmeasured
             aria-label="Lectura en voz alta"
             className="reader-bar fixed inset-x-0 bottom-0 z-20 border-t border-hair bg-surface text-ink"
           >
@@ -202,25 +208,25 @@ export function Listen() {
                   Este navegador no tiene una voz en español instalada en tu equipo.{' '}
                   <Inside href="/accesibilidad#escuchar">Cómo agregarla</Inside>
                 </p>
-                <Button ref={main} onClick={close}>
+                <Button ref={main} onClick={stop}>
                   Cerrar
                 </Button>
               </div>
             ) : (
               <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-center gap-2 px-3 py-2">
-                <Button quiet onClick={() => move(-1)}>
+                <Button quiet aria-label="Anterior" onClick={() => move(-1)}>
                   <Icon name="back" />
-                  <span className="max-sm:sr-only">Anterior</span>
+                  <span className="max-sm:hidden">Anterior</span>
                 </Button>
                 <Button ref={main} strong onClick={() => (state === 'reading' ? pause() : say(at.current))} className="min-w-28">
                   <Icon name={state === 'reading' ? 'pause' : 'play'} />
                   {state === 'reading' ? 'Pausar' : 'Seguir'}
                 </Button>
-                <Button quiet onClick={() => move(1)}>
-                  <span className="max-sm:sr-only">Siguiente</span>
+                <Button quiet aria-label="Siguiente" onClick={() => move(1)}>
+                  <span className="max-sm:hidden">Siguiente</span>
                   <Icon name="next" />
                 </Button>
-                <Button quiet onClick={close}>
+                <Button quiet onClick={stop}>
                   Terminar
                 </Button>
               </div>

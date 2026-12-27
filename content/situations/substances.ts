@@ -1,4 +1,5 @@
 import type { Situation } from '@/lib/situations';
+import { INAU } from '../help';
 import {
   CHECKED_ON,
   CRISIS_LINE,
@@ -6,6 +7,7 @@ import {
   JND_GUIDE,
   MEDICAL_EMERGENCY,
   MEDLINE_DRUGS,
+  MEDLINE_SUICIDE,
   MEDLINE_WITHDRAWAL,
   MSP_TERMS,
   NHS_ALCOHOL,
@@ -38,7 +40,7 @@ export const TOO_MUCH: Situation = {
     cerca: {
       title: 'Tomó o consumió de más: primeros auxilios',
       heading: 'Alguien tomó o consumió de más',
-      lead: 'Si dudás, llamá al 105, al 911 o a su emergencia móvil. Mientras llega la ayuda, esto es lo que podés hacer.',
+      lead: 'Si dudás, llamá al 105, al 911 o a su emergencia móvil. Una persona muy borracha también puede estar en peligro: mucha gente lo llama coma etílico. Mientras llega la ayuda, esto es lo que podés hacer.',
       moments: [
         {
           id: 'ahora',
@@ -62,6 +64,13 @@ export const TOO_MUCH: Situation = {
               sources: [NHS_ALCOHOL, SJA_RECOVERY, MEDLINE_DRUGS],
             },
             {
+              title: 'Si pudo ser para hacerse daño, no la dejes sola',
+              detail:
+                'Ni siquiera después de pedir ayuda. Contáselo al equipo médico. Para vos y para ella está el 0800 0767, a cualquier hora.',
+              why: 'Si hubo un intento de suicidio, además de atender el cuerpo hay que cuidar que no quede a solas.',
+              sources: [MEDLINE_SUICIDE],
+            },
+            {
               title: 'Averiguá qué consumió, cuánto y cuándo',
               detail: 'Guardá los envases o lo que haya quedado, y contáselo al equipo médico. Para orientarte, llamá al 1722.',
               why: 'Son datos que el equipo médico necesita para atenderla.',
@@ -83,7 +92,7 @@ export const TOO_MUCH: Situation = {
             {
               title: 'Si está asustada por el efecto, bajá todo un cambio',
               detail:
-                'Un lugar tranquilo, voz calma, y recordale que va a pasar. Si dura mucho, está muy agitada o agresiva, o ve cosas que no están, llevala a un servicio de salud.',
+                'Un lugar tranquilo, voz calma, y recordale que va a pasar. Si dura mucho, llevala a un servicio de salud. Si está muy agitada o agresiva, o ve cosas que no están, llamá al 105 o al 911.',
               why: 'El efecto pasa. Mientras tanto, lo fundamental es tranquilizarla y no dejarla a solas.',
               sources: [JND_GUIDE],
             },
@@ -201,21 +210,34 @@ export const TOO_MUCH: Situation = {
   },
   places: [
     MEDICAL_EMERGENCY,
-    { phone: '911', name: 'Emergencia', why: 'Si no responde, respira raro o tiene convulsiones. Contá qué pasa y dónde están.' },
-    { phone: '1722', name: 'Centro de toxicología (CIAT)', why: 'Atienden médicos toxicólogos, que te orientan según lo que consumió.' },
+    {
+      phone: '911',
+      name: 'Emergencia',
+      source: INAU,
+      why: 'Si no responde, respira raro o tiene convulsiones. Contá qué pasa y dónde están.',
+    },
+    {
+      phone: '1722',
+      name: 'Centro de toxicología (CIAT)',
+      source: JND_GUIDE,
+      why: 'Atienden médicos toxicólogos, que te orientan según lo que consumió.',
+    },
     CRISIS_LINE,
     DRUGS_LINE,
     CIUDADELA,
   ],
   related: [
     ['/que-hacer/recaida', 'Volvió a consumir después de dejar'],
+    ['/que-hacer/ideas-de-morir', 'Habla de morir'],
     ['/adicciones/alcohol', 'Alcohol'],
     ['/adicciones/cocaina-y-pasta-base', 'Cocaína y pasta base'],
     ['/adicciones/drogas-sinteticas-y-opioides', 'Drogas sintéticas y opioides'],
     ['/adicciones/tranquilizantes', 'Tranquilizantes'],
     ['/adicciones/cannabis', 'Cannabis'],
   ],
-  unknowns: ['No llamamos al 1722 ni al *1020: no sabemos cuánto demoran en atender. Tampoco encontramos publicado el horario del 1722.'],
+  unknowns: [
+    'No llamamos al 1722 ni al *1020: no sabemos cuánto demoran en atender. Tampoco encontramos publicado el horario del 1722, ni una página que diga si el 105 llega a todo el país.',
+  ],
   checkedOn: CHECKED_ON,
 };
 

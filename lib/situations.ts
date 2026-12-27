@@ -29,7 +29,9 @@ export interface Side {
   avoid: Tip[];
 }
 /** Who can help and why that one: a phone, an entry of the directory by its `slug`, or a page of the site. */
-export type Place = { why: string } & ({ phone: string; name: string } | { service: string } | { href: string; name: string });
+export type Place = { why: string } & (
+  { phone: string; name: string; source: Source } | { service: string } | { href: string; name: string }
+);
 /** Something that happens at home and cannot wait for an appointment. */
 export interface Situation {
   slug: string;

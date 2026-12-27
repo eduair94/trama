@@ -2,13 +2,14 @@
  * What may be measured, and only after the reader says yes. Reading about a treatment, a psychiatrist or how to
  * get help says something about a person's health, so the list names the pages that are measured: a new page is
  * not until someone adds it here, and neither is an address with a parameter that is not named (what a person
- * searches for, the key of a mail link).
+ * searches for, the key of a mail link). How somebody reads says it too: `/accesibilidad` is out, whoever keeps reading
+ * settings is not measured (app/layout.tsx), and what is marked `data-unmeasured` ends the measurement when it is pressed.
  */
 const MEASURED = [
   /^\/$/,
   /^\/(?:noticias|seguimiento)(?:\/[a-z0-9-]+)?$/,
   /^\/boletin(?:\/\d{4}-\d\d-\d\d)?$/,
-  /^\/(?:datos|profesionales|como-trabajamos|correcciones|privacidad|accesibilidad)$/,
+  /^\/(?:datos|profesionales|como-trabajamos|correcciones|privacidad)$/,
 ];
 const PAGE_STATE = ['tema', 'pagina', 'para', 'edicion'];
 /** Of the newsletter page, only what the form itself answers: that somebody confirmed or left is between them and us. */

@@ -7,7 +7,7 @@ export const ALSO_NAMED: Record<string, readonly string[]> = {
   '/que-hacer/crisis-de-enojo': ['Ataque de ira', 'Crisis clástica', 'Enojo'],
   '/que-hacer/despues-de-un-intento': ['Intento de suicidio'],
   '/que-hacer/oye-voces': ['Delirios', 'Brote psicótico'],
-  '/que-hacer/consumio-de-mas': ['Intoxicación por alcohol u otras drogas'],
+  '/que-hacer/consumio-de-mas': ['Intoxicación por alcohol u otras drogas', 'Coma etílico', 'Borracho o borracha'],
   '/guia#persona': ['Historia clínica', 'Libreta de conducir', 'Rechazar un tratamiento'],
   '/guia#familia': ['Internación involuntaria', 'Internación por orden de un juez'],
   '/guia#profesional': ['Receta de psicofármacos', 'Efectos adversos: cómo avisar'],

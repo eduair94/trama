@@ -60,17 +60,7 @@ test('what tells something about a person is not', () => {
     expect(may(address), address).toBe(false);
 });
 test('a section nobody has thought about yet is not measured', () => {
-  const decided = [
-    'noticias',
-    'seguimiento',
-    'boletin',
-    'datos',
-    'profesionales',
-    'como-trabajamos',
-    'correcciones',
-    'privacidad',
-    'accesibilidad',
-  ];
+  const decided = ['noticias', 'seguimiento', 'boletin', 'datos', 'profesionales', 'como-trabajamos', 'correcciones', 'privacidad'];
   const sections = readdirSync('app', { withFileTypes: true }).filter(
     (entry) => entry.isDirectory() && existsSync(`app/${entry.name}/page.tsx`),
   );

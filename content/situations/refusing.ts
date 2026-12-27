@@ -26,7 +26,7 @@ export const REFUSES_HELP: Situation = {
     cerca: {
       title: 'Mi familiar no quiere ayuda: qué puedo hacer',
       heading: 'Alguien cercano no quiere pedir ayuda',
-      lead: 'En general no la podés obligar. Sí podés cuidar el vínculo, facilitarle el camino y buscar apoyo para vos.',
+      lead: 'No quiere ir al psicólogo ni al psiquiatra, o dice que no le pasa nada. En general no la podés obligar. Sí podés cuidar el vínculo, facilitarle el camino y buscar apoyo para vos.',
       moments: [
         {
           id: 'hablar',

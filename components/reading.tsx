@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { questions, READING, READING_COOKIE, readingCookie, readingFrom, readingMarks, USUAL, type Reading } from '@/lib/reading';
 import { Radios } from './forms';
 import { Sheet, useOpen } from './sheet';
@@ -36,17 +36,14 @@ export function useReading() {
 /** The questions. Each answer is seen on the page as soon as it is chosen. */
 export function ReadingForm() {
   const [reading, change] = useReading();
-  const [written, setWritten] = useState(0);
   const form = useRef<HTMLFormElement>(null);
-  // The answers live in the browser's own form. When they were changed somewhere else, it is written again.
+  // The answers live in the browser's own form: when they were changed somewhere else, they are marked in it.
   useEffect(() => {
-    const here = new FormData(form.current!);
-    if (questions.some((question) => here.get(question) !== reading[question])) setWritten((times) => times + 1);
+    for (const question of questions) (form.current!.elements.namedItem(question) as RadioNodeList).value = reading[question];
   }, [reading]);
   return (
     <form
       ref={form}
-      key={written}
       onSubmit={(event) => event.preventDefault()}
       onChange={(event) => change({ ...reading, ...Object.fromEntries(new FormData(event.currentTarget)) } as Reading)}
       className="space-y-4 scriptless:hidden"
@@ -81,6 +78,7 @@ export function ReadingButton() {
         <button
           type="button"
           data-chrome
+          data-unmeasured
           className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3 scriptless:hidden"
         >
           <Icon name="letters" />

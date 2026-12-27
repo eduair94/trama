@@ -362,7 +362,7 @@ export const AFTER_AN_ATTEMPT: Situation = {
       avoid: [
         {
           title: 'Dejar de golpe la medicación',
-          why: 'Algunos estudios ven a veces una relación entre empezar o dejar un medicamento psiquiátrico y las ideas de suicidio. Si te pasa, hablalo enseguida con quien te lo indicó.',
+          why: 'En general el beneficio de tomarla es mayor que el riesgo, y para dejarla hace falta control médico. Si te sentís peor, hablalo enseguida con quien te la indicó.',
           sources: [RETHINK],
         },
         {

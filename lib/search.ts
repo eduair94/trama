@@ -245,8 +245,10 @@ function newsWith(words: string[]) {
 const HELP_WORDS = ['suicidio', 'prevencion', 'crisis'];
 /** What to know now, before whatever says those words more times: a guide for another crisis, or for the days after. */
 const KNOW_FIRST = ['/trastornos/autolesiones', guidePath({ slug: 'ideas-de-morir' })];
+/** Whoever writes these words may have to give first aid. */
+const TAKEN = /sobredosis|pastilla|medicament|remedios|envenen|intoxic|consum|droga|alcohol/;
 /** For somebody who may be in danger: where to call, who sees people, what to know. */
-function whoHelps(): Part[] {
+function whoHelps(q: string): Part[] {
   const worth = (one: Entry) => HELP_WORDS.reduce((sum, word) => sum + worthOf(one, word), 0);
   const about = all().filter((one) => worthOf(one, HELP_WORDS[0]!) > 0);
   const best = (group: Group) => about.filter((one) => one.group === group).sort((a, b) => worth(b) - worth(a));
@@ -254,7 +256,15 @@ function whoHelps(): Part[] {
   return [
     { group: 'paginas' as const, found: pages(['/ayuda']) },
     { group: 'servicios' as const, found: best('servicios') },
-    { group: 'temas' as const, found: [...new Set([...pages(KNOW_FIRST), ...best('temas')])] },
+    {
+      group: 'temas' as const,
+      found: [
+        ...new Set([
+          ...pages(TAKEN.test(plain(q)) ? [...KNOW_FIRST, guidePath({ slug: 'consumio-de-mas' })] : KNOW_FIRST),
+          ...best('temas'),
+        ]),
+      ],
+    },
   ].flatMap(({ group, found }) => (found.length ? [{ group, found: found.map(shown) }] : []));
 }
 
@@ -330,7 +340,7 @@ function answerTo(q: string): Answer {
   if (!isCrisis(q)) return { groups, total, nearly };
   // Who helps, and after it what the site says with those words: they may be about a panic attack, or a pension.
   const danger = inDanger(q);
-  const help = whoHelps();
+  const help = whoHelps(q);
   // About suicide as a subject, next to the page with the numbers to call comes the one with the figures: it goes later.
   if (!danger) help.push(help.shift()!);
   const first = new Set(help.flatMap(({ found }) => found.map(({ href }) => href)));

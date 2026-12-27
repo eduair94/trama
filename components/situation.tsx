@@ -76,14 +76,16 @@ export const ConcernDoors = ({ section }: { section: SectionKey }) =>
 
 const TipText = ({ tip }: { tip: Tip }) => (
   <>
-    <h3 className="text-h3">{tip.title}</h3>
+    <h3 className="text-h3">
+      <Dialable>{tip.title}</Dialable>
+    </h3>
     {tip.detail && (
       <p className="max-w-text">
         <Dialable>{tip.detail}</Dialable>
       </p>
     )}
     <p className="max-w-text">
-      <strong>Por qué:</strong> {tip.why}
+      <strong>Por qué:</strong> <Dialable>{tip.why}</Dialable>
     </p>
     <Sources sources={tip.sources} />
   </>
@@ -103,6 +105,7 @@ const Places = ({ places }: { places: Place[] }) => (
             <p>
               <Dialable>{place.why}</Dialable>
             </p>
+            <Sources sources={[place.source]} />
           </Card>
         );
       const service = 'service' in place ? serviceBySlug(place.service) : undefined;
@@ -134,10 +137,29 @@ export function SituationPage({ situation, reader }: { situation: Situation; rea
     ...(situation.unknowns.length > 0 && { falta: 'Qué no encontramos' }),
     fuentes: 'De dónde sale',
   };
+  const phones = situation.places.flatMap((place) => ('phone' in place ? [place.phone] : []));
+  /** First aid: the ambulance goes before the line to talk, which on a phone is the first number of the page. */
+  const body = phones[0] === '105';
+  const emergency = (
+    <Emergency className={body ? undefined : 'mb-9'}>
+      {phones.includes('105') && (
+        <p>
+          <Dialable>También podés llamar al 105, emergencia médica.</Dialable>
+        </p>
+      )}
+      <Bullets
+        items={situation.urgent[reader].map((sign) => (
+          <Dialable key={sign}>{sign}</Dialable>
+        ))}
+      />
+    </Emergency>
+  );
   return (
     <>
       <Heading title={side.heading} trail={{ section: '/que-hacer', label: LABEL, path }}>
-        <p>{side.lead}</p>
+        <p>
+          <Dialable>{side.lead}</Dialable>
+        </p>
       </Heading>
       <Columns
         first={
@@ -146,12 +168,13 @@ export function SituationPage({ situation, reader }: { situation: Situation; rea
               label="Para quién es"
               options={readerKeys.map((key) => ({ href: guidePath(situation, key), label: READERS[key], current: key === reader }))}
             />
-            <HelpBox />
+            {body ? emergency : <HelpBox />}
             <PageIndex sections={parts} />
           </>
         }
         aside={
           <>
+            {body && <HelpBox />}
             <Ways title="Para saber más" ways={situation.related} />
             <MoreHelp />
             <NotDiagnosis about={path}>
@@ -163,13 +186,7 @@ export function SituationPage({ situation, reader }: { situation: Situation; rea
           </>
         }
       >
-        <Emergency className="mb-9">
-          <Bullets
-            items={situation.urgent[reader].map((sign) => (
-              <Dialable key={sign}>{sign}</Dialable>
-            ))}
-          />
-        </Emergency>
+        {!body && emergency}
         {side.moments.map(({ id, title, tips }) => (
           <Section key={id} id={id} title={title}>
             <Numbered items={tips.map((tip) => ({ key: tip.title, body: <TipText tip={tip} /> }))} />
