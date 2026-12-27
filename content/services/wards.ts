@@ -29,6 +29,16 @@ const WORKS_OF_2026: Source = {
   name: 'Todo Artigas, plan de ASSE de agosto de 2026',
   url: 'https://todoartigas.uy/asse-cambia-por-completo-su-equipo-de-salud-mental-y-apuesta-a-un-enfoque-mas-comunitario/',
 };
+/** Its note 54 counts the places of every ward. */
+export const PLACES_IN_2024: Source = {
+  name: 'INDDHH, XI Informe del Mecanismo Nacional de Prevención, 2024, página 71',
+  url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/XI%20Informe%20Anual%20del%20Mecanismo%20Nacional%20de%20Prevenci%C3%B3n%20de%20la%20Tortura_web.pdf',
+};
+/** Its table 8 names the wards visited in 2025. */
+const VISITS_IN_2025: Source = {
+  name: 'INDDHH, XII Informe del Mecanismo Nacional de Prevención, página 65',
+  url: 'https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/XII%20Informe%20Anual%20del%20Mecanismo%20Nacional%20de%20Prevenci%C3%B3n%20de%20la%20Tortura_web-1.pdf',
+};
 /** The notes of ASSE that some pictures come from too. */
 export const NOTES = {
   maciel: asse(
@@ -75,6 +85,7 @@ const HOW_LONG = 'La mayoría de las personas se queda entre 15 y 30 días, seg�
 /** Nobody says it of this ward, only of the wards of ASSE as a whole (`WARDS_IN_2025`). `isSilent` reads this line. */
 const AGES_UNKNOWN = 'Qué edades recibe: las salas de ASSE lo hacen desde los 15 años, según la Institución Nacional de Derechos Humanos';
 const EMERGENCY = 'Emergencia psiquiátrica, en la emergencia del hospital';
+const EMERGENCY_WITHOUT_SPECIALIST = 'Emergencia psiquiátrica, en la emergencia del hospital, casi siempre sin psiquiatra de guardia';
 
 interface Ward {
   slug: string;
@@ -93,8 +104,24 @@ interface Ward {
   unknowns?: string[];
   caveat?: string;
   sources: Source[];
+  /** The day its sources were read, when it is later than the rest. */
+  checkedOn?: string;
 }
-const ward = ({ slug, name, place, phone, page, summary, about, offers, adultsOnly, unknowns = [], caveat, sources }: Ward): Service => ({
+const ward = ({
+  slug,
+  name,
+  place,
+  phone,
+  page,
+  summary,
+  about,
+  offers,
+  adultsOnly,
+  unknowns = [],
+  caveat,
+  sources,
+  checkedOn = '2026-12-26',
+}: Ward): Service => ({
   slug,
   name,
   searchTitle: `${name}: internación en salud mental`,
@@ -110,7 +137,7 @@ const ward = ({ slug, name, place, phone, page, summary, about, offers, adultsOn
   site: `https://www.asse.com.uy/contenido/${page}`,
   unknowns: ['Horarios de visita', 'Si hay lugar hoy', ...(adultsOnly ? [AGES_UNKNOWN] : []), ...unknowns],
   caveat,
-  checkedOn: '2026-12-26',
+  checkedOn,
   sources: [asse(name, page), ...sources, ...(adultsOnly ? [WARDS_IN_2025] : [])],
 });
 
@@ -121,7 +148,7 @@ export const WARDS: Service[] = [
     place: { address: '25 de Mayo 174', department: 'Montevideo' },
     phone: '2915 3000',
     page: 'Hospital-Maciel-5212',
-    summary: 'Sala de salud mental con 8 camas (2023), en la Ciudad Vieja de Montevideo. Desde los 15 años.',
+    summary: 'Sala de salud mental con 8 camas (2024), en la Ciudad Vieja de Montevideo. Desde los 15 años.',
     about: [
       'Cuatro camas son para varones y cuatro para mujeres, en dormitorios de cuatro.',
       'Recibe cuadros agudos de baja complejidad, primeros episodios y personas que además tienen otra enfermedad. Los casos más complejos iban al Vilardebó, que ya no recibe ingresos.',
@@ -130,7 +157,8 @@ export const WARDS: Service[] = [
       HOW_LONG,
     ],
     caveat: 'El presidente de ASSE reconoció en diciembre de 2026 que las salas del Maciel y del Pasteur son chicas.',
-    sources: [WARDS_REPORT, NOTES.maciel, CHANGES_OF_DECEMBER],
+    checkedOn: '2026-12-27',
+    sources: [WARDS_REPORT, PLACES_IN_2024, NOTES.maciel, CHANGES_OF_DECEMBER],
   }),
   ward({
     slug: 'hospital-pasteur',
@@ -138,16 +166,17 @@ export const WARDS: Service[] = [
     place: { address: 'Larravide 2458', department: 'Montevideo' },
     phone: '2508 8131',
     page: 'Hospital-Pasteur-5213',
-    summary: 'Sala de salud mental con 8 camas (2023), en la Unión, Montevideo. Desde los 15 años.',
+    summary: 'Sala de salud mental con 9 camas (2024), en la Unión, Montevideo. Desde los 15 años.',
     about: [
-      'Cuatro camas son para varones y cuatro para mujeres, en dormitorios de cuatro.',
+      'En 2023 tenía 8 camas: cuatro para varones y cuatro para mujeres, en dormitorios de cuatro.',
       'Recibe cuadros agudos de baja complejidad, primeros episodios y personas que además tienen otra enfermedad. Los casos más complejos iban al Vilardebó, que ya no recibe ingresos.',
       FROM_FIFTEEN,
       'El equipo tiene psiquiatría, psicología, trabajo social y enfermería. No tiene patio.',
       HOW_LONG,
     ],
     caveat: 'El presidente de ASSE reconoció en diciembre de 2026 que las salas del Maciel y del Pasteur son chicas.',
-    sources: [WARDS_REPORT, NOTES.pasteur, CHANGES_OF_DECEMBER],
+    checkedOn: '2026-12-27',
+    sources: [WARDS_REPORT, PLACES_IN_2024, NOTES.pasteur, CHANGES_OF_DECEMBER],
   }),
   ward({
     slug: 'hospital-de-durazno',
@@ -198,19 +227,34 @@ export const WARDS: Service[] = [
     sources: [NOTES.frayBentos],
   }),
   ward({
+    slug: 'hospital-de-melo',
+    name: 'Hospital de Melo',
+    place: { address: 'Treinta y Tres 226', city: 'Melo', department: 'Cerro Largo' },
+    phone: '4642 2175',
+    page: 'Hospital-Cerro-Largo-5253',
+    summary: 'Sala de salud mental en el hospital de Cerro Largo. Tenía 12 camas en 2024.',
+    about: ['La Institución Nacional de Derechos Humanos visitó la sala en setiembre de 2025.'],
+    offers: ['Internación en salud mental', EMERGENCY],
+    adultsOnly: true,
+    unknowns: ['Cuántas camas tiene hoy: el dato que encontramos es de 2024', 'Si hay psiquiatra en la emergencia'],
+    checkedOn: '2026-12-27',
+    sources: [PLACES_IN_2024, VISITS_IN_2025],
+  }),
+  ward({
     slug: 'hospital-de-mercedes',
     name: 'Hospital de Mercedes',
     place: { address: 'Florencio Sánchez 204 esquina Pozzolo', city: 'Mercedes', department: 'Soriano' },
     phone: '4532 2177',
     page: 'Hospital-de-Mercedes-Soriano-5267',
-    summary: 'Unidad de salud mental con 16 camas (2023), en un edificio propio. Desde los 15 años.',
+    summary: 'Unidad de salud mental con 16 camas (2024), en un edificio propio. Desde los 15 años.',
     about: [
       'Ocho camas son para varones y ocho para mujeres. Hay dormitorios de cuatro personas y otros de dos.',
       FROM_FIFTEEN,
       'El sector se inauguró en 2019 y tiene patio.',
       HOW_LONG,
     ],
-    sources: [WARDS_REPORT, NOTES.mercedes],
+    checkedOn: '2026-12-27',
+    sources: [WARDS_REPORT, PLACES_IN_2024, NOTES.mercedes],
   }),
   ward({
     slug: 'hospital-de-minas',
@@ -218,10 +262,23 @@ export const WARDS: Service[] = [
     place: { address: 'Av. Varela 1185', city: 'Minas', department: 'Lavalleja' },
     phone: '4442 2483',
     page: 'Hospital-de-Lavalleja-Minas-2308',
-    summary: 'Sala de salud mental en el hospital de Lavalleja, con 11 camas en 2018. Desde los 15 años.',
-    about: [ALONE_IN_THE_ROOM, 'Se llama Hospital Dr. Alfredo Vidal y Fuentes.'],
-    unknowns: ['Cuántas camas tiene hoy: el dato que encontramos es de 2018'],
-    sources: [WARDS_IN_2025, BEDS_IN_2018, NOTES.minas],
+    summary: 'Sala de salud mental en el hospital de Lavalleja, con 11 camas (julio de 2026). Desde los 15 años.',
+    about: [
+      ALONE_IN_THE_ROOM,
+      'Su directora dijo en julio de 2026 que casi nunca hay una cama libre.',
+      'También dijo que casi nunca hay psiquiatra de guardia, sólo algunos fines de semana.',
+      'Se llama Hospital Dr. Alfredo Vidal y Fuentes.',
+    ],
+    offers: ['Internación breve en salud mental', EMERGENCY_WITHOUT_SPECIALIST],
+    checkedOn: '2026-12-27',
+    sources: [
+      WARDS_IN_2025,
+      {
+        name: 'Primera Página, entrevista a la directora, julio de 2026',
+        url: 'https://primerapagina.com.uy/salud/tania-zipitria-no-hay-atrasos-en-farmacia-ni-en-la-distribucion-ni-falta-de-medicamentos/',
+      },
+      NOTES.minas,
+    ],
   }),
   ward({
     slug: 'hospital-de-paysandu',
@@ -229,7 +286,7 @@ export const WARDS: Service[] = [
     place: { address: 'Monte Caseros 520', department: 'Paysandú' },
     phone: '4722 4836',
     page: 'HOSPITAL-DEPARTAMENTAL-PAYSANDU-Escuela-del-Litoral-Galan-y-Rocha--2313',
-    summary: 'Sala de salud mental con 14 camas (2023). Desde los 15 años.',
+    summary: 'Sala de salud mental con 14 camas (2024). Desde los 15 años.',
     about: [
       'Seis camas son para varones y seis para mujeres. Otras dos están en habitaciones individuales que se usan como apartados, según el informe 143.',
       'En las visitas de 2021 a 2023 había dormitorios de cinco camas o más.',
@@ -237,8 +294,22 @@ export const WARDS: Service[] = [
       'Tiene patio. El edificio es antiguo y sólo una parte está reformada.',
       HOW_LONG,
     ],
-    caveat: 'En agosto de 2026 ASSE anunció obras en esta sala. No encontramos si empezaron ni si cambian la cantidad de camas.',
-    sources: [WARDS_REPORT, WORKS_OF_2026],
+    unknowns: ['Si las obras cambian la cantidad de camas'],
+    caveat:
+      'La sala está en obras desde julio de 2026. Se hacen por etapas para no cortar el servicio, y su director esperaba terminar a principios de 2027, sin un plazo exacto.',
+    checkedOn: '2026-12-27',
+    sources: [
+      WARDS_REPORT,
+      PLACES_IN_2024,
+      {
+        name: 'El Telégrafo, 16 de julio de 2026',
+        url: 'https://www.eltelegrafo.com/2026/07/comenzaron-obras-en-sala-de-psiquiatria-del-hel-trasladaran-y-ampliaran-laboratorio/',
+      },
+      {
+        name: 'El Telégrafo, 18 de setiembre de 2026',
+        url: 'https://www.eltelegrafo.com/2026/09/comenzaron-obras-para-la-instalacion-del-ascensor-en-el-hospital-mientras-avanza-la-refaccion-en-psiquiatria/',
+      },
+    ],
   }),
   ward({
     slug: 'hospital-de-rivera',
@@ -267,14 +338,15 @@ export const WARDS: Service[] = [
     place: { address: 'Av. Martínez Rodríguez esquina Treinta y Tres', department: 'Rocha' },
     phone: '4472 2608',
     page: 'Hospital-de-Rocha-5263',
-    summary: 'Sala de salud mental con 14 camas (2023). Desde los 15 años.',
+    summary: 'Sala de salud mental con 22 camas (2024). Desde los 15 años.',
     about: [
-      'Siete camas son para varones y siete para mujeres, en habitaciones de una o dos personas.',
+      'En 2023 tenía 14 camas: siete para varones y siete para mujeres, en habitaciones de una o dos personas.',
       FROM_FIFTEEN,
       'Sólo tiene un patio chico y techado en cada ala.',
       HOW_LONG,
     ],
-    sources: [WARDS_REPORT],
+    checkedOn: '2026-12-27',
+    sources: [WARDS_REPORT, PLACES_IN_2024],
   }),
   ward({
     slug: 'hospital-de-salto',
@@ -282,14 +354,15 @@ export const WARDS: Service[] = [
     place: { address: 'Cervantes esquina 18 de Julio', department: 'Salto' },
     phone: '4733 3292',
     page: 'HOSPITAL-REGIONAL-SALTO-2332',
-    summary: 'Sala de salud mental con 18 camas (2023). Desde los 15 años.',
+    summary: 'Sala de salud mental con 18 camas (2024). Desde los 15 años.',
     about: [
       'Nueve camas son para varones y nueve para mujeres, en dormitorios de cuatro y dos habitaciones individuales.',
       FROM_FIFTEEN,
       'Tiene patio.',
       HOW_LONG,
     ],
-    sources: [WARDS_REPORT, NOTES.salto],
+    checkedOn: '2026-12-27',
+    sources: [WARDS_REPORT, PLACES_IN_2024, NOTES.salto],
   }),
   ward({
     slug: 'hospital-de-san-carlos',
@@ -297,7 +370,7 @@ export const WARDS: Service[] = [
     place: { address: 'Av. Andrés Ceberio 519', city: 'San Carlos', department: 'Maldonado' },
     phone: '4266 9043',
     page: 'Hospital-de-San-Carlos-Florencio-Alvariza-5272',
-    summary: 'Unidad de salud mental con 24 camas (2023), en Maldonado. Desde los 15 años.',
+    summary: 'Unidad de salud mental con 24 camas (2024), en Maldonado. Desde los 15 años.',
     about: [
       'Doce camas son para varones y doce para mujeres, separadas con paneles.',
       ALONE_IN_THE_ROOM,
@@ -305,9 +378,13 @@ export const WARDS: Service[] = [
       'Su directora dijo en setiembre de 2026 que hay más demanda que camas.',
       HOW_LONG,
     ],
-    caveat: 'En agosto de 2026 ASSE anunció obras en esta sala. No encontramos si empezaron ni si cambian la cantidad de camas.',
+    unknowns: ['Si empezó la reforma que anunció ASSE, y si cambia la cantidad de camas'],
+    caveat:
+      'En agosto de 2026 ASSE anunció obras en esta sala. Ese mes el hospital dejó sin efecto el llamado para arreglar la humedad de la planta alta, con la recomendación de hacer otro, que no encontramos.',
+    checkedOn: '2026-12-27',
     sources: [
       WARDS_REPORT,
+      PLACES_IN_2024,
       WARDS_IN_2025,
       NOTES.sanCarlos,
       {
@@ -315,6 +392,10 @@ export const WARDS: Service[] = [
         url: 'https://ladiaria.com.uy/maldonado/articulo/2026/9/evangeliza-baeza-nueva-directora-del-hospital-de-san-carlos-siempre-quise-tener-la-oportunidad-de-hacer-algo-para-mi-pueblo/',
       },
       WORKS_OF_2026,
+      {
+        name: 'Compras Estatales, Licitación Abreviada 2/2026 del Hospital de San Carlos',
+        url: 'https://www.comprasestatales.gub.uy/consultas/detalle/id/1332612',
+      },
     ],
   }),
   ward({
@@ -328,7 +409,7 @@ export const WARDS: Service[] = [
     },
     phone: '4342 3621',
     page: 'Hospital-de-San-Jose-de-Mayo-San-Jose-5266',
-    summary: 'Sala de salud mental con 8 camas (2023), casi sólo para personas adultas. Llamá antes: no está claro si hoy funciona.',
+    summary: 'Sala de salud mental con 7 camas (2024), casi sólo para personas adultas. Llamá antes: no está claro si hoy funciona.',
     about: [
       'La sala abrió en setiembre de 2022, con dormitorios de dos personas, baño privado y patio.',
       'Los adolescentes se internan en las salas generales del hospital. En la de salud mental sólo entran los que manda INAU.',
@@ -337,16 +418,36 @@ export const WARDS: Service[] = [
     offers: ['Internación breve en salud mental, si la sala está abierta', EMERGENCY],
     unknowns: ['Si la sala está abierta hoy'],
     caveat:
-      'El presidente de ASSE la nombró en diciembre de 2026 entre las que van a abrir. Días antes, una nota local contaba la internación en salud mental entre lo que el hospital ya ofrece.',
+      'En diciembre de 2026 el presidente de ASSE la nombró entre las que van a abrir. Días antes, de visita en ese hospital, había hablado de mejorar las condiciones de la sala, así que puede estar funcionando.',
+    checkedOn: '2026-12-27',
     sources: [
       WARDS_REPORT,
+      PLACES_IN_2024,
       NOTES.sanJose,
       CHANGES_OF_DECEMBER,
       {
         name: 'San José Ahora, 14 de diciembre de 2026',
         url: 'https://sanjoseahora.com.uy/2026/12/14/asse-invirtio-mas-de-41-millones-en-las-obras-del-hospital-de-san-jose/',
       },
+      {
+        name: 'San José Ya, 17 de diciembre de 2026',
+        url: 'https://www.sanjoseya.com/articulo/2026/12/alvaro-danza-anuncio-que-se-preve-mejorar-las-condiciones-de-la-sala-de-salud-mental-del-hospital-de-san-jose.php',
+      },
     ],
+  }),
+  ward({
+    slug: 'hospital-de-treinta-y-tres',
+    name: 'Hospital de Treinta y Tres',
+    place: { address: 'José Enrique Rodó y Manuel Cacheiro', department: 'Treinta y Tres' },
+    phone: '4452 2002',
+    page: 'Hospital-de-Treinta-y-Tres-5262',
+    summary: 'Sala de salud mental en el hospital departamental. Tenía 10 camas en 2024.',
+    about: ['La Institución Nacional de Derechos Humanos visitó la sala en setiembre de 2025.', 'Se llama Hospital José O. Percovich.'],
+    offers: ['Internación en salud mental', EMERGENCY],
+    adultsOnly: true,
+    unknowns: ['Cuántas camas tiene hoy: el dato que encontramos es de 2024', 'Si hay psiquiatra en la emergencia'],
+    checkedOn: '2026-12-27',
+    sources: [PLACES_IN_2024, VISITS_IN_2025],
   }),
 ];
 

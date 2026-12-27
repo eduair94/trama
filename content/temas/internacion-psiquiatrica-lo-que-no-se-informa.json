@@ -1,0 +1,522 @@
+{
+  "title": "Internación psiquiátrica: lo que no se informa en Uruguay",
+  "description": "Qué manda la ley cuando alguien se interna por salud mental, qué encontró el propio Estado, qué deducimos de sus números y qué preguntas siguen sin respuesta.",
+  "heading": "Internación psiquiátrica en Uruguay: lo que pide la ley y lo que no se informa",
+  "summary": [
+    "Cuando internan a alguien contra su voluntad, el hospital tiene que avisar a un juez y a dos organismos de control en veinticuatro horas.[^ley-32] La Institución Nacional de Derechos Humanos (INDDHH) dice que un número muy significativo de prestadores no cumple con los avisos.[^avisos]",
+    "Comparamos lo que pide la ley con lo que publican la Justicia, la INDDHH, el Ministerio de Salud Pública y ASSE. En cada parte decimos qué está documentado, qué deducimos nosotros y qué no se sabe."
+  ],
+  "category": "datos",
+  "searches": [
+    "internación psiquiátrica uruguay",
+    "internación involuntaria uruguay",
+    "internación compulsiva uruguay",
+    "ley de salud mental internación",
+    "comisión nacional de contralor salud mental",
+    "cierre del vilardebó"
+  ],
+  "demand": "No medimos cuánto se busca. La página responde a lo que las fichas de internación del sitio dejaban como «no encontramos».",
+  "sensitive": true,
+  "publishedOn": "2026-12-27",
+  "checkedOn": "2026-12-27",
+  "related": ["/internacion", "/ley-de-salud-mental", "/seguimiento", "/guia", "/ayuda"],
+  "sections": [
+    {
+      "id": "que-tiene-que-pasar",
+      "title": "Qué tiene que pasar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": ["La Ley de Salud Mental le pone condiciones a cualquier hospital, público o privado, que interna a una persona:"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Avisar si es contra su voluntad.** El director técnico tiene veinticuatro horas para avisar a la Comisión Nacional de Contralor, a la INDDHH y al juez.[^ley-32]",
+            "**Avisar si se alarga.** Si pasa de cuarenta y cinco días, aunque sea voluntaria, avisa a la Comisión y a la INDDHH dentro de las setenta y dos horas.[^ley-29]",
+            "**No internar por falta de casa.** La internación no se puede indicar ni alargar para resolver problemas sociales o de vivienda.[^ley-24]",
+            "**Cuidar a los más chicos aparte.** Hay que procurar que niñas, niños y adolescentes se internen en un hospital pediátrico o en un área pediátrica.[^ley-24]",
+            "**Cerrar los hospitales sólo psiquiátricos.** El Poder Ejecutivo tiene que fijar un cronograma, que no puede pasar de 2029.[^ley-38]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Para qué sirven los avisos",
+          "text": [
+            "Una internación contra la voluntad le quita la libertad a una persona. El aviso permite que alguien de afuera mire si correspondía y si sigue haciendo falta. Si no llega, nadie de afuera sabe que tiene que mirar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avisos",
+      "title": "Los avisos que no llegan",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "**Documentado.** La INDDHH constató que un número muy significativo de prestadores no cumple con avisar. Al estudiar los avisos que sí recibió, dedujo que numerosos prestadores «permanecen omisos en el cumplimiento de este deber». No dice cuáles.[^avisos]",
+            "También contó de dónde venían los avisos de enero a junio de 2025: cerca del 80 % eran de prestadores de Montevideo y el 18 % de Rivera. Todo el resto del país se repartía lo que queda.[^avisos]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["La Justicia muestra otro mapa. Estos son los números de 2024, el último año completo que encontramos de la Comisión:"]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "1.070",
+              "label": "asuntos por internación involuntaria empezados en juzgados del interior",
+              "source": "justicia-2024"
+            },
+            {
+              "value": "288",
+              "label": "asuntos por internación involuntaria empezados en juzgados de Montevideo",
+              "source": "justicia-2024"
+            },
+            { "value": "872", "label": "avisos de todo tipo que registró la Comisión Nacional de Contralor", "source": "avisos" }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Lo que deducimos.** La señal más clara es el mapa. En los juzgados, la mayoría de los asuntos son del interior. A la INDDHH, fuera de Rivera, casi no le llegan avisos de ahí. Creemos que faltan avisos, sobre todo de esos departamentos.",
+            "También llama la atención que la Comisión registrara en 2024 menos avisos que los asuntos que abrieron los juzgados. Es una señal, no una prueba. A la INDDHH, por ejemplo, le llegaron 929 avisos sólo en la primera mitad de 2025, entre ingresos y altas.[^avisos]",
+            "**Lo que no se puede decir.** Nada de esto es una cantidad de internaciones ocultas. Un asunto en un juzgado puede no terminar en internación, no todo aviso abre un asunto, una persona puede tener más de uno, y alguien del interior puede estar internado en Montevideo. Tampoco se sabe si cada organismo cuenta de la misma manera."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "No siempre es mala voluntad",
+          "text": [
+            "En sus visitas a las salas, la INDDHH también encontró personal que no conocía el procedimiento para avisar.[^avisos] Se arregla con instrucciones claras, un sistema que funcione y alguien que controle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "El control que estuvo parado",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "**Documentado.** La Comisión Nacional de Contralor tiene que inspeccionar los lugares de internación y recibir denuncias.[^ley-40] Según la INDDHH, no funcionaba desde agosto de 2025 y seguía así en marzo de 2026.[^avisos] Ese mes se nombró a nuevos integrantes.[^comision]",
+            "**No se sabe.** No encontramos quién revisó, mientras tanto, los avisos dirigidos a la Comisión. La INDDHH siguió recibiendo los suyos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cierre",
+      "title": "El cierre, todavía sin cronograma publicado",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "2017",
+              "title": "La ley pide un cronograma",
+              "text": "Los hospitales sólo psiquiátricos tenían que terminar de cerrar, a más tardar, en 2025.[^ley-38-original]"
+            },
+            {
+              "when": "2025",
+              "title": "El límite se corre",
+              "text": "La Ley 20.446 lo pasó a 2029.[^ley-38] También sacó la frase que prohibía internar en los asilos que ya existían.[^ley-38-original]"
+            },
+            {
+              "when": "Abril de 2026",
+              "title": "El artículo sigue pendiente",
+              "text": "La Estrategia de Salud Mental del Ministerio pone el artículo 38, el del cierre, entre los que faltan reglamentar. Prevé tener en 2027 un plan con cronograma de cierre.[^estrategia]"
+            },
+            {
+              "when": "Agosto de 2026",
+              "title": "ASSE habla de 2030",
+              "text": "En una nota de ASSE, su presidente dice que la ley se va a cumplir del todo «hacia fines de 2030».[^asse-2030] Puede ser un error o referirse a toda la ley, pero no coincide con el límite de 2029."
+            },
+            {
+              "when": "Noviembre de 2026",
+              "title": "Todavía se juntan insumos",
+              "text": "ASSE hace dos jornadas para preparar un plan de salida de las personas internadas en el Vilardebó y en el Ceremos, las ex colonias.[^ops]"
+            },
+            {
+              "when": "Diciembre de 2026",
+              "title": "El Parlamento vota reponer la prohibición",
+              "text": "Aprobó volver a prohibir las internaciones en los asilos que ya existen. En [el seguimiento del Vilardebó](/seguimiento/vilardebo) están el voto y si la ley ya se promulgó."
+            },
+            {
+              "when": "21 de diciembre de 2026",
+              "title": "El Ministerio pide un plan para el Vilardebó",
+              "text": "Le da a ASSE diez días para decir cómo sigue la atención y hasta 120 para el plan de cese.[^ordenanza]"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Lo que deducimos.** La ley pide el cronograma desde 2017 y no lo encontramos en ninguna norma. La Estrategia lo pone como algo a publicar,[^estrategia] así que creemos que todavía no existe. Si hay un documento interno, no está a la vista."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camas",
+      "title": "A dónde van las personas que ya no entran al Vilardebó",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "El Vilardebó [dejó de recibir internaciones](/servicios/hospital-vilardebo) en diciembre de 2026. Buscamos cuántas camas lo reemplazan y no encontramos una lista oficial de hoy. La última es de la INDDHH, de 2024:"
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Lugares para internarse por salud mental en hospitales generales de ASSE, 2024",
+          "columns": [{ "label": "Hospital", "text": true }, { "label": "Plazas" }],
+          "rows": [
+            ["Rivera", 25],
+            ["San Carlos (Maldonado)", 24],
+            ["Rocha", 22],
+            ["Salto", 18],
+            ["Mercedes (Soriano)", 16],
+            ["Paysandú", 14],
+            ["Durazno", 12],
+            ["Melo (Cerro Largo)", 12],
+            ["Minas (Lavalleja)", 11],
+            ["Río Negro", 11],
+            ["Treinta y Tres", 10],
+            ["Pasteur (Montevideo)", 9],
+            ["Florida", 8],
+            ["Maciel (Montevideo)", 8],
+            ["San José", 7]
+          ],
+          "sortable": true,
+          "source": "plazas-2024"
+        },
+        {
+          "type": "text",
+          "text": [
+            "La INDDHH contó las plazas en sus visitas y avisa que hay diferencias con lo que informa ASSE.[^plazas-2024] En Rivera, por ejemplo, ASSE dice 23.[^rivera] Desde entonces algunas cambiaron: en [internación](/internacion) está la ficha de cada una. También sabemos esto:"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**El tamaño del Vilardebó.** En 2024 tenía 342 plazas. Todas las salas de hospitales generales de ASSE, juntas, tenían 212, según el mismo informe. La tabla de arriba suma un poco menos, y el informe no explica la diferencia sala por sala. Artigas, Canelones, Colonia, Flores y Tacuarembó no tenían sala.[^plazas-2024]",
+            "**Lo que entraba al Vilardebó.** En 2023 hubo 1288 ingresos a sus salas, con 81 días de estadía promedio. Una misma persona puede contarse más de una vez. Lo cuenta un artículo académico a partir de un informe del hospital que no encontramos publicado.[^vilardebo-2023]",
+            "**Hospital de Clínicas.** Abrió una sala con 10 camas en abril de 2026.[^clinicas]",
+            "**El interior.** Las salas de varios departamentos dijeron en 2025 que estaban llenas de manera recurrente y con lista de espera.[^anual-2025]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Lo que deducimos.** Las salas de los hospitales generales no alcanzan solas para reemplazar al Vilardebó, salvo que las internaciones sean mucho más cortas o haya más lugares fuera de los hospitales. ASSE también interna en clínicas contratadas,[^avisos] pero no encontramos cuántas son hoy ni cuántas están libres. Con ese dato la conclusión podría cambiar.",
+            "Dejar de internar ahí va en la dirección de la ley. La pregunta es si lo que lo reemplaza ya está.",
+            "Si alguien necesita atención ahora, no esperes por esto: andá a la emergencia de un hospital. En [ayuda](/ayuda) están los teléfonos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adentro",
+      "title": "Lo que el Estado encontró adentro de las salas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Son hallazgos de la INDDHH, que visita estos lugares. No todas las salas estaban igual y algunas cosas pudieron cambiar:"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Gente que sigue internada por razones sociales.** En 2025 lo vio «de manera frecuente».[^anual-2025] La ley no lo permite,[^ley-24] pero dar el alta a la calle tampoco es una salida: faltan lugares donde vivir con apoyo.",
+            "**Adolescentes con adultos.** De 15 a 18 años, en la mayoría de los hospitales los internan en salas para adultos, con un adulto que los acompaña.[^anual-2025]",
+            "**Sin consentimiento firmado.** En las visitas de 2021 a 2023, en ninguna de las salas se firmaba un documento que dejara constancia de que la persona aceptaba internarse.[^salas]",
+            "**Riesgo en un incendio.** En las visitas de 2021 a 2023, varias salas no tenían habilitación de bomberos y la del Maciel no tenía extintores. En la de Rocha, en octubre de 2023, la única salida de cada ala sólo se abría desde afuera.[^salas] La INDDHH volvió a las dos en 2024, y en su informe de ese año no encontramos si se corrigió.[^plazas-2024] Es lo más urgente de contestar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-podes-hacer",
+      "title": "Si vos o alguien cercano está internado",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Preguntas para hacerle al hospital",
+          "items": [
+            "¿La internación figura como voluntaria o como involuntaria?",
+            "Si es involuntaria, ¿qué día avisaron al juez, a la Comisión y a la INDDHH?[^ley-32]",
+            "Si ya pasaron cuarenta y cinco días, ¿avisaron?[^ley-29]",
+            "¿Qué falta para el alta? Si falta un lugar donde vivir, ¿quién lo está buscando?"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Podés pedir que te contesten por escrito. Los usuarios, los familiares y cualquier otra persona pueden denunciar ante la Comisión.[^ley-40] No sabemos con qué demora contesta hoy. En [la guía de derechos](/guia) están los pasos, y en [la ley explicada](/ley-de-salud-mental), qué te corresponde."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "respuestas",
+      "title": "Si trabajás en uno de estos organismos",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Esta página no acusa a ninguna persona. Cuando nombra una sala es porque lo dice un informe público, con su fecha. Si sos del Ministerio, de ASSE, de la Comisión, de la Justicia o de un prestador y falta un dato o algo está mal, [escribinos](/contacto) con el documento. Lo corregimos y sumamos tu respuesta acá.",
+            "En [cómo trabajamos](/como-trabajamos) está quién escribe y qué se controla. La base de todo es el informe de la INDDHH sobre los avisos.[^avisos]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Qué prestadores no avisan, y si alguno fue sancionado.",
+    "Si la Comisión Nacional de Contralor volvió a funcionar después de nombrar a sus integrantes, en marzo de 2026.",
+    "Cuántas internaciones contra la voluntad hay por año.",
+    "Cuántas camas psiquiátricas tiene hoy cada hospital y cuántas están ocupadas.",
+    "Cuántas camas le paga ASSE a clínicas privadas, en cuáles y a qué precio.",
+    "Dónde se internó a quienes lo necesitaron desde que el Vilardebó dejó de recibir ingresos.",
+    "Qué hospitales tienen psiquiatra presencial a toda hora.",
+    "Cuántas personas con el alta siguen internadas porque no tienen a dónde ir."
+  ],
+  "sources": [
+    {
+      "id": "avisos",
+      "name": "Internaciones en salud mental y garantías de derechos, abril de 2026 (menciona muertes de personas internadas)",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/Informe%20web%20notificaciones%20internaciones%20salud%20mental.pdf",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "un número muy significativo de prestadores incumple con la obligación de notificar",
+        "numerosos prestadores permanecen omisos en el cumplimiento de este deber",
+        "aproximadamente el 80% corresponden a prestadores ubicados en Montevideo y el 18% a prestadores de salud de Rivera, distribuyéndose el porcentaje restante en otros departamentos del país",
+        "el total de registros pasó de 224 notificaciones en el segundo semestre de 2022 a 622 en el año 2023 y a 872 en el año 2024",
+        "Al momento de finalizar la redacción de este documento (marzo de 2026), la CNCASM no se encontraba en funcionamiento. Esta situación se mantiene desde agosto de 2025",
+        "asciende a un total de 929 notificaciones",
+        "en una clínica contratada por el Hospital Vilardebó",
+        "el desconocimiento por parte del personal de los servicios de los canales y procedimientos establecidos por el MSP para realizar dichas notificaciones"
+      ]
+    },
+    {
+      "id": "justicia-2024",
+      "name": "Anuario Estadístico 2024, cuadros 49 y 129",
+      "url": "https://www.poderjudicial.gub.uy/sites/default/files/2026-02/Anuario%202024.pdf",
+      "by": "Poder Judicial",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["Total 716 673 4.134 4.199 2.720 2.768 248 288 7.818 7.928", "2.604 11.372 6.871 1.070"]
+    },
+    {
+      "id": "ley-24",
+      "name": "Ley 19.529 de Salud Mental, artículo 24",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017/24",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "en el caso de niñas, niños y adolescentes en hospital pediátrico o en áreas de internación pediátrica en hospitales generales",
+        "En ningún caso la hospitalización será indicada o prolongada para resolver problemas sociales o de vivienda"
+      ]
+    },
+    {
+      "id": "ley-29",
+      "name": "Ley 19.529 de Salud Mental, artículo 29",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017/29",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "las hospitalizaciones voluntarias e involuntarias que se prolonguen por más de cuarenta y cinco días corridos, dentro de las setenta y dos horas de vencido dicho plazo"
+      ]
+    },
+    {
+      "id": "ley-32",
+      "name": "Ley 19.529 de Salud Mental, artículo 32",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017/32",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Toda hospitalización involuntaria deberá ser notificada por el Director Técnico del prestador a cargo, a la Comisión Nacional de Contralor de la Atención en Salud Mental, la institución Nacional de Derechos Humanos y al Juez competente dentro de las veinticuatro horas siguientes"
+      ]
+    },
+    {
+      "id": "ley-38",
+      "name": "Ley 19.529 de Salud Mental, artículo 38 vigente",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017/38",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "El cumplimiento definitivo del cronograma no podrá exceder temporalmente el año 2029",
+        "Redacción dada por: Ley Nº 20.446 de 16/12/2025 artículo 381"
+      ]
+    },
+    {
+      "id": "ley-38-original",
+      "name": "Ley 19.529 de Salud Mental, artículo 38, texto original de 2017",
+      "url": "https://www.impo.com.uy/bases/leyes-originales/19529-2017/38",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Fecha de Publicación: 19/09/2017",
+        "Queda igualmente prohibida, a partir de la vigencia de la presente ley, la internación de personas en los establecimientos asilares existentes",
+        "El cumplimiento definitivo del cronograma no podrá exceder temporalmente el año 2025"
+      ]
+    },
+    {
+      "id": "ley-40",
+      "name": "Ley 19.529 de Salud Mental, artículo 40",
+      "url": "https://www.impo.com.uy/bases/leyes/19529-2017/40",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Recibir y dar trámite a las denuncias respecto del funcionamiento de los servicios de salud mental realizadas por usuarios, sus familiares, actores involucrados en el proceso asistencial y de terceros"
+      ]
+    },
+    {
+      "id": "comision",
+      "name": "Resolución S/N/026, marzo de 2026",
+      "url": "https://www.gub.uy/presidencia/institucional/normativa/resolucion-sn026-designacion-para-integrar-comision-nacional-contralor",
+      "by": "Presidencia",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["Se designa para integrar la Comisión Nacional de Contralor de la Atención en Salud Mental"]
+    },
+    {
+      "id": "estrategia",
+      "name": "Estrategia Nacional de Salud Mental y Bienestar 2025-2030, páginas 23, 33 y 61",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/MSP_ESTRATEGIA_SALUD_MENTAL_BIENESTAR_2025_2030_16_04_2026.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "Los artículos pendientes de la Ley de Salud Mental, comenzando por el 19, 33, 37 y 38",
+        "Diseñar el plan de desinstitucionalización con un cronograma de cierre",
+        "Finalización 2030 2027 2025 2026 2027 2027 2025 2030",
+        "Cronograma de cierre de instituciones de larga estadía publicado y porcentaje de cumplimiento anual de metas"
+      ]
+    },
+    {
+      "id": "asse-2030",
+      "name": "ASSE renueva la Dirección de Salud Mental, agosto de 2026",
+      "url": "https://www.asse.com.uy/contenido/ASSE-renueva-la-Direccion-de-Salud-Mental-15489",
+      "by": "ASSE",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["que la Ley de Salud Mental alcance su pleno cumplimiento hacia fines de 2030"]
+    },
+    {
+      "id": "ops",
+      "name": "ASSE inicia, con apoyo de OPS, la transición hacia un modelo de atención comunitario",
+      "url": "https://www.paho.org/es/noticias/30-11-2026-salud-mental-asse-inicia-con-apoyo-ops-transicion-hacia-modelo-atencion",
+      "by": "Organización Panamericana de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "dos jornadas de trabajo con el objetivo de elaborar los insumos de un plan de acción para la externación de las personas internadas en sus dos centros monovalentes, el Hospital Vilardebó y CEREMOS"
+      ]
+    },
+    {
+      "id": "ordenanza",
+      "name": "El Ministerio pide a ASSE un plan para el cese de actividades del Vilardebó, 21 de diciembre de 2026",
+      "url": "https://www.gub.uy/presidencia/comunicacion/noticias/msp-insta-asse-presentar-plan-cese-actividades-del-vilardebo-centro",
+      "by": "Presidencia",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "solicita en un plazo máximo de 120 días que ASSE comunique el plan de acción para el cese de actividades del hospital Vilardebó como establecimiento monovalente de salud mental",
+        "diez días sobre la continuidad asistencial",
+        "Este lunes 21 fue firmada la ordenanza del Ministerio de Salud Pública"
+      ]
+    },
+    {
+      "id": "vilardebo-2023",
+      "name": "Sesiones de la Sociedad Uruguaya de Historia de la Medicina, volumen 45, 2026, página 14",
+      "url": "https://suhm.uy/revista/index.php/suhm/article/download/103/261/469",
+      "by": "Sociedad Uruguaya de Historia de la Medicina",
+      "kind": "cientifica",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "hubo 1288 ingresos en las Salas de Internación masculinas y femeninas",
+        "siendo el promedio general de estadía de 81 días",
+        "Analizando la estadística del Hospital Vilardebó, en 2023"
+      ]
+    },
+    {
+      "id": "salas",
+      "name": "Informe 143 sobre las salas de salud mental, páginas 11, 12 y 15",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/143.%20Informe%20_IP_Salas%20SM_2024-02-07.pdf",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "visitas no anunciadas entre noviembre de 2021 y octubre de 2023",
+        "varias de ellas no tenían habilitación de bomberos. En particular, la sala del hospital Maciel no tenía siquiera extintores",
+        "en ninguna de las salas visitadas las personas firmaban un documento que oficiara de consentimiento informado respecto de su voluntad de internación",
+        "En la visita realizada el 11/10/2023 a la sala de Rocha, se observó que contaba con extintores, no obstante, no tienen habilitación de bomberos",
+        "Cada ala tiene una única salida, la cual se encuentra cerrada en forma permanente y solo se abre desde afuera"
+      ]
+    },
+    {
+      "id": "plazas-2024",
+      "name": "XI Informe Anual del Mecanismo Nacional de Prevención, 2024, páginas 65, 68, 69 y 71",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/XI%20Informe%20Anual%20del%20Mecanismo%20Nacional%20de%20Prevenci%C3%B3n%20de%20la%20Tortura_web.pdf",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "33% al Hospital Vilardebó (342 plazas) y 21% a salas de salud mental en hospitales generales (212 plazas)",
+        "los departamentos de Artigas, Canelones, Colonia, Flores y Tacuarembó no cuentan con salas de salud mental",
+        "se observaron algunas diferencias entre el total de plazas registradas al momento de las visitas y el total reportado por la Dirección de Salud Mental de ASSE",
+        "Hospital Maciel (8 plazas) y del Hospital Pasteur (9 plazas) en Montevideo, la de Florida (8 plazas) y San José (7 plazas)",
+        "Treinta y Tres (10 plazas), del Hospital de Lavalleja en Minas (11 plazas), Río Negro (11 plazas), Durazno (12 plazas) y Melo (12 plazas)",
+        "Rivera (25 plazas), Paysandú (14 plazas), Rocha (22 plazas), Salto (18 plazas), San Carlos (24 plazas) y Mercedes (16 plazas)"
+      ]
+    },
+    {
+      "id": "rivera",
+      "name": "Hospital de Rivera, noviembre de 2024",
+      "url": "https://www.asse.com.uy/contenido/ASSE-inauguro-nueva-Emergencia-en-el-Hospital-de-Rivera-con-una-intervencion-de-casi-50-millones-de-pesos-y-que-beneficiara-a-75-mil-usuarios-14964",
+      "by": "ASSE",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": ["cuenta con 23 camas es una sala de referencia regional"]
+    },
+    {
+      "id": "anual-2025",
+      "name": "Informe Anual 2025, páginas 162 y 163",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/2026-04/INFORME%20ANUAL%202025_INDDHH.pdf",
+      "by": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+      "kind": "oficial",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "se encontraban de manera recurrente con la totalidad de sus plazas ocupadas, lo que genera listas de espera",
+        "se constató de manera frecuente la permanencia de personas hospitalizadas por razones de índole social",
+        "adolescentes (15 a 18 años), quienes ante una situación de crisis en su salud mental, en la mayoría de los hospitales son internados en salas para adultos"
+      ]
+    },
+    {
+      "id": "clinicas",
+      "name": "Nueva sala de internación en Salud Mental en el Hospital de Clínicas, mayo de 2026",
+      "url": "https://udelar.edu.uy/noticias/nueva-sala-de-internacion-en-salud-mental-en-el-hospital-de-clinicas",
+      "by": "Universidad de la República",
+      "kind": "universidad",
+      "readOn": "2026-12-27",
+      "quotes": [
+        "En abril comenzó a funcionar la Sala de Internación en Salud Mental del Hospital de Clínicas. El espacio cuenta con 10 camas"
+      ]
+    }
+  ]
+}

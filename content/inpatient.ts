@@ -2,7 +2,7 @@ import type { Agreement, Centre, Photo } from '@/lib/inpatient';
 import type { Source } from '@/lib/processes';
 import type { Step } from './help';
 import { MINISTRY_LIST, PARLIAMENT } from './services/inpatient';
-import { BEDS_IN_2018, NOTES, WARDS_REPORT } from './services/wards';
+import { BEDS_IN_2018, NOTES, PLACES_IN_2024, WARDS_REPORT } from './services/wards';
 
 /*
  * What `/internacion` adds to the services that admit people for psychiatric care: pictures, what Google shows, who
@@ -395,6 +395,7 @@ export const CENTRES: Centre[] = [
       'fray-bentos-pasillo': 'Pasillo del Hospital de Fray Bentos con puertas de madera abiertas y sillas.',
     }),
   }),
+  ofAsse('hospital-de-melo'),
   ofAsse('hospital-de-mercedes', {
     photos: photosOf(NOTES.mercedes, {
       'mercedes-edificio': 'Edificio blanco de dos pisos de la Unidad de Salud Mental de Mercedes, con jardín y bancos de colores.',
@@ -442,6 +443,7 @@ export const CENTRES: Centre[] = [
       'san-jose-pasillo': 'Pasillo de la sala, con puertas de madera.',
     }),
   }),
+  ofAsse('hospital-de-treinta-y-tres'),
   {
     slug: 'hospital-vilardebo',
     neighbourhood: 'Reducto',
@@ -539,17 +541,18 @@ export const OTHERS: Step[] = [
     more: { href: '/servicios/psiquiatria-pediatrica-pereira-rossell', label: 'Su atención en salud mental' },
   },
   {
-    title: 'Hospitales de Melo y de Treinta y Tres',
-    detail: 'En 2018 ASSE contaba 12 camas de psiquiatría en Cerro Largo y 16 en Treinta y Tres. No encontramos nada más nuevo.',
-    source: BEDS_IN_2018,
+    title: 'Canelones, Colonia, Flores y Tacuarembó',
+    detail:
+      'En 2024 ASSE no tenía sala de salud mental en ningún hospital de estos departamentos. Quien necesitaba internarse iba a otro de la región.',
+    source: PLACES_IN_2024,
   },
   {
     title: 'Hospital de Artigas',
     detail:
-      'Tenía una sala sin usar por falta de personal. En julio de 2025 su directora esperaba reabrirla al mes siguiente. No encontramos si abrió.',
+      'En junio de 2026 el presidente de ASSE contó su sala de salud mental entre las mejoras ya hechas. No encontramos cuándo abrió ni si hoy recibe gente: llamá antes.',
     source: {
-      name: 'ASSE, Hospital de Artigas, julio de 2025',
-      url: 'https://www.asse.com.uy/contenido/Hospital-de-Artigas-Atacar-demoras-y-humanizar-el-trato-15171',
+      name: 'La Noticia de Artigas, 1 de junio de 2026',
+      url: 'https://diariolanoticia.com.uy/contenido/8204/asse-fortalece-la-atencion-rural-en-artigas-y-proyecta-nuevas-inversiones-en-sal',
     },
   },
   {
