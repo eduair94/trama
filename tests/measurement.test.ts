@@ -38,6 +38,7 @@ test('what tells something about a person is not', () => {
     '/consulta',
     '/familias',
     '/apps',
+    '/indice',
     '/apps?para=crisis',
     '/psiquiatras',
     '/psiquiatras/alguien',

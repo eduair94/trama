@@ -87,6 +87,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'libro',
   },
+  '/indice': {
+    title: 'Temas de salud mental de la A a la Z en Uruguay',
+    description:
+      'Todos los temas de salud mental de Trama en una lista: trastornos, adicciones, derechos, trámites y beneficios en Uruguay, por orden alfabético.',
+    headline: 'Todos los temas, de la A a la Z',
+    tone: 'blue',
+    symbol: 'libro',
+  },
   '/beneficios': {
     title: 'Beneficios por salud mental en Uruguay',
     description:

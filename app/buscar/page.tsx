@@ -111,7 +111,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           <Section id="secciones" title={q ? 'Probá por acá' : 'O entrá por sección'}>
             {q && (
               <p>
-                Con menos palabras suele aparecer más. Si falta algo que debería estar, <Report about="/buscar">contanos</Report>.
+                Con menos palabras suele aparecer más. También podés mirar <Inside href="/indice">los temas de la A a la Z</Inside>. Si
+                falta algo que debería estar, <Report about="/buscar">contanos</Report>.
               </p>
             )}
             <Doors doors={DOORS} two />

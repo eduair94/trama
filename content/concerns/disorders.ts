@@ -1543,7 +1543,7 @@ export const DISORDERS: Concern[] = [
     name: 'TDAH, en la infancia y en la vida adulta',
     title: 'TDAH en niños y adultos: ayuda en Uruguay',
     summary:
-      'Es una condición del neurodesarrollo que afecta la atención, la impulsividad o la necesidad de moverse. Empieza en la infancia, puede seguir en la vida adulta y a veces recién ahí se descubre.',
+      'El trastorno por déficit de atención e hiperactividad (TDAH) es una condición del neurodesarrollo que afecta la atención, la impulsividad o la necesidad de moverse. Empieza en la infancia, puede seguir en la vida adulta y a veces recién ahí se descubre.',
     start: [
       'Si es un niño, hablá con la maestra y con el pediatra. Llevá anotado qué pasa, desde cuándo y en qué lugares.',
       'Pedí en la administración de tu mutualista o de ASSE una entrevista con el Comité de Recepción de salud mental. Podés pedirla vos, sin pase. Te tienen que recibir en 15 días y, si te indican una atención, empezarla en otros 15.',

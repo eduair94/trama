@@ -36,6 +36,9 @@ export default async function Articles({ searchParams }: { searchParams: Search 
       <Heading title="Temas de salud mental, explicados" symbol="libro">
         <p>Respuestas a lo que la gente busca en Uruguay: a quién consultar, qué hacer y qué te corresponde.</p>
         <p>Cada página dice de dónde sale lo que cuenta. Sumamos temas nuevos todos los días.</p>
+        <p>
+          También podés ver <Inside href="/indice">la lista completa, de la A a la Z</Inside>.
+        </p>
       </Heading>
       <Columns
         aside={

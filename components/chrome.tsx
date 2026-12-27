@@ -119,6 +119,7 @@ const footer = (): Record<string, readonly { href: string; label: string }[]> =>
   ),
   Trama: [
     { href: '/buscar', label: 'Buscar en Trama' },
+    { href: '/indice', label: 'Temas de la A a la Z' },
     { href: '/asistente', label: 'Preguntarle a la IA' },
     { href: '/como-trabajamos', label: 'Cómo trabajamos' },
     { href: '/correcciones', label: 'Correcciones' },

@@ -54,6 +54,7 @@ const PAGES = [
   '/trastornos/depresion',
   '/trastornos/autolesiones',
   '/temas',
+  '/indice',
   '/temas?sobre=entender',
   '/temas/ejemplo-con-todas-las-piezas',
   '/beneficios',
