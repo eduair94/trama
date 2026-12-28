@@ -1,0 +1,481 @@
+{
+  "title": "Terapia cognitivo conductual: qué es y cómo acceder",
+  "description": "Qué es la terapia cognitivo conductual con un ejemplo, para qué problemas tiene respaldo, cuántas sesiones lleva y cómo conseguirla en Uruguay, también gratis.",
+  "heading": "Terapia cognitivo conductual: qué es, cómo son las sesiones y dónde hacerla en Uruguay",
+  "summary": [
+    "Es una terapia que trabaja sobre problemas de hoy: ayuda a cambiar formas de pensar y de actuar que los empeoran.[^nhs][^iqwig] La Organización Mundial de la Salud la nombra entre las que tienen más respaldo para la ansiedad y entre las eficaces para la depresión.[^oms-ansiedad][^oms-depresion]",
+    "En Uruguay podés pedir psicoterapia en tu mutualista o en ASSE si estás en uno de los grupos cubiertos.[^msp] También hay un servicio gratuito de esta terapia para personas de bajos recursos.[^suamoc]"
+  ],
+  "category": "atencion",
+  "searches": [
+    "terapia cognitivo conductual",
+    "terapia cognitivo conductual uruguay",
+    "terapia cognitivo conductual en que consiste",
+    "terapia cognitivo conductual para la ansiedad",
+    "terapia cognitivo conductual para el insomnio",
+    "terapia cognitivo conductual montevideo",
+    "terapia cognitivo conductual ejemplos"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 720 búsquedas por mes la principal; Google sugiere las demás, con «uruguay» y «montevideo»",
+  "sensitive": true,
+  "publishedOn": "2026-12-28",
+  "checkedOn": "2026-12-28",
+  "related": [
+    "/beneficios/psicoterapia-gratis-o-con-copago",
+    "/temas/diferencia-entre-psicologo-y-psiquiatra",
+    "/trastornos/ansiedad",
+    "/trastornos/depresion",
+    "/trastornos/insomnio",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "ejemplo",
+      "title": "La idea, en un ejemplo",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Lo que pensamos, lo que sentimos y lo que hacemos se influyen entre sí.[^iqwig] Este ejemplo es de un instituto público de Alemania: saludás a alguien por la calle y no te contesta."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "La misma situación, con dos formas de pensarla",
+          "columns": [
+            {
+              "label": "Qué pasa",
+              "text": true
+            },
+            {
+              "label": "Si pensás que te ignoró",
+              "text": true
+            },
+            {
+              "label": "Si pensás que no te vio",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Pensamiento", "Ya no le caigo bien", "Capaz que tiene un mal día, lo voy a llamar"],
+            ["Emoción", "Tristeza, rechazo", "Ningún malestar"],
+            ["Conducta", "Lo evitás de ahí en más", "Volvés a hablarle y te enterás de cómo está"]
+          ],
+          "source": "iqwig"
+        },
+        {
+          "type": "text",
+          "text": [
+            "La idea es llegar a pensamientos más realistas y que hagan menos daño. La terapia te ayuda a revisar si lo que pensás se ajusta a la realidad y a probar qué pasa si actuás distinto.[^iqwig]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "para-que",
+      "title": "Para qué problemas tiene respaldo",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Ansiedad:** es la base de los tratamientos psicológicos con más respaldo científico. Uno es la exposición: enfrentar de a poco lo que da miedo.[^oms-ansiedad]",
+            "**Depresión:** es uno de los tratamientos eficaces. También lo son la activación conductual, la psicoterapia interpersonal y la resolución de problemas.[^oms-depresion]",
+            "**Estrés postraumático, trastorno obsesivo compulsivo y trastornos de la alimentación:** el servicio de salud británico la recomienda.[^nhs]",
+            "**Insomnio, dolor que no se va, problemas con el alcohol u otras drogas:** también puede ayudar.[^nhs]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "No es la única, ni la mejor para todo",
+          "text": [
+            "Si lo que buscás es entender a fondo las causas de lo que te pasa, puede no ser la terapia indicada: se ocupa sobre todo de los problemas de ahora.[^iqwig]",
+            "Tampoco reemplaza la medicación que ya tomás. A veces se usan juntas.[^nimh] No la cambies ni la dejes sin hablarlo con quien te la indicó."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sesiones",
+      "title": "Cómo son las sesiones",
+      "blocks": [
+        {
+          "type": "image",
+          "file": "dos-caminos-en-la-ventana.webp",
+          "alt": "Grabado de dos personas sentadas a una mesa con mate. Una escribe en un cuaderno amarillo y la otra la mira. Detrás, por la ventana, un camino se abre en dos entre cerros.",
+          "caption": "Muchas veces se anota lo que pasó entre una sesión y otra, para mirarlo después con el terapeuta.[^iqwig]",
+          "credit": "Ilustración hecha con IA para Trama. No muestra a personas ni lugares reales."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Primer encuentro",
+              "title": "Contás qué te pasa y qué esperás",
+              "text": "Se acuerdan objetivos y un plan. El plan puede cambiar en el camino.[^iqwig]"
+            },
+            {
+              "when": "Cada semana",
+              "title": "Se trabaja sobre situaciones concretas",
+              "text": "Suelen ser sesiones de alrededor de una hora, una vez por semana.[^iqwig] Pueden ser individuales o en grupo, en persona o en línea.[^nhs]"
+            },
+            {
+              "when": "Entre sesiones",
+              "title": "Practicás lo que viste",
+              "text": "Es una parte importante para que la terapia funcione. Puede ser anotar qué pensaste en un momento difícil o probar algo que hablaron en la sesión.[^nhs]"
+            },
+            {
+              "when": "Al terminar",
+              "title": "Seguís usando lo que aprendiste",
+              "text": "El terapeuta te ayuda a planear cómo. Si no mejoraste, se puede seguir o probar otro tratamiento.[^nhs]"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**¿Cuánto dura?** En el servicio de salud británico suelen ser entre 5 y 15 sesiones, según el problema.[^nhs] Hay quien mejora en pocas sesiones y quien necesita varios meses.[^iqwig]",
+            "**Puede remover.** Enfrentar lo que te angustia puede hacerte sentir peor al principio.[^iqwig] Decíselo a tu terapeuta. Si aparecen ganas de morir o de hacerte daño, no esperes a la próxima sesión: llamá al 0800 0767 o al *0767, gratis y a toda hora.[^msp] Si hay peligro ahora, al 911 o al 105.[^inau]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "Cómo conseguirla en Uruguay",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Por tu mutualista o ASSE",
+              "points": [
+                "Pedís una entrevista con el Comité de Recepción de salud mental. Podés pedirla vos y tiene que ser en 15 días. Después de la indicación hay otros 15 días para empezar.[^plazos]",
+                "Hay plazos más cortos. Con consumo problemático de drogas, cada espera es de 7 días como máximo.[^plazos] Después de un intento de suicidio, la primera consulta es en 7 días como máximo,[^plazos] y el plan dice que el Comité te recibe antes de las 48 horas.[^plan]",
+                "No es para todo el mundo: depende de tu situación. **Modo 1:** gratis y en grupo.[^msp]",
+                "**Modo 2:** por ejemplo, para jóvenes de 15 a 30 años, docentes desde inicial hasta secundaria y técnica, trabajadores de la salud y personas con un intento de suicidio: hasta 48 sesiones individuales por año, con copago en las mutualistas, que es más bajo después de un intento.[^msp]",
+                "**Modo 3:** para el consumo problemático de cocaína o pasta base, la esquizofrenia y el trastorno bipolar, con un copago menor.[^msp]",
+                "Hasta los 19 años hay otras listas y otra cantidad de sesiones.[^msp]",
+                "Preguntá si hay alguien formado en terapia cognitivo conductual: ninguna norma que leímos obliga a ofrecer un método en particular."
+              ],
+              "href": "/beneficios/psicoterapia-gratis-o-con-copago",
+              "label": "Quiénes entran y qué se paga"
+            },
+            {
+              "title": "Gratis, en SUAMOC",
+              "points": [
+                "Es una sociedad que forma terapeutas en este método, en Montevideo.[^suamoc]",
+                "Atiende sin costo a niños, adolescentes y adultos de bajos recursos. Son psicólogos o psiquiatras recibidos que terminan su formación, supervisados por docentes.[^suamoc]",
+                "Se pide al 2902 8520, de lunes a jueves de 14 a 18, o a asistencia@suamoc.edu.uy.[^suamoc]"
+              ],
+              "href": "/servicios/suamoc",
+              "label": "Dirección y contacto"
+            },
+            {
+              "title": "Particular",
+              "points": [
+                "SUAMOC da una lista de terapeutas con arancel diferencial para personas de medianos recursos. No supervisa esos tratamientos.[^suamoc]",
+                "También publica una [lista de terapeutas de adultos](https://suamoc.edu.uy/psicoterapeutas-cognitivos-conductual-adultos/) con su formación y su teléfono.[^suamoc-lista]",
+                "Antes de empezar, preguntá el precio, la formación y qué pasa si faltás."
+              ],
+              "href": "/servicios?tipo=psicoterapia",
+              "label": "Otros lugares con psicoterapia"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Lo que tu prestador te tiene que dar, y las reglas que conviene saber",
+          "text": [
+            "Cada sesión individual tiene que durar al menos 40 minutos y la frecuencia tiene que ser, como mínimo, semanal.[^plan]",
+            "**Las faltas cuentan.** En los Modos 2 y 3, faltar sin justificar tres veces seguidas, o a más del 40 % de las sesiones de dos meses, se toma como abandono.[^plan] Si no podés ir, avisá y justificá la falta a tiempo.",
+            "**Volver a pedirla.** En el Modo 2 para adultos, el plan dice que después de abandonar hay que esperar por lo menos seis meses, y después de terminar, dos años para repetir el mismo modo. Si tuviste un intento de suicidio, esas esperas no corren.[^plan]",
+            "**Si estás en crisis, no esperes el turno.** Andá a una emergencia o llamá al 0800 0767.[^msp] Si hay peligro ahora, al 911 o al 105.[^inau]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elegir",
+      "title": "Cómo elegir a quién te va a atender",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Para ejercer como psicólogo hace falta el título universitario y registrarlo en el Ministerio de Salud Pública.[^ley-psicologos] Podés consultarlo en [Infotítulos](https://www.gub.uy/tramites/infotitulos-consultas-registro-profesionales-salud).[^infotitulos] Esa ley no habla de un título de psicoterapeuta ni de terapeuta cognitivo conductual, y no encontramos otra que lo regule. Que alguien se presente así no prueba que sea psicólogo o psiquiatra: fijate primero en el título y preguntá después dónde se formó en este método."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Para preguntar en el primer contacto",
+          "items": [
+            "Qué título tiene y dónde se formó en terapia cognitivo conductual.[^nimh]",
+            "Si trabajó antes con lo que te pasa, y con personas de tu edad.[^nimh]",
+            "Cuáles serían los objetivos, cuántas sesiones calcula y cómo van a ver si avanzás.[^nimh]",
+            "Qué hacen si no mejorás.[^nimh]",
+            "Qué se guarda en reserva y qué no.[^nimh]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Sentirte cómodo con quien te atiende importa.[^nimh] Si después de un tiempo razonable no ves cambios, decilo. Podés probar con otro profesional o con otro tipo de terapia.[^nimh] Si te atendés por tu prestador, el plan permite pedir el cambio de terapeuta una sola vez y hasta la tercera entrevista: si no te sentís cómodo, decilo enseguida.[^plan]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dudas",
+      "title": "Dudas comunes",
+      "blocks": [
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Sirve hacerla en línea?",
+              "answer": [
+                "Puede hacerse en persona, en línea o por teléfono.[^nhs] La OMS también dice que las intervenciones psicológicas se pueden ofrecer en línea.[^oms-ansiedad]"
+              ]
+            },
+            {
+              "question": "¿Y con un libro o una aplicación?",
+              "answer": [
+                "Hay versiones de autoayuda guiada: seguís un cuaderno o un curso con apoyo de un terapeuta.[^nhs] En [aplicaciones](/apps) contamos cuáles revisamos. No reemplazan una consulta si estás mal."
+              ]
+            },
+            {
+              "question": "¿Necesito un diagnóstico para empezar?",
+              "answer": [
+                "Para pedir la entrevista en tu prestador no: podés pedirla vos, sin que te derive un médico.[^plazos] Ahí se decide si corresponde y de qué forma.[^plazos] En el Modo 3 sí cuenta el diagnóstico o la situación.[^msp]"
+              ]
+            },
+            {
+              "question": "¿Es lo mismo que hablar con un psicólogo?",
+              "answer": [
+                "No siempre. Es un método, y cada profesional se forma en uno o en varios.[^nimh] Por eso conviene preguntar con cuál trabaja. Acá explicamos [qué hace un psicólogo y qué hace un psiquiatra](/temas/diferencia-entre-psicologo-y-psiquiatra)."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Qué mutualistas tienen terapeutas formados en este método. No encontramos que lo publiquen.",
+    "Cuánto cuesta una sesión particular: no encontramos una cifra oficial.",
+    "Si SUAMOC tiene lista de espera y cómo se comprueban los ingresos.",
+    "Un registro oficial de quienes tienen formación en terapia cognitivo conductual. Las listas que encontramos son de asociaciones de profesionales."
+  ],
+  "sources": [
+    {
+      "id": "nhs",
+      "name": "Cognitive behavioural therapy (CBT)",
+      "url": "https://www.nhs.uk/tests-and-treatments/cognitive-behavioural-therapy-cbt/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "a type of talking therapy where a therapist helps you to change how you think and act",
+        "is a recommended treatment for many mental health problems",
+        "anxiety, including social anxiety, phobias and obsessive compulsive disorder (OCD)",
+        "post-traumatic stress disorder (PTSD)",
+        "eating disorders, including anorexia and bulimia",
+        "sleep problems, such as insomnia",
+        "problems with alcohol and drugs",
+        "long-term pain",
+        "going through a workbook or an online course with the help of a therapist",
+        "CBT can be done in person, online, or on the phone.",
+        "You'll usually have between 5 and 15 sessions of CBT, depending on what you're having it for.",
+        "changing what you do, for example, doing activities you've been avoiding",
+        "You'll usually be asked to practise what you've learned between sessions – it's important to do this for CBT to work.",
+        "You may also be asked to record your progress in a worksheet or diary.",
+        "Your therapist will usually help you plan how you'll do this.",
+        "They might suggest having more CBT or a different type of treatment."
+      ]
+    },
+    {
+      "id": "iqwig",
+      "name": "Cognitive behavioral therapy",
+      "url": "https://www.informedhealth.org/cognitive-behavioral-therapy-cbt.html",
+      "by": "IQWiG, instituto público de evaluación en salud de Alemania",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "What we think, how we behave, and how other people make us feel are all closely related",
+        "You see somebody you know on the street and say hello, but they don't say hello back.",
+        "He ignored me – he doesn’t like me anymore.",
+        "He didn't notice me – maybe he's having a bad day. I should give him a call and find out how he's doing.",
+        "Someone who thinks like this feels down, sad and rejected.",
+        "to avoid this person in the future",
+        "It focuses on working through specific current problems and finding solutions for them.",
+        "If you would like to look deeper into the cause of your problems, CBT is probably not the right choice.",
+        "you define the goals of your therapy and make a therapy plan together with the therapist",
+        "Therapy often includes writing down your own thoughts, feelings or individual situations in a journal",
+        "Do you see things realistically? What happens if you behave differently than you normally do in a certain situation?",
+        "Some people already feel much better after a few sessions, while others need treatment for several months.",
+        "An individual session typically lasts about one hour. Sessions usually take place once a week.",
+        "Facing your problems or anxieties head on may be distressing or make you feel quite “wobbly” at first"
+      ]
+    },
+    {
+      "id": "oms-ansiedad",
+      "name": "Trastornos de ansiedad",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/anxiety-disorders",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Las intervenciones que cuentan con mayor respaldo científico para tratar diversos trastornos de ansiedad son las basadas en los principios de la terapia cognitivo-conductual, entre ellas la terapia de exposición, mediante la cual la persona aprende a enfrentarse a sus miedos.",
+        "pueden ofrecerse de forma individual o en grupo, tanto presencialmente como en línea"
+      ]
+    },
+    {
+      "id": "oms-depresion",
+      "name": "Depresión",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/depression",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Los tratamientos psicológicos eficaces contra la depresión incluyen: la activación conductual la terapia cognitivo-conductual la psicoterapia interpersonal el tratamiento para la resolución de problemas"
+      ]
+    },
+    {
+      "id": "nimh",
+      "name": "Psychotherapies",
+      "url": "https://www.nimh.nih.gov/health/topics/psychotherapies",
+      "by": "Instituto Nacional de Salud Mental de Estados Unidos (NIMH)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Psychotherapy can be used as an alternative to or alongside medication and other treatment options.",
+        "Therapists may use one primary approach or incorporate elements from multiple approaches",
+        "What are the credentials and experience of the therapist?",
+        "Do they practice a particular type of therapy?",
+        "Does the therapist have experience in diagnosing and treating the age group (for example, a child) and the specific condition?",
+        "Does the therapist recommend a specific time frame or number of sessions? How will progress be assessed?",
+        "What happens if you (or the therapist) feel you aren't starting to improve?",
+        "Are meetings confidential?",
+        "Rapport and trust are essential.",
+        "You might want to explore other mental health professionals or approaches."
+      ]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "establece la obligatoriedad de brindar atención psicológica en todos los prestadores del Sistema Nacional Integrado de Salud",
+        "Modo 2: psicoterapia individual, de pareja, familiar o grupo",
+        "Usuarios con intentos de autoeliminación (IAE).",
+        "Adolescentes y adultos jóvenes de 15 a 30 años de edad inclusive.",
+        "Trabajadores de la salud.",
+        "Prestación con un copago preestablecido.",
+        "La atención individual incluye 48 sesiones anuales.",
+        "Prevención de Suicidio 0800 0767 / *0767",
+        "Gratuitas, atención las 24 horas, todos los días.",
+        "El copago para los usuarios con IAE se equipara al del Modo 3",
+        "Prestaciones para niños, adolescentes (hasta los 19 años)",
+        "Prestación con un copago menor al establecido en el modo 2",
+        "Modo 1: intervenciones grupales",
+        "Gratuito Hasta 16 sesiones anuales para cada usuario"
+      ]
+    },
+    {
+      "id": "plazos",
+      "name": "Modalidad de acceso y plazos en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "La modalidad de acceso puede ser por iniciativa del usuario o por derivación de un profesional tratante.",
+        "luego de una entrevista determinará si corresponde o no el inicio de la prestación, así como su modalidad.",
+        "El plazo para ser recibido por el Comité de Recepción es de 15 días.",
+        "Luego de realizada la indicación la institución tiene 15 días para dar inicio a la prestación.",
+        "Para los usuarios con consumo problemático de drogas el tiempo de espera para cada una de las instancias no será mayor a 7 días",
+        "Los usuarios con Intento de Autoeliminación (IAE) deben recibir la primera consulta con un integrante del equipo de salud mental en un plazo máximo de 7 días"
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Plan de Implementación de Prestaciones en Salud Mental, 2011",
+      "url": "https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "En caso de abandono deberá esperar un mínimo de seis meses para solicitar nuevamente el ingreso a la prestación",
+        "Tendrán una duración no inferior a los 40 minutos para los abordajes individuales",
+        "Funcionarán con una frecuencia mínima semanal",
+        "En caso de IAE, deberá ser recibido por el Comité de Recepción antes de las 48 horas",
+        "Para los casos de IAE no se consideraran los plazos estipulados en los puntos a y b",
+        "deberá haber transcurrido un plazo mínimo de dos años",
+        "Tres inasistencias consecutivas o más del 40% de inasistencias a las sesiones pautadas en dos meses (salvo justificación realizada en tiempo y forma) será considerado como abandono",
+        "Se podrá solicitar cambio de terapeuta solamente una vez (en caso de atención individual, de pareja o familiar) y el mismo deberá realizarse no más allá de la tercera entrevista"
+      ]
+    },
+    {
+      "id": "suamoc",
+      "name": "Asistencia psicoterapéutica individual, gratuita y con arancel diferencial",
+      "url": "https://suamoc.edu.uy/wp-content/uploads/2026/09/CONVENIO-ASISTENCIA-PSICOTERAPEUTICA-INDIVIDAL-DIFERENCIAL.pdf",
+      "by": "SUAMOC",
+      "kind": "organizacion",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "En SUAMOC brindamos un servicio de psicoterapia individual a personas de bajos recursos en forma gratuita.",
+        "dirigida a la población infantil, adolescente y adulta",
+        "están finalizando su formación como Psicoterapeutas Cognitivos Conductuales",
+        "Los terapeutas en formación son supervisados por docentes",
+        "al 2902 8520 de lunes a jueves de 14:00 a 18:00",
+        "adulta de medianos recursos",
+        "La Institución sólo interviene proporcionando una lista de Psicoterapeutas Cognitivo-Conductuales que se adhieren a atender con arancel diferencial",
+        "la Institución no se hace responsable del tratamiento impartido"
+      ]
+    },
+    {
+      "id": "suamoc-lista",
+      "name": "Psicoterapeutas cognitivo conductuales de adultos",
+      "url": "https://suamoc.edu.uy/psicoterapeutas-cognitivos-conductual-adultos/",
+      "by": "SUAMOC",
+      "kind": "organizacion",
+      "readOn": "2026-12-28",
+      "quotes": ["Psicoterapeutas cognitivos conductual"]
+    },
+    {
+      "id": "ley-psicologos",
+      "name": "Ley 17.154, condiciones para ejercer como psicólogo",
+      "url": "https://www.impo.com.uy/bases/leyes/17154-1999",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Título de licenciado en psicología o equivalente, otorgado por la Universidad de la República u otras universidades o institutos universitarios habilitados por el Estado.",
+        "Todo profesional de la psicología deberá registrar su título o resolución habilitante firme de la Comisión Especial en el Ministerio de Salud Pública."
+      ]
+    },
+    {
+      "id": "infotitulos",
+      "name": "Infotítulos, consultas sobre registro de profesionales de la salud",
+      "url": "https://www.gub.uy/tramites/infotitulos-consultas-registro-profesionales-salud",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": ["es posible consultar información sobre la formación académica de los profesionales de la salud"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "title": "Clonazepam: para qué sirve, riesgos y cómo se deja",
+  "description": "Para qué se indica el clonazepam, si sirve para dormir, por cuánto tiempo, con qué no se mezcla, por qué no cortarlo de golpe y qué pide la receta en Uruguay.",
+  "heading": "Clonazepam: para qué sirve, por cuánto tiempo y cómo se deja de a poco",
+  "summary": [
+    "El clonazepam es una benzodiacepina: un medicamento que calma la actividad del cerebro. Se usa para la epilepsia y, a veces, para los ataques de pánico y otros trastornos de ansiedad.[^nhs][^ftm] Rivotril es una de sus marcas.[^aemps]",
+    "Puede crear dependencia. Si lo tomás hace tiempo, no lo cortes ni lo bajes por tu cuenta: dejarlo de golpe puede dar convulsiones. Se deja de a poco, con quien te lo indicó.[^medline][^nhs]"
+  ],
+  "category": "medicacion",
+  "searches": [
+    "clonazepam",
+    "clonazepam para que sirve",
+    "clonazepam para dormir",
+    "clonazepam efectos secundarios",
+    "clonazepam precio uruguay",
+    "rivotril para que sirve",
+    "benzodiacepinas"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 5400 búsquedas por mes «clonazepam», 590 «clonazepam para que sirve» y 880 «benzodiacepinas»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2026-12-28",
+  "checkedOn": "2026-12-28",
+  "related": [
+    "/adicciones/tranquilizantes",
+    "/trastornos/ansiedad",
+    "/trastornos/ataques-de-panico",
+    "/trastornos/insomnio",
+    "/consulta",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "tu-situacion",
+      "title": "Empezá por lo que te pasa",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Cuál se parece más a tu caso?",
+          "options": [
+            {
+              "when": "Tomaste de más, lo mezclaste con alcohol o te cuesta respirar",
+              "answer": "No esperes. Si hay dificultad para respirar, muchísimo sueño, confusión o convulsiones, o alguien no se despierta, llamá al 105 o a tu emergencia móvil.[^medline][^inau] Si tomaste de más o lo mezclaste con alcohol y no tenés nada de eso, llamá igual al 1722, el centro de toxicología.[^ciat]",
+              "href": "/ayuda",
+              "label": "Teléfonos para llamar ahora"
+            },
+            {
+              "when": "Lo tomás hace meses o años",
+              "answer": "Seguí como te lo indicaron y pedí hora para revisarlo. No lo cortes de golpe. No es una falla tuya: el cuerpo se acostumbra con el uso prolongado.[^rumi] Más abajo está cómo se deja.",
+              "href": "/adicciones/tranquilizantes",
+              "label": "Dejar los tranquilizantes"
+            },
+            {
+              "when": "Te lo recetaron y todavía no empezaste",
+              "answer": "Preguntá para qué es, hasta cuándo y cómo se va a dejar. Conviene saberlo desde el primer día.[^rumi]",
+              "href": "/consulta",
+              "label": "Cómo preparar la consulta"
+            },
+            {
+              "when": "Te lo ofreció alguien que lo toma",
+              "answer": "No lo tomes. Con otros medicamentos, o si tenés problemas para respirar, puede ser peligroso.[^medline][^nhs] Si no estás durmiendo o la ansiedad no afloja, pedí una consulta.",
+              "href": "/ayuda",
+              "label": "Cómo pedir ayuda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "para-que",
+      "title": "Para qué sirve, y para qué no es lo primero",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Epilepsia",
+              "points": [
+                "Reduce las convulsiones y puede hacerlas menos graves.[^nhs]",
+                "El tratamiento puede durar toda la vida.[^aemps] Los plazos cortos de más abajo no son para la epilepsia."
+              ]
+            },
+            {
+              "title": "Pánico y ansiedad",
+              "points": [
+                "En el Reino Unido se usa a veces para el trastorno de pánico, cuando otros medicamentos no sirvieron.[^nhs]",
+                "La lista oficial de Uruguay de 2012 nombra el pánico y otros trastornos de ansiedad.[^ftm]",
+                "Alivia rápido,[^msp-ansiedad] pero no se incluye entre los medicamentos de primera línea para la ansiedad.[^rmu]"
+              ]
+            },
+            {
+              "title": "Dormir",
+              "points": [
+                "El insomnio no aparece entre sus usos en las fichas que leímos.[^nhs][^medline][^ftm]",
+                "Según un artículo uruguayo de 2016, las benzodiacepinas no son la primera opción en ninguna de las guías para el insomnio.[^rumi]",
+                "Si te lo indicaron para dormir, preguntá por qué y hasta cuándo."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Para la ansiedad, la Organización Mundial de la Salud dice que lo que tiene más respaldo son las intervenciones psicológicas basadas en la terapia cognitivo conductual.[^oms] Acá contamos [qué es y cómo acceder en Uruguay](/temas/terapia-cognitivo-conductual). Para el sueño, mirá [qué ayuda con el insomnio](/trastornos/insomnio)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuanto-tiempo",
+      "title": "Por cuánto tiempo",
+      "blocks": [
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "8 a 12 semanas",
+              "label": "es el máximo para la ansiedad según un artículo de médicos uruguayos de 2016, contando el tiempo de dejarlas.",
+              "source": "rumi"
+            },
+            {
+              "value": "4 semanas",
+              "label": "es el máximo cuando se usan para dormir, según el mismo artículo.",
+              "source": "rumi"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Si lo tomás por epilepsia, estos plazos no son para vos.** El tratamiento puede durar toda la vida,[^aemps] y cortarlo de golpe puede empeorar las crisis.[^nhs]",
+            "La guía del Ministerio de Salud Pública también dice no más de 12 semanas.[^msp-ansiedad] Según el artículo, en el Reino Unido se aconsejaban plazos más cortos, de 2 a 4 semanas, para la ansiedad y el insomnio.[^rumi]",
+            "Son plazos generales, no una orden para vos. El mismo artículo dice que en algunas personas, con ansiedad crónica o mucha dependencia, puede estar indicado seguir a largo plazo.[^rumi] Eso se decide en la consulta, y se revisa cada tanto.",
+            "Si ya te pasaste de esos plazos, no sos la única persona. En 2016, el artículo estimaba que la mitad de quienes tomaban benzodiacepinas en Uruguay lo hacía de forma crónica, o sea, más de 3 meses seguidos.[^rumi]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efectos",
+      "title": "Efectos, y a quién le pueden hacer más daño",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Entre los posibles:** sueño, mareos, cansancio, debilidad en los músculos, problemas de equilibrio y dificultad para pensar o recordar.[^nhs][^medline]",
+            "**Manejar:** no manejes ni uses máquinas hasta saber cómo te cae y hablarlo con tu médico.[^medline][^aemps] Si te da sueño o mareos, tampoco andes en bicicleta.[^nhs]",
+            "**Ánimo:** puede aparecer o empeorar la depresión, la irritabilidad o los pensamientos de hacerse daño.[^medline] Si te pasa, llamá a tu médico enseguida. Si pensás en hacerte daño, no esperes a ubicarlo: el 0800 0767 y el *0767 atienden gratis a toda hora.[^msp] Si estás en peligro, llamá al 911 o al 105.[^inau]",
+            "**Personas mayores:** tienen más riesgo de caídas y fracturas, y de que se les junten varios medicamentos.[^rumi]",
+            "**Embarazo y lactancia:** avisá apenas lo sepas, o si estás buscando un embarazo,[^medline] y no lo cortes por tu cuenta. A veces se usa, si el beneficio es mayor que el riesgo.[^nhs] Si das el pecho y tu bebé está más dormido o respira más lento que lo habitual, consultá enseguida.[^nhs] Si le cuesta respirar, llamá al 105.[^inau] No duermas en la misma cama con tu bebé si tomaste algo que da sueño.[^nhs]"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Contale a quien te lo indica si",
+          "items": [
+            "Tenés apnea del sueño u otro problema para respirar.[^nhs]",
+            "Tenés una enfermedad del hígado o del riñón, o glaucoma.[^nhs][^medline]",
+            "Tenés o tuviste depresión, o pensamientos de hacerte daño.[^nhs]",
+            "Tenés debilidad en los músculos o miastenia gravis.[^nhs]",
+            "Tenés más de 65 años.[^medline]",
+            "Tomás otros medicamentos para la epilepsia.[^nhs]",
+            "Tuviste problemas con el alcohol, con drogas o con medicamentos.[^nhs]",
+            "Tomás calmantes fuertes para el dolor, jarabes para la tos, otros medicamentos para dormir, antidepresivos o antipsicóticos.[^medline][^nhs]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergencia",
+      "title": "Lo que no se mezcla y cuándo es una emergencia",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "**Alcohol y opioides.** Con clonazepam no se toma alcohol: puede causar problemas para respirar y hacer que sea muy difícil despertar a la persona.[^nhs] Mezclarlo con calmantes opioides, como morfina, codeína u oxicodona, o con otros medicamentos que dan sueño, puede frenar la respiración y poner en peligro la vida.[^msp-ansiedad][^medline] Si te indicaron las dos cosas, no cambies nada por tu cuenta: preguntá hoy a quien te las indicó si sabe que tomás ambas, porque necesita un control médico estricto.[^msp-ansiedad]"
+          ]
+        },
+        {
+          "type": "emergency",
+          "signs": [
+            "Respira lento o con dificultad.[^medline]",
+            "Tiene muchísimo sueño, está confundida o no se despierta.[^medline]",
+            "Tiene convulsiones.[^medline]",
+            "Se le hincha la cara, la lengua o la garganta.[^medline]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "En esos casos llamá al 105 o a tu emergencia móvil.[^inau] Si tomó más de lo indicado y no tiene ninguna de esas señales, llamá enseguida al CIAT, el centro de toxicología, al 1722, aunque se sienta bien.[^ciat][^nhs] Tené la caja a mano. Si aparece alguna señal, llamá al 105."
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "dejarlo",
+      "title": "Cómo se deja",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Cuando el cuerpo se acostumbró, cortar de golpe puede dar ansiedad, insomnio, temblores, palpitaciones y convulsiones.[^medline][^rumi] A veces vuelven, más fuertes y por un tiempo, los síntomas del principio: no quiere decir que no puedas vivir sin la pastilla.[^rumi]"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pedí una consulta para hablar de esto",
+              "text": "Llevá anotado desde cuándo lo tomás, para qué empezó y qué más tomás. Mientras tanto, seguí como te lo indicaron.[^nhs] Si tomás más de lo indicado, o lo tomás sin receta, tampoco lo cortes de golpe: contalo y pedí que te vean cuanto antes. No lo mezcles con alcohol.[^nhs] Si tomás mucho alcohol todos los días, tampoco dejes el alcohol de golpe: puede dar convulsiones y se deja con control médico.[^ciat] Contalo en la consulta."
+            },
+            {
+              "title": "Salí con un plan por escrito",
+              "text": "El médico va reduciendo de a poco, durante semanas o meses.[^nhs] No hay un ritmo único: depende de cuánto hace que lo tomás y de cuánto. Es mejor ir más lento que demasiado rápido.[^rumi]"
+            },
+            {
+              "title": "Acordá controles",
+              "text": "El artículo uruguayo aconseja verse cada 2 a 4 semanas mientras dura.[^rumi] Si aparecen síntomas, avisá: puede convenir quedarse un tiempo en el mismo punto antes de seguir.[^rumi]"
+            },
+            {
+              "title": "Tratá lo que había atrás",
+              "text": "La ansiedad o el insomnio pueden necesitar otro tratamiento. Preguntá qué opciones tenés, con y sin medicación."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si ya lo cortaste o te quedaste sin pastillas",
+          "text": [
+            "Llamá hoy a tu médico o a tu prestador: cortarlo de golpe puede poner en peligro la vida.[^msp-ansiedad] Si tenés convulsiones, temblores fuertes o ves u oís cosas que no están, llamá al 105 o a tu emergencia móvil.[^medline][^inau] Si pensás en hacerte daño, llamá al 0800 0767 o al *0767.[^msp]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si convivís con alguien que lo toma",
+          "text": [
+            "No le cortes la medicación de golpe: puede ser peligroso.[^medline] Eso no impide que la guardes vos. Ofrecé acompañar a la consulta.",
+            "**Si ya tomó de más,** no le des otra toma hasta hablar con un médico. Llamá al 1722.[^ciat] Si tiene muchísimo sueño, está confundida, respira mal, tiene convulsiones o no se despierta, llamá al 105 o a tu emergencia móvil.[^medline][^inau]",
+            "**Si habla de morir,** no la dejes sola. Sacá las cajas de su alcance, guardá vos la medicación y llamen al 0800 0767.[^msp] Si hay peligro ahora, al 911 o al 105.[^inau]",
+            "Guardala en alto y lejos de niños y adolescentes, y no la compartas.[^medline]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "Receta y precio en Uruguay",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Clonazepam en Uruguay: qué dicen las normas que leímos",
+          "columns": [
+            {
+              "label": "Pregunta",
+              "text": true
+            },
+            {
+              "label": "Respuesta",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["¿Se vende sin receta?", "No"],
+            ["¿Cuánto cubre una receta?", "Hasta 90 días. Tu médico puede indicar menos"],
+            ["¿Cómo la entrega la farmacia?", "Por mes, 30 días completos cada vez"],
+            ["¿Tu mutualista o ASSE puede poner un tope menor para todos?", "No"]
+          ],
+          "source": "decreto-receta"
+        },
+        {
+          "type": "text",
+          "text": [
+            "La receta tiene que decir cuánto dura el tratamiento. Si falta, te pueden entregar solo lo de un tratamiento corto,[^msp-receta] y eso puede obligarte a otra consulta. Mirá la receta antes de irte.",
+            "**Cuánto cuesta.** No encontramos un precio oficial. En una mutualista, ningún ticket puede pasar de $ 880, sin importar el medicamento. Es el tope que fijó el decreto de julio de 2026.[^decreto-ticket] En ASSE no se pagan tickets.[^asse] Preguntá en la farmacia de tu prestador antes de comprarlo por afuera."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuantos",
+      "title": "No sos la única persona que toma",
+      "blocks": [
+        {
+          "type": "bars",
+          "caption": "Personas que tomaron tranquilizantes en los últimos 12 meses, por edad, Uruguay 2024",
+          "rows": [
+            {
+              "label": "15 a 17 años",
+              "value": 4.1
+            },
+            {
+              "label": "18 a 25 años",
+              "value": 5.9
+            },
+            {
+              "label": "26 a 35 años",
+              "value": 7.8
+            },
+            {
+              "label": "36 a 45 años",
+              "value": 9.8
+            },
+            {
+              "label": "46 a 55 años",
+              "value": 12.5
+            },
+            {
+              "label": "56 a 65 años",
+              "value": 19.8,
+              "strong": true
+            }
+          ],
+          "unit": " %",
+          "digits": 1,
+          "note": "Con y sin receta. La encuesta pregunta por todos los tranquilizantes, no solo por el clonazepam, ni cuenta los medicamentos para dormir, que pregunta aparte. No incluye a mayores de 65 años ni a localidades de menos de 10.000 habitantes.[^jnd][^jnd-hoja]",
+          "source": "jnd"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Entre las mujeres de 56 a 65 años, 1 de cada 4 tomó en el último año. Entre los varones de esa edad, 1 de cada 8.[^jnd] De todas las personas que tomaron en ese año, el 18 % lo hizo sin receta por lo menos en algún momento.[^jnd]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuánto cuesta comprarlo sin pasar por tu prestador: no encontramos una lista oficial de precios.",
+    "Cuántas personas toman clonazepam hoy. La encuesta de 2024 cuenta todos los tranquilizantes juntos.",
+    "Si para el clonazepam sigue vigente lo que pedía la lista oficial de 2012: que en la consulta común lo indique un especialista.[^ftm] Los médicos generales pueden recetar benzodiacepinas,[^rmu] y no encontramos una versión completa más nueva de la lista.",
+    "Un servicio público dedicado a dejar las benzodiacepinas. El camino que encontramos es la consulta con tu médico. Si sentís que perdiste el control, el *1020 orienta gratis las 24 horas.[^msp]"
+  ],
+  "sources": [
+    {
+      "id": "nhs",
+      "name": "Clonazepam",
+      "url": "https://www.nhs.uk/medicines/clonazepam/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Clonazepam is a type of medicine called a benzodiazepine.",
+        "It's also sometimes used for panic disorder when other medicines have not worked.",
+        "It works by calming activity in your brain and nerves.",
+        "this helps to reduce the number of seizures you have and can make seizures less serious",
+        "Do not stop taking clonazepam unless your doctor tells you to. Stopping suddenly can cause withdrawal symptoms and may make your epilepsy symptoms worse.",
+        "your doctor will usually reduce your dose slowly over several weeks or months",
+        "It's possible to become addicted to clonazepam.",
+        "feeling sleepy, tired, dizzy or less alert",
+        "muscle weakness",
+        "do not drive, ride a bike or use machinery until you no longer have these symptoms",
+        "you have sleep apnoea or breathing problems",
+        "you have kidney or liver problems",
+        "you've been addicted to alcohol, drugs or prescription medicine before, especially opioids",
+        "you have ever had depression or thoughts of harming yourself",
+        "Clonazepam is sometimes used while breastfeeding, but only if the benefits outweigh the risks.",
+        "Clonazepam may be used during pregnancy. Your doctor will talk to you about the risks and benefits",
+        "Do not sleep in the same bed (co-sleep) with your baby if you've taken clonazepam",
+        "including opioid painkillers like morphine , codeine or oxycodone",
+        "medicines for sleep or anxiety problems",
+        "some medicines for mental health problems, such as antidepressants or antipsychotics",
+        "Do not drink alcohol while taking clonazepam. Alcohol can increase the effects of the medicine, which can cause breathing problems and make it very difficult to wake up.",
+        "you have muscle weakness or a condition that causes it, such as myasthenia gravis",
+        "other medicines for epilepsy",
+        "such as being sleepier or breathing more slowly than usual",
+        "Taking an extra dose of clonazepam can be dangerous."
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Clonazepam",
+      "url": "https://medlineplus.gov/spanish/druginfo/meds/a682279-es.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "El clonazepam puede causar problemas de respiración graves o que pongan en peligro su vida, somnolencia o coma si se usa junto con determinados medicamentos.",
+        "Informe a su médico si está tomando o pretende tomar medicamentos para la tos o el dolor.",
+        "El clonazepam puede ser adictivo.",
+        "No deje de tomar este medicamento ni tome dosis más pequeñas sin hablar antes con su médico.",
+        "problemas para dormir, convulsiones, temblores, espasmos musculares",
+        "También se utiliza para tratar los ataques de pánico",
+        "somnolencia extrema, respiración lenta, dificultad para respirar o no tiene capacidad de respuesta",
+        "glaucoma (aumento en la presión del ojo que podría ocasionar la pérdida de la vista) o enfermedad hepática",
+        "pérdida del equilibrio",
+        "dificultad para pensar o recordar",
+        "irritabilidad, ansiedad o depresión nueva o que empeora",
+        "hablar o pensar acerca de deseos de hacerse daño",
+        "hinchazón de los ojos, la cara, los labios, la lengua o la garganta",
+        "Si la víctima se ha desmayado, ha tenido una convulsión, tiene problemas para respirar o no puede despertarse",
+        "No deje que otras personas usen su medicamento.",
+        "Conserve todos los medicamentos en un lugar alejado de la vista y el alcance de los niños",
+        "informe a su médico si está embarazada, si está planificando un embarazo o si está en periodo de lactancia",
+        "si es mayor de 65 años",
+        "No conduzca ni maneje maquinaria hasta saber cómo le afecta este medicamento"
+      ]
+    },
+    {
+      "id": "aemps",
+      "name": "Prospecto de Rivotril",
+      "url": "https://cima.aemps.es/cima/dochtml/p/52334/P_52334.html",
+      "by": "Agencia Española de Medicamentos y Productos Sanitarios",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Rivotril contiene clonazepam como ingrediente activo",
+        "Este tratamiento puede durar toda su vida",
+        "no conduzca, ni maneje máquinas, ni practique otras actividades que requieran especial atención, hasta que su médico valore su respuesta a este medicamento"
+      ]
+    },
+    {
+      "id": "rumi",
+      "name": "Uso racional de benzodiacepinas: hacia una mejor prescripción",
+      "url": "https://www.scielo.edu.uy/j/rumi/a/YvCxf8nSwkK3hxJcDM4393s/?lang=es",
+      "by": "Revista Uruguaya de Medicina Interna",
+      "kind": "cientifica",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "por un período no superior a las cuatro semanas, revisando de forma periódica la necesidad de mantener el tratamiento",
+        "No constituyen en ninguna de las guías de tratamiento del insomnio una primera opción terapéutica",
+        "no debiendo superar el mismo las 8 a 12 semanas incluyendo la retirada",
+        "Clásicamente el consumo crónico de BZD es el consumo ininterrumpido por más de 3 meses. En nuestro medio se estima que la mitad de los consumidores de BZD lo hacen en forma crónica",
+        "La dependencia a BZD se debe a la adaptación fisiológica del organismo que aparece tras su uso prolongado",
+        "insomnio, palpitaciones, ansiedad, pérdida de apetito, temblores, sudoración",
+        "Consiste en la reaparición de los síntomas por los que se inició el tratamiento, con una mayor intensidad y, generalmente, de carácter transitorio.",
+        "informando al paciente desde el inicio de la duración del tratamiento",
+        "se incidirá en el riesgo de caídas, fractura de cadera y alteraciones de la memoria",
+        "Siempre es preferible retirar más lentamente que demasiado rápido.",
+        "Es aconsejable realizar visitas de seguimiento cada 2-4 semanas mientras dure el proceso",
+        "es preferible mantener la dosis durante 2 semanas más antes que continuar el descenso",
+        "puede estar indicado mantener la medicación a largo plazo",
+        "los ancianos constituyen un subgrupo especialmente susceptible a efectos adversos derivados de las BZD, considerando la polifarmacia",
+        "solamente para el alivio sintomático y a corto plazo (2 4 semanas) de la ansiedad o del insomnio",
+        "Acepto 16 Nov 2016"
+      ]
+    },
+    {
+      "id": "msp-ansiedad",
+      "name": "Guía para el abordaje de los trastornos de ansiedad en el primer nivel de atención",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/MSP_ANSIEDAD_PRIMER_NIVEL_ATENCION_.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "estos fármacos ofrecen un alivio sintomático rápido",
+        "Se recomienda usarlas no más de 12 semanas (incluyendo el período de retirada)",
+        "puede provocar reacciones de abstinencia, incluidas convulsiones, que pueden poner en peligro la vida",
+        "puede aumentar el riesgo de depresión respiratoria severa, sedación profunda, coma y muerte. Esta combinación requiere precaución extrema y solo debe usarse bajo estricta supervisión médica"
+      ]
+    },
+    {
+      "id": "rmu",
+      "name": "Disponibilidad y normas para el uso de las benzodiacepinas en algunos países de América Latina",
+      "url": "https://revista.rmu.org.uy/index.php/rmu/article/download/886/867/1923",
+      "by": "Centro de Información de Medicamentos del Hospital de Clínicas, Udelar, y otros, en la Revista Médica del Uruguay",
+      "kind": "cientifica",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "En el abordaje terapéutico actual de la ansiedad no se incluye a las benzodiacepinas como fármacos de primera línea",
+        "En todos los países los profesionales autorizados para su prescripción son los médicos generales"
+      ]
+    },
+    {
+      "id": "ftm",
+      "name": "Formulario Terapéutico de Medicamentos, noviembre de 2012",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Formulario%20Terap%C3%A9utico%20de%20Medicamentos%20del%202012.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Tratamiento del pequeño mal, crisis generalizadas primarias o secundarias, crisis focales, status epiléptico. Tratamiento del trastorno de pánico y otros trastornos de ansiedad",
+        "noviembre de 2012",
+        "Indicación por especialista en asistencia ambulatoria"
+      ]
+    },
+    {
+      "id": "oms",
+      "name": "Trastornos de ansiedad",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/anxiety-disorders",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Las intervenciones que cuentan con mayor respaldo científico para tratar diversos trastornos de ansiedad son las basadas en los principios de la terapia cognitivo-conductual"
+      ]
+    },
+    {
+      "id": "decreto-receta",
+      "name": "Decreto 454/976, recetas de psicofármacos, con los cambios del Decreto 66/026",
+      "url": "https://www.impo.com.uy/bases/decretos/454-1976",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "se realizará únicamente previa presentación de receta profesional",
+        "Noventa (90) días de tratamiento para benzodiacepinas",
+        "Los prestadores de salud no podrán imponer restricciones que reduzcan los límites establecidos",
+        "exclusivamente podrán realizar dispensaciones mensuales, debiendo cada una de ellas asegurar 30 días completos de tratamiento por cada entrega"
+      ]
+    },
+    {
+      "id": "msp-receta",
+      "name": "Adecuación de la prescripción de psicofármacos, Decreto 66/026",
+      "url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/comunicados/adecuacion-prescripcion-psicofarmacos-decreto-66026",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "La omisión de datos esenciales, en particular la duración del tratamiento impedirá la correcta interpretación de la prescripción, debiendo la dispensación ajustarse a criterios de tratamiento agudo"
+      ]
+    },
+    {
+      "id": "decreto-ticket",
+      "name": "Decreto 163/026, tope de las tasas moderadoras",
+      "url": "https://www.impo.com.uy/bases/decretos/163-2026",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "en ningún caso las Instituciones de Asistencia Médica Colectiva podrán tener valores de tasas moderadoras que superen los $ 880",
+        "JULIO DE 2026"
+      ]
+    },
+    {
+      "id": "asse",
+      "name": "Afiliación a ASSE",
+      "url": "https://www.gub.uy/tramites/afiliacion-asse",
+      "by": "ASSE",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Las personas con afiliación Gratuita tienen derecho a la atención integral de su salud de manera gratuita",
+        "no pagan órdenes ni tickets, por ningún concepto de su atención",
+        "No se pagan tickets ni ordenes"
+      ]
+    },
+    {
+      "id": "jnd",
+      "name": "VIII Encuesta Nacional sobre Consumo de Drogas en Población General, 2024",
+      "url": "https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/2025-10/JND%20-%20VIII%20-%20ENCUESTA-Digital.pdf",
+      "by": "Secretaría Nacional de Drogas, Observatorio Uruguayo de Drogas",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "4,1 5,9 7,8 9,8 12,5 19,8",
+        "15 a 17 18 a 25 26 a 35 36 a 45 46 a 55 56 a 65",
+        "1 de cada 4 mujeres entre 56 y 65 años ha consumido este tipo de medicamentos",
+        "1 de cada 8 varones de la misma edad",
+        "el 18 % mantuvo, por lo menos en algún momento del período señalado, un uso fuera de la prescripción médica"
+      ]
+    },
+    {
+      "id": "jnd-hoja",
+      "name": "VIII Encuesta Nacional sobre Consumo de Drogas, hoja de datos",
+      "url": "https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/2024-10/VIII%20Encuesta%20Nacional%20sobre%20Consumo%20de%20Drogas%20en%20Poblaci%C3%B3n%20General%20-%20hoja%20de%20datos.pdf",
+      "by": "Secretaría Nacional de Drogas, Observatorio Uruguayo de Drogas",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "personas entre 15 y 65 años que residen en localidades de 10.000 y más habitantes del país",
+        "entre setiembre/2023 y mayo/2024"
+      ]
+    },
+    {
+      "id": "ciat",
+      "name": "Más info, menos riesgos: claves para comprender y abordar los usos de drogas, 2026",
+      "url": "https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/documentos/publicaciones/INFO_RIESGOS_GUIA_digital_2026.pdf",
+      "by": "Junta Nacional de Drogas",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "al teléfono 1722. Allí lo atenderá un médico especialista en toxicología",
+        "El cese del uso de alcohol debe ser realizado bajo tratamiento médico"
+      ]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": [
+        "Prevención de Suicidio 0800 0767 / *0767",
+        "Gratuitas, atención las 24 horas, todos los días.",
+        "Contención en uso problemático de drogas *1020"
+      ]
+    }
+  ]
+}

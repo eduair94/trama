@@ -17,7 +17,7 @@
   "demand": "DataForSEO, Uruguay, diciembre de 2026: 50 búsquedas por mes la principal, 1300 «psiquiatra» y 1600 «psicologo en montevideo»; Google sugiere las demás",
   "sensitive": true,
   "publishedOn": "2026-12-25",
-  "checkedOn": "2026-12-25",
+  "checkedOn": "2026-12-28",
   "related": ["/psiquiatras", "/consulta", "/beneficios/psicoterapia-gratis-o-con-copago", "/servicios", "/ayuda"],
   "sections": [
     {
@@ -129,7 +129,7 @@
           "type": "note",
           "title": "Después de un intento de suicidio",
           "text": [
-            "La primera consulta con alguien del equipo de salud mental tiene que ser en 7 días como máximo, y el seguimiento dura por lo menos 6 meses.[^msp-plazos] Si hay peligro ahora, no esperes: andá a una emergencia o llamá al 0800 0767, gratis y a toda hora.[^msp-prestaciones]"
+            "La primera consulta con alguien del equipo de salud mental tiene que ser en 7 días como máximo, y el seguimiento dura por lo menos 6 meses.[^msp-plazos] El plan del Ministerio dice además que el Comité de Recepción te recibe antes de las 48 horas.[^plan] Si hay peligro ahora, no esperes: andá a una emergencia o llamá al 0800 0767, gratis y a toda hora.[^msp-prestaciones]"
           ]
         },
         {
@@ -348,6 +348,15 @@
       ]
     },
     {
+      "id": "plan",
+      "name": "Plan de implementación de prestaciones en salud mental, 2011",
+      "url": "https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-28",
+      "quotes": ["En caso de IAE, deberá ser recibido por el Comité de Recepción antes de las 48 horas"]
+    },
+    {
       "id": "msp-prestaciones",
       "name": "Prestaciones en salud mental",
       "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
@@ -442,6 +451,12 @@
         "tomando como base el universo censal estimado para el Censo 2014",
         "un mínimo de 3.991 y un máximo de 8.921, con un número intermedio de 6.456 psicólogos activos"
       ]
+    }
+  ],
+  "updates": [
+    {
+      "on": "2026-12-28",
+      "what": "Sumamos el plazo de 48 horas que da el plan del Ministerio después de un intento de suicidio."
     }
   ]
 }
