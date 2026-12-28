@@ -44,8 +44,8 @@ export function proxy(request: NextRequest) {
   else headers.delete(MISSING_HEADER);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set('Content-Security-Policy', policy);
-  // Pages can come back at once with the back button; the review panel and somebody's account are never stored.
-  response.headers.set('Cache-Control', /^\/(?:revision|cuenta)(?:\/|$)/.test(pathname) ? 'private, no-store' : 'private, no-cache');
+  // Pages can come back at once with the back button; the panels and somebody's account are never stored.
+  response.headers.set('Cache-Control', /^\/(?:admin|revision|cuenta)(?:\/|$)/.test(pathname) ? 'private, no-store' : 'private, no-cache');
   // A yes from before the browser began to refuse: it becomes a no, and Analytics' cookies end.
   if (answer && answer !== 'no' && refusesSharing(request.headers))
     for (const cookie of answerCookies('no', measurementTools())) response.headers.append('Set-Cookie', cookie);

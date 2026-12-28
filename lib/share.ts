@@ -1,7 +1,7 @@
 import { withoutClickIds } from './measurement';
 
-/** Steps of a form, somebody's account and the panel. Their address can carry a key, so nobody is offered to send it. */
-export const PRIVATE_PAGES = ['/revision', '/cuenta', '/boletin/confirmar', '/boletin/baja'] as const;
+/** Steps of a form, somebody's account and the panels. Their address can carry a key, so nobody is offered to send it. */
+export const PRIVATE_PAGES = ['/admin', '/revision', '/cuenta', '/boletin/confirmar', '/boletin/baja'] as const;
 export const isPrivate = (path: string) => PRIVATE_PAGES.some((page) => path === page || path.startsWith(`${page}/`));
 
 /** What a page says once, after a form, and where the reader came from: neither is part of what they send. */

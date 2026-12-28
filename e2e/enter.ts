@@ -14,6 +14,9 @@ export async function asSomebodyElse(page: Page) {
   return name;
 }
 
+/** Whose account opens the panels (`ADMINS` in playwright.config.ts). */
+export const ADMIN = 'responsable';
+
 /** Signs in through the page that stands for Google (e2e/identity.ts). `as`: who already has an account. */
 export async function enter(page: Page, back = '/cuenta', as?: string) {
   const other = await asSomebodyElse(page);

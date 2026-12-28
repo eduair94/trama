@@ -31,6 +31,7 @@ import { EDITIONS } from '@/lib/newsletter';
 import { devicesOf, noticeKeys } from '@/lib/notices';
 import { deadlines } from '@/lib/processes';
 import { one, ownPath, textFor, type Search } from '@/lib/requests';
+import { isAdmin } from '@/lib/session';
 import { mailReady } from '@/lib/settings';
 import { TOPICS } from '@/lib/site';
 import { NEWS_MAX, publishedSince } from '@/lib/stories';
@@ -89,6 +90,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
   const next = deadlines(processes, today()).slice(0, 4);
   const saved = savedBy(reader.id);
   const edition = editionOf(reader.email);
+  const admin = await isAdmin();
   return (
     <>
       <Heading title="Tu cuenta">
@@ -97,6 +99,15 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
       <Columns
         aside={
           <>
+            {admin && (
+              <Box title="Administración">
+                <p>
+                  <Inside href="/admin" alone>
+                    Abrir el panel
+                  </Inside>
+                </p>
+              </Box>
+            )}
             {next.length > 0 && (
               <Box title="Plazos de lo que seguís">
                 <ul>

@@ -50,7 +50,15 @@ test('Esc closes it and the keyboard is back at its button', async ({ page }) =>
 });
 
 test('it is not in the pages of one person, nor where there is no page', async ({ page }) => {
-  for (const path of ['/cuenta', '/cuenta/enlace?oobCode=x', '/boletin/confirmar?t=x', '/boletin/baja?t=x', '/revision', '/no-existe']) {
+  for (const path of [
+    '/cuenta',
+    '/cuenta/enlace?oobCode=x',
+    '/boletin/confirmar?t=x',
+    '/boletin/baja?t=x',
+    '/admin',
+    '/revision',
+    '/no-existe',
+  ]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(opener(page), path).toHaveCount(0);

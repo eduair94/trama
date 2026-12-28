@@ -36,6 +36,16 @@ The secret ends in `?postal=<address, percent-encoded>`: the postal address ever
 - What arrives: Cloudflare Email Routing (the zone's three MX) forwards `contacto@` and `boletin@` to the owner's support inbox; there is no catch-all, so any other address goes nowhere. Every mail of the site carries `Reply-To: contacto@tramasalud.uy`.
 - What a person answers: to a message of the form, from /revision, which sends it as `contacto@`. To a mail, from the support inbox.
 
+## Who opens the panels
+
+`/admin` and `/revision` open with the key `REVIEW_TOKEN`, or by signing in with an account named in `ADMINS` (`production.env`), which also gets their links in its menu. The repository is public, so `ADMINS` does not hold the address: it holds a mark of it made with the key, which tells nothing to whoever does not have the key. Another `REVIEW_TOKEN` needs new marks. To make one, with the key in the environment:
+
+```bash
+node -e 'console.log(require("crypto").createHmac("sha256", process.env.REVIEW_TOKEN).update("cuenta:" + process.argv[1].toLowerCase()).digest("base64url"))' somebody@example.org
+```
+
+Several go with commas between them. To take somebody out, delete theirs and deploy.
+
 ## First setup
 
 `bootstrap.sh` (idempotent, as root) creates the user, folders, units, timers, the CI key's forced command and the tunnel's token. Run it again after changing a unit, a timer or the gate: a deploy does not touch them.
