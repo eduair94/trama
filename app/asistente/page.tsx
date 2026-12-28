@@ -1,15 +1,17 @@
 import { Assistant } from '@/components/assistant';
 import { HelpBox } from '@/components/blocks';
 import { TakeBack } from '@/components/lending';
-import { Body, Bullets, Inside, Phone, Section, Small } from '@/components/ui';
+import { Body, Bullets, Inside, JsonLd, Phone, Section, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { keepsChats } from '@/lib/account-chats';
 import { accountsOpen } from '@/lib/identity';
 import { staticMetadata } from '@/lib/metadata';
 import { paysForAnswers } from '@/lib/settings';
+import { pageData } from '@/lib/trail';
 import { visitorIfKnown } from '@/lib/visitor';
 
 export const metadata = staticMetadata('/asistente');
+const TITLE = 'Preguntale a Trama';
 
 /** The answer to all of them is in the site. Four: they fit over the box on a phone. */
 const SAMPLES = [
@@ -53,8 +55,9 @@ export default async function AssistantPage() {
   const keeps = reader && keepsChats(reader);
   return (
     <>
+      <JsonLd data={pageData({ path: '/asistente', title: TITLE })} />
       <Assistant
-        title="Preguntale a Trama"
+        title={TITLE}
         welcome={
           <>
             <p>Una inteligencia artificial busca en este sitio, te contesta y te muestra de dónde lo sacó.</p>

@@ -47,7 +47,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const helpFirst = helpGoesFirst(q, !total || nearly || Boolean(instead));
   return (
     <>
-      <Heading title={q && !danger ? `«${q}»` : 'Buscar en Trama'}>
+      <Heading path={q ? undefined : '/buscar'} title={q && !danger ? `«${q}»` : 'Buscar en Trama'}>
         <SiteSearch words={q} onField />
       </Heading>
       <Columns

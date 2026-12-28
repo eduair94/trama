@@ -39,7 +39,7 @@ const Part = ({ id, children }: { id: keyof typeof SECTIONS; children: React.Rea
 export default function Help() {
   return (
     <>
-      <Heading title="Si necesitás hablar ahora" tone="yellow">
+      <Heading path="/ayuda" title="Si necesitás hablar ahora" tone="yellow">
         <Phone number={NATIONAL_LINE.number} className="text-phone" strong />
         <p>
           <LineTerms>Atienden profesionales y podés llamar por vos o por otra persona.</LineTerms>

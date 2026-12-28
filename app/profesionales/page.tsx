@@ -16,6 +16,7 @@ const DOORS = [
   ['/profesionales/salud-mental', 'La salud mental de quienes trabajan en salud', 'Cómo está, según los estudios.'],
   ['/investigacion/que-falta', 'Qué falta investigar', 'Preguntas abiertas, qué estudio las respondería y quién tiene los datos.'],
   ['/apps', 'Apps', 'Para proponer a pacientes, con sus estudios.'],
+  ['/profesionales/aportar', 'Aportá lo que sabés', 'Una corrección, un servicio que falta, tu tesis o un curso.'],
   ['/profesionales/revisar', 'Ayudanos a revisar', 'Leé una página y decinos qué está mal o puede hacer daño.'],
   ['/recursos', 'Webs y recursos', 'Páginas oficiales, observatorios, estudios y redes.'],
 ] as const;
@@ -36,7 +37,7 @@ export default async function Professionals({ searchParams }: { searchParams: Se
   const { stories, total } = findStories({ topics: topics.length ? topics : PROFESSIONAL_TOPICS, size: 40 });
   return (
     <>
-      <Heading title="Para profesionales">
+      <Heading path="/profesionales" title="Para profesionales">
         <p>Normativa, investigación con autores en Uruguay, llamados y cursos. Con enlace directo al documento.</p>
       </Heading>
       <Body>

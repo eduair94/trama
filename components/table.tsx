@@ -70,7 +70,11 @@ export function Table({ caption, columns, rows, sortable }: { caption: string; c
                     <button
                       type="button"
                       onClick={() => setOrder(nextOf(column))}
-                      className={cx('min-h-11 w-full cursor-pointer py-2 font-bold hover:underline', side(column), before(column))}
+                      className={cx(
+                        'min-h-11 w-full cursor-pointer rounded-control py-2 font-bold hover:bg-tint',
+                        side(column),
+                        before(column),
+                      )}
                     >
                       {label}
                       <svg viewBox="0 0 10 12" aria-hidden="true" className="ml-1 inline-block h-3 w-2.5">

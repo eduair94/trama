@@ -2,15 +2,23 @@ import type { PagePath } from './pages';
 import { shareImage } from './metadata';
 import type { Service } from './services';
 import { absolute, SITE } from './site';
+import { WEBSITE_ID } from './trail';
 
-/* What the pages tell search engines about themselves (schema.org). Only what the page also shows. */
+/* What the pages tell search engines about themselves (schema.org). Only what the page also shows. What a page is and where it sits: `pageData`. */
 
 const CONTEXT = { '@context': 'https://schema.org' };
-const PUBLISHER = { '@type': 'Organization', '@id': `${SITE.url}/#sitio`, name: SITE.name, url: SITE.url, logo: absolute('/icon.svg') };
+const PUBLISHER = {
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#sitio`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: { '@type': 'ImageObject', url: absolute('/icons/512.png'), width: 512, height: 512 },
+};
 
 export const websiteData = () => ({
   ...CONTEXT,
   '@type': 'WebSite',
+  '@id': WEBSITE_ID,
   name: SITE.name,
   // For when Google finds the name too common to show it: in the order we prefer.
   alternateName: ['Trama Salud', new URL(SITE.url).host],
@@ -36,6 +44,7 @@ export const articleData = (article: {
   datePublished: article.published,
   dateModified: article.modified,
   inLanguage: 'es-UY',
+  isAccessibleForFree: true,
   mainEntityOfPage: absolute(article.path),
   image: shareImage(article.path),
   author: PUBLISHER,
@@ -67,6 +76,36 @@ export const datasetData = (set: {
   temporalCoverage: `${set.from}/${set.to}`,
   spatialCoverage: 'Uruguay',
   distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute(set.file) },
+});
+
+/** The research catalogue. Each work belongs to its authors: what is ours is the list and its order. */
+export const catalogueData = (set: { description: string; from: number; to: number; modified: string }) => ({
+  ...CONTEXT,
+  '@type': 'Dataset',
+  name: 'Catálogo de investigación en salud mental en Uruguay',
+  description: set.description,
+  url: absolute('/investigacion'),
+  inLanguage: 'es-UY',
+  isAccessibleForFree: true,
+  license: SITE.license,
+  creator: PUBLISHER,
+  dateModified: set.modified,
+  temporalCoverage: `${set.from}/${set.to}`,
+  spatialCoverage: 'Uruguay',
+  distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute('/investigacion/trabajos.csv') },
+});
+
+/** What a program can ask. */
+export const apiData = (description: string) => ({
+  ...CONTEXT,
+  '@type': 'WebAPI',
+  name: 'API de Trama',
+  description,
+  url: absolute('/desarrolladores'),
+  documentation: absolute('/api/openapi.json'),
+  inLanguage: 'es-UY',
+  isAccessibleForFree: true,
+  provider: PUBLISHER,
 });
 
 /** What a service says about itself. The type stays general: only its pages say what each one is licensed for. */

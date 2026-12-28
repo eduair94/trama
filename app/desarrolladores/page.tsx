@@ -1,7 +1,9 @@
 import { Snippet } from '@/components/copy';
-import { Box, Bullets, Columns, Details, Heading, Inside, Mail, Outside, Row, Section, Small } from '@/components/ui';
+import { Box, Bullets, Columns, Details, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small } from '@/components/ui';
 import { staticMetadata } from '@/lib/metadata';
+import { PAGES } from '@/lib/pages';
 import { absolute, SITE } from '@/lib/site';
+import { apiData } from '@/lib/structured';
 import { TOOLS } from '@/lib/tools';
 
 export const metadata = staticMetadata('/desarrolladores');
@@ -58,7 +60,8 @@ export default function Developers() {
   ];
   return (
     <>
-      <Heading title="Conectá Trama a tu IA o a tu programa">
+      <JsonLd data={apiData(PAGES['/desarrolladores'].description)} />
+      <Heading path="/desarrolladores" title="Conectá Trama a tu IA o a tu programa">
         <p>Todo lo que publicamos se puede consultar desde Claude, ChatGPT, un editor o un programa propio. Es gratis y no pide clave.</p>
       </Heading>
       <Columns

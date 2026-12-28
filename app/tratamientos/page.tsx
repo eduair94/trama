@@ -53,7 +53,7 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
   const readAt = get<{ ok_at: string | null }>("SELECT ok_at FROM sources WHERE id = 'msp-normativa'")?.ok_at;
   return (
     <>
-      <Heading title="Tratamientos aprobados en Uruguay">
+      <Heading path={addressOf(filters, page)} title="Tratamientos aprobados en Uruguay">
         <p>
           Decisiones oficiales sobre tratamientos de salud mental: qué se autoriza, qué tienen que cubrir los prestadores y cómo se indica.
         </p>

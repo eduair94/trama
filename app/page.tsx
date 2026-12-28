@@ -31,8 +31,10 @@ import { staticMetadata } from '@/lib/metadata';
 import { deadlines, processStatus } from '@/lib/processes';
 import { findStories, leadStory } from '@/lib/stories';
 import { websiteData } from '@/lib/structured';
+import { pageData } from '@/lib/trail';
 
 export const metadata = staticMetadata('/');
+const TITLE = 'Qué pasa con la salud mental en Uruguay';
 
 /** For whoever comes looking for help and not for news. */
 const DOORS = [
@@ -58,6 +60,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={websiteData()} />
+      <JsonLd data={pageData({ path: '/', title: TITLE })} />
       <Band tone="blue">
         <Page
           className={cx(
@@ -66,8 +69,8 @@ export default function Home() {
           )}
         >
           <section className="stack">
-            <h1 className="text-h1">Qué pasa con la salud mental en Uruguay</h1>
-            <p className="max-w-text text-lead">
+            <h1 className="enters text-h1">{TITLE}</h1>
+            <p className="enters max-w-text text-lead [--after:1]">
               Dónde pedir ayuda, noticias con sus fuentes y seguimiento de lo que se prometió: quién, qué y para cuándo.
             </p>
             <PageTools />
@@ -87,7 +90,7 @@ export default function Home() {
       </Band>
       {/* The news of the day, a sheet laid over the edge of the field. */}
       {lead && (
-        <Page className="relative -mt-16 md:-mt-20">
+        <Page className="enters relative -mt-16 [--after:2] md:-mt-20">
           <Entries>
             <Entry className="md:p-8 md:before:top-9.5 md:before:right-8">
               <TitleLink href={`/noticias/${lead.slug}`} big>
@@ -101,7 +104,7 @@ export default function Home() {
           </Entries>
         </Page>
       )}
-      <Page className="pt-10 md:pt-14">
+      <Page className="enters pt-10 [--after:3] md:pt-14">
         <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
           <SiteSearch />
           <p>

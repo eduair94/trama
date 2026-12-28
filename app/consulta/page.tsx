@@ -19,7 +19,7 @@ const SECTIONS = {
 export default function Visit() {
   return (
     <>
-      <Heading title="Tu consulta con el psiquiatra" symbol="persona">
+      <Heading path="/consulta" title="Tu consulta con el psiquiatra" symbol="persona">
         <p>
           Qué esperar, qué contarle y qué preguntarle. Cuanto mejor sepa lo que te pasa, mejor puede orientar el diagnóstico y el
           tratamiento.

@@ -79,7 +79,7 @@ export function ReadingButton() {
           type="button"
           data-chrome
           data-unmeasured
-          className="press inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link hover:underline hover:underline-offset-3 scriptless:hidden"
+          className="press lifts inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control bg-tint px-3.5 font-bold text-link scriptless:hidden"
         >
           <Icon name="letters" />
           Leer mejor

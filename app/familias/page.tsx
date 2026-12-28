@@ -19,7 +19,7 @@ const SECTIONS = {
 export default function Families() {
   return (
     <>
-      <Heading title="Guía para familiares" symbol="persona">
+      <Heading path="/familias" title="Guía para familiares" symbol="persona">
         <p>
           Cómo acompañar a alguien con un trastorno mental, y qué hacer cuando te toca hablar con su psiquiatra. También sirve si es tu
           pareja, tu amiga o alguien a quien cuidás.

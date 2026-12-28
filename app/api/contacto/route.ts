@@ -1,14 +1,8 @@
-import { takeTurn } from '@/lib/daily';
-import { now, run } from '@/lib/db';
+import { keepMessage } from '@/lib/messages';
 import { answerForm, field, formOf, isOwnForm, tooMany } from '@/lib/requests';
-import { mailReady } from '@/lib/settings';
 import { isEmail } from '@/lib/subscribers';
-import { sendMail } from '@/pipeline/mail';
 
 const KINDS = ['error', 'revision', 'novedad', 'otro'];
-
-/** Mails a day that say a message arrived: the newsletter shares the same quota. */
-const NOTICES_PER_DAY = 5;
 
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
@@ -25,23 +19,6 @@ export async function POST(request: Request) {
   if (body.length < 10) return back('mensaje');
   if (replyTo && !isEmail(replyTo)) return back('correo');
   if (tooMany(request, 'contacto', 5)) return back('limite');
-  run(
-    'INSERT INTO messages (kind, about, body, reply_to, created_at) VALUES (?, ?, ?, ?, ?)',
-    KINDS.includes(kind) ? kind : 'otro',
-    about,
-    body,
-    replyTo,
-    now(),
-  );
-  // The message is already kept; the mail only tells that there is one, without anything the person wrote.
-  if (mailReady() && process.env.ALERT_MAIL_TO && takeTurn('aviso-contacto', NOTICES_PER_DAY)) {
-    const text = `Llegó un mensaje a Trama. Está en el panel de revisión.`;
-    await sendMail({
-      to: process.env.ALERT_MAIL_TO,
-      subject: 'Trama: llegó un mensaje',
-      text,
-      html: `<p>${text}</p>`,
-    }).catch(() => undefined);
-  }
+  await keepMessage({ kind: KINDS.includes(kind) ? kind : 'otro', about, body, replyTo });
   return back('enviado');
 }

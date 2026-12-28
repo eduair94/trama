@@ -61,7 +61,10 @@ export default function Review() {
             Escribinos desde <Inside href="/contacto?tipo=revision">Contacto</Inside> o a <Mail address={SITE.mail} />. Copiá la frase,
             contanos qué cambiarías y en qué trabajás. Si algo puede poner en riesgo a una persona, empezá con la palabra URGENTE.
           </p>
-          <p>No mandes datos de pacientes.</p>
+          <p>
+            No mandes datos de pacientes. Si lo tuyo es un servicio que falta, una tesis o un curso, va por{' '}
+            <Inside href="/profesionales/aportar">Aportá lo que sabés</Inside>.
+          </p>
         </Section>
         <Section title="Qué hacemos con lo que mandes">
           <Bullets

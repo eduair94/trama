@@ -4,7 +4,7 @@ import { longDate, shortDate } from '@/lib/dates';
 import type { Tone } from '@/lib/pages';
 import { DIALLED } from '@/lib/phones';
 import { STATUSES, type Milestone, type Source, type Status } from '@/lib/processes';
-import { trailData, type Trail } from '@/lib/trail';
+import { pageData, type Trail } from '@/lib/trail';
 import { cx } from './cx';
 import { Drawing, Tick, type SymbolName } from './symbols';
 import { PageTools } from './page-tools';
@@ -52,14 +52,15 @@ const Step = ({ href, children }: { href: string; children: ReactNode }) => (
 
 /**
  * The field every inner page opens with: where the page sits and how to send it, then its title. `trail`: the list it
- * belongs to. `symbol`: what the section is about, cut large at its side where there is room. `alone`: there is no page
- * here to send.
+ * belongs to. `path`: the address of a page without one, for what it tells search engines; not for a page they must not
+ * keep. `symbol`: what the section is about, cut large at its side where there is room. `alone`: there is no page here to send.
  */
 export const Heading = ({
   title,
   tone = 'blue',
   symbol,
   trail,
+  path = trail?.path,
   alone,
   children,
 }: {
@@ -67,11 +68,12 @@ export const Heading = ({
   tone?: Tone;
   symbol?: SymbolName;
   trail?: Trail;
+  path?: string;
   alone?: boolean;
   children?: ReactNode;
 }) => (
   <header>
-    {trail && <JsonLd data={trailData(trail, title)} />}
+    {path && <JsonLd data={pageData({ path, title, trail })} />}
     <Band tone={tone} className="pt-3 pb-9 max-lg:pb-12 md:pt-5 md:pb-14">
       <Page className="relative">
         <div data-chrome className="mb-4 flex max-w-text flex-wrap items-center justify-between gap-x-4 md:mb-6">
@@ -91,13 +93,12 @@ export const Heading = ({
           <PageTools alone={alone} />
         </div>
         {symbol && (
-          <Drawing
-            name={symbol}
-            className={cx('absolute top-1/2 right-5 hidden h-48 w-48 -translate-y-1/2 rounded-card p-7 lg:block', TONES[tone])}
-          />
+          <div className="absolute top-1/2 right-5 hidden -translate-y-1/2 lg:block">
+            <Drawing name={symbol} className={cx('enters h-48 w-48 rounded-card p-7', TONES[tone])} />
+          </div>
         )}
-        <h1 className="max-w-[24ch] text-h1">{title}</h1>
-        {children && <div className="stack mt-4 max-w-text text-lead">{children}</div>}
+        <h1 className="enters max-w-[24ch] text-h1">{title}</h1>
+        {children && <div className="enters stack mt-4 max-w-text text-lead [--after:1]">{children}</div>}
       </Page>
     </Band>
   </header>
@@ -106,28 +107,26 @@ export const Heading = ({
 /**
  * Main column and side column; one under the other on a phone. `first`: what heads the side column and on a phone goes
  * before everything, because whoever needs it will not scroll that far. The space between their blocks is set here.
+ * The side column goes along with the reading (`side`): a page is much longer than what stands beside it. It moves inside a
+ * box of its own, because what sticks in a grid can climb over the row above it.
  */
-export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside: ReactNode }) => (
+export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside?: ReactNode }) => (
   <Body className="grid grid-cols-1 gap-8 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:grid-rows-[auto_1fr] beside:gap-x-14">
     {/* `gap`, not `space-y`: that one also counts what is hidden on a phone. */}
-    {first && <div className="-mb-2 flex min-w-0 flex-col gap-5 beside:col-start-2 beside:mb-0">{first}</div>}
-    <div className="min-w-0 beside:col-start-1 beside:row-span-2 beside:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
+    {first && (
+      <div className={cx('-mb-2 flex min-w-0 flex-col beside:col-start-2 beside:mb-0', !aside && 'beside:row-span-2')}>
+        <div className={cx('flex flex-col gap-5', !aside && 'side')}>{first}</div>
+      </div>
+    )}
+    <div className="enters min-w-0 [--after:2] beside:col-start-1 beside:row-span-2 beside:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
       {children}
     </div>
-    <div className="min-w-0 space-y-8 beside:col-start-2">{aside}</div>
+    {aside && (
+      <div className={cx('flex min-w-0 flex-col beside:col-start-2', !first && 'beside:row-span-2')}>
+        <div className="side space-y-8">{aside}</div>
+      </div>
+    )}
   </Body>
-);
-
-/** A page that is only text: how we work, privacy, accessibility. */
-export const TextPage = ({ title, lead, children }: { title: string; lead: string; children: ReactNode }) => (
-  <>
-    <Heading title={title}>
-      <p>{lead}</p>
-    </Heading>
-    <Body>
-      <div className="prose">{children}</div>
-    </Body>
-  </>
 );
 
 /** A titled part of a page. With an `id` it is also a region that a screen reader lists and a link can point to. */
@@ -262,8 +261,7 @@ export const Box = ({
   );
 };
 
-const button =
-  'inline-flex min-h-11 items-center justify-center rounded-control border-2 px-4 py-2 leading-tight font-bold press hover:underline hover:underline-offset-3';
+const button = 'inline-flex min-h-11 items-center justify-center rounded-control border-2 px-4 py-2 leading-tight font-bold press lifts';
 const QUIET =
   'press inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-control px-2.5 text-small leading-tight font-bold text-link hover:bg-tint';
 const BUTTONS = {
@@ -465,7 +463,7 @@ export const Phone = ({
       'font-bold',
       inline
         ? 'py-3 whitespace-nowrap link'
-        : 'press inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-control px-4 py-1.5 font-display hover:underline',
+        : 'press lifts inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-control px-4 py-1.5 font-display',
       !inline && (strong ? 'bg-night text-cream' : yellow ? 'bg-yellow text-night' : 'bg-tint text-link'),
       className,
     )}

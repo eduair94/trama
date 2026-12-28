@@ -83,7 +83,9 @@ arrows or the buttons, and closer with two fingers, a double tap or the buttons,
 ## What goes first
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide
-screen. `Heading symbol` puts the drawing of a subject on its band, only on a wide screen. A long list shows the first few
+screen. The text stops at 42rem, because a longer line is hard to read, so the side column goes along with the reader
+(`.side`): a long page is never a column of text beside nothing. A page of plain text is a `TextPage`, which puts its own index
+there. `Heading symbol` puts the drawing of a subject on its band, only on a wide screen. A long list shows the first few
 and says how many there are; on a phone, `Ways`, `PageIndex` and the footer fold. What stands beside something uses the variant
 `beside`, not `md`: with letters of double size it waits for a wider screen.
 
@@ -101,9 +103,17 @@ sheet that says a page is loading. Never behind text. At the side of a field the
 
 What is pressed answers. It gives way a little and springs back, and a wave runs from the place that was touched
 (`components/wave.tsx`, for every link, button and line that opens; a link inside a sentence is left alone). An arrow
-moves 3 px and a sheet lifts. What shrinks keeps the place it had for the pointer: a press at its very edge counts. The menu slides, its sections come in behind it and its three lines cross into an X. A line
+moves 3 px and a sheet rises 3 px, with a soft shadow. What shrinks keeps the place it had for the pointer: a press at its very edge counts. The menu slides, its sections come in behind it and its three lines cross into an X. A line
 that opens grows to the height of what it holds. `components/navigating.tsx` tells that a page is on its way: a yellow
 line at once, a sheet after 0.6 s.
+
+Under the pointer there is shade, never a line: a sheet takes `--shadow-sheet` and a breath of blue, a button (`lifts`)
+darkens and takes `--shadow-button`. Underlined is only a link inside a sentence, and every link for whoever asked for it in
+"Leer mejor" or has the high contrast of the system.
+
+A page comes in with its title, its words and its first column, one after the other (`enters`, only CSS, so nobody waits for a
+script). What is further down comes up when the reader gets there (`Revealing`, with Motion); until then nobody touches it, so
+it prints, is found and is read whole. What `Moving` already brings in carries `data-moves` and is left alone.
 
 The wave is the longest, under 0.8 s. With reduced motion nothing travels: what is pressed only darkens.
 

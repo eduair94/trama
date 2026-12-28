@@ -39,7 +39,7 @@ export default async function Resources({ searchParams }: { searchParams: Search
   const found = findSites(filters);
   return (
     <>
-      <Heading title="Webs y recursos de salud mental">
+      <Heading path="/recursos" title="Webs y recursos de salud mental">
         <p>Páginas oficiales de Uruguay y otras webs confiables para encontrar un servicio, entender un tema o seguir lo que pasa.</p>
         <p>
           Los lugares donde atenderse están en <Inside href="/servicios">Servicios</Inside>, y las apps, en{' '}

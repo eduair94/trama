@@ -42,10 +42,12 @@ const WORKING = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeaches
 const PRICED = (Object.keys(INSTITUTIONS) as InstitutionKey[]).map(institution).filter((place) => place.ceiling);
 
 export default async function Psychiatrists({ searchParams }: { searchParams: Search }) {
-  const listing = listingOf(await searchParams);
+  const search = await searchParams;
+  const listing = listingOf(search);
+  const filters = filtersFrom(search);
   return (
     <>
-      <Heading title="Psiquiatras en Uruguay">
+      <Heading path={onlyDepartment(filters) ? addressOf(filters) : '/psiquiatras'} title="Psiquiatras en Uruguay">
         <p>
           Están las {PSYCHIATRISTS.length} personas con título de psiquiatría en el registro del Ministerio de Salud Pública. De {WORKING}{' '}
           sabemos dónde atienden, porque lo publica su institución o su propia página.

@@ -8,7 +8,7 @@ const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 vi.stubEnv('SITE_URL', 'https://trama.invalid');
 const { db, run } = await import('@/lib/db');
-const { TOOLS, toolNamed, INSTRUCTIONS, answerOf } = await import('@/lib/tools');
+const { TOOLS, toolNamed, INSTRUCTIONS, answerOf, openingsOf } = await import('@/lib/tools');
 const { keep } = await import('@/pipeline/passages');
 const { PSYCHIATRISTS } = await import('@/lib/psychiatrists');
 const api = await import('@/app/api/v1/[tool]/route');
@@ -290,4 +290,19 @@ test('the box of the header sees danger in all that was typed, and takes anythin
   expect(ask('search', { query: 'sucidio' })).toHaveProperty('help_first');
   expect(ask('search', { query: 'deprecion' })).toHaveProperty('help_first');
   for (const body of ['null', '{', '[]']) expect(await (await type(body)).json()).toEqual({ help: false, found: [] });
+});
+
+test('from the search box every page opens at its top, and is there once', () => {
+  const hit = (id: string, title: string) => ({ id, title, text: 'Texto.' });
+  const centre = '/servicios/facultad-de-psicologia-udelar';
+  const opened = openingsOf([
+    hit(`${centre}#ofrece`, 'Una parte'),
+    hit('/apps#mindshift', 'Apps: MindShift'),
+    hit(centre, 'Otra vez'),
+    hit('/apps#otra', 'Apps: Otra'),
+    hit('/guia', 'La guía'),
+  ]);
+  expect(opened.map(({ href }) => href)).toEqual([centre, '/apps', '/guia']);
+  expect(opened[0]!.title).not.toBe('Una parte');
+  expect(opened.slice(1).map(({ title }) => title)).toEqual(['Apps: MindShift', 'La guía']);
 });

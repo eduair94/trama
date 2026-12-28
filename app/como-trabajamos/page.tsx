@@ -1,5 +1,6 @@
 import { OpinionTurner } from '@/components/opinions';
-import { Day, Inside, Outside, TextPage } from '@/components/ui';
+import { Day, Inside, Outside } from '@/components/ui';
+import { TextPage } from '@/components/text-page';
 import { staticMetadata } from '@/lib/metadata';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
@@ -19,6 +20,7 @@ export default function Method() {
   const shown = said ? checkedOpinions(said) : [];
   return (
     <TextPage
+      path="/como-trabajamos"
       title="Cómo trabajamos"
       lead="De dónde salen las notas, qué hace la inteligencia artificial, qué controles hay y quién responde."
     >
@@ -31,7 +33,8 @@ export default function Method() {
       <p>
         Ningún profesional de la salud revisa las notas antes de que salgan. Cada nota lo dice al final. Cuando una persona con formación la
         revise, la nota va a mostrar la fecha de esa revisión. Si trabajás en salud,{' '}
-        <Inside href="/profesionales/revisar">ayudanos a revisar una página</Inside>.
+        <Inside href="/profesionales/revisar">ayudanos a revisar una página</Inside> o{' '}
+        <Inside href="/profesionales/aportar">aportá lo que sabés</Inside>.
       </p>
       <h2>Qué hace la inteligencia artificial</h2>
       <ol>

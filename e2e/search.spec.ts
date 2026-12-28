@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { visit } from './ready';
 
 test('from the front page to the page of a topic', async ({ page }) => {
@@ -10,6 +10,36 @@ test('from the front page to the page of a topic', async ({ page }) => {
   await page.getByRole('link', { name: 'Ansiedad', exact: false }).first().click();
   await expect(page).toHaveURL(/\/trastornos\/ansiedad/);
 });
+
+/** How far down the page is, once it has stopped. */
+const down = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
+const goDown = (page: Page, to: number) => page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), to);
+
+for (const width of [1440, 390])
+  test(`Enter shows the answer from its top, ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await visit(page, '/');
+    const box = page.getByRole('searchbox', { name: 'Buscar en todo el sitio' });
+    await box.fill('ansiedad');
+    await box.evaluate((node) => window.scrollBy({ top: node.getBoundingClientRect().top - 120, behavior: 'instant' }));
+    expect(await down(page)).toBeGreaterThan(100);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/buscar\?q=ansiedad$/);
+    await expect.poll(() => down(page)).toBe(0);
+    // The same words again, from further down: the address does not change.
+    await goDown(page, 400);
+    await box.focus();
+    await goDown(page, 400);
+    await page.keyboard.press('Enter');
+    await expect.poll(() => down(page)).toBe(0);
+    // And other words.
+    await goDown(page, 400);
+    await box.fill('pensión');
+    await goDown(page, 400);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/q=pensi/);
+    await expect.poll(() => down(page)).toBe(0);
+  });
 
 test('on a phone the menu leads to it from any page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
@@ -61,7 +91,7 @@ test('a search is not for search engines, and the box alone is', async ({ page }
 test('the way back over the title leads to the list, and search engines read the same', async ({ page }) => {
   await page.goto('/beneficios/pension-por-invalidez');
   const data = await page.locator('script[type="application/ld+json"]').allTextContents();
-  const trail = data.map((text) => JSON.parse(text)).find((one) => one['@type'] === 'BreadcrumbList');
+  const trail = data.flatMap((text) => JSON.parse(text)['@graph'] ?? []).find((one) => one['@type'] === 'BreadcrumbList');
   expect(trail.itemListElement.map((step: { name: string }) => step.name)).toEqual([
     'Beneficios',
     (await page.getByRole('heading', { level: 1 }).textContent())!,

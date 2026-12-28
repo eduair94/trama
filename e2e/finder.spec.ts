@@ -44,6 +44,17 @@ test('Enter before the answer goes to the whole search, not to what was found fo
   await expect(finder(page)).toBeHidden();
 });
 
+test('from far down a page, Enter opens the answer at its top', async ({ page }) => {
+  await visit(page, '/noticias');
+  await page.evaluate(() => window.scrollTo({ top: 1_200, behavior: 'instant' }));
+  await page.keyboard.press('Control+k');
+  await box(page).fill('pensión por invalidez');
+  await expect(rows(page).first()).toHaveAttribute('href', '/beneficios/pension-por-invalidez');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/beneficios\/pension-por-invalidez$/);
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+});
+
 test('Ctrl+K opens it anywhere, and Esc gives the keyboard back', async ({ page }) => {
   await visit(page, '/guia');
   await lens(page).focus();

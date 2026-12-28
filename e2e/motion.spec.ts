@@ -1,5 +1,6 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { ready } from './ready';
+import { ready, visit } from './ready';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -158,4 +159,97 @@ test('the three lines of the menu cross into an X while it comes in', async ({ p
   expect(angles[0]).toBeLessThan(30);
   expect(angles.filter((angle) => angle > 0 && angle < 45).length).toBeGreaterThan(1);
   expect(angles.at(-1)).toBe(45);
+});
+
+test('under the pointer a sheet comes up and its title is not underlined', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/profesionales');
+  await ready(page);
+  const sheet = page.locator('main .entry').first();
+  const button = page.locator('main button:visible, main .action:visible').first();
+  const look = (target: typeof sheet) =>
+    target.evaluate((node) => {
+      const { boxShadow, translate } = getComputedStyle(node);
+      const lines = [node, ...node.querySelectorAll('*')].map((one) => getComputedStyle(one).textDecorationLine);
+      return { boxShadow, translate, underlined: lines.includes('underline') };
+    });
+  expect((await look(sheet)).boxShadow).toBe('none');
+  await sheet.hover();
+  await expect.poll(async () => (await look(sheet)).translate).toBe('0px -3px');
+  expect((await look(sheet)).boxShadow).not.toBe('none');
+  expect((await look(sheet)).underlined).toBe(false);
+  await button.hover();
+  await expect.poll(async () => (await look(button)).boxShadow).not.toBe('none');
+  expect((await look(button)).underlined).toBe(false);
+  // Whoever asked for every link underlined still has them.
+  await page.evaluate(() => (document.documentElement.dataset.enlaces = 'subrayados'));
+  expect((await look(sheet)).underlined).toBe(true);
+});
+
+/** How see-through something was in each frame, from now until it is still. */
+const fading = (page: Page, selector: string, frames = 90) =>
+  page.evaluate(
+    async ([where, last]) => {
+      const seen: number[] = [];
+      for (let frame = 0; frame < last; frame++) {
+        await new Promise(requestAnimationFrame);
+        const node = document.querySelector(where);
+        if (node) seen.push(Number(getComputedStyle(node).opacity));
+      }
+      return seen;
+    },
+    [selector, frames] as const,
+  );
+
+test('a new page comes in, and leaves no mark on what moved', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/profesionales');
+  await ready(page);
+  await page.waitForTimeout(700);
+  const watching = fading(page, 'main h1', 240);
+  await page.locator('main .entry a').first().click();
+  const seen = await watching;
+  await expect(page).not.toHaveURL(/\/profesionales$/);
+  expect(Math.min(...seen)).toBeLessThan(0.9);
+  expect(seen.at(-1)).toBe(1);
+  expect(await page.locator('main h1').evaluate((node) => getComputedStyle(node).translate)).toBe('none');
+});
+
+test('what is below comes in when it is reached, and whoever asked for no movement gets it still', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/noticias');
+  await ready(page);
+  const last = 'main .entry:last-child';
+  // Whole and in sight for whoever does not move: a printer, a search engine, the search of the browser.
+  expect(await page.locator(last).evaluate((node) => getComputedStyle(node).opacity)).toBe('1');
+  await page.waitForTimeout(1_000);
+  const watching = fading(page, last);
+  await page.evaluate(() => document.querySelector('main .entry:last-child')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const seen = await watching;
+  expect(Math.min(...seen)).toBeLessThan(0.5);
+  expect(seen.at(-1)).toBe(1);
+  await expect.poll(() => page.locator(last).evaluate((node) => (node as HTMLElement).style.cssText)).toBe('');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/noticias');
+  await ready(page);
+  await page.waitForTimeout(500);
+  const still = fading(page, last);
+  await page.evaluate(() => document.querySelector('main .entry:last-child')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  expect(new Set(await still)).toEqual(new Set([1]));
+});
+
+test('in the dark, what is under the pointer on a blue band is still read', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await visit(page, '/servicios');
+  const band = page.locator('main header').first();
+  for (const target of [band.getByRole('button', { name: 'Escuchar' }), band.locator('.action:visible').last()]) {
+    await target.hover();
+    await page.waitForTimeout(400);
+    const { violations } = await new AxeBuilder({ page }).include('main header').withRules(['color-contrast']).analyze();
+    expect(violations.flatMap(({ nodes }) => nodes.map((node) => node.failureSummary))).toEqual([]);
+  }
 });

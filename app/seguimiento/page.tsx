@@ -11,7 +11,7 @@ export default function Tracking() {
   const day = today();
   return (
     <>
-      <Heading title="Seguimiento" symbol="reloj">
+      <Heading path="/seguimiento" title="Seguimiento" symbol="reloj">
         <p>Las noticias duran un día y los plazos duran años. Acá queda anotado quién se comprometió a qué, para cuándo y qué lo prueba.</p>
       </Heading>
       <Body>

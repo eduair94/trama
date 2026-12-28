@@ -33,7 +33,7 @@ export default async function Articles({ searchParams }: { searchParams: Search 
   const counts = countByCategory();
   return (
     <>
-      <Heading title="Temas de salud mental, explicados" symbol="libro">
+      <Heading path={addressOf(category, page)} title="Temas de salud mental, explicados" symbol="libro">
         <p>Respuestas a lo que la gente busca en Uruguay: a quién consultar, qué hacer y qué te corresponde.</p>
         <p>Cada página dice de dónde sale lo que cuenta. Sumamos temas nuevos todos los días.</p>
         <p>

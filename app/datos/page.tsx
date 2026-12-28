@@ -35,7 +35,7 @@ export default function Data() {
   return (
     <>
       <JsonLd data={SERIES} />
-      <Heading title={`${last.deaths} personas murieron por suicidio en ${last.year}`} tone="black">
+      <Heading path="/datos" title={`${last.deaths} personas murieron por suicidio en ${last.year}`} tone="black">
         <p>
           Son {before.deaths - last.deaths} menos que en {before.year}. La tasa fue de {decimal(last.rate)} cada 100.000 habitantes. Un año
           no alcanza para hablar de una tendencia: el MSP pidió cautela, porque la baja tiene que mantenerse varios años.

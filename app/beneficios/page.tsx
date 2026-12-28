@@ -60,7 +60,11 @@ export default async function Benefits({ searchParams }: { searchParams: Search 
   const only = lone(filters.tema);
   return (
     <>
-      <Heading title={only ? AREAS[only] : 'Beneficios y ayudas por salud mental'} symbol="carta">
+      <Heading
+        path={isOwnPage(filters) ? addressOf(filters) : '/beneficios'}
+        title={only ? AREAS[only] : 'Beneficios y ayudas por salud mental'}
+        symbol="carta"
+      >
         <p>Boletos, subsidios, pensiones, trabajo, cuidados y más: quién los puede pedir, con qué papeles y dónde.</p>
         <p>
           Casi ninguno se da sólo por tener un diagnóstico. Suelen pedir un informe médico, una valoración de discapacidad o un tope de

@@ -257,6 +257,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'libro',
   },
+  '/profesionales/aportar': {
+    title: 'Aportar a Trama como profesional de salud mental',
+    description:
+      'Si trabajás en salud mental en Uruguay, mandanos una corrección, un servicio que falta, una tesis, un artículo o un curso. Por formulario o por correo.',
+    headline: 'Si trabajás en salud mental, aportá lo que sabés',
+    tone: 'blue',
+    symbol: 'carta',
+  },
   '/profesionales/revisar': {
     title: 'Revisar una página de Trama',
     description:
@@ -290,7 +298,8 @@ export const PAGES = {
   },
   '/correcciones': {
     title: 'Correcciones',
-    description: 'Errores que publicamos y corregimos.',
+    description:
+      'Los errores que publicamos sobre salud mental en Uruguay: qué decía mal cada página, qué es lo correcto y qué día lo arreglamos.',
     headline: 'Correcciones: lo que estaba mal y arreglamos',
     tone: 'blue',
     symbol: 'carta',

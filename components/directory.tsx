@@ -58,6 +58,7 @@ const Person = ({ person, id, list, ref }: { person: PersonCard; id: string; lis
   <m.li
     ref={ref}
     id={id}
+    data-moves
     className="entry stack"
     layout="position"
     // Only a new list moves them: they are not measured for each letter of the search.

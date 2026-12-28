@@ -1,7 +1,7 @@
 import { bodyOf } from '@/lib/api';
 import { wordsFrom } from '@/lib/filters';
 import { isOwnForm, tooMany } from '@/lib/requests';
-import { searchAll } from '@/lib/tools';
+import { openingsOf, searchAll } from '@/lib/tools';
 import { helpGoesFirst, inDanger } from '@/lib/words';
 
 export interface Finding {
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   const typed = typeof body?.q === 'string' ? body.q : undefined;
   const words = wordsFrom(typed);
   const { hits, instead } = words ? searchAll(words, 8) : { hits: [] };
-  const found = hits.map(({ id, title, text }) => ({ href: id, title, text }));
+  const found = openingsOf(hits);
   // The search takes the first words; who may be in danger can say it in the last ones.
   const help = helpGoesFirst(typed?.trim(), !found.length || Boolean(instead));
   return Response.json({ help, found, ...(!inDanger(instead) && { instead }) } satisfies Finding, {

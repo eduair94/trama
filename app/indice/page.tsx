@@ -11,7 +11,7 @@ export default function SubjectIndex() {
   const letters = subjectsByLetter();
   return (
     <>
-      <Heading title="Todos los temas, de la A a la Z" symbol="libro">
+      <Heading path="/indice" title="Todos los temas, de la A a la Z" symbol="libro">
         <p>Trastornos, adicciones, derechos y beneficios en una sola lista, también con los nombres que se usan todos los días.</p>
         <p>
           ¿No está lo que buscás? <Inside href="/buscar">Buscalo con tus palabras</Inside>.
