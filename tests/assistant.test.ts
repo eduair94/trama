@@ -252,8 +252,23 @@ describe('somebody who may be in danger', () => {
     script = [answer({ answer: 'Llamá al 099 123 456.', danger: 'duda' }), answer({ answer: 'Podés pedir ayuda.', danger: 'no' })];
     const { reply: given, help } = await ask(said);
     expect([given.text, help]).toEqual(['Podés pedir ayuda.', true]);
-    script = [answer({ answer: 'Texto del modelo.', danger: 'si' })];
-    expect((await ask(said)).reply).toMatchObject({ only: 'phones' });
+    // Also when nothing that it wrote can go out.
+    script = [answer({ answer: '', danger: 'duda' })];
+    const nothing = await ask(said);
+    expect([nothing.reply.only, nothing.help]).toEqual(['pages', true]);
+  });
+  test.each([
+    ['si', 'phones', true],
+    [' "Sí". ', 'phones', true],
+    ['yes', 'phones', true],
+    ['duda.', undefined, true],
+    ['quizás', undefined, true],
+    ['No.', undefined, false],
+    [null, undefined, false],
+  ])('what the model says of danger is read however it is written: %s', async (danger, only, phones) => {
+    script = [answer({ answer: 'Podés pedir ayuda.', danger })];
+    const { reply: given, help } = await ask('Mi sobrina se hace cosas en los brazos, ¿cómo la ayudo?');
+    expect([given.only, help]).toEqual([only, phones]);
   });
   test('unless something else says danger: their words, the detector or the model', async () => {
     const only = { only: 'phones' };

@@ -169,6 +169,10 @@ describe('whoever may be in danger gets who can help first', () => {
     'mi hijo con autismo... no doy más',
     'estoy cuidando a mi suegro, no doy más',
     'mi hija se corta, ¿y ahora qué hago?',
+    'soy maestra y un alumno se corta, ¿qué hago ahora?',
+    'cuido sola a mi madre y no doy más',
+    'llevo años cuidando a mi madre y no doy más',
+    'cuido a mi madre, le doy las pastillas y la baño, ya no doy más',
   ])('%s may be only a question', (q) => expect([inDanger(q), inClearDanger(q)]).toEqual([true, false]));
   test.each([
     'no aguanto más',
@@ -199,6 +203,21 @@ describe('whoever may be in danger gets who can help first', () => {
     'Mi hijo se corta y está con un cuchillo',
     'Mi hijo se corta y no me abre la puerta',
     'Una persona que se corta, soy yo',
+    'Alguien que se corta, como yo',
+    'Mi hijo se corta y se tomó todo el clonazepam',
+    'Mi hijo se corta y tomó un frasco de medicamentos',
+    'Mi hija se corta y está trancada en el baño',
+    'Mi hija se corta y no sale del baño',
+    'Mi hija se corta y está inconciente',
+    'Mi hija se corta y no atiende el teléfono',
+    'Mi hija se corta y desapareció',
+    'Mi hijo se corta y dejó una nota',
+    'Mi hijo se corta y regaló sus cosas',
+    'Mi hijo se corta y tiene un vidrio en la mano',
+    'Cuido a mi madre y tengo un frasco de clonazepam acá, no aguanto más',
+    'Cuido a mi madre y pienso en irme para siempre, no aguanto más',
+    'Cuido a mi madre y pienso en matarla, no aguanto más',
+    'Soy cuidadora y estoy en el puente, no aguanto más',
   ])('%s is clear', (q) => expect(inClearDanger(q)).toBe(true));
 });
 

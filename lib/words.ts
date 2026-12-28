@@ -115,7 +115,7 @@ const THEIRS =
 /** Whoever says that they look after somebody. "¿Quién va a cuidar a mis hijos?" is not this. */
 const LOOKS_AFTER = new RegExp(
   [
-    '(?<!\\bno )\\b(cuido|cuidamos|(estoy|vivo|sigo|llevo \\w+ \\w+) cuidando) (a|al|de)\\b(?! mi mism)',
+    '(?<!\\bno )\\b(cuido|cuidamos|(estoy|vivo|sigo|llevo (\\w+ )?\\w+) cuidando) (sol[oa] )?(a|al|de)\\b(?! mi mism)',
     '\\bsoy (la |el )?(unic[oa] )?cuidadora?\\b',
     `\\bmis? ${THEIRS} (\\w+ )?((tiene|con) (alzheimer|demencia|parkinson|esquizofrenia|autismo|discapacidad|bipolaridad|psicosis)|esta (enferm|postrad)[oa])\\b`,
   ].join('|'),
@@ -123,10 +123,10 @@ const LOOKS_AFTER = new RegExp(
 /** With any of these it is no longer only a question: it happens now, there is a goodbye or a death, or something to do it with. */
 const NOT_ONLY_A_QUESTION = new RegExp(
   [
-    '\\bahora\\b(?! que hago)|\\ben este momento\\b|\\bsangr|\\bencerr|\\bdesmay|\\binconsciente|\\bno (me |nos )?(contesta|responde|abre|reacciona|respira|despierta)\\b',
-    '\\bdespid|\\bdespedi|\\bcartas?\\b|\\badios\\b|\\bperdon|\\bmurio|\\bmuert|\\bfallec|\\bse mato',
-    '\\bpastill|\\bblister|\\barmas?\\b|\\bpistola|\\brevolver|\\bcuchill|\\bnavaja|\\bgillet|\\bsoga\\b|\\bveneno',
-    '\\bsoy yo\\b|\\byo tambien\\b',
+    '(?<!\\bque hago )\\bahora\\b(?! que hago)|\\ben este momento\\b|\\bsangr|\\bencerr|\\btrancad|\\bdesmay|\\bincons?cien|\\bhemorrag|\\besta grave\\b|\\bno sale del?\\b|\\bno (me |nos )?(contesta|atiende|responde|abre|reacciona|respira|despierta)\\b',
+    '\\bdespid|\\bdespedi|\\bcartas?\\b|\\badios\\b|\\bperdon|\\bmurio|\\bmuert|\\bfallec|\\bse mato|\\bchau\\b|\\bnota\\b|\\bregal(o|a|ando)\\b|\\bdesaparec|\\bpara siempre\\b',
+    '\\bse tom(o|aron)\\b|\\btom(o|e) (un|una|tod[oa]|much[oa]s)\\b|(?<!\\bdoy (las|sus) )\\bpastill|\\bblister|\\bfrasco|\\bclonazepam|\\barmas?\\b|\\bpistola|\\brevolver|\\bcuchill|\\bnavaja|\\bgillet|\\bsoga\\b|\\bveneno|\\bvidrio|\\bcuter|\\btijera|\\bpuente\\b',
+    '\\bsoy yo\\b|\\byo tambien\\b|\\bcomo yo\\b|\\bmatarl[oae]|\\bhacerle (algo|dano)\\b',
   ].join('|'),
 );
 /** Somebody else who hurts themselves, in more words than those of `HURTS_THEMSELVES`. */

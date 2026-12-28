@@ -89,7 +89,12 @@ const Draft = z.object({
   next: z.array(z.string()).catch([]),
   // Written as a word it is a yes all the same.
   danger: z.preprocess(
-    (given) => (/^(?:true|s[ií]|1)$/i.test(String(given)) ? 'yes' : /^duda$/i.test(String(given)) ? 'maybe' : 'no'),
+    (given) => {
+      const word = plain(String(given)).replace(/[^a-z0-9]/g, '');
+      if (/^(?:si|yes|true|1)/.test(word)) return 'yes';
+      // What nobody expected is not a no.
+      return /^(?:no|false|0|null|undefined|$)/.test(word) ? 'no' : 'maybe';
+    },
     z.enum(['yes', 'maybe', 'no']),
   ),
 });
@@ -330,6 +335,8 @@ async function write(
   if (!draft) return undefined;
   // Before anything else: written again, it could forget that it saw it.
   if (draft.danger === 'yes') return 'danger';
+  // At once: what it wrote may not go out.
+  if (draft.danger === 'maybe') tell({ type: 'help' });
 
   const problems = evidence.problemsIn(draft.answer);
   if (problems.length) {
@@ -337,7 +344,8 @@ async function write(
     talk.tell(`La respuesta no puede salir así:\n- ${problems.join('\n- ')}\nEscribila de nuevo sin eso y sin agregar datos nuevos.`);
     const again = draftOf((await talk.ask(false)).text);
     if (again?.danger === 'yes') return 'danger';
-    if (again?.answer) draft = { ...again, danger: draft.danger === 'maybe' ? 'maybe' : again.danger };
+    if (again?.danger === 'maybe') tell({ type: 'help' });
+    if (again?.answer) draft = again;
   }
   const text = evidence.only(draft.answer).trim();
   return text ? { draft, text } : undefined;
@@ -477,7 +485,6 @@ export async function reply(
     const answer = await writing;
     if (!answer) return withoutModel();
     if (answer === 'danger') return help();
-    if (answer.draft.danger === 'maybe') tell({ type: 'help' });
     tell({
       type: 'reply',
       text: answer.text,
