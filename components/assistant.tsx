@@ -153,7 +153,7 @@ export function Assistant({
     setInDanger(false);
     talks.put(id, said, true);
     let help = false;
-    let answer: Turn | undefined;
+    let answer: Turn = { by: 'trama', text: FAILED, failed: true };
     const by: Engine = chosen.current ?? { by: 'trama' };
     // What was read in them once is not read again. Nor do they leave the browser while there is nobody to look at them.
     const sent = chosen.current && !seen ? (pictures ?? []).map((small) => wholes.current.get(small) ?? small) : [];
@@ -183,16 +183,18 @@ export function Assistant({
     } catch {
       answer = { by: 'trama', text: stop.signal.aborted ? STOPPED : FAILED, failed: true };
     }
+    // Nobody read what they wrote, and a phone needs no connection.
+    if (answer.failed && answer.text !== STOPPED) help = true;
     // The reader left this conversation, or the page: there is nobody to tell.
     if (asking.current !== stop) return;
     asking.current = undefined;
     setSteps(undefined);
-    const all: Turn[] = [...said, { ...(answer ?? { by: 'trama', text: FAILED, failed: true }), ...(help && { help }) }];
+    const all: Turn[] = [...said, { ...answer, ...(help && { help }) }];
     talks.put(id, all);
     // Only if they said yes to it in this conversation.
     void lend({ id, turns: all });
     // Unless they are already saying the next one.
-    if (reads && answer && !answer.failed && !dictation.isOpen.current) void sayAnswer(answer.text, RATES[voz]!);
+    if (reads && !answer.failed && !dictation.isOpen.current) void sayAnswer(answer.text, RATES[voz]!);
   }
   const leave = () => {
     hushAnswer();

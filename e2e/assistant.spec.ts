@@ -51,6 +51,24 @@ test('the keyboard sends it, stops it and asks again', async ({ page }) => {
   await expect(talk(page)).toContainText('Respuesta');
 });
 
+test('when nothing answers there are the phones: they need no connection', async ({ page }) => {
+  await visit(page, '/asistente');
+  for (const fails of ['abort', 'half', 'proxy']) {
+    await page.route('**/api/asistente', (route) =>
+      fails === 'abort'
+        ? route.abort()
+        : fails === 'half'
+          ? route.fulfill({ body: '{"type":"step","text":"Busco"}\n{"type":"rep' })
+          : route.fulfill({ status: 502, body: '<html>502</html>' }),
+    );
+    await ask(page, 'no quiero vivir más');
+    await expect(talk(page)).toContainText('No se pudo contestar');
+    await expect(talk(page).locator('a[href="tel:08000767"]').last()).toBeVisible();
+    await page.unroute('**/api/asistente');
+    await page.reload();
+  }
+});
+
 test('without the model there are the pages of the search', async ({ page }) => {
   await visit(page, '/asistente');
   await ask(page, 'Si se cae, ¿dónde leo de la pensión por invalidez?');
