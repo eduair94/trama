@@ -1,5 +1,6 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { ready } from './ready';
+import { ready, visit } from './ready';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -187,16 +188,19 @@ test('under the pointer a sheet comes up and its title is not underlined', async
 });
 
 /** How see-through something was in each frame, from now until it is still. */
-const fading = (page: Page, selector: string) =>
-  page.evaluate(async (where) => {
-    const seen: number[] = [];
-    for (let frame = 0; frame < 90; frame++) {
-      await new Promise(requestAnimationFrame);
-      const node = document.querySelector(where);
-      if (node) seen.push(Number(getComputedStyle(node).opacity));
-    }
-    return seen;
-  }, selector);
+const fading = (page: Page, selector: string, frames = 90) =>
+  page.evaluate(
+    async ([where, last]) => {
+      const seen: number[] = [];
+      for (let frame = 0; frame < last; frame++) {
+        await new Promise(requestAnimationFrame);
+        const node = document.querySelector(where);
+        if (node) seen.push(Number(getComputedStyle(node).opacity));
+      }
+      return seen;
+    },
+    [selector, frames] as const,
+  );
 
 test('a new page comes in, and leaves no mark on what moved', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -204,9 +208,11 @@ test('a new page comes in, and leaves no mark on what moved', async ({ page }) =
   await page.goto('/profesionales');
   await ready(page);
   await page.waitForTimeout(700);
+  const watching = fading(page, 'main h1', 240);
   await page.locator('main .entry a').first().click();
+  const seen = await watching;
   await expect(page).not.toHaveURL(/\/profesionales$/);
-  const seen = await fading(page, 'main h1');
+  expect(Math.min(...seen)).toBeLessThan(0.9);
   expect(seen.at(-1)).toBe(1);
   expect(await page.locator('main h1').evaluate((node) => getComputedStyle(node).translate)).toBe('none');
 });
@@ -234,4 +240,16 @@ test('what is below comes in when it is reached, and whoever asked for no moveme
   const still = fading(page, last);
   await page.evaluate(() => document.querySelector('main .entry:last-child')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
   expect(new Set(await still)).toEqual(new Set([1]));
+});
+
+test('in the dark, what is under the pointer on a blue band is still read', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await visit(page, '/servicios');
+  const band = page.locator('main header').first();
+  for (const target of [band.getByRole('button', { name: 'Escuchar' }), band.locator('.action:visible').last()]) {
+    await target.hover();
+    await page.waitForTimeout(400);
+    const { violations } = await new AxeBuilder({ page }).include('main header').withRules(['color-contrast']).analyze();
+    expect(violations.flatMap(({ nodes }) => nodes.map((node) => node.failureSummary))).toEqual([]);
+  }
 });

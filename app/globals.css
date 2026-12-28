@@ -295,7 +295,7 @@
     font-weight: 700;
     line-height: 1.3;
     @variant hover {
-      background: color-mix(in srgb, currentColor 9%, var(--color-tint));
+      background: color-mix(in srgb, currentColor 7%, var(--color-tint));
       &:not(:focus-visible) {
         box-shadow: var(--shadow-button);
       }
@@ -1016,9 +1016,21 @@
   .lifts {
     background-image: linear-gradient(var(--under) 0 0);
     @variant hover {
-      --shade: 9%;
+      --shade: 7%;
       &:not(:focus-visible) {
         box-shadow: var(--shadow-button);
+      }
+    }
+  }
+  /* A line of a list under the pointer. The shade goes past its words by a shadow, which takes no room: nothing gets wider. */
+  .tints {
+    border-radius: var(--radius-control);
+    @variant hover {
+      background: var(--color-tint);
+      &:not(:focus-visible) {
+        box-shadow:
+          -0.5rem 0 var(--color-tint),
+          0.5rem 0 var(--color-tint);
       }
     }
   }

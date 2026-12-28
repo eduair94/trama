@@ -144,10 +144,7 @@ const FooterLinks = ({ links }: { links: readonly { href: string; label: string 
   <ul>
     {links.map(({ href, label }) => (
       <li key={href}>
-        <Inside
-          href={href}
-          className="flex min-h-11 items-center rounded-control no-underline hover:bg-tint hover:shadow-[-0.5rem_0_var(--color-tint),0.5rem_0_var(--color-tint)]"
-        >
+        <Inside href={href} className="tints flex min-h-11 items-center no-underline">
           {label}
         </Inside>
       </li>

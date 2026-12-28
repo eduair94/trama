@@ -93,10 +93,9 @@ export const Heading = ({
           <PageTools alone={alone} />
         </div>
         {symbol && (
-          <Drawing
-            name={symbol}
-            className={cx('enters absolute top-1/2 right-5 hidden h-48 w-48 -translate-y-1/2 rounded-card p-7 lg:block', TONES[tone])}
-          />
+          <div className="absolute top-1/2 right-5 hidden -translate-y-1/2 lg:block">
+            <Drawing name={symbol} className={cx('enters h-48 w-48 rounded-card p-7', TONES[tone])} />
+          </div>
         )}
         <h1 className="enters max-w-[24ch] text-h1">{title}</h1>
         {children && <div className="enters stack mt-4 max-w-text text-lead [--after:1]">{children}</div>}
@@ -123,7 +122,7 @@ export const Columns = ({ children, first, aside }: { children: ReactNode; first
       {children}
     </div>
     {aside && (
-      <div className="flex min-w-0 flex-col beside:col-start-2">
+      <div className={cx('flex min-w-0 flex-col beside:col-start-2', !first && 'beside:row-span-2')}>
         <div className="side space-y-8">{aside}</div>
       </div>
     )}

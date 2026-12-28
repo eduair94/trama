@@ -141,14 +141,17 @@ export function searchAll(query: string, size: number): { hits: Hit[]; instead?:
 }
 
 /**
- * Where the box of the header takes a reader. A page about one thing opens at its top, with its name: somebody who
- * pressed Enter and lands halfway down does not know where they are. Only a page that gathers many (`PAGES`) opens at the
- * one that answers.
+ * Where the box of the header takes a reader (owner, 2026-12-28): always to the top of a page, and each page once.
+ * Somebody who pressed Enter and lands halfway down does not know where they are. Of a page that gathers many (`PAGES`),
+ * the title still says which part answers.
  */
-export function openingOf({ id, title, text }: Hit) {
-  const page = pageAt(id);
-  if (id === page || Object.hasOwn(PAGES, page)) return { href: id, title, text };
-  return { href: page, title: titleOfPage(page) ?? title, text };
+export function openingsOf(hits: Pick<Hit, 'id' | 'title' | 'text'>[]) {
+  const pages = new Map<string, { href: string; title: string; text: string }>();
+  for (const { id, title, text } of hits) {
+    const href = pageAt(id);
+    if (!pages.has(href)) pages.set(href, { href, title: (!Object.hasOwn(PAGES, href) && titleOfPage(href)) || title, text });
+  }
+  return [...pages.values()];
 }
 
 const phoneText = ({ number, note }: { number: string; note?: string }) => (note ? `${number} (${note})` : number);

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Doors, PageIndex } from '@/components/blocks';
+import { Doors, MayBeTold, NotForHelp, PageIndex } from '@/components/blocks';
 import { Field, input, Radios, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
 import { Box, Bullets, Button, Columns, Heading, Inside, Mail, Notice, Section } from '@/components/ui';
@@ -68,6 +68,7 @@ export default async function Contribute({ searchParams }: { searchParams: Searc
                 ]}
               />
             </Box>
+            <NotForHelp />
           </>
         }
       >
@@ -130,19 +131,20 @@ export default async function Contribute({ searchParams }: { searchParams: Searc
               {(ids) => <input {...ids} name="nombre" maxLength={200} autoComplete="name" className={input} />}
             </Field>
             <Trap />
+            <MayBeTold />
             <Button strong>Mandar aporte</Button>
           </PostForm>
         </Section>
         <Section id="despues" title={PARTS.despues}>
           <Bullets
             items={[
-              'Lo lee una persona y lo compara con una fuente pública. Lo que no se puede comprobar no se publica.',
+              'Lo lee una persona y lo compara con una fuente pública. Lo que no se puede comprobar no se publica como un hecho.',
               <>
                 Si había un error, lo corregimos y lo anotamos en <Inside href="/correcciones">Correcciones</Inside>.
               </>,
               <>
-                Una tesis o un artículo entra al <Inside href="/investigacion">catálogo</Inside> si trata de salud mental y estudia a
-                Uruguay. Publicamos el enlace y de qué trata, nunca el texto entero.
+                El <Inside href="/investigacion">catálogo</Inside> se arma solo con los repositorios de las universidades, PubMed, OpenAlex
+                y la Revista de Psiquiatría del Uruguay. Si tu trabajo no está en ninguno, puede servir igual como fuente de una página.
               </>,
               'No decimos que revisaste ni que avalás el sitio.',
             ]}

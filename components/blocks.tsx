@@ -287,3 +287,20 @@ export const Report = ({ about, alone, children }: { about: string; alone?: bool
     {children}
   </Inside>
 );
+
+/** Beside a form that a person reads when they can. */
+export const NotForHelp = () => (
+  <Box tone="yellow" title="Esto no es para pedir ayuda">
+    <p>
+      Puede pasar un día hasta que alguien lo lea. Si necesitás hablar ahora, llamá al {NATIONAL_LINE.number}, o al {NATIONAL_LINE.mobile}{' '}
+      desde el celular.
+    </p>
+  </Box>
+);
+
+/** Before the button of a form where somebody may tell how a centre is: what `content/inpatient.ts` can do with it. */
+export const MayBeTold = () => (
+  <Small>
+    Si es sobre un lugar de internación, podemos contarlo en su ficha sin decir quién escribió. Si no querés, decilo en el mensaje.
+  </Small>
+);

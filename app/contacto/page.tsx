@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
+import { MayBeTold, NotForHelp } from '@/components/blocks';
 import { Field, input, Radios, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
-import { Box, Button, Columns, Heading, Mail, Notice, Outside, Small } from '@/components/ui';
-import { NATIONAL_LINE } from '@/content/help';
+import { Button, Columns, Heading, Mail, Notice, Outside } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
 import { one, textFor, type Search } from '@/lib/requests';
 import { SITE } from '@/lib/site';
@@ -42,12 +42,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
       <Columns
         aside={
           <>
-            <Box tone="yellow" title="Esto no es para pedir ayuda">
-              <p>
-                Puede pasar un día hasta que alguien lo lea. Si necesitás hablar ahora, llamá al {NATIONAL_LINE.number}, o al{' '}
-                {NATIONAL_LINE.mobile} desde el celular.
-              </p>
-            </Box>
+            <NotForHelp />
             <p>
               Si preferís el correo, escribí a <Mail address={SITE.mail} />. También podés abrir un{' '}
               <Outside href={`${SITE.repo}/issues`}>aviso público en GitHub</Outside>.
@@ -92,10 +87,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
               )}
             </Field>
             <Trap />
-            <Small>
-              Si es sobre un lugar de internación, podemos contarlo en su ficha sin decir quién escribió. Si no querés, decilo en el
-              mensaje.
-            </Small>
+            <MayBeTold />
             <Button strong>Enviar</Button>
           </PostForm>
         </div>

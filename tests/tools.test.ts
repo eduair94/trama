@@ -8,7 +8,7 @@ const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 vi.stubEnv('SITE_URL', 'https://trama.invalid');
 const { db, run } = await import('@/lib/db');
-const { TOOLS, toolNamed, INSTRUCTIONS, answerOf, openingOf } = await import('@/lib/tools');
+const { TOOLS, toolNamed, INSTRUCTIONS, answerOf, openingsOf } = await import('@/lib/tools');
 const { keep } = await import('@/pipeline/passages');
 const { PSYCHIATRISTS } = await import('@/lib/psychiatrists');
 const api = await import('@/app/api/v1/[tool]/route');
@@ -288,13 +288,17 @@ test('the box of the header sees danger in all that was typed, and takes anythin
   for (const body of ['null', '{', '[]']) expect(await (await type(body)).json()).toEqual({ help: false, found: [] });
 });
 
-test('from the search box, a page about one thing opens at its top and one that gathers many at the part found', () => {
-  const opened = (id: string) => openingOf({ id, url: '', title: 'Una parte', text: 'Texto.' });
-  expect(opened('/servicios/facultad-de-psicologia-udelar#ofrece')).toMatchObject({
-    href: '/servicios/facultad-de-psicologia-udelar',
-    text: 'Texto.',
-  });
-  expect(opened('/servicios/facultad-de-psicologia-udelar#ofrece').title).not.toBe('Una parte');
-  expect(opened('/apps#ansiedad')).toEqual({ href: '/apps#ansiedad', title: 'Una parte', text: 'Texto.' });
-  expect(opened('/guia')).toMatchObject({ href: '/guia', title: 'Una parte' });
+test('from the search box every page opens at its top, and is there once', () => {
+  const hit = (id: string, title: string) => ({ id, title, text: 'Texto.' });
+  const centre = '/servicios/facultad-de-psicologia-udelar';
+  const opened = openingsOf([
+    hit(`${centre}#ofrece`, 'Una parte'),
+    hit('/apps#mindshift', 'Apps: MindShift'),
+    hit(centre, 'Otra vez'),
+    hit('/apps#otra', 'Apps: Otra'),
+    hit('/guia', 'La guía'),
+  ]);
+  expect(opened.map(({ href }) => href)).toEqual([centre, '/apps', '/guia']);
+  expect(opened[0]!.title).not.toBe('Una parte');
+  expect(opened.slice(1).map(({ title }) => title)).toEqual(['Apps: MindShift', 'La guía']);
 });

@@ -1,7 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 /** Pages much longer than what stands beside their text. */
-const LONG = ['/investigacion/que-falta', '/como-trabajamos', '/privacidad', '/guia', '/trastornos/ansiedad'];
+const LONG = [
+  '/investigacion/que-falta',
+  '/como-trabajamos',
+  '/privacidad',
+  '/guia',
+  '/trastornos/ansiedad',
+  '/investigacion/trabajos',
+  '/apps',
+];
 
 for (const [width, height] of [
   [1920, 1080],

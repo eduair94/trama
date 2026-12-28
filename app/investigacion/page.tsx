@@ -17,7 +17,8 @@ const theses = WORKS.filter((work) => ['doctorado', 'maestria', 'tesis'].include
 const CATALOGUE = catalogueData({
   description: PAGES['/investigacion'].description,
   from: 2000,
-  to: Math.max(...WORKS.map(({ year }) => year)),
+  // Some works carry the year of an issue that has not come out yet.
+  to: Math.min(Number(RESEARCH.checkedOn.slice(0, 4)), Math.max(...WORKS.map(({ year }) => year))),
   modified: RESEARCH.checkedOn,
 });
 
