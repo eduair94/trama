@@ -30,6 +30,7 @@ export const FAMILY = {
 export const SECTIONS = [
   {
     title: 'Atención y apoyo',
+    symbol: 'persona',
     links: [
       { href: '/que-hacer', label: 'Qué hacer', about: 'Paso a paso en una crisis, para vos o tu familia' },
       { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
@@ -45,6 +46,7 @@ export const SECTIONS = [
   },
   {
     title: 'Derechos y beneficios',
+    symbol: 'ley',
     links: [
       { href: '/beneficios', label: 'Beneficios', about: 'Boletos, subsidios, pensiones y cuidados' },
       { href: '/guia', label: 'Derechos y trámites', about: 'Internación, historia clínica, licencias y recetas' },
@@ -53,6 +55,7 @@ export const SECTIONS = [
   },
   {
     title: 'Actualidad',
+    symbol: 'libro',
     links: [
       { href: '/noticias', label: 'Noticias', about: 'Qué pasó, con todas las fuentes' },
       { href: '/seguimiento', label: 'Seguimiento', about: 'Qué se prometió y para cuándo' },

@@ -100,8 +100,6 @@
  * 400 %, or with letters so big that it needs two rows, it goes up with the page.
  */
 @custom-variant pinned (@media screen and (min-width: 20rem) and (min-height: 20rem));
-/* A small phone, or one lying down: the sections of the menu do not fit one under the other. */
-@custom-variant low (@media (height < 44rem));
 
 @layer base {
   :root {
@@ -552,17 +550,17 @@
     }
   }
   .drawer {
+    /* Around the corner of the button beside it, at the same distance all along. */
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    box-shadow: var(--shadow-lift);
     transform: translateX(var(--drawer-swipe-movement-x, 0px));
     &:is([data-starting-style], [data-ending-style]) {
       transform: translateX(-100%);
     }
-    /* What it holds comes in just behind it, first the sections and then the rest. */
+    /* What it holds comes in just behind it. */
     @media (prefers-reduced-motion: no-preference) {
-      & ul {
+      & nav {
         animation: settle 0.4s 0.04s var(--ease-settle) both;
-      }
-      & :first-child ~ * > ul {
-        animation-delay: 0.1s;
       }
     }
   }
@@ -823,6 +821,18 @@
     }
     &:nth-child(3) {
       transform: rotate(-45deg) translateY(-6px);
+    }
+  }
+  /* A group of the menu, from nothing to the height of its links and back. */
+  .unfolding {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height 0.25s var(--ease-settle);
+    &:is([data-starting-style], [data-ending-style]) {
+      height: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
   /* Where they come from. */
