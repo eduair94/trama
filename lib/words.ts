@@ -19,8 +19,24 @@ const ALSO = new Map<string, string[]>(
       [DISORDERS, ['trastorno mental', 'trastornos mentales', 'trastornos de salud mental']],
       [DISTRESS, ['psicoterapia', 'atencion psicologica']],
       ['suicidio suicida suicidas autolesion autolesiones', ['suicid']],
-      ['internar internado internada', ['internacion']],
+      ['internar internan internado internada encerrar', ['internacion']],
       ['manejar', ['conducir']],
+      ['bus omnibus colectivo colectivos', ['boleto', 'transporte']],
+      ['hora turno', ['consulta']],
+      ['psicologo psicologa psicologos terapia terapeuta', ['psicoterapia']],
+      ['mutualista mutual', ['prestador']],
+      ['duermo duerme dormir', ['insomnio', 'dormir']],
+      ['aplicacion aplicaciones app', ['apps']],
+      ['laburo jefe jefa', ['trabajo', 'laboral']],
+      ['faltar certificado certificada certificacion', ['subsidio por enfermedad', 'licencia medica']],
+      ['discapacidad', ['invalidez', 'incapacidad']],
+      ['remedio remedios pastillas', ['medicacion', 'medicamento']],
+      ['tragamonedas slots timba', ['juego', 'casino']],
+      ['murio fallecio', ['duelo']],
+      ['separe separacion', ['separacion', 'duelo']],
+      ['abogado abogada', ['juridico', 'defensoria']],
+      ['maltrata maltratan maltrato', ['acoso', 'malos tratos']],
+      ['asistida', ['con apoyo', 'medio camino']],
     ] as const
   ).flatMap(([typed, used]) => typed.split(' ').map((word): [string, string[]] => [word, [...used]])),
 );
@@ -125,7 +141,7 @@ export const wordsOf = (q = '') => bare(q).split(' ').filter(Boolean);
 
 /** They are in almost every page, or say nothing about what is looked for. */
 const EMPTY = new Set(
-  'a al ante busco buscar con cual cuales como cuando de del desde donde e el ella en es esta este hay la las le lo los me mi mis o para pero pedir pido por puedo que quien quiero necesito solicitar tramitar se si sin sobre soy su sus te tengo tu tus un una uruguay y ya yo'.split(
+  'a al ante busco buscar con cual cuales como cuando de del desde donde e el ella en es esta este hay la las le lo los me mi mis o para pero pedir pido por puedo que quien quiero necesito solicitar tramitar se si sin sobre soy su sus te tengo tu tus un una uruguay y ya yo no algo alguien conseguir consigo da dan hace hacen hacer hago pasa pasan podria puede pueden sacar saco tiene tienen va van'.split(
     ' ',
   ),
 );

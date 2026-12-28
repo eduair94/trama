@@ -46,11 +46,20 @@ const queryOf = (words: string[]) =>
       (word.length > 3 ? [`${quoted(stem(word))}*`, `${quoted(root(word))}*`] : [quoted(word)]).concat(alsoCalled(word).map(quoted)),
     )
     .join(' OR ');
-/** How many of the words it has, from 0 to 1. SQLite likes one rare word in a short piece more than all of them in a long one. */
-const shareOf = ({ title, heading, text }: Row, words: string[]) => {
+/** What a word that names no page weighs beside one that does: «cierran» is only how somebody talks. */
+const TALK = 0.3;
+const weightOf = (word: string) =>
+  get('SELECT 1 FROM passages_fts WHERE passages_fts MATCH ? LIMIT 1', `{title} : (${queryOf([word])})`) ? 1 : TALK;
+/** How much of the words it has, from 0 to 1. SQLite likes one rare word in a short piece more than all of them in a long one. */
+const shareOf = ({ title, heading, text }: Row, words: Map<string, number>) => {
   const said = ` ${plain(`${title} ${heading} ${text}`).replace(/[^a-z0-9]+/g, ' ')} `;
   const has = (word: string) => said.includes(word.length > 3 ? ` ${word}` : ` ${word} `);
-  return words.filter((word) => [word.length > 3 ? root(word) : word, ...alsoCalled(word)].some(has)).length / words.length;
+  let [found, whole] = [0, 0];
+  for (const [word, weight] of words) {
+    whole += weight;
+    if ([word.length > 3 ? root(word) : word, ...alsoCalled(word)].some(has)) found += weight;
+  }
+  return found / whole;
 };
 
 /** The second side of a guide is kept with what follows its "?". */
@@ -77,9 +86,10 @@ export function findPassages(q: string, limit = 8, each = 2): Passage[] {
     queryOf(words),
     CANDIDATES,
   );
+  const weights = new Map(words.map((word) => [word, weightOf(word)]));
   const taken = new Map<string, number>();
   return rows
-    .map((row) => ({ ...row, rank: row.rank * shareOf(row, words) }))
+    .map((row) => ({ ...row, rank: row.rank * shareOf(row, weights) }))
     .sort((a, b) => a.rank - b.rank)
     .filter(({ path }) => {
       const before = taken.get(path) ?? 0;

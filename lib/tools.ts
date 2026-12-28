@@ -103,6 +103,8 @@ export const HELP_FIRST = {
 
 /** Of 1 for the best place of a list, and less for each one after it: two lists that measure different things can be joined. */
 const vote = (place: number) => 1 / (8 + place);
+/** An entry with some of the words says less than a passage that answers. */
+const NEARLY = 0.3;
 export interface Hit {
   /** Address inside the site; what `fetch` takes. */
   id: string;
@@ -117,7 +119,7 @@ export function searchAll(query: string, size: number): { hits: Hit[]; instead?:
   const { groups, nearly, instead } = searchSite(query);
   groups.forEach(({ found }, group) =>
     found.slice(0, size).forEach(({ href, title, text: summary }, at) => {
-      const worth = vote(group + at) * (nearly ? 0.5 : 1);
+      const worth = vote(group + at) * (nearly ? NEARLY : 1);
       votes.set(href, { worth, hit: { id: href, title, text: summary ?? '' } });
     }),
   );
