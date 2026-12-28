@@ -74,6 +74,21 @@ const isOld = (path: string) =>
     get('SELECT 1 FROM stories JOIN pages_read ON path = ? WHERE slug = ? AND updated_at > read_at', path, path.slice('/noticias/'.length)),
   );
 
+/** The pages of one kind have the same sections, as "Cuándo conviene consultar": after two of them, the others give way. */
+const ALIKE = 2;
+function takingTurns(rows: Row[]): Row[] {
+  const seen = new Map<string, number>();
+  const first: Row[] = [];
+  const later: Row[] = [];
+  for (const row of rows) {
+    const section = `${row.path.split('/')[1]} ${row.heading}`;
+    const before = seen.get(section) ?? 0;
+    seen.set(section, before + 1);
+    (row.heading && before >= ALIKE ? later : first).push(row);
+  }
+  return [...first, ...later];
+}
+
 const CANDIDATES = 150;
 /** The pieces that answer best, at most `each` of one page. */
 export function findPassages(q: string, limit = 8, each = 2): Passage[] {
@@ -88,18 +103,15 @@ export function findPassages(q: string, limit = 8, each = 2): Passage[] {
   );
   const weights = new Map(words.map((word) => [word, weightOf(word)]));
   const taken = new Map<string, number>();
-  return rows
-    .map((row) => ({ ...row, rank: row.rank * shareOf(row, weights) }))
-    .sort((a, b) => a.rank - b.rank)
-    .filter(({ path }) => {
-      const before = taken.get(path) ?? 0;
-      // A story withdrawn or corrected since the pages were read is not quoted.
-      if (before >= each || (!before && (isGone(path) || isOld(path)))) return false;
-      taken.set(path, before + 1);
-      return true;
-    })
-    .slice(0, limit)
-    .map(read);
+  const best = rows.map((row) => ({ ...row, rank: row.rank * shareOf(row, weights) })).sort((a, b) => a.rank - b.rank);
+  const found = best.filter(({ path }) => {
+    const before = taken.get(path) ?? 0;
+    // A story withdrawn or corrected since the pages were read is not quoted.
+    if (before >= each || (!before && (isGone(path) || isOld(path)))) return false;
+    taken.set(path, before + 1);
+    return true;
+  });
+  return takingTurns(found).slice(0, limit).map(read);
 }
 
 /** The addresses that were read, for whoever wants them all. */

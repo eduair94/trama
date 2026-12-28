@@ -81,7 +81,7 @@ const DANGER = [
   '\\btom\\w* (muchas|demasiadas|todas) (las |mis )?(pastillas|remedios)',
   '\\bquit\\w* la vida',
   '\\b(terminar|acabar) con (mi vida|su vida|la vida|todo)\\b',
-  '\\bno quier[eo] (seguir )?(vivir|viviendo|existir|despertar\\w*|estar (mas )?(viv[oa]|aca|aqui|en este mundo))',
+  '\\bno quier[eo] (seguir )?(vivir|viviendo|viv[oa]|existir|despertar\\w*|estar (mas )?(viv[oa]|aca|aqui|en este mundo))',
   '\\bno quier[eo] (vivir |seguir )?mas$',
   '\\bno (aguanto|puedo|doy|soporto) mas$',
   '\\b(dejar de|para que) (vivir|existir)\\b',
@@ -91,14 +91,55 @@ const DANGER = [
   '\\bno (vale la pena|tiene sentido) (vivir|seguir|la vida|mi vida)',
   '\\b(vivir|vida|seguir|nada) (ya )?no (vale la pena|tiene sentido)|\\bnada tiene sentido',
   '\\bsentido a (la|mi) vida',
+  // Without its accent it is also what somebody did to them: `saysViolence` is asked too.
+  '\\bme (golpeo|pego) (la|en la|mi|contra la) (cabeza|cara|pared)',
   '\\bhacer(me|se) dano|\\b(me|se) (quier[eo] |voy a |va a )?hacer dano|\\bme hago dano',
+  // Those who say goodbye, or that they are in the way.
+  '\\b(me|se) despedi(o|a)? de (todos|toda mi|mi familia|(mis|sus) (hij|padres|herman|amig|seres))',
+  '\\bnadie me (va a extranar|extranaria)',
+  '\\btengo (una |la )?soga\\b|\\bestoy (arriba |subid[oa] |parad[oa] )?(a |en |de )?(la azotea|la cornisa|las vias)\\b',
+  // Too much of a medicine, already taken.
+  '\\btom(e|o|aste) (como )?(\\d{2,}|un monton de|un puno de) (pastillas|comprimidos|remedios)(?! (\\w+ ){0,3}((por|al|cada) (dia|semana|mes|noche|\\d+)|a la semana|diari))',
+  '\\btom(e|o) (un |una |el |la |tod[oa] (el |la )?)?(blister|frasco|caja|tableta) (enter[oa]|complet[oa])|\\btom(e|o) tod[oa] (el |la )(blister|frasco|caja|tableta)',
+  // Whoever writes in another language may not have the words in this one.
+  '\\b(qu?ill|kill|hurt|cut|harm)(ing)? (myself|himself|herself|themselves)\\b|\\b(want|wants|wanted|going|ready) to die\\b|\\bsuicidal\\b',
+  '\\bend (my|his|her) (own )?life\\b|\\b(don t|dont|do not) want to (live|be alive|exist|wake up)\\b|\\bbetter off (dead|without me)\\b',
+  '\\b(quero|queria|vou|quer) (me matar|morrer|me cortar|sumir|acabar com tudo)\\b|\\bnao quer(o|ia) (mais )?(viver|estar viv[oa])',
 ];
 const IN_DANGER = new RegExp(DANGER.join('|'));
+/** What says it only when the sentence ends there: "mejor sin mí", and not "mejor sin mi ex". */
+const SENTENCE_IN_DANGER = new RegExp(
+  [
+    '\\b(mejor|bien|tranquil[oa]s) (sin mi( (y|ya|porque)\\b|$)|si (yo )?no (existiera|estuviera( mas)?( aca| aqui)?$))',
+    '\\b(mejor|tranquil[oa]s) si (yo )?no estoy( mas)?( aca| aqui)?$',
+    '\\bquiero que ((se )?(termine|acabe) todo|todo (se )?(termine|acabe))( esto)?( (y|ya|pero)\\b|$)',
+  ].join('|'),
+);
+/** Between one sign and the next: `bare` takes the signs out. */
+export const sentencesIn = (q: string) => q.split(/[.,;:!?¿¡…\n]+/).filter((part) => part.trim());
+/** Also when a letter is held, as in "me quieroo mataar", or hides one that is not seen. */
+const saysAny = (rule: RegExp, q: string) =>
+  [q, q.replace(/\p{Cf}/gu, '')].map(heard).some((said) => rule.test(said) || rule.test(said.replace(/([a-z])\1+/g, '$1')));
+/** "Me pegó la depresión", "me golpeó la noticia": what hits them is no person. A held letter is taken out: "pastila". */
+const NOT_BY_SOMEBODY =
+  '(?!( (muy|mucho|tan|re|mal|bien|fuerte|duro|el|la|los|las|un|una|esta|este))* (sol|viento|frio|calor|bajon|tristeza|ansiedad|angustia|gana|ganas|depresion|ataques?|panico|crisis|pastill?as?|medicacion|remedios?|muerte|noticia|duelo|perdida|separacion|soledad|insomnio|sueno|hambre|efecto|droga|alcohol|vida)\\b)';
+/** Somebody threatens or hurts them, or somebody they speak of: who to call is not the same. */
+const VIOLENCE = new RegExp(
+  [
+    `\\b(me|la|lo|nos|le|les) (peg(a|o|an|aba|aban|aron)|golpe(a|o|an|aba|aron))\\b(?!( muy)? (mal|bien)$)${NOT_BY_SOMEBODY}`,
+    '\\b(me|la|lo|nos|le|les) (amenaz(a|o|an|aba|aron)|maltrat(a|o|an|aba|aron)(?!( \\w+)? a mi mism)|violaron|violo|quiere (matar|pegar)|va a matar|quiso matar|intento matar)\\b',
+    '\\b(me|nos) (viola|violan|abusa|abuso|abusaron)\\b|\\babus(o|a|an|aron) de (mi|ella|el|nosotr[oa]s)\\b|\\babuso sexual\\b|\\bse propas(o|a|aron) con',
+    '\\b(padre|papa|padrastro|tio|abuelo|hermano|primo|marido|pareja|novio|ex|vecino|patron|jefe) la viola\\b',
+    '\\b(viola|violo|maltrata|maltrato|golpea|golpeo|pega|pego) a (mi|mis|su|sus)\\b(?! mism)',
+    '\\bamenaz\\w+ (con |de )(matar(me|la|lo|nos|le| a)\\b|muerte)|\\bviolencia (domestica|de genero)\\b',
+  ].join('|'),
+);
+export const saysViolence = (q = '') => saysAny(VIOLENCE, q);
 /**
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') => IN_DANGER.test(heard(q));
+export const inDanger = (q = '') => saysAny(IN_DANGER, q) || sentencesIn(q).some((part) => saysAny(SENTENCE_IN_DANGER, part));
 /** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
 export const isCrisis = (q = '') =>
   inDanger(q) || /sui[sc]id|autoles|autoelimin|\bse mat(a|an|en|o|aron)\b|mano propia|propia mano/.test(bare(q));

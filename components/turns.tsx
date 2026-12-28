@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import type { Turn } from '@/lib/chats';
 import { withoutMarks } from '@/lib/marks';
+import { Aloud } from './aloud';
 import { Answer } from './answer';
 import { Copy } from './copy';
 import { cx } from './cx';
@@ -122,6 +123,7 @@ export const Said = ({ turn, onAsk, onAgain }: { turn: Turn; onAsk?: (question: 
     )}
     {(canCopy(turn) || onAgain) && (
       <div className="-ml-2.5 flex flex-wrap">
+        {canCopy(turn) && <Aloud text={turn.text} />}
         {canCopy(turn) && <Copy quiet text={withoutMarks(turn.text, window.location.origin)} />}
         {onAgain && <Again onAgain={onAgain} />}
       </div>

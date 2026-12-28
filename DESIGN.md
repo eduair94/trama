@@ -143,6 +143,11 @@ A picture is added with its button, pasted or dropped, and waits over the words 
 box then asks to cover the names. In the conversation it is over the question, with a line that opens what was read in it: the
 answer comes from that, so the reader can see where it went wrong.
 
+A question can be said (`components/dictation.tsx`): the microphone is there only where the browser can write what it hears. The
+first press says where the voice goes and waits for a yes. What is heard is written in the box, and the reader sends it: nothing
+sends itself. A line under the box says that it listens, or what went wrong. «Escuchar», under each answer, reads it with a voice
+of the device; it begins by itself only after a question that was said and with the box ticked, because somebody may be near.
+
 Where the conversations are is said at the foot of their list. Whoever is in their account is asked once, under an answer
 and never under the phones, whether they go there (`KeepInAccount`), with both answers in sight and what it means for
 their health in one line; no box comes ticked. What happens with the account is a line over the box to write

@@ -146,4 +146,20 @@ describe('the job that reads them', () => {
     await expect(index(async (path) => (path === '/sitemap.xml' ? '<urlset/>' : get(path)))).rejects.toThrow('sin páginas');
     expect(readPage('/guia')).toBeDefined();
   });
+  test('the same section of many pages of one kind does not take every place', async () => {
+    commit = 'cuatro';
+    for (const slug of ['alcohol', 'cannabis', 'cocaina-y-pasta-base', 'tabaco-y-vapeo'])
+      pages[`/adicciones/${slug}`] = page(
+        slug,
+        `<section><h2 id="senales">Cuándo consultar</h2><p>Me siento mal por ${slug}.</p></section>`,
+      );
+    pages['/que-hacer/recaida'] = page(
+      'Recaída',
+      `<section><h2 id="ahora">Qué hacer</h2><p>${'Otra cosa que se dice antes. '.repeat(12)}Si alguien se siente mal.</p></section>`,
+    );
+    await index(get);
+    const found = findPassages('me siento mal').map(({ href }) => href);
+    expect(found).toHaveLength(5);
+    expect(found.indexOf('/que-hacer/recaida#ahora')).toBe(2);
+  });
 });

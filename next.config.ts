@@ -42,7 +42,14 @@ const config: NextConfig = {
         ],
       },
       // The window where a reader enters Puter has to answer the page that opened it. Of two rules, the last one counts.
-      { source: '/asistente', headers: [{ key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' }] },
+      {
+        source: '/asistente',
+        headers: [
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+          // A question can be said there (lib/dictation.ts). The browser asks the reader too.
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },
+        ],
+      },
       // A new picture has a new name. A week, so that one a centre asks us to take down is soon gone from every cache.
       { source: '/fotos/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];

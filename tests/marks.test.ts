@@ -21,6 +21,14 @@ describe('the marks of an answer', () => {
       { kind: 'text', bits: [{ text: 'Ayuda', href: '/ayuda', strong: true }, { text: ' <b>x</b>' }] },
     ]);
   });
+  test('the star of a phone, however a model writes it', () => {
+    const phone = [{ text: '*1997', strong: true }];
+    for (const written of ['***1997**', '**\\*1997**', '** *1997**'])
+      expect(blocksOf(written), written).toEqual([{ kind: 'text', bits: phone }]);
+    expect(blocksOf('**Teléfono:** *1997 o **0800 1997**')).toEqual([
+      { kind: 'text', bits: [{ text: 'Teléfono:', strong: true }, { text: ' *1997 o ' }, { text: '0800 1997', strong: true }] },
+    ]);
+  });
   test('copied, it keeps the address of its links', () =>
     expect(withoutMarks('## Qué hacer\n**Mirá** [Ayuda](/ayuda)', 'https://trama.example')).toBe(
       'Qué hacer\nMirá Ayuda (https://trama.example/ayuda)',

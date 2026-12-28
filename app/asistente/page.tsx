@@ -27,6 +27,7 @@ const About = () => (
         items={[
           'Contesta sobre servicios, trámites, derechos, beneficios, psiquiatras, compromisos y noticias de Uruguay.',
           'Podés adjuntar hasta 3 imágenes, por ejemplo una carta o un formulario, y ver qué se leyó en ellas.',
+          'En algunos navegadores podés preguntar hablando, y escuchar la respuesta.',
           'No diagnostica, no recomienda tratamientos ni profesionales y no hace de terapeuta.',
           'Puede equivocarse. Antes de decidir algo, leé la página que enlaza.',
         ]}

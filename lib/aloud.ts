@@ -1,3 +1,4 @@
+import { blocksOf } from './marks';
 import { DIALLED } from './phones';
 
 /* What a page says when it is read aloud: which voice, in which pieces and how a number to call is said. */
@@ -39,6 +40,13 @@ export const spoken = (text: string) =>
     .map((part, index) => (index % 2 ? byFigures(part) : part))
     .join('')
     .trim();
+
+/** The sentences of an answer of the assistant, as they are said: a link by its words, and no marks. */
+export const sentencesOf = (answer: string) =>
+  blocksOf(answer)
+    .flatMap((block) => ('items' in block ? block.items : [block.bits]))
+    .map((bits) => bits.map(({ text }) => text).join(''))
+    .flatMap((line) => spansOf(line).map(([from, to]) => spoken(line.slice(from, to))));
 
 /** The Spanish that sounds closest to ours, first. */
 const ACCENTS = ['es-uy', 'es-ar', 'es-py', 'es-cl', 'es-419', 'es-us', 'es-mx'];

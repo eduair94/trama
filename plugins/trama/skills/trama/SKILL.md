@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Trama MCP server (https://tramasalud.uy/mcp) or outbound HTTPS to tramasalud.uy. No key, no account; read only.
 metadata:
   author: tramasalud.uy
-  version: '1.0.0'
+  version: '1.1.0'
   homepage: https://tramasalud.uy/desarrolladores
 ---
 
@@ -34,7 +34,7 @@ does not stay in an address. Only a client that cannot do it uses `GET` with the
 | who to call now                                     | `help_lines`                  | `help-lines`                  |
 | where to be seen, clinics, rehabilitation, groups   | `find_services`               | `services`                    |
 | pensions, sick leave, passes, housing, care         | `find_benefits`               | `benefits`                    |
-| a psychiatrist by name, department or institution   | `find_psychiatrists`          | `psychiatrists`               |
+| a psychiatrist: name, department, place, video call | `find_psychiatrists`          | `psychiatrists`               |
 | how many psychiatrists there are in each department | `psychiatrists_by_department` | `psychiatrists-by-department` |
 | theses, papers and reports on Uruguay               | `find_research`               | `research`                    |
 | news, or official decisions about treatments        | `latest_news`                 | `news`                        |

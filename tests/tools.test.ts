@@ -144,6 +144,10 @@ describe('what they answer', () => {
     const { results, total } = ask('find_psychiatrists', { department: 'Maldonado' });
     expect(total).toBeGreaterThan(2);
     for (const person of results) expect(JSON.stringify(person)).not.toMatch(/register|c[eé]dula/i);
+    const online = ask('find_psychiatrists', { online: true });
+    expect(online.total).toBeGreaterThan(1);
+    expect(online.total).toBeLessThan(ask('find_psychiatrists', {}).total);
+    for (const { works_at } of online.results) expect(works_at.some((one: { online?: boolean }) => one.online)).toBe(true);
     const only = PSYCHIATRISTS.find(({ practices, own }) => !practices.length && !own.length)!;
     expect(ask('fetch', { id: `/psiquiatras/${only.slug}` }).text).toContain('ninguna página que leímos dice dónde atiende');
   });

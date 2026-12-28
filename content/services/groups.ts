@@ -306,7 +306,8 @@ export const APOYO: Service[] = [
     kind: 'apoyo',
     runBy: 'sociedad-civil',
     people: ['familias'],
-    summary: 'Organización dedicada a la prevención del suicidio desde 1989, con atención en crisis y apoyo a quienes perdieron a alguien.',
+    summary:
+      'Organización dedicada a la prevención del suicidio desde 1989, con atención en crisis y apoyo a quienes perdieron a alguien así.',
     about: [
       'Atiende en persona y en línea.',
       'También acompaña a familiares y personas cercanas después de un suicidio.',

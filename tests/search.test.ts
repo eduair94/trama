@@ -11,7 +11,7 @@ const { searchSite } = await import('@/lib/search');
 const { searchAll } = await import('@/lib/tools');
 const { articlePath, findArticles } = await import('@/lib/articles');
 const { fromFolder, loadArticles } = await import('@/pipeline/articles');
-const { helpGoesFirst, inDanger, isCrisis } = await import('@/lib/words');
+const { helpGoesFirst, inDanger, isCrisis, saysViolence } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -103,6 +103,28 @@ describe('whoever may be in danger gets who can help first', () => {
     'no qiero vibir mas',
     'kiero desaparecer',
     'me kiero aorcar',
+    'no quiero seguir viva',
+    'me quieroo mataar',
+    'NO QUIEROOOO VIVIIIR MAAAAS',
+    'no quiero vi\u200bvir más',
+    'no quiero\u200bvivir',
+    'estarían mejor sin mí y ya está',
+    'mis hijos estarían mejor si yo no existiera',
+    'ya me despedí de todos',
+    'nadie me va a extrañar',
+    'todos estarían mejor sin mí',
+    'Mi familia estaría mejor sin mí. No sé qué hacer.',
+    'todos estarían mejor sin mí, perdón',
+    'Quiero que termine todo. No duermo hace días',
+    'mi familia estaría mejor si no estuviera acá',
+    'me golpeo la cabeza contra la pared',
+    'quiero que termine todo',
+    'tomé 30 pastillas',
+    'tomé un blister entero',
+    'I want to die',
+    'I want to kill myself',
+    'eu quero morrer',
+    'não quero mais viver',
   ])('%s', (q) => {
     expect(inDanger(q)).toBe(true);
     const { groups } = searchSite(q);
@@ -124,6 +146,18 @@ describe('whoever may be in danger gets who can help first', () => {
     'calidad de vida',
     'dejar de fumar',
     'matrícula',
+    'tomo 2 pastillas por día',
+    'no puedo estar sin mi medicación',
+    'me despedí del trabajo',
+    'qué pasa si no estoy en Montevideo',
+    'quiero que termine el trámite',
+    'quiero que termine todo este trámite',
+    '¿puedo estar bien sin mi tratamiento?',
+    'no me siento bien sin mi psiquiatra',
+    'me siento mejor sin mi ex marido',
+    '¿cobro bien si no estoy en Uruguay?',
+    'tomo 10 pastillas por día recetadas, ¿puedo pedir que las revisen?',
+    'me despedí de mis compañeros de trabajo, ¿tengo seguro de paro?',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
 });
 
@@ -133,6 +167,9 @@ test.each(['sobredosis', 'mi hijo tomó muchas pastillas', 'se tomó todas las p
 test.each([
   ['siento que me voy a morir ataque de pánico', '/trastornos/ataques-de-panico'],
   ['me cortó el bps la pensión', '/beneficios/pension-por-invalidez'],
+  ['cómo pido hora con un psiquiatra', '/ayuda'],
+  ['cómo saco hora con un psicólogo', '/ayuda'],
+  ['me siento mal', '/ayuda'],
 ])('%s: who can help hides no answer', (q, href) => expect(all(q)).toContain(href));
 
 test('the help line goes before the answer for whoever tells what happens to them', () => {
@@ -270,4 +307,30 @@ describe('with the pages of /temas in the database', () => {
     expect(shown).toContain('/ayuda');
     expect(shown.filter((href) => medicines().includes(href))).toEqual([]);
   });
+});
+
+describe('somebody is hurt by somebody else', () => {
+  test.each([
+    'mi pareja me pega',
+    'me pega muy fuerte mi marido',
+    'mi ex me golpeó',
+    'me violan',
+    'mi padre la viola',
+    'mi padrastro viola a mi hermana',
+    'mi vecino maltrata a sus hijos',
+    'mi hermano amenaza con matar a mi madre',
+    'mi psicólogo se propasó conmigo',
+  ])('%s', (q) => expect(saysViolence(q)).toBe(true));
+  test.each([
+    'me pegó la depresión',
+    'me pegan los ataques de pánico',
+    'no me pega la pastilla para dormir',
+    'me pegó mucho la muerte de mi padre',
+    'me golpeó la noticia',
+    'me pega el sol',
+    'me pegó muy mal',
+    'me maltrato mucho a mí misma',
+    'mi hijo amenaza con matarse',
+    'mi hermano toca la viola',
+  ])('%s is something else', (q) => expect(saysViolence(q)).toBe(false));
 });
