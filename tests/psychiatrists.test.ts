@@ -523,6 +523,19 @@ describe('what is published', () => {
           person.own.some(({ phone }) => phone),
           person.slug,
         ).toBe(true);
+      if (/dirección/i.test(text))
+        expect(
+          published.some(({ address }) => address),
+          person.slug,
+        ).toBe(true);
+      if (/precio máximo/i.test(text))
+        expect(
+          person.practices.some(({ institution }) => 'ceiling' in INSTITUTIONS[institution]),
+          person.slug,
+        ).toBe(true);
+      // Beside the name of a place, the ages are the ones of every place.
+      const jobs = [...person.practices.filter(({ role }) => !role), ...person.own];
+      if (/Atiende a /.test(text)) expect(new Set(jobs.map(({ care }) => care.toSorted().join())).size, person.slug).toBe(1);
     }
     expect(texts.filter(({ person, text }) => onlyTeaches(person) && !text.includes('No sabemos dónde atiende'))).toEqual([]);
   });

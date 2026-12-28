@@ -223,13 +223,15 @@ export function resultOf(person: Psychiatrist) {
   ].filter((part) => part !== false);
   const tail = capital(joined(has.length ? has : ['fuentes y fecha de cada dato']));
   const departments = departmentsOf(person);
-  // Most see adults only, and the room is for the places.
-  const cares = caresOf(person);
-  const sees = cares.join() === 'adultos' ? '' : `a ${joined(cares.map((care) => SEES[care]))} `;
+  // Said only when it is the same everywhere: beside the first place, the ages of another would be false. Most see adults
+  // only, and the room is for the places.
+  const ages = new Set([...care, ...person.own].map((job) => job.care.toSorted().join()));
+  const cares = ages.size === 1 && !ages.has('adultos') ? caresOf(person) : [];
+  const sees = cares.length ? `a ${joined(cares.map((one) => SEES[one]))} ` : '';
   const textWith = (shown: number, where: string) => {
     const more = works.length - shown;
     const rest = more ? [more === 1 ? 'otro lugar' : `otros ${more} lugares`] : [];
-    return `${who} Atiende ${cares.length ? sees : ''}en ${joined([...works.slice(0, shown), ...rest])}${where}. ${tail}.`;
+    return `${who} Atiende ${sees}en ${joined([...works.slice(0, shown), ...rest])}${where}. ${tail}.`;
   };
   // Fewer names until it fits, and last without the departments: the page has them all.
   const where = departments.length ? ` (${departments.join(', ')})` : '';

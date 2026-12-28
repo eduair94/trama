@@ -47,11 +47,16 @@ export function isMissing(path: string, search = new URLSearchParams()) {
   }
 }
 
+/** Pages for a person and not for search engines, so `lib/pages.ts` does not have them. The review panel is not told. */
+const PERSONAL = ['/cuenta'];
+/** Longer than any address of the site: nobody mistypes that much, and the work stays small. */
+const LONGEST = 200;
 /**
  * The page somebody meant with an address that has none: a phone writes "/Ayuda", a chat adds the full stop of the
  * sentence, a hand writes the accent of a name. Only when that page exists.
  */
 export function meantPath(path: string, search = new URLSearchParams()) {
+  if (path.length > LONGEST) return undefined;
   let written: string;
   try {
     written = decodeURIComponent(path);
@@ -63,7 +68,9 @@ export function meantPath(path: string, search = new URLSearchParams()) {
     .replace(/\p{M}/gu, '')
     .toLowerCase()
     .replace(/(?:\.html?)?[\s.,;:!?)\]}>"'*_…»”’]*$/u, '');
-  if (meant === path) return undefined;
+  // What is left has the letters of a real address: anything else could lead back to itself.
+  if (meant === path || !/^[a-z0-9/-]+$/.test(meant)) return undefined;
   const list = meant.slice(0, meant.lastIndexOf('/'));
-  return pageInfo(meant) || (Object.hasOwn(HAS, list) && !isMissing(meant, search)) ? meant : undefined;
+  const exists = pageInfo(meant) || PERSONAL.includes(meant) || (Object.hasOwn(HAS, list) && !isMissing(meant, search));
+  return exists ? meant : undefined;
 }

@@ -1,12 +1,14 @@
 import { globSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { NextRequest } from 'next/server';
 import { afterAll, expect, test, vi } from 'vitest';
 
 const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
 const { HAS, isMissing, meantPath } = await import('@/lib/missing');
+const { proxy } = await import('@/proxy');
 const sitemap = (await import('@/app/sitemap')).default;
 afterAll(() => {
   db().close();
@@ -72,6 +74,7 @@ test('an address written by a phone, a chat or a hand leads to the page it meant
     '/Que-Hacer/Ideas-De-Morir': '/que-hacer/ideas-de-morir',
     '/que-h%C3%A1cer': '/que-hacer',
     '/servicios/SUAMOC': '/servicios/suamoc',
+    '/Cuenta': '/cuenta',
     '/.': '/',
     '/%20': '/',
     '/temas/': undefined,
@@ -81,6 +84,35 @@ test('an address written by a phone, a chat or a hand leads to the page it meant
 test('only a page that exists is guessed, and one that is well written stays where it is', () => {
   const pages = [...routes.filter((route) => !route.includes('[')), ...sitemap().map(({ url }) => new URL(url).pathname)];
   expect(pages.filter((path) => meantPath(path))).toEqual([]);
-  for (const path of ['/Nada', '/servicios/Nada', '/API/health', '/%E0%A4%A', '/Constructor', '//example.org'])
+  for (const path of [
+    '/Nada',
+    '/servicios/Nada',
+    '/API/health',
+    '/%E0%A4%A',
+    '/Constructor',
+    '//example.org',
+    '/Revision',
+    '/servicios/a%20b',
+    '/noticias/%C3%9F',
+  ])
     expect(meantPath(path), path).toBeUndefined();
+});
+test('the proxy sends it there with what follows the "?", and leaves a right address alone', () => {
+  const answer = (address: string) => proxy(new NextRequest(new URL(address, 'https://example.org')));
+  const moved = answer('/Psiquiatras.?depto=Salto&depto=Rivera');
+  expect(moved.status).toBe(308);
+  expect(moved.headers.get('location')).toBe('https://example.org/psiquiatras?depto=Salto&depto=Rivera');
+  expect(answer('/psiquiatras?depto=Salto').headers.get('location')).toBeNull();
+});
+test('a very long address costs nothing', () => {
+  const start = performance.now();
+  for (let n = 0; n < 50; n++) meantPath(`/${'.'.repeat(15_000)}x`);
+  // The pattern alone took 300 ms for each one.
+  expect(performance.now() - start).toBeLessThan(100);
+});
+test('what is guessed is never guessed again, so nobody goes round in circles', () => {
+  for (const path of ['/noticias/a%20b', '/noticias/%C3%9F', '/noticias/x.']) {
+    const page = meantPath(path);
+    if (page) expect(meantPath(page), path).toBeUndefined();
+  }
 });

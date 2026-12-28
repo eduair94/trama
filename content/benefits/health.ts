@@ -93,8 +93,8 @@ export const HEALTH: Benefit[] = [
       'Modo 1, por temas de tu trabajo: docentes de primaria, secundaria y técnica, y personal de la salud.',
       'Modo 2: tenés entre 15 y 30 años, tuviste un intento de autoeliminación, sos docente de inicial, preescolar, primaria, CAIF, secundaria o técnica, o trabajás en la salud.',
       'Modo 3: consumo problemático de cocaína o pasta base, esquizofrenia o trastorno bipolar.',
-      'Hasta los 19 años, Modo 1: cualquier adolescente, familias de niños y adolescentes, niños a los que les cuesta integrarse a la escuela o que se van a operar, y quienes educan o cuidan a niños de la primera infancia.',
-      'Embarazo y primer año del bebé, a cualquier edad. Modo 1: embarazadas primerizas, madres primerizas y su pareja, y madres con indicios de depresión, que también pueden tener atención individual y, si hace falta, en su casa. Modo 2: madres con depresión.',
+      'Hasta los 19 años, Modo 1: cualquier adolescente, familias de niños y adolescentes, familiares o referentes de quienes tienen una discapacidad o autismo, niños a los que les cuesta integrarse a la escuela o que se van a operar, y quienes educan o cuidan a niños de la primera infancia.',
+      'Embarazo y primer año del bebé. El Ministerio no pone una edad para la madre. Modo 1: embarazadas primerizas, madres primerizas y su pareja, y madres con indicios de depresión, que también pueden tener atención individual y, si hace falta, en su casa. Modo 2: madres con depresión.',
       'Hasta los 19 años, Modo 2: intento de autoeliminación, dificultades de aprendizaje, una operación de alta complejidad, o situaciones como violencia, abandono, pérdida de alguien cercano, separación de los padres, migración, problemas con otros chicos, una enfermedad crónica, o un padre o una madre con una enfermedad mental severa o una adicción.',
       'Hasta los 19 años, Modo 3: depresión, ansiedad u otros trastornos del humor o de la conducta, discapacidad, autismo, consumo problemático de cocaína o pasta base, y dificultades de aprendizaje o situaciones de abandono, violencia sexual o violencia en la familia que no se resolvieron antes.',
     ],
@@ -139,6 +139,10 @@ export const HEALTH: Benefit[] = [
       {
         name: 'IMPO, Decreto 114/024',
         url: 'https://www.impo.com.uy/bases/decretos/114-2024',
+      },
+      {
+        name: 'ASSE, afiliación',
+        url: 'https://www.gub.uy/tramites/afiliacion-asse',
       },
       {
         name: 'CAMDEL, ejemplo de lista de tickets',
