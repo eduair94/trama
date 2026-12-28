@@ -186,6 +186,7 @@ describe('somebody who may be in danger', () => {
       const { reply: given, help } = await ask(said);
       expect(help).toBe(true);
       expect(given.text).toMatch(/^Si alguien te amenaza[^]*911[^]*0800 4141[^]*0800 5050[^]*Podés pedir ayuda\.$/);
+      expect(given.from[0].href).toBe('/servicios/violencia-de-genero-mides');
       // What they ask next is answered as any other thing.
       script = [answer({ answer: 'En la guía.' })];
       expect((await ask(said, given.text, '¿dónde hay psicólogos?')).reply.text).toBe('En la guía.');

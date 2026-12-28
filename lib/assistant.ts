@@ -10,6 +10,7 @@ import { modelOf, reasonOf, type Model, type Opening } from './models';
 import { readPage } from './passages';
 import { paysForAnswers } from './settings';
 import { isNotNow, searchSite } from './search';
+import { serviceBySlug } from './services';
 import { SITE } from './site';
 import { answerOf, INSTRUCTIONS, inputProblems, searchAll, ToolError, toolNamed, TOOLS } from './tools';
 import { plain } from './text';
@@ -177,6 +178,12 @@ const numbersOf = (line: string) =>
 /** Who to call when it is somebody else who hurts them, or hurts who they speak of. */
 const ifHurt = () =>
   `Si alguien te amenaza o te lastima: **911**. Si sos mujer y es tu pareja, tu ex o alguien de tu familia, también al ${numbersOf('Violencia doméstica')}. Por una niña, un niño o un adolescente, al ${numbersOf('Niñas, niños')}.`;
+/** Who sees whoever is hurt by somebody. A service that leaves the directory leaves this too. */
+const WHO_SEES_THEM = ['violencia-de-genero-mides', 'inau-maltrato-y-abuso'];
+const pagesIfHurt = (): From[] =>
+  WHO_SEES_THEM.flatMap((slug) => serviceBySlug(slug) ?? []).map(({ slug, name }) => ({ href: `/servicios/${slug}`, title: name }));
+const uniqueOf = (pages: From[], most: number) =>
+  [...new Map(pages.map((page) => [page.href.split('#')[0], page])).values()].slice(0, most);
 /** Written by us: nobody in danger waits for a model, nor reads what it makes up. `violence`: somebody threatens or hurts them. */
 const whoToCall = (violence: boolean) => `Lo que contás puede ser urgente, y no hay que esperar para hablar con alguien.
 
@@ -204,16 +211,17 @@ const besidesDanger = (question: string) =>
     .filter((part) => part.trim() && !inDanger(part))
     .join(' ');
 /** Under the phones: who helps, and where to go for what they asked. Whatever fails here, the phones go out. */
-function pagesUnderPhones(question: string): From[] {
+function pagesUnderPhones(question: string, violence: boolean): From[] {
+  const first = violence ? [HELP_PAGES[0]!, ...pagesIfHurt(), ...HELP_PAGES.slice(1)] : HELP_PAGES;
   try {
     // Who attends in a crisis is behind the phones: it is not what they asked for.
     const ofCrisis = new Set(searchSite('suicidio').groups.flatMap(({ found }) => found.map(({ href }) => href)));
     const asked = question === ABOUT_IT ? [] : pagesFor(besidesDanger(question) || question, 12);
     const more = asked.filter(({ href }) => WHERE_TO_GO.test(href) && !isNotNow(href) && !ofCrisis.has(href));
-    return [...new Map([...HELP_PAGES, ...more].map((page) => [page.href, page])).values()].slice(0, 5);
+    return uniqueOf([...first, ...more], 5);
   } catch (error) {
     console.error('No se buscaron páginas para ir debajo de los teléfonos:', (error as Error).name);
-    return HELP_PAGES;
+    return first;
   }
 }
 
@@ -347,10 +355,11 @@ export async function reply(
   const help = () => {
     tell({ type: 'help' });
     // An alarm can be mistaken, and what they asked for may be there. The phones come before.
+    const violence = writtenIn(given).some(saysViolence);
     tell({
       type: 'reply',
-      text: whoToCall(writtenIn(given).some(saysViolence)),
-      from: pagesUnderPhones(question),
+      text: whoToCall(violence),
+      from: pagesUnderPhones(question, violence),
       next: [],
       only: 'phones',
     });
@@ -360,7 +369,7 @@ export async function reply(
   const tell = (event: Event) =>
     tellThem(
       isHurt && event.type === 'reply' && event.only !== 'phones'
-        ? { ...event, text: `${ifHurt()}\n\n${event.text}`.slice(0, MAX_REPLY) }
+        ? { ...event, text: `${ifHurt()}\n\n${event.text}`.slice(0, MAX_REPLY), from: uniqueOf([...pagesIfHurt(), ...event.from], 6) }
         : event,
     );
   if (wasInDanger || saysDanger(given)) return help();
