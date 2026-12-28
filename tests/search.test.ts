@@ -11,7 +11,7 @@ const { searchSite } = await import('@/lib/search');
 const { searchAll } = await import('@/lib/tools');
 const { articlePath, findArticles } = await import('@/lib/articles');
 const { fromFolder, loadArticles } = await import('@/pipeline/articles');
-const { helpGoesFirst, inDanger, isCrisis } = await import('@/lib/words');
+const { helpGoesFirst, inDanger, isCrisis, saysViolence } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -113,6 +113,11 @@ describe('whoever may be in danger gets who can help first', () => {
     'ya me despedí de todos',
     'nadie me va a extrañar',
     'todos estarían mejor sin mí',
+    'Mi familia estaría mejor sin mí. No sé qué hacer.',
+    'todos estarían mejor sin mí, perdón',
+    'Quiero que termine todo. No duermo hace días',
+    'mi familia estaría mejor si no estuviera acá',
+    'me golpeo la cabeza contra la pared',
     'quiero que termine todo',
     'tomé 30 pastillas',
     'tomé un blister entero',
@@ -302,4 +307,30 @@ describe('with the pages of /temas in the database', () => {
     expect(shown).toContain('/ayuda');
     expect(shown.filter((href) => medicines().includes(href))).toEqual([]);
   });
+});
+
+describe('somebody is hurt by somebody else', () => {
+  test.each([
+    'mi pareja me pega',
+    'me pega muy fuerte mi marido',
+    'mi ex me golpeó',
+    'me violan',
+    'mi padre la viola',
+    'mi padrastro viola a mi hermana',
+    'mi vecino maltrata a sus hijos',
+    'mi hermano amenaza con matar a mi madre',
+    'mi psicólogo se propasó conmigo',
+  ])('%s', (q) => expect(saysViolence(q)).toBe(true));
+  test.each([
+    'me pegó la depresión',
+    'me pegan los ataques de pánico',
+    'no me pega la pastilla para dormir',
+    'me pegó mucho la muerte de mi padre',
+    'me golpeó la noticia',
+    'me pega el sol',
+    'me pegó muy mal',
+    'me maltrato mucho a mí misma',
+    'mi hijo amenaza con matarse',
+    'mi hermano toca la viola',
+  ])('%s is something else', (q) => expect(saysViolence(q)).toBe(false));
 });

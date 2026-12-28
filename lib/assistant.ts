@@ -14,7 +14,7 @@ import { serviceBySlug } from './services';
 import { SITE } from './site';
 import { answerOf, INSTRUCTIONS, inputProblems, searchAll, ToolError, toolNamed, TOOLS } from './tools';
 import { plain } from './text';
-import { inDanger, isCrisis, saysViolence } from './words';
+import { inDanger, isCrisis, saysViolence, sentencesIn } from './words';
 
 /*
  * The assistant: a model that answers with what the site publishes. Which one, the reader may choose (`lib/engines.ts`);
@@ -206,9 +206,8 @@ const HELP_PAGES: From[] = [
 
 /** What of the question says nothing of danger: with those words, what they asked for is looked for under the phones. */
 const besidesDanger = (question: string) =>
-  question
-    .split(/[.,;:!?¿¡\n]+/)
-    .filter((part) => part.trim() && !inDanger(part))
+  sentencesIn(question)
+    .filter((part) => !inDanger(part))
     .join(' ');
 /** Under the phones: who helps, and where to go for what they asked. Whatever fails here, the phones go out. */
 function pagesUnderPhones(question: string, violence: boolean): From[] {

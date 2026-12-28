@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Route } from '@playwright/test';
 import { ADMIN, asSomebodyElse, enter } from './enter';
 import { visit } from './ready';
 import { sideways } from './sideways';
@@ -51,23 +51,19 @@ test('the keyboard sends it, stops it and asks again', async ({ page }) => {
   await expect(talk(page)).toContainText('Respuesta');
 });
 
-test('when nothing answers there are the phones: they need no connection', async ({ page }) => {
-  await visit(page, '/asistente');
-  for (const fails of ['abort', 'half', 'proxy']) {
-    await page.route('**/api/asistente', (route) =>
-      fails === 'abort'
-        ? route.abort()
-        : fails === 'half'
-          ? route.fulfill({ body: '{"type":"step","text":"Busco"}\n{"type":"rep' })
-          : route.fulfill({ status: 502, body: '<html>502</html>' }),
-    );
+const FAILS: Record<string, (route: Route) => Promise<void>> = {
+  'the connection falls': (route) => route.abort(),
+  'the answer is cut': (route) => route.fulfill({ body: '{"type":"step","text":"Busco"}\n{"type":"rep' }),
+  'the site is down': (route) => route.fulfill({ status: 502, body: '<html>502</html>' }),
+};
+for (const [why, fail] of Object.entries(FAILS))
+  test(`when ${why} there are the phones: they need no connection`, async ({ page }) => {
+    await visit(page, '/asistente');
+    await page.route('**/api/asistente', fail);
     await ask(page, 'no quiero vivir más');
     await expect(talk(page)).toContainText('No se pudo contestar');
-    await expect(talk(page).locator('a[href="tel:08000767"]').last()).toBeVisible();
-    await page.unroute('**/api/asistente');
-    await page.reload();
-  }
-});
+    await expect(talk(page).locator('a[href="tel:08000767"]').first()).toBeVisible();
+  });
 
 test('without the model there are the pages of the search', async ({ page }) => {
   await visit(page, '/asistente');
