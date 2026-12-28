@@ -39,6 +39,13 @@ describe('what tells who somebody is', () => {
     ['Nací el 03/05/1987', 'Nací el [número]'],
     ['Me llamo Ana Pérez y tengo 34 años', 'Me llamo [nombre] y tengo 34 años'],
     ['Hola, soy Ana Pérez Gómez', 'Hola, soy [nombre]'],
+    ['ME LLAMO ANA PÉREZ', 'ME LLAMO [nombre]'],
+    ['Me llamo: Ana da Silva, vivo sola', 'Me llamo: [nombre], vivo sola'],
+    ['Soy María de los Santos', 'Soy [nombre]'],
+    ['CI12345678 y cel099123456', 'CI[número] y cel[número]'],
+    ['099 - 123 - 456, 099–123–456, 099_123_456 y 099\u00a0123\u00a0456', '[número], [número], [número] y [número]'],
+    ['Nací el 3/5/87', 'Nací el [número]'],
+    ['ana.perez @ gmail.com', '[correo]'],
   ])('goes out: %s', (text, expected) => expect(cleaned(asked(text))).toEqual([expected]));
   test.each([
     'Me llamo la atención que tarde tanto',
@@ -46,6 +53,25 @@ describe('what tells who somebody is', () => {
     'Cobro $ 25.000 desde 2024 y tengo 34 años',
     'Llamé al 0800 0767 y al *0767',
   ])('and what does not stays: %s', (text) => expect(cleaned(asked(text))).toEqual([text]));
+  test('also a part of the name, and the same phone with the code of the country', () => {
+    expect(
+      cleaned(
+        asked('Me llamo Ana Pérez, mi celular es 099 123 456'),
+        answered('Hola Ana. La familia Pérez puede llamar al +598 99 123 456. Anabel no.'),
+        asked('Ana otra vez'),
+      ).slice(1),
+    ).toEqual(['Hola [nombre]. La familia [nombre] puede llamar al [número]. Anabel no.', '[nombre] otra vez']);
+  });
+  /** There is one web process: while it reads this, nobody gets the help pages. */
+  test.each(['a', 'a.', '1', '1 ', '1/', 'a@', 'a@a.', 'a@' + 'a'.repeat(70), 'soy Aa ', 'Me llamo Ana Ab de la ', 'me  ', 'Aa de '])(
+    'and whoever sends «%s» without end does not stop the site',
+    (part) => {
+      const turns = Array.from({ length: 9 }, () => asked(part.repeat(6_000).slice(0, 6_000)));
+      const start = performance.now();
+      withoutWho([asked('Me llamo Aa Ab Ac Ad'), ...turns]);
+      expect(performance.now() - start).toBeLessThan(400);
+    },
+  );
   test('also where the answer repeats it, and the phone of a service stays there', () => {
     expect(
       cleaned(
@@ -64,7 +90,7 @@ describe('a copy', () => {
     const whole = [asked('Soy Ana Pérez. ¿Cómo pido hora?'), { ...answered('Llamando.'), from: ['/ayuda'], with: 'Puter' }];
     expect(await send('POST', { id: id(1), turns: whole })).toBe(204);
     const rows = all<Record<string, unknown>>('SELECT * FROM copies');
-    expect(rows).toEqual([{ id: id(1), day: today(), turns: expect.any(String), read_at: null }]);
+    expect(rows).toEqual([{ id: id(1), day: today(), turns: expect.any(String), version: 2, read_at: null }]);
     expect(JSON.stringify(rows)).not.toMatch(/Pérez|198\.51/);
     expect(texts()).toEqual([['Soy [nombre]. ¿Cómo pido hora?', 'Llamando.']]);
   });
@@ -72,17 +98,20 @@ describe('a copy', () => {
     const turns = [asked('¿Cómo pido hora?')];
     await send('POST', { id: id(1), turns });
     expect(copiesWaiting()).toBe(1);
-    copyRead(id(1));
+    copyRead(id(1), 1);
     expect(copiesWaiting()).toBe(0);
     await send('POST', { id: id(1), turns: [...turns, answered('Llamando.')] });
+    expect(copiesWaiting()).toBe(1);
+    // The panel was open with the one before.
+    copyRead(id(1), 1);
     expect(copiesWaiting()).toBe(1);
   });
   test('is erased by who has its id, and by its age even if it went on', async () => {
     for (const at of [1, 2, 3]) await send('POST', { id: id(at), turns: [asked(`Pregunta ${at}`)] });
     expect(await send('DELETE', { ids: [id(1), id(9)] })).toBe(204);
     expect(copiesWaiting()).toBe(2);
-    run("UPDATE copies SET day = date(?, '-' || ? || ' days') WHERE id = ?", today(), COPY_DAYS + 1, id(2));
-    run("UPDATE copies SET day = date(?, '-' || ? || ' days') WHERE id = ?", today(), COPY_DAYS, id(3));
+    run("UPDATE copies SET day = date(?, '-' || ? || ' days') WHERE id = ?", today(), COPY_DAYS, id(2));
+    run("UPDATE copies SET day = date(?, '-' || ? || ' days') WHERE id = ?", today(), COPY_DAYS - 1, id(3));
     await send('POST', { id: id(2), turns: [asked('Pregunta 2, y sigue')] });
     expect(await clean()).toContain('copias de conversaciones vencidas borradas: 1');
     expect(texts()).toEqual([['Pregunta 3']]);
@@ -102,6 +131,13 @@ describe('a copy', () => {
       expect(await send('POST', wrong), JSON.stringify(wrong).slice(0, 80)).toBe(400);
     expect(await send('DELETE', { ids: [] })).toBe(400);
     expect(copiesWaiting()).toBe(0);
+  });
+  test('nobody takes those of the day from everybody else', async () => {
+    const same = { 'cf-connecting-ip': '198.51.100.9' };
+    for (let at = 1; at <= 10; at++) expect(await send('POST', { id: id(at), turns: [asked('Hola')] }, same)).toBe(204);
+    expect(await send('POST', { id: id(11), turns: [asked('Hola')] }, same)).toBe(429);
+    expect(await send('POST', { id: id(10), turns: [asked('Sigue')] }, same)).toBe(204);
+    expect(await send('POST', { id: id(12), turns: [asked('Hola')] })).toBe(204);
   });
   test('has a limit of new ones in a day, and those that are there still go on', async () => {
     for (let at = 1; at <= 200; at++) await send('POST', { id: id(at), turns: [asked('Hola')] });

@@ -64,7 +64,7 @@ export async function POST(request: Request) {
   }
 
   if (action === 'conversacion-leida') {
-    copyRead(field(form, 'copia', 40));
+    copyRead(field(form, 'copia', 40), Number(field(form, 'version', 12)));
     return goTo('/revision?estado=leida#conversaciones');
   }
 

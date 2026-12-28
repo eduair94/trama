@@ -162,6 +162,7 @@ CREATE TABLE IF NOT EXISTS copies (
   id TEXT PRIMARY KEY,
   day TEXT NOT NULL,
   turns TEXT NOT NULL,
+  version INTEGER NOT NULL DEFAULT 1,
   read_at TEXT
 );
 -- Browsers that asked for notices. They go with the session they were asked in.

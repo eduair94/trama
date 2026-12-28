@@ -35,6 +35,8 @@ vi.mock('react', () => {
 const cookie = vi.hoisted(() => ({ value: '' }));
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => cookie }) }));
 vi.mock('@/lib/identity', async (original) => ({ ...(await original<object>()), accountsOpen: () => true }));
+const lending = vi.hoisted(() => ({ takeBack: vi.fn(), lentAs: vi.fn() }));
+vi.mock('@/lib/lend', () => lending);
 const { useChats } = await import('@/components/use-chats');
 const endpoint = await import('@/app/api/cuenta/conversaciones/route');
 
@@ -135,6 +137,7 @@ const come = async (tab: Tab) => {
 let ana: Reader;
 beforeEach(() => {
   run('DELETE FROM accounts');
+  vi.clearAllMocks();
   ana = enter('ana@example.org', true);
 });
 
@@ -161,6 +164,8 @@ test('both at once: both conversations stay', async () => {
   expect(saved(ana)).toEqual(['q1 a1 q2 a2', 'q1 a1 q3 a3']);
   expect(on(phone).news).toBe('twice');
   expect(on(phone).turns).toHaveLength(4);
+  // The copy that Trama reads goes on with the one that this tab shows.
+  expect(lending.lentAs).toHaveBeenCalledExactlyOnceWith(X, on(phone).shown);
 });
 
 test('one that was deleted and brought back is not taken for the one that was read before', async () => {
@@ -499,4 +504,21 @@ test('an old copy of the device does not take the place of what waits here', asy
   await rest();
   expect(saved(ana)).toContain('q1 a1 q3 a3');
   expect(phone.local.all()).toEqual([]);
+});
+
+test('the copies that Trama reads go with the conversations that are deleted, in an account or not', async () => {
+  for (const reader of [ana, undefined]) {
+    const tab = await open(reader);
+    await say(tab, 'q1 a1');
+    await say(tab, 'q2 a2', Y);
+    vi.clearAllMocks();
+    remove(tab);
+    expect(lending.takeBack.mock.calls).toEqual([[[X]]]);
+    await rest();
+  }
+  const tab = await open(ana);
+  vi.clearAllMocks();
+  on(tab).removeAll();
+  expect(lending.takeBack.mock.calls).toEqual([[[Y]]]);
+  await rest();
 });

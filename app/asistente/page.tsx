@@ -1,6 +1,6 @@
 import { Assistant } from '@/components/assistant';
 import { HelpBox } from '@/components/blocks';
-import { Lending } from '@/components/lending';
+import { TakeBack } from '@/components/lending';
 import { Body, Bullets, Inside, Phone, Section, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { keepsChats } from '@/lib/account-chats';
@@ -42,7 +42,7 @@ const About = () => (
         Las conversaciones quedan en tu navegador{accountsOpen() && ' o, si vos querés, en tu cuenta de Trama'}. Podés descargarlas o
         borrarlas. <Inside href="/privacidad#asistente">Más sobre privacidad</Inside>
       </Small>
-      <Lending />
+      <TakeBack />
     </Section>
   </div>
 );

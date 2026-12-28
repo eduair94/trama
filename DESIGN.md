@@ -148,8 +148,10 @@ and never under the phones, whether they go there (`KeepInAccount`), with both a
 their health in one line; no box comes ticked. What happens with the account is a line over the box to write
 (`NewsOfChats`), and never stops the talk. What cannot be brought back asks twice, with the focus on "No".
 
-Whether Trama may read a copy (`AskToLend`) is asked the same way: once, under an answer, never under the phones nor beside the
-other question. Its two buttons weigh the same, because neither is what the reader came for. It is changed in "Cómo funciona".
+Whether Trama may read a copy (`LendChat`) is asked the same way, for that conversation only: under an answer, never under the
+phones nor beside the other question. Its two buttons weigh the same, because neither is what the reader came for. After a
+yes, a line at the foot of the conversation says so and carries the button to take it back; after a no, that tab does not ask
+again.
 
 While it works it says what it is doing, step by step, beside the only thing that moves. The button that asks is the one that
 stops. On a phone, Enter makes a new line and sending puts the keyboard away.

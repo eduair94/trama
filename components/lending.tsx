@@ -1,57 +1,100 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
-import { decide, lends, onLending } from '@/lib/lend';
+import type { Chat } from '@/lib/chats';
+import { hasCopies, isLent, lendable, lendFrom, onLending, saidNo, sayNo, takeBack } from '@/lib/lend';
 import { Box, Button, Inside, Small } from './ui';
 
-/** What the reader said, wherever they said it. */
-export const useLending = () => useSyncExternalStore(onLending, lends, () => undefined);
-
 const How = () => <Inside href="/privacidad#copias">Qué guardamos</Inside>;
+const LEFT = 'No pudimos borrar todo todavía. Lo intentamos de nuevo la próxima vez que abras el asistente.';
 
-/** Asked once, under an answer: what somebody asks here may tell something about their health, so nothing is kept before a yes. */
-export const AskToLend = ({ onAnswer }: { onAnswer: (yes: boolean) => void }) => (
-  <Box title="¿Podemos leer esta conversación para mejorar las respuestas?" tone="wash">
-    <p>Guardaríamos una copia de esta y de las próximas, sin tu cuenta ni tu dirección de internet. La lee una persona de Trama.</p>
-    <Small>
-      Pueden decir algo de tu salud. Sacamos correos, teléfonos y cédulas; un nombre se nos puede pasar. Se borran a los 90 días, o cuando
-      digas que no. <How />
-    </Small>
-    <div className="flex flex-wrap gap-2">
-      <Button type="button" onClick={() => onAnswer(true)}>
-        Sí, pueden leerla
-      </Button>
-      <Button type="button" onClick={() => onAnswer(false)}>
-        No
-      </Button>
-    </div>
-  </Box>
-);
+/**
+ * Whether Trama may read a copy of this conversation. What somebody asks here may tell something about their health, so
+ * nothing is kept before a yes, and once there is one the way back stays in sight. `ask`: whether this is a moment to ask.
+ */
+export function LendChat({ chat, ask, onDone }: { chat: Pick<Chat, 'id' | 'turns'>; ask: boolean; onDone: () => void }) {
+  const lent = useSyncExternalStore(
+    onLending,
+    () => isLent(chat.id),
+    () => false,
+  );
+  const no = useSyncExternalStore(onLending, saidNo, () => true);
+  const [news, setNews] = useState('');
+  if (lent)
+    return (
+      <div className="flex flex-wrap items-center gap-x-2">
+        <Small muted>Nos dejaste leer una copia de esta conversación.</Small>
+        <Button
+          type="button"
+          quiet
+          className="-ml-2.5"
+          onClick={async () => {
+            sayNo();
+            onDone();
+            setNews((await takeBack([chat.id])) ? 'Borramos la copia.' : LEFT);
+          }}
+        >
+          Borrar la copia
+        </Button>
+      </div>
+    );
+  if (news)
+    return (
+      <Small muted>
+        <span role="status">{news}</span>
+      </Small>
+    );
+  if (!ask || no || !lendable(chat.turns).length) return null;
+  return (
+    <Box title="¿Podemos leer esta conversación para mejorar las respuestas?" tone="wash">
+      <p>Guardaríamos una copia de lo que hablaste acá y de lo que sigas hablando en ella. La lee una persona de Trama.</p>
+      <Small>
+        Puede decir algo de tu salud. No guardamos tu cuenta ni tu dirección de internet, y sacamos correos, teléfonos y cédulas. Un nombre
+        se nos puede pasar. Se borra a los 90 días, o antes si nos decís. <How />
+      </Small>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          onClick={() => {
+            if (!lendFrom(chat)) {
+              sayNo();
+              setNews('No se pudo: tu navegador no deja guardar datos de este sitio. No guardamos nada.');
+            }
+            onDone();
+          }}
+        >
+          Sí, pueden leerla
+        </Button>
+        <Button
+          type="button"
+          onClick={() => {
+            sayNo();
+            onDone();
+          }}
+        >
+          No
+        </Button>
+      </div>
+    </Box>
+  );
+}
 
-/** To change it on any other day. */
-export function Lending() {
-  const yes = useLending();
-  const [left, setLeft] = useState(false);
+/** For whoever closed the conversation and changed their mind. */
+export function TakeBack() {
+  const some = useSyncExternalStore(onLending, hasCopies, () => false);
+  const [news, setNews] = useState('');
+  if (!some && !news) return null;
   return (
     <div className="space-y-2 scriptless:hidden">
-      <label className="flex min-h-11 items-center gap-2.5">
-        <input
-          type="checkbox"
-          checked={Boolean(yes)}
-          onChange={async ({ target }) => setLeft(!(await decide(target.checked)))}
-          className="tick"
-        />
-        Trama puede leer mis conversaciones para mejorar
-      </label>
-      <Small muted>
-        {yes
-          ? 'Guardamos una copia sin tu cuenta ni tu dirección de internet. Si lo sacás, borramos las que mandó este navegador.'
-          : 'No guardamos ninguna copia.'}{' '}
-        <How />
-      </Small>
-      <div role="status">
-        {left && <p>No pudimos borrar las copias que ya había. Lo intentamos de nuevo la próxima vez que abras el asistente.</p>}
-      </div>
+      {some && (
+        <>
+          <p>Desde este navegador nos dejaron leer copias de conversaciones.</p>
+          <Button type="button" onClick={async () => setNews((await takeBack()) ? 'Borramos las copias.' : LEFT)}>
+            Borrar esas copias
+          </Button>
+        </>
+      )}
+      <p role="status">{news}</p>
     </div>
   );
 }

@@ -18,7 +18,7 @@ import {
   type Chat,
   type Turn,
 } from '@/lib/chats';
-import { takeBack } from '@/lib/lend';
+import { lentAs, takeBack } from '@/lib/lend';
 import { isTrouble, remoteOf, type Trouble } from '@/lib/remote-chats';
 
 /** What the reader wants in their account: `on`, `off`, or `ask` until they say. */
@@ -138,6 +138,7 @@ export function useChats(owner?: Owner) {
           replace(chat.id, (mine) => ({ ...mine, id, version: undefined }));
           if (before) moving.current.set(id, before);
           moving.current.delete(chat.id);
+          lentAs(chat.id, id);
           if (now.current.shown === chat.id) setShown(id);
           setNews('twice');
         }
@@ -307,7 +308,7 @@ export function useChats(owner?: Owner) {
     remove(chats: Chat[]) {
       without(new Set(chats.map(({ id }) => id)));
       setDeleted(chats);
-      // What we were lent of them goes too. Brought back, it is lent again with its next answer.
+      // What we were lent of them goes too. Brought back, it is not lent any more.
       void takeBack(chats.map(({ id }) => id));
       if (now.current.home !== 'on') return;
       for (const chat of chats) {

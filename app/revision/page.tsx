@@ -118,12 +118,11 @@ const Conversation = ({ copy }: { copy: Copy }) => (
     }
   >
     <ol className="max-w-text space-y-4">
-      {copy.turns.map(({ by, text, from = [], only, failed, pictures, with: name }, index) => (
+      {copy.turns.map(({ by, text, from = [], only, failed, with: name }, index) => (
         <li key={index} className="space-y-1">
           <Small muted>
             {by === 'reader' ? 'Pregunta' : failed ? 'Falló' : only === 'phones' ? 'Teléfonos' : only === 'pages' ? 'Páginas' : 'Respuesta'}
             {name && `, con ${name}`}
-            {pictures && `, con ${plural(pictures, 'imagen', 'imágenes')}`}
           </Small>
           <p className="wrap-anywhere whitespace-pre-wrap">{text}</p>
           {from.length > 0 && <Small muted>De: {from.join(', ')}</Small>}
@@ -132,6 +131,7 @@ const Conversation = ({ copy }: { copy: Copy }) => (
     </ol>
     <form action="/api/revision" method="post">
       <input type="hidden" name="copia" value={copy.id} />
+      <input type="hidden" name="version" value={copy.version} />
       <Button name="accion" value="conversacion-leida">
         Marcar como leída
       </Button>
@@ -220,8 +220,8 @@ function Panel({ withKey }: { withKey: boolean }) {
       </Section>
       <Section id="conversaciones" title={`Conversaciones con la IA (${copiesWaiting()})`}>
         <p className="max-w-text">
-          Copias de quienes dijeron que las podemos leer, sin saber de quién son. Buscá dónde contestó mal. No las copies a otro lado: se
-          borran solas a los 90 días.
+          Copias de las que su lector nos dejó leer, sin saber de quién son. Buscá dónde contestó mal. No las copies a otro lado: se borran
+          solas a los 90 días.
         </p>
         {copies.length ? copies.map((copy) => <Conversation key={copy.id} copy={copy} />) : <p>Ninguna sin leer.</p>}
       </Section>

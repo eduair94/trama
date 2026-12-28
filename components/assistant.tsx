@@ -15,13 +15,13 @@ import { ASKED, saidIn, takeQuestion, type Turn } from '@/lib/chats';
 import { chooseEngine, chosenEngine, isKept } from '@/lib/chosen';
 import { eventsOf, lastOf, MAX_QUESTION, type Event as Told } from '@/lib/conversation';
 import { nameOf, type Engine } from '@/lib/engines';
-import { decide, lend, takeBack } from '@/lib/lend';
+import { lend, takeBack } from '@/lib/lend';
 import { plural } from '@/lib/text';
 import { askPuter, canReachPuter, leavePuter, placesOf } from '@/lib/puter';
 import { Chats, KeepInAccount, NewsOfChats } from './chats';
 import { cx } from './cx';
 import { EngineChoice, EngineWanted } from './engine';
-import { AskToLend, useLending } from './lending';
+import { LendChat } from './lending';
 import { Sheet, useOpen } from './sheet';
 import { Cross, Icon } from './symbols';
 import { Again, Asked, FromTrama, Questions, Said, Steps } from './turns';
@@ -96,7 +96,6 @@ export function Assistant({
 }) {
   const [engine, setEngine] = useState<Engine | undefined>(paid ? { by: 'trama' } : undefined);
   const chosen = useRef(engine);
-  const lending = useLending();
   const talks = useChats(owner);
   const { shown, turns, opening: arriving } = talks;
   /** What it is doing, only while it does. */
@@ -178,7 +177,7 @@ export function Assistant({
     setSteps(undefined);
     const all: Turn[] = [...said, { ...(answer ?? { by: 'trama', text: FAILED, failed: true }), ...(help && { help }) }];
     talks.put(id, all);
-    // Only if they said yes to it.
+    // Only if they said yes to it in this conversation.
     void lend({ id, turns: all });
   }
   const leave = () => {
@@ -460,14 +459,16 @@ export function Assistant({
                 )}
                 {!busy && last?.by === 'reader' && <Again onAgain={again} />}
                 {talks.home === 'ask' && answer && !answer.failed && !answer.only && <KeepInAccount talks={talks} />}
-                {/* One question at a time, and never under the phones. */}
-                {talks.home !== 'ask' && lending === undefined && answer && !answer.failed && !answer.only && !answer.help && (
-                  <AskToLend
-                    onAnswer={(yes) => {
-                      void decide(yes);
-                      if (yes) void lend({ id: shown!, turns });
-                      lastQuestion.current?.focus({ preventScroll: true });
-                    }}
+                {!busy && shown && (
+                  <LendChat
+                    key={shown}
+                    chat={{ id: shown, turns }}
+                    // One question at a time, and never under the phones.
+                    ask={
+                      talks.home !== 'ask' &&
+                      Boolean(answer && !answer.failed && !turns.some(({ only, help }) => only === 'phones' || help))
+                    }
+                    onDone={() => lastQuestion.current?.focus({ preventScroll: true })}
                   />
                 )}
                 <div ref={end} className="scroll-mb-44" />

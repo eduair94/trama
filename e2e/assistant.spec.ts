@@ -558,12 +558,22 @@ test('a copy goes to Trama only after a yes, a person reads it in the panel, and
   await expect(copy).toContainText('se pide en el');
   await desk.screenshot({ path: 'e2e/shots/copia-panel.png' });
 
-  await button(page, 'Cómo funciona').filter({ visible: true }).click();
-  const box = page.getByRole('dialog').getByRole('checkbox', { name: 'Trama puede leer mis conversaciones para mejorar' });
-  await expect(box).toBeChecked();
-  await box.click();
-  await expect(box).not.toBeChecked();
-  await expect.poll(() => copies).toEqual(['POST', 'DELETE']);
+  // Another conversation is not lent by the yes of this one.
+  await button(page, 'Nueva conversación').filter({ visible: true }).click();
+  await ask(page, QUESTION);
+  await expect(button(page, YES)).toBeVisible();
+  await button(page, 'No').click();
+  await expect(button(page, YES)).toHaveCount(0);
+  expect(copies).toEqual(['POST']);
+
+  await page
+    .getByRole('list', { name: 'Tus conversaciones' })
+    .getByRole('button', { name: /^Soy Ana/ })
+    .first()
+    .click();
+  await button(page, 'Borrar la copia').click();
+  await expect(talk(page)).toContainText('Borramos la copia.');
+  expect(copies).toEqual(['POST', 'DELETE']);
   await desk.reload();
   await expect(desk.locator('#conversaciones')).toBeVisible();
   await expect(copy).toHaveCount(0);
