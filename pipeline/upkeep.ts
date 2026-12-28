@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { forgetOldSessions } from '@/lib/account';
 import { all, db, get, run } from '@/lib/db';
+import { forgetOldCopies } from '@/lib/audit';
 import { forgetOldTurns } from '@/lib/daily';
 import { today } from '@/lib/dates';
 import { opinionsToCheck, readOpinions } from '@/lib/opinions';
@@ -18,11 +19,13 @@ export async function clean() {
   const unconfirmed = forgetUnconfirmed();
   const messages = Number(run('DELETE FROM messages WHERE created_at < ?', ago(MESSAGE_DAYS)).changes);
   const sessions = forgetOldSessions();
+  const copies = forgetOldCopies();
   forgetOldTurns();
   return [
     `sesiones vencidas borradas: ${sessions}`,
     `suscripciones sin confirmar borradas: ${unconfirmed}`,
     `mensajes de más de un año borrados: ${messages}`,
+    `copias de conversaciones vencidas borradas: ${copies}`,
   ];
 }
 

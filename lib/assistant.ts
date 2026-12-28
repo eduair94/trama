@@ -18,7 +18,8 @@ import { inDanger, isCrisis } from './words';
  * how it is asked is in `lib/models.ts`, and all of them go through what is here. It gets what the search finds, asks the
  * tools of `lib/tools.ts` for more, and what it writes is checked against what they returned (`lib/evidence.ts`). It
  * informs and does not attend: whoever may be in danger gets the phones, written by us, before any model reads a word.
- * Nothing of a conversation, nor a key, is stored or written in a log.
+ * Nothing of a conversation, nor a key, is stored here or written in a log: copies to read are another matter, and need a yes
+ * of the reader (`lib/audit.ts`).
  */
 
 /** Answers that Trama pays in a day, for everybody: what a bad day can cost. */

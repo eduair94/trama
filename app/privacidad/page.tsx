@@ -84,8 +84,9 @@ export default async function Privacy() {
       <h2 id="asistente">Si le preguntás a la IA</h2>
       <p>
         No medimos lo que preguntás y nunca guardamos tu clave. Las conversaciones quedan en tu navegador y se borran al cerrar la pestaña,
-        salvo que elijas guardarlas en ese aparato{accountsOpen() && ' o en tu cuenta'}. Contamos cuántas preguntas hace cada dirección de
-        internet, hasta por un día y sin escribirlo en ningún lado, para que alcance para todos.
+        salvo que elijas guardarlas en ese aparato{accountsOpen() && ' o en tu cuenta'}, o que nos dejes leer una copia. Contamos cuántas
+        preguntas hace y cuántas copias manda cada dirección de internet, hasta por un día y sin escribirlo en ningún lado, para que alcance
+        para todos.
       </p>
       {accountsOpen() && (
         <>
@@ -96,9 +97,10 @@ export default async function Privacy() {
             puede decir algo de tu salud y queda junto a tu correo, en el servidor de Trama.
           </p>
           <p>
-            En el sitio las ves sólo vos. No las leemos y no las usamos para medir ni para entrenar modelos. En el servidor no están
-            cifradas aparte: quien lo administra podría abrirlas, y un juez podría pedirlas. Una vez por día, una copia de toda la base va a
-            un Google Drive nuestro, cifrada con una clave que Google no tiene. Si algo de esto te preocupa, dejalas en tu navegador.
+            En el sitio las ves sólo vos. Las de tu cuenta no las leemos, y no las usamos para medir ni para entrenar modelos. En el
+            servidor no están cifradas aparte: quien lo administra podría abrirlas, y un juez podría pedirlas. Una vez por día, una copia de
+            toda la base va a un Google Drive nuestro, cifrada con una clave que Google no tiene. Si algo de esto te preocupa, dejalas en tu
+            navegador.
           </p>
           <p>
             Podés borrar una, borrarlas todas o dejar de guardarlas desde el <Inside href="/asistente">historial del asistente</Inside>. Se
@@ -106,6 +108,29 @@ export default async function Privacy() {
           </p>
         </>
       )}
+      <h3 id="copias">Si nos dejás leer una para mejorar</h3>
+      <p>
+        Sólo pasa si decís que sí, y vale para esa conversación. Guardamos una copia de lo que ya hablaste en ella y de lo que sigas
+        hablando, también si aparecen los teléfonos de ayuda: lo que escribiste, lo que se te contestó, qué páginas se usaron, qué IA
+        contestó y el día. No guardamos tu cuenta, tu dirección de internet ni la hora. Si adjuntás una imagen, de ahí en adelante no
+        guardamos nada más.
+      </p>
+      <p>
+        Un programa saca los correos, los teléfonos, las cédulas y los nombres que reconoce. No los reconoce todos, y lo que contás puede
+        alcanzar para que alguien que te conoce se dé cuenta de quién sos: no pongas nombres.
+        {accountsOpen() &&
+          ' Si además guardás la conversación en tu cuenta, quien administra el servidor podría ver que el texto es el mismo.'}{' '}
+        La lee una persona de Trama para encontrar respuestas malas y corregirlas. No la publicamos, no se la damos a nadie y no entrena
+        ningún modelo.
+      </p>
+      <p>
+        Se borra a los 90 días. Antes, la podés borrar con el botón que queda al pie de esa conversación, borrando la conversación, o en
+        «Cómo funciona» del <Inside href="/asistente">asistente</Inside>. Tiene que ser en el mismo navegador donde dijiste que sí: es el
+        único que sabe cuál es, y si borrás sus datos ya nadie puede encontrarla.
+        {accountsOpen() &&
+          ' Borrar tu cuenta no la borra, porque no sabemos que es tuya: cuando la borres te mostramos un botón para eso.'}{' '}
+        Puede quedar hasta 30 días más en las copias de respaldo.
+      </p>
       <p>
         Quien escribe la respuesta recibe tu pregunta, lo que se habló antes en esa conversación y lo que encontramos en este sitio. Lo que
         escribas puede hablar de tu salud: no pongas nombres, cédulas, teléfonos ni nada que permita saber quién sos. Qué pasa con eso

@@ -7,6 +7,7 @@ import { clip } from './text';
  * The conversations with the assistant, in the reader's browser. They last as long as the tab; whoever wants to find them
  * another day says so, because others may use the same device. Whoever signed in and says so has them in their account
  * (`lib/account-chats.ts`), and then only what is not there yet stays in the tab.
+ * Whether Trama may read a copy is another question (`lib/lend.ts`).
  */
 
 export interface Turn extends Said {

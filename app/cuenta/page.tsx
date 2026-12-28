@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { WaysIn } from '@/components/account';
 import { Checks, Radios } from '@/components/forms';
+import { TakeBack } from '@/components/lending';
 import { Notices } from '@/components/notices';
 import { PostForm } from '@/components/post-form';
 import { StoryList } from '@/components/story';
@@ -235,6 +236,7 @@ const SignedOut = ({ state, back, forget }: { state: string; back: string; forge
         </Heading>
         <Body className="space-y-6">
           {done && <Notice>{done}</Notice>}
+          {erased && <TakeBack />}
           <p className="max-w-text">
             Queda tu correo en Firebase, el servicio de Google que comprueba quién entra. Para borrarlo también de ahí hace falta que entres
             una última vez: no guardamos ninguna clave para hacerlo por vos.

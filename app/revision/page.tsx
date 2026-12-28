@@ -3,6 +3,7 @@ import { Field, input } from '@/components/forms';
 import { DOOR_ERRORS, PanelDoor } from '@/components/panel-door';
 import { Claims, StorySources } from '@/components/story';
 import { Body, Bullets, Button, Day, Details, Heading, Inside, Notice, Row, Section, Small } from '@/components/ui';
+import { copiesToRead, copiesWaiting } from '@/lib/audit';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
 import { checkedOpinions, opinions, opinionsToCheck, wordsOf } from '@/lib/opinions';
@@ -13,7 +14,7 @@ import { SITE } from '@/lib/site';
 import { sourceName } from '@/lib/sources';
 import { storiesToReview, storyClaims, storySources, type Story } from '@/lib/stories';
 import { subscriberCounts } from '@/lib/subscribers';
-import { plural } from '@/lib/text';
+import { clip, plural } from '@/lib/text';
 
 export const metadata: Metadata = { title: 'Panel de revisión', robots: { index: false, follow: false } };
 
@@ -22,6 +23,7 @@ const STATES: Record<string, string> = {
   oculta: 'La nota ya no se ve en el sitio.',
   opinion: 'Tu decisión sobre la opinión quedó guardada.',
   listo: 'Mensaje marcado como atendido.',
+  leida: 'Conversación marcada como leída.',
   respondido: 'La respuesta salió y el mensaje quedó como atendido.',
 };
 const ERRORS: Record<string, string> = {
@@ -92,6 +94,51 @@ function Review({ story }: { story: Story }) {
   );
 }
 
+type Copy = ReturnType<typeof copiesToRead>[number];
+const has = (turns: Copy['turns'], what: (turn: Copy['turns'][number]) => unknown) => turns.some(what);
+/** What went out of the ordinary in it: where to look first. */
+const outcomeOf = ({ turns }: Copy) =>
+  [
+    has(turns, ({ only }) => only === 'phones') && 'salieron los teléfonos en lugar de la respuesta',
+    has(turns, ({ only }) => only === 'pages') && 'sólo páginas',
+    has(turns, ({ failed }) => failed) && 'algo falló',
+  ].filter((one) => typeof one === 'string');
+
+/** A conversation that its reader let us read. What it says is data: it is shown as text, never as links. */
+const Conversation = ({ copy }: { copy: Copy }) => (
+  <Details
+    summary={
+      <>
+        {clip(copy.turns.find(({ by }) => by === 'reader')?.text ?? 'Sin pregunta', 120)}{' '}
+        <span className="text-small font-normal text-muted">
+          <Day day={copy.day} />
+          {[plural(copy.turns.length, 'mensaje', 'mensajes'), ...outcomeOf(copy)].map((one) => `, ${one}`)}
+        </span>
+      </>
+    }
+  >
+    <ol className="max-w-text space-y-4">
+      {copy.turns.map(({ by, text, from = [], only, failed, with: name }, index) => (
+        <li key={index} className="space-y-1">
+          <Small muted>
+            {by === 'reader' ? 'Pregunta' : failed ? 'Falló' : only === 'phones' ? 'Teléfonos' : only === 'pages' ? 'Páginas' : 'Respuesta'}
+            {name && `, con ${name}`}
+          </Small>
+          <p className="wrap-anywhere whitespace-pre-wrap">{text}</p>
+          {from.length > 0 && <Small muted>De: {from.join(', ')}</Small>}
+        </li>
+      ))}
+    </ol>
+    <form action="/api/revision" method="post">
+      <input type="hidden" name="copia" value={copy.id} />
+      <input type="hidden" name="version" value={copy.version} />
+      <Button name="accion" value="conversacion-leida">
+        Marcar como leída
+      </Button>
+    </form>
+  </Details>
+);
+
 interface Message {
   id: number;
   kind: string;
@@ -113,6 +160,7 @@ function Panel({ withKey }: { withKey: boolean }) {
   );
   const subscribers = subscriberCounts();
   const unread = opinionsToCheck();
+  const copies = copiesToRead();
   const said = opinions();
   const shown = said ? checkedOpinions(said) : [];
   return (
@@ -169,6 +217,13 @@ function Panel({ withKey }: { withKey: boolean }) {
             </Row>
           ))}
         </ul>
+      </Section>
+      <Section id="conversaciones" title={`Conversaciones con la IA (${copiesWaiting()})`}>
+        <p className="max-w-text">
+          Copias de las que su lector nos dejó leer, sin saber de quién son. Buscá dónde contestó mal. No las copies a otro lado: se borran
+          solas a los 90 días.
+        </p>
+        {copies.length ? copies.map((copy) => <Conversation key={copy.id} copy={copy} />) : <p>Ninguna sin leer.</p>}
       </Section>
       <Section id="opiniones" title={`Opiniones en Trustpilot (${unread.length})`}>
         <p className="max-w-text">

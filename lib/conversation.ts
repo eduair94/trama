@@ -43,6 +43,9 @@ export const MAX_QUESTION = 1_000;
 export const MAX_SAID = 12;
 export const MAX_REPLY = 6_000;
 export const MAX_SEEN = 4_000;
+/** Of a copy that a reader lends (`lib/lend.ts`): its last turns, and letters in all of them. */
+export const MAX_COPIED = 30;
+export const MAX_COPY = 60_000;
 
 /** The end of a conversation that fits in one question, from something the reader said. */
 export function lastOf(said: Said[]) {
