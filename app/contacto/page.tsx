@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Field, input, Radios, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
-import { Box, Button, Columns, Heading, Mail, Notice, Outside } from '@/components/ui';
+import { Box, Button, Columns, Heading, Mail, Notice, Outside, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { pageMetadata } from '@/lib/metadata';
 import { one, textFor, type Search } from '@/lib/requests';
@@ -70,11 +70,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
             <Field label="Página" hint="Si es sobre una página del sitio, su dirección. Podés dejarlo vacío.">
               {(ids) => <input {...ids} name="sobre" defaultValue={about} maxLength={300} className={input} />}
             </Field>
-            <Field
-              label="Mensaje"
-              hint="Si es sobre un lugar de internación, podemos contarlo en su ficha sin decir quién escribió. Si no querés, decilo acá."
-              error={estado === 'mensaje' ? ERRORS.mensaje : undefined}
-            >
+            <Field label="Mensaje" error={estado === 'mensaje' ? ERRORS.mensaje : undefined}>
               {(ids) => <textarea {...ids} name="mensaje" required minLength={10} maxLength={4000} rows={7} className={input} />}
             </Field>
             <Field
@@ -96,6 +92,10 @@ export default async function Contact({ searchParams }: { searchParams: Search }
               )}
             </Field>
             <Trap />
+            <Small>
+              Si es sobre un lugar de internación, podemos contarlo en su ficha sin decir quién escribió. Si no querés, decilo en el
+              mensaje.
+            </Small>
             <Button strong>Enviar</Button>
           </PostForm>
         </div>
