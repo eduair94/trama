@@ -519,6 +519,6 @@ test('the copies that Trama reads go with the conversations that are deleted, in
   const tab = await open(ana);
   vi.clearAllMocks();
   on(tab).removeAll();
-  expect(lending.takeBack.mock.calls).toEqual([[[Y]]]);
+  expect(lending.takeBack.mock.calls).toEqual([[]]);
   await rest();
 });

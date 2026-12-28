@@ -551,7 +551,8 @@ test('a copy goes to Trama only after a yes, a person reads it in the panel, and
   const desk = await (await browser.newContext({ baseURL })).newPage();
   await enter(desk, '/admin', ADMIN);
   await desk.getByRole('link', { name: /^Conversaciones con la IA sin leer: \d+$/ }).click();
-  const copy = desk.locator('#conversaciones details').filter({ hasText: mark });
+  const waiting = desk.getByRole('region', { name: /^Conversaciones con la IA/ });
+  const copy = waiting.locator('details').filter({ hasText: mark });
   await expect(copy).toHaveCount(1);
   await expect(copy).toContainText('Soy [nombre], ¿cómo pido');
   await copy.locator('summary').click();
@@ -562,7 +563,7 @@ test('a copy goes to Trama only after a yes, a person reads it in the panel, and
   await button(page, 'Nueva conversación').filter({ visible: true }).click();
   await ask(page, QUESTION);
   await expect(button(page, YES)).toBeVisible();
-  await button(page, 'No').click();
+  await button(page, 'No, gracias').click();
   await expect(button(page, YES)).toHaveCount(0);
   expect(copies).toEqual(['POST']);
 
@@ -575,6 +576,6 @@ test('a copy goes to Trama only after a yes, a person reads it in the panel, and
   await expect(talk(page)).toContainText('Borramos la copia.');
   expect(copies).toEqual(['POST', 'DELETE']);
   await desk.reload();
-  await expect(desk.locator('#conversaciones')).toBeVisible();
+  await expect(waiting).toBeVisible();
   await expect(copy).toHaveCount(0);
 });

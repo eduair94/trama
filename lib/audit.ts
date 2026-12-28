@@ -55,7 +55,8 @@ type Turns = z.infer<typeof Copy>['turns'];
 const MAIL = /(?<![\p{L}\d._%+-])[\p{L}\d._%+-]{1,64} ?@ ?[\p{L}\d-]{1,63}(?:\.[\p{L}\d-]{1,63}){1,5}/gu;
 /** Seven digits or more, however they are parted, or a day written with numbers: a phone, an identity card, a birthday. */
 const NUMBER = /(?<!\d)\+?\d(?:[\s.\-–—_/()]{0,3}\d){6,}|(?<!\d)\d{1,2}([/.-])\d{1,2}\1\d{2,4}(?!\d)/gu;
-const LINK = String.raw`\s(?:(?:de|del|da|dos|la|las|los)\s){0,2}`;
+/** What goes between two names: nothing more than a space, «de la», the letter of another one, or a dash. */
+const LINK = String.raw`(?:-|\s(?:(?:de|del|da|dos|la|las|los|\p{Lu}\.)\s){0,2})`;
 const LEAD = /(?<!\p{L})(me\s{1,3}llamo|mi\s{1,3}nombre\s{1,3}es|soy)[\s:]{1,3}/giu;
 const CALLED = new RegExp(String.raw`^\p{Lu}\p{L}{1,30}(?:${LINK}\p{Lu}\p{L}{1,30}){0,4}`, 'u');
 /** «Soy» asks for two of them, written as names are: «soy Licenciada» is none. */
@@ -69,10 +70,29 @@ const namesIn = (text: string) =>
     return name.match(/\p{Lu}\p{L}+/gu) ?? [];
   });
 
-/** The end tells them apart: the same phone is written with the code of the country and without it. */
-const digits = (text: string) => text.replace(/\D/g, '').slice(-8);
 const letters = (mail: string) => mail.replaceAll(' ', '').toLowerCase();
-const PUBLIC = new Set([NATIONAL_LINE.number, NATIONAL_LINE.mobile].map(digits));
+/**
+ * What two ways of writing a number share: the same phone goes with the code of the country and without it, and next to
+ * another one. Eight digits in a row tell it.
+ */
+const partsOf = (number: string) => {
+  const digits = number.replace(/\D/g, '');
+  return Array.from({ length: Math.max(1, digits.length - 7) }, (_, at) => digits.slice(at, at + 8));
+};
+/** The help line is nobody's. It is set apart first: a phone or an identity card may be written next to it. */
+const HELP_LINE = new RegExp(
+  String.raw`((?<!\d)(?:${[NATIONAL_LINE.number, NATIONAL_LINE.mobile]
+    .map((line) =>
+      line
+        .replace(/\D/g, '')
+        .split('')
+        .join(String.raw`[\s.-]?`),
+    )
+    .join('|')})(?!\d))`,
+  'g',
+);
+/** The odd ones are the help line. */
+const besideTheLine = (text: string) => text.split(HELP_LINE);
 
 /**
  * What tells who somebody is, out of what they wrote; and out of the answers, where it was repeated. The phones of a service
@@ -83,12 +103,18 @@ export function withoutWho(turns: Turns): Turns {
   const names = [...new Set(said.flatMap(namesIn))].slice(0, MAX_NAMES).join('|');
   const name = names && new RegExp(String.raw`(?<!\p{L})(?:${names})(?:${LINK}(?:${names}))*(?!\p{L})`, 'gu');
   const mails = new Set(said.flatMap((text) => text.match(MAIL) ?? []).map(letters));
-  const numbers = new Set(said.flatMap((text) => text.match(NUMBER) ?? []).map(digits));
+  const numbers = new Set(
+    said
+      .flatMap(besideTheLine)
+      .flatMap((text) => text.match(NUMBER) ?? [])
+      .flatMap(partsOf),
+  );
+  const hide = (number: string, mine: boolean) => (mine || partsOf(number).some((part) => numbers.has(part)) ? '[número]' : number);
   return turns.map((turn) => {
     const mine = turn.by === 'reader';
-    const text = turn.text
-      .replace(MAIL, (mail) => (mine || mails.has(letters(mail)) ? '[correo]' : mail))
-      .replace(NUMBER, (number) => (!PUBLIC.has(digits(number)) && (mine || numbers.has(digits(number))) ? '[número]' : number));
+    const text = besideTheLine(turn.text.replace(MAIL, (mail) => (mine || mails.has(letters(mail)) ? '[correo]' : mail)))
+      .map((part, at) => (at % 2 ? part : part.replace(NUMBER, (number) => hide(number, mine))))
+      .join('');
     return { ...turn, text: name ? text.replace(name, '[nombre]') : text };
   });
 }
@@ -101,8 +127,8 @@ export function keepCopy({ id, turns }: z.infer<typeof Copy>) {
   const known = isKept(id);
   if (!known && !takeTurn('copias', A_DAY)) return false;
   const words = JSON.stringify(withoutWho(turns));
-  // The day stays the first one: going on with it does not make it last longer.
-  if (known) run('UPDATE copies SET turns = ?, version = version + 1, read_at = NULL WHERE id = ?', words, id);
+  // The day stays the first one: going on with it does not make it last longer. With nothing new, whoever read it is done.
+  if (known) run('UPDATE copies SET turns = ?1, version = version + 1, read_at = NULL WHERE id = ?2 AND turns <> ?1', words, id);
   else run('INSERT INTO copies (id, day, turns) VALUES (?, ?, ?)', id, today(), words);
   return true;
 }

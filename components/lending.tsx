@@ -72,14 +72,14 @@ export function LendChat({ chat, ask, onDone }: { chat: Pick<Chat, 'id' | 'turns
             onDone();
           }}
         >
-          No
+          No, gracias
         </Button>
       </div>
     </Box>
   );
 }
 
-/** For whoever closed the conversation and changed their mind. */
+/** For whoever closed the conversation and changed their mind, or erased their account: it does not know of the copies. */
 export function TakeBack() {
   const some = useSyncExternalStore(onLending, hasCopies, () => false);
   const [news, setNews] = useState('');

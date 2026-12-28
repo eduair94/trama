@@ -46,6 +46,11 @@ describe('what tells who somebody is', () => {
     ['099 - 123 - 456, 099–123–456, 099_123_456 y 099\u00a0123\u00a0456', '[número], [número], [número] y [número]'],
     ['Nací el 3/5/87', 'Nací el [número]'],
     ['ana.perez @ gmail.com', '[correo]'],
+    ['Me llamo Ana-María Pérez', 'Me llamo [nombre]'],
+    ['Me llamo Ana M. Pérez', 'Me llamo [nombre]'],
+    ['Mi cédula es 1.234.567-8. 0800 0767 no atiende', 'Mi cédula es [número]. 0800 0767 no atiende'],
+    ['Mi celular es 099 123 456 (0800 0767 no me atendió)', 'Mi celular es [número] (0800 0767 no me atendió)'],
+    ['099 123 456 / 08000767 / 1.234.567-8', '[número] / 08000767 / [número]'],
   ])('goes out: %s', (text, expected) => expect(cleaned(asked(text))).toEqual([expected]));
   test.each([
     'Me llamo la atención que tarde tanto',
@@ -53,6 +58,14 @@ describe('what tells who somebody is', () => {
     'Cobro $ 25.000 desde 2024 y tengo 34 años',
     'Llamé al 0800 0767 y al *0767',
   ])('and what does not stays: %s', (text) => expect(cleaned(asked(text))).toEqual([text]));
+  test('also where the answer writes it next to another number', () => {
+    expect(
+      cleaned(
+        asked('Soy del 099 123 456 / 2487 1234'),
+        answered('Al 099 123 456 / 0800 0767 no. El 2487 1234 tampoco. Llamá al 2486 5008.'),
+      )[1],
+    ).toBe('Al [número] / 0800 0767 no. El [número] tampoco. Llamá al 2486 5008.');
+  });
   test('also a part of the name, and the same phone with the code of the country', () => {
     expect(
       cleaned(
@@ -63,15 +76,30 @@ describe('what tells who somebody is', () => {
     ).toEqual(['Hola [nombre]. La familia [nombre] puede llamar al [número]. Anabel no.', '[nombre] otra vez']);
   });
   /** There is one web process: while it reads this, nobody gets the help pages. */
-  test.each(['a', 'a.', '1', '1 ', '1/', 'a@', 'a@a.', 'a@' + 'a'.repeat(70), 'soy Aa ', 'Me llamo Ana Ab de la ', 'me  ', 'Aa de '])(
-    'and whoever sends «%s» without end does not stop the site',
-    (part) => {
-      const turns = Array.from({ length: 9 }, () => asked(part.repeat(6_000).slice(0, 6_000)));
-      const start = performance.now();
-      withoutWho([asked('Me llamo Aa Ab Ac Ad'), ...turns]);
-      expect(performance.now() - start).toBeLessThan(400);
-    },
-  );
+  test.each([
+    'a',
+    'a.',
+    '1',
+    '1 ',
+    '1/',
+    '0800 0767 ',
+    '0 8 0 ',
+    '099 123 456, ',
+    'A. ',
+    'Aa-',
+    'a@',
+    'a@a.',
+    'a@' + 'a'.repeat(70),
+    'soy Aa ',
+    'Me llamo Ana Ab de la ',
+    'me  ',
+    'Aa de ',
+  ])('and whoever sends «%s» without end does not stop the site', (part) => {
+    const turns = Array.from({ length: 9 }, () => asked(part.repeat(6_000).slice(0, 6_000)));
+    const start = performance.now();
+    withoutWho([asked('Me llamo Aa Ab Ac Ad'), ...turns]);
+    expect(performance.now() - start).toBeLessThan(400);
+  });
   test('also where the answer repeats it, and the phone of a service stays there', () => {
     expect(
       cleaned(
@@ -105,6 +133,10 @@ describe('a copy', () => {
     // The panel was open with the one before.
     copyRead(id(1), 1);
     expect(copiesWaiting()).toBe(1);
+    copyRead(id(1), 2);
+    // The same words again, as after a picture: there is nothing new to read.
+    await send('POST', { id: id(1), turns: [...turns, answered('Llamando.')] });
+    expect(copiesWaiting()).toBe(0);
   });
   test('is erased by who has its id, and by its age even if it went on', async () => {
     for (const at of [1, 2, 3]) await send('POST', { id: id(at), turns: [asked(`Pregunta ${at}`)] });

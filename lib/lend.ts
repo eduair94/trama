@@ -14,6 +14,8 @@ const CHANGED = 'trama:copias';
 const ADDRESS = '/api/asistente/copia';
 /** Before the server erases it by its age: sent again after that, it would be a new one with old words. */
 const LASTS = 85 * 86_400_000;
+/** The last day of the yes may be the first one that a copy arrives, and there it lasts 90 more. A week for the clocks. */
+const KNOWN = LASTS + 97 * 86_400_000;
 const MAX_KNOWN = 200;
 const PATIENCE = 15_000;
 
@@ -33,7 +35,7 @@ const read = (): Lent[] => {
   try {
     const found: unknown = JSON.parse(localStorage.getItem(PLACE) ?? '[]');
     // What is older was erased there by its age.
-    return Array.isArray(found) ? found.filter(isLentOne).filter(({ at }) => at > Date.now() - LASTS - 7 * 86_400_000) : [];
+    return Array.isArray(found) ? found.filter(isLentOne).filter(({ at }) => at > Date.now() - KNOWN) : [];
   } catch {
     return [];
   }

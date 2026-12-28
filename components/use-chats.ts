@@ -391,7 +391,8 @@ export function useChats(owner?: Owner) {
       const { chats } = now.current;
       const ids = new Set(chats.map(({ id }) => id));
       without(ids);
-      void takeBack([...ids]);
+      // All of them: the account may have some that are not on the screen yet.
+      void takeBack();
       for (const id of ids) leaving.current.add(id);
       inLine(async () => {
         const answer = await (stop ? remote.keep('no') : remote.removeAll());

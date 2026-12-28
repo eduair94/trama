@@ -136,6 +136,15 @@ test('an old one is not sent again: there it was erased by its age', async () =>
   expect(sent).toHaveLength(1);
 });
 
+test('one that arrived late can be erased as long as it is there', async () => {
+  const a = await say('a');
+  // The yes was on day 0, the first one that arrived on day 85: there it lasts until day 175.
+  vi.useFakeTimers({ now: Date.now() + 176 * 86_400_000, toFake: ['Date'] });
+  expect(hasCopies()).toBe(true);
+  expect(await takeBack()).toBe(true);
+  expect(sent.at(-1)).toEqual({ method: 'DELETE', body: { ids: [a] } });
+});
+
 test('without a place to write its id nothing goes: it could not be erased', async () => {
   full = true;
   expect(lendFrom(chat('a'))).toBe(false);

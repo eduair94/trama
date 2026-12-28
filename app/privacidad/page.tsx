@@ -85,7 +85,8 @@ export default async function Privacy() {
       <p>
         No medimos lo que preguntás y nunca guardamos tu clave. Las conversaciones quedan en tu navegador y se borran al cerrar la pestaña,
         salvo que elijas guardarlas en ese aparato{accountsOpen() && ' o en tu cuenta'}, o que nos dejes leer una copia. Contamos cuántas
-        preguntas hace cada dirección de internet, hasta por un día y sin escribirlo en ningún lado, para que alcance para todos.
+        preguntas hace y cuántas copias manda cada dirección de internet, hasta por un día y sin escribirlo en ningún lado, para que alcance
+        para todos.
       </p>
       {accountsOpen() && (
         <>
@@ -125,7 +126,10 @@ export default async function Privacy() {
       <p>
         Se borra a los 90 días. Antes, la podés borrar con el botón que queda al pie de esa conversación, borrando la conversación, o en
         «Cómo funciona» del <Inside href="/asistente">asistente</Inside>. Tiene que ser en el mismo navegador donde dijiste que sí: es el
-        único que sabe cuál es, y si borrás sus datos ya nadie puede encontrarla. Puede quedar hasta 30 días más en las copias de respaldo.
+        único que sabe cuál es, y si borrás sus datos ya nadie puede encontrarla.
+        {accountsOpen() &&
+          ' Borrar tu cuenta no la borra, porque no sabemos que es tuya: cuando la borres te mostramos un botón para eso.'}{' '}
+        Puede quedar hasta 30 días más en las copias de respaldo.
       </p>
       <p>
         Quien escribe la respuesta recibe tu pregunta, lo que se habló antes en esa conversación y lo que encontramos en este sitio. Lo que
