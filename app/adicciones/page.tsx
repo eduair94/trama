@@ -10,7 +10,7 @@ export const metadata = staticMetadata('/adicciones');
 export default function Addictions() {
   return (
     <>
-      <Heading title="Adicciones: dónde pedir ayuda" symbol="barco">
+      <Heading path="/adicciones" title="Adicciones: dónde pedir ayuda" symbol="barco">
         <p>
           Con o sin sustancias: alcohol, drogas, apuestas, videojuegos, pantallas. Elegí un tema y vas a ver por dónde empezar, quién
           atiende y qué grupos hay.

@@ -111,7 +111,7 @@ export const Said = ({ turn, onAsk, onAgain }: { turn: Turn; onAsk?: (question: 
             <li key={href} className="max-w-full">
               <Inside
                 href={href}
-                className="press leading-tight flex min-h-11 items-center rounded-control border border-line bg-surface px-3 py-1.5 text-small font-bold wrap-anywhere no-underline hover:border-link hover:underline"
+                className="press leading-tight lifts flex min-h-11 items-center rounded-control border border-line bg-surface px-3 py-1.5 text-small font-bold wrap-anywhere no-underline hover:border-link"
               >
                 {title}
               </Inside>

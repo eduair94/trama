@@ -41,7 +41,7 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
   const providers = [...new Set(agreements.map(({ provider }) => provider))];
   return (
     <>
-      <Heading title="Internación psiquiátrica en Uruguay" symbol="casa">
+      <Heading path="/internacion" title="Internación psiquiátrica en Uruguay" symbol="casa">
         <p>Clínicas y hospitales: cómo son, qué opina la gente y quién interna en cada uno.</p>
         <Small className="flex flex-wrap gap-3">
           <Inside href="#convenios" alone>

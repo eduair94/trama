@@ -1,21 +1,31 @@
 import { WayList } from '@/components/blocks';
 import { CatalogBox, GapLinks, ThemeCounts, WorkList } from '@/components/research';
 import { Filters } from '@/components/filters';
-import { Box, Columns, Heading, Inside, Section } from '@/components/ui';
+import { Box, Columns, Heading, Inside, JsonLd, Section } from '@/components/ui';
 import { CONCLUSIONS } from '@/content/conclusions';
 import { GAPS } from '@/content/research-gaps';
 import { staticMetadata } from '@/lib/metadata';
-import { RECENT_FROM, recent, THEME_COUNTS, WORKS, worksAddress } from '@/lib/research';
+import { PAGES } from '@/lib/pages';
+import { RESEARCH, RECENT_FROM, recent, THEME_COUNTS, WORKS, worksAddress } from '@/lib/research';
+import { catalogueData } from '@/lib/structured';
 import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion');
 
 const theses = WORKS.filter((work) => ['doctorado', 'maestria', 'tesis'].includes(work.format)).length;
 
+const CATALOGUE = catalogueData({
+  description: PAGES['/investigacion'].description,
+  from: 2000,
+  to: Math.max(...WORKS.map(({ year }) => year)),
+  modified: RESEARCH.checkedOn,
+});
+
 export default function Research() {
   return (
     <>
-      <Heading title="Qué se investigó sobre salud mental en Uruguay" symbol="libro" tone="black">
+      <JsonLd data={CATALOGUE} />
+      <Heading path="/investigacion" title="Qué se investigó sobre salud mental en Uruguay" symbol="libro" tone="black">
         <p>
           {thousands(WORKS.length)} trabajos desde 2000, entre ellos {theses} tesis. {thousands(recent(WORKS).length)} son de {RECENT_FROM}{' '}
           en adelante. Los juntamos para ver qué se sabe y, sobre todo, qué falta.

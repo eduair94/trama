@@ -24,7 +24,10 @@ export const SubjectList = ({ subjects }: { subjects: Subject[] }) => (
   <ul className="grid grid-cols-1 items-start gap-x-8 sm:grid-cols-2">
     {subjects.map(({ href, name, within }) => (
       <li key={`${href} ${name}`} className="min-w-0">
-        <Inside href={href} className="flex min-h-11 flex-col justify-center py-1.5 leading-[1.3] no-underline hover:underline">
+        <Inside
+          href={href}
+          className="-mx-2 flex min-h-11 flex-col justify-center rounded-control px-2 py-1.5 leading-[1.3] no-underline hover:bg-tint"
+        >
           <span className="font-bold">{name}</span>
           {within && <span className="text-small text-muted">en {within}</span>}
         </Inside>

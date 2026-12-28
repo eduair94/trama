@@ -17,7 +17,7 @@ const PARTS = {
 export default function Accessibility() {
   return (
     <>
-      <Heading title="Accesibilidad" symbol="persona">
+      <Heading path="/accesibilidad" title="Accesibilidad" symbol="persona">
         <p>Este sitio tiene que servirle a cualquier persona, también en un mal momento y con cualquier teléfono.</p>
       </Heading>
       <Columns

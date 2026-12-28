@@ -16,7 +16,7 @@ const PARTS = {
 export default function WhatToDo() {
   return (
     <>
-      <Heading title="Qué hacer" symbol="persona">
+      <Heading path="/que-hacer" title="Qué hacer" symbol="persona">
         <p>
           Guías paso a paso para una crisis en casa, un trastorno o una adicción. Elegí si te pasa a vos o a alguien cercano: lo que
           conviene hacer no es lo mismo.

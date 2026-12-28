@@ -34,7 +34,7 @@ export default async function Newsletter({ searchParams }: { searchParams: Searc
   const done = textFor(DONE, estado);
   return (
     <>
-      <Heading title="El boletín del viernes" symbol="carta">
+      <Heading path="/boletin" title="El boletín del viernes" symbol="carta">
         <p>Una sola lectura por semana, en dos ediciones: una para cualquier persona y otra para profesionales de la salud.</p>
       </Heading>
       <Body className="space-y-6">

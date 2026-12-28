@@ -1,10 +1,11 @@
 import { Fragment } from 'react';
 import { cookies, headers } from 'next/headers';
 import { MeasurementForm } from '@/components/measurement-question';
-import { Bullets, Inside, Mail, Outside, TextPage } from '@/components/ui';
+import { Bullets, Inside, Mail, Outside } from '@/components/ui';
 import { PROVIDER_IDS, PROVIDERS } from '@/lib/engines';
 import { accountsOpen } from '@/lib/identity';
 import { ANSWER_COOKIE, companies, measurementTools, refusesSharing, YES } from '@/lib/measurement';
+import { TextPage } from '@/components/text-page';
 import { staticMetadata } from '@/lib/metadata';
 import { mailReady, paysForAnswers } from '@/lib/settings';
 import { SITE } from '@/lib/site';
@@ -16,7 +17,11 @@ export default async function Privacy() {
   const answer = (await cookies()).get(ANSWER_COOKIE)?.value;
   const refused = refusesSharing(await headers());
   return (
-    <TextPage title="Privacidad" lead="Saber quién leyó sobre un tema de salud es delicado. Por eso no medimos a nadie sin su permiso.">
+    <TextPage
+      path="/privacidad"
+      title="Privacidad"
+      lead="Saber quién leyó sobre un tema de salud es delicado. Por eso no medimos a nadie sin su permiso."
+    >
       <h2>Si sólo leés</h2>
       <p>
         Si no aceptaste la medición, no hay cookies de seguimiento, no registramos qué páginas visitás y tu navegador no se conecta con
@@ -222,7 +227,8 @@ export default async function Privacy() {
       )}
       <h2>Si nos escribís</h2>
       <p>
-        Lo que mandás por el formulario lo guardamos nosotros, con tu correo si lo dejaste y con lo que te respondemos. Lo borramos al año.
+        Lo que mandás por el formulario lo guardamos nosotros, con tu correo, tu nombre y en qué trabajás si los dejaste, y con lo que te
+        respondemos. Lo borramos al año.
       </p>
       <p>
         Si nos contás algo de un lugar de internación y no lo podemos confirmar, podemos ponerlo en su ficha como comentario anónimo: con

@@ -21,7 +21,7 @@ import {
   WHERE,
   titleOf,
 } from '@/lib/services';
-import { plural } from '@/lib/text';
+import { clip, plural } from '@/lib/text';
 import { helpGoesFirst } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
@@ -31,7 +31,12 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return pageMetadata('/servicios', {
     canonical: addressOf(filters),
     title: titleOf(filters),
-    description: `${kind ? `${KINDS[kind].about} ` : ''}Cómo se entra, cuánto cuesta, dónde queda y qué no dice su página: ${plural(findServices(filters).length, 'ficha', 'fichas')} con fuente.`,
+    description: clip(
+      kind
+        ? `${plural(findServices(filters).length, 'ficha', 'fichas')} con fuente: ${KINDS[kind].about} Cómo se entra y cuánto cuesta.`
+        : `Cómo se entra, cuánto cuesta, dónde queda y qué no dice su página: ${plural(findServices(filters).length, 'ficha', 'fichas')} con fuente.`,
+      170,
+    ),
   });
 }
 
@@ -78,7 +83,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
   );
   return (
     <>
-      <Heading title={titleOf(filters)} symbol="casa">
+      <Heading path={isOwnPage(filters) ? addressOf(filters) : '/servicios'} title={titleOf(filters)} symbol="casa">
         <p>{kind ? KINDS[kind].about : 'Dónde atenderse, rehabilitarse, encontrar un grupo o informarse.'}</p>
         <p>Cada ficha dice cómo se entra, cuánto cuesta, dónde queda y qué falta preguntar. Todo sale de páginas enlazadas.</p>
         <Small className="flex flex-wrap gap-3">

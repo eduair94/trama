@@ -52,7 +52,7 @@ export default async function News({ searchParams }: { searchParams: Search }) {
   const topic = lone(filters.tema);
   return (
     <>
-      <Heading title="Noticias">
+      <Heading path={addressOf(given({ tema: filters.tema, q: undefined }), page)} title="Noticias">
         <p>Un hecho, una nota, aunque lo cuenten varios medios. Siempre con sus fuentes.</p>
         <Small>
           <Inside href="/tratamientos" alone>

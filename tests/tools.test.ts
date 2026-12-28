@@ -8,7 +8,7 @@ const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 vi.stubEnv('SITE_URL', 'https://trama.invalid');
 const { db, run } = await import('@/lib/db');
-const { TOOLS, toolNamed, INSTRUCTIONS, answerOf } = await import('@/lib/tools');
+const { TOOLS, toolNamed, INSTRUCTIONS, answerOf, openingOf } = await import('@/lib/tools');
 const { keep } = await import('@/pipeline/passages');
 const { PSYCHIATRISTS } = await import('@/lib/psychiatrists');
 const api = await import('@/app/api/v1/[tool]/route');
@@ -286,4 +286,15 @@ test('the box of the header sees danger in all that was typed, and takes anythin
   expect(ask('search', { query: 'sucidio' })).toHaveProperty('help_first');
   expect(ask('search', { query: 'deprecion' })).toHaveProperty('help_first');
   for (const body of ['null', '{', '[]']) expect(await (await type(body)).json()).toEqual({ help: false, found: [] });
+});
+
+test('from the search box, a page about one thing opens at its top and one that gathers many at the part found', () => {
+  const opened = (id: string) => openingOf({ id, url: '', title: 'Una parte', text: 'Texto.' });
+  expect(opened('/servicios/facultad-de-psicologia-udelar#ofrece')).toMatchObject({
+    href: '/servicios/facultad-de-psicologia-udelar',
+    text: 'Texto.',
+  });
+  expect(opened('/servicios/facultad-de-psicologia-udelar#ofrece').title).not.toBe('Una parte');
+  expect(opened('/apps#ansiedad')).toEqual({ href: '/apps#ansiedad', title: 'Una parte', text: 'Texto.' });
+  expect(opened('/guia')).toMatchObject({ href: '/guia', title: 'Una parte' });
 });

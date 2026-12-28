@@ -81,6 +81,10 @@ export const CatalogBox = ({ children, className }: { children?: ReactNode; clas
       Una inteligencia artificial ordenó cada trabajo por tema, edad y método a partir de su resumen. Puede equivocarse:{' '}
       <Report about="/investigacion">avisanos</Report>.
     </p>
+    <p>
+      No leemos ResearchGate ni las páginas personales. Si falta un trabajo,{' '}
+      <Inside href="/profesionales/aportar?tipo=trabajo#formulario">mandanos el enlace</Inside>.
+    </p>
     {children}
     <p>
       <Inside href="/como-trabajamos#investigacion" alone>

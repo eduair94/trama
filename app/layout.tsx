@@ -7,9 +7,11 @@ import { Navigating } from '@/components/navigating';
 import { NotOnHelp } from '@/components/not-on-help';
 import { Measurement } from '@/components/measurement';
 import { ReadingRuler } from '@/components/reading';
+import { Revealing } from '@/components/revealing';
 import { Wave } from '@/components/wave';
 import { MeasurementQuestion } from '@/components/measurement-question';
 import { ANSWER_COOKIE, companies, hasAgreed, hasAnswered, measurementTools, refusesSharing } from '@/lib/measurement';
+import { siteCard } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
 import { changesIn, READING_COOKIE, readingFrom, readingMarks } from '@/lib/reading';
 import { SITE } from '@/lib/site';
@@ -24,6 +26,7 @@ export const dynamic = 'force-dynamic';
 /** What every page shares. The rest comes from each page through `lib/metadata.ts`. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  ...siteCard(),
   title: { default: PAGES['/'].title, template: `%s | ${SITE.name}` },
   // Named here, both: with one of them Next no longer adds app/icon.svg by itself. It does add app/favicon.ico, the same
   // mark for whoever asks for that address without reading the page, as search engines do.
@@ -81,6 +84,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         </Footer>
         <Navigating />
         <Wave />
+        <Revealing />
         <ReadingRuler />
         <AsWritten mark="/email_off" />
         {!reads && hasAgreed(answer, asked) && <Measurement {...tools} />}

@@ -1,5 +1,5 @@
 import { MoreToRead } from '@/components/articles/list';
-import { HelpBox, Report } from '@/components/blocks';
+import { HelpBox, PageIndex, Report } from '@/components/blocks';
 import { CatalogBox, GapLinks, WorkList } from '@/components/research';
 import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Section, Small, Sources } from '@/components/ui';
 import { GAPS, GAPS_CHECKED_ON, type Gap } from '@/content/research-gaps';
@@ -12,6 +12,13 @@ export const metadata = staticMetadata('/investigacion/que-falta');
 
 const dated = GAPS.filter((gap) => gap.decision);
 const undated = GAPS.filter((gap) => !gap.decision);
+
+const PARTS = {
+  pronto: 'Lo que se decide pronto',
+  'sin-plazo': 'Sin plazo, y pesan igual',
+  'una-por-una': 'Una por una',
+  'en-todas': 'Lo que se repite en todas',
+};
 
 const Entry = ({ gap }: { gap: Gap }) => (
   <Section id={gap.id} title={gap.title} level={3} className="border-t-3 border-line pt-5 [&+section]:mt-9">
@@ -85,9 +92,14 @@ export default function Missing() {
         </p>
       </Heading>
       <Columns
-        aside={
+        first={
           <>
             <HelpBox />
+            <PageIndex sections={PARTS} />
+          </>
+        }
+        aside={
+          <>
             <Box title="Cómo elegimos">
               <Bullets
                 items={[
@@ -112,22 +124,22 @@ export default function Missing() {
           </>
         }
       >
-        <Section title="Lo que se decide pronto">
+        <Section id="pronto" title={PARTS.pronto}>
           <p className="max-w-text">
             La Estrategia de Salud Mental 2025-2030 puso año a estas decisiones. En varias eligió un indicador sin decir de qué número se
             parte.
           </p>
           <GapLinks gaps={dated} />
         </Section>
-        <Section title="Sin plazo, y pesan igual">
+        <Section id="sin-plazo" title={PARTS['sin-plazo']}>
           <GapLinks gaps={undated} />
         </Section>
-        <Section title="Una por una">
+        <Section id="una-por-una" title={PARTS['una-por-una']}>
           {[...dated, ...undated].map((gap) => (
             <Entry key={gap.id} gap={gap} />
           ))}
         </Section>
-        <Section title="Lo que se repite en todas">
+        <Section id="en-todas" title={PARTS['en-todas']}>
           <Bullets
             items={[
               'Casi todo describe un momento. Faltan estudios que sigan a las mismas personas.',

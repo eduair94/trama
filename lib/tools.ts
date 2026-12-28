@@ -30,7 +30,7 @@ import { findPassages, isIndexed, readPage } from './passages';
 import { processStatus, statusOf, STATUSES, type Source } from './processes';
 import { CARES, caresOf, findPsychiatrists, hasWork, KINDS, PSYCHIATRISTS, titlesOf, type Care, type Kind } from './psychiatrists';
 import { findWorks, RESEARCH } from './research';
-import { isNotNow, searchSite } from './search';
+import { isNotNow, searchSite, titleOfPage } from './search';
 import {
   departmentsOf,
   findServices,
@@ -138,6 +138,17 @@ export function searchAll(query: string, size: number): { hits: Hit[]; instead?:
     .slice(0, size)
     .map(({ hit }) => ({ ...hit, url: absolute(hit.id) }));
   return { hits, instead };
+}
+
+/**
+ * Where the box of the header takes a reader. A page about one thing opens at its top, with its name: somebody who
+ * pressed Enter and lands halfway down does not know where they are. Only a page that gathers many (`PAGES`) opens at the
+ * one that answers.
+ */
+export function openingOf({ id, title, text }: Hit) {
+  const page = pageAt(id);
+  if (id === page || Object.hasOwn(PAGES, page)) return { href: id, title, text };
+  return { href: page, title: titleOfPage(page) ?? title, text };
 }
 
 const phoneText = ({ number, note }: { number: string; note?: string }) => (note ? `${number} (${note})` : number);

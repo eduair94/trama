@@ -64,5 +64,11 @@ export function pageMetadata(
   };
 }
 
+/** For what has no words of its own to share: a page that is not there, the step of a form. The site is what they show. */
+export const siteCard = (): Metadata => {
+  const { openGraph, twitter } = pageMetadata('/');
+  return { openGraph: { ...openGraph, url: undefined }, twitter };
+};
+
 /** For pages with a fixed address, whose words are in `lib/pages.ts`. */
 export const staticMetadata = (path: PagePath): Metadata => pageMetadata(path);

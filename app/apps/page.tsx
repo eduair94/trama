@@ -133,7 +133,7 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
   const isCrisis = listOf(filters.para).includes('crisis');
   return (
     <>
-      <Heading title="Apps de salud mental">
+      <Heading path="/apps" title="Apps de salud mental">
         <p>
           Para usar entre consultas o para que un profesional las proponga. Cada ficha dice para qué sirve, qué muestran los estudios,
           cuánto cuesta y qué hace con tus datos.

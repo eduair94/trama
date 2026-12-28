@@ -29,7 +29,7 @@ const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
 const HelpLink = () => (
   <Link
     href="/ayuda"
-    className="press my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night not-folded:mr-5 hover:underline max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 max-[24rem]:active:before:right-0 sm:px-5"
+    className="press lifts my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night not-folded:mr-5 max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 max-[24rem]:active:before:right-0 sm:px-5"
   >
     Pedir ayuda
   </Link>
@@ -128,6 +128,7 @@ const footer = (): Record<string, readonly { href: string; label: string }[]> =>
     { href: '/asistente', label: 'Preguntarle a la IA' },
     { href: '/como-trabajamos', label: 'Cómo trabajamos' },
     { href: '/correcciones', label: 'Correcciones' },
+    { href: '/profesionales/aportar', label: 'Aportar como profesional' },
     ...(opinions() ? [{ href: '/como-trabajamos#opiniones', label: 'Opiniones sobre Trama' }] : []),
     { href: '/contacto', label: 'Contacto' },
     { href: '/privacidad', label: 'Privacidad' },
@@ -143,7 +144,10 @@ const FooterLinks = ({ links }: { links: readonly { href: string; label: string 
   <ul>
     {links.map(({ href, label }) => (
       <li key={href}>
-        <Inside href={href} className="flex min-h-11 items-center no-underline hover:underline">
+        <Inside
+          href={href}
+          className="flex min-h-11 items-center rounded-control no-underline hover:bg-tint hover:shadow-[-0.5rem_0_var(--color-tint),0.5rem_0_var(--color-tint)]"
+        >
           {label}
         </Inside>
       </li>

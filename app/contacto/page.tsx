@@ -36,7 +36,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
   const about = sobre.startsWith('/') ? sobre.slice(0, 300) : '';
   return (
     <>
-      <Heading title="Contacto">
+      <Heading path="/contacto" title="Contacto">
         <p>Para avisar un error, mandar una novedad de tu institución o preguntar por el sitio.</p>
       </Heading>
       <Columns
