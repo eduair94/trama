@@ -117,7 +117,7 @@ export function Microphone({ dictation }: { dictation: Dictation }) {
       }
     >
       <div className="stack min-h-0 overflow-y-auto overscroll-contain px-5 pt-1 pb-5">
-        <p>Hablás, y lo que dijiste aparece escrito para que lo revises. No se manda sola: la mandás vos.</p>
+        <p>Hablás, y lo que dijiste aparece escrito para que lo revises. No se manda solo: lo mandás vos.</p>
         <p>
           Tu navegador pasa la voz a texto. Para eso puede mandar el audio a la empresa que lo hace, por ejemplo Google, Apple o Microsoft.
           Trama no lo recibe.
