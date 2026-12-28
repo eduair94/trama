@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto';
 import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
@@ -37,6 +38,8 @@ export default defineConfig({
         SITE_URL: ADDRESS,
         PORT,
         REVIEW_TOKEN: SECRET,
+        // `adminMark` of lib/session.ts, for whoever signs in as `ADMIN` (e2e/enter.ts).
+        ADMINS: createHmac('sha256', SECRET).update('cuenta:responsable@example.org').digest('base64url'),
         FIREBASE_API_KEY: 'prueba',
         IDENTITY_URL: IDENTITY,
         OPENAI_API_KEY: 'prueba',

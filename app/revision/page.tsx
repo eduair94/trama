@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { Field, input } from '@/components/forms';
+import { DOOR_ERRORS, PanelDoor } from '@/components/panel-door';
 import { Claims, StorySources } from '@/components/story';
-import { Body, Bullets, Button, Day, Details, Heading, Notice, Row, Section, Small } from '@/components/ui';
+import { Body, Bullets, Button, Day, Details, Heading, Inside, Notice, Row, Section, Small } from '@/components/ui';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
 import { checkedOpinions, opinions, opinionsToCheck, wordsOf } from '@/lib/opinions';
 import { textFor } from '@/lib/requests';
-import { isReviewer, reviewOpen } from '@/lib/session';
+import { hasKey, isReviewer } from '@/lib/session';
 import { mailReady } from '@/lib/settings';
 import { SITE } from '@/lib/site';
 import { sourceName } from '@/lib/sources';
@@ -24,8 +25,7 @@ const STATES: Record<string, string> = {
   respondido: 'La respuesta salió y el mensaje quedó como atendido.',
 };
 const ERRORS: Record<string, string> = {
-  clave: 'esa clave no es correcta.',
-  limite: 'hubo demasiados intentos. Probá en diez minutos.',
+  ...DOOR_ERRORS,
   sesion: 'la sesión venció y tu respuesta no se guardó. Entrá de nuevo y volvé a escribirla.',
   incompleta: 'la nota necesita título, resumen y texto.',
   'no-esta': 'esa nota ya no existe.',
@@ -36,16 +36,6 @@ const ERRORS: Record<string, string> = {
   'no-salio': 'la respuesta no salió. Quedó guardada en el mensaje: probá de nuevo.',
   dudosa: 'no sabemos si la respuesta salió. Quedó guardada en el mensaje; en quince minutos se puede mandar otra vez.',
 };
-
-const Login = ({ error }: { error?: string }) => (
-  <form action="/api/revision" method="post" className="max-w-text space-y-4">
-    <input type="hidden" name="accion" value="entrar" />
-    <Field label="Clave" error={error}>
-      {(ids) => <input {...ids} type="password" name="clave" required autoComplete="current-password" className={input} />}
-    </Field>
-    <Button strong>Entrar</Button>
-  </form>
-);
 
 function Review({ story }: { story: Story }) {
   const sources = storySources(story.id);
@@ -113,7 +103,7 @@ interface Message {
   sending_at: string | null;
 }
 
-function Panel() {
+function Panel({ withKey }: { withKey: boolean }) {
   const stories = storiesToReview();
   const held = stories.filter((story) => story.status === 'held');
   const live = stories.filter((story) => story.status === 'published');
@@ -127,13 +117,13 @@ function Panel() {
   const shown = said ? checkedOpinions(said) : [];
   return (
     <div className="space-y-11">
-      <Section title={`Frenadas (${held.length})`}>
+      <Section id="frenadas" title={`Frenadas (${held.length})`}>
         {held.length ? held.map((story) => <Review key={story.id} story={story} />) : <p>Ninguna.</p>}
       </Section>
-      <Section title={`Publicadas sin revisar (${live.length})`}>
+      <Section id="sin-revisar" title={`Publicadas sin revisar (${live.length})`}>
         {live.length ? live.map((story) => <Review key={story.id} story={story} />) : <p>Ninguna.</p>}
       </Section>
-      <Section title={`Mensajes (${messages.length})`}>
+      <Section id="mensajes" title={`Mensajes (${messages.length})`}>
         <ul>
           {messages.map((message) => (
             <Row key={message.id} className="max-w-text">
@@ -180,7 +170,7 @@ function Panel() {
           ))}
         </ul>
       </Section>
-      <Section title={`Opiniones en Trustpilot (${unread.length})`}>
+      <Section id="opiniones" title={`Opiniones en Trustpilot (${unread.length})`}>
         <p className="max-w-text">
           Mostrá las buenas y las malas por igual. Dejá afuera las que hablan de suicidio, cuentan datos de salud, nombran a alguien o traen
           un contacto.
@@ -226,11 +216,14 @@ function Panel() {
           ]}
         />
       </Section>
-      <form action="/api/revision" method="post">
-        <Button name="accion" value="salir">
-          Salir
-        </Button>
-      </form>
+      {/* Whoever came in with their account leaves from its menu. */}
+      {withKey && (
+        <form action="/api/revision" method="post">
+          <Button name="accion" value="salir">
+            Salir
+          </Button>
+        </form>
+      )}
     </div>
   );
 }
@@ -244,11 +237,16 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
     <>
       <Heading title="Panel de revisión">
         <p>Para quien revisa las notas. Cada afirmación aparece junto a la frase que la respalda.</p>
+        {inside && (
+          <p>
+            <Inside href="/admin">Volver a Administración</Inside>
+          </p>
+        )}
       </Heading>
       <Body className="space-y-6">
         {done && <Notice>{done}</Notice>}
         {inside && error && <Notice tone="alert">Error: {error}</Notice>}
-        {inside ? <Panel /> : reviewOpen() ? <Login error={error} /> : <p>El panel está cerrado: falta configurar su clave.</p>}
+        {inside ? <Panel withKey={await hasKey()} /> : <PanelDoor back="/revision" error={error} />}
       </Body>
     </>
   );

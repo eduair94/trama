@@ -11,6 +11,7 @@ const PLACES = [
   { href: '/cuenta#seguir', label: 'Qué sigo' },
   { href: '/cuenta#guardadas', label: 'Notas guardadas' },
 ];
+const ADMIN = { href: '/admin', label: 'Administración' };
 const ITEM = 'flex min-h-11 w-full cursor-pointer items-center rounded-control px-3 text-left outline-none data-highlighted:bg-wash';
 const SIGN_OUT = 'salir';
 
@@ -43,8 +44,11 @@ export const SignOut = () => (
   </PostForm>
 );
 
-/** What whoever signed in can do from any page. It does not say which address they came in with: others may be looking. */
-export const AccountMenu = ({ className }: { className?: string }) => (
+/**
+ * What whoever signed in can do from any page. It does not say which address they came in with: others may be looking. `admin`:
+ * the account opens the panels.
+ */
+export const AccountMenu = ({ admin, className }: { admin?: boolean; className?: string }) => (
   <Menu.Root>
     <Menu.Trigger aria-label="Mi cuenta" className={cx(ACCOUNT_BUTTON, 'bg-tint hover:bg-wash data-popup-open:bg-wash', className)}>
       <Person inside />
@@ -53,7 +57,7 @@ export const AccountMenu = ({ className }: { className?: string }) => (
     <Menu.Portal>
       <Menu.Positioner align="end" sideOffset={12} collisionPadding={8} className="z-50">
         <Menu.Popup className="panel w-60 overflow-y-auto border border-hair bg-surface p-1.5 font-display text-ink">
-          {PLACES.map(({ href, label }) => (
+          {[...(admin ? [ADMIN] : []), ...PLACES].map(({ href, label }) => (
             <Menu.LinkItem key={href} closeOnClick render={<Link href={href} prefetch={false} />} className={ITEM}>
               {label}
             </Menu.LinkItem>

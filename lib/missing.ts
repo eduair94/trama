@@ -47,7 +47,7 @@ export function isMissing(path: string, search = new URLSearchParams()) {
   }
 }
 
-/** Pages for a person and not for search engines, so `lib/pages.ts` does not have them. The review panel is not told. */
+/** Pages for a person and not for search engines, so `lib/pages.ts` does not have them. The panels are not told. */
 const PERSONAL = ['/cuenta'];
 /** Longer than any address of the site: nobody mistypes that much, and the work stays small. */
 const LONGEST = 200;

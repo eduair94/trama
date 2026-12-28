@@ -42,6 +42,7 @@ test('a crawler does not get lost in mixes of filters', () => {
     '/servicios?tipo=drogas&donde=Montevideo',
     '/psiquiatras?depto=Salto&edad=ninos',
     '/contacto?sobre=%2Fservicios%3Ftipo%3Ddrogas',
+    '/admin',
     '/revision',
     '/cuenta',
     '/cuenta/enlace?oobCode=x',

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import type { Edition } from '@/lib/newsletter';
 import { accountsOpen } from '@/lib/identity';
 import { opinions } from '@/lib/opinions';
+import { isAdmin } from '@/lib/session';
 import { mailReady } from '@/lib/settings';
 import { isSomebodyIn } from '@/lib/visitor';
 import { ACCOUNT_BUTTON, Person } from './account-button';
@@ -21,6 +22,14 @@ import { Band, Button, Details, Inside, Outside, Page, Phone, Small } from './ui
 
 /** The list of the footer: where the menus of the header lead when there is no JavaScript to open them. */
 const ALL_PAGES = 'paginas';
+/** In the menu of a phone, only for whoever opens the panels. */
+const ADMIN = {
+  title: 'Administración',
+  links: [
+    { href: '/admin', label: 'Panel general' },
+    { href: '/revision', label: 'Revisión' },
+  ],
+};
 const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
 /** One with enlarged text. */
 const TWO_COLUMNS = 'grid grid-cols-[repeat(auto-fit,minmax(min(7.5rem,100%),1fr))]';
@@ -44,10 +53,10 @@ const FindLink = () => (
 );
 
 /** The way in, or the menu of whoever is in. */
-const Account = ({ reader, className }: { reader: boolean; className?: string }) =>
+const Account = ({ reader, admin, className }: { reader: boolean; admin: boolean; className?: string }) =>
   reader ? (
     <>
-      <AccountMenu className={cx('scriptless:hidden', className)} />
+      <AccountMenu admin={admin} className={cx('scriptless:hidden', className)} />
       <Link
         href={ACCOUNT.href}
         prefetch={false}
@@ -68,6 +77,7 @@ const Account = ({ reader, className }: { reader: boolean; className?: string })
 export async function Header() {
   const accounts = accountsOpen();
   const reader = await isSomebodyIn();
+  const admin = reader && (await isAdmin());
   return (
     <header data-chrome className="relative top-0 z-20 border-b-3 border-transparent bg-surface shadow-lift pinned:sticky">
       <div className="mx-auto flex max-w-page flex-wrap items-stretch not-folded:flex-nowrap not-folded:gap-2 not-folded:pl-5">
@@ -75,14 +85,14 @@ export async function Header() {
           first={
             <div className="flex">
               <FindLink />
-              {accounts && <Account reader={reader} />}
+              {accounts && <Account reader={reader} admin={admin} />}
               <HelpLink />
             </div>
           }
         >
           <nav aria-label="Secciones">
             {/* As low as a finger allows, so that every section is in sight on a phone without moving the menu. */}
-            {SECTIONS.map(({ title, links }) => (
+            {[...(admin ? [ADMIN] : []), ...SECTIONS].map(({ title, links }) => (
               <div key={title} className="border-hair px-2 py-0.5 not-first:border-t not-low:pb-2 low:py-0">
                 <h2 className="px-2 pt-2.5 font-display text-small text-muted low:hidden">{title}</h2>
                 <ul aria-label={title} className={TWO_COLUMNS}>
@@ -105,7 +115,7 @@ export async function Header() {
         </a>
         {/* A phone has no room for these here, or not for both: they are in the menu. */}
         <Finder className="max-sm:hidden" />
-        {accounts && <Account reader={reader} className="max-[24rem]:hidden" />}
+        {accounts && <Account reader={reader} admin={admin} className="max-[24rem]:hidden" />}
         <HelpLink />
       </div>
       {accounts && <SignOut />}

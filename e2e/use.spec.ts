@@ -131,7 +131,7 @@ test('review needs its password and headers protect every page', async ({ page, 
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['x-powered-by']).toBeUndefined();
   expect(headers['cache-control']).toBe('private, no-cache');
-  expect((await request.get('/revision')).headers()['cache-control']).toContain('no-store');
+  for (const panel of ['/admin', '/revision']) expect((await request.get(panel)).headers()['cache-control'], panel).toContain('no-store');
 });
 
 test('a wrong address leads to the help line without JavaScript', async ({ browser }) => {

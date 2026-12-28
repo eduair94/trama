@@ -111,6 +111,7 @@ const PAGES = [
   '/correcciones',
   '/privacidad',
   '/accesibilidad',
+  '/admin',
   '/revision',
   '/no-existe',
 ];

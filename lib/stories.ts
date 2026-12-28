@@ -187,6 +187,8 @@ export const storiesToReview = () =>
      ORDER BY status = 'held' DESC, weight DESC, updated_at DESC LIMIT 60`,
   ).map(read);
 
+export const unreviewed = () => get<{ n: number }>("SELECT count(*) n FROM stories WHERE status = 'published' AND reviewed_at IS NULL")!.n;
+
 export const storySources = (id: number) =>
   all<StorySource>('SELECT id, source, url, title, published_at FROM items WHERE story_id = ? ORDER BY published_at, id', id);
 

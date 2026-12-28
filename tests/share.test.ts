@@ -14,7 +14,7 @@ test('the address to send keeps what was chosen, and nothing about who sends it'
 });
 
 test('a page of one person, or whose address carries a key, is never offered', () => {
-  for (const path of ['/cuenta', '/cuenta/enlace', '/revision', '/boletin/confirmar', '/boletin/baja'])
+  for (const path of ['/cuenta', '/cuenta/enlace', '/admin', '/revision', '/boletin/confirmar', '/boletin/baja'])
     expect(isPrivate(path), path).toBe(true);
   for (const path of ['/', '/boletin', '/boletin/2026-12-25', '/ayuda', '/cuentas']) expect(isPrivate(path), path).toBe(false);
 });
