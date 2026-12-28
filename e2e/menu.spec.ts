@@ -176,7 +176,9 @@ test.describe('the menu on a phone', () => {
       // Each group has its title where there is room, and what is taller gets taller rows, not an empty half.
       for (const title of await drawer(page).locator('h2').all())
         await expect.soft(title, `${width}x${height}`).toBeVisible({ visible: height >= 656 });
-      const { bottom } = await drawer(page).getByRole('navigation').evaluate((nav) => nav.getBoundingClientRect());
+      const { bottom } = await drawer(page)
+        .getByRole('navigation')
+        .evaluate((nav) => nav.getBoundingClientRect());
       expect.soft(height - bottom, `${width}x${height}`).toBeLessThan(height * 0.1);
       await page.screenshot({ path: `e2e/shots/menu-fits-${width}_${height}.png` });
     }
