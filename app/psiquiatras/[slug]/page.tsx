@@ -14,6 +14,7 @@ import {
   onlyTeaches,
   PSYCHIATRISTS,
   REGISTER,
+  resultOf,
   titlesOf,
   type Care,
   type Place,
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return person
     ? pageMetadata(`/psiquiatras/${person.slug}`, {
         title: `${person.name}, psiquiatra`,
-        description: `${summaryOf(person)} Lo que publican sus lugares de trabajo, título registrado en el MSP y fuentes.`,
+        description: resultOf(person),
         // No image with the name: the networks would keep it after somebody asks to be removed.
         card: '/psiquiatras',
         // A page that only repeats the register is for whoever looks for it here, not for search engines.

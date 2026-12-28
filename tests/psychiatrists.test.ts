@@ -19,6 +19,7 @@ import {
   onlyTeaches,
   PAGE_SIZE,
   PSYCHIATRISTS,
+  resultOf,
   type Care,
   type Psychiatrist,
   withoutRemoved,
@@ -504,6 +505,26 @@ describe('what is published', () => {
     for (const place of PSYCHIATRISTS.flatMap((one) => [...one.practices, ...one.own].flatMap((job) => job.places)))
       expect([place.name, place.department].every(Boolean)).toBe(true);
     for (const practice of PRIVATE_PRACTICE) expect(listed).toContain(practice.slug);
+  });
+  test('a search result says where the person works, fits, and promises only what the page has', () => {
+    const texts = PSYCHIATRISTS.filter(hasWork).map((person) => ({ person, text: resultOf(person) }));
+    expect(new Set(texts.map(({ text }) => text)).size).toBe(texts.length);
+    expect(texts.filter(({ text }) => text.length > 170 || /[—–!¡]|undefined|false/.test(text))).toEqual([]);
+    for (const { person, text } of texts.filter(({ person }) => !onlyTeaches(person))) {
+      expect(text, person.slug).toMatch(/psiquiatra\. Atiende (a .+ )?en /);
+      const published = [...person.practices.flatMap(({ places }) => places), ...person.own.flatMap(({ places }) => places)];
+      if (/horarios/i.test(text))
+        expect(
+          published.some(({ hours }) => hours?.length),
+          person.slug,
+        ).toBe(true);
+      if (/teléfono/i.test(text))
+        expect(
+          person.own.some(({ phone }) => phone),
+          person.slug,
+        ).toBe(true);
+    }
+    expect(texts.filter(({ person, text }) => onlyTeaches(person) && !text.includes('No sabemos dónde atiende'))).toEqual([]);
   });
   test('no identity numbers, phones or mail addresses come from the institutions', () => {
     const text = JSON.stringify([DIRECTORY.people, DIRECTORY.others]);

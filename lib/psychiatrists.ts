@@ -173,7 +173,11 @@ function countsOf(name: 'donde' | 'edad' | 'depto', filters: Filters, people: Ps
 }
 
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-const joined = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} y ${words.at(-1)}` : (words[0] ?? ''));
+/** "Lunes y martes", "CASMU e Instituto". */
+const joined = (words: string[]) =>
+  words.length > 1
+    ? `${words.slice(0, -1).join(', ')} ${/^h?i(?![ae])/i.test(plain(words.at(-1)!)) ? 'e' : 'y'} ${words.at(-1)}`
+    : (words[0] ?? '');
 function cardOf(person: Psychiatrist): PersonCard {
   const works = [
     ...person.practices.map((practice) => institution(practice.institution).name),
@@ -192,6 +196,46 @@ function cardOf(person: Psychiatrist): PersonCard {
 /** "Psiquiatría y psiquiatría pediátrica" */
 export const titlesOf = (person: Psychiatrist) =>
   joined(person.titles.map((title, n) => (n ? TITLES[title].toLowerCase() : TITLES[title])));
+/** Who they see, as it goes after "Atiende a". */
+const SEES: Record<Care, string> = { adultos: 'personas adultas', ninos: 'niños', adolescentes: 'adolescentes' };
+/** Room for a description in a search result. */
+const RESULT_ROOM = 160;
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+/**
+ * The description of a page for search engines. Most readers arrive looking for a name, so it says where that person
+ * works and what else the page has. Only what it really has.
+ */
+export function resultOf(person: Psychiatrist) {
+  const care = person.practices.filter((practice) => !practice.role);
+  const works = [
+    ...new Set([
+      ...care.map((practice) => institution(practice.institution).name),
+      ...person.own.map((own) => own.clinic ?? 'consulta particular'),
+    ]),
+  ];
+  const who = `${person.name}, psiquiatra.`;
+  if (!works.length) return `${who} ${detailOf(person)} Título registrado en el MSP y fuentes.`;
+  const places = [...care, ...person.own].flatMap((job) => job.places);
+  const has = [
+    places.some((place) => place.hours?.length) ? 'horarios' : places.some((place) => place.address) && 'dirección',
+    person.own.some((own) => own.phone) && 'teléfono',
+    care.some((practice) => institution(practice.institution).ceiling) && 'precio máximo de la consulta',
+  ].filter((part) => part !== false);
+  const tail = capital(joined(has.length ? has : ['fuentes y fecha de cada dato']));
+  const departments = departmentsOf(person);
+  // Most see adults only, and the room is for the places.
+  const cares = caresOf(person);
+  const sees = cares.join() === 'adultos' ? '' : `a ${joined(cares.map((care) => SEES[care]))} `;
+  const textWith = (shown: number, where: string) => {
+    const more = works.length - shown;
+    const rest = more ? [more === 1 ? 'otro lugar' : `otros ${more} lugares`] : [];
+    return `${who} Atiende ${cares.length ? sees : ''}en ${joined([...works.slice(0, shown), ...rest])}${where}. ${tail}.`;
+  };
+  // Fewer names until it fits, and last without the departments: the page has them all.
+  const where = departments.length ? ` (${departments.join(', ')})` : '';
+  const texts = [...works.map((_, n) => textWith(works.length - n, where)), textWith(1, '')];
+  return texts.find((text) => text.length <= RESULT_ROOM) ?? texts.at(-1)!;
+}
 /** Department and who they see, or what the pages leave unsaid. */
 function detailOf(person: Psychiatrist) {
   if (!hasWork(person)) return `${titlesOf(person)}. Sólo figura en el registro del MSP: no sabemos dónde atiende.`;
