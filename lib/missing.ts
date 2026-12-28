@@ -46,3 +46,24 @@ export function isMissing(path: string, search = new URLSearchParams()) {
     return error instanceof URIError;
   }
 }
+
+/**
+ * The page somebody meant with an address that has none: a phone writes "/Ayuda", a chat adds the full stop of the
+ * sentence, a hand writes the accent of a name. Only when that page exists.
+ */
+export function meantPath(path: string, search = new URLSearchParams()) {
+  let written: string;
+  try {
+    written = decodeURIComponent(path);
+  } catch {
+    return undefined;
+  }
+  const meant = written
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/(?:\.html?)?[\s.,;:!?)\]}>"'*_…»”’]*$/u, '');
+  if (meant === path) return undefined;
+  const list = meant.slice(0, meant.lastIndexOf('/'));
+  return pageInfo(meant) || (Object.hasOwn(HAS, list) && !isMissing(meant, search)) ? meant : undefined;
+}

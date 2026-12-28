@@ -6,7 +6,7 @@ import { afterAll, expect, test, vi } from 'vitest';
 const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
-const { HAS, isMissing } = await import('@/lib/missing');
+const { HAS, isMissing, meantPath } = await import('@/lib/missing');
 const sitemap = (await import('@/app/sitemap')).default;
 afterAll(() => {
   db().close();
@@ -59,4 +59,28 @@ test('an issue is there only in the edition that had one', () => {
       '/boletin/2026-01-09?edicion=profesional',
     ].map(missing),
   ).toEqual([false, true, true, false]);
+});
+
+test('an address written by a phone, a chat or a hand leads to the page it meant', () => {
+  const written = {
+    '/Ayuda': '/ayuda',
+    '/AYUDA': '/ayuda',
+    '/ayuda.': '/ayuda',
+    '/ayuda.html': '/ayuda',
+    '/ayuda),': '/ayuda',
+    '/ayuda%E2%80%9D': '/ayuda',
+    '/Que-Hacer/Ideas-De-Morir': '/que-hacer/ideas-de-morir',
+    '/que-h%C3%A1cer': '/que-hacer',
+    '/servicios/SUAMOC': '/servicios/suamoc',
+    '/.': '/',
+    '/%20': '/',
+    '/temas/': undefined,
+  };
+  for (const [path, page] of Object.entries(written)) expect(meantPath(path), path).toBe(page);
+});
+test('only a page that exists is guessed, and one that is well written stays where it is', () => {
+  const pages = [...routes.filter((route) => !route.includes('[')), ...sitemap().map(({ url }) => new URL(url).pathname)];
+  expect(pages.filter((path) => meantPath(path))).toEqual([]);
+  for (const path of ['/Nada', '/servicios/Nada', '/API/health', '/%E0%A4%A', '/Constructor', '//example.org'])
+    expect(meantPath(path), path).toBeUndefined();
 });
