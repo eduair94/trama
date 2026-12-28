@@ -189,6 +189,16 @@ for (const width of [1280, 390, 320])
       await page.getByRole('button', { name: 'Mi cuenta' }).filter({ visible: true }).click();
     };
     await open();
+    // Two buttons with a colour of their own do not touch: in the bar, and on a phone in the menu too.
+    const [account, help] = await page.evaluate(() => {
+      const bar = document.querySelector('[role=dialog]') ?? document.querySelector('header[data-chrome]')!;
+      const inSight = (node: Element) => node.checkVisibility();
+      return [
+        [...bar.querySelectorAll('[aria-label="Mi cuenta"]')].find(inSight)!.getBoundingClientRect().right,
+        [...bar.querySelectorAll('a[href="/ayuda"]')].find(inSight)!.getBoundingClientRect().left,
+      ];
+    });
+    expect.soft(help! - account!, `${width}`).toBeGreaterThanOrEqual(8);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect.soft(violations.map((found) => `${found.id}: ${found.nodes.map((node) => node.target).join(' | ')}`)).toEqual([]);
     for (const item of await page.getByRole('menuitem').all()) expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(44);

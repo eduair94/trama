@@ -1,6 +1,6 @@
 /** The way in, drawn on the server, and the menu, in the browser, are the same button: neither can take this from the other. */
 export const ACCOUNT_BUTTON =
-  'my-1.5 flex folded:mr-1 min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-control px-2 font-display not-folded:px-3';
+  'my-1.5 flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-control px-2 font-display not-folded:px-3';
 
 export const Person = ({ inside }: { inside?: boolean }) => (
   <svg

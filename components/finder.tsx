@@ -129,7 +129,7 @@ export function Finder({ className }: { className?: string }) {
         aria-label="Buscar"
         aria-keyshortcuts="Control+K Meta+K"
         aria-haspopup="dialog"
-        className={cx(ACCOUNT_BUTTON, 'hover:bg-wash', className)}
+        className={cx(ACCOUNT_BUTTON, 'hover:bg-wash folded:mr-1', className)}
         onClick={(event: MouseEvent) => {
           // In another tab, it is the page.
           if (isElsewhere(event)) return;

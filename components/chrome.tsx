@@ -37,27 +37,29 @@ const HelpLink = () => (
 
 /** In the menu of a phone, whose keyboard would cover the box of `Finder`. */
 const FindLink = () => (
-  <Link href="/buscar" prefetch={false} aria-label="Buscar" className={cx(ACCOUNT_BUTTON, 'hover:bg-wash')}>
+  <Link href="/buscar" prefetch={false} aria-label="Buscar" className={cx(ACCOUNT_BUTTON, 'mr-1 hover:bg-wash')}>
     <Lens className="size-6" />
   </Link>
 );
 
+/** Beside the help button, which has a colour of its own: closer than this, the two look like one. */
+const APART = 'folded:mr-3';
 /** The way in, or the menu of whoever is in. */
 const Account = ({ reader, admin, className }: { reader: boolean; admin: boolean; className?: string }) =>
   reader ? (
     <>
-      <AccountMenu admin={admin} className={cx('scriptless:hidden', className)} />
+      <AccountMenu admin={admin} className={cx(APART, 'scriptless:hidden', className)} />
       <Link
         href={ACCOUNT.href}
         prefetch={false}
         aria-label={ACCOUNT.label}
-        className={cx(ACCOUNT_BUTTON, 'not-scriptless:hidden', className)}
+        className={cx(ACCOUNT_BUTTON, APART, 'not-scriptless:hidden', className)}
       >
         <Person inside />
       </Link>
     </>
   ) : (
-    <Link href="/cuenta" prefetch={false} aria-label="Entrar" className={cx(ACCOUNT_BUTTON, 'hover:bg-wash', className)}>
+    <Link href="/cuenta" prefetch={false} aria-label="Entrar" className={cx(ACCOUNT_BUTTON, APART, 'hover:bg-wash', className)}>
       <Person />
       <span className="folded:hidden">Entrar</span>
     </Link>
