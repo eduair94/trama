@@ -121,9 +121,9 @@ the bar. The ruler of `ReadingRuler` leaves a strip of light and never takes a p
 
 On a wide screen the header has three buttons (`Sections`), one for each thing a reader comes for. They share one panel,
 which goes from one to the next and says in a few words what each page holds. Under 64rem the same three groups are in
-`Menu`, each with its symbol and title, and a page left alone in its row takes all of it. Its rows and the space around each
-group grow with the window, from 44 to 52 px, so that every page is in sight on a small phone and a tall one is not left half
-empty; under 41rem of height the titles give their room to the pages. Whoever signed in has `AccountMenu` there: go to the account, or sign out from any page. It never shows their address.
+`Menu`, as titles that open (`MenuGroups`): one at a time, first the one where the reader is, or the first one. Its pages go
+one under the other, 48 px each, and move up and down with the finger; the title of the open group stays on top meanwhile.
+Do not squeeze them so that everything fits at once: the owner asked for room (2026-12-28). Whoever signed in has `AccountMenu` there: go to the account, or sign out from any page. It never shows their address.
 The lens is in the header from 30rem, and in `Menu` on a phone, where it leads to `/buscar`. In the header it opens `Finder`
 (also Ctrl+K): a box near the top that finds while one types. The arrows choose, Enter opens, and what is chosen has the
 tint of a selected thing. Whoever seems to be in danger sees a yellow strip with the phone over the results.

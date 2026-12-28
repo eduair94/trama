@@ -6,6 +6,9 @@ import { sideways } from './sideways';
 const PHONE = { width: 390, height: 844 };
 const opener = (page: Page) => page.getByRole('button', { name: 'Menú' });
 const drawer = (page: Page) => page.getByRole('dialog', { name: 'Menú' });
+/** The title of a group, which opens and closes it. */
+const group = (page: Page, name: string) => drawer(page).getByRole('button', { name, exact: true });
+const GROUPS = { 'Atención y apoyo': 10, 'Derechos y beneficios': 3, Actualidad: 8 };
 const isInside = (page: Page) => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')));
 /** Whether something is on top of what has the focus. */
 const covered = (page: Page) =>
@@ -61,11 +64,18 @@ test.describe('the menu on a phone', () => {
     await opener(page).click();
     await expect(drawer(page).locator('[aria-current]')).toHaveText('Noticias');
     const sections = drawer(page).getByRole('navigation').getByRole('link');
-    await expect(sections).toHaveCount(21);
-    expect(
-      new Set(await sections.evaluateAll((all) => all.map((link) => getComputedStyle(link).fontSize))).size,
-      'one size of letter',
-    ).toBe(1);
+    // Open where the reader is, and one group at a time.
+    await expect(group(page, 'Actualidad')).toHaveAttribute('aria-expanded', 'true');
+    for (const [name, count] of Object.entries(GROUPS)) {
+      if ((await group(page, name).getAttribute('aria-expanded')) !== 'true') await group(page, name).click();
+      await expect(sections, name).toHaveCount(count);
+      expect(
+        new Set(await sections.evaluateAll((all) => all.map((link) => getComputedStyle(link).fontSize))).size,
+        'one size of letter',
+      ).toBe(1);
+    }
+    await group(page, 'Atención y apoyo').click();
+    await expect(sections).toHaveCount(10);
     for (const target of await drawer(page).locator('a, button').all())
       expect((await target.boundingBox())!.height, await target.innerText()).toBeGreaterThanOrEqual(44);
     await drawer(page).getByRole('link', { name: 'Servicios' }).click();
@@ -73,6 +83,7 @@ test.describe('the menu on a phone', () => {
     await expect(drawer(page)).toBeHidden();
     // The section where the reader already is: nothing loads, and the menu still goes away.
     await opener(page).click();
+    await expect(group(page, 'Atención y apoyo')).toHaveAttribute('aria-expanded', 'true');
     await drawer(page).getByRole('link', { name: 'Servicios' }).click();
     await expect(drawer(page)).toBeHidden();
   });
@@ -154,40 +165,47 @@ test.describe('the menu on a phone', () => {
     }
   });
 
-  test('every section is in sight on a phone, and only the sections move when they do not fit', async ({ page }) => {
+  test('its groups have room, and what does not fit is a swipe away', async ({ page }) => {
     // What a browser leaves free on an iPhone SE, on a common Android phone and on an iPhone 15.
     for (const [width, height] of [
       [375, 553],
       [360, 640],
-      [393, 659],
       [393, 700],
       [412, 780],
     ] as const) {
+      const size = `${width}x${height}`;
       await page.setViewportSize({ width, height });
-      await page.goto('/noticias');
+      // Where no group is the one of the page, the first one is open and the next one is in sight.
+      await page.goto('/');
       await ready(page);
       await opener(page).click();
-      for (const link of await drawer(page).getByRole('link').all())
-        await expect.soft(link, `${width}x${height}`).toBeInViewport({ ratio: 1 });
-      const hidden = await drawer(page)
-        .getByRole('navigation')
-        .evaluate((nav) => nav.parentElement!.scrollHeight - nav.parentElement!.clientHeight);
-      expect.soft(hidden, `${width}x${height}`).toBe(0);
-      // Each group has its title where there is room, and what is taller gets taller rows, not an empty half.
-      for (const title of await drawer(page).locator('h2').all())
-        await expect.soft(title, `${width}x${height}`).toBeVisible({ visible: height >= 656 });
-      const { bottom } = await drawer(page)
-        .getByRole('navigation')
-        .evaluate((nav) => nav.getBoundingClientRect());
-      expect.soft(height - bottom, `${width}x${height}`).toBeLessThan(height * 0.1);
-      await page.screenshot({ path: `e2e/shots/menu-fits-${width}_${height}.png` });
+      await expect.soft(group(page, 'Atención y apoyo'), size).toHaveAttribute('aria-expanded', 'true');
+      await page.screenshot({ path: `e2e/shots/menu-groups-${width}_${height}.png` });
+      if (height >= 700) await expect.soft(group(page, 'Derechos y beneficios'), size).toBeInViewport({ ratio: 1 });
+      const boxes = await Promise.all(
+        (await drawer(page).getByRole('navigation').getByRole('link').all()).map((link) => link.boundingBox()),
+      );
+      for (const [at, box] of boxes.entries()) {
+        expect.soft(box!.height, size).toBeGreaterThanOrEqual(48);
+        if (at) expect.soft(box!.y, `${size}: one under the other`).toBeGreaterThanOrEqual(boxes[at - 1]!.y + boxes[at - 1]!.height);
+      }
+      const last = group(page, 'Actualidad');
+      await page.mouse.move(100, 300);
+      await page.mouse.wheel(0, 900);
+      await expect.soft(last, size).toBeInViewport({ ratio: 1 });
+      await expect.soft(page.getByRole('button', { name: 'Cerrar' }), size).toBeInViewport({ ratio: 1 });
+      // What was pressed stays in sight when the group above it closes.
+      await last.click();
+      await expect.soft(drawer(page).getByRole('link', { name: 'Noticias' }), size).toBeInViewport({ ratio: 1 });
+      await expect.soft(last, size).toBeInViewport({ ratio: 1 });
+      await expect.soft(drawer(page).getByRole('link', { name: 'Servicios' }), size).toHaveCount(0);
     }
+    // Lying down: the title of the open group stays while its pages go by.
     await page.setViewportSize({ width: 740, height: 340 });
-    const last = drawer(page).getByRole('link', { name: 'Boletín' });
-    await expect(last).not.toBeInViewport();
     await page.mouse.move(100, 200);
     await page.mouse.wheel(0, 900);
-    await expect(last).toBeInViewport({ ratio: 1 });
+    await expect(drawer(page).getByRole('link', { name: 'Boletín' })).toBeInViewport({ ratio: 1 });
+    await expect(group(page, 'Actualidad')).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('button', { name: 'Cerrar' })).toBeInViewport({ ratio: 1 });
   });
 
@@ -222,7 +240,7 @@ test.describe('the menu on a phone', () => {
       await ready(page);
       await opener(page).click();
       await expect.poll(() => drawer(page).evaluate((menu) => menu.getBoundingClientRect().left)).toBe(0);
-      const frames = await follow(page, '/servicios');
+      const frames = await follow(page, '/datos');
       const between = frames.filter((frame) => frame.shown && frame.left < 0 && frame.left > -320);
       if (reducedMotion === 'reduce') expect(frames.filter((frame) => frame.shown).length).toBeLessThan(5);
       else expect(between.length).toBeGreaterThan(2);
@@ -254,7 +272,7 @@ test.describe('the menu on a phone', () => {
     expect(await scrolled(page)).toBeGreaterThan(300);
     const from = await scrolled(page);
     await opener(page).click();
-    const frames = await follow(page, '/servicios');
+    const frames = await follow(page, '/datos');
     expect([...new Set(frames.map((frame) => frame.scroll))].filter((place) => place !== from)).toEqual([0]);
     expect(await page.evaluate(() => (window as unknown as { asked: string[] }).asked)).toEqual(['auto']);
     // An #anchor inside the page still moves smoothly.

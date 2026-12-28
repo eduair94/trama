@@ -36,10 +36,10 @@ test('on a phone the way to the panels is in the menu', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 700 });
   await enter(page, '/', ADMIN);
   await page.getByRole('button', { name: 'Menú' }).click();
-  const group = page.getByRole('list', { name: 'Administración' });
-  await expect(group.getByRole('link')).toBeInViewport({ ratio: 1 });
+  const way = page.getByRole('dialog', { name: 'Menú' }).getByRole('link', { name: 'Administración' });
+  await expect(way).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: 'e2e/shots/admin-menu.png' });
-  await group.getByRole('link', { name: 'Administración' }).click();
+  await way.click();
   await expect(page).toHaveURL(/\/admin$/);
 });
 

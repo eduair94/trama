@@ -100,8 +100,6 @@
  * 400 %, or with letters so big that it needs two rows, it goes up with the page.
  */
 @custom-variant pinned (@media screen and (min-width: 20rem) and (min-height: 20rem));
-/* A small phone, or one lying down: the menu has no room for the titles of its groups. */
-@custom-variant low (@media (height < 41rem));
 
 @layer base {
   :root {
@@ -559,13 +557,10 @@
     &:is([data-starting-style], [data-ending-style]) {
       transform: translateX(-100%);
     }
-    /* What it holds comes in just behind it, first the sections and then the rest. */
+    /* What it holds comes in just behind it. */
     @media (prefers-reduced-motion: no-preference) {
-      & ul {
+      & nav {
         animation: settle 0.4s 0.04s var(--ease-settle) both;
-      }
-      & :first-child ~ * > ul {
-        animation-delay: 0.1s;
       }
     }
   }
@@ -828,20 +823,17 @@
       transform: rotate(-45deg) translateY(-6px);
     }
   }
-  /*
-   * The menu takes the height there is: a row grows from the 44 px of a finger to 52, and the space around a group from
-   * nothing to 6 px, so that a tall phone is not left with half of it empty and a small one still shows every section.
-   * 11rem and 34.5rem: the bar, the titles and the lines, with the least and with none of the rest. The row of the panels
-   * takes its height from that space.
-   */
-  .menu-row {
-    min-height: clamp(2.75rem, calc((100dvh - 11rem) / 12), 3.25rem);
-  }
-  .menu-group {
-    padding: clamp(0rem, calc((100dvh - var(--menu-rest, 34.5rem)) / 6), 0.375rem) --spacing(2);
-  }
-  .menu-with-panels {
-    --menu-rest: 41.75rem;
+  /* A group of the menu, from nothing to the height of its links and back. */
+  .unfolding {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    transition: height 0.25s var(--ease-settle);
+    &:is([data-starting-style], [data-ending-style]) {
+      height: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
   /* Where they come from. */
   .drawer[data-starting-style] .lines path:nth-child(n) {

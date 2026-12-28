@@ -49,8 +49,8 @@ export function Menu({ first, children }: { first: ReactNode; children: ReactNod
               </Drawer.Close>
               {first}
             </div>
-            {/* Only the sections move, and only in a window too short for them. */}
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+            {/* Only the sections move. What gets the focus stops below the title that stays on top. */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6 pinned:scroll-pt-[4.5rem]">{children}</div>
           </Drawer.Popup>
         </Drawer.Viewport>
       </Drawer.Portal>

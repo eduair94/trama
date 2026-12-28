@@ -13,7 +13,7 @@ import { AccountMenu, SignOut } from './account-menu';
 import { cx } from './cx';
 import { Drawing, Lens, Mark } from './symbols';
 import { Menu } from './menu';
-import { NavLinks } from './nav-links';
+import { MenuGroups } from './menu-groups';
 import { Sections } from './sections';
 import { Finder } from './finder';
 import { Field, input, Radios, Trap } from './forms';
@@ -25,14 +25,6 @@ const ALL_PAGES = 'paginas';
 /** In the menu of a phone, only for whoever opens the panels. `/admin` leads to all of them. */
 const ADMIN = { href: '/admin', label: 'Administración' };
 const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
-/** One with enlarged text. */
-const TWO_COLUMNS = 'grid grid-cols-[repeat(auto-fit,minmax(min(7.5rem,100%),1fr))]';
-/** The one that is left alone in its row takes all of it. */
-const WHOLE_ROW = '[&>li:last-child:nth-child(odd)]:col-span-full';
-/** Where the reader is, in the colour that says so in the wide header too. */
-const HERE = 'bg-blue font-bold text-cream hover:bg-blue';
-/** Every section in the same letter. One that needs two lines still fits in the height of a finger. */
-const IN_MENU = 'menu-row press flex w-full items-center rounded-control px-2 font-display text-body leading-[1.2] hover:bg-wash';
 
 const HelpLink = () => (
   <Link
@@ -88,23 +80,18 @@ export async function Header() {
             </div>
           }
         >
-          <nav aria-label="Secciones" className={admin ? 'menu-with-panels' : undefined}>
-            {SECTIONS.map(({ title, symbol, links }) => (
-              <div key={title} className="menu-group border-hair not-first:border-t">
-                <h2 className="flex items-center gap-2 px-2 py-0.5 font-display text-small font-bold text-muted low:hidden">
-                  <Drawing name={symbol} className="size-5 shrink-0" />
-                  {title}
-                </h2>
-                <ul aria-label={title} className={cx(TWO_COLUMNS, WHOLE_ROW)}>
-                  <NavLinks links={links} className={IN_MENU} currentClassName={HERE} />
-                </ul>
-              </div>
-            ))}
+          <nav aria-label="Secciones">
+            {/* First, or it would be below the open group. */}
             {admin && (
-              <ul aria-label={ADMIN.label} className="border-t border-hair px-2">
-                <NavLinks links={[ADMIN]} className={IN_MENU} currentClassName={HERE} />
-              </ul>
+              <Link
+                href={ADMIN.href}
+                className="press flex min-h-15 items-center gap-3 border-b border-hair px-4 py-2 font-display text-lead font-bold hover:bg-wash"
+              >
+                <Drawing name="casa" className="size-6 shrink-0" />
+                {ADMIN.label}
+              </Link>
             )}
+            <MenuGroups groups={SECTIONS} />
           </nav>
         </Menu>
         <Link
