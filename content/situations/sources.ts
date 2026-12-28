@@ -143,7 +143,7 @@ export const CHILDREN_LINE: Place = {
   phone: '0800 5050',
   source: sourceOf('0800 5050'),
   name: 'Línea Azul',
-  why: 'Si alguien menor de 18 está siendo maltratado o descuidado. De lunes a viernes de 8 a 20; sábados y domingos de 9 a 19. Fuera de ese horario, si hay peligro, al 911.',
+  why: 'Si alguien menor de 18 está siendo maltratado o descuidado. De lunes a viernes de 8 a 20; sábados y domingos de 9 a 19; feriados laborables de 10 a 16. Fuera de ese horario, si hay peligro, al 911.',
 };
 export const ELDERS_LINE: Place = {
   phone: '098 846 943',

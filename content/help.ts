@@ -86,7 +86,7 @@ export const LINES: HelpLine[] = [
   {
     name: 'Niñas, niños y adolescentes: Línea Azul',
     numbers: ['0800 5050', '*5050'],
-    hours: 'Lunes a viernes de 8 a 20; sábados y domingos de 9 a 19. Gratis.',
+    hours: 'Lunes a viernes de 8 a 20; sábados y domingos de 9 a 19; feriados laborables de 10 a 16. Gratis.',
     detail: 'Si sabés o sospechás que alguien menor de 18 está siendo maltratado, abusado o descuidado. Podés llamar sin dar tu nombre.',
     source: INAU,
   },
