@@ -2,6 +2,8 @@ import type { Source } from '@/lib/processes';
 import type { Place } from '@/lib/situations';
 import { INAU, LINES, NATIONAL_LINE } from '../help';
 
+export { MSP_PLAN } from '../help';
+
 /* The pages the guides of `/que-hacer` summarise, and the places most of them send to. */
 
 /** The day every page below was read. */

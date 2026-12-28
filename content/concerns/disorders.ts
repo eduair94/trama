@@ -315,7 +315,7 @@ export const DISORDERS: Concern[] = [
     start: [
       'Contáselo a alguien de confianza. Si sos adolescente, puede ser un familiar, un docente o un médico.',
       'Pedí hora en tu prestador, en policlínica o en el Comité de Recepción de salud mental. Decí que hay autolesiones: es motivo para pedir que te vean pronto.',
-      'Después de un intento de suicidio, la primera consulta con salud mental tiene que ser en 7 días como máximo.',
+      'Después de un intento de suicidio, la primera consulta con salud mental tiene que ser en 7 días como máximo, y el Comité de Recepción te tiene que recibir antes de las 48 horas.',
       'Para adolescentes y jóvenes hay centros gratuitos: buscá Ni Silencio Ni Tabú en el directorio.',
       'Si querés hablar ahora, llamá al 0800 0767 o al *0767, gratis y a toda hora.',
     ],
@@ -385,6 +385,10 @@ export const DISORDERS: Concern[] = [
       {
         name: 'MSP, modalidad y plazos',
         url: 'https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos',
+      },
+      {
+        name: 'MSP, plan de prestaciones en salud mental (PDF, 2011)',
+        url: 'https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf',
       },
       {
         name: 'MSP, prestaciones en salud mental',

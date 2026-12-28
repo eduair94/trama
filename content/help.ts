@@ -31,6 +31,11 @@ export const MSP_HELP: Source = {
   name: 'MSP, recursos de ayuda',
   url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/normativa-sobre-prevencion-del-suicidio',
 };
+/** Deadlines and rules of psychotherapy in the health system. Not every one is on the page above. Read on 2026-12-28. */
+export const MSP_PLAN: Source = {
+  name: 'MSP, plan de prestaciones en salud mental (PDF, 2011)',
+  url: 'https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf',
+};
 const MSP_TERMS: Source = {
   name: 'MSP, modalidad y plazos',
   url: 'https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos',
@@ -115,6 +120,12 @@ export const CARE_STEPS: Step[] = [
     detail:
       'Después de un intento de suicidio, la primera consulta es en 7 días como máximo, con seguimiento por al menos 6 meses. Por consumo problemático de drogas, cada espera es de hasta 7 días.',
     source: MSP_TERMS,
+  },
+  {
+    title: 'Después de un intento, el comité recibe antes',
+    detail:
+      'El plan del Ministerio dice que el comité de recepción te tiene que recibir antes de las 48 horas y que, si indica el tratamiento, empieza sin espera.',
+    source: MSP_PLAN,
   },
   {
     title: 'Si te derivan a un especialista',

@@ -24,7 +24,7 @@ export const PARTS: { id: string; title: string; items: string[]; ordered?: bool
       'El Comité te tiene que recibir en 15 días. Si indica un tratamiento, tiene que empezar dentro de los 15 días siguientes.',
       'Mientras tanto, pedí hora con medicina general: el plazo máximo es de 24 horas hábiles. Contale qué te pasa y pedile el pase a psiquiatría.',
       'Con el pase, la primera fecha con un especialista no puede pasar de 30 días corridos.',
-      'Después de un intento de autoeliminación, la primera consulta con alguien del equipo de salud mental tiene que ser en 7 días como máximo.',
+      'Después de un intento de autoeliminación, la primera consulta con alguien del equipo de salud mental tiene que ser en 7 días como máximo, y el Comité te tiene que recibir antes de las 48 horas.',
       'Si el prestador no cumple, reclamá por escrito en atención al usuario.',
       'Para la pensión o la jubilación, el BPS mira años de historia clínica. Empezar a atenderte hoy también sirve para eso.',
     ],
@@ -230,6 +230,10 @@ export const SOURCES: Source[] = [
   {
     name: 'MSP, salud mental, modalidad y plazos',
     url: 'https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos',
+  },
+  {
+    name: 'MSP, plan de prestaciones en salud mental (PDF, 2011)',
+    url: 'https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf',
   },
   {
     name: 'OPS Uruguay, salud mental',

@@ -78,26 +78,36 @@ export const HEALTH: Benefit[] = [
     mental:
       'Sí, es una prestación de salud mental. El modo depende de la situación, no solo del diagnóstico. El consumo de cocaína o pasta base está nombrado. El problema de juego no aparece en la lista.',
     gives: [
-      'Modo 1, gratis: hasta 16 sesiones por año en grupo. Es para algunas situaciones, por ejemplo familiares de personas con consumo problemático, esquizofrenia o trastorno bipolar, duelo, violencia doméstica, docentes y personal de salud. Podés pedirlo vos.',
-      'Modo 2, con copago: hasta 48 sesiones individuales o 16 en grupo. Es para algunos grupos, por ejemplo jóvenes de 15 a 30 años.',
-      'Modo 3, con un copago más bajo: hasta 48 sesiones, que se pueden renovar. Es para el consumo problemático de cocaína o pasta base, y para esquizofrenia o trastorno bipolar.',
+      'Modo 1, gratis: hasta 16 sesiones por año en grupo. Podés pedirlo vos, sin que te derive un profesional.',
+      'Modo 2, con copago: hasta 48 sesiones por año individuales, de pareja o de familia, o 16 en grupo.',
+      'Modo 3, con un copago más bajo: hasta 48 sesiones por año, que se pueden renovar.',
       'Hasta los 19 años: 12 sesiones gratis en grupo en el Modo 1. En el Modo 2, 24 individuales o 12 en grupo. En el Modo 3, 48 individuales, y hasta 144 si hay discapacidad física o mental, o autismo.',
       'Después de un intento de autoeliminación, el Modo 2 se cobra al precio del Modo 3.',
       'La primera consulta con el comité que te orienta paga como máximo lo mismo que el Modo 3.',
       'Si las sesiones son con la familia, se paga un solo ticket por todo el grupo.',
     ],
     who: [
-      'Quienes tienen cobertura del Sistema Nacional Integrado de Salud y entran en uno de los grupos de cada modo.',
-      'Hasta los 19 años hay otra lista de situaciones.',
+      'Quienes tienen cobertura del Sistema Nacional Integrado de Salud y están en una de estas situaciones. Hasta los 19 años hay otras.',
+      'Modo 1, si te toca de cerca lo que le pasa a otra persona: sos familiar o referente de alguien con consumo problemático de cocaína o pasta base, familiar de alguien con esquizofrenia o trastorno bipolar grave, o cuidás a un niño o adolescente.',
+      'Modo 1, si sufriste la muerte inesperada de un familiar, si alguien cercano tuvo un intento de autoeliminación en el último año, o si vivís violencia doméstica.',
+      'Modo 1, por temas de tu trabajo: docentes de primaria, secundaria y técnica, y personal de la salud.',
+      'Modo 2: tenés entre 15 y 30 años, tuviste un intento de autoeliminación, sos docente de inicial, preescolar, primaria, CAIF, secundaria o técnica, o trabajás en la salud.',
+      'Modo 3: consumo problemático de cocaína o pasta base, esquizofrenia o trastorno bipolar.',
+      'Hasta los 19 años, Modo 1: cualquier adolescente, familias de niños y adolescentes, niños a los que les cuesta integrarse a la escuela o que se van a operar, y quienes educan o cuidan a niños de la primera infancia.',
+      'Embarazo y primer año del bebé, a cualquier edad. Modo 1: embarazadas primerizas, madres primerizas y su pareja, y madres con indicios de depresión, que también pueden tener atención individual y, si hace falta, en su casa. Modo 2: madres con depresión.',
+      'Hasta los 19 años, Modo 2: intento de autoeliminación, dificultades de aprendizaje, una operación de alta complejidad, o situaciones como violencia, abandono, pérdida de alguien cercano, separación de los padres, migración, problemas con otros chicos, una enfermedad crónica, o un padre o una madre con una enfermedad mental severa o una adicción.',
+      'Hasta los 19 años, Modo 3: depresión, ansiedad u otros trastornos del humor o de la conducta, discapacidad, autismo, consumo problemático de cocaína o pasta base, y dificultades de aprendizaje o situaciones de abandono, violencia sexual o violencia en la familia que no se resolvieron antes.',
     ],
     papers: ['Cédula.', 'Para los modos 2 y 3, la indicación de tu prestador.'],
     steps: [
       'Pedí en tu prestador una consulta con el comité de recepción de salud mental.',
       'Contá tu situación y preguntá en qué modo entrás.',
       'Antes de empezar, pedí el valor del ticket del modo que te toca.',
+      'Si no podés ir a una sesión, avisá y justificá la falta. En los modos 2 y 3, faltar sin justificar tres veces seguidas, o a más del 40 % de las sesiones de dos meses, cuenta como abandono.',
+      'Si no te sentís cómodo con quien te atiende, decilo enseguida: podés pedir el cambio una sola vez y hasta la tercera entrevista.',
     ],
-    time: 'El Modo 3 se puede renovar.',
-    cost: 'Modo 1 gratis. Los modos 2 y 3 pagan un ticket con tope, más timbre e impuesto. Cada prestador publica su valor.',
+    time: 'El comité te tiene que recibir en 15 días, y el tratamiento empieza en otros 15. Por consumo problemático de drogas, cada plazo es de 7 días. Después de un intento de autoeliminación, el comité te tiene que recibir antes de las 48 horas y, si indica el tratamiento, empieza sin espera. Si abandonás el Modo 2, para volver a pedirlo hay que esperar seis meses, o tres si es el de niños y adolescentes. Entre los 15 y los 19 años, preguntá cuál te corresponde. Si lo terminaste, dos años para repetir el mismo modo. Estas esperas no corren si tuviste un intento de autoeliminación.',
+    cost: 'Modo 1 gratis. En las mutualistas, los modos 2 y 3 pagan un ticket con tope, más timbre e impuesto. Cada una publica su valor. En ASSE no se pagan tickets.',
     ifDenied:
       'Reclamá en atención al usuario de tu prestador. Si no te dan hora en el plazo que marca la norma, podés pedir el cambio de prestador.',
     phones: [],
@@ -106,12 +116,21 @@ export const HEALTH: Benefit[] = [
       'El tope en pesos de los modos 2 y 3 en 2026: el decreto de 2011 trae los valores de ese año y dice que se actualizan.',
       'Si otros consumos, como el alcohol, entran en el Modo 3.',
     ],
-    caveat: 'Las listas de situaciones están en la página del Ministerio de Salud Pública.',
-    checkedOn: '2026-12-24',
+    caveat:
+      'Resumimos las listas del Ministerio de Salud Pública: la completa está en su página. Las reglas de faltas, cambios y esperas son del plan de 2011.',
+    checkedOn: '2026-12-28',
     sources: [
       {
         name: 'MSP, Salud mental',
         url: 'https://www.gub.uy/ministerio-salud-publica/salud-mental',
+      },
+      {
+        name: 'MSP, modalidad y plazos',
+        url: 'https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos',
+      },
+      {
+        name: 'MSP, plan de prestaciones en salud mental (PDF, 2011)',
+        url: 'https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf',
       },
       {
         name: 'IMPO, Decreto 366/011, artículo 8',

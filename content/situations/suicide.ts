@@ -4,6 +4,7 @@ import {
   CHECKED_ON,
   CRISIS_LINE,
   MEDLINE_SUICIDE,
+  MSP_PLAN,
   MSP_TEENS,
   MSP_TERMS,
   NHS_SUICIDE,
@@ -281,9 +282,9 @@ export const AFTER_AN_ATTEMPT: Situation = {
             {
               title: 'Controlá que le den la consulta',
               detail:
-                'La primera es en 7 días como máximo, y el seguimiento dura por lo menos 6 meses. En adolescentes, la guía del Ministerio dice que el comité de recepción los tiene que recibir antes de las 48 horas. Si no se la dan, reclamá en el prestador y después en el Ministerio.',
+                'La primera es en 7 días como máximo, y el seguimiento dura por lo menos 6 meses. El plan del Ministerio dice que el comité de recepción tiene que recibir antes de las 48 horas a quien tuvo un intento, a cualquier edad, y que, si indica psicoterapia, empieza sin espera. Si no se la dan, reclamá en el prestador y después en el Ministerio.',
               why: 'Mantener el contacto y el seguimiento ayuda a reducir el riesgo de otro intento.',
-              sources: [MSP_TERMS, MSP_TEENS, NIMH_SUICIDE, ...COMPLAINTS.slice(0, 2).map(({ source }) => source)],
+              sources: [MSP_TERMS, MSP_PLAN, MSP_TEENS, NIMH_SUICIDE, ...COMPLAINTS.slice(0, 2).map(({ source }) => source)],
             },
             {
               title: 'Pedí apoyo para vos',
