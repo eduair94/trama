@@ -121,6 +121,8 @@ describe('the job that reads them', () => {
     expect(findPassages('¿pueden internar a alguien?')[0]).toMatchObject({ href: '/guia', title: 'Derechos y trámites' });
     expect(findPassages('papeles pensión invalidez')[0]!.href).toBe('/beneficios/pension-por-invalidez#papeles');
     expect(findPassages('xyzxyz')).toEqual([]);
+    // «Responde» names no page: it weighs less than the word that does.
+    expect(findPassages('¿quién responde por la invalidez?')[0]!.href).toMatch(/^\/beneficios\/pension-por-invalidez/);
     for (const q of ['', '"*(', 'a" OR 1=1 --', 'NEAR(', 'title:x']) expect(() => findPassages(q), q).not.toThrow();
   });
   test('a whole page comes in its order', () => {

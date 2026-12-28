@@ -25,6 +25,19 @@ const first = (q: string) => searchSite(q).groups[0]?.found[0]?.href;
 
 describe('what people type leads to its page', () => {
   test.each([
+    ['¿Cómo hago para conseguir boletos gratis de bus?', /boletos|transporte|pase-libre/],
+    ['no duermo hace días', /insomnio/],
+    ['aplicaciones para la ansiedad', /^\/apps/],
+    ['se murió mi papá', /duelo/],
+    ['¿me pueden encerrar?', /internacion/],
+  ])('as they talk, among the first six of an assistant: %s', (q, page) =>
+    expect(
+      searchAll(q, 6)
+        .hits.map(({ id }) => id)
+        .join('\n'),
+    ).toMatch(new RegExp(page.source, 'm')),
+  );
+  test.each([
     ['depresión', '/trastornos/depresion'],
     ['DEPRESION', '/trastornos/depresion'],
     ['toc', '/trastornos/toc'],
