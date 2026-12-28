@@ -154,6 +154,8 @@ function named(q: string | undefined, from: Psychiatrist[]) {
 }
 export const findPsychiatrists = (filters: Filters, from = PSYCHIATRISTS) =>
   named(filters.q, from).filter((person) => jobsOf(person).some((job) => meets(job, filters)));
+/** Whoever publishes that they also see patients by video call. */
+export const seesOnline = (person: Psychiatrist) => person.own.some(({ online }) => online);
 
 /** How many people each value of a filter leaves by itself, with the other filters as they are. */
 function countsOf(name: 'donde' | 'edad' | 'depto', filters: Filters, people: Psychiatrist[]) {
@@ -242,8 +244,7 @@ export function resultOf(person: Psychiatrist) {
 function detailOf(person: Psychiatrist) {
   if (!hasWork(person)) return `${titlesOf(person)}. Sólo figura en el registro del MSP: no sabemos dónde atiende.`;
   if (onlyTeaches(person)) return 'Docencia. No sabemos dónde atiende.';
-  const online = person.own.some((own) => own.online);
-  const where = departmentsOf(person).join(', ') || (online ? 'En línea' : 'Lugar sin publicar');
+  const where = departmentsOf(person).join(', ') || (seesOnline(person) ? 'En línea' : 'Lugar sin publicar');
   const sees = caresOf(person);
   const cares = sees
     .filter((care) => care !== 'adolescentes' || !sees.includes('ninos'))

@@ -3,8 +3,9 @@
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { spansOf, spoken, voiceFrom } from '@/lib/aloud';
+import { spansOf, spoken } from '@/lib/aloud';
 import { RATES } from '@/lib/reading';
+import { hush as silence, utter, voiceHere, wakeVoices } from '@/lib/speaker';
 import { useReading } from './reading';
 import { Icon } from './symbols';
 import { Button, Inside } from './ui';
@@ -73,16 +74,6 @@ function show(piece: Piece | undefined) {
     });
 }
 
-/** Some browsers bring their voices a moment after they are asked for. */
-const voicesOf = async () => {
-  if (speechSynthesis.getVoices().length) return speechSynthesis.getVoices();
-  await new Promise<void>((done) => {
-    speechSynthesis.addEventListener('voiceschanged', () => done(), { once: true });
-    setTimeout(done, 1500);
-  });
-  return speechSynthesis.getVoices();
-};
-
 type State = 'off' | 'reading' | 'paused' | 'mute';
 
 /**
@@ -103,12 +94,10 @@ export function Listen() {
   const bar = useRef<HTMLElement>(null);
   const main = useRef<HTMLButtonElement>(null);
   const rate = useRef(1);
-  /** Held here while it is said: Chrome forgets one that nobody holds, and never tells that it ended. */
-  const saying = useRef<SpeechSynthesisUtterance>(undefined);
 
   const hush = useCallback(() => {
     turn.current++;
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    silence();
   }, []);
   const stop = useCallback(() => {
     hush();
@@ -127,14 +116,13 @@ export function Listen() {
         if (!piece) return stop();
         at.current = index;
         show(piece);
-        const utterance = new SpeechSynthesisUtterance(piece.said);
-        utterance.voice = voice.current!;
-        utterance.lang = voice.current!.lang;
-        utterance.rate = rate.current;
-        utterance.onend = () => mine === turn.current && next(index + 1);
-        utterance.onerror = () => mine === turn.current && setState('paused');
-        saying.current = utterance;
-        speechSynthesis.speak(utterance);
+        utter(
+          piece.said,
+          voice.current!,
+          rate.current,
+          () => mine === turn.current && next(index + 1),
+          () => mine === turn.current && setState('paused'),
+        );
       };
       setState('reading');
       next(Math.max(0, Math.min(from, pieces.current.length - 1)));
@@ -145,10 +133,7 @@ export function Listen() {
   useEffect(() => {
     rate.current = RATES[reading.voz]!;
   }, [reading.voz]);
-  // Asked for ahead, so that a phone has them at the first press: it only lets a page talk right after one.
-  useEffect(() => {
-    if ('speechSynthesis' in window) speechSynthesis.getVoices();
-  }, []);
+  useEffect(wakeVoices, []);
   // The voice belongs to the window, not to the page: without this it would go on in the next one.
   useEffect(() => {
     window.addEventListener('pagehide', stop);
@@ -166,7 +151,7 @@ export function Listen() {
   const start = async () => {
     if (open) return stop();
     const asked = ++turn.current;
-    voice.current = 'speechSynthesis' in window ? voiceFrom(await voicesOf()) : undefined;
+    voice.current = await voiceHere();
     // They went to another page while the voices came.
     if (asked !== turn.current) return;
     pieces.current = piecesOf(document.querySelector('main')!);

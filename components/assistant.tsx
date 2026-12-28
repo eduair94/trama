@@ -16,12 +16,17 @@ import { chooseEngine, chosenEngine, isKept } from '@/lib/chosen';
 import { eventsOf, lastOf, MAX_QUESTION, type Event as Told } from '@/lib/conversation';
 import { nameOf, type Engine } from '@/lib/engines';
 import { lend, takeBack } from '@/lib/lend';
+import { RATES } from '@/lib/reading';
+import { unlockVoice } from '@/lib/speaker';
 import { plural } from '@/lib/text';
 import { askPuter, canReachPuter, leavePuter, placesOf } from '@/lib/puter';
+import { hushAnswer, sayAnswer } from './aloud';
 import { Chats, KeepInAccount, NewsOfChats } from './chats';
 import { cx } from './cx';
+import { DictationNews, Microphone, useDictation } from './dictation';
 import { EngineChoice, EngineWanted } from './engine';
 import { LendChat } from './lending';
+import { useReading } from './reading';
 import { Sheet, useOpen } from './sheet';
 import { Cross, Icon } from './symbols';
 import { Again, Asked, FromTrama, Questions, Said, Steps } from './turns';
@@ -120,6 +125,10 @@ export function Assistant({
   /** The ones sent since the page opened, by their small copy: whoever asks again sends what can be read. */
   const wholes = useRef(new Map<string, string>());
   const question = turns.findLastIndex(({ by }) => by === 'reader');
+  const dictation = useDictation(box);
+  const [{ voz }] = useReading();
+  /** The question that goes now was said, and its answer is wanted the same way. */
+  const aloud = useRef(false);
 
   async function ask(
     text: string,
@@ -131,6 +140,9 @@ export function Assistant({
     const asked = (text.trim() || (pictures ? ABOUT_IT : '')).slice(0, MAX_QUESTION);
     if (!asked || asking.current) return;
     waits.current = false;
+    hushAnswer();
+    const reads = aloud.current;
+    aloud.current = false;
     let said: Turn[] = [...before, { by: 'reader', text: asked, ...(pictures && { pictures }), ...(seen && { seen }) }];
     // Also when it is the answer with the phones that is asked for again.
     const danger = talks.now().chats.some((chat) => chat.id === id && chat.turns.some(({ only }) => only === 'phones'));
@@ -179,8 +191,10 @@ export function Assistant({
     talks.put(id, all);
     // Only if they said yes to it in this conversation.
     void lend({ id, turns: all });
+    if (reads && answer && !answer.failed) void sayAnswer(answer.text, RATES[voz]!);
   }
   const leave = () => {
+    hushAnswer();
     const work = asking.current;
     asking.current = undefined;
     if (!work) return;
@@ -222,7 +236,11 @@ export function Assistant({
     const onAsked = () => answerWaiting();
     window.addEventListener('storage', onStorage);
     window.addEventListener(ASKED, onAsked);
+    // The voice belongs to the window, not to the page.
+    window.addEventListener('pagehide', hushAnswer);
     return () => {
+      hushAnswer();
+      window.removeEventListener('pagehide', hushAnswer);
       window.removeEventListener('storage', onStorage);
       window.removeEventListener(ASKED, onAsked);
       const work = asking.current;
@@ -262,6 +280,10 @@ export function Assistant({
     // A picture that is still being opened goes with its question, and the question after what was said before.
     if (opening || arriving) return void (waits.current = true);
     if (!box.current!.value.trim() && !added.length) return;
+    if (dictation.finish()) {
+      aloud.current = true;
+      unlockVoice();
+    }
     for (const { small, whole } of added) wholes.current.set(small, whole);
     void ask(box.current!.value, undefined, undefined, added.length ? { pictures: added.map(({ small }) => small) } : {});
     setAdded([]);
@@ -524,9 +546,19 @@ export function Assistant({
                   rows={1}
                   required={!added.length && !opening}
                   maxLength={MAX_QUESTION}
-                  placeholder={added.length ? 'Preguntá algo sobre la imagen' : talking ? 'Preguntá otra cosa' : 'Escribí tu pregunta'}
+                  placeholder={
+                    dictation.listening
+                      ? 'Hablá ahora'
+                      : added.length
+                        ? 'Preguntá algo sobre la imagen'
+                        : talking
+                          ? 'Preguntá otra cosa'
+                          : 'Escribí tu pregunta'
+                  }
                   aria-describedby="pregunta-nota"
                   onKeyDown={onKey}
+                  // What they write is theirs: what is heard would go over it.
+                  onInput={dictation.stop}
                   onPaste={(event) => take(event, event.clipboardData)}
                 />
                 <div className="flex items-end gap-1 pr-1.5 pb-1.5 pl-1.5">
@@ -551,6 +583,7 @@ export function Assistant({
                   >
                     <Icon name="picture" className="size-6" />
                   </Button>
+                  <Microphone dictation={dictation} />
                   <EngineChoice
                     engine={engine}
                     paid={paid}
@@ -579,6 +612,7 @@ export function Assistant({
               <p aria-live="polite" className={opening ? 'pt-1.5 text-center text-small' : 'sr-only'}>
                 {opening ? 'Abriendo la imagen…' : added.length > 0 && plural(added.length, 'imagen agregada', 'imágenes agregadas')}
               </p>
+              <DictationNews dictation={dictation} />
               {refused && (
                 <p role="alert" className="pt-1.5 text-center text-small">
                   {refused}

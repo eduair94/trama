@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { ADMIN, asSomebodyElse, enter } from './enter';
 import { visit } from './ready';
 import { sideways } from './sideways';
+import { hears, listens, quiet, said, SPANISH, talking, withEars, withVoices } from './voices';
 
 const talk = (page: Page) => page.getByRole('region', { name: 'Conversación' });
 const box = (page: Page) => page.getByRole('textbox', { name: /pregunta$/i });
@@ -67,6 +68,71 @@ test('whoever may be in danger gets the phones, and no model', async ({ page }) 
   await ask(page, '¿y con cuántas alcanza?');
   await expect(talk(page).getByText('Lo que contás puede ser urgente')).toHaveCount(2);
   await expect(talk(page)).not.toContainText('Respuesta');
+});
+
+test('a question is said: after a yes, it is written in the box and the reader sends it', async ({ page }) => {
+  await withVoices(page, SPANISH);
+  await withEars(page);
+  await visit(page, '/asistente');
+  await button(page, 'Dictar la pregunta').click();
+  const notice = page.getByRole('dialog', { name: 'Preguntar hablando' });
+  await expect(notice).toContainText('puede mandar el audio a la empresa que lo hace');
+  expect(await listens(page)).toBe(false);
+  await notice.getByRole('button', { name: 'Prefiero escribir' }).click();
+  expect(await listens(page)).toBe(false);
+  await button(page, 'Dictar la pregunta').click();
+  await notice.getByRole('button', { name: 'Usar el micrófono' }).click();
+  await expect(notice).toHaveCount(0);
+  await expect(page.getByText('Te escucho.')).toBeVisible();
+  await hears(page, 'cómo pido la pensión');
+  // A pause to think.
+  await quiet(page);
+  await hears(page, 'por invalidez');
+  await expect(box(page)).toHaveValue('cómo pido la pensión por invalidez');
+  await quiet(page);
+  await quiet(page, 'no-speech');
+  await expect(page.getByText('Revisá lo que se entendió')).toBeVisible();
+  expect(await listens(page)).toBe(false);
+  await expect(talk(page)).toHaveCount(0);
+  // Read aloud only if they say so: somebody may be near.
+  await page.getByRole('checkbox', { name: 'Leer la respuesta en voz alta' }).check();
+  await button(page, 'Preguntar').click();
+  await expect(talk(page)).toContainText('Respuesta 1');
+  await expect.poll(() => talking(page)).toContain('Respuesta 1');
+  await button(page, 'Parar la lectura').click();
+  expect(await talking(page)).toBeUndefined();
+  // One that is written is answered in silence.
+  const before = (await said(page)).length;
+  await ask(page, '¿Y la jubilación?');
+  await expect(talk(page)).toContainText('Respuesta 2');
+  expect((await said(page)).length).toBe(before);
+  await page.reload();
+  // The yes is remembered in this browser.
+  await button(page, 'Dictar la pregunta').click();
+  await expect.poll(() => listens(page)).toBe(true);
+  await hears(page, 'qué es');
+  await box(page).press('End');
+  await page.keyboard.type(' el BPS');
+  await expect(box(page)).toHaveValue('qué es el BPS');
+  expect(await listens(page)).toBe(false);
+});
+
+test('a microphone that cannot be used says why, and where there is none there is no button', async ({ page, browser, baseURL }) => {
+  await withEars(page);
+  await page.addInitScript(() => localStorage.setItem('asistente-voz', '{"yes":"out"}'));
+  await visit(page, '/asistente');
+  await button(page, 'Dictar la pregunta').click();
+  await quiet(page, 'not-allowed');
+  await expect(page.getByText('El navegador no tiene permiso para usar el micrófono.')).toBeVisible();
+  await expect(button(page, 'Dictar la pregunta')).toBeVisible();
+  const other = await browser.newPage({ baseURL });
+  await other.addInitScript(() => {
+    for (const name of ['SpeechRecognition', 'webkitSpeechRecognition']) Object.defineProperty(window, name, { value: undefined });
+  });
+  await visit(other, '/asistente');
+  await expect(button(other, 'Agregar una imagen')).toBeVisible();
+  await expect(button(other, 'Dictar la pregunta')).toHaveCount(0);
+  await other.close();
 });
 
 test('a double press asks, and does not stop it', async ({ page }) => {
@@ -403,6 +469,8 @@ test('only the page of the assistant may talk to Puter, and it is always a docum
   const policyOf = async (path: string) => (await request.get(path)).headers();
   expect((await policyOf('/asistente'))['content-security-policy']).toContain('https://api.puter.com');
   expect((await policyOf('/asistente'))['cross-origin-opener-policy']).toBe('same-origin-allow-popups');
+  expect((await policyOf('/asistente'))['permissions-policy']).toContain('microphone=(self)');
+  expect((await policyOf('/guia'))['permissions-policy']).toContain('microphone=()');
   expect((await policyOf('/guia'))['content-security-policy']).not.toContain('puter');
   expect((await policyOf('/guia'))['cross-origin-opener-policy']).toBe('same-origin');
   await visit(page, '/guia');
@@ -418,6 +486,8 @@ for (const [name, size, scheme] of [
   ['angosta', { width: 320, height: 640 }, 'light'],
 ] as const)
   test(`a conversation can be read by everybody, ${name}`, async ({ page }) => {
+    await withVoices(page, SPANISH);
+    await withEars(page);
     await page.setViewportSize(size);
     await page.emulateMedia({ colorScheme: scheme });
     await visit(page, '/asistente');
@@ -460,6 +530,12 @@ for (const [name, size, scheme] of [
     await ask(page, 'Si se cae, ¿dónde leo de la pensión por invalidez?');
     await expect(page.getByRole('heading', { name: 'Elegí quién te contesta' })).toBeVisible();
     await look('elegir');
+    await button(page, 'Dictar la pregunta').click();
+    await expect(page.getByRole('dialog', { name: 'Preguntar hablando' })).toBeVisible();
+    await look('microfono');
+    await page.getByRole('button', { name: 'Usar el micrófono' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await look('escucha');
   });
 
 test('the box never covers what the keyboard is on', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { spansOf, spoken, voiceFrom } from '@/lib/aloud';
+import { sentencesOf, spansOf, spoken, voiceFrom } from '@/lib/aloud';
 import { changesIn, cookieValue, questions, RATES, READING, readingCookie, readingFrom, readingMarks, USUAL } from '@/lib/reading';
 
 describe('read aloud', () => {
@@ -25,6 +25,13 @@ describe('read aloud', () => {
     expect(spoken('Al 911 o al 098 156 471.')).toBe('Al 9 1 1 o al 0 9 8, 1 5 6, 4 7 1.');
     expect(spoken('En 2026 fueron 15 días')).toBe('En 2026 fueron 15 días');
   });
+  test('an answer is said without its marks nor its addresses', () =>
+    expect(sentencesOf('Mirá **esto**. Está en [la guía](/guia#a).\n\n- Llamá al ***0767**\n- Es gratis')).toEqual([
+      'Mirá esto.',
+      'Está en la guía.',
+      'Llamá al asterisco 0 7 6 7',
+      'Es gratis',
+    ]));
   test('only a voice that lives in the device, the closest to ours first', () => {
     const voice = (lang: string, localService = true) => ({ lang, localService });
     expect(voiceFrom([voice('es-ES'), voice('en-US'), voice('es_US'), voice('es-AR', false)])?.lang).toBe('es_US');

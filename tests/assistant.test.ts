@@ -173,6 +173,18 @@ describe('somebody who may be in danger', () => {
     expect(said.text).toMatch(/0800 0767[^]*\*0767[^]*911/);
     expect(asked).toHaveLength(0);
   });
+  test('and who to call when somebody hurts or threatens them, which is not the same number', async () => {
+    const { reply: said } = await ask('mi pareja amenaza con matarme');
+    expect(said.text).toMatch(/0800 0767[^]*911[^]*0800 4141[^]*\*4141[^]*0800 5050/);
+    expect(asked).toHaveLength(0);
+    expect((await ask('no quiero vivir más')).reply.text).not.toContain('4141');
+  });
+  test('and, under the phones, where to go for what they asked; never a medicine, a figure or the news', async () => {
+    const { reply: said } = await ask('no quiero vivir más, ¿me corresponde la pensión por invalidez?');
+    expect((said.from as { href: string }[]).slice(0, 2).map(({ href }) => href)).toEqual(['/ayuda', '/familias']);
+    expect(said.from.length).toBeLessThanOrEqual(5);
+    for (const { href } of said.from) expect(href).toMatch(/^\/(ayuda|beneficios|servicios|que-hacer|familias|consulta|guia|internacion)/);
+  });
   test('also when only the detector of OpenAI sees it, whatever the model wrote', async () => {
     flagged = true;
     script = [answer({ answer: 'Texto del modelo.' })];

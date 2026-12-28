@@ -2,45 +2,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { visit } from './ready';
 import { sideways } from './sideways';
+import { endOne, said, SPANISH, talking, withVoices, type Fake } from './voices';
 
 const listen = (page: Page) => page.locator('main').getByRole('button', { name: 'Escuchar' });
 const bar = (page: Page) => page.getByRole('region', { name: 'Lectura en voz alta' });
 const better = (page: Page) => page.locator('main').getByRole('button', { name: 'Leer mejor' });
 const panel = (page: Page) => page.getByRole('dialog', { name: 'Leer mejor' });
-
-/** Stands for the voices of a device, which this browser has none of. It says nothing until `endOne` is called. */
-const withVoices = (page: Page, voices: { lang: string; localService: boolean }[]) =>
-  page.addInitScript((has) => {
-    const said: SpeechSynthesisUtterance[] = [];
-    let current: SpeechSynthesisUtterance | undefined;
-    class Utterance {
-      constructor(public text: string) {}
-    }
-    const synthesis = Object.assign(new EventTarget(), {
-      getVoices: () => has,
-      speak: (one: SpeechSynthesisUtterance) => void said.push((current = one)),
-      cancel: () => (current = undefined),
-    });
-    Object.defineProperty(window, 'speechSynthesis', { value: synthesis });
-    Object.assign(window, {
-      SpeechSynthesisUtterance: Utterance,
-      said: () => said.map(({ text, rate, lang }) => ({ text, rate, lang })),
-      talking: () => current?.text,
-      endOne: () => current?.onend?.({} as SpeechSynthesisEvent),
-    });
-  }, voices);
-interface Fake {
-  said: () => { text: string; rate: number; lang: string }[];
-  talking: () => string | undefined;
-  endOne: () => void;
-}
-const said = (page: Page) => page.evaluate(() => (window as unknown as Fake).said());
-const talking = (page: Page) => page.evaluate(() => (window as unknown as Fake).talking());
-const endOne = (page: Page) => page.evaluate(() => (window as unknown as Fake).endOne());
-const SPANISH = [
-  { lang: 'es-AR', localService: false },
-  { lang: 'es-MX', localService: true },
-];
 
 test.describe('the page is read aloud', () => {
   test('from its title, marking the sentence, with a voice of the device', async ({ page }) => {

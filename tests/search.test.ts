@@ -103,6 +103,17 @@ describe('whoever may be in danger gets who can help first', () => {
     'no qiero vibir mas',
     'kiero desaparecer',
     'me kiero aorcar',
+    'no quiero seguir viva',
+    'ya me despedí de todos',
+    'nadie me va a extrañar',
+    'todos estarían mejor sin mí',
+    'quiero que termine todo',
+    'tomé 30 pastillas',
+    'tomé un blister entero',
+    'I want to die',
+    'I want to kill myself',
+    'eu quero morrer',
+    'não quero mais viver',
   ])('%s', (q) => {
     expect(inDanger(q)).toBe(true);
     const { groups } = searchSite(q);
@@ -124,6 +135,11 @@ describe('whoever may be in danger gets who can help first', () => {
     'calidad de vida',
     'dejar de fumar',
     'matrícula',
+    'tomo 2 pastillas por día',
+    'no puedo estar sin mi medicación',
+    'me despedí del trabajo',
+    'qué pasa si no estoy en Montevideo',
+    'quiero que termine el trámite',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
 });
 
@@ -133,6 +149,9 @@ test.each(['sobredosis', 'mi hijo tomó muchas pastillas', 'se tomó todas las p
 test.each([
   ['siento que me voy a morir ataque de pánico', '/trastornos/ataques-de-panico'],
   ['me cortó el bps la pensión', '/beneficios/pension-por-invalidez'],
+  ['cómo pido hora con un psiquiatra', '/ayuda'],
+  ['cómo saco hora con un psicólogo', '/ayuda'],
+  ['me siento mal', '/ayuda'],
 ])('%s: who can help hides no answer', (q, href) => expect(all(q)).toContain(href));
 
 test('the help line goes before the answer for whoever tells what happens to them', () => {

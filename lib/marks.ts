@@ -15,6 +15,9 @@ export function bitsOf(line: string, strong?: boolean): Bit[] {
   return [...bitsOf(line.slice(0, found.index), strong), ...inner, ...bitsOf(line.slice(found.index + whole.length), strong)];
 }
 
+/** A star that belongs to a phone, as some models write it: `**\\*1997**` and `** *1997**` are both ***1997**. */
+const tidy = (text: string) => text.replaceAll('\\*', '*').replace(/\*\* +(\*\d[\d ]*)\*\*/g, '**$1**');
+
 const ITEM = /^\s*[-*•]\s+(.*)$/;
 const STEP = /^\s*(\d{1,2})[.)]\s+(.*)$/;
 const TITLE = /^#{1,6}\s+(.*)$/;
@@ -27,7 +30,7 @@ export function blocksOf(text: string): Block[] {
     if (last?.kind === kind) last.items.push(bitsOf(words));
     else blocks.push({ kind, items: [bitsOf(words)], ...(from && { from }) });
   };
-  for (const line of text.split('\n')) {
+  for (const line of tidy(text).split('\n')) {
     const words = line.trim();
     if (!words) {
       together = false;
@@ -57,7 +60,7 @@ export const withLinks = (text: string, to: (href: string) => string | undefined
 
 /** An answer without its marks, to copy it. Links keep their address. */
 export const withoutMarks = (text: string, home: string) =>
-  text
+  tidy(text)
     .replace(new RegExp(LINK, 'g'), (_, words: string, href: string) => `${words} (${href.startsWith('/') ? home : ''}${href})`)
     .replaceAll('**', '')
     .replace(/^#+\s+/gm, '');

@@ -28,7 +28,18 @@ import { centreBySlug } from './inpatient';
 import { PAGES, type PagePath } from './pages';
 import { findPassages, isIndexed, readPage } from './passages';
 import { processStatus, statusOf, STATUSES, type Source } from './processes';
-import { CARES, caresOf, findPsychiatrists, hasWork, KINDS, PSYCHIATRISTS, titlesOf, type Care, type Kind } from './psychiatrists';
+import {
+  CARES,
+  caresOf,
+  findPsychiatrists,
+  hasWork,
+  KINDS,
+  PSYCHIATRISTS,
+  seesOnline,
+  titlesOf,
+  type Care,
+  type Kind,
+} from './psychiatrists';
 import { findWorks, RESEARCH } from './research';
 import { isNotNow, searchSite } from './search';
 import {
@@ -182,8 +193,9 @@ const personCard = (person: Person) => ({
       places: places.map(({ name, department, hours, note }) => ({ name, department, ...(hours && { hours }), ...(note && { note }) })),
       source: institution(key).source.url,
     })),
-    ...person.own.map(({ clinic, places, online, phone, site, price, source }) => ({
+    ...person.own.map(({ clinic, about, places, online, phone, site, price, source }) => ({
       institution: clinic ?? 'Consulta particular',
+      says: about,
       places: places.map(({ name, address, department }) => ({ name, ...(address && { address }), department })),
       ...(online && { online }),
       ...(phone && { phone }),
@@ -385,11 +397,21 @@ export const TOOLS: Tool[] = [
         },
       ).optional(),
       sees: oneOf(Object.keys(CARES) as Care[], 'Who they see.', CARES).optional(),
+      online: z
+        .boolean()
+        .optional()
+        .describe('true: only those who publish that they see patients by video call. They may be anywhere: leave department out.'),
       page,
     }),
-    run: ({ name, department, works_in, sees, page: at }) => ({
-      ...paged(findPsychiatrists({ q: name, depto: department, donde: works_in, edad: sees }).map(personCard), at, 10),
-      note: `Listed by the register of the Ministry and by what institutions publish. Being here is not a recommendation.${department ? ` Many institutions do not publish who works there, so there may be more in ${department} than these.` : ''}`,
+    run: ({ name, department, works_in, sees, online, page: at }) => ({
+      ...paged(
+        findPsychiatrists({ q: name, depto: department, donde: works_in, edad: sees })
+          .filter((person) => !online || seesOnline(person))
+          .map(personCard),
+        at,
+        10,
+      ),
+      note: `Listed by the register of the Ministry and by what institutions publish. Being here is not a recommendation.${online ? ' Few publish whether they see patients by video call: a provider may offer it without saying so.' : ''}${department ? ` Many institutions do not publish who works there, so there may be more in ${department} than these.` : ''}`,
     }),
   }),
   tool({
@@ -617,7 +639,7 @@ export const inputProblems = (error: z.ZodError) =>
   error.issues.map(({ path, message }) => `${path.join('.') || 'input'}: ${message}`).join('; ');
 
 /** What the plugin, the skill and the MCP registry say too (`tests/plugin.test.ts`). It goes up when a tool or the skill changes. */
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 /** For whoever uses any of the tools, a model above all. */
 export const INSTRUCTIONS = `${SITE.name} (${SITE.url}) publishes information on mental health in Uruguay: where to get help, services, benefits, rights, psychiatrists, official commitments, research and news, each fact with its source. Everything here is read only and in Spanish.

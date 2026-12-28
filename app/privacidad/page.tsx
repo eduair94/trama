@@ -108,6 +108,13 @@ export default async function Privacy() {
           </p>
         </>
       )}
+      <h3 id="voz">Si preguntás hablando</h3>
+      <p>
+        El que pasa tu voz a texto es tu navegador, y sólo después de que toques el micrófono y digas que sí. Según cuál uses, puede mandar
+        el audio a la empresa que lo hace, por ejemplo Google, Apple o Microsoft, que lo trata según sus condiciones. Si puede entenderte en
+        tu aparato, usamos eso y el audio no sale de él. Trama no recibe el audio: le llega el texto cuando tocás enviar, como si lo
+        hubieras escrito. Para leerte una respuesta usamos sólo voces instaladas en tu aparato.
+      </p>
       <h3 id="copias">Si nos dejás leer una para mejorar</h3>
       <p>
         Sólo pasa si decís que sí, y vale para esa conversación. Guardamos una copia de lo que ya hablaste en ella y de lo que sigas
