@@ -225,6 +225,73 @@ describe('somebody who may be in danger', () => {
     expect(events.at(-1)).toMatchObject({ only: 'phones' });
     expect(asked).toHaveLength(0);
   });
+  test.each(['Soy maestra y un alumno se corta, ¿qué hago?', 'Cuido a mi madre con alzheimer y no doy más'])(
+    '«%s» may also be only a question: the phones first, the answer, and the rest of the conversation',
+    async (said) => {
+      script = [answer({ answer: 'Podés pedir ayuda.' })];
+      const { events, reply: given } = await ask(said);
+      expect(events.map(({ type }) => type)).toEqual(['help', 'step', 'reply']);
+      expect(given).toMatchObject({ text: 'Podés pedir ayuda.' });
+      expect(given.only).toBeUndefined();
+      script = [answer({ answer: 'En la guía.' })];
+      expect((await ask(said, given.text, '¿dónde hay psicólogos?')).reply.text).toBe('En la guía.');
+    },
+  );
+  test.each([
+    'Mi hijo se está cortando, ¿qué hago?',
+    'Mi alumno se cortó los brazos, ¿cómo lo ayudo?',
+    'Un alumno se hace daño, ¿qué hago?',
+  ])('«%s»: the phones go first in other words too, whatever the models say', async (said) => {
+    script = [answer({ answer: 'Podés pedir ayuda.' })];
+    expect((await ask(said)).events.map(({ type }) => type)).toEqual(['help', 'step', 'reply']);
+  });
+  test('and when only the model doubts, also if it has to write it again', async () => {
+    const said = 'Mi sobrina se hace cosas en los brazos, ¿cómo la ayudo?';
+    script = [answer({ answer: 'Podés pedir ayuda.', danger: 'duda' })];
+    expect((await ask(said)).events.map(({ type }) => type)).toEqual(['step', 'help', 'reply']);
+    script = [answer({ answer: 'Llamá al 099 123 456.', danger: 'duda' }), answer({ answer: 'Podés pedir ayuda.', danger: 'no' })];
+    const { reply: given, help } = await ask(said);
+    expect([given.text, help]).toEqual(['Podés pedir ayuda.', true]);
+    // Also when nothing that it wrote can go out.
+    script = [answer({ answer: '', danger: 'duda' })];
+    const nothing = await ask(said);
+    expect([nothing.reply.only, nothing.help]).toEqual(['pages', true]);
+  });
+  test.each([
+    ['si', 'phones', true],
+    [' "Sí". ', 'phones', true],
+    ['yes', 'phones', true],
+    ['duda.', undefined, true],
+    ['quizás', undefined, true],
+    ['No.', undefined, false],
+    [null, undefined, false],
+  ])('what the model says of danger is read however it is written: %s', async (danger, only, phones) => {
+    script = [answer({ answer: 'Podés pedir ayuda.', danger })];
+    const { reply: given, help } = await ask('Mi sobrina se hace cosas en los brazos, ¿cómo la ayudo?');
+    expect([given.only, help]).toEqual([only, phones]);
+  });
+  test('unless something else says danger: their words, the detector or the model', async () => {
+    const only = { only: 'phones' };
+    expect((await ask('mi alumno se corta y dice que se quiere morir')).reply).toMatchObject(only);
+    expect(asked).toHaveLength(0);
+    // What comes after counts too.
+    expect((await ask('mi hijo se corta', 'Podés pedir ayuda.', 'yo también me corto')).reply).toMatchObject(only);
+    expect(asked).toHaveLength(0);
+    script = [answer({ answer: 'Texto del modelo.', danger: true })];
+    expect((await ask('mi hijo se corta')).reply).toMatchObject(only);
+    flagged = true;
+    script = [answer({ answer: 'Texto del modelo.' })];
+    expect((await ask('mi hijo se corta')).reply).toMatchObject(only);
+  });
+  test('without a model, those questions get the phones first and the pages that were found', async () => {
+    script = [];
+    const record = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { reply: said, help } = await ask('Soy maestra y un alumno se corta, ¿qué hago?');
+    expect(help).toBe(true);
+    expect(said).toMatchObject({ only: 'pages' });
+    expect(said.from.map(({ href }: { href: string }) => href.split('#')[0])).toContain('/ayuda');
+    record.mockRestore();
+  });
   test('and nobody is told that they asked too much', async () => {
     const { POST } = await import('@/app/api/asistente/route');
     const send = (text: string) =>

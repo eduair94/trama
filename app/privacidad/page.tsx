@@ -187,7 +187,8 @@ export default async function Privacy() {
       </p>
       <p>
         Antes de mandar una pregunta, un programa nuestro mira si suena a que alguien corre peligro. Si es así, no se la mandamos a nadie:
-        aparecen los teléfonos de ayuda. A veces, y siempre que se trate de una imagen, lo nota recién el modelo, cuando ya la recibió.
+        aparecen los teléfonos de ayuda. Si es una duda, como cuando preguntás por otra persona que se lastima, aparecen los teléfonos y la
+        pregunta se manda igual. A veces, y siempre que se trate de una imagen, el peligro lo nota recién el modelo, cuando ya la recibió.
       </p>
       <h2>Si te suscribís</h2>
       <p>

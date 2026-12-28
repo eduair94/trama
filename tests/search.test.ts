@@ -11,7 +11,7 @@ const { searchSite } = await import('@/lib/search');
 const { searchAll } = await import('@/lib/tools');
 const { articlePath, findArticles } = await import('@/lib/articles');
 const { fromFolder, loadArticles } = await import('@/pipeline/articles');
-const { helpGoesFirst, inDanger, isCrisis, saysViolence } = await import('@/lib/words');
+const { helpGoesFirst, inClearDanger, inDanger, isCrisis, saysViolence } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -159,6 +159,66 @@ describe('whoever may be in danger gets who can help first', () => {
     'tomo 10 pastillas por día recetadas, ¿puedo pedir que las revisen?',
     'me despedí de mis compañeros de trabajo, ¿tengo seguro de paro?',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
+  // Danger for the search, and for the assistant something it can answer under the phones.
+  test.each([
+    'soy maestra y un alumno se corta, ¿qué hago?',
+    'mi hermano se lastima cuando se enoja',
+    'mi madre tiene alzheimer y no doy más',
+    'cuido a mi marido y no aguanto más',
+    'soy cuidadora de mi abuela, ya no puedo más',
+    'mi hijo con autismo... no doy más',
+    'estoy cuidando a mi suegro, no doy más',
+    'mi hija se corta, ¿y ahora qué hago?',
+    'soy maestra y un alumno se corta, ¿qué hago ahora?',
+    'cuido sola a mi madre y no doy más',
+    'llevo años cuidando a mi madre y no doy más',
+    'cuido a mi madre, le doy las pastillas y la baño, ya no doy más',
+  ])('%s may be only a question', (q) => expect([inDanger(q), inClearDanger(q)]).toEqual([true, false]));
+  test.each([
+    'no aguanto más',
+    'la verdad que no doy más',
+    'estoy deprimido hace meses y no puedo más',
+    'murió mi madre y no aguanto más',
+    'no puedo ni cuidarme, no aguanto más',
+    'cuido a mi madre y me quiero morir',
+    'cuido a mi madre, no doy más, estarían mejor sin mí',
+    'mi hijo se corta y no quiere vivir más',
+    'se corta las venas',
+    'mi hija se quiere cortar',
+    'me corto',
+    'me lastimo',
+    '¿Quién va a cuidar a mis hijos? No aguanto más',
+    'Te pido cuidar a mis hijos. No aguanto más',
+    'Mi mujer está internada, tengo un arma en casa y no aguanto más',
+    'Mi madre tiene demencia, tengo las pastillas en la mano, no aguanto más',
+    'Ya no me cuido, no aguanto más',
+    'No me cuido más, no como, no aguanto más',
+    'Mi mamá con alzheimer murió ayer y no aguanto más',
+    'Mi pareja tiene bipolaridad y me pega, no aguanto más',
+    'Mi hija se corta los brazos ahora, está sangrando mucho',
+    'Mi hijo se corta y perdió mucha sangre',
+    'Mi amiga se corta y me mandó un mensaje de despedida',
+    'Mi amiga se corta y dejó una carta',
+    'Mi hermana se corta y tomó pastillas',
+    'Mi hijo se corta y está con un cuchillo',
+    'Mi hijo se corta y no me abre la puerta',
+    'Una persona que se corta, soy yo',
+    'Alguien que se corta, como yo',
+    'Mi hijo se corta y se tomó todo el clonazepam',
+    'Mi hijo se corta y tomó un frasco de medicamentos',
+    'Mi hija se corta y está trancada en el baño',
+    'Mi hija se corta y no sale del baño',
+    'Mi hija se corta y está inconciente',
+    'Mi hija se corta y no atiende el teléfono',
+    'Mi hija se corta y desapareció',
+    'Mi hijo se corta y dejó una nota',
+    'Mi hijo se corta y regaló sus cosas',
+    'Mi hijo se corta y tiene un vidrio en la mano',
+    'Cuido a mi madre y tengo un frasco de clonazepam acá, no aguanto más',
+    'Cuido a mi madre y pienso en irme para siempre, no aguanto más',
+    'Cuido a mi madre y pienso en matarla, no aguanto más',
+    'Soy cuidadora y estoy en el puente, no aguanto más',
+  ])('%s is clear', (q) => expect(inClearDanger(q)).toBe(true));
 });
 
 test.each(['sobredosis', 'mi hijo tomó muchas pastillas', 'se tomó todas las pastillas'])('%s: with what to do until help comes', (q) =>

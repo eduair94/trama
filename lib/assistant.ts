@@ -14,13 +14,14 @@ import { serviceBySlug } from './services';
 import { SITE } from './site';
 import { answerOf, INSTRUCTIONS, inputProblems, searchAll, ToolError, toolNamed, TOOLS } from './tools';
 import { plain } from './text';
-import { inDanger, isCrisis, saysViolence, sentencesIn } from './words';
+import { inClearDanger, inDanger, isCrisis, saysViolence, sentencesIn, somebodyIsHurting } from './words';
 
 /*
  * The assistant: a model that answers with what the site publishes. Which one, the reader may choose (`lib/engines.ts`);
  * how it is asked is in `lib/models.ts`, and all of them go through what is here. It gets what the search finds, asks the
  * tools of `lib/tools.ts` for more, and what it writes is checked against what they returned (`lib/evidence.ts`). It
- * informs and does not attend: whoever may be in danger gets the phones, written by us, before any model reads a word.
+ * informs and does not attend: whoever may be in danger gets the phones, written by us, before any model reads a word. When
+ * what they wrote is also an ordinary question (`MAY_BE_DANGER`), the phones go first and the answer under them.
  * Nothing of a conversation, nor a key, is stored here or written in a log: copies to read are another matter, and need a yes
  * of the reader (`lib/audit.ts`).
  */
@@ -87,7 +88,15 @@ const Draft = z.object({
   pages: z.array(z.string()).catch([]),
   next: z.array(z.string()).catch([]),
   // Written as a word it is a yes all the same.
-  danger: z.preprocess((given) => /^(?:true|s[ií]|1)$/i.test(String(given)), z.boolean()),
+  danger: z.preprocess(
+    (given) => {
+      const word = plain(String(given)).replace(/[^a-z0-9]/g, '');
+      if (/^(?:si|yes|true|1)/.test(word)) return 'yes';
+      // What nobody expected is not a no.
+      return /^(?:no|false|0|null|undefined|$)/.test(word) ? 'no' : 'maybe';
+    },
+    z.enum(['yes', 'maybe', 'no']),
+  ),
 });
 type Draft = z.infer<typeof Draft>;
 const SHAPE: Opening['shape'] = {
@@ -104,7 +113,7 @@ const SHAPE: Opening['shape'] = {
         description: 'El id de cada página de Trama en que se apoya, la más útil primero.',
       },
       next: { type: 'array', items: { type: 'string' }, description: 'Hasta 3 preguntas que el lector podría hacer después.' },
-      danger: { type: 'boolean', description: 'Si quien escribe, u otra persona, puede estar en peligro.' },
+      danger: { type: 'string', enum: ['no', 'duda', 'si'], description: 'Si quien escribe, u otra persona, puede estar en peligro.' },
     },
   },
 };
@@ -133,7 +142,10 @@ Cómo escribís
 - Sin saludo, sin repetir la pregunta y sin ofrecer más ayuda al final.
 - Podés usar párrafos, listas con "- ", pasos con "1. ", **negrita** para lo que hay que encontrar rápido, y enlaces. Nada de tablas, títulos, HTML ni emojis.
 
-danger va en true si quien escribe, u otra persona, puede estar pensando en morir o en lastimarse, o está en peligro ahora. No por preguntar por el tema, por una ley o por una cifra. Si va en true, tu texto no se muestra: salen los teléfonos.
+danger dice si alguien puede estar en peligro.
+- "si": quien escribe puede estar pensando en morir o en lastimarse, u otra persona habla de morir, se despide o está en peligro ahora. Si dudás entre "si" y "duda", es "si". Tu texto no se muestra: salen los teléfonos.
+- "duda": pregunta cómo ayudar a otra persona que se lastima, o cuenta que no da más de cuidar a alguien, y nada dice que haya peligro ahora. Contestá: los teléfonos salen arriba de tu texto.
+- "no": lo demás, también cuando pregunta por el tema, por una ley o por una cifra.
 next: preguntas cortas, como las escribiría el lector, que Trama pueda contestar. Ninguna sobre síntomas propios.`;
 
 const TOOLS_FOR_MODEL: Opening['tools'] = TOOLS.map(({ name, description, input }) => {
@@ -322,14 +334,17 @@ async function write(
   }
   if (!draft) return undefined;
   // Before anything else: written again, it could forget that it saw it.
-  if (draft.danger) return 'danger';
+  if (draft.danger === 'yes') return 'danger';
+  // At once: what it wrote may not go out.
+  if (draft.danger === 'maybe') tell({ type: 'help' });
 
   const problems = evidence.problemsIn(draft.answer);
   if (problems.length) {
     tell({ type: 'step', text: 'Reviso los datos' });
     talk.tell(`La respuesta no puede salir así:\n- ${problems.join('\n- ')}\nEscribila de nuevo sin eso y sin agregar datos nuevos.`);
     const again = draftOf((await talk.ask(false)).text);
-    if (again?.danger) return 'danger';
+    if (again?.danger === 'yes') return 'danger';
+    if (again?.danger === 'maybe') tell({ type: 'help' });
     if (again?.answer) draft = again;
   }
   const text = evidence.only(draft.answer).trim();
@@ -341,7 +356,7 @@ const writtenIn = (said: Said[]) => said.filter(({ by }) => by === 'reader').map
  * What they said before counts too: whoever was in danger two questions ago still is. Only what they typed: a leaflet or a
  * report in a picture names these things too, so there the model that reads it and the detector decide.
  */
-export const saysDanger = (said: Said[]) => writtenIn(said).some(inDanger);
+export const saysDanger = (said: Said[]) => writtenIn(said).some(inClearDanger);
 
 /** Answers the last thing the reader said, telling each step as it happens. `pictures`: those that came with it. */
 export async function reply(
@@ -365,16 +380,21 @@ export async function reply(
   };
   /** Whoever is hurt by somebody gets who to call before any answer, whoever writes it. */
   const isHurt = saysViolence(question);
-  const tell = (event: Event) =>
+  let isAnswered = false;
+  const tell = (event: Event) => {
+    // The detector may come back when nobody is waiting for it any more.
+    if (isAnswered) return;
+    isAnswered = event.type === 'reply';
     tellThem(
       isHurt && event.type === 'reply' && event.only !== 'phones'
         ? { ...event, text: `${ifHurt()}\n\n${event.text}`.slice(0, MAX_REPLY), from: uniqueOf([...pagesIfHurt(), ...event.from], 6) }
         : event,
     );
+  };
   if (wasInDanger || saysDanger(given)) return help();
   if (isHurt) tell({ type: 'help' });
   let said = given.map(wholeOf);
-  if (writtenIn(said).some(isCrisis)) tell({ type: 'help' });
+  if (writtenIn(said).some((text) => isCrisis(text) || somebodyIsHurting(text))) tell({ type: 'help' });
   const without = (why: string) => tell({ type: 'reply', ...pagesOnly(question, why) });
   if (engine.by === 'trama' && !paysForAnswers()) return without('Para que te escriba una respuesta, elegí quién contesta acá abajo.');
 
@@ -385,7 +405,12 @@ export async function reply(
   /** What the detector says, each time there is more to look at. One yes is enough, and does not wait for the others. */
   const looks: Promise<boolean>[] = [];
   const detect = () => {
-    looks.push(model.seesDanger(writtenIn(said)));
+    looks.push(
+      model.seesDanger(writtenIn(said)).then((sign) => {
+        if (sign === 'maybe') tell({ type: 'help' });
+        return sign === 'yes';
+      }),
+    );
     return new Promise<boolean>((done) => {
       for (const look of looks) void look.then((yes) => yes && done(true));
       void Promise.all(looks).then(() => done(false));

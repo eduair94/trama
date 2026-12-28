@@ -267,6 +267,23 @@ const withPuter = (page: Page) =>
     });
   });
 
+test('a question that may hide danger gets the phones first, its answer and the next ones', async ({ page }) => {
+  await visit(page, '/asistente');
+  await ask(page, 'Soy maestra y un alumno se corta, ¿qué hago?');
+  await expect(talk(page)).toContainText('Respuesta 1');
+  await expect(talk(page)).not.toContainText('Lo que contás puede ser urgente');
+  const line = await talk(page).locator('a[href="tel:08000767"]').first().boundingBox();
+  expect(line!.y).toBeLessThan(
+    (await talk(page)
+      .getByText(/Respuesta 1/)
+      .first()
+      .boundingBox())!.y,
+  );
+  await ask(page, QUESTION);
+  await expect(talk(page).getByText('Lo que contás puede ser urgente')).toHaveCount(0);
+  await expect(talk(page)).toContainText('Respuesta 2');
+});
+
 test('Puter answers in the browser, and leaving it leaves nothing', async ({ page }) => {
   await withPuter(page);
   await visit(page, '/asistente');
