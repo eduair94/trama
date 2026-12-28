@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { GET } from '@/app/api/psiquiatras/route';
 import { INSTITUTIONS } from '@/content/institutions';
 import { LINKEDIN } from '@/content/linkedin';
@@ -53,6 +53,7 @@ import {
   parseMp,
   parseRegister,
   parseSummum,
+  readAgain,
   restOf,
   shrank,
   withComma,
@@ -392,6 +393,50 @@ describe('the list', () => {
 });
 
 describe('what the weekly run watches', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const card = '<title>Psiquiatría</title><div class="especialista-card"><h3>Dra. Ana Prueba</h3></div>';
+  /** Each page is what the site answers once; the last one stays. */
+  const answers = (...pages: string[]) => {
+    const site = vi.fn(async () => new Response(pages.length > 1 ? pages.shift() : pages[0]));
+    vi.stubGlobal('fetch', site);
+    return site;
+  };
+  const adults = async (get: (url: string) => Promise<string>) => {
+    const rows = parseGremeda(await get('https://example.org/'), 'adultos');
+    if (!rows.length) throw new Error('la lista "adultos" vino vacía');
+    return rows;
+  };
+  test('a list that comes empty once is read again, and the log says what had arrived', async () => {
+    const site = answers('<title>Error 500</title>', card);
+    const { found, error, stumbles } = await readAgain(adults, [0, 0]);
+    expect(found).toMatchObject([{ family: 'Prueba' }]);
+    expect(error).toBeUndefined();
+    expect(stumbles).toEqual(['la lista "adultos" vino vacía (llegó "Error 500", 24 caracteres)']);
+    expect(site).toHaveBeenCalledTimes(2);
+  });
+  test('a list that stays empty is still a failure', async () => {
+    const site = answers('<title>Otra página</title>');
+    const { found, error, stumbles } = await readAgain(adults, [0, 0]);
+    expect(found).toBeUndefined();
+    expect(error?.message).toContain('vino vacía');
+    expect(stumbles).toHaveLength(3);
+    expect(site).toHaveBeenCalledTimes(3);
+  });
+  test('a site that ends up not answering does not hide a list that was empty', async () => {
+    answers('<title>Otra página</title>', '<title>One moment, please...</title>');
+    const { error, stumbles } = await readAgain(adults, [0, 0]);
+    expect(error?.message).toContain('vino vacía');
+    expect(stumbles[2]).toContain('One moment');
+  });
+  test('a broken answer is not quoted in the log, which is public', async () => {
+    answers('Ana Prueba');
+    const { stumbles } = await readAgain(async (get) => JSON.parse(await get('https://example.org/')) as unknown, []);
+    expect(stumbles).toEqual(['no se entiende la respuesta (llegó "", 10 caracteres)']);
+  });
+  test('the waiting page of an institution is not an empty list', async () => {
+    answers('<title>One moment, please...</title>');
+    expect((await readAgain(adults, [])).stumbles).toEqual(['devolvió otra cosa: "One moment, please..."']);
+  });
   test('a page that loses many people at once is not believed', () => {
     expect([shrank(40, 30), shrank(40, 20), shrank(1, 0), shrank(10, 5), shrank(0, 0)]).toEqual([false, true, true, true, false]);
     const seen = (care: Care) => ({ ...DIRECTORY.people[0]!, practices: [{ institution: 'cosem' as const, care: [care], places: [] }] });
