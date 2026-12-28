@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DOOR_ERRORS, PanelDoor } from '@/components/panel-door';
 import { Body, Bullets, Columns, Cover, Day, Entries, Entry, Heading, Outside, Row, Section, Small } from '@/components/ui';
+import { copiesWaiting } from '@/lib/audit';
 import { dayOf } from '@/lib/dates';
 import { health } from '@/lib/health';
 import { opinionsToCheck } from '@/lib/opinions';
@@ -38,6 +39,7 @@ function Hub() {
   const waits = [
     { href: '/revision#frenadas', name: 'Notas frenadas', n: waiting.held },
     { href: '/revision#mensajes', name: 'Mensajes sin atender', n: waiting.messages },
+    { href: '/revision#conversaciones', name: 'Conversaciones con la IA sin leer', n: copiesWaiting() },
     { href: '/revision#opiniones', name: 'Opiniones por leer', n: opinionsToCheck().length },
     { href: '/revision#sin-revisar', name: 'Notas publicadas sin revisar', n: unreviewed() },
   ];

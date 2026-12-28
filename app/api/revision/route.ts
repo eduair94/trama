@@ -1,3 +1,4 @@
+import { copyRead } from '@/lib/audit';
 import { get, now, run, transaction } from '@/lib/db';
 import { decideOpinion } from '@/lib/opinions';
 import { field, formOf, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/requests';
@@ -60,6 +61,11 @@ export async function POST(request: Request) {
   if (action === 'mostrar-opinion' || action === 'no-mostrar') {
     decideOpinion(field(form, 'opinion', 100), field(form, 'palabras', 64), action === 'mostrar-opinion');
     return goTo('/revision?estado=opinion');
+  }
+
+  if (action === 'conversacion-leida') {
+    copyRead(field(form, 'copia', 40));
+    return goTo('/revision?estado=leida#conversaciones');
   }
 
   const id = Number(field(form, 'id', 12));

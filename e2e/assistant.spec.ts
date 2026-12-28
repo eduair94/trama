@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { asSomebodyElse } from './enter';
+import { ADMIN, asSomebodyElse, enter } from './enter';
 import { visit } from './ready';
 import { sideways } from './sideways';
 
@@ -518,4 +518,53 @@ test.describe('on a phone', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(asked).toBeInViewport();
   });
+});
+
+test('a copy goes to Trama only after a yes, a person reads it in the panel, and a no erases it', async ({ page, browser, baseURL }) => {
+  const copies: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/api/asistente/copia')) copies.push(request.method());
+  });
+  const mark = crypto.randomUUID().slice(0, 8).replace(/\d/g, 'x');
+  const YES = 'Sí, pueden leerla';
+  await visit(page, '/asistente');
+  await ask(page, 'me quiero morir');
+  await expect(talk(page)).toContainText('Lo que contás puede ser urgente');
+  // Not under the phones.
+  await expect(button(page, YES)).toHaveCount(0);
+  await button(page, 'Nueva conversación').filter({ visible: true }).click();
+  await ask(page, `Soy Ana Pérez, ¿cómo pido la pensión por invalidez? ${mark}`);
+  await expect(button(page, YES)).toBeVisible();
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(sideways, 'main'), String(width)).toEqual([]);
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(violations.map(({ id, nodes }) => `${id}: ${nodes[0]?.html}`)).toEqual([]);
+    await page.screenshot({ path: `e2e/shots/copia-${width}.png` });
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  expect(copies).toEqual([]);
+  await button(page, YES).click();
+  await expect(button(page, YES)).toHaveCount(0);
+  await expect.poll(() => copies).toEqual(['POST']);
+
+  const desk = await (await browser.newContext({ baseURL })).newPage();
+  await enter(desk, '/admin', ADMIN);
+  await desk.getByRole('link', { name: /^Conversaciones con la IA sin leer: \d+$/ }).click();
+  const copy = desk.locator('#conversaciones details').filter({ hasText: mark });
+  await expect(copy).toHaveCount(1);
+  await expect(copy).toContainText('Soy [nombre], ¿cómo pido');
+  await copy.locator('summary').click();
+  await expect(copy).toContainText('se pide en el');
+  await desk.screenshot({ path: 'e2e/shots/copia-panel.png' });
+
+  await button(page, 'Cómo funciona').filter({ visible: true }).click();
+  const box = page.getByRole('dialog').getByRole('checkbox', { name: 'Trama puede leer mis conversaciones para mejorar' });
+  await expect(box).toBeChecked();
+  await box.click();
+  await expect(box).not.toBeChecked();
+  await expect.poll(() => copies).toEqual(['POST', 'DELETE']);
+  await desk.reload();
+  await expect(desk.locator('#conversaciones')).toBeVisible();
+  await expect(copy).toHaveCount(0);
 });
