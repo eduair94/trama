@@ -18,8 +18,12 @@ export interface Piece {
 
 /** A piece longer than this says several things, and only one of them answers. */
 const LONG = 1300;
-/** What is in a page and is not what the page says: controls, drawings, cards that lead to another page. */
-const NOT_TEXT = '[data-chrome], nav, form, button, script, style, svg, template, [hidden], [aria-hidden=true], .entry, .sr-only';
+/**
+ * What is in a page and is not what the page says: controls, drawings, cards that lead to another page, and what somebody
+ * told us and nobody confirmed.
+ */
+const NOT_TEXT =
+  '[data-chrome], nav, form, button, script, style, svg, template, [hidden], [aria-hidden=true], [data-nosnippet], .entry, .sr-only';
 /** Boxes that many pages repeat (components/blocks.tsx). In every page, they would answer every question. */
 const REPEATED = new Set([
   'Si está pasando ahora',

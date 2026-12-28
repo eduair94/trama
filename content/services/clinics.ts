@@ -195,8 +195,10 @@ export const CLINICA: Service[] = [
       'En el Parlamento dijo que recibió a personas de 8 a 83 años, y que la internación dura 15 días en promedio.',
       'Los niños están en una habitación aparte, siempre con un acompañante.',
       'Un informe para OPS de 2022 le cuenta 31 camas.',
+      'En el Parlamento, el presidente de la cámara que reúne a estas clínicas dijo, con ella presente, que no se dedican a la rehabilitación. La clínica agregó que trabaja en el episodio agudo, y que después el médico tratante puede derivar.',
+      'Su página, en cambio, anuncia «Rehabilitación física y mental». Lo que describe ahí son los cuidados, el hospedaje, la comida y la seguridad, y no un programa de rehabilitación.',
     ],
-    offers: ['Internación psiquiátrica', 'Actividades dirigidas', 'Rehabilitación'],
+    offers: ['Internación psiquiátrica', 'Actividades dirigidas'],
     access: ['La página invita a agendar una entrevista por teléfono. No explica cómo es el ingreso.'],
     places: [
       {
@@ -214,8 +216,14 @@ export const CLINICA: Service[] = [
     site: 'https://clinicadelospocitos.com.uy/',
     hours: 'Administración: lunes a viernes de 9 a 18. Enfermería: las 24 horas.',
     cost: 'No publica precios. Como referencia, Sanidad Militar le contrató en marzo de 2026 la internación de menores a $ 19.000 más impuestos por día. No es lo que se le cobra a una persona.',
-    unknowns: ['Precio', 'Si hace falta orden de un psiquiatra', 'Con qué mutualistas y seguros trabaja', 'Horario de visitas'],
-    checkedOn: '2026-12-25',
+    unknowns: [
+      'Precio',
+      'Si hace falta orden de un psiquiatra',
+      'Con qué mutualistas y seguros trabaja',
+      'Horario de visitas',
+      'Si se puede tener el celular u otros aparatos en la habitación',
+    ],
+    checkedOn: '2026-12-28',
     sources: [
       {
         name: 'Clínica de los Pocitos, inicio',

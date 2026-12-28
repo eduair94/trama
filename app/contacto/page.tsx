@@ -70,7 +70,11 @@ export default async function Contact({ searchParams }: { searchParams: Search }
             <Field label="Página" hint="Si es sobre una página del sitio, su dirección. Podés dejarlo vacío.">
               {(ids) => <input {...ids} name="sobre" defaultValue={about} maxLength={300} className={input} />}
             </Field>
-            <Field label="Mensaje" error={estado === 'mensaje' ? ERRORS.mensaje : undefined}>
+            <Field
+              label="Mensaje"
+              hint="Si es sobre un lugar de internación, podemos contarlo en su ficha sin decir quién escribió. Si no querés, decilo acá."
+              error={estado === 'mensaje' ? ERRORS.mensaje : undefined}
+            >
               {(ids) => <textarea {...ids} name="mensaje" required minLength={10} maxLength={4000} rows={7} className={input} />}
             </Field>
             <Field

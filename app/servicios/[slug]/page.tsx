@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Emergency, HelpBox, Part, Report } from '@/components/blocks';
-import { Agreements, Gallery, Opinions, Precedents, Score } from '@/components/centre';
+import { Agreements, Comments, Gallery, Opinions, Precedents, Score } from '@/components/centre';
 import { Phones } from '@/components/service';
 import { Box, Columns, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { centreBySlug, hasPoints } from '@/lib/inpatient';
@@ -139,6 +139,7 @@ export default async function ServicePage({ params }: Props) {
         {centre && (
           <>
             <Opinions reviews={centre.reviews} />
+            <Comments comments={centre.comments} about={path} />
             {hasPoints(centre) && <Score centre={centre} />}
           </>
         )}

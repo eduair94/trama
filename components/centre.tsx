@@ -8,6 +8,7 @@ import {
   providersOf,
   type AnswerKey,
   type Centre,
+  type Comment,
   type Listed,
   type Photo,
   type Reviews,
@@ -16,6 +17,7 @@ import {
 import { whereOf } from '@/lib/services';
 import { decimal, plural } from '@/lib/text';
 import { Bars } from './bars';
+import { Report } from './blocks';
 import { PhotoWindow } from './photo-window';
 import { Drawing } from './symbols';
 import { Bullets, cx, Day, Details, Inside, Outside, Phone, Row, Section, Small, Sources, TitleLink } from './ui';
@@ -273,6 +275,32 @@ export const Agreements = ({ centre }: { centre: Centre }) => (
     <p className="max-w-text">Los convenios cambian. Confirmalo con tu prestador antes de ir: es quien autoriza y paga la internación.</p>
   </Section>
 );
+
+/** `data-nosnippet`: neither a search engine nor our assistant (`pipeline/passages.ts`) repeats it without its warning. */
+export const Comments = ({ comments = [], about }: { comments?: Comment[]; about: string }) =>
+  comments.length > 0 && (
+    <Section id="comentarios" data-nosnippet title="Comentarios anónimos sin confirmar">
+      <p className="max-w-text">
+        Llegaron por el formulario de Trama y los contamos con nuestras palabras. No encontramos ningún documento público que los confirme
+        ni que los desmienta. No suman ni restan puntos.
+      </p>
+      <ul>
+        {comments.map(({ received, says }) => (
+          <Row key={received + says[0]}>
+            <p className="font-bold">
+              Una persona, en <Day day={received} long />
+            </p>
+            <Bullets items={says} />
+          </Row>
+        ))}
+      </ul>
+      <Small>
+        <Report about={about} alone>
+          Responder o corregir, si sos de la clínica
+        </Report>
+      </Small>
+    </Section>
+  );
 
 const STARS = ['5 ★', '4 ★', '3 ★', '2 ★', '1 ★'];
 export const Opinions = ({ reviews }: { reviews?: Reviews }) =>

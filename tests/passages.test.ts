@@ -1,7 +1,10 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
+import { Comments } from '@/components/centre';
 
 const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
@@ -48,6 +51,14 @@ describe('what is read of a page', () => {
   });
   test('neither menus, forms, cards of other pages nor what every page repeats', () =>
     expect(all).not.toMatch(/Menú|Inicio|Pie|En esta página|Índice|Buscar|Otra página|0800/));
+  test('nor a comment that nobody confirmed, as its page shows it', () => {
+    const comment = createElement(Comments, { comments: [{ received: '2026-01', says: ['Dice algo.'] }], about: '/servicios/x' });
+    const shown = renderToStaticMarkup(comment);
+    expect(shown).toContain('Dice algo.');
+    const { pieces } = piecesOf(page('Clínica', `<section><h2 id="a">Qué hace</h2><p>Interna.</p></section>${shown}`));
+    expect(pieces.map(({ heading }) => heading)).toContain('Qué hace');
+    expect(JSON.stringify(pieces)).not.toMatch(/Comentarios|Dice algo/);
+  });
   test('a table keeps its cells apart', () => {
     expect(all).toContain('Año | Plazo');
     expect(all).toContain('2025 | Plazo 24 horas');

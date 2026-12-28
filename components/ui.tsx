@@ -137,16 +137,14 @@ export const Section = ({
   level = 2,
   className,
   children,
-}: {
-  id?: string;
+  ...rest
+}: Omit<ComponentProps<'section'>, 'title'> & {
   title: string;
   level?: 2 | 3;
-  className?: string;
-  children: ReactNode;
 }) => {
   const Title = `h${level}` as const;
   return (
-    <section aria-labelledby={id} className={cx('stack', className)}>
+    <section {...rest} aria-labelledby={id} className={cx('stack', className)}>
       <Title id={id} className={level === 2 ? 'text-h2' : 'text-h3'}>
         {title}
       </Title>

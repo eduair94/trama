@@ -45,6 +45,8 @@ const PAGES = [
   '/internacion?para=adultos&donde=Montevideo',
   '/servicios/centro-klinos',
   '/servicios/hospital-maciel',
+  // With a comment that nobody confirmed.
+  '/servicios/clinica-de-los-pocitos',
   '/guia',
   '/ley-de-salud-mental',
   '/que-hacer',
