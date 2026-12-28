@@ -1,11 +1,13 @@
+import { OpinionTurner } from '@/components/opinions';
 import { Day, Inside, Outside, TextPage } from '@/components/ui';
 import { staticMetadata } from '@/lib/metadata';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
+import { checkedOpinions, opinions, TRUSTPILOT } from '@/lib/opinions';
 import { RESEARCH, SECOND_READING, WORKS } from '@/lib/research';
 import { SITE } from '@/lib/site';
 import { SOURCES } from '@/lib/sources';
-import { plural, thousands } from '@/lib/text';
+import { decimal, plural, thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/como-trabajamos');
 
@@ -13,6 +15,8 @@ export default function Method() {
   const reads = new Map(
     all<{ id: string; ok_at: string | null; failures: number }>('SELECT id, ok_at, failures FROM sources').map((row) => [row.id, row]),
   );
+  const said = opinions();
+  const shown = said ? checkedOpinions(said) : [];
   return (
     <TextPage
       title="Cómo trabajamos"
@@ -171,6 +175,32 @@ export default function Method() {
         Podés <Inside href="/contacto">avisar un error</Inside>. Lo que corregimos queda anotado en{' '}
         <Inside href="/correcciones">Correcciones</Inside>.
       </p>
+      {said && (
+        <>
+          <h2 id="opiniones">Qué opinan de Trama</h2>
+          <p>
+            {said.total === 0
+              ? 'Todavía nadie opinó de Trama en Trustpilot, un sitio de reseñas independiente. '
+              : `En Trustpilot, un sitio de reseñas independiente, hay ${plural(said.total, 'opinión', 'opiniones')}${said.score ? `, con un puntaje de ${decimal(said.score, 1)} sobre 5` : ''}. `}
+            Si el sitio te sirvió, o no, podés <Outside href={TRUSTPILOT.write}>dejar la tuya</Outside>. Ahí es pública y lleva el nombre
+            que pongas: no cuentes datos de salud tuyos ni de otra persona.
+          </p>
+          {shown.length > 0 && (
+            <>
+              <OpinionTurner opinions={shown} />
+              <p>
+                Acá van las que ya leyó una persona del sitio, buenas y malas, sin el nombre de quien las escribió. No copiamos las que
+                hablan de suicidio, cuentan datos de salud, nombran a alguien o traen un contacto.
+              </p>
+            </>
+          )}
+          {said.total > 0 && (
+            <p>
+              <Outside href={TRUSTPILOT.page}>Todas están en Trustpilot</Outside>.
+            </p>
+          )}
+        </>
+      )}
       <h2>Fuentes que leemos</h2>
       <p>
         De los medios tomamos los hechos, los contamos con palabras propias y enlazamos la nota original. Los diarios por suscripción sólo

@@ -4,6 +4,7 @@ import { forgetOldSessions } from '@/lib/account';
 import { all, db, get, run } from '@/lib/db';
 import { forgetOldTurns } from '@/lib/daily';
 import { today } from '@/lib/dates';
+import { opinionsToCheck, readOpinions } from '@/lib/opinions';
 import { sourceName } from '@/lib/sources';
 import { forgetUnconfirmed } from '@/lib/subscribers';
 import { mailReady, reasonOf, sendMail } from './mail';
@@ -42,20 +43,23 @@ export async function backup() {
 }
 
 const FAILURES_TO_REPORT = 12;
-/** What a person should know: sources that stopped answering, stories held by the checks, unread messages. */
+/** What a person should know: sources that stopped answering, stories held by the checks, unread messages and opinions. */
 export function pendingForPerson() {
   const sources = all<{ id: string; error: string }>('SELECT id, error FROM sources WHERE failures >= ? ORDER BY id', FAILURES_TO_REPORT);
   const count = (sql: string) => get<{ n: number }>(sql)?.n ?? 0;
   const held = count("SELECT count(*) n FROM stories WHERE status = 'held'");
   const messages = count('SELECT count(*) n FROM messages WHERE done_at IS NULL');
+  const opinions = opinionsToCheck().length;
   return [
     ...sources.map((source) => `${sourceName(source.id)} no responde: ${source.error}`),
     ...(held ? [`Notas frenadas por los controles: ${held}`] : []),
     ...(messages ? [`Mensajes sin leer: ${messages}`] : []),
+    ...(opinions ? [`Opiniones de Trustpilot sin leer: ${opinions}`] : []),
   ];
 }
 
 export async function alert() {
+  await readOpinions();
   const lines = pendingForPerson();
   const to = process.env.ALERT_MAIL_TO;
   if (lines.length && to && mailReady()) {

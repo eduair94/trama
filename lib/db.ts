@@ -222,6 +222,14 @@ CREATE TABLE IF NOT EXISTS article_files (
   error TEXT NOT NULL DEFAULT ''
 );
 
+-- What a person decided about each opinion on Trustpilot (lib/opinions.ts), and the digest of the words it was about.
+CREATE TABLE IF NOT EXISTS opinions (
+  id TEXT PRIMARY KEY,
+  words TEXT NOT NULL,
+  shown INTEGER NOT NULL,
+  checked_at TEXT NOT NULL
+);
+
 -- What the site keeps for itself: the keys that sign its notices, and when it last read the pages of /temas.
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY,

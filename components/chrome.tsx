@@ -4,6 +4,7 @@ import { SECTIONS, SITE } from '@/lib/site';
 import type { ReactNode } from 'react';
 import type { Edition } from '@/lib/newsletter';
 import { accountsOpen } from '@/lib/identity';
+import { opinions } from '@/lib/opinions';
 import { mailReady } from '@/lib/settings';
 import { isSomebodyIn } from '@/lib/visitor';
 import { ACCOUNT_BUTTON, Person } from './account-button';
@@ -123,6 +124,7 @@ const footer = (): Record<string, readonly { href: string; label: string }[]> =>
     { href: '/asistente', label: 'Preguntarle a la IA' },
     { href: '/como-trabajamos', label: 'Cómo trabajamos' },
     { href: '/correcciones', label: 'Correcciones' },
+    ...(opinions() ? [{ href: '/como-trabajamos#opiniones', label: 'Opiniones sobre Trama' }] : []),
     { href: '/contacto', label: 'Contacto' },
     { href: '/privacidad', label: 'Privacidad' },
     { href: '/accesibilidad', label: 'Accesibilidad' },

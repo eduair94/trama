@@ -10,6 +10,8 @@ import { save } from '@/pipeline/write';
 
 /** Made-up stories, enough to fill every kind of page: `npm run e2e` looks at them in a browser. */
 if (!process.env.TRAMA_DATA?.includes('e2e')) throw new Error('TRAMA_DATA tiene que ser una carpeta de prueba (con «e2e» en el nombre)');
+// `opinions.spec.ts` begins before anybody approved one.
+run('DELETE FROM opinions');
 if (get<{ n: number }>('SELECT count(*) n FROM stories')!.n) process.exit(0);
 
 const TITLES = [

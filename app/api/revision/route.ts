@@ -1,4 +1,5 @@
 import { get, now, run, transaction } from '@/lib/db';
+import { decideOpinion } from '@/lib/opinions';
 import { field, formOf, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/requests';
 import { closedCookie, isReviewer, sessionCookie } from '@/lib/session';
 import { notePublished } from '@/lib/stories';
@@ -54,6 +55,11 @@ export async function POST(request: Request) {
   }
   if (!(await isReviewer())) return goTo(action === 'responder' ? '/revision?estado=sesion' : '/revision');
   if (action === 'salir') return goTo('/revision', { 'Set-Cookie': closedCookie });
+
+  if (action === 'mostrar-opinion' || action === 'no-mostrar') {
+    decideOpinion(field(form, 'opinion', 100), field(form, 'palabras', 64), action === 'mostrar-opinion');
+    return goTo('/revision?estado=opinion');
+  }
 
   const id = Number(field(form, 'id', 12));
   if (action === 'mensaje-listo') {

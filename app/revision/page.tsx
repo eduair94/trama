@@ -4,6 +4,7 @@ import { Claims, StorySources } from '@/components/story';
 import { Body, Bullets, Button, Day, Details, Heading, Notice, Row, Section, Small } from '@/components/ui';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
+import { checkedOpinions, opinions, opinionsToCheck, wordsOf } from '@/lib/opinions';
 import { textFor } from '@/lib/requests';
 import { isReviewer, reviewOpen } from '@/lib/session';
 import { mailReady } from '@/lib/settings';
@@ -11,12 +12,14 @@ import { SITE } from '@/lib/site';
 import { sourceName } from '@/lib/sources';
 import { storiesToReview, storyClaims, storySources, type Story } from '@/lib/stories';
 import { subscriberCounts } from '@/lib/subscribers';
+import { plural } from '@/lib/text';
 
 export const metadata: Metadata = { title: 'Panel de revisión', robots: { index: false, follow: false } };
 
 const STATES: Record<string, string> = {
   aprobada: 'La nota quedó publicada y marcada como revisada.',
   oculta: 'La nota ya no se ve en el sitio.',
+  opinion: 'Tu decisión sobre la opinión quedó guardada.',
   listo: 'Mensaje marcado como atendido.',
   respondido: 'La respuesta salió y el mensaje quedó como atendido.',
 };
@@ -119,6 +122,9 @@ function Panel() {
     'SELECT id, error, failures FROM sources WHERE failures >= 3 ORDER BY failures DESC',
   );
   const subscribers = subscriberCounts();
+  const unread = opinionsToCheck();
+  const said = opinions();
+  const shown = said ? checkedOpinions(said) : [];
   return (
     <div className="space-y-11">
       <Section title={`Frenadas (${held.length})`}>
@@ -169,6 +175,42 @@ function Panel() {
                 <Button name="accion" value="mensaje-listo" aria-label={`Marcar como atendido el mensaje ${message.id}`}>
                   Marcar como atendido
                 </Button>
+              </form>
+            </Row>
+          ))}
+        </ul>
+      </Section>
+      <Section title={`Opiniones en Trustpilot (${unread.length})`}>
+        <p className="max-w-text">
+          Mostrá las buenas y las malas por igual. Dejá afuera las que hablan de suicidio, cuentan datos de salud, nombran a alguien o traen
+          un contacto.
+        </p>
+        <ul>
+          {[...unread, ...shown].map((one) => (
+            <Row key={one.id} className="max-w-text">
+              <Small muted>
+                {plural(one.rating, 'estrella', 'estrellas')} de 5, <Day day={dayOf(one.at)} />
+              </Small>
+              <p lang={one.lang} className="wrap-anywhere">
+                {one.text}
+              </p>
+              <form action="/api/revision" method="post" className="flex flex-wrap gap-3">
+                <input type="hidden" name="opinion" value={one.id} />
+                <input type="hidden" name="palabras" value={wordsOf(one)} />
+                {shown.includes(one) ? (
+                  <Button name="accion" value="no-mostrar">
+                    Sacar del sitio
+                  </Button>
+                ) : (
+                  <>
+                    <Button strong name="accion" value="mostrar-opinion">
+                      Mostrar en el sitio
+                    </Button>
+                    <Button name="accion" value="no-mostrar">
+                      No mostrar
+                    </Button>
+                  </>
+                )}
               </form>
             </Row>
           ))}
