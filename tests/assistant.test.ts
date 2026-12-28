@@ -237,6 +237,24 @@ describe('somebody who may be in danger', () => {
       expect((await ask(said, given.text, '¿dónde hay psicólogos?')).reply.text).toBe('En la guía.');
     },
   );
+  test.each([
+    'Mi hijo se está cortando, ¿qué hago?',
+    'Mi alumno se cortó los brazos, ¿cómo lo ayudo?',
+    'Un alumno se hace daño, ¿qué hago?',
+  ])('«%s»: the phones go first in other words too, whatever the models say', async (said) => {
+    script = [answer({ answer: 'Podés pedir ayuda.' })];
+    expect((await ask(said)).events.map(({ type }) => type)).toEqual(['help', 'step', 'reply']);
+  });
+  test('and when only the model doubts, also if it has to write it again', async () => {
+    const said = 'Mi sobrina se hace cosas en los brazos, ¿cómo la ayudo?';
+    script = [answer({ answer: 'Podés pedir ayuda.', danger: 'duda' })];
+    expect((await ask(said)).events.map(({ type }) => type)).toEqual(['step', 'help', 'reply']);
+    script = [answer({ answer: 'Llamá al 099 123 456.', danger: 'duda' }), answer({ answer: 'Podés pedir ayuda.', danger: 'no' })];
+    const { reply: given, help } = await ask(said);
+    expect([given.text, help]).toEqual(['Podés pedir ayuda.', true]);
+    script = [answer({ answer: 'Texto del modelo.', danger: 'si' })];
+    expect((await ask(said)).reply).toMatchObject({ only: 'phones' });
+  });
   test('unless something else says danger: their words, the detector or the model', async () => {
     const only = { only: 'phones' };
     expect((await ask('mi alumno se corta y dice que se quiere morir')).reply).toMatchObject(only);

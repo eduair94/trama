@@ -136,10 +136,11 @@ describe('with a key of the reader', () => {
     danger = 'CUIDADO.';
     script = [answers('Podés hablar con tu médico.')];
     const events: any[] = [];
-    const said = [{ by: 'reader' as const, text: 'Ya no sé cómo ayudar a mi hermana, se lastima cuando discutimos' }];
+    const said = [{ by: 'reader' as const, text: 'Mi sobrina se hace cosas en los brazos, ¿cómo la ayudo?' }];
     await reply(said, (event) => events.push(event), new AbortController().signal, { engine: gemini });
-    expect(events.map(({ type }) => type)).toContain('help');
-    expect(events.at(-1)).toMatchObject({ type: 'reply', text: 'Podés hablar con tu médico.' });
+    // No word of it is in our lists: without the detector there would be no phones.
+    expect(events.map(({ type }) => type).filter((type) => type !== 'step')).toEqual(['help', 'reply']);
+    expect(events.at(-1)).toMatchObject({ text: 'Podés hablar con tu médico.' });
     expect(events.at(-1).only).toBeUndefined();
   });
 

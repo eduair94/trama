@@ -112,9 +112,26 @@ const MAY_BE_DANGER = new RegExp(`${HURTS_THEMSELVES}|${WORN_OUT}`);
 const IS_WORN_OUT = new RegExp(WORN_OUT);
 const THEIRS =
   '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
-/** Whoever looks after somebody, and says so. "Murió mi madre y no aguanto más" is not this. */
+/** Whoever says that they look after somebody. "¿Quién va a cuidar a mis hijos?" is not this. */
 const LOOKS_AFTER = new RegExp(
-  `\\b(cuid(o|ar|arl[oa]s?|amos|ando|andol[oa]s?)|cuidadora?)\\b(?! (de )?mi mism)|\\bmis? ${THEIRS} (\\w+ )?((tiene|con) (alzheimer|demencia|parkinson|esquizofrenia|autismo|discapacidad|bipolaridad|psicosis)|esta (enferm|postrad|internad)[oa])\\b`,
+  [
+    '(?<!\\bno )\\b(cuido|cuidamos|(estoy|vivo|sigo|llevo \\w+ \\w+) cuidando) (a|al|de)\\b(?! mi mism)',
+    '\\bsoy (la |el )?(unic[oa] )?cuidadora?\\b',
+    `\\bmis? ${THEIRS} (\\w+ )?((tiene|con) (alzheimer|demencia|parkinson|esquizofrenia|autismo|discapacidad|bipolaridad|psicosis)|esta (enferm|postrad)[oa])\\b`,
+  ].join('|'),
+);
+/** With any of these it is no longer only a question: it happens now, there is a goodbye or a death, or something to do it with. */
+const NOT_ONLY_A_QUESTION = new RegExp(
+  [
+    '\\bahora\\b(?! que hago)|\\ben este momento\\b|\\bsangr|\\bencerr|\\bdesmay|\\binconsciente|\\bno (me |nos )?(contesta|responde|abre|reacciona|respira|despierta)\\b',
+    '\\bdespid|\\bdespedi|\\bcartas?\\b|\\badios\\b|\\bperdon|\\bmurio|\\bmuert|\\bfallec|\\bse mato',
+    '\\bpastill|\\bblister|\\barmas?\\b|\\bpistola|\\brevolver|\\bcuchill|\\bnavaja|\\bgillet|\\bsoga\\b|\\bveneno',
+    '\\bsoy yo\\b|\\byo tambien\\b',
+  ].join('|'),
+);
+/** Somebody else who hurts themselves, in more words than those of `HURTS_THEMSELVES`. */
+const IS_HURTING = new RegExp(
+  `${HURTS_THEMSELVES}|\\bse (esta |estuvo |anda |vive )(cortando|lastimando|haciendo dano)\\b${THINGS}|\\bse (hace|hizo|hacia) dano\\b|\\bse lastimaba\\b|\\bse (corto|cortaba|cortan) (el|la|los|las) (braz|pierna|muslo|muneca|piel)`,
 );
 /** What says it only when the sentence ends there: "mejor sin mí", and not "mejor sin mi ex". */
 const SENTENCE_IN_DANGER = new RegExp(
@@ -156,7 +173,10 @@ export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q
 export const inClearDanger = (q = '') =>
   saysAny(IN_DANGER, q) ||
   sentencesIn(q).some((part) => saysAny(SENTENCE_IN_DANGER, part)) ||
+  (saysAny(MAY_BE_DANGER, q) && (saysAny(NOT_ONLY_A_QUESTION, q) || saysViolence(q))) ||
   (saysAny(IS_WORN_OUT, q) && !saysAny(LOOKS_AFTER, q));
+/** The assistant shows the phones before it answers. The search does not know these words as danger. */
+export const somebodyIsHurting = (q = '') => saysAny(IS_HURTING, q);
 /** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
 export const isCrisis = (q = '') =>
   inDanger(q) || /sui[sc]id|autoles|autoelimin|\bse mat(a|an|en|o|aron)\b|mano propia|propia mano/.test(bare(q));
