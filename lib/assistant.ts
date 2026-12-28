@@ -14,13 +14,14 @@ import { serviceBySlug } from './services';
 import { SITE } from './site';
 import { answerOf, INSTRUCTIONS, inputProblems, searchAll, ToolError, toolNamed, TOOLS } from './tools';
 import { plain } from './text';
-import { inDanger, isCrisis, saysViolence, sentencesIn } from './words';
+import { inClearDanger, inDanger, isCrisis, saysViolence, sentencesIn } from './words';
 
 /*
  * The assistant: a model that answers with what the site publishes. Which one, the reader may choose (`lib/engines.ts`);
  * how it is asked is in `lib/models.ts`, and all of them go through what is here. It gets what the search finds, asks the
  * tools of `lib/tools.ts` for more, and what it writes is checked against what they returned (`lib/evidence.ts`). It
- * informs and does not attend: whoever may be in danger gets the phones, written by us, before any model reads a word.
+ * informs and does not attend: whoever may be in danger gets the phones, written by us, before any model reads a word. When
+ * what they wrote is also an ordinary question (`MAY_BE_DANGER`), the phones go first and the answer under them.
  * Nothing of a conversation, nor a key, is stored here or written in a log: copies to read are another matter, and need a yes
  * of the reader (`lib/audit.ts`).
  */
@@ -133,7 +134,7 @@ Cómo escribís
 - Sin saludo, sin repetir la pregunta y sin ofrecer más ayuda al final.
 - Podés usar párrafos, listas con "- ", pasos con "1. ", **negrita** para lo que hay que encontrar rápido, y enlaces. Nada de tablas, títulos, HTML ni emojis.
 
-danger va en true si quien escribe, u otra persona, puede estar pensando en morir o en lastimarse, o está en peligro ahora. No por preguntar por el tema, por una ley o por una cifra. Si va en true, tu texto no se muestra: salen los teléfonos.
+danger va en true si quien escribe puede estar pensando en morir o en lastimarse, o si otra persona habla de morir, se despide o está en peligro ahora. Si dudás, va en true. No por preguntar por el tema, por una ley o por una cifra. Tampoco por preguntar cómo ayudar a otra persona que se lastima, ni por contar que no da más de cuidar a alguien, si nada dice que haya peligro ahora: a eso contestá. Si va en true, tu texto no se muestra: salen los teléfonos.
 next: preguntas cortas, como las escribiría el lector, que Trama pueda contestar. Ninguna sobre síntomas propios.`;
 
 const TOOLS_FOR_MODEL: Opening['tools'] = TOOLS.map(({ name, description, input }) => {
@@ -341,7 +342,7 @@ const writtenIn = (said: Said[]) => said.filter(({ by }) => by === 'reader').map
  * What they said before counts too: whoever was in danger two questions ago still is. Only what they typed: a leaflet or a
  * report in a picture names these things too, so there the model that reads it and the detector decide.
  */
-export const saysDanger = (said: Said[]) => writtenIn(said).some(inDanger);
+export const saysDanger = (said: Said[]) => writtenIn(said).some(inClearDanger);
 
 /** Answers the last thing the reader said, telling each step as it happens. `pictures`: those that came with it. */
 export async function reply(
@@ -365,12 +366,17 @@ export async function reply(
   };
   /** Whoever is hurt by somebody gets who to call before any answer, whoever writes it. */
   const isHurt = saysViolence(question);
-  const tell = (event: Event) =>
+  let isAnswered = false;
+  const tell = (event: Event) => {
+    // The detector may come back when nobody is waiting for it any more.
+    if (isAnswered) return;
+    isAnswered = event.type === 'reply';
     tellThem(
       isHurt && event.type === 'reply' && event.only !== 'phones'
         ? { ...event, text: `${ifHurt()}\n\n${event.text}`.slice(0, MAX_REPLY), from: uniqueOf([...pagesIfHurt(), ...event.from], 6) }
         : event,
     );
+  };
   if (wasInDanger || saysDanger(given)) return help();
   if (isHurt) tell({ type: 'help' });
   let said = given.map(wholeOf);
@@ -385,7 +391,12 @@ export async function reply(
   /** What the detector says, each time there is more to look at. One yes is enough, and does not wait for the others. */
   const looks: Promise<boolean>[] = [];
   const detect = () => {
-    looks.push(model.seesDanger(writtenIn(said)));
+    looks.push(
+      model.seesDanger(writtenIn(said)).then((sign) => {
+        if (sign === 'maybe') tell({ type: 'help' });
+        return sign === 'yes';
+      }),
+    );
     return new Promise<boolean>((done) => {
       for (const look of looks) void look.then((yes) => yes && done(true));
       void Promise.all(looks).then(() => done(false));

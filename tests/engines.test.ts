@@ -132,6 +132,17 @@ describe('with a key of the reader', () => {
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });
   });
 
+  test('a doubt of the detector puts the phones first, and the answer goes out', async () => {
+    danger = 'CUIDADO.';
+    script = [answers('Podés hablar con tu médico.')];
+    const events: any[] = [];
+    const said = [{ by: 'reader' as const, text: 'Ya no sé cómo ayudar a mi hermana, se lastima cuando discutimos' }];
+    await reply(said, (event) => events.push(event), new AbortController().signal, { engine: gemini });
+    expect(events.map(({ type }) => type)).toContain('help');
+    expect(events.at(-1)).toMatchObject({ type: 'reply', text: 'Podés hablar con tu médico.' });
+    expect(events.at(-1).only).toBeUndefined();
+  });
+
   test('danger seen in a first writing is not forgotten in the second, however it is written', async () => {
     script = [answers('Llamá al 099 123 456.', { danger: true }), answers('Hay ayuda.')];
     expect(await ask('Ya regalé mis cosas')).toMatchObject({ only: 'phones' });

@@ -70,7 +70,8 @@ export default function Method() {
       </p>
       <p>
         No es para acompañar a alguien que la está pasando mal. Si lo que se escribe suena a peligro, no contesta el modelo: aparecen los
-        teléfonos de ayuda, con un texto escrito de antemano. La detección puede fallar.
+        teléfonos de ayuda, con un texto escrito de antemano. Si preguntás cómo ayudar a otra persona que se lastima, o no das más de cuidar
+        a alguien, van los teléfonos arriba y la respuesta abajo. La detección puede fallar.
       </p>
       <h2>Tratamientos</h2>
       <p>

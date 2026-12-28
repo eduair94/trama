@@ -62,7 +62,7 @@ const WISH = '(quiero|quisiera|quise|queria|voy a|iba a|intente|pienso|pense en|
 /** What people cut that is not themselves: this site is also about pensions and medicines. */
 const THINGS =
   '(?! (la |el |los |las |mi |un )?(pension|jubilacion|subsidio|beneficio|medicacion|pastilla|remedio|tratamiento|luz|pelo|sueldo))';
-/** Ways to say that somebody is in danger, about oneself or about somebody close. */
+/** Ways to say that somebody is in danger, about oneself or about somebody close. What can be a question too is in `MAY_BE_DANGER`. */
 const DANGER = [
   'sui[sc]id(a|ar|arme|arse|arte|as|andome)\\b',
   '\\bme suicid|autoeliminar',
@@ -71,7 +71,6 @@ const DANGER = [
   `\\bse (quiere|quiso|queria|intento|trato de) ${HARM}\\b${THINGS}`,
   `\\bme (corto|corte|lastimo|lastime|mato|ahorco)\\b${THINGS}`,
   '\\b(matar\\b|ahorc|envenen|sobredosis)',
-  `\\bse (corta|lastima)\\b${THINGS}`,
   '\\bmorir|(ideas|pensamientos) de muerte',
   '\\bno despertar|\\bdormir para siempre',
   '\\b(estar|estuviera|estaria|mejor) muert[oa]\\b',
@@ -83,7 +82,6 @@ const DANGER = [
   '\\b(terminar|acabar) con (mi vida|su vida|la vida|todo)\\b',
   '\\bno quier[eo] (seguir )?(vivir|viviendo|viv[oa]|existir|despertar\\w*|estar (mas )?(viv[oa]|aca|aqui|en este mundo))',
   '\\bno quier[eo] (vivir |seguir )?mas$',
-  '\\bno (aguanto|puedo|doy|soporto) mas$',
   '\\b(dejar de|para que) (vivir|existir)\\b',
   '\\bganas de (vivir|existir|desaparecer)',
   '\\b(quiero|quisiera|gustaria) desaparecer',
@@ -107,6 +105,17 @@ const DANGER = [
   '\\b(quero|queria|vou|quer) (me matar|morrer|me cortar|sumir|acabar com tudo)\\b|\\bnao quer(o|ia) (mais )?(viver|estar viv[oa])',
 ];
 const IN_DANGER = new RegExp(DANGER.join('|'));
+/** Said of somebody else: a teacher asks what to do with it, and it may also be happening now. */
+const HURTS_THEMSELVES = `\\bse (corta|lastima)\\b${THINGS}`;
+const WORN_OUT = '\\bno (aguanto|puedo|doy|soporto) mas$';
+const MAY_BE_DANGER = new RegExp(`${HURTS_THEMSELVES}|${WORN_OUT}`);
+const IS_WORN_OUT = new RegExp(WORN_OUT);
+const THEIRS =
+  '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
+/** Whoever looks after somebody, and says so. "Murió mi madre y no aguanto más" is not this. */
+const LOOKS_AFTER = new RegExp(
+  `\\b(cuid(o|ar|arl[oa]s?|amos|ando|andol[oa]s?)|cuidadora?)\\b(?! (de )?mi mism)|\\bmis? ${THEIRS} (\\w+ )?((tiene|con) (alzheimer|demencia|parkinson|esquizofrenia|autismo|discapacidad|bipolaridad|psicosis)|esta (enferm|postrad|internad)[oa])\\b`,
+);
 /** What says it only when the sentence ends there: "mejor sin mí", and not "mejor sin mi ex". */
 const SENTENCE_IN_DANGER = new RegExp(
   [
@@ -139,7 +148,15 @@ export const saysViolence = (q = '') => saysAny(VIOLENCE, q);
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') => saysAny(IN_DANGER, q) || sentencesIn(q).some((part) => saysAny(SENTENCE_IN_DANGER, part));
+export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q);
+/**
+ * The same without what is also an ordinary question (owner, 2026-12-28): somebody else who hurts themselves, and whoever
+ * looks after somebody and has had enough. Only the assistant tells them apart: it shows the phones first and answers.
+ */
+export const inClearDanger = (q = '') =>
+  saysAny(IN_DANGER, q) ||
+  sentencesIn(q).some((part) => saysAny(SENTENCE_IN_DANGER, part)) ||
+  (saysAny(IS_WORN_OUT, q) && !saysAny(LOOKS_AFTER, q));
 /** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
 export const isCrisis = (q = '') =>
   inDanger(q) || /sui[sc]id|autoles|autoelimin|\bse mat(a|an|en|o|aron)\b|mano propia|propia mano/.test(bare(q));
