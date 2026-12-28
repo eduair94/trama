@@ -88,7 +88,7 @@ export async function Header() {
             </div>
           }
         >
-          <nav aria-label="Secciones">
+          <nav aria-label="Secciones" className={admin ? 'menu-with-panels' : undefined}>
             {SECTIONS.map(({ title, symbol, links }) => (
               <div key={title} className="menu-group border-hair not-first:border-t">
                 <h2 className="flex items-center gap-2 px-2 py-0.5 font-display text-small font-bold text-muted low:hidden">
