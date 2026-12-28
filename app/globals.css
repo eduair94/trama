@@ -526,6 +526,18 @@
       bottom: 1.5rem;
       margin-top: auto;
       min-height: min(calc(100dvh - var(--spacing-header) - 3rem), 100%);
+      /*
+       * Whoever comes in with the keyboard finds it at its start, where every link can be reached: the start of one taller
+       * than the window would stay under the header. Not for a field, which counts as such also when it is pressed.
+       */
+      &:has(:is(a, button, summary):focus-visible) {
+        position: static;
+        margin-top: 0;
+      }
+      @media print {
+        position: static;
+        margin-top: 0;
+      }
     }
   }
 }

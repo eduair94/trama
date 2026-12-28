@@ -83,7 +83,7 @@ export const CatalogBox = ({ children, className }: { children?: ReactNode; clas
     </p>
     <p>
       No leemos ResearchGate ni las páginas personales. Si falta un trabajo,{' '}
-      <Inside href="/profesionales/aportar?tipo=trabajo#formulario">mandanos el enlace</Inside>.
+      <Inside href="/profesionales/aportar?tipo=trabajo#formulario">mandanos el enlace</Inside>: puede servir como fuente de una página.
     </p>
     {children}
     <p>

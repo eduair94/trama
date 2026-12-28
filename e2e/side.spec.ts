@@ -74,3 +74,26 @@ test('what heads the side column is never under the rest of it', async ({ page }
     }
   }
 });
+
+test('with the keyboard, no link of a tall side column stays under the header', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 600 });
+  await page.goto('/investigacion/que-falta');
+  await page.getByRole('contentinfo').getByRole('link').first().focus();
+  const seen: string[] = [];
+  for (let stop = 0; stop < 14; stop++) {
+    await page.keyboard.press('Shift+Tab');
+    const place = await page.evaluate(() => {
+      const node = document.activeElement!;
+      if (!node.closest('.side')) return undefined;
+      const { top, bottom } = node.getBoundingClientRect();
+      return {
+        name: node.textContent,
+        inSight: top >= document.querySelector('header')!.getBoundingClientRect().bottom && bottom <= innerHeight,
+      };
+    });
+    if (!place) continue;
+    seen.push(place.name);
+    expect.soft(place.inSight, place.name).toBe(true);
+  }
+  expect(seen.length).toBeGreaterThan(2);
+});
