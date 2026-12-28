@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import { PanelDoor } from '@/components/panel-door';
+import { DOOR_ERRORS, PanelDoor } from '@/components/panel-door';
 import { Body, Bullets, Columns, Cover, Day, Entries, Entry, Heading, Outside, Row, Section, Small } from '@/components/ui';
 import { dayOf } from '@/lib/dates';
 import { health } from '@/lib/health';
 import { opinionsToCheck } from '@/lib/opinions';
+import { one, textFor, type Search } from '@/lib/requests';
 import { isReviewer } from '@/lib/session';
 import { SITE } from '@/lib/site';
 import { unreviewed } from '@/lib/stories';
@@ -90,7 +91,8 @@ function Hub() {
   );
 }
 
-export default async function AdminPage() {
+export default async function AdminPage({ searchParams }: { searchParams: Search }) {
+  const { estado } = await searchParams;
   const inside = await isReviewer();
   return (
     <>
@@ -101,7 +103,7 @@ export default async function AdminPage() {
         <Hub />
       ) : (
         <Body>
-          <PanelDoor back="/admin" />
+          <PanelDoor back="/admin" error={textFor(DOOR_ERRORS, one(estado))} />
         </Body>
       )}
     </>

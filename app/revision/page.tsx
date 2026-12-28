@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Field, input } from '@/components/forms';
-import { PanelDoor } from '@/components/panel-door';
+import { DOOR_ERRORS, PanelDoor } from '@/components/panel-door';
 import { Claims, StorySources } from '@/components/story';
 import { Body, Bullets, Button, Day, Details, Heading, Inside, Notice, Row, Section, Small } from '@/components/ui';
 import { all } from '@/lib/db';
@@ -25,8 +25,7 @@ const STATES: Record<string, string> = {
   respondido: 'La respuesta salió y el mensaje quedó como atendido.',
 };
 const ERRORS: Record<string, string> = {
-  clave: 'esa clave no es correcta.',
-  limite: 'hubo demasiados intentos. Probá en diez minutos.',
+  ...DOOR_ERRORS,
   sesion: 'la sesión venció y tu respuesta no se guardó. Entrá de nuevo y volvé a escribirla.',
   incompleta: 'la nota necesita título, resumen y texto.',
   'no-esta': 'esa nota ya no existe.',

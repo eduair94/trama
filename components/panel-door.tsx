@@ -4,6 +4,12 @@ import { isSomebodyIn } from '@/lib/visitor';
 import { Field, input } from './forms';
 import { Button, Inside, Section } from './ui';
 
+/** The words of `?estado=` for a key that did not open the door. */
+export const DOOR_ERRORS: Record<string, string> = {
+  clave: 'esa clave no es correcta.',
+  limite: 'hubo demasiados intentos. Probá en diez minutos.',
+};
+
 /** The two ways into a panel: an account that is on the list (`ADMINS`), or the key. `back`: the panel they asked for. */
 export async function PanelDoor({ back, error }: { back: '/admin' | '/revision'; error?: string }) {
   if (!reviewOpen()) return <p>El panel está cerrado: falta configurar su clave.</p>;
@@ -28,6 +34,7 @@ export async function PanelDoor({ back, error }: { back: '/admin' | '/revision';
       <Section title="Con la clave">
         <form action="/api/revision" method="post" className="space-y-4">
           <input type="hidden" name="accion" value="entrar" />
+          <input type="hidden" name="panel" value={back} />
           <Field label="Clave" error={error}>
             {(ids) => <input {...ids} type="password" name="clave" required autoComplete="current-password" className={input} />}
           </Field>

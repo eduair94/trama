@@ -48,10 +48,11 @@ export async function POST(request: Request) {
   const form = await formOf(request);
   const action = field(form, 'accion', 20);
   if (action === 'entrar') {
-    if (tooMany(request, 'revision', 6)) return goTo('/revision?estado=limite');
+    const panel = field(form, 'panel', 20) === '/admin' ? '/admin' : '/revision';
+    if (tooMany(request, 'revision', 6)) return goTo(`${panel}?estado=limite`);
     return sameSecret(field(form, 'clave', 200), process.env.REVIEW_TOKEN)
-      ? goTo('/revision', { 'Set-Cookie': sessionCookie() })
-      : goTo('/revision?estado=clave');
+      ? goTo(panel, { 'Set-Cookie': sessionCookie() })
+      : goTo(`${panel}?estado=clave`);
   }
   if (!(await isReviewer())) return goTo(action === 'responder' ? '/revision?estado=sesion' : '/revision');
   if (action === 'salir') return goTo('/revision', { 'Set-Cookie': closedCookie });

@@ -57,3 +57,17 @@ test('any other account sees no panel, no link to one, and can do nothing there'
   const answer = await page.request.post('/api/revision', { form: { accion: 'responder', id: '0' }, maxRedirects: 0 });
   expect(answer.headers().location).toBe('/revision?estado=sesion');
 });
+
+test('the key opens the panel it was typed on, and a wrong one says so there', async ({ page }) => {
+  await page.route('**/api/revision', (route) =>
+    route.fallback({ headers: { ...route.request().headers(), 'cf-connecting-ip': crypto.randomUUID() } }),
+  );
+  await page.goto('/admin');
+  for (const key of ['otra-clave', 'solo-para-pruebas-0123456789']) {
+    await page.getByLabel('Clave').fill(key);
+    await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+    if (key === 'otra-clave') await expect(page.locator('main')).toContainText('esa clave no es correcta');
+  }
+  await expect(page.getByRole('heading', { name: 'Para revisar' })).toBeVisible();
+  await expect(page).toHaveURL(/\/admin$/);
+});
