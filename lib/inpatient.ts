@@ -48,6 +48,15 @@ export interface Precedent {
   stage: 'open' | 'proven' | 'unclear';
   sources: Source[];
 }
+/**
+ * What somebody wrote to us about it and nobody could confirm. In our words, without who wrote, who else was there or
+ * anything that lets one guess it. It gives and takes no points, and no program reads it: see `Comments`.
+ */
+export interface Comment {
+  /** The month it arrived: the day could tell who wrote. */
+  received: string;
+  says: string[];
+}
 
 /**
  * What its own page answers before somebody has to call. The same measure for all, and
@@ -92,6 +101,7 @@ export interface Centre {
   listed?: { says: string; source: Source };
   answers: AnswerKey[];
   precedents: Precedent[];
+  comments?: Comment[];
 }
 
 /** What the order is made of. The page shows this same list, and each centre its points in each one. */

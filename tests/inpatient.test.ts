@@ -72,10 +72,11 @@ describe('content', () => {
     const plain = [
       ...ASK,
       ...[...ADMISSION, ...OTHERS].flatMap((step) => [step.title, step.detail]),
-      ...CENTRES.flatMap(({ photos, agreements, claims, precedents, listed }) => [
+      ...CENTRES.flatMap(({ photos, agreements, claims, precedents, comments = [], listed }) => [
         ...photos.map(({ alt }) => alt),
         ...agreements.map(({ says }) => says),
         ...precedents.map(({ text }) => text),
+        ...comments.flatMap(({ says }) => says),
         claims?.says ?? '',
         listed?.says ?? '',
       ]),
@@ -83,6 +84,8 @@ describe('content', () => {
     expect(harmfulWords({ title: '', summary: '', plain, pro: [], unknowns: [], disagreement: '', claims: [] })).toEqual([]);
     expect(plain.filter((line) => /[—–!¡]/.test(line))).toEqual([]);
     expect(CHECKED_ON).toMatch(DAY);
+    // Only the month: the day could tell who wrote.
+    for (const { comments = [] } of CENTRES) for (const { received } of comments) expect(received).toMatch(/^\d{4}-\d{2}$/);
     for (const step of [...ADMISSION, ...OTHERS]) expect(isLink(step.source.url)).toBe(true);
   });
 });

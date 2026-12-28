@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Field, input, Radios, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
-import { Box, Button, Columns, Heading, Mail, Notice, Outside } from '@/components/ui';
+import { Box, Button, Columns, Heading, Mail, Notice, Outside, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { pageMetadata } from '@/lib/metadata';
 import { one, textFor, type Search } from '@/lib/requests';
@@ -92,6 +92,10 @@ export default async function Contact({ searchParams }: { searchParams: Search }
               )}
             </Field>
             <Trap />
+            <Small>
+              Si es sobre un lugar de internación, podemos contarlo en su ficha sin decir quién escribió. Si no querés, decilo en el
+              mensaje.
+            </Small>
             <Button strong>Enviar</Button>
           </PostForm>
         </div>

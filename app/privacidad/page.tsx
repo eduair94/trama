@@ -200,6 +200,10 @@ export default async function Privacy() {
         Lo que mandás por el formulario lo guardamos nosotros, con tu correo si lo dejaste y con lo que te respondemos. Lo borramos al año.
       </p>
       <p>
+        Si nos contás algo de un lugar de internación y no lo podemos confirmar, podemos ponerlo en su ficha como comentario anónimo: con
+        nuestras palabras, sin tu nombre ni nada que permita saber quién sos. Si no querés, decilo en el mensaje o pedinos que lo saquemos.
+      </p>
+      <p>
         Lo que mandás a <Mail address={SITE.mail} />, o como respuesta a un correo nuestro, pasa por Cloudflare y queda en una casilla de
         Gmail, de Google. Pedinos que lo borremos cuando quieras. Las respuestas que salen de nuestro formulario las entrega Resend. No
         mandes datos de salud.

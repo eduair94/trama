@@ -193,6 +193,16 @@ export const CENTRES: Centre[] = [
     listed: LISTED_IN_2024,
     answers: ['equipo', 'dia'],
     precedents: [],
+    comments: [
+      {
+        received: '2026-12',
+        says: [
+          'Dice que había muchas cucarachas.',
+          'Se queja del trato de enfermería.',
+          'Dice que no dejan tener aparatos electrónicos en la habitación.',
+        ],
+      },
+    ],
   },
   {
     slug: 'sanatorio-parque',
