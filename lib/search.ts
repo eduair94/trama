@@ -165,13 +165,15 @@ const build = (): Entry[] => [
 ];
 let entries: Entry[] | undefined;
 /** The pages of /temas come while the site runs: they are read again when one changes. */
-let articles: { version: string; entries: Entry[] } | undefined;
+let articles: { version: string; entries: Entry[]; medicines: Set<string> } | undefined;
 function articleEntries() {
   const version = articlesVersion();
-  if (articles?.version !== version)
+  if (articles?.version !== version) {
+    const list = allArticles();
     articles = {
       version,
-      entries: allArticles().map((article) =>
+      medicines: new Set(list.filter(({ category }) => category === 'medicacion').map(({ slug }) => articlePath(slug))),
+      entries: list.map((article) =>
         entry(
           'lecturas',
           articlePath(article.slug),
@@ -181,9 +183,10 @@ function articleEntries() {
         ),
       ),
     };
-  return articles.entries;
+  }
+  return articles;
 }
-const all = () => [...(entries ??= build()), ...articleEntries()];
+const all = () => [...(entries ??= build()), ...articleEntries().entries];
 /** What the site calls one of its pages. */
 export const titleOfPage = (href: string) => all().find((one) => one.href === href)?.title;
 const shown = ({ href, title, text }: Entry): Found => ({ href, title, text });
@@ -268,8 +271,13 @@ function whoHelps(q: string): Part[] {
   ].flatMap(({ group, found }) => (found.length ? [{ group, found: found.map(shown) }] : []));
 }
 
-/** What somebody in danger does not get: figures, news, commitments, or a person by name. */
-export const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
+const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
+/**
+ * What somebody in danger does not get: figures, news, commitments, a person by name, or a page about a medicine. What to
+ * do after taking too much is a guide of its own.
+ */
+export const isNotNow = (href: string) =>
+  NOT_NOW.test(href) || (href.startsWith('/temas/') && articleEntries().medicines.has(href.split('#')[0]!));
 
 /** Words as they are written, by how they are compared. Of two ways to write one, the first. */
 type Words = Map<string, string>;
@@ -345,7 +353,7 @@ function answerTo(q: string): Answer {
   if (!danger) help.push(help.shift()!);
   const first = new Set(help.flatMap(({ found }) => found.map(({ href }) => href)));
   const others = groups
-    .map((part) => ({ ...part, found: part.found.filter(({ href }) => !first.has(href) && !(danger && NOT_NOW.test(href))) }))
+    .map((part) => ({ ...part, found: part.found.filter(({ href }) => !first.has(href) && !(danger && isNotNow(href))) }))
     .filter(({ found }) => found.length);
   const together = [
     ...help.map((part) => ({ ...part, found: [...part.found, ...(others.find(({ group }) => group === part.group)?.found ?? [])] })),

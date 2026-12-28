@@ -30,7 +30,7 @@ import { findPassages, isIndexed, readPage } from './passages';
 import { processStatus, statusOf, STATUSES, type Source } from './processes';
 import { CARES, caresOf, findPsychiatrists, hasWork, KINDS, PSYCHIATRISTS, titlesOf, type Care, type Kind } from './psychiatrists';
 import { findWorks, RESEARCH } from './research';
-import { NOT_NOW, searchSite } from './search';
+import { isNotNow, searchSite } from './search';
 import {
   departmentsOf,
   findServices,
@@ -131,7 +131,7 @@ export function searchAll(query: string, size: number): { hits: Hit[]; instead?:
   });
   const danger = inDanger(query) || inDanger(instead);
   const hits = [...votes.values()]
-    .filter(({ hit }) => !(danger && (NOT_NOW.test(hit.id) || pageAt(hit.id) === '/')))
+    .filter(({ hit }) => !(danger && (isNotNow(hit.id) || pageAt(hit.id) === '/')))
     .sort((a, b) => b.worth - a.worth)
     .slice(0, size)
     .map(({ hit }) => ({ ...hit, url: absolute(hit.id) }));

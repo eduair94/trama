@@ -1,13 +1,16 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, describe, expect, test, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import { APPS } from '@/content/apps';
 
 const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
 const { searchSite } = await import('@/lib/search');
+const { searchAll } = await import('@/lib/tools');
+const { articlePath, findArticles } = await import('@/lib/articles');
+const { fromFolder, loadArticles } = await import('@/pipeline/articles');
 const { helpGoesFirst, inDanger, isCrisis } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
@@ -231,4 +234,27 @@ test('an answer takes a few thousandths of a second over the whole site', () => 
   const each = (performance.now() - start) / 20;
   console.log(`search: ${each.toFixed(1)} ms each`);
   expect(each).toBeLessThan(100);
+});
+
+describe('with the pages of /temas in the database', () => {
+  const DANGER = [
+    'no quiero vivir más',
+    'me tomé todas las pastillas',
+    'quiero morir tomo clonazepam',
+    'tomé muchas pastillas de sertralina',
+  ];
+  const medicines = () => findArticles({ category: 'medicacion', size: 100 }).articles.map(({ slug }) => articlePath(slug));
+  beforeAll(async () => {
+    await loadArticles(fromFolder());
+  });
+  test('a medicine is found by its name', () => {
+    expect(all('clonazepam')).toContain('/temas/clonazepam-para-que-sirve');
+    expect(medicines().length).toBeGreaterThan(2);
+  });
+  test.each(DANGER)('%s: no page about a medicine, in the site or for an assistant', (q) => {
+    expect(inDanger(q)).toBe(true);
+    const shown = [...all(q), ...searchAll(q, 20).hits.map(({ id }) => id.split('#')[0]!)];
+    expect(shown).toContain('/ayuda');
+    expect(shown.filter((href) => medicines().includes(href))).toEqual([]);
+  });
 });
