@@ -1050,7 +1050,12 @@ export async function psychiatrists() {
   /** Institutions that were read, but not at the first try. */
   const late = new Map<InstitutionKey, string>();
   const [registry, lists, byHand] = await Promise.all([
-    readAgain(readRegister),
+    readAgain(async (get) => {
+      const read = await readRegister(get);
+      if (read.register.length < before.registered * 0.97)
+        throw new Error(`pasó de ${before.registered} a ${read.register.length} personas: puede haber venido cortado`);
+      return read;
+    }),
     mapLimit(keys, 4, async (institution) => {
       const { found, error, stumbles } = await readAgain(
         async (get) => {
@@ -1072,8 +1077,6 @@ export async function psychiatrists() {
   ]);
   if (registry.error) throw new Error(`no se pudo leer el registro: ${reasonOf(registry.stumbles)}`);
   const { register, on } = registry.found;
-  if (register.length < before.registered * 0.97)
-    throw new Error(`el registro pasó de ${before.registered} a ${register.length} personas: puede haber venido cortado`);
   // Without a match, whoever asked to leave would be listed again under the corrected name.
   const known = new Set(register.map((person) => fingerprint(person.name)));
   const lost = REMOVED.filter((mark) => !known.has(mark)).length;
