@@ -44,7 +44,7 @@ export interface Registered {
 /** Could not read it today; next week may be fine. Any other failure means that something changed. */
 class NotNow extends Error {}
 /** Reads a page for `readAgain`, which remembers what arrived. */
-type Get = (url: string, init?: RequestInit) => Promise<string>;
+type Get = typeof fetchText;
 
 const tidy = (text: string) => text.replace(/\s+/g, ' ').trim();
 const TITLE = /^(?:(?:prof|adj|agd[ao]|dr|dra)\s*\.?\s+)+/i;
@@ -814,14 +814,14 @@ export function restOf(register: Registered[], people: Listed[], before: { peopl
 }
 
 /** The page of the register names its file by month, so the link is read from it. */
-async function readRegister() {
-  const page = await fetchText('https://www.gub.uy/ministerio-salud-publica/datos-y-estadisticas/microdatos/infotitulos-base-datos');
+async function readRegister(get: Get) {
+  const page = await get('https://www.gub.uy/ministerio-salud-publica/datos-y-estadisticas/microdatos/infotitulos-base-datos');
   const file = page.match(/href=["']([^"']+\.csv)["']/)?.[1];
   const day = page.match(/informaci[oó]n al (\d{1,2}) de ([a-z]+) de (\d{4})/i);
   if (!file || !day) throw new Error('la página del registro cambió');
   const months = 'enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre'.split(' ');
   const month = months.indexOf(day[2]!.toLowerCase().replace('septiembre', 'setiembre')) + 1;
-  const register = parseRegister(await fetchText(new URL(file, 'https://www.gub.uy').href, {}, 90_000));
+  const register = parseRegister(await get(new URL(file, 'https://www.gub.uy').href, {}, 90_000));
   return { register, on: `${day[3]}-${String(month).padStart(2, '0')}-${day[1]!.padStart(2, '0')}` };
 }
 
@@ -834,8 +834,9 @@ const filled = (institution: InstitutionKey, rows: Row[], list: string) => {
 };
 const read = (key: InstitutionKey, get: Get) => get(INSTITUTIONS[key].source.url);
 const isPassing = (error: Error) =>
-  error instanceof NotNow || error.name === 'TimeoutError' || /^(HTTP (403|408|429|5\d\d)|fetch failed)/.test(error.message);
-const titleOf = (html: string) => tidy(load(html)('title').first().text()).slice(0, 60);
+  error instanceof NotNow || error.name === 'TimeoutError' || /^(HTTP (403|408|429|5\d\d)|fetch failed|terminated)/.test(error.message);
+/** Only the title is parsed: the register is a file of several megabytes. */
+const titleOf = (html: string) => tidy(load(/<title[^>]*>[^<]*/i.exec(html)?.[0] ?? '')('title').text()).slice(0, 60);
 /** Some sites answer programs with a waiting page now and then, as if all were well: that is not reading them. */
 const WAITING = /one moment|just a moment|un momento|attention required|checking your browser|verificando/i;
 const notWaiting = (html: string) => {
@@ -844,28 +845,36 @@ const notWaiting = (html: string) => {
 };
 /** Before reading a failed institution again. Most are back in a minute or two, and the next run is a week away. */
 const WAITS = [30_000, 120_000];
-/** Reads an institution until it works or `waits` runs out. `stumbles` says why each try failed and what had arrived:
- * an empty list alone does not tell a changed page from an error page. */
-export async function readAgain(work: (get: Get) => Promise<Row[]>, waits = WAITS) {
+/** Tries `work` until it works or `waits` runs out. `stumbles` says why each try failed and what had arrived: an empty
+ * list alone does not tell a changed page from an error page. A site that is down at the last try does not hide that an
+ * earlier one found something changed: `error` is that one. */
+export async function readAgain<T>(work: (get: Get) => Promise<T>, waits = WAITS) {
+  const errors: Error[] = [];
   const stumbles: string[] = [];
   for (;;) {
     let arrived = '';
-    const get: Get = async (url, init) => {
+    const get: Get = async (...request) => {
       arrived = '';
-      const html = notWaiting(await fetchText(url, init));
+      const html = notWaiting(await fetchText(...request));
       arrived = ` (llegó "${titleOf(html)}", ${html.length} caracteres)`;
       return html;
     };
     try {
-      return { rows: await work(get), stumbles };
-    } catch (error) {
-      const wait = waits[stumbles.length];
-      stumbles.push(`${(error as Error).message}${arrived}`);
-      if (wait === undefined) return { error: error as Error, stumbles };
+      return { found: await work(get), stumbles };
+    } catch (thrown) {
+      const error = thrown as Error;
+      const wait = waits[errors.length];
+      errors.push(error);
+      // The message of a broken JSON quotes it, and the log is public.
+      stumbles.push(`${error instanceof SyntaxError ? 'no se entiende la respuesta' : error.message}${arrived}`);
+      if (wait === undefined) return { error: errors.find((one) => !isPassing(one)) ?? error, stumbles };
       await new Promise((resolve) => setTimeout(resolve, wait));
     }
   }
 }
+const reasonOf = (stumbles: string[]) => [...new Set(stumbles)].join('; ');
+/** For what was read, but not at the first try. */
+const lateness = (stumbles: string[]) => (stumbles.length ? ` en el intento ${stumbles.length + 1}; antes: ${reasonOf(stumbles)}` : '');
 /** Day the copies of MP were saved. */
 const savedOn = () => {
   const oldest = Math.min(...readdirSync(MP_COPIES).map((file) => statSync(`${MP_COPIES}/${file}`).mtimeMs));
@@ -918,10 +927,16 @@ const READERS: Record<InstitutionKey, (get: Get) => Promise<Row[]>> = {
   },
   summum: async (get) => {
     const api = 'https://api-gateway-externo.azurewebsites.net/api/administracion/cartilla?tipoCartilla=PROFESIONALES';
-    const lists = await mapLimit(['clasica', 'access', 'pmc'], 1, (list) =>
-      get(`${api}&Cartilla=${list}&pagina=1&CantidadRegistrosPorPagina=60&query=psiquiatria`),
-    );
-    return lists.flatMap((json, index) => filled('summum', parseSummum(json), `${index + 1} de la cartilla`));
+    const rows: Row[] = [];
+    for (const list of ['clasica', 'access', 'pmc'])
+      rows.push(
+        ...filled(
+          'summum',
+          parseSummum(await get(`${api}&Cartilla=${list}&pagina=1&CantidadRegistrosPorPagina=60&query=psiquiatria`)),
+          list,
+        ),
+      );
+    return rows;
   },
   casmu: async (get) => parseCasmu(await read('casmu', get)),
   asesp: (get) => readAgenda('asesp', get),
@@ -989,19 +1004,12 @@ async function changedByHand() {
   const practices = await mapLimit(PRIVATE_PRACTICE, 4, async (practice) => {
     const old =
       daysSince(practice.checkedOn) > BY_HAND_LIMIT ? [`REVISAR ${practice.slug}: leída por última vez el ${practice.checkedOn}`] : [];
-    try {
-      const html = await fetchText(practice.source.url);
-      const missing = missingFrom(html, practice);
-      return [
-        ...old,
-        ...(missing.length ? [`REVISAR ${practice.slug}: su página ya no dice ${missing.join(' ni ')}. Título: "${titleOf(html)}"`] : []),
-      ];
-    } catch (error) {
-      return [
-        ...old,
-        `${isGone(error as Error) ? 'REVISAR ' : ''}${practice.slug}: su página no se pudo leer (${(error as Error).message})`,
-      ];
-    }
+    const { error, stumbles } = await readAgain(async (get) => {
+      const missing = missingFrom(await get(practice.source.url), practice);
+      if (missing.length) throw new Error(`su página ya no dice ${missing.join(' ni ')}`);
+    });
+    if (error) return [...old, `${isPassing(error) ? '' : 'REVISAR '}${practice.slug}: ${reasonOf(stumbles)}`];
+    return [...old, ...(stumbles.length ? [`${practice.slug}: leída${lateness(stumbles)}`] : [])];
   });
   const next = nextPrices(CEILINGS.url);
   const named = new RegExp(
@@ -1041,27 +1049,29 @@ export async function psychiatrists() {
   const failed = new Map<InstitutionKey, { reason: string; look: boolean }>();
   /** Institutions that were read, but not at the first try. */
   const late = new Map<InstitutionKey, string>();
-  const [{ register, on }, lists, byHand] = await Promise.all([
-    readRegister(),
+  const [registry, lists, byHand] = await Promise.all([
+    readAgain(readRegister),
     mapLimit(keys, 4, async (institution) => {
-      const { rows, error, stumbles } = await readAgain(
+      const { found, error, stumbles } = await readAgain(
         async (get) => {
-          const found = filled(institution, await READERS[institution](get), 'entera');
+          const rows = filled(institution, await READERS[institution](get), 'entera');
           // Accepting a loss is not accepting a page that was never read.
-          if (!found.length && countOf(before.people, institution) > 3) throw new Error('vino vacía y tenía más de tres personas');
-          return found;
+          if (!rows.length && countOf(before.people, institution) > 3) throw new Error('vino vacía y tenía más de tres personas');
+          return rows;
         },
         BY_HAND.includes(institution) ? [] : undefined,
       );
       if (error) {
-        failed.set(institution, { reason: stumbles.at(-1)!, look: !isPassing(error) });
+        failed.set(institution, { reason: reasonOf(stumbles), look: !isPassing(error) });
         return [];
       }
-      if (stumbles.length) late.set(institution, ` en el intento ${stumbles.length + 1}; antes: ${stumbles.join('; ')}`);
-      return rows.map((row): Finding => ({ institution, row }));
+      late.set(institution, lateness(stumbles));
+      return found.map((row): Finding => ({ institution, row }));
     }),
     changedByHand(),
   ]);
+  if (registry.error) throw new Error(`no se pudo leer el registro: ${reasonOf(registry.stumbles)}`);
+  const { register, on } = registry.found;
   if (register.length < before.registered * 0.97)
     throw new Error(`el registro pasó de ${before.registered} a ${register.length} personas: puede haber venido cortado`);
   // Without a match, whoever asked to leave would be listed again under the corrected name.
@@ -1105,8 +1115,9 @@ export async function psychiatrists() {
     `${people.length} personas con lugar de trabajo y ${others.length} que sólo están en el registro, de ${register.length} con título`,
     ...keys.map(
       (key) =>
-        `${key}: ${countOf(people, key)} personas, ${failed.has(key) ? `sin leer: ${failed.get(key)!.reason}` : `leída${late.get(key) ?? ''}`}`,
+        `${key}: ${countOf(people, key)} personas, ${failed.has(key) ? `sin leer: ${failed.get(key)!.reason}` : `leída${late.get(key)}`}`,
     ),
+    ...(registry.stumbles.length ? [`registro del MSP: leído${lateness(registry.stumbles)}`] : []),
     `Nuevas: ${added.length}${names(added)}`,
     `Ya no figuran: ${gone.length}${names(gone)}`,
     ...[...failed].filter(([, { look }]) => look).map(([key, { reason }]) => `REVISAR ${key}: ${reason}`),
