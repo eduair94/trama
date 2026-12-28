@@ -160,6 +160,8 @@ test.describe('the menu on a phone', () => {
       [375, 553],
       [360, 640],
       [393, 659],
+      [393, 700],
+      [412, 780],
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.goto('/noticias');
@@ -171,6 +173,12 @@ test.describe('the menu on a phone', () => {
         .getByRole('navigation')
         .evaluate((nav) => nav.parentElement!.scrollHeight - nav.parentElement!.clientHeight);
       expect.soft(hidden, `${width}x${height}`).toBe(0);
+      // Each group has its title where there is room, and what is taller gets taller rows, not an empty half.
+      for (const title of await drawer(page).locator('h2').all())
+        await expect.soft(title, `${width}x${height}`).toBeVisible({ visible: height >= 656 });
+      const { bottom } = await drawer(page).getByRole('navigation').evaluate((nav) => nav.getBoundingClientRect());
+      expect.soft(height - bottom, `${width}x${height}`).toBeLessThan(height * 0.1);
+      await page.screenshot({ path: `e2e/shots/menu-fits-${width}_${height}.png` });
     }
     await page.setViewportSize({ width: 740, height: 340 });
     const last = drawer(page).getByRole('link', { name: 'Boletín' });

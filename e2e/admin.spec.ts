@@ -32,14 +32,14 @@ test('the account of whoever runs the site opens the panels, from the menu', asy
   }
 });
 
-test('on a phone the panels are in the menu', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('on a phone the way to the panels is in the menu', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 700 });
   await enter(page, '/', ADMIN);
   await page.getByRole('button', { name: 'Menú' }).click();
   const group = page.getByRole('list', { name: 'Administración' });
-  await expect(group.getByRole('link')).toHaveText(['Panel general', 'Revisión']);
+  await expect(group.getByRole('link')).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: 'e2e/shots/admin-menu.png' });
-  await group.getByRole('link', { name: 'Panel general' }).click();
+  await group.getByRole('link', { name: 'Administración' }).click();
   await expect(page).toHaveURL(/\/admin$/);
 });
 

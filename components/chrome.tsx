@@ -11,7 +11,7 @@ import { isSomebodyIn } from '@/lib/visitor';
 import { ACCOUNT_BUTTON, Person } from './account-button';
 import { AccountMenu, SignOut } from './account-menu';
 import { cx } from './cx';
-import { Lens, Mark } from './symbols';
+import { Drawing, Lens, Mark } from './symbols';
 import { Menu } from './menu';
 import { NavLinks } from './nav-links';
 import { Sections } from './sections';
@@ -22,19 +22,17 @@ import { Band, Button, Details, Inside, Outside, Page, Phone, Small } from './ui
 
 /** The list of the footer: where the menus of the header lead when there is no JavaScript to open them. */
 const ALL_PAGES = 'paginas';
-/** In the menu of a phone, only for whoever opens the panels. */
-const ADMIN = {
-  title: 'Administración',
-  links: [
-    { href: '/admin', label: 'Panel general' },
-    { href: '/revision', label: 'Revisión' },
-  ],
-};
+/** In the menu of a phone, only for whoever opens the panels. `/admin` leads to all of them. */
+const ADMIN = { href: '/admin', label: 'Administración' };
 const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
 /** One with enlarged text. */
 const TWO_COLUMNS = 'grid grid-cols-[repeat(auto-fit,minmax(min(7.5rem,100%),1fr))]';
+/** The one that is left alone in its row takes all of it. */
+const WHOLE_ROW = '[&>li:last-child:nth-child(odd)]:col-span-full';
+/** Where the reader is, in the colour that says so in the wide header too. */
+const HERE = 'bg-blue font-bold text-cream hover:bg-blue';
 /** Every section in the same letter. One that needs two lines still fits in the height of a finger. */
-const IN_MENU = 'flex min-h-11 w-full items-center rounded-control px-2 font-display text-body leading-[1.2] hover:bg-wash';
+const IN_MENU = 'menu-row press flex w-full items-center rounded-control px-2 font-display text-body leading-[1.2] hover:bg-wash';
 
 const HelpLink = () => (
   <Link
@@ -91,15 +89,22 @@ export async function Header() {
           }
         >
           <nav aria-label="Secciones">
-            {/* As low as a finger allows, so that every section is in sight on a phone without moving the menu. */}
-            {[...(admin ? [ADMIN] : []), ...SECTIONS].map(({ title, links }) => (
-              <div key={title} className="border-hair px-2 py-0.5 not-first:border-t not-low:pb-2 low:py-0">
-                <h2 className="px-2 pt-2.5 font-display text-small text-muted low:hidden">{title}</h2>
-                <ul aria-label={title} className={TWO_COLUMNS}>
-                  <NavLinks links={links} className={IN_MENU} currentClassName="bg-blue font-bold text-cream hover:bg-blue" />
+            {SECTIONS.map(({ title, symbol, links }) => (
+              <div key={title} className="menu-group border-hair not-first:border-t">
+                <h2 className="flex items-center gap-2 px-2 py-0.5 font-display text-small font-bold text-muted low:hidden">
+                  <Drawing name={symbol} className="size-5 shrink-0" />
+                  {title}
+                </h2>
+                <ul aria-label={title} className={cx(TWO_COLUMNS, WHOLE_ROW)}>
+                  <NavLinks links={links} className={IN_MENU} currentClassName={HERE} />
                 </ul>
               </div>
             ))}
+            {admin && (
+              <ul aria-label={ADMIN.label} className="border-t border-hair px-2">
+                <NavLinks links={[ADMIN]} className={IN_MENU} currentClassName={HERE} />
+              </ul>
+            )}
           </nav>
         </Menu>
         <Link
