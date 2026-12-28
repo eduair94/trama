@@ -41,7 +41,7 @@ test('the keyboard sends it, stops it and asks again', async ({ page }) => {
   await box(page).press('Shift+Enter');
   await expect(box(page)).toHaveValue('Esto tarda\n');
   await box(page).press('Enter');
-  await expect(page.locator('main [role=status]')).toContainText('Busco en Trama');
+  await expect(talk(page).getByRole('status')).toContainText('Busco en Trama');
   // The notice of a page that is on its way would cover the answer, and the phones.
   await expect(page.locator('[data-arriving]')).toHaveCount(0);
   await button(page, 'Parar').press('Enter');
@@ -101,14 +101,22 @@ test('a question is said: after a yes, it is written in the box and the reader s
   await expect.poll(() => talking(page)).toContain('Respuesta 1');
   await button(page, 'Parar la lectura').click();
   expect(await talking(page)).toBeUndefined();
+  // The page never listens to itself: to hear an answer stops the microphone.
+  await button(page, 'Dictar la pregunta').click();
+  await expect.poll(() => listens(page)).toBe(true);
+  await button(page, 'Escuchar').click();
+  expect(await listens(page)).toBe(false);
+  await expect(button(page, 'Dictar la pregunta')).toBeVisible();
+  await button(page, 'Parar la lectura').click();
   // One that is written is answered in silence.
   const before = (await said(page)).length;
   await ask(page, '¿Y la jubilación?');
   await expect(talk(page)).toContainText('Respuesta 2');
   expect((await said(page)).length).toBe(before);
   await page.reload();
-  // The yes is remembered in this browser.
+  // The yes was for that visit: others may use the same device.
   await button(page, 'Dictar la pregunta').click();
+  await notice.getByRole('button', { name: 'Usar el micrófono' }).click();
   await expect.poll(() => listens(page)).toBe(true);
   await hears(page, 'qué es');
   await box(page).press('End');
@@ -119,9 +127,10 @@ test('a question is said: after a yes, it is written in the box and the reader s
 
 test('a microphone that cannot be used says why, and where there is none there is no button', async ({ page, browser, baseURL }) => {
   await withEars(page);
-  await page.addInitScript(() => localStorage.setItem('asistente-voz', '{"yes":"out"}'));
   await visit(page, '/asistente');
   await button(page, 'Dictar la pregunta').click();
+  await page.getByRole('button', { name: 'Usar el micrófono' }).click();
+  await expect.poll(() => listens(page)).toBe(true);
   await quiet(page, 'not-allowed');
   await expect(page.getByText('El navegador no tiene permiso para usar el micrófono.')).toBeVisible();
   await expect(button(page, 'Dictar la pregunta')).toBeVisible();
@@ -312,7 +321,7 @@ test('setting a key sends nothing else: neither a draft nor a stop', async ({ pa
   expect(asked).toEqual([]);
   // While an answer comes.
   await ask(page, 'Esto tarda');
-  await expect(page.locator('main [role=status]')).toContainText('Busco en Trama');
+  await expect(talk(page).getByRole('status')).toContainText('Busco en Trama');
   await setKey('clave-de-prueba');
   await expect(engine(page)).toHaveAccessibleName('Te contesta Google Gemini');
   // Nobody said that it stays.

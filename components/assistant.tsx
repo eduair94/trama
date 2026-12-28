@@ -191,7 +191,8 @@ export function Assistant({
     talks.put(id, all);
     // Only if they said yes to it in this conversation.
     void lend({ id, turns: all });
-    if (reads && answer && !answer.failed) void sayAnswer(answer.text, RATES[voz]!);
+    // Unless they are already saying the next one.
+    if (reads && answer && !answer.failed && !dictation.isOpen.current) void sayAnswer(answer.text, RATES[voz]!);
   }
   const leave = () => {
     hushAnswer();
@@ -278,7 +279,10 @@ export function Assistant({
     // The same button stops it: the focus has nowhere to go if one takes the place of the other.
     if (asking.current) return asking.current.abort();
     // A picture that is still being opened goes with its question, and the question after what was said before.
-    if (opening || arriving) return void (waits.current = true);
+    if (opening || arriving) {
+      dictation.stop();
+      return void (waits.current = true);
+    }
     if (!box.current!.value.trim() && !added.length) return;
     if (dictation.finish()) {
       aloud.current = true;

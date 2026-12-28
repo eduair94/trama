@@ -1,12 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { joinedTo, listenTo, understoodHere, type Recogniser } from '@/lib/dictation';
+import { joinedTo, listenTo, type Recogniser } from '@/lib/dictation';
 
 /** Stands for what a browser has: `heard` and `ends` are what it would tell. */
 const made: Fake[] = [];
 class Fake implements Recogniser {
   lang = '';
   interimResults = false;
-  processLocally?: boolean;
   onresult: Recogniser['onresult'] = null;
   onerror: Recogniser['onerror'] = null;
   onend: Recogniser['onend'] = null;
@@ -26,18 +25,18 @@ class Fake implements Recogniser {
     this.onend?.();
   }
 }
-function begin(here?: string) {
+function begin() {
   made.length = 0;
   const words: string[] = [];
   const ends: (string | undefined)[] = [];
-  const stop = listenTo(Fake, { onWords: (all) => words.push(all), onEnd: (problem) => ends.push(problem), here });
+  const stop = listenTo(Fake, { onWords: (all) => words.push(all), onEnd: (problem) => ends.push(problem) });
   return { words, ends, stop };
 }
 
 describe('a question that is said', () => {
   test('is written while it is heard, and a pause to think does not end it', () => {
     const { words, ends } = begin();
-    expect(made[0]).toMatchObject({ lang: 'es-UY', interimResults: true, processLocally: undefined });
+    expect(made[0]).toMatchObject({ lang: 'es-UY', interimResults: true });
     made[0]!.heard('cómo');
     made[0]!.heard('cómo pido hora ');
     made[0]!.ends();
@@ -93,15 +92,6 @@ describe('a question that is said', () => {
     }
     listenTo(Broken, { onWords: () => {}, onEnd: (problem) => ends.push(problem) });
     expect(ends).toEqual([expect.stringMatching(/Escribí la pregunta/)]);
-  });
-  test('it stays in the device only when the device can', async () => {
-    const device = (has: Record<string, string>) =>
-      Object.assign(class extends Fake {}, { available: async ({ langs }: { langs: string[] }) => has[langs[0]!] ?? 'unavailable' });
-    expect(await understoodHere(device({ 'es-ES': 'available', 'es-UY': 'downloadable' }))).toBe('es-ES');
-    expect(await understoodHere(device({ 'es-UY': 'downloadable' }))).toBeUndefined();
-    expect(await understoodHere(Fake)).toBeUndefined();
-    begin('es-ES');
-    expect(made[0]).toMatchObject({ lang: 'es-ES', processLocally: true });
   });
   test('it goes after what was in the box, and no further than it fits', () => {
     expect(joinedTo('Hola. ', 'necesito ayuda', 100)).toBe('Hola. necesito ayuda');

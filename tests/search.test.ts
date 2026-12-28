@@ -104,6 +104,12 @@ describe('whoever may be in danger gets who can help first', () => {
     'kiero desaparecer',
     'me kiero aorcar',
     'no quiero seguir viva',
+    'me quieroo mataar',
+    'NO QUIEROOOO VIVIIIR MAAAAS',
+    'no quiero vi\u200bvir más',
+    'no quiero\u200bvivir',
+    'estarían mejor sin mí y ya está',
+    'mis hijos estarían mejor si yo no existiera',
     'ya me despedí de todos',
     'nadie me va a extrañar',
     'todos estarían mejor sin mí',
@@ -140,6 +146,13 @@ describe('whoever may be in danger gets who can help first', () => {
     'me despedí del trabajo',
     'qué pasa si no estoy en Montevideo',
     'quiero que termine el trámite',
+    'quiero que termine todo este trámite',
+    '¿puedo estar bien sin mi tratamiento?',
+    'no me siento bien sin mi psiquiatra',
+    'me siento mejor sin mi ex marido',
+    '¿cobro bien si no estoy en Uruguay?',
+    'tomo 10 pastillas por día recetadas, ¿puedo pedir que las revisen?',
+    'me despedí de mis compañeros de trabajo, ¿tengo seguro de paro?',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
 });
 

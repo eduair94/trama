@@ -179,8 +179,21 @@ describe('somebody who may be in danger', () => {
     expect(asked).toHaveLength(0);
     expect((await ask('no quiero vivir más')).reply.text).not.toContain('4141');
   });
+  test.each(['mi pareja me pega', 'mi ex me amenazó de muerte', 'mi padre me viola', 'me violaron', 'mi marido me maltrata'])(
+    '«%s» gets who to call before the answer, and the answer',
+    async (said) => {
+      script = [answer({ answer: 'Podés pedir ayuda.' })];
+      const { reply: given, help } = await ask(said);
+      expect(help).toBe(true);
+      expect(given.text).toMatch(/^Si alguien te amenaza[^]*911[^]*0800 4141[^]*0800 5050[^]*Podés pedir ayuda\.$/);
+      // What they ask next is answered as any other thing.
+      script = [answer({ answer: 'En la guía.' })];
+      expect((await ask(said, given.text, '¿dónde hay psicólogos?')).reply.text).toBe('En la guía.');
+    },
+  );
   test('and, under the phones, where to go for what they asked; never a medicine, a figure or the news', async () => {
     const { reply: said } = await ask('no quiero vivir más, ¿me corresponde la pensión por invalidez?');
+    expect((said.from as { href: string }[]).map(({ href }) => href.split('#')[0])).toContain('/beneficios/pension-por-invalidez');
     expect((said.from as { href: string }[]).slice(0, 2).map(({ href }) => href)).toEqual(['/ayuda', '/familias']);
     expect(said.from.length).toBeLessThanOrEqual(5);
     for (const { href } of said.from) expect(href).toMatch(/^\/(ayuda|beneficios|servicios|que-hacer|familias|consulta|guia|internacion)/);

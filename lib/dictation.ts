@@ -7,17 +7,17 @@
 export interface Recogniser {
   lang: string;
   interimResults: boolean;
-  processLocally?: boolean;
   onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   abort: () => void;
 }
-interface Maker {
-  new (): Recogniser;
-  available?: (what: { langs: string[]; processLocally: boolean }) => Promise<string>;
-}
+type Maker = new () => Recogniser;
+/**
+ * Never ask it whether the device can do it alone (`available`): the Chromium of our tests closes the tab when asked, and
+ * who opens the chat would lose it. So the reader is always told that the voice may go out.
+ */
 export const recogniserHere = (): Maker | undefined => {
   const { SpeechRecognition, webkitSpeechRecognition } = window as { SpeechRecognition?: Maker; webkitSpeechRecognition?: Maker };
   return SpeechRecognition ?? webkitSpeechRecognition;
@@ -25,16 +25,6 @@ export const recogniserHere = (): Maker | undefined => {
 
 /** Ours first; a browser that does not have it understands us in the others. */
 const LANGUAGES = ['es-UY', 'es-MX', 'es-ES'];
-/** The one this device understands by itself, without sending the voice anywhere. */
-export async function understoodHere(maker: Maker) {
-  for (const lang of maker.available ? LANGUAGES : [])
-    try {
-      if ((await maker.available!({ langs: [lang], processLocally: true })) === 'available') return lang;
-    } catch {
-      return undefined;
-    }
-  return undefined;
-}
 
 const PROBLEMS: Record<string, string> = {
   'not-allowed': 'El navegador no tiene permiso para usar el micrófono. Dáselo en los permisos del sitio, o escribí la pregunta.',
@@ -51,11 +41,8 @@ const NOT_THIS_ONE = ['language-not-supported', 'service-not-allowed'];
  * browser hears. `onWords` gets all that was said, each time there is more; `onEnd`, what went wrong, if anything did.
  * Returns how to stop it: from then on it says nothing more.
  */
-export function listenTo(
-  maker: Maker,
-  { onWords, onEnd, here }: { onWords: (words: string) => void; onEnd: (problem?: string) => void; here?: string },
-) {
-  const languages = here ? [here] : [...LANGUAGES];
+export function listenTo(maker: Maker, { onWords, onEnd }: { onWords: (words: string) => void; onEnd: (problem?: string) => void }) {
+  const languages = [...LANGUAGES];
   let before = '';
   let current: Recogniser | undefined;
   let over = false;
@@ -70,7 +57,6 @@ export function listenTo(
     let error = '';
     one.lang = languages[0]!;
     one.interimResults = true;
-    if (here) one.processLocally = true;
     one.onresult = ({ results }) => {
       if (over) return;
       words = Array.from(results, (result) => result[0]?.transcript.trim() ?? '')

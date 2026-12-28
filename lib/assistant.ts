@@ -9,7 +9,7 @@ import { Evidence } from './evidence';
 import { modelOf, reasonOf, type Model, type Opening } from './models';
 import { readPage } from './passages';
 import { paysForAnswers } from './settings';
-import { isNotNow } from './search';
+import { isNotNow, searchSite } from './search';
 import { SITE } from './site';
 import { answerOf, INSTRUCTIONS, inputProblems, searchAll, ToolError, toolNamed, TOOLS } from './tools';
 import { plain } from './text';
@@ -174,6 +174,9 @@ const numbersOf = (line: string) =>
   LINES.find(({ name }) => name.startsWith(line))!
     .numbers.map((number) => `**${number}**`)
     .join(' o al ');
+/** Who to call when it is somebody else who hurts them, or hurts who they speak of. */
+const ifHurt = () =>
+  `Si alguien te amenaza o te lastima: **911**. Si sos mujer y es tu pareja, tu ex o alguien de tu familia, también al ${numbersOf('Violencia doméstica')}. Por una niña, un niño o un adolescente, al ${numbersOf('Niñas, niños')}.`;
 /** Written by us: nobody in danger waits for a model, nor reads what it makes up. `violence`: somebody threatens or hurts them. */
 const whoToCall = (violence: boolean) => `Lo que contás puede ser urgente, y no hay que esperar para hablar con alguien.
 
@@ -181,7 +184,7 @@ const whoToCall = (violence: boolean) => `Lo que contás puede ser urgente, y no
 - Si hay peligro en este momento, llamá al **911** o a la emergencia de tu prestador, o andá a la puerta de emergencia más cercana.${
   violence
     ? `
-- Si alguien te amenaza o te lastima: **911**. Si sos mujer y es tu pareja, tu ex o alguien de tu familia, también al ${numbersOf('Violencia doméstica')}. Por una niña, un niño o un adolescente, al ${numbersOf('Niñas, niños')}.`
+- ${ifHurt()}`
     : ''
 }
 - Si es por otra persona, también podés llamar vos. Mientras tanto, no la dejes sola.
@@ -193,6 +196,26 @@ const HELP_PAGES: From[] = [
   { href: '/ayuda', title: 'Líneas de ayuda y cómo atenderte' },
   { href: '/familias', title: 'Guía para familiares' },
 ];
+
+/** What of the question says nothing of danger: with those words, what they asked for is looked for under the phones. */
+const besidesDanger = (question: string) =>
+  question
+    .split(/[.,;:!?¿¡\n]+/)
+    .filter((part) => part.trim() && !inDanger(part))
+    .join(' ');
+/** Under the phones: who helps, and where to go for what they asked. Whatever fails here, the phones go out. */
+function pagesUnderPhones(question: string): From[] {
+  try {
+    // Who attends in a crisis is behind the phones: it is not what they asked for.
+    const ofCrisis = new Set(searchSite('suicidio').groups.flatMap(({ found }) => found.map(({ href }) => href)));
+    const asked = question === ABOUT_IT ? [] : pagesFor(besidesDanger(question) || question, 12);
+    const more = asked.filter(({ href }) => WHERE_TO_GO.test(href) && !isNotNow(href) && !ofCrisis.has(href));
+    return [...new Map([...HELP_PAGES, ...more].map((page) => [page.href, page])).values()].slice(0, 5);
+  } catch (error) {
+    console.error('No se buscaron páginas para ir debajo de los teléfonos:', (error as Error).name);
+    return HELP_PAGES;
+  }
+}
 
 /** Where somebody attends or something is asked for. Under the phones go only these, and never a medicine, a figure or the news. */
 const WHERE_TO_GO = /^\/(?:beneficios|servicios|que-hacer|familias|consulta|guia|internacion)(?:[/#?]|$)/;
@@ -316,7 +339,7 @@ export const saysDanger = (said: Said[]) => writtenIn(said).some(inDanger);
 /** Answers the last thing the reader said, telling each step as it happens. `pictures`: those that came with it. */
 export async function reply(
   given: Said[],
-  tell: (event: Event) => void,
+  tellThem: (event: Event) => void,
   gone: AbortSignal,
   { wasInDanger = false, engine = { by: 'trama' }, pictures = [] }: { wasInDanger?: boolean; engine?: Engine; pictures?: string[] } = {},
 ) {
@@ -324,11 +347,24 @@ export async function reply(
   const help = () => {
     tell({ type: 'help' });
     // An alarm can be mistaken, and what they asked for may be there. The phones come before.
-    const asked = question === ABOUT_IT ? [] : pagesFor(question, 12).filter(({ href }) => WHERE_TO_GO.test(href) && !isNotNow(href));
-    const from = [...new Map([...HELP_PAGES, ...asked].map((page) => [page.href, page])).values()].slice(0, 5);
-    tell({ type: 'reply', text: whoToCall(writtenIn(given).some(saysViolence)), from, next: [], only: 'phones' });
+    tell({
+      type: 'reply',
+      text: whoToCall(writtenIn(given).some(saysViolence)),
+      from: pagesUnderPhones(question),
+      next: [],
+      only: 'phones',
+    });
   };
+  /** Whoever is hurt by somebody gets who to call before any answer, whoever writes it. */
+  const isHurt = saysViolence(question);
+  const tell = (event: Event) =>
+    tellThem(
+      isHurt && event.type === 'reply' && event.only !== 'phones'
+        ? { ...event, text: `${ifHurt()}\n\n${event.text}`.slice(0, MAX_REPLY) }
+        : event,
+    );
   if (wasInDanger || saysDanger(given)) return help();
+  if (isHurt) tell({ type: 'help' });
   let said = given.map(wholeOf);
   if (writtenIn(said).some(isCrisis)) tell({ type: 'help' });
   const without = (why: string) => tell({ type: 'reply', ...pagesOnly(question, why) });

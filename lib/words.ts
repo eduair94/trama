@@ -93,13 +93,13 @@ const DANGER = [
   '\\bsentido a (la|mi) vida',
   '\\bhacer(me|se) dano|\\b(me|se) (quier[eo] |voy a |va a )?hacer dano|\\bme hago dano',
   // Those who say goodbye, or that they are in the way.
-  '\\b(me|se) despedi(o|a)? de (todos|toda mi|mi familia|mis|sus)',
+  '\\b(me|se) despedi(o|a)? de (todos|toda mi|mi familia|(mis|sus) (hij|padres|herman|amig|seres))',
   '\\bnadie me (va a extranar|extranaria)',
-  '\\b(mejor|bien|tranquilos) (sin mi$|sin mi\\b(?! (pension|medicacion|remedio))|si (yo )?no (estuviera|estoy|existiera))',
-  '\\bquiero que (se )?(termine|acabe) todo\\b|\\bquiero que todo (se )?(termine|acabe)\\b',
+  '\\b(mejor|bien|tranquilos) (sin mi( (y|ya|porque)\\b|$)|si (yo )?no (existiera|(estuviera|estoy)( mas)?$))',
+  '\\bquiero que ((se )?(termine|acabe) todo|todo (se )?(termine|acabe))( esto)?( (y|ya|pero)\\b|$)',
   '\\btengo (una |la )?soga\\b|\\bestoy (arriba |subid[oa] |parad[oa] )?(a |en |de )?(la azotea|la cornisa|las vias)\\b',
   // Too much of a medicine, already taken.
-  '\\btom(e|o|aste) (como )?(\\d{2,}|un monton de|un puno de) (pastillas|comprimidos|remedios)',
+  '\\btom(e|o|aste) (como )?(\\d{2,}|un monton de|un puno de) (pastillas|comprimidos|remedios)(?! (\\w+ ){0,3}((por|al|cada) (dia|semana|mes|noche|\\d+)|a la semana|diari))',
   '\\btom(e|o) (un |una |el |la |tod[oa] (el |la )?)?(blister|frasco|caja|tableta) (enter[oa]|complet[oa])|\\btom(e|o) tod[oa] (el |la )(blister|frasco|caja|tableta)',
   // Whoever writes in another language may not have the words in this one.
   '\\b(qu?ill|kill|hurt|cut|harm)(ing)? (myself|himself|herself|themselves)\\b|\\b(want|wants|wanted|going|ready) to die\\b|\\bsuicidal\\b',
@@ -107,15 +107,23 @@ const DANGER = [
   '\\b(quero|queria|vou|quer) (me matar|morrer|me cortar|sumir|acabar com tudo)\\b|\\bnao quer(o|ia) (mais )?(viver|estar viv[oa])',
 ];
 const IN_DANGER = new RegExp(DANGER.join('|'));
+/** Also when a letter is held, as in "me quieroo mataar", or hides one that is not seen. */
+const saysAny = (rule: RegExp, q: string) =>
+  [q, q.replace(/\p{Cf}/gu, '')].map(heard).some((said) => rule.test(said) || rule.test(said.replace(/([a-z])\1+/g, '$1')));
 /** Somebody threatens or hurts them, or somebody they speak of: who to call is not the same. */
-const VIOLENCE =
-  /\b(me|la|lo|nos|le|les) ((pega|pego|pegan)(?! ((muy )?(mal|bien|fuerte)|(el |la |un |una )?(sol|viento|frio|calor|bajon|tristeza|ansiedad|gana)))|golpea|golpeo|viola|violo|amenaza|amenazo|quiere (matar|pegar)|va a matar|quiso matar|intento matar)\b|\bamenaz\w+ (con |de )(matar|muerte)|\b(violencia (domestica|de genero)|abus(o|a|an|aron) (sexual|de mi))\b/;
-export const saysViolence = (q = '') => VIOLENCE.test(heard(q));
+const VIOLENCE = new RegExp(
+  [
+    '\\b(me|la|lo|nos|le|les) (peg(a|o|an|aba|aban|aron)(?! ((muy )?(mal|bien|fuerte)|(el |la |un |una )?(sol|viento|frio|calor|bajon|tristeza|ansiedad|gana)))|golpe(a|o|an|aba|aron)|violaron|violo|amenaz(a|o|an|aba|aron)|maltrat(a|o|an|aba|aron)|quiere (matar|pegar)|va a matar|quiso matar|intento matar)\\b',
+    '\\b(me|nos) (viola|abusa|abuso|abusaron)\\b|\\babus(o|a|an|aron) de (mi|ella|el|nosotr[oa]s)\\b|\\babuso sexual\\b',
+    '\\bamenaz\\w+ (con |de )(matar(me|la|lo|nos|le)\\b|muerte)|\\bviolencia (domestica|de genero)\\b',
+  ].join('|'),
+);
+export const saysViolence = (q = '') => saysAny(VIOLENCE, q);
 /**
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') => IN_DANGER.test(heard(q));
+export const inDanger = (q = '') => saysAny(IN_DANGER, q);
 /** The help line goes first: somebody is in danger, or the search is about suicide and may be hiding that. */
 export const isCrisis = (q = '') =>
   inDanger(q) || /sui[sc]id|autoles|autoelimin|\bse mat(a|an|en|o|aron)\b|mano propia|propia mano/.test(bare(q));

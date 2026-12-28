@@ -22,6 +22,13 @@ const watch = (changed: () => void) => {
   return () => void watchers.delete(changed);
 };
 
+/** Who listens to the reader stops before a voice speaks, or it would write what the page says. */
+const listeners = new Set<() => void>();
+export const beforeReading = (stop: () => void) => {
+  listeners.add(stop);
+  return () => void listeners.delete(stop);
+};
+
 export function hushAnswer() {
   turn++;
   if (answer === undefined) return;
@@ -30,6 +37,7 @@ export function hushAnswer() {
 }
 /** Reads an answer with a voice of the device: nothing of it leaves it. False when there is no voice for it. */
 export async function sayAnswer(text: string, rate: number) {
+  for (const stop of listeners) stop();
   hushAnswer();
   hush();
   const mine = turn;
