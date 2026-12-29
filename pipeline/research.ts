@@ -240,7 +240,7 @@ export function fromOpenAlex(record: OpenAlexRecord): Found[] {
       authors: record.authorships.map(({ author }) => author.display_name),
       year: record.publication_year,
       format,
-      where: placeOf(record.primary_location?.source?.display_name ?? ''),
+      where: tidy(placeOf(record.primary_location?.source?.display_name ?? '')),
       url: url.replace(/^http:/, 'https:'),
       lang: record.language ?? 'es',
       abstract: tidy(words.join(' ')),
@@ -408,7 +408,11 @@ const titleKey = (title: string) => plain(title).replace(/[^a-z0-9]+/g, '');
 const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3 };
 const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? 3;
 
-/** Titles that say the same with a letter, an article or a city of difference. "Part I" and "Part II" are two works. */
+const THESES = new Set<FormatKey>(['doctorado', 'maestria', 'tesis']);
+/**
+ * Titles that say the same with a letter, an article or a city of difference. "Part I" and "Part II" are two works, and so
+ * are a thesis and the article that came before it.
+ */
 function sameWords() {
   const byWord = new Map<string, { work: Found; words: Set<string>; part: string }[]>();
   const read = ({ title }: Found) => {
@@ -429,6 +433,7 @@ function sameWords() {
       return entries.find(
         (entry) =>
           entry.part === part &&
+          THESES.has(entry.work.format) === THESES.has(record.format) &&
           Math.abs(entry.work.year - record.year) <= 2 &&
           shared.get(entry.work)! >= 0.85 * (words.size + entry.words.size - shared.get(entry.work)!),
       )?.work;
@@ -473,10 +478,10 @@ export function merge(found: Found[]): Found[] {
 }
 
 const MENTAL =
-  /salud mental|mental health|psiqui|psychiat|psicotic|psicosis|psychosis|psychotic|suicid|autoelimina|autolesi|self.?harm|depresion\b|trastornos? depresiv|sintom\w+ depresiv|depressi(?:on|ve)\b|ansiedad|anxiety|esquizofren|schizophren|bipolar|\bautis|deficit atencional|attention deficit|\badhd\b|\btdah\b|adiccion|addicti|consumo problematico|uso problematico|substance (?:use|abuse)|alcoholi|binge|pasta base|trastornos? mental|mental disorder|mental illness|demencia|dementia|alzheimer|deterioro cognitivo|cognitive (?:impairment|decline)|anorexia nerv|bulimia|conducta alimentaria|eating disorder|psicoterap|psychotherap|psicoanal|psychoanal|manicomi|vilardebo|burnout|desgaste profesional|post.?traumatic|psicofarmac|psychotropic|psicotropic|clozapin|benzodia[cz]ep|antidepres|antipsic|antipsych|trastornos? (?:limite )?de (?:la )?personalidad|personality disorder|sufrimiento psiquic|padecimientos? (?:psiquic|mental)|(?:bienestar|malestar) (?:psicologic|emocional|subjetivo|psiquic)|psychological (?:distress|well)|electroconvul/;
+  /salud mental|mental health|psiqui|psychiat|psicotic|psicosis|psychosis|psychotic|suicid|autoelimina|autolesi|self.?harm|depresion\b|trastornos? depresiv|sintom\w+ depresiv|depressi(?:on|ve)\b|ansiedad|anxiety|esquizofren|schizophren|bipolar|\bautis|deficit atencional|attention deficit|\badhd\b|\btdah\b|adiccion|addicti|consumo problematico|uso problematico|substance (?:use|abuse)|alcoholi|binge|pasta base|trastornos? mental|mental disorder|mental illness|demencia|dementia|alzheimer|deterioro cognitivo|cognitive (?:impairment|decline)|anorexia nerv|bulimia|conducta alimentaria|eating disorder|psicoterap|psychotherap|psicoanal|psychoanal|manicomi|vilardebo|burnout|desgaste profesional|post?.?traumatic|psicofarmac|psychotropic|psicotropic|clozapin|benzodia[cz]ep|antidepres|antipsic|antipsych|trastornos? (?:limite )?de (?:la )?personalidad|personality disorder|sufrimiento psiquic|padecimientos? (?:psiquic|mental)|(?:bienestar|malestar) (?:psicologic|emocional|subjetivo|psiquic)|psychological (?:distress|well)|electroconvul|discapacidad(?:es)? (?:intelectual|psicosocial)|intellectual disabilit|bullying|acoso (?:escolar|laboral|moral)|ludopat|juego patologico|gambl|metilfenidat|methylphenid|obsesiv|obsessive|\bpanico\b|panic (?:attack|disorder)|(?:uso|consumo|abuso) (?:\w+ )?(?:de|del) (?:drogas|alcohol|cannabis|marihuana|cocaina|sustancias|tabaco)|(?:cannabis|marijuana|cocaine|drug|alcohol) (?:use|consumption|abuse)|sustancias psicoactivas|psychoactive substances/;
 /** Words that say little inside an abstract ("stress" in plants, "alcohol" in chemistry): they count in a title or a keyword. */
 const MAYBE =
-  /alcohol|cannabis|mari[jh]uana|cocain|drogas|drug use|substance|well.?being|bienestar|malestar|estres\b|stress|duelo|grief|emocional|emotional|psicolog|psycholog/;
+  /alcohol|cannabis|mari[jh]uana|cocain|drogas|drug use|substance|well.?being|bienestar|malestar|estres\b|stress|duelo|grief|emocional|emotional|psicolog|psycholog|\blitio\b|\blithium\b/;
 const textOf = (work: Found) => plain(`${work.title} ${work.abstract} ${work.keywords.join('. ')}`);
 /** Works that may be about mental health, from the first year on. The model decides the rest. */
 export const mayBelong = (work: Found) =>
@@ -639,7 +644,20 @@ const inMarkdown = (text: string) => text.replace(/[\\`*_[\]<>|~]/g, '\\$&').rep
 export function changesOf(before: Work[], now: Work[]) {
   const line = ({ title, url, year, themes, about }: Work) =>
     `[${inMarkdown(title)}](<${url}>) (${year}; ${themes.join(', ')}). ${inMarkdown(about) || 'Sin oración nuestra.'}`;
-  const named = ({ title, authors, url }: Work) => `${inMarkdown(`${title}. ${authors.join(', ')}`)}. <${url}>`;
+  // Some works carry hundreds of names: only the ones that came in or left are told.
+  const differs = (work: Work, old: Work) => {
+    const names = (label: string, from: Work, than: Work) => {
+      const authors = from.authors.filter((name) => !than.authors.includes(name));
+      const rest = authors.length > 6 ? ` y ${authors.length - 6} más` : '';
+      return authors.length ? [`${label}: ${inMarkdown(authors.slice(0, 6).join(', '))}${rest}`] : [];
+    };
+    return [
+      ...(old.title === work.title ? [] : [`título antes: ${inMarkdown(old.title)}`]),
+      ...names('firman ahora', work, old),
+      ...names('ya no firman', old, work),
+      ...(old.url === work.url ? [] : [`enlace antes: <${old.url}>`]),
+    ];
+  };
   const left = new Map(before.map((work) => [work.id, work]));
   const take = (work?: Work) => {
     if (work) left.delete(work.id);
@@ -652,7 +670,10 @@ export function changesOf(before: Work[], now: Work[]) {
   );
   return [
     ...pairs.flatMap(([work, old]) => (old ? [] : [`NUEVO ${line(work)}`])),
-    ...pairs.flatMap(([work, old]) => (old && named(old) !== named(work) ? [`CAMBIA ${named(work)} Antes: ${named(old)}`] : [])),
+    ...pairs.flatMap(([work, old]) => {
+      const changes = old ? differs(work, old) : [];
+      return changes.length ? [`CAMBIA ${inMarkdown(work.title)}. <${work.url}> ${changes.join('; ')}`] : [];
+    }),
     ...[...left.values()].map((work) => `SALE ${line(work)}`),
   ];
 }

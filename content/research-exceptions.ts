@@ -4,7 +4,7 @@
  *
  * An author who asks to leave the catalog goes here too, as `asked`, and their work leaves `research.json` the same day.
  */
-export type Exception = 'names-a-patient' | 'wrong-record' | 'same-work' | 'asked';
+export type Exception = 'names-a-patient' | 'wrong-record' | 'same-work' | 'other-country' | 'asked';
 export const EXCEPTIONS: Record<string, Exception> = {
   // The title carries the name given to the person of a clinical case.
   'openalex:W7216741607': 'names-a-patient',
@@ -34,4 +34,13 @@ export const EXCEPTIONS: Record<string, Exception> = {
   'openalex:W3200859175': 'same-work',
   // The first version, before the journal published it.
   'openalex:W4389568976': 'same-work',
+  // The title in English of an article that is listed in Spanish.
+  UY_78dd8e200ac493f193ffc9368deadb7c: 'same-work',
+  UY_08dae5c284fe0446411d348f2986f8cc: 'same-work',
+  UY_f8a6729a3246b60f4c334eb6439b6364: 'same-work',
+  // Half of the title: the other record of the same thesis has it whole.
+  'openalex:W7125359591': 'same-work',
+  UY_3a8f6594a579c4b3b73ee4e4f9f76f8b: 'same-work',
+  // It compares the law of Uruguay with others and measures people of the United States.
+  'openalex:W3007976747': 'other-country',
 };

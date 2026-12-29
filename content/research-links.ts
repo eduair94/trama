@@ -12,6 +12,9 @@ export const MOVED: Record<string, string> = {
   'openalex:W3193452402': 'https://revista.rmu.org.uy/index.php/rmu/article/view/741',
   'openalex:W3109458863': 'https://revista.rmu.org.uy/index.php/rmu/article/view/558',
   'openalex:W2973378848': 'https://revista.rmu.org.uy/index.php/rmu/article/view/115',
+  'openalex:W2959220219': 'https://revista.rmu.org.uy/index.php/rmu/article/view/70',
+  'openalex:W2205351008': 'https://revista.rmu.org.uy/index.php/rmu/article/view/21',
+  'openalex:W2899750322': 'https://www.scielo.edu.uy/j/rmu/a/LqCQXWPNS4sB8gmm7mryhJx/?lang=es',
   'openalex:W3207086832': 'https://www.scielo.edu.uy/j/rmu/a/w5PLVpMGWnvbNrB7q5LwWTB/?lang=es',
   'openalex:W2738986146': 'https://www.scielo.edu.uy/j/rmu/a/DpMgXxC7Hqd3HcLWZkBXg3D/?lang=es',
   'openalex:W1491861257': 'https://www.scielo.edu.uy/j/rmu/a/rX79mbC87cTRvhn7XcZHSjD/?lang=es',
@@ -22,6 +25,7 @@ export const MOVED: Record<string, string> = {
   'openalex:W1958776281': 'https://www.scielo.edu.uy/j/rmu/a/ymKdyM7zWjVtWwNDDnHRxHk/?lang=es',
   'openalex:W2172252048': 'https://www.scielo.edu.uy/j/rmu/a/GjsSPT6jmLhHnw7PRh9nm3h/?lang=es',
   // Archivos de Pediatría del Uruguay
+  'openalex:W3138657064': 'https://www.scielo.edu.uy/j/adp/a/dv53CvLxQcRkGBvFJFG3wxb/?lang=es',
   'openalex:W2955962029': 'https://www.scielo.edu.uy/j/adp/a/StwGMfZKwLNYk4vbFz6wM3M/?lang=es',
   'openalex:W2415721957': 'https://www.scielo.edu.uy/j/adp/a/XHvwcVj9RWhvqGswnM5nRKK/?lang=es',
   'openalex:W1827668550': 'https://www.scielo.edu.uy/j/adp/a/4DCg6YBYZxhgJPyfpXFr7gg/?lang=es',
@@ -37,7 +41,12 @@ export const MOVED: Record<string, string> = {
   'openalex:W2341394586': 'https://www.scielo.edu.uy/j/ode/a/gXfdzKDNvsCjzSrVLyFhZhv/?lang=es',
   'openalex:W1485712387': 'https://www.scielo.edu.uy/j/ruc/a/q45LcRPvPhCjc9Gs63vrsNj/?lang=es',
   'openalex:W2530443533': 'https://www.scielo.edu.uy/j/rumi/a/9KggvPsFJHJmJQ4JcYM3JdK/?lang=es',
+  // Its DOI was printed and never registered.
+  'openalex:W7239435717': 'https://ojs.kaunokolegija.lt/index.php/HESDIA/article/view/807',
 };
 
-/** Addresses that stopped working for every work that has one: a new work with one of these needs its line above. */
-export const DROPPED = /scielo\.edu\.uy\/pdf\/|\/\/(www\d?\.)?rmu\.org\.uy\//;
+/**
+ * Addresses that stopped working for every work that has one: a new work with one of these needs its line above. The DOIs of
+ * the Revista Médica del Uruguay from volume 34 to 38 open a page that is not found, or one about courses.
+ */
+export const DROPPED = /scielo\.edu\.uy\/pdf\/|\/\/(www\d?\.)?rmu\.org\.uy\/|10\.29193\/rmu\.3[4-8]\./;

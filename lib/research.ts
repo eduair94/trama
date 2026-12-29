@@ -82,7 +82,7 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
-  return from.filter(
+  const matches = from.filter(
     (work) =>
       fits(tema, work.themes) &&
       fits(edad, work.ages) &&
@@ -94,6 +94,13 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
         (words.length > 0 &&
           includesAll(plain(`${work.title} ${work.about} ${work.authors.join(' ')} ${work.where} ${work.year}`), words))),
   );
+  // A name and a surname are of one person: among hundreds of authors they turn up in two. Two surnames look for two people.
+  const ofOnePerson = matches.filter((work) => {
+    const text = plain(`${work.title} ${work.about} ${work.where} ${work.year}`);
+    const names = words.filter((word) => !text.includes(word));
+    return !names.length || work.authors.some((author) => includesAll(plain(author), names));
+  });
+  return ofOnePerson.length ? ofOnePerson : matches;
 }
 /** Pages of the theme, and what each one counts. */
 export const themeAddress = (theme: ThemeKey) => `/investigacion/temas/${theme}`;

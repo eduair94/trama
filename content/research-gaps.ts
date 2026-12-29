@@ -305,7 +305,7 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'medicacion', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Dos estudios con datos de farmacias de instituciones que atienden a más de seis de cada diez habitantes muestran un consumo alto de benzodiacepinas de 2010 a 2018. Entre 2014 y 2018 subió 7 %, casi todo por el clonazepam, que no todas las instituciones informaron: sin él quedó casi igual. Cuentan dosis entregadas, no cuántas personas las toman ni desde cuándo.',
+      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Dos estudios con datos de farmacias de instituciones que atienden a más de seis de cada diez habitantes muestran un consumo alto de benzodiacepinas, uno entre 2010 y 2012 y otro entre 2014 y 2018. En ese segundo período subió 7 %, casi todo por el clonazepam, que no todas las instituciones informaron: sin él quedó casi igual. Cuentan dosis entregadas, no cuántas personas las toman ni desde cuándo.',
     works: [
       'spu:2026-uso-ambulatorio-de-psicofarmacos-potencialmente-inadecuados',
       'spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante',
@@ -409,7 +409,7 @@ export const GAPS: Gap[] = [
     counts: [
       { label: 'sobre alcohol y otras drogas', filters: { tema: 'consumo' }, atMost: 290 },
       { label: 'con grupo de comparación', filters: { tema: 'consumo', metodo: 'ensayo-clinico' }, atMost: 4 },
-      { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 5 },
+      { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
       'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que vuelve a ver a las personas al año, con 22 participantes y varias sustancias, y dos para dejar de fumar.',
@@ -534,14 +534,20 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 6 },
+      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 8 },
       { label: 'sobre personas afrodescendientes', filters: { grupo: 'afrodescendientes' }, atMost: 3 },
       { label: 'sobre migrantes', filters: { grupo: 'migrantes' }, atMost: 7 },
       { label: 'sobre población rural', filters: { grupo: 'rural' }, atMost: 8 },
     ],
     found:
-      'Los que hay suelen ser de un aspecto puntual: convivencia escolar, leyes, retorno al país. No describen qué problemas tienen ni cómo se atienden.',
-    works: ['openalex:W4403104550', 'openalex:W2980277764', 'pubmed:38570200'],
+      'De personas LGBTIQ+, la mayoría trata del acoso y la exclusión en los centros de enseñanza. De los demás grupos hay aspectos puntuales: leyes, embarazo, retorno al país. Dos cuentan el sufrimiento de niños y adolescentes migrantes a partir de casos que atendieron psicoanalistas. No encontramos cuántas personas de estos grupos tienen un trastorno ni cómo las atienden los servicios de salud mental.',
+    works: [
+      'openalex:W4403104550',
+      'openalex:W2980277764',
+      'pubmed:38570200',
+      'openalex:W4413323149',
+      'UY_d4ecab9c9ccf997157e3e4dbb87879f0',
+    ],
     missing: 'Si tienen más problemas de salud mental que el resto, si consultan menos y qué encuentran cuando consultan.',
     question:
       '¿Hay diferencias en el acceso y en los diagnósticos según ascendencia, identidad de género, orientación sexual, país de nacimiento y zona donde se vive?',

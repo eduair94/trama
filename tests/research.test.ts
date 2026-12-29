@@ -146,6 +146,9 @@ describe('one list out of four', () => {
     const title = 'Prescripción de psicofármacos al egreso hospitalario durante el período de abril a setiembre de 2022';
     expect(merge([found({ title }), found({ id: 'openalex:W2', title: `${title}, Montevideo.` })])).toHaveLength(1);
     expect(merge([found({ title: `${title} I` }), found({ id: 'UY_2', title: `${title} II` })])).toHaveLength(2);
+    const later = found({ id: 'UY_2', title: `${title}, al final` });
+    expect(merge([found({ title }), later])).toHaveLength(1);
+    expect(merge([found({ title }), { ...later, format: 'maestria' }])).toHaveLength(2);
   });
   test('the same title many years apart is one work with its first year when it shares an author, and two when it does not', () => {
     const [work, ...rest] = merge([found(), found({ id: 'openalex:W2', year: 2008, authors: ['A. Prueba'] })]);
@@ -227,6 +230,10 @@ describe('what somebody reads before a new reading is published', () => {
     for (const change of [{ title: 'Otro' }, { authors: ['Eva Prueba'] }, { url: 'https://ejemplo.uy/2' }])
       expect(changesOf([old], [{ ...old, ...change }])).toMatchObject([expect.stringContaining('CAMBIA')]);
     expect(changesOf([old], [{ ...old, where: 'Otra revista' }])).toEqual([]);
+    const many = Array.from({ length: 500 }, (_, index) => `Persona ${index}`);
+    const [line] = changesOf([{ ...old, authors: many }], [{ ...old, authors: [...many, 'Ana Última'] }]);
+    expect(line).toContain('firman ahora: Ana Última');
+    expect(line!.length).toBeLessThan(300);
   });
   test('a work the model skips is asked again, once', async () => {
     const [one, two] = [found({ id: 'UY_1' }), found({ id: 'UY_2', title: 'Otro trabajo' })];
@@ -257,7 +264,16 @@ describe('what may belong', () => {
     expect(mayBelong(found({ title: 'Estrés hídrico en soja', abstract: '' }))).toBe(true);
     expect(mayBelong(found({ title: 'Riego en soja', abstract: 'El estrés hídrico baja el rinde.' }))).toBe(false);
     expect(mayBelong(found({ year: 1987 }))).toBe(false);
-    for (const abstract of ['Se midió clozapina en plasma.', 'Uso de psicotrópicos.', 'Retiro de benzodiacepinas.'])
+    for (const abstract of [
+      'Se midió clozapina en plasma.',
+      'Uso de psicotrópicos.',
+      'Retiro de benzodiacepinas.',
+      'Personas adultas con discapacidad intelectual.',
+      'Situaciones de acoso escolar en un liceo.',
+      'Estrés postraumático en sobrevivientes.',
+      'El consumo problemático de cannabis en jóvenes.',
+      'Personas con ludopatía.',
+    ])
       expect(mayBelong(found({ title: 'Un estudio local', abstract })), abstract).toBe(true);
   });
   test('a department counts only when the text names it', () => {
@@ -348,6 +364,15 @@ describe('searching', () => {
   test('finds without accents and by author', () => {
     const [work] = WORKS;
     expect(findWorks({ q: work!.title.toUpperCase().split(' ').slice(0, 4).join(' ') })).toContain(work);
+  });
+  test('a name and a surname are of one person, and two surnames may be of two', () => {
+    const [one, two] = [WORKS[0]!, WORKS[1]!].map((work) => ({ ...work, title: '', about: '', where: '' }));
+    const both = [
+      { ...one!, authors: ['Mara Quintrel', 'Eva Zubrán'] },
+      { ...two!, authors: ['Eva Quintrel', 'Mara Zubrán'] },
+    ];
+    expect(findWorks({ q: 'mara quintrel' }, both)).toEqual([both[0]]);
+    expect(findWorks({ q: 'quintrel zubran' }, both)).toEqual(both);
   });
   test('finds whoever signs last among many, and the line of the page stays short', () => {
     const authors = ['Uno', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Ana Última'];
