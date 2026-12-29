@@ -1,8 +1,8 @@
 import type { ThemeKey } from './research-vocabulary';
 
 /*
- * What several works made in Uruguay say when they are read together, written after reading the page and the abstract of
- * each one on `SYNTHESES_CHECKED_ON`. `shows` is what they found, each sentence with the works that say it: a figure there
+ * What several works made in Uruguay say when they are read together, written after reading the page of each one on
+ * `SYNTHESES_CHECKED_ON`, with its whole document when it is open and its abstract when it is not. `shows` is what they found, each sentence with the works that say it: a figure there
  * must be in one of them (`tests/syntheses.test.ts`). `so` is ours: what nobody of them says alone. It is never a cause,
  * never a treatment to follow, and `limits` says why it may be wrong. "We did not find", never "there is none".
  */
@@ -46,22 +46,22 @@ export const SYNTHESES: Synthesis[] = [
         works: ['openalex:W7214917284'],
       },
       {
-        text: 'En una encuesta a 100 cuidadores, sólo 25 % recibía terapia de apoyo. Quienes iban a programas de ayuda estaban menos agotados.',
-        works: ['openalex:W2972990266'],
+        text: 'Entre 106 personas que cuidaban a alguien con autismo, 68,9 % tenía un estrés alto. A más estrés, más síntomas de depresión.',
+        works: ['openalex:W4389625159'],
       },
       {
-        text: 'Un programa a domicilio, para la persona con demencia y su familiar a la vez, midió la sobrecarga en varias etapas y encontró diferencias. Lo completaron 14 de 22 parejas, y el resumen no dice si mejoraron.',
+        text: 'Un programa a domicilio trabajó durante 3 meses con la persona con demencia y su familiar a la vez. La sobrecarga de quien cuidaba bajó de 44,43 puntos a 33,79, y siguió más baja en el control que se hizo después. Empezaron 22 parejas y se analizaron 14.',
         works: ['openalex:W4382796812'],
       },
     ],
     so: [
       'El malestar de quien cuida aparece con niños, con personas mayores y también cuando quien cuida es adolescente. Eso sugiere que acompaña a la tarea de cuidar, sea cual sea la enfermedad.',
-      'De la ayuda sabemos mucho menos. Una encuesta compara, en un solo momento, a quienes iban a un programa con quienes no iban, y un programa se midió sólo con sus participantes. No encontramos un trabajo uruguayo que pruebe un apoyo para cuidadores con un grupo de comparación.',
+      'De la ayuda sabemos mucho menos. El programa a domicilio es alentador, pero midió sólo a sus participantes. No encontramos un trabajo uruguayo que pruebe un apoyo para cuidadores con un grupo de comparación.',
     ],
     limits: [
       'Una prueba rápida positiva es una señal y no un diagnóstico. Sobrecarga, agotamiento, ansiedad y depresión son cosas distintas.',
       'Son grupos chicos de servicios concretos. Quienes cuidan sin contacto con un servicio pueden estar mejor o peor.',
-      'Quienes van a un programa de ayuda pueden haber estado mejor desde antes.',
+      'En el programa a domicilio, las parejas que no llegaron al final pueden haber estado peor. Y sin comparar no se sabe qué parte de la mejora se debe al programa.',
     ],
     use: 'A los servicios que atienden a un niño, a una persona mayor o a alguien con una enfermedad larga, para preguntarle también a quien cuida cómo está. Y a quien cuida, para saber que lo que le pasa les pasa a muchos.',
   },
@@ -75,12 +75,16 @@ export const SYNTHESES: Synthesis[] = [
         works: ['pubmed:36602228'],
       },
       {
-        text: 'En 55 familias de Uruguay, la brecha hasta el diagnóstico de autismo fue de 20 meses.',
+        text: 'En 55 familias de Uruguay, los padres notaron las primeras señales de autismo a los 19 meses, en promedio, y el diagnóstico llegó a los 39.',
         works: ['UY_e9c00e9befb447cf9f85aea772c9387b'],
       },
       {
-        text: 'Familias y especialistas de Uruguay describen un camino de varios pasos, dudas para dar el diagnóstico y pocos profesionales con experiencia. Fuera de la capital es más difícil.',
+        text: 'Familias y especialistas de Uruguay describen un camino de varios pasos, dudas para dar el diagnóstico y pocos profesionales con experiencia. Fuera de la capital es más difícil. Entre 12 madres entrevistadas, pasaron 1,71 años, en promedio, desde que notaron algo hasta el diagnóstico.',
         works: ['pubmed:40528284'],
+      },
+      {
+        text: 'En una encuesta a 2.942 cuidadores de niños con autismo de seis países, con Uruguay entre ellos, la traba más nombrada para atenderse fue la lista de espera, con 50,2 %.',
+        works: ['pubmed:32715766'],
       },
       {
         text: 'El diagnóstico de demencia demoraba 35 meses desde los primeros síntomas. A casi 70 % de las personas no se les informaba.',
@@ -92,12 +96,12 @@ export const SYNTHESES: Synthesis[] = [
       },
     ],
     so: [
-      'En las dos puntas de la vida se repite el mismo recorrido: la familia nota algo, pasa cerca de dos años o más sin respuesta, y la noticia llega mal o no llega.',
+      'En las dos puntas de la vida se repite el mismo recorrido: la familia nota algo, pasa más de un año y medio sin respuesta, y la noticia llega mal o no llega.',
       'Que ocurra con dos condiciones tan distintas sugiere que una parte de la demora puede ser del sistema de atención y no de cada diagnóstico. No encontramos un trabajo que mida las dos juntas.',
     ],
     limits: [
-      'Las demoras se cuentan desde momentos distintos: la preocupación de quien cuida en un caso, los primeros síntomas en el otro. El resumen de las 55 familias no aclara desde cuándo.',
-      'Los 24 meses son un promedio de seis países y el resumen no da el de Uruguay.',
+      'Las demoras se cuentan desde momentos distintos: la preocupación de quien cuida en un caso, los primeros síntomas en el otro.',
+      'Los 24 meses y la lista de espera son de seis países juntos, y no encontramos el dato de Uruguay por separado.',
       'El dato de demencia es de 2014 y pudo cambiar.',
       'El trabajo de Canelones trata de varios diagnósticos de la infancia y no sólo de autismo.',
     ],
@@ -122,19 +126,23 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_d8b8323fea49b53aa904c018e5921bdb'],
       },
       {
+        text: 'En un programa del Hospital de Clínicas, 86 % de los pacientes dijo, un tiempo después, que obtuvo logros. En 2001, las interrupciones del tratamiento llegaban a 49 %.',
+        works: ['openalex:W155824981'],
+      },
+      {
         text: 'Quienes contaron por qué les sirvió destacan el vínculo con el terapeuta y el apoyo de adultos cercanos. En los dos trabajos, todos habían terminado el tratamiento.',
         works: ['UY_94138a57b1cd4ed0a7b67a7e7fb4cf7c', 'openalex:W3169756580'],
       },
     ],
     so: [
       'El ensayo con sobrevivientes de cáncer muestra por qué importa comparar: hubo cambios con el tiempo que no se distinguieron con claridad de los del otro grupo. En los trabajos que miden sólo antes y después, esa duda queda abierta.',
-      'Además, lo que se sabe de por qué ayuda viene de quienes llegaron al final. A quienes la dejaron, que en un trabajo fueron muchos, no encontramos que alguien les haya preguntado.',
+      'Además, lo que se sabe de por qué ayuda viene de quienes llegaron al final. A quienes la dejaron, que en dos trabajos fueron muchos, no encontramos que alguien les haya preguntado.',
     ],
     limits: [
       'Con 29 personas, el ensayo pudo no ver una diferencia que existe. No encontrarla no quiere decir que la psicoterapia no sirva.',
       'Los problemas, los tratamientos y las escalas son distintos, y no se pueden promediar.',
       'Dejar una psicoterapia no siempre es un fracaso: hay quien se va porque está mejor.',
-      'Leímos resúmenes. El texto completo puede tener comparaciones o datos de abandono que no vimos.',
+      'De algunos trabajos leímos sólo el resumen, porque el texto completo no está abierto. Puede tener comparaciones o datos de abandono que no vimos.',
     ],
     use: 'A quien decide la cobertura, para pedir la misma medida al empezar y al terminar, y para llamar a quien dejó de ir. No dice que haya que dejar un tratamiento: eso se habla con quien te atiende.',
     gap: 'psicoterapia',
@@ -149,8 +157,8 @@ export const SYNTHESES: Synthesis[] = [
         works: ['spu:2019-satisfaccion-de-los-usuarios-internados-en-hospital'],
       },
       {
-        text: 'En el mismo hospital, un investigador siguió de cerca a personas en tratamiento por alcohol. La mayoría no estaba conforme y pedía que la escucharan más.',
-        works: ['UY_c636ec8fe2005e4ae4fd3bacb852accd'],
+        text: 'En el mismo hospital, un investigador entrevistó a cuarenta personas internadas por alcohol. Veintidós estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
+        works: ['spu:2022-abordar-a-la-persona-entre-trayectorias-alcoholicas-y', 'UY_c636ec8fe2005e4ae4fd3bacb852accd'],
       },
       {
         text: 'En el primer nivel de ASSE, los cuestionarios de 49 personas mostraron una satisfacción alta. Los autores proponen usarla como señal de calidad.',
@@ -189,14 +197,22 @@ export const SYNTHESES: Synthesis[] = [
         text: 'Entre docentes de secundaria, 4,2 % tenía niveles altos de burnout y 42 %, valores altos en al menos una de sus partes.',
         works: ['openalex:W2175103558'],
       },
+      {
+        text: 'Entre psiquiatras y estudiantes de esa especialidad, 7,4 % tenía burnout y 69,4 %, una despersonalización alta, que es tomar distancia del trabajo y de las personas.',
+        works: ['spu:2022-bienestar-y-burnout-en-psiquiatras-de-uruguay-estudio'],
+      },
+      {
+        text: 'Una carta sobre otro estudio, en un hospital público de Montevideo, ya advertía que el porcentaje de personas con burnout depende del punto de corte que se elija.',
+        works: ['UY_71720add6011bbafe9b98cabda3d6328'],
+      },
     ],
     so: [
-      'En los tres primeros grupos, por cada persona con el síndrome completo hay varias con un cansancio emocional alto. En secundaria pasa algo parecido con cualquiera de sus partes. La cifra que se publica depende sobre todo de cuál de las dos cosas se cuenta.',
+      'En los tres primeros grupos, por cada persona con el síndrome completo hay varias con un cansancio emocional alto. En secundaria y entre psiquiatras pasa algo parecido con otras de sus partes. La cifra que se publica depende sobre todo de cuál de las dos cosas se cuenta.',
       'Por eso no sirve ordenar oficios por su porcentaje de burnout si cada estudio usó un criterio distinto. Y un porcentaje bajo no alcanza para decir que un equipo está bien.',
     ],
     limits: [
       'Una definición que pide tres condiciones siempre da menos casos que una que pide una. Lo que informa es el tamaño de la diferencia.',
-      'Contestó quien quiso: en el primer grupo, 145 de 820 docentes.',
+      'Contestó quien quiso: en el primer grupo, 145 de 820 docentes, y entre psiquiatras, 121 de 445 personas.',
       'Los puntos de corte pueden cambiar de un estudio a otro. En secundaria, la cifra amplia cuenta cualquiera de las partes y no sólo el agotamiento.',
     ],
     use: 'A quien cuida la salud de un equipo, para mirar el agotamiento por separado y actuar antes. A quien lee una noticia sobre burnout, para preguntar qué se contó.',
@@ -219,7 +235,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['openalex:W3132168443'],
       },
       {
-        text: 'A las personas mayores entrevistadas en una institución de Montevideo les costaba hablar de lo que habían vivido. Apareció vergüenza, ligada también a la vejez.',
+        text: 'En una institución pública de Montevideo entrevistaron a dos mujeres y dos hombres mayores. Les costaba hablar de lo que habían vivido, y la vergüenza apareció en todos los casos.',
         works: ['pubmed:26060947'],
       },
     ],
@@ -230,7 +246,7 @@ export const SYNTHESES: Synthesis[] = [
     limits: [
       'Que haya más intentos en mujeres y más muertes en hombres pasa en muchos países. Lo propio de Uruguay en estos datos es que en los mayores no bajó.',
       'Los años no coinciden: las muertes llegan a 2019 y el registro empezó en 2022.',
-      'El trabajo con personas mayores es de una sola institución y no mide cuántos casos quedan sin detectar.',
+      'El trabajo con personas mayores tiene cuatro entrevistas de una sola institución y no mide cuántos casos quedan sin detectar.',
     ],
     use: 'A quien diseña la prevención, para mirar las dos fuentes juntas. A quien tiene cerca a un hombre mayor que está solo o muy triste, para preguntarle cómo está y acompañarlo a pedir ayuda.',
     gap: 'suicidio-varones-y-mayores',
@@ -245,7 +261,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_63edbbc1a82a2c6c3ed7ccffcf6ce6a2'],
       },
       {
-        text: 'Después de un suicidio, la vergüenza se relaciona con el miedo al juicio de los demás, sobre todo al principio. Lo que hacen los demás puede aliviar o aumentar el sufrimiento.',
+        text: 'Después de un suicidio, la vergüenza se relaciona con el miedo al juicio de los demás, sobre todo al principio. Es frecuente que las personas suavicen o callen lo que pasó. Lo que hacen los demás puede aliviar o aumentar el sufrimiento.',
         works: ['openalex:W7252802039'],
       },
       {
@@ -297,10 +313,50 @@ export const SYNTHESES: Synthesis[] = [
     limits: [
       'Puede haber evaluaciones internas o publicadas que no encontramos.',
       'Lo que buscan estos lugares, como participar o tener un grupo, no siempre se ve en una escala de síntomas.',
-      'El centro de día tampoco tuvo un grupo de comparación, según su resumen.',
+      'El centro de día tampoco tuvo un grupo de comparación, y midió sólo a quienes se quedaron seis meses o más: 39 de los 147 que entraron se fueron antes.',
     ],
     use: 'A quien financia o coordina uno de estos lugares, para acordar con quienes participan dos o tres cosas para medir desde el primer día.',
     gap: 'alcohol',
+  },
+  {
+    id: 'salir-del-hospital',
+    title: 'Salir del hospital psiquiátrico no depende sólo de estar mejor',
+    themes: ['servicios'],
+    shows: [
+      {
+        text: 'En el Hospital Vilardebó, en 2010, quienes dependían de la decisión de un juzgado llevaban internados 500 días en promedio. La mayoría de ese grupo tenía una causa penal. Entre las personas que salieron ese año, las que dependían del juzgado también habían estado mucho más tiempo que el conjunto.',
+        works: ['spu:2011-pacientes-judiciales-en-el-hospital-vilardebo-en-el-ano-2010'],
+      },
+      {
+        text: 'En setiembre de 2018, 63 personas llevaban más de 6 meses en ese hospital. Cuatro meses después seguían 49, y 40 de ellas ya tenían un plan para salir. Algunas personas con alta médica esperaban la respuesta del juzgado.',
+        works: ['spu:2020-analisis-de-la-poblacion-ingresada-con-internacion'],
+      },
+      {
+        text: 'En las internaciones de 45 días o más que se notificaron por formulario, los motivos más anotados fueron la enfermedad y la demora del alta judicial.',
+        works: ['openalex:W7152991294'],
+      },
+      {
+        text: 'En 2018, la mayoría de las personas del Vilardebó que se evaluaron no tenía familia, o la tenía con dificultades para apoyar la salida. Las residencias con apoyo avanzaban muy lento y tenían muy pocas plazas.',
+        works: ['spu:2018-atencion-a-la-salud-mental-de-la-poblacion-usuaria-de-la'],
+      },
+      {
+        text: 'En una sala del mismo hospital, en 2023, los días de internación variaron según el lugar adonde fue la persona al salir. Según el diagnóstico no se vio una diferencia clara.',
+        works: ['researchgate:377398132'],
+      },
+    ],
+    so: [
+      'Los trabajos nombran varias trabas: el juzgado, la familia y la falta de un lugar adonde ir. Juntos sugieren que una parte de los días de internación se decide fuera del tratamiento.',
+      'Por eso, atender mejor adentro puede no alcanzar para que las internaciones sean más cortas. También pesan lo que tarda la respuesta del juzgado y las plazas para vivir afuera con apoyo.',
+    ],
+    limits: [
+      'Casi todo es de un solo hospital, y va de 2010 a 2023. Las leyes y los servicios cambiaron en el medio.',
+      'La enfermedad también cuenta: fue el motivo más anotado, y algunas personas necesitan cuidados permanentes.',
+      'En parte de los formularios nadie anotó el motivo.',
+      'El trabajo de 2023 es de una sala y de seis meses. Sus autores avisan que la muestra es chica y que no controlaron otros factores: el lugar adonde va una persona también puede depender de cómo está.',
+      'Dos de estos trabajos ya lo habían dicho en parte: uno señaló la espera del juzgado y otro, que cosas ajenas a la atención alargan la internación.',
+    ],
+    use: 'A quien coordina altas, para anotar de cada persona qué falta para que salga y desde cuándo. A quien decide presupuestos, para mirar juntas las camas, las residencias con apoyo y los plazos judiciales. A la familia, para preguntar qué se está esperando.',
+    gap: 'egreso-asilos',
   },
   {
     id: 'internaciones-sin-notificar',
@@ -308,24 +364,25 @@ export const SYNTHESES: Synthesis[] = [
     themes: ['servicios'],
     shows: [
       {
-        text: 'La Institución Nacional de Derechos Humanos recibió 194 formularios en tres años. En gran parte del país no hubo ninguno.',
+        text: 'Las notificaciones que recibió la Institución Nacional de Derechos Humanos bajaron de 323 en 2019 a 147 en 2021. Las que llegaron por formulario vinieron de 6 de los 19 departamentos, todos del sur.',
         works: ['openalex:W7152991294'],
       },
       {
-        text: 'La comisión que controla la ley informó 224 hospitalizaciones notificadas en sólo cinco meses de 2022: 220 de Montevideo y 4 del interior.',
+        text: 'La comisión que controla la ley informó 224 internaciones notificadas entre agosto y diciembre de 2022, casi todas de Montevideo.',
         works: ['spu:2024-puntos-criticos-en-la-implementacion-de-la-ley-19529-la'],
       },
       {
-        text: 'Entre 2023 y 2024 se hicieron dos talleres en el norte para que los equipos notifiquen, porque el registro era débil. Los objetivos se cumplieron en parte.',
+        text: 'Entre 2023 y 2024 se hicieron dos talleres con equipos del norte. Los del sector público contaron que en su región había internaciones involuntarias y prolongadas. Un año después, la comisión seguía sin recibir notificaciones de esa zona.',
         works: ['openalex:W7225289983'],
       },
     ],
     so: [
-      'La ley pide avisar a los dos organismos, y sus cuentas no se parecen: uno recibió en cinco meses más avisos que el otro en tres años. Con cualquiera de las dos, el número de internaciones queda sin saberse.',
-      'Las 4 notificaciones del interior no muestran que allí se interne poco contra la voluntad. Muestran que casi nadie avisó.',
+      'La ley pide avisar a los dos organismos, y en esos años a ninguno le llegaban avisos de todo el país. Con cualquiera de las dos cuentas, el número de internaciones queda sin saberse.',
+      'En el norte, los equipos dicen que se interna contra la voluntad y a la comisión no le llega ningún aviso. Que un lugar no figure no muestra que allí no pase: muestra que nadie avisó.',
     ],
     limits: [
-      'Los períodos no son los mismos: la diferencia puede venir, en parte, de que los avisos aumentaron con los años.',
+      'Los períodos y las formas de contar no son los mismos, así que las dos cuentas no se pueden restar ni sumar.',
+      'La baja de 2019 a 2021 coincide con la pandemia, y sus autores dicen que pudo influir.',
       'No toda internación se tiene que notificar. La obligación es para las involuntarias, las judiciales y las voluntarias de más de 45 días.',
       'Después de estos trabajos las notificaciones crecieron. El dato más nuevo que encontramos está en la página de lo que falta.',
     ],
@@ -342,16 +399,20 @@ export const SYNTHESES: Synthesis[] = [
         works: ['spu:2012-estudio-de-consumo-de-benzodiacepinas-en-la-policlinica'],
       },
       {
-        text: 'De un grupo con esquizofrenia de esa policlínica, 398 personas seguían en tratamiento diez años después, en 2016. Mantenían una benzodiacepina 184.',
+        text: 'De un grupo con esquizofrenia de esa policlínica, 398 personas seguían en tratamiento diez años después, en 2016. Casi la mitad mantenía una benzodiacepina o zolpidem, otro medicamento para dormir.',
         works: ['spu:2021-estudio-de-utilizacion-de-psicofarmacos-en-usuarios-de-la'],
       },
       {
-        text: 'En 2022, 85,1 % de quienes salieron de una internación en ese hospital tenía indicada una benzodiacepina.',
+        text: 'Entre abril y setiembre de 2022, más de ocho de cada diez de las 518 personas que salieron de una internación en ese hospital tenían indicada una benzodiacepina.',
         works: ['spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante'],
       },
       {
-        text: 'Fuera del hospital también aparecen. En 2019, entre los psicofármacos que pueden ser inapropiados para personas de 65 años o más, fueron los más entregados en dos prestadores privados de Montevideo. En la red de ASSE del área metropolitana, el primero de esa lista fue el clonazepam, que es una de ellas.',
+        text: 'Fuera del hospital también aparecen. En 2019, entre los psicofármacos que pueden ser inapropiados para personas de 65 años o más, fueron los más entregados en dos prestadores privados de Montevideo. En la red de ASSE del área metropolitana, el alprazolam fue el que retiraron más personas. Por dosis, el primero fue el clonazepam, contado como se usa acá. Los dos son benzodiacepinas.',
         works: ['UY_c72488982752cf3bcc50adcc9aa02dda', 'openalex:W4390353479'],
+      },
+      {
+        text: 'Un estudio comparó a personas mayores internadas con y sin fractura de cadera. De las 60 sin fractura, 13 tomaban una benzodiacepina, todas desde hacía más de seis semanas.',
+        works: ['researchgate:317447470'],
       },
     ],
     so: [
@@ -362,7 +423,7 @@ export const SYNTHESES: Synthesis[] = [
       'Retirar un medicamento, tenerlo indicado al salir de una internación y contar dosis entregadas son medidas distintas. No es una serie.',
       'Los tres trabajos del Vilardebó son de un mismo equipo, y quienes van a ese hospital suelen tener cuadros más difíciles.',
       'Lo que entrega una farmacia no siempre es lo que la persona toma.',
-      'Los resúmenes no dicen por cuánto tiempo se indicó al salir de la internación.',
+      'El trabajo sobre las internaciones no dice por cuánto tiempo se indicó la benzodiacepina al salir.',
     ],
     use: 'A quien toma una benzodiacepina hace años, para preguntar en la próxima consulta si la sigue necesitando. No la dejes por tu cuenta: hay que bajarla de a poco y con quien te la receta.',
     gap: 'psicofarmacos',
@@ -381,7 +442,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_88e3d91a8406567a4c2be5d81793c44b', 'openalex:W4411724354'],
       },
       {
-        text: 'En 2022, más de la mitad de 53 niños y adolescentes internados con antipsicóticos tenía alguna alteración metabólica, como el peso o las grasas en la sangre.',
+        text: 'En 2022, de 53 niños y adolescentes internados con antipsicóticos, sólo 21 tenían análisis de sangre. De esos, 12 tenían alguna alteración en las grasas o el azúcar.',
         works: ['openalex:W4416142350'],
       },
       {
@@ -396,7 +457,8 @@ export const SYNTHESES: Synthesis[] = [
     limits: [
       'El aumento se midió en dosis entregadas y no en personas: puede haber más niños que toman, o dosis más altas.',
       'Más uso no quiere decir mal uso: puede haber más niños que llegan a tratarse.',
-      'Con los dos porcentajes del Pereira Rossell no se ve el aumento que concluyen sus autores. Son pocos niños, en salas y edades distintas, y el resumen no explica con qué compararon.',
+      'Con los datos del Pereira Rossell no se ve el aumento que concluyen sus autores. Tomaba algún psicofármaco 7,6 % de los internados en 2014 y cerca de 5,62 % en 2023, y la parte que tomaba más de uno es casi igual. Son pocos niños, en salas distintas.',
+      'Los análisis de sangre pudieron pedirse más a quien ya preocupaba: esos 12 de 21 no valen para todos los internados.',
       'Los niños internados y los que viven en un centro de protección suelen tener situaciones más difíciles. No valen para todos los que toman medicación.',
       'Que un niño tome más de un medicamento puede ser lo indicado para él.',
     ],
@@ -404,7 +466,7 @@ export const SYNTHESES: Synthesis[] = [
   },
   {
     id: 'alcohol-en-el-embarazo',
-    title: 'Lo que se declara sobre el alcohol en el embarazo cambia mucho, y lo que miden los análisis casi nada',
+    title: 'En el embarazo se declara menos alcohol del que encuentran los análisis',
     themes: ['consumo', 'perinatal'],
     shows: [
       {
@@ -416,7 +478,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_047610fb9080a102cad996263308806f'],
       },
       {
-        text: 'En otras 611 mujeres, 6 % declaró alcohol en el último tercio del embarazo. El análisis de sangre dio positivo en 45,8 %.',
+        text: 'En otras 611 mujeres, 6 % declaró alcohol en el último tercio del embarazo. El análisis de sangre dio positivo en 45,8 % de ellas y en 86,8 % de sus recién nacidos.',
         works: ['pubmed:32441809'],
       },
       {
@@ -425,12 +487,13 @@ export const SYNTHESES: Synthesis[] = [
       },
     ],
     so: [
-      'Con análisis, las tres muestras dan entre 43,5 % y 49,78 %. Con preguntas, las cifras van de 6 % a 36,8 %. Lo que más se mueve es lo que se cuenta.',
+      'En los tres trabajos que hicieron las dos cosas, el análisis encontró más que la pregunta. En uno la distancia es chica y en otro es enorme, así que lo declarado no sirve para calcular cuánto falta.',
       'Por eso, la suba entre 2013 y 2016 no alcanza para decir que se tomó más. Puede ser que más mujeres se hayan animado a decirlo, o que el valor raro sea el de 2013.',
     ],
     limits: [
-      'Los análisis no son iguales: miran momentos distintos del embarazo y usan otros puntos de corte. El parecido puede ser casualidad.',
-      'El 6 % es sólo del último tercio, y las otras cifras son de todo el embarazo.',
+      'Los análisis no son iguales, y no se comparan entre sí. Dos miran la primera materia fecal del recién nacido y uno, la sangre de la madre y del bebé, con otros puntos de corte.',
+      'En ese último, los autores no saben por qué los recién nacidos tenían valores más altos que sus madres.',
+      'El 6 % es sólo del último tercio, y las otras cifras son de todo el embarazo. Tampoco es firme: en otra parte del mismo trabajo, el total de Uruguay y Brasil es 13,2 %. Aun así, la distancia con el análisis es grande.',
       'Sin un análisis en 2013 y 2016, un aumento real sigue siendo posible.',
       'Un resultado positivo no dice cuánto ni cuántas veces.',
     ],

@@ -7,7 +7,17 @@ import { Contributions, Findings, Reach } from '@/components/work';
 import { AGES, FORMATS, GROUPS, THEMES } from '@/content/research-vocabulary';
 import { GAPS } from '@/content/research-gaps';
 import { pageMetadata } from '@/lib/metadata';
-import { isDelicateTheme, relatedTo, signedBy, tellsResults, themeAddress, workBySlug, workPath, type Work } from '@/lib/research';
+import {
+  isDelicateTheme,
+  placesOf,
+  relatedTo,
+  signedBy,
+  tellsResults,
+  themeAddress,
+  workBySlug,
+  workPath,
+  type Work,
+} from '@/lib/research';
 import { workData } from '@/lib/structured';
 import { synthesesWith, synthesisPath } from '@/lib/syntheses';
 import { clip } from '@/lib/text';
@@ -36,6 +46,7 @@ export default async function WorkPage({ params }: Props) {
   // Its title was corrected, or its record joined another one.
   if (!path.endsWith(`/${slug}`)) permanentRedirect(path);
   const { digest } = work;
+  const [first, ...rest] = placesOf(work);
   const related = relatedTo(work);
   const together = synthesesWith(work);
   const gaps = GAPS.filter((gap) => gap.works.includes(work.id));
@@ -53,10 +64,15 @@ export default async function WorkPage({ params }: Props) {
         <Small>
           {recordOf(work)} {signedBy(work, 12)}
         </Small>
-        <p>
-          <Outside href={work.url} className="outside action action-cream text-body">
-            Leer el trabajo original
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Outside href={first!.href} className="outside action action-cream text-body">
+            {first!.label}
           </Outside>
+          {rest.map(({ href, label }) => (
+            <Outside key={href} href={href} alone>
+              {label}
+            </Outside>
+          ))}
         </p>
       </Heading>
       <Columns
@@ -76,9 +92,12 @@ export default async function WorkPage({ params }: Props) {
               {digest ? (
                 <>
                   <p>
-                    La escribió una inteligencia artificial a partir del resumen que publicaron los autores o, si es un artículo sin
-                    resumen, de su comienzo y sus conclusiones. No leyó el trabajo entero. Un programa comprobó que cada cifra y cada cita
-                    estén en ese texto. Una segunda lectura sacó las frases que no se sostenían.
+                    La escribió una inteligencia artificial a partir{' '}
+                    {digest.isWhole
+                      ? 'del documento del trabajo. Si es muy largo, leyó su comienzo y su final'
+                      : 'del resumen que publicaron los autores. No leyó el trabajo entero'}
+                    . Un programa comprobó que cada cifra y cada cita estén en ese texto. Una segunda lectura sacó las frases que no se
+                    sostenían.
                   </p>
                   <p>
                     <strong>Ningún profesional la revisó.</strong> Antes de usar un dato, leelo en el original.
@@ -86,8 +105,8 @@ export default async function WorkPage({ params }: Props) {
                 </>
               ) : (
                 <p>
-                  Este trabajo no tiene un resumen publicado que alcance para contar qué encontró, o lo que salió no pasó nuestros
-                  controles. Preferimos mostrar sólo su ficha.
+                  No encontramos un resumen ni un documento abierto que alcancen para contar qué encontró este trabajo, o lo que salió no
+                  pasó nuestros controles. Preferimos mostrar sólo su ficha.
                 </p>
               )}
               <p>
@@ -105,7 +124,11 @@ export default async function WorkPage({ params }: Props) {
               </Section>
             ) : (
               <Section title="Qué encontró">
-                <p className="max-w-text">El resumen publicado no cuenta sus resultados. Están en el trabajo original.</p>
+                <p className="max-w-text">
+                  {digest.isWhole
+                    ? 'El documento no cuenta resultados que podamos citar.'
+                    : 'El resumen publicado no cuenta sus resultados. Están en el trabajo original.'}
+                </p>
               </Section>
             )}
             <Section title="Qué aporta a la salud mental">

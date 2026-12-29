@@ -39,10 +39,13 @@ export const EXCEPTIONS: Record<string, Exception> = {
   'researchgate:404371264': 'same-work',
   'researchgate:289709974': 'same-work',
   'researchgate:376749831': 'same-work',
+  'researchgate:237053586': 'same-work',
   // The same paper of a congress, with other words in its title.
   'researchgate:355680661': 'same-work',
   // The first version, before the journal published it.
   'researchgate:400746475': 'same-work',
+  'researchgate:386747688': 'same-work',
+  'researchgate:373402006': 'same-work',
   'openalex:W4389568976': 'same-work',
   // The title in English of an article that is listed in Spanish.
   UY_78dd8e200ac493f193ffc9368deadb7c: 'same-work',
@@ -54,6 +57,11 @@ export const EXCEPTIONS: Record<string, Exception> = {
   'openalex:W7125361434': 'same-work',
   // The chapter that OpenAlex has with its book.
   'researchgate:361795779': 'same-work',
+  // The same study with its title in Spanish: the record that our pages cite stays.
+  'researchgate:283491176': 'same-work',
+  // A survey of carers of a town of Spain, that a journal of Uruguay published. Only the whole document says where.
+  'openalex:W2972990266': 'other-country',
+  UY_321669e3d5ca58e57fee176cb1e1f22e: 'other-country',
   // It compares the law of Uruguay with others and measures people of the United States.
   'openalex:W3007976747': 'other-country',
   // Two essays about the country as a whole that name mental health as one problem among five.

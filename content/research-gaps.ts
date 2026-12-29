@@ -63,13 +63,19 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre psicoterapia', filters: { tema: 'psicoterapia' }, atMost: 100 },
+      { label: 'sobre psicoterapia', filters: { tema: 'psicoterapia' }, atMost: 101 },
       { label: 'con grupo de comparación', filters: { tema: 'psicoterapia', metodo: 'ensayo-clinico' }, atMost: 7 },
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'psicoterapia', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'Hay mucha reflexión clínica y pocos resultados medidos. Los estudios con comparación son de grupos puntuales, como sobrevivientes de cáncer. Dos midieron antes y después en servicios de salud y encontraron mejoras, sin grupo de comparación: uno con 49 usuarios del primer nivel de ASSE, a los tres meses, y otro con jóvenes de cuatro servicios, donde muchos abandonaron.',
-    works: ['openalex:W4296192922', 'UY_eeae974c07e716bbc2c4225ed4e103ce', 'openalex:W7216675848', 'UY_d8b8323fea49b53aa904c018e5921bdb'],
+      'Hay mucha reflexión clínica y pocos resultados medidos. Los estudios con comparación son de grupos puntuales, como sobrevivientes de cáncer. Dos midieron antes y después en servicios de salud y encontraron mejoras, sin grupo de comparación: uno con 49 usuarios del primer nivel de ASSE, a los tres meses, y otro con jóvenes de cuatro servicios, donde muchos abandonaron. Un programa del Hospital de Clínicas volvió a ver a sus pacientes después del alta, y la mayoría dijo que mantenía sus logros, al menos en parte. Se publicó en 2005 y tampoco comparó.',
+    works: [
+      'openalex:W4296192922',
+      'UY_eeae974c07e716bbc2c4225ed4e103ce',
+      'openalex:W7216675848',
+      'UY_d8b8323fea49b53aa904c018e5921bdb',
+      'openalex:W155824981',
+    ],
     missing: 'Cuántas personas empiezan, cuántas abandonan y cuántas mejoran, por prestador, modalidad y problema de consulta.',
     decision: {
       by: 2026,
@@ -291,7 +297,7 @@ export const GAPS: Gap[] = [
       { label: 'que nombran la espera en su título o descripción', filters: { q: 'espera' }, atMost: 5 },
     ],
     found:
-      'Ninguno de los que nombran la espera mide cuánto demora una consulta de salud mental. El acceso se estudió con entrevistas. Lo más cercano son las demoras hasta un diagnóstico: 35 meses en promedio desde los primeros síntomas de demencia, en ocho departamentos, y 24 meses desde la primera preocupación por autismo, en un estudio de seis países.',
+      'No encontramos un trabajo que mida, con los datos de una agenda, cuánto demora una consulta de salud mental. El acceso se estudió con entrevistas: en un servicio público de Montevideo, entre 2011 y 2012, contaron que la espera podía pasar los dos meses, y la norma fija 30 días para un especialista. Lo más cercano a una medida son las demoras hasta un diagnóstico: 35 meses en promedio desde los primeros síntomas de demencia, en ocho departamentos, y 24 meses desde la primera preocupación por autismo, en un estudio de seis países.',
     works: ['researchgate:269875483', 'pubmed:36602228', 'pubmed:40528284', 'UY_d2344ad825b52bf5f4640ffbe953d01f'],
     missing: 'Los días entre el pedido y la primera consulta, y entre la primera y la segunda, por departamento, edad y prestador.',
     decision: {
@@ -321,7 +327,7 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'medicacion', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Dos estudios con datos de farmacias de instituciones que atienden a más de seis de cada diez habitantes muestran un consumo alto de benzodiacepinas, uno entre 2010 y 2012 y otro entre 2014 y 2018. En ese segundo período subió 7 %, casi todo por el clonazepam, que no todas las instituciones informaron: sin él quedó casi igual. Cuentan dosis entregadas, no cuántas personas las toman ni desde cuándo. Sobre el uso sostenido encontramos dos, de la policlínica del Vilardebó. De 2009 a 2010, 47 % siguió con las mismas benzodiacepinas todo el período. De 398 personas con esquizofrenia que seguían en tratamiento después de diez años, 184 mantenían una. Ninguno prueba cómo dejarlas.',
+      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Dos estudios con datos de farmacias de instituciones que atienden a más de seis de cada diez habitantes muestran un consumo alto de benzodiacepinas, uno entre 2010 y 2012 y otro entre 2014 y 2018. En ese segundo período subió 7 %, casi todo por el clonazepam, que no todas las instituciones informaron: sin él quedó casi igual. Cuentan dosis entregadas, no cuántas personas las toman ni desde cuándo. Sobre el uso sostenido encontramos dos, de la policlínica del Vilardebó. De 2009 a 2010, 47 % siguió con las mismas benzodiacepinas todo el período. De 398 personas con esquizofrenia que seguían en tratamiento después de diez años, casi la mitad mantenía una o zolpidem. Ninguno prueba cómo dejarlas.',
     works: [
       'spu:2012-estudio-de-consumo-de-benzodiacepinas-en-la-policlinica',
       'spu:2021-estudio-de-utilizacion-de-psicofarmacos-en-usuarios-de-la',
@@ -360,9 +366,10 @@ export const GAPS: Gap[] = [
       { label: 'que nombran Treinta y Tres', filters: { depto: 'Treinta y Tres' }, atMost: 2 },
     ],
     found:
-      'Hay un estudio del suicidio con mirada territorial y uno de equipos de salud del norte. Otro miró en Maldonado el programa para adolescentes «Ni Silencio ni Tabú» y encontró distancia entre lo planeado y lo que se hace. En las entrevistas sobre autismo, quienes viven fuera de la capital contaron dificultades de más para llegar a un diagnóstico. La mayoría de los trabajos que dicen dónde se hicieron son de Montevideo.',
+      'Hay un estudio del suicidio con mirada territorial y uno de equipos de salud del norte. Otro calculó que, entre 2012 y 2017, la tasa de suicidio fue de 40,6 cada 100.000 habitantes en zonas rurales y de 15,6 en las urbanas, contada por dónde ocurrieron las muertes y no por dónde vivía cada persona. Otro miró en Maldonado el programa para adolescentes «Ni Silencio ni Tabú» y encontró distancia entre lo planeado y lo que se hace. En las entrevistas sobre autismo, quienes viven fuera de la capital contaron dificultades de más para llegar a un diagnóstico. La mayoría de los trabajos que dicen dónde se hicieron son de Montevideo.',
     works: [
       'openalex:W3014432920',
+      'openalex:W4200277153',
       'UY_7f978912a160a15f75de443f91e4ef7d',
       'openalex:W7225289983',
       'pubmed:40528284',
@@ -396,7 +403,7 @@ export const GAPS: Gap[] = [
       { label: 'que nombran la mortalidad', filters: { tema: 'psicosis', q: 'mortalidad' }, atMost: 1 },
     ],
     found:
-      'La línea más firme es la de clozapina: niveles en sangre, genética, cambio de marca y, en 81 personas que la empezaron en el Vilardebó, cuántas tuvieron una baja de glóbulos blancos. Hay estudios de qué medicación se usa en el Vilardebó: de 621 personas con esquizofrenia que atendía su policlínica en 2006, 398 seguían en tratamiento en 2016, y el resumen no dice qué pasó con las demás. Un centro de día y un programa de trabajo con apoyo siguieron a quienes participaron, sin grupo de comparación.',
+      'La línea más firme es la de clozapina: niveles en sangre, genética, cambio de marca y, en 81 personas que la empezaron en el Vilardebó, cuántas tuvieron una baja de glóbulos blancos. Hay estudios de qué medicación se usa en el Vilardebó: de 621 personas con esquizofrenia que atendía su policlínica en 2006, 398 seguían en tratamiento en 2016. De las demás, algunas habían muerto, y de la mayoría no se supo cómo seguían. El trabajo compara esas muertes según la medicación, pero no dice de qué murieron ni las compara con el resto de la población. Un centro de día y un programa de trabajo con apoyo siguieron a quienes participaron, sin grupo de comparación.',
     works: [
       'pubmed:39714785',
       'researchgate:381468359',
@@ -433,12 +440,12 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre alcohol y otras drogas', filters: { tema: 'consumo' }, atMost: 290 },
+      { label: 'sobre alcohol y otras drogas', filters: { tema: 'consumo' }, atMost: 295 },
       { label: 'con grupo de comparación', filters: { tema: 'consumo', metodo: 'ensayo-clinico' }, atMost: 4 },
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que vuelve a ver a las personas al año, con 22 participantes y varias sustancias, y dos para dejar de fumar. En el Vilardebó, la mayoría de los pacientes entrevistados en tratamiento por alcohol estaba disconforme con la atención y pedía que la escucharan más.',
+      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que vuelve a ver a las personas al año, con 22 participantes y varias sustancias, y dos para dejar de fumar. En el Vilardebó, veintidós de cuarenta personas internadas por alcohol estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
     works: [
       'UY_d2af9661ea68448741cf80c4b90a4acb',
       'spu:2022-abordar-a-la-persona-entre-trayectorias-alcoholicas-y',
@@ -519,12 +526,14 @@ export const GAPS: Gap[] = [
     ],
     counts: [{ label: 'que nombran la internación involuntaria', filters: { q: 'internación involuntaria' }, atMost: 4 }],
     found:
-      'Hay un análisis del proceso judicial, una experiencia para mejorar las notificaciones en el norte y dos recuentos de lo que se notificó. Uno sistematizó 194 formularios que recibió la INDDHH en tres años y no encontró ninguno de gran parte del país. El otro contó 224 en cinco meses de 2022, 4 de ellas del interior. Miden qué se avisa y no cuántas internaciones hubo.',
+      'Hay un análisis del proceso judicial, una experiencia para mejorar las notificaciones en el norte y dos recuentos de lo que se notificó. A la INDDHH le llegaron 323 avisos en 2019 y 147 en 2021, y los formularios que analizaron venían de 6 departamentos. La comisión que controla la ley contó 224 entre agosto y diciembre de 2022, casi todas de Montevideo. Miden qué se avisa y no cuántas internaciones hubo. De las que ordena un juez hay dos trabajos en el Vilardebó: en 2010 fueron más de la cuarta parte de los ingresos, y en 2018, la mayoría de las internaciones de más de 6 meses.',
     works: [
       'openalex:W7152991294',
       'spu:2024-puntos-criticos-en-la-implementacion-de-la-ley-19529-la',
       'openalex:W7225289983',
       'openalex:W7250355303',
+      'spu:2011-pacientes-judiciales-en-el-hospital-vilardebo-en-el-ano-2010',
+      'spu:2020-analisis-de-la-poblacion-ingresada-con-internacion',
     ],
     missing: 'Cuántas internaciones son involuntarias, cuánto duran y cómo terminan.',
     question: '¿En qué se diferencian la duración, el alta y la reinternación cuando el ingreso es involuntario?',
@@ -572,7 +581,7 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 9 },
+      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 10 },
       { label: 'sobre personas afrodescendientes', filters: { grupo: 'afrodescendientes' }, atMost: 3 },
       { label: 'sobre migrantes', filters: { grupo: 'migrantes' }, atMost: 7 },
       { label: 'sobre población rural', filters: { grupo: 'rural' }, atMost: 8 },

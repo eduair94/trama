@@ -1,7 +1,7 @@
 import type { PagePath } from './pages';
 import { shareImage } from './metadata';
 import { jobPath, lastDay, type Job } from './jobs';
-import { workPath, type Work } from './research';
+import { placesOf, workPath, type Work } from './research';
 import type { Service } from './services';
 import { absolute, SITE } from './site';
 import { WEBSITE_ID } from './trail';
@@ -107,6 +107,7 @@ export const workData = (work: Work) => ({
     '@type': work.format === 'articulo' ? 'ScholarlyArticle' : 'CreativeWork',
     name: work.title,
     url: work.url,
+    sameAs: placesOf(work).map(({ href }) => href),
     datePublished: String(work.year),
     inLanguage: work.lang ?? 'es',
     author: work.authors.map((name) => ({ '@type': 'Person', name })),

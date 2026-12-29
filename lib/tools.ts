@@ -42,7 +42,7 @@ import {
   type Care,
   type Kind,
 } from './psychiatrists';
-import { findWorks, RESEARCH, signedBy, workBySlug, workPath, type Work } from './research';
+import { findWorks, placesOf, RESEARCH, signedBy, workBySlug, workPath, type Work } from './research';
 import { isNotNow, searchSite, titleOfPage } from './search';
 import {
   departmentsOf,
@@ -244,9 +244,13 @@ const workText = (work: Work) => {
           ),
           part('Qué hicieron', [digest.did]),
         ]
-      : ['No hay un resumen publicado que alcance para contar qué encontró.']),
+      : ['No encontramos un resumen ni un documento abierto que alcancen para contar qué encontró.']),
     part('Hasta dónde llega', limitsOf(work)),
-    'Lo escribió una inteligencia artificial a partir del resumen publicado o de una parte del texto. Ningún profesional lo revisó.',
+    part(
+      'Dónde leerlo',
+      placesOf(work).map(({ href, label }) => `${label}: ${href}`),
+    ),
+    `Lo escribió una inteligencia artificial a partir ${digest?.isWhole ? 'del documento del trabajo' : 'del resumen publicado'}. Ningún profesional lo revisó.`,
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -485,7 +489,7 @@ export const TOOLS: Tool[] = [
     path: 'research',
     title: 'Buscar investigación',
     description:
-      'Finds theses, papers, books and reports on mental health in Uruguay since 2000: what each one studied, what it found and its limits, written by an AI from the published abstract, with our page of it (fetch reads it whole, with the words of its authors) and the original. No result here is medical advice, and one study does not settle a question.',
+      'Finds theses, papers, books and reports on mental health in Uruguay since 2000: what each one studied, what it found and its limits, written by an AI from its document when it is open to anybody (from_document) or from the published abstract, with our page of it (fetch reads it whole, with the words of its authors) and the original. No result here is medical advice, and one study does not settle a question.',
     input: z.object({
       query: text('Words in the title, the subject, the author or the journal.').optional(),
       theme: oneOf(
@@ -508,7 +512,7 @@ export const TOOLS: Tool[] = [
             id: workPath(work),
             title: work.title,
             about: work.about,
-            ...(work.digest && { found: work.digest.answer }),
+            ...(work.digest && { found: work.digest.answer, from_document: Boolean(work.digest.isWhole) }),
             limits: limitsOf(work),
             authors: work.authors.length > 6 ? [...work.authors.slice(0, 6), 'y otros'] : work.authors,
             year: work.year,
@@ -516,6 +520,7 @@ export const TOOLS: Tool[] = [
             published_in: work.where,
             page: absolute(workPath(work)),
             url: work.url,
+            read_at: placesOf(work).map(({ href }) => href),
             themes: work.themes.map((key) => THEMES[key].label),
           })),
         at,
@@ -690,7 +695,7 @@ export const inputProblems = (error: z.ZodError) =>
   error.issues.map(({ path, message }) => `${path.join('.') || 'input'}: ${message}`).join('; ');
 
 /** What the plugin, the skill and the MCP registry say too (`tests/plugin.test.ts`). It goes up when a tool or the skill changes. */
-export const VERSION = '1.3.0';
+export const VERSION = '1.4.0';
 
 /** For whoever uses any of the tools, a model above all. */
 export const INSTRUCTIONS = `${SITE.name} (${SITE.url}) publishes information on mental health in Uruguay: where to get help, services, benefits, rights, psychiatrists, official commitments, research and news, each fact with its source. Everything here is read only and in Spanish.
