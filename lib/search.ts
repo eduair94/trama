@@ -20,6 +20,7 @@ import { allArticles, articlePath, articlesVersion, labelOf } from './articles';
 import { AREAS, whereOf as whereGiven } from './benefits';
 import { pathOf } from './concerns';
 import { lone, withFilters } from './filters';
+import { JOB_KINDS, PROFESSIONS } from './jobs';
 import { PAGES, type PagePath } from './pages';
 import { addressOf as psychiatristsAt, DEPARTMENTS, PSYCHIATRISTS, TOWNS } from './psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
@@ -90,6 +91,7 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/recursos': SITES,
   '/accesibilidad': TOOLS,
   '/investigacion/que-se-sabe': SYNTHESES.map(({ title, so }) => [title, so]),
+  '/trabajo': [PROFESSIONS, JOB_KINDS, 'empleo laburo llamado concurso vacante suplencia cargo puesto oferta laboral bolsa de trabajo'],
   '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista'],
 };
 
@@ -274,7 +276,7 @@ function whoHelps(q: string): Part[] {
   ].flatMap(({ group, found }) => (found.length ? [{ group, found: found.map(shown) }] : []));
 }
 
-const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras)\b/;
+const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras|trabajo)\b/;
 /**
  * What somebody in danger does not get: figures, news, commitments, a person by name, or a page about a medicine. What to
  * do after taking too much is a guide of its own.

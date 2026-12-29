@@ -1,5 +1,6 @@
 import type { PagePath } from './pages';
 import { shareImage } from './metadata';
+import { jobPath, lastDay, type Job } from './jobs';
 import { workPath, type Work } from './research';
 import type { Service } from './services';
 import { absolute, SITE } from './site';
@@ -111,6 +112,26 @@ export const workData = (work: Work) => ({
     author: work.authors.map((name) => ({ '@type': 'Person', name })),
     ...(work.where && { publisher: { '@type': 'Organization', name: work.where } }),
   },
+});
+
+/** Only for what an institution sent us: a call of somebody else has its own page, and it is the one to index. */
+export const jobData = (job: Job) => ({
+  ...CONTEXT,
+  '@type': 'JobPosting',
+  title: job.title,
+  description: `${job.summary}\n\n${job.apply}`,
+  datePosted: job.published_on,
+  validThrough: lastDay(job),
+  hiringOrganization: { '@type': 'Organization', name: job.employer, sameAs: job.url },
+  ...(job.departments.length
+    ? {
+        jobLocation: job.departments.map((name) => ({
+          '@type': 'Place',
+          address: { '@type': 'PostalAddress', addressRegion: name, addressCountry: 'UY' },
+        })),
+      }
+    : { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'UY' } }),
+  url: absolute(jobPath(job)),
 });
 
 /** What a program can ask. */

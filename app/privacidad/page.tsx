@@ -65,9 +65,9 @@ export default async function Privacy() {
           </ul>
           <p>
             Aunque aceptes, no medimos Ayuda, Qué hacer, Adicciones, Trastornos, Temas, Beneficios, Servicios, Derechos y trámites, las
-            guías de consulta y para familiares, Apps, Psiquiatras, Tratamientos, Accesibilidad ni Contacto, ni lo que buscás. Si usás
-            «Escuchar» o «Leer mejor», ahí termina la medición, y mientras tengas ajustes de lectura guardados no te medimos. Tampoco
-            mandamos tu nombre ni tu correo, y apagamos las funciones de publicidad de Google.
+            guías de consulta y para familiares, Apps, los filtros de Trabajo, Psiquiatras, Tratamientos, Accesibilidad ni Contacto, ni lo
+            que buscás. Si usás «Escuchar» o «Leer mejor», ahí termina la medición, y mientras tengas ajustes de lectura guardados no te
+            medimos. Tampoco mandamos tu nombre ni tu correo, y apagamos las funciones de publicidad de Google.
           </p>
           <p>
             {refused
@@ -203,6 +203,14 @@ export default async function Privacy() {
           <Outside href="https://resend.com/legal/privacy-policy">Privacidad de Resend</Outside>.
         </p>
       )}
+      <h2 id="avisos-de-trabajo">Si pedís avisos de trabajo</h2>
+      <p>
+        Guardamos tu correo, las profesiones, los tipos de trabajo y los departamentos que elegiste, y qué ofertas ya te mandamos, para no
+        repetirlas. No hace falta decir tu nombre ni dónde trabajás. Si no confirmás el pedido, lo borramos a los siete días. Cuando te das
+        de baja se borra todo en el momento; puede quedar hasta 30 días en las copias de respaldo. No le damos tu correo a quien ofrece el
+        trabajo ni a nadie más.
+      </p>
+      <p>Si tu institución manda una oferta, publicamos todo lo que pusiste menos tu correo de contacto, que borramos al año.</p>
       {accountsOpen() && (
         <>
           <h2 id="cuenta">Si entrás con una cuenta</h2>

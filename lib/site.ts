@@ -64,6 +64,7 @@ export const SECTIONS = [
       { href: '/investigacion', label: 'Investigación', about: 'Tesis, artículos y qué falta estudiar' },
       { href: '/recursos', label: 'Webs y recursos', about: 'Páginas oficiales y fuentes confiables' },
       { href: '/profesionales', label: 'Profesionales', about: 'Normativa, llamados y cursos' },
+      { href: '/trabajo', label: 'Trabajo', about: 'Ofertas en salud mental, con aviso por correo' },
       { href: '/boletin', label: 'Boletín', about: 'Lo importante de la semana, los viernes' },
     ],
   },

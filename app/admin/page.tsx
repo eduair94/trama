@@ -8,6 +8,7 @@ import { opinionsToCheck } from '@/lib/opinions';
 import { one, textFor, type Search } from '@/lib/requests';
 import { isReviewer } from '@/lib/session';
 import { SITE } from '@/lib/site';
+import { heldNotices, waitingJobs } from '@/lib/jobs';
 import { unreviewed } from '@/lib/stories';
 import { subscriberCounts } from '@/lib/subscribers';
 import { plural } from '@/lib/text';
@@ -39,6 +40,8 @@ function Hub() {
   const waits = [
     { href: '/revision#frenadas', name: 'Notas frenadas', n: waiting.held },
     { href: '/revision#mensajes', name: 'Mensajes sin atender', n: waiting.messages },
+    { href: '/revision#ofertas', name: 'Ofertas de trabajo para revisar', n: waitingJobs().length },
+    { href: '/revision#avisos-frenados', name: 'Avisos de trabajo frenados', n: heldNotices().length },
     { href: '/revision#conversaciones', name: 'Conversaciones con la IA sin leer', n: copiesWaiting() },
     { href: '/revision#opiniones', name: 'Opiniones por leer', n: opinionsToCheck().length },
     { href: '/revision#sin-revisar', name: 'Notas publicadas sin revisar', n: unreviewed() },

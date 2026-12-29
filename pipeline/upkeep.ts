@@ -5,9 +5,11 @@ import { all, db, get, run } from '@/lib/db';
 import { forgetOldCopies } from '@/lib/audit';
 import { forgetOldTurns } from '@/lib/daily';
 import { today } from '@/lib/dates';
+import { forgetUnconfirmedAlerts } from '@/lib/job-alerts';
+import { forgetContacts, heldNotices, waitingJobs } from '@/lib/jobs';
 import { opinionsToCheck, readOpinions } from '@/lib/opinions';
 import { sourceName } from '@/lib/sources';
-import { forgetUnconfirmed } from '@/lib/subscribers';
+import { forgetUnconfirmed, UNCONFIRMED_DAYS } from '@/lib/subscribers';
 import { mailReady, reasonOf, sendMail } from './mail';
 
 const DAY = 86_400_000;
@@ -20,12 +22,16 @@ export async function clean() {
   const messages = Number(run('DELETE FROM messages WHERE created_at < ?', ago(MESSAGE_DAYS)).changes);
   const sessions = forgetOldSessions();
   const copies = forgetOldCopies();
+  const alerts = forgetUnconfirmedAlerts(ago(UNCONFIRMED_DAYS));
+  const contacts = forgetContacts(ago(MESSAGE_DAYS));
   forgetOldTurns();
   return [
     `sesiones vencidas borradas: ${sessions}`,
     `suscripciones sin confirmar borradas: ${unconfirmed}`,
     `mensajes de más de un año borrados: ${messages}`,
     `copias de conversaciones vencidas borradas: ${copies}`,
+    `avisos de trabajo sin confirmar borrados: ${alerts}`,
+    `contactos de ofertas de más de un año borrados: ${contacts}`,
   ];
 }
 
@@ -53,10 +59,14 @@ export function pendingForPerson() {
   const held = count("SELECT count(*) n FROM stories WHERE status = 'held'");
   const messages = count('SELECT count(*) n FROM messages WHERE done_at IS NULL');
   const opinions = opinionsToCheck().length;
+  const offers = waitingJobs().length;
+  const notices = heldNotices().length;
   return [
     ...sources.map((source) => `${sourceName(source.id)} no responde: ${source.error}`),
     ...(held ? [`Notas frenadas por los controles: ${held}`] : []),
     ...(messages ? [`Mensajes sin leer: ${messages}`] : []),
+    ...(offers ? [`Ofertas de trabajo para aprobar: ${offers}`] : []),
+    ...(notices ? [`Avisos de trabajo frenados por los controles: ${notices}`] : []),
     ...(opinions ? [`Opiniones de Trustpilot sin leer: ${opinions}`] : []),
   ];
 }

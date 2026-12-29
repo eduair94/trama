@@ -10,6 +10,7 @@ import { PROFESSIONAL_TOPICS, TOPICS } from '@/lib/site';
 import { findStories } from '@/lib/stories';
 
 const DOORS = [
+  ['/trabajo', 'Trabajo', 'Llamados y suplencias en salud mental, con aviso por correo.'],
   ['/tratamientos', 'Tratamientos', 'Qué se autorizó, qué se cubre y quién puede indicarlo.'],
   ['/guia#profesional', 'Qué pide la norma', 'Internación, recetas y registros.'],
   ['/servicios', 'Servicios', 'Para derivar o coordinar.'],
@@ -48,7 +49,7 @@ export default async function Professionals({ searchParams }: { searchParams: Se
           addressOf={(chosen) => withFilters('/profesionales', chosen)}
           questions={[TOPIC_QUESTION]}
         />
-        <div className="mt-5">
+        <div>
           {stories.length ? <StoryList stories={stories} /> : <p>Todavía no hay publicaciones de este tipo.</p>}
           {topics.length > 0 && total > stories.length && (
             <Inside href={withFilters('/noticias', { tema: filters.tipo })} alone strong>

@@ -238,6 +238,62 @@ CREATE TABLE IF NOT EXISTS opinions (
   checked_at TEXT NOT NULL
 );
 
+-- Notices of work as their source has them (pipeline/jobs.ts). ready: with the text of its page, when the list did not bring it.
+CREATE TABLE IF NOT EXISTS job_notices (
+  id INTEGER PRIMARY KEY,
+  source TEXT NOT NULL,
+  url TEXT NOT NULL UNIQUE,
+  ref TEXT NOT NULL DEFAULT '',
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  ready INTEGER NOT NULL,
+  published_on TEXT NOT NULL,
+  seen_at TEXT NOT NULL,
+  state TEXT NOT NULL DEFAULT 'new' CHECK (state IN ('new', 'off', 'used', 'held')),
+  note TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS job_notices_state ON job_notices (state, id);
+-- What /trabajo shows. Those an institution sent have no source: they wait until a person approves them.
+CREATE TABLE IF NOT EXISTS jobs (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  source TEXT,
+  title TEXT NOT NULL,
+  employer TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  professions TEXT NOT NULL,
+  departments TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  url TEXT NOT NULL,
+  apply TEXT NOT NULL DEFAULT '',
+  reference TEXT NOT NULL DEFAULT '',
+  published_on TEXT NOT NULL,
+  closes_on TEXT,
+  missing_since TEXT,
+  contact TEXT NOT NULL DEFAULT '',
+  state TEXT NOT NULL CHECK (state IN ('waiting', 'open', 'hidden')),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS jobs_open ON jobs (state, closes_on);
+-- Who asked to be told of new offers. wants is what was last asked for, and chosen what its owner confirmed by mail.
+CREATE TABLE IF NOT EXISTS job_alerts (
+  id INTEGER PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  token TEXT NOT NULL UNIQUE,
+  wants TEXT NOT NULL,
+  chosen TEXT,
+  created_at TEXT NOT NULL,
+  confirmed_at TEXT,
+  mailed_at TEXT
+);
+CREATE TABLE IF NOT EXISTS job_mails (
+  alert_id INTEGER NOT NULL REFERENCES job_alerts (id) ON DELETE CASCADE,
+  job_id INTEGER NOT NULL REFERENCES jobs (id) ON DELETE CASCADE,
+  sent_at TEXT NOT NULL,
+  PRIMARY KEY (alert_id, job_id)
+);
+
 -- What the site keeps for itself: the keys that sign its notices, and when it last read the pages of /temas.
 CREATE TABLE IF NOT EXISTS settings (
   name TEXT PRIMARY KEY,

@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { PROCESSES } from '@/content/processes';
 import { wholeChatsOf } from './account-chats';
 import { all, get, now, run, transaction } from './db';
+import { alertOf, deleteAlertOf } from './job-alerts';
 import { isTopic, type Topic } from './site';
 import { storiesById, type Story } from './stories';
 import { deleteSubscription } from './subscribers';
@@ -70,6 +71,7 @@ export const forgetOldSessions = () => Number(run('DELETE FROM sessions WHERE ex
 export const deleteAccount = ({ id, email }: Pick<Account, 'id' | 'email'>) =>
   transaction(() => {
     deleteSubscription(email);
+    deleteAlertOf(email);
     run('DELETE FROM accounts WHERE id = ?', id);
   });
 export const hasAccount = (email: string) => Boolean(get('SELECT 1 FROM accounts WHERE email = ?', email));
@@ -168,6 +170,7 @@ export function dataOf(account: Account) {
     ),
     conversaciones: wholeChatsOf(account.id),
     boletin: get('SELECT edition edicion, confirmed_at confirmada FROM subscribers WHERE email = ?', account.email) ?? null,
+    avisos_de_trabajo: alertOf(account.email) ?? null,
     sesiones: all('SELECT created_at abierta, expires_at vence FROM sessions WHERE account_id = ?', account.id),
     avisos: all('SELECT endpoint direccion, created_at desde FROM devices WHERE account_id = ?', account.id),
   };

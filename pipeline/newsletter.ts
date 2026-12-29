@@ -1,26 +1,25 @@
 import { NATIONAL_LINE } from '@/content/help';
 import { longDate, shortDate, today } from '@/lib/dates';
 import { now, run } from '@/lib/db';
-import { EDITIONS, fridayOf, issueOf, undelivered, type Issue } from '@/lib/newsletter';
+import { EDITIONS, fridayOf, issueOf, undelivered, type Issue, type Undelivered } from '@/lib/newsletter';
 import { STATUSES } from '@/lib/processes';
 import { postalAddress } from '@/lib/settings';
 import { absolute, SITE } from '@/lib/site';
-import { mapLimit } from './http';
-import { checkMail, mailReady, reasonOf, sendMail, wasRefused, type Mail } from './mail';
+import { deliver, mailReady, type Mail } from './mail';
 
 export const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const SANS = "font-family:Rambla,'Trebuchet MS',sans-serif";
+export const SANS = "font-family:Rambla,'Trebuchet MS',sans-serif";
 const DISCLAIMER =
   'Escrito con IA a partir de fuentes enlazadas, con controles automáticos. Todavía no lo revisa un profesional de la salud.';
 
-const ANSWER = 'Para escribirnos o avisar un error, respondé a este correo.';
+export const ANSWER = 'Para escribirnos o avisar un error, respondé a este correo.';
 
 /** Who writes, and where they receive paper mail. */
-const signature = () => [`Responsable: ${SITE.responsible}`, postalAddress()].filter(Boolean).join('. ') + '.';
+export const signature = () => [`Responsable: ${SITE.responsible}`, postalAddress()].filter(Boolean).join('. ') + '.';
 
 /** The outer frame every mail shares. */
-function frame(title: string, preview: string, body: string, foot: string) {
+export function frame(title: string, preview: string, body: string, foot: string) {
   return `<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"><title>${escape(title)}</title></head>
 <body style="margin:0;background:#f1f5fb;color:#141a2e;font:17px/1.55 Georgia,serif"><div style="display:none">${escape(preview)}</div>
 <div style="max-width:640px;margin:0 auto;padding:20px 12px"><div style="border:3px solid #141a2e;background:#ffffff">${body}
@@ -79,19 +78,25 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
   };
 }
 
-export function renderConfirmation(token: string): Omit<Mail, 'to'> {
-  const url = absolute(`/boletin/confirmar?t=${token}`);
-  const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">Confirmá tu suscripción</h1><p>Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">Confirmar suscripción</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
+const NEWSLETTER = {
+  path: '/boletin/confirmar',
+  asked: 'Alguien pidió recibir el boletín semanal de Trama en este correo.',
+  button: 'Confirmar suscripción',
+  subject: 'Confirmá tu suscripción a Trama',
+};
+/** The mail that proves that an address belongs to who typed it, for the newsletter unless told otherwise. */
+export function renderConfirmation(token: string, { path, asked, button, subject } = NEWSLETTER): Omit<Mail, 'to'> {
+  const url = absolute(`${path}?t=${token}`);
+  const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">${escape(subject)}</h1><p>${escape(asked)} Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">${escape(button)}</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
   return {
-    subject: 'Confirmá tu suscripción a Trama',
-    html: frame('Confirmá tu suscripción', 'Un paso y listo.', body, `${ANSWER} ${escape(signature())}`),
-    text: `Alguien pidió recibir el boletín semanal de Trama en este correo. Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${ANSWER}\n${signature()}`,
+    subject,
+    html: frame(subject, 'Un paso y listo.', body, `${ANSWER} ${escape(signature())}`),
+    text: `${asked} Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${ANSWER}\n${signature()}`,
   };
 }
 
 /** What a person answers from the review panel to a message of the contact form. */
-export function renderReply(body: string): Omit<Mail, 'to'> {
-  const title = 'Respuesta a tu mensaje a Trama';
+export function renderReply(body: string, title = 'Respuesta a tu mensaje a Trama'): Omit<Mail, 'to'> {
   const paragraphs = escape(body)
     .split(/\n\s*\n/)
     .map((part) => `<p>${part.replace(/\n/g, '<br>')}</p>`)
@@ -111,37 +116,21 @@ export function renderReply(body: string): Omit<Mail, 'to'> {
 
 /**
  * Sends this week's issue to whoever has not had it. The provider's free plan stops at 100 mails a day: the daily job runs
- * this again for the rest. Each delivery is noted before it is sent, so neither two jobs at once nor one cut half way
- * repeat a mail; the note goes away only when the mail certainly did not go out. A server that does not answer is found
- * before noting anybody, and the first mail of unknown fate stops the run: an outage costs the few in flight, not the list.
+ * this again for the rest.
  */
 export async function sendIssues(day = fridayOf(today())) {
   if (!mailReady()) return ['sin correo configurado, no se envía'];
-  const due = undelivered(day);
-  if (due.length) await checkMail();
-  const count = { sent: 0, refused: 0, unknown: 0 };
-  const reasons = new Set<string>();
-  await mapLimit(due, 3, async (person) => {
-    if (count.unknown) return;
-    const issue = issueOf(day, person.edition)!;
+  const issueFor = (person: Undelivered) => issueOf(day, person.edition)!;
+  return deliver(`boletín ${day}`, undelivered(day), {
     // Read again: whoever left while this runs is no longer there.
-    const noted = run(
-      'INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) SELECT ?, id, ? FROM subscribers WHERE id = ?',
-      issue.id,
-      now(),
-      person.id,
-    );
-    if (!noted.changes) return;
-    try {
-      await sendMail({ to: person.email, ...renderIssue(issue, person.token) });
-      count.sent++;
-    } catch (error) {
-      reasons.add(reasonOf(error));
-      if (!wasRefused(error)) return void count.unknown++;
-      count.refused++;
-      run('DELETE FROM deliveries WHERE issue_id = ? AND subscriber_id = ?', issue.id, person.id);
-    }
+    note: (person) =>
+      run(
+        'INSERT OR IGNORE INTO deliveries (issue_id, subscriber_id, sent_at) SELECT ?, id, ? FROM subscribers WHERE id = ?',
+        issueFor(person).id,
+        now(),
+        person.id,
+      ).changes > 0,
+    compose: (person) => ({ to: person.email, ...renderIssue(issueFor(person), person.token) }),
+    undo: (person) => run('DELETE FROM deliveries WHERE issue_id = ? AND subscriber_id = ?', issueFor(person).id, person.id),
   });
-  const unknown = count.unknown ? `, ${count.unknown} sin saber si salieron (no se repiten)` : '';
-  return [`boletín ${day}: ${count.sent} enviados, ${count.refused} fallaron${unknown}`, ...reasons];
 }

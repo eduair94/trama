@@ -1,8 +1,11 @@
 import { copyRead } from '@/lib/audit';
 import { get, now, run, transaction } from '@/lib/db';
+import { today } from '@/lib/dates';
+import { discardNotice, hideJob, jobById, jobPath, publishJob } from '@/lib/jobs';
 import { decideOpinion } from '@/lib/opinions';
 import { field, formOf, goTo, isOwnForm, sameSecret, tooMany } from '@/lib/requests';
 import { closedCookie, isReviewer, sessionCookie } from '@/lib/session';
+import { absolute } from '@/lib/site';
 import { notePublished } from '@/lib/stories';
 import { list } from '@/lib/text';
 import { reasonOf, sendMail, wasRefused } from '@/pipeline/mail';
@@ -43,6 +46,28 @@ async function answer(id: number, text: string) {
   return 'respondido';
 }
 
+/** Puts an offer of an institution on the list and tells who sent it. */
+async function publishOffer(id: number) {
+  const job = jobById(id);
+  if (job?.state !== 'waiting') return 'oferta-no-esta';
+  if (job.closes_on && job.closes_on < today()) return 'oferta-vencida';
+  if (!publishJob(id)) return 'oferta-no-esta';
+  if (!job.contact) return 'oferta-publicada';
+  try {
+    await sendMail({
+      to: job.contact,
+      ...renderReply(
+        `Hola. La oferta que mandaste ya está publicada:\n\n${job.title}\n${absolute(jobPath(job))}\n\nPodés compartir ese enlace. También les llega por correo a quienes pidieron avisos de esa profesión. Si se cubre antes o hay que cambiar algo, respondé a este correo.`,
+        'Tu oferta de trabajo ya está en Trama',
+      ),
+    });
+  } catch (error) {
+    console.error('oferta:', reasonOf(error));
+    return 'oferta-sin-aviso';
+  }
+  return 'oferta-publicada';
+}
+
 /** Everything the review panel can do. One address, because every action needs the same two checks. */
 export async function POST(request: Request) {
   if (!isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
@@ -72,6 +97,12 @@ export async function POST(request: Request) {
   if (action === 'mensaje-listo') {
     run('UPDATE messages SET done_at = ? WHERE id = ?', now(), id);
     return goTo('/revision?estado=listo');
+  }
+  if (action === 'publicar-oferta') return goTo(`/revision?estado=${await publishOffer(id)}#ofertas`);
+  if (action === 'sacar-oferta') return goTo(`/revision?estado=${hideJob(id) ? 'oferta-afuera' : 'oferta-no-esta'}#ofertas`);
+  if (action === 'descartar-aviso') {
+    discardNotice(id);
+    return goTo('/revision?estado=aviso-descartado#avisos-frenados');
   }
   if (action === 'responder') return goTo(`/revision?estado=${await answer(id, field(form, 'respuesta', 16_000))}`);
   const story = get<{ pro: string }>("SELECT pro FROM stories WHERE id = ? AND status <> 'draft'", id);
