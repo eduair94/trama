@@ -12,6 +12,7 @@ import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
 import { SITES } from '@/content/sites';
 import { SITUATIONS } from '@/content/situations';
+import { SYNTHESES } from '@/content/syntheses';
 import { MEANINGS } from '@/content/treatments';
 import * as visit from '@/content/visit';
 import { NEEDS } from './apps';
@@ -88,6 +89,7 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/tratamientos': MEANINGS,
   '/recursos': SITES,
   '/accesibilidad': TOOLS,
+  '/investigacion/que-se-sabe': SYNTHESES.map(({ title, so }) => [title, so]),
   '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista'],
 };
 

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { SymbolName } from '@/components/symbols';
 import { PROCESSES } from '@/content/processes';
-import { THEMES } from '@/content/research-vocabulary';
+import { FORMATS, THEMES } from '@/content/research-vocabulary';
 import { longDate, shortDate, today } from './dates';
 import { EDITIONS, issueOf } from './newsletter';
 import { pageInfo, type Tone } from './pages';
@@ -10,7 +10,7 @@ import { AREAS, benefitBySlug, whereOf as whereGiven } from './benefits';
 import { concernAt, SECTIONS, type SectionKey } from './concerns';
 import { deadlines } from './processes';
 import { KINDS, serviceBySlug, whereOf } from './services';
-import { isDelicateTheme, isTheme } from './research';
+import { isDelicateTheme, isTheme, workBySlug } from './research';
 import { TOPICS } from './site';
 import { situationBySlug } from './situations';
 import { movedTo, storyBySlug } from './stories';
@@ -73,6 +73,20 @@ const theme = (key: string): Card | undefined =>
         sensitive: isDelicateTheme(key),
       }
     : undefined;
+
+const work = (slug: string): Card | undefined => {
+  const found = workBySlug(slug);
+  return (
+    found && {
+      kicker: 'Investigación en Uruguay',
+      title: clip(found.title, 150),
+      note: `${FORMATS[found.format]}, ${found.year}`,
+      tone: 'black',
+      symbol: 'libro',
+      sensitive: found.themes.some(isDelicateTheme),
+    }
+  );
+};
 
 const issue = (day: string, edition: string): Card | undefined => {
   const found = issueOf(day, edition === 'profesional' ? 'profesional' : 'general');
@@ -163,6 +177,7 @@ function wordsOf(path: string): Card | undefined {
   if (page) return { title: page.headline, tone: page.tone, symbol: page.symbol, sensitive: page.sensitive };
   const [, section, slug = '', edition = ''] = path.split('/');
   if (section === 'investigacion' && slug === 'temas') return theme(edition);
+  if (section === 'investigacion' && slug === 'trabajos') return work(edition);
   if (section === 'noticias' && !edition) return story(slug);
   if (section === 'seguimiento' && !edition) return commitment(slug);
   if (section === 'servicios' && !edition) return service(slug);

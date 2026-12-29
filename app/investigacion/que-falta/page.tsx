@@ -6,7 +6,8 @@ import { GAPS, GAPS_CHECKED_ON, type Gap } from '@/content/research-gaps';
 import { THEMES } from '@/content/research-vocabulary';
 import { articlesAbout } from '@/lib/articles';
 import { staticMetadata } from '@/lib/metadata';
-import { findWorks, themeAddress, WORKS, worksAddress } from '@/lib/research';
+import { findWorks, themeAddress, worksAddress, worksWith } from '@/lib/research';
+import { synthesesFor, synthesisPath } from '@/lib/syntheses';
 
 export const metadata = staticMetadata('/investigacion/que-falta');
 
@@ -67,8 +68,13 @@ const Entry = ({ gap }: { gap: Gap }) => (
       </Box>
     </div>
     <h4 className="font-bold">Los trabajos más cercanos</h4>
-    <WorkList works={WORKS.filter((work) => gap.works.includes(work.id))} level={5} bare />
+    <WorkList works={worksWith(gap.works)} level={5} bare />
     <Small className="flex flex-wrap gap-3">
+      {synthesesFor(gap.id).map((synthesis) => (
+        <Inside key={synthesis.id} href={synthesisPath(synthesis)} alone strong>
+          Qué dicen juntos los que hay: «{synthesis.title}»
+        </Inside>
+      ))}
       {gap.themes.map((theme) => (
         <Inside key={theme} href={themeAddress(theme)} alone>
           Todo sobre {THEMES[theme].label.toLowerCase()}

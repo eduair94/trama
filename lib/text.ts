@@ -33,3 +33,15 @@ export const plural = (count: number, one: string, many: string) => `${count} ${
 /** 21.8 as "21,80" (or "21,8" with one digit) and 5704 as "5.704", whatever locale data the server has. */
 export const decimal = (value: number, digits = 2) => value.toFixed(digits).replace('.', ',');
 export const thousands = (value: number) => String(value).replace(/\B(?=(\d{3})+$)/g, '.');
+
+/** The language of a title or a quote that nobody named, by its short words: Spanish unless it looks like another. */
+export function languageOf(text: string) {
+  const words = plain(text).split(/[^a-z]+/);
+  const count = (list: RegExp) => words.filter((word) => list.test(word)).length;
+  const [es, en, pt] = [
+    count(/^(?:el|la|los|las|del|en|y|una|un|con|para|por|al|su)$/),
+    count(/^(?:the|of|and|in|for|with|an|on|from|to|by|among)$/),
+    count(/^(?:o|os|da|do|das|dos|na|no|em|e|uma|um|com|ao)$/),
+  ];
+  return en > es && en > pt ? 'en' : pt > es ? 'pt' : 'es';
+}

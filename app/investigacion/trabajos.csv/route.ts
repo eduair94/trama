@@ -1,7 +1,9 @@
-import { AGES, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
-import { WORKS } from '@/lib/research';
+import { AGES, CONTRIBUTIONS, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
+import { kindsOf, workPath, WORKS } from '@/lib/research';
+import { absolute } from '@/lib/site';
 
-const HEAD = 'anio,tipo,titulo,autores,publicado_en,enlace,que_estudia,temas,edades,grupos,metodos,departamentos,varios_paises';
+const HEAD =
+  'anio,tipo,titulo,autores,publicado_en,enlace,que_estudia,temas,edades,grupos,metodos,departamentos,varios_paises,pagina,que_encontro,que_aporta';
 /** A cell that starts like a formula would run as one in a spreadsheet. */
 const cell = (value: string | number) => {
   const text = String(value).replace(/^[=+@-]/, "'$&");
@@ -24,6 +26,11 @@ export function GET() {
       work.methods.map((key) => METHODS[key]).join('; '),
       work.departments.join('; '),
       work.shared ? 'sí' : 'no',
+      absolute(workPath(work)),
+      work.digest?.answer ?? '',
+      kindsOf(work)
+        .map((key) => CONTRIBUTIONS[key].label)
+        .join('; '),
     ]
       .map(cell)
       .join(','),

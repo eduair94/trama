@@ -7,6 +7,8 @@ import { PROCESSES } from '@/content/processes';
 import {
   AGES,
   ageKeys,
+  CANNOT_SAY,
+  CONTRIBUTIONS,
   departments as researchDepartments,
   FORMATS,
   formatKeys,
@@ -40,7 +42,7 @@ import {
   type Care,
   type Kind,
 } from './psychiatrists';
-import { findWorks, RESEARCH } from './research';
+import { findWorks, RESEARCH, signedBy, workBySlug, workPath, type Work } from './research';
 import { isNotNow, searchSite, titleOfPage } from './search';
 import {
   departmentsOf,
@@ -221,6 +223,35 @@ const personCard = (person: Person) => ({
   ...(!hasWork(person) && { note: NOWHERE }),
 });
 
+/** What its authors say that it does not show, and what no work made in that way can tell. */
+const limitsOf = ({ digest, methods }: Work) => [...(digest?.limits ?? []), ...methods.map((method) => CANNOT_SAY[method])];
+/** The page of a work: the studies are not in the index of the pages. */
+const workText = (work: Work) => {
+  const { digest, about, format, year, where } = work;
+  const part = (title: string, lines: string[]) => (lines.length ? `## ${title}\n${lines.join('\n')}` : '');
+  return [
+    `${FORMATS[format]}, ${year}. ${where}. ${signedBy(work, 12)}`,
+    digest?.answer ?? about,
+    ...(digest
+      ? [
+          part(
+            'Qué encontró',
+            digest.found.map(({ text, quote }) => `${text} (Sus autores: «${quote}»)`),
+          ),
+          part(
+            'Qué aporta a la salud mental',
+            digest.adds.map(({ kind, text }) => `${CONTRIBUTIONS[kind].label}: ${text}`),
+          ),
+          part('Qué hicieron', [digest.did]),
+        ]
+      : ['No hay un resumen publicado que alcance para contar qué encontró.']),
+    part('Hasta dónde llega', limitsOf(work)),
+    'Lo escribió una inteligencia artificial a partir del resumen publicado o de una parte del texto. Ningún profesional lo revisó.',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+};
+
 const FETCH_SIZE = 12_000;
 const LISTS = /^\/(?:psiquiatras|servicios|beneficios|noticias|apps|buscar|investigacion\/trabajos)$/;
 /** The address of a page as somebody pastes it: whole, or only its path, with or without the place in it. */
@@ -241,6 +272,8 @@ export function pageText(path: string) {
   const person = /^\/psiquiatras\/([^/]+)$/.exec(path)?.[1];
   const listed = person && PSYCHIATRISTS.find(({ slug }) => slug === person);
   if (listed) return { title: listed.name, text: JSON.stringify(personCard(listed), null, 1), sources: [], readAt: undefined };
+  const work = workBySlug(/^\/investigacion\/trabajos\/([^/]+)$/.exec(path)?.[1] ?? '');
+  if (work) return { title: work.title, text: workText(work), sources: [{ name: work.title, url: work.url }], readAt: undefined };
   const found = readPage(path);
   // The pages are read every half an hour: a story can be newer than that, or corrected since.
   const story = storyBySlug(/^\/noticias\/([^/]+)$/.exec(path)?.[1] ?? '');
@@ -452,7 +485,7 @@ export const TOOLS: Tool[] = [
     path: 'research',
     title: 'Buscar investigación',
     description:
-      'Finds theses, papers, books and reports on mental health in Uruguay since 2000, with what each one studied and a link to it. It never tells their results: open the work for those.',
+      'Finds theses, papers, books and reports on mental health in Uruguay since 2000: what each one studied, what it found and its limits, written by an AI from the published abstract, with our page of it (fetch reads it whole, with the words of its authors) and the original. No result here is medical advice, and one study does not settle a question.',
     input: z.object({
       query: text('Words in the title, the subject, the author or the journal.').optional(),
       theme: oneOf(
@@ -471,15 +504,19 @@ export const TOOLS: Tool[] = [
       ...paged(
         findWorks({ q: query, tema: theme, edad: age, grupo: group, metodo: method, formato: format, depto: department })
           .toSorted((a, b) => b.year - a.year)
-          .map(({ title, about, authors, year, format: kind, where, url, themes }) => ({
-            title,
-            about,
-            authors: authors.length > 6 ? [...authors.slice(0, 6), 'y otros'] : authors,
-            year,
-            format: FORMATS[kind],
-            published_in: where,
-            url,
-            themes: themes.map((key) => THEMES[key].label),
+          .map((work) => ({
+            id: workPath(work),
+            title: work.title,
+            about: work.about,
+            ...(work.digest && { found: work.digest.answer }),
+            limits: limitsOf(work),
+            authors: work.authors.length > 6 ? [...work.authors.slice(0, 6), 'y otros'] : work.authors,
+            year: work.year,
+            format: FORMATS[work.format],
+            published_in: work.where,
+            page: absolute(workPath(work)),
+            url: work.url,
+            themes: work.themes.map((key) => THEMES[key].label),
           })),
         at,
       ),
@@ -653,7 +690,7 @@ export const inputProblems = (error: z.ZodError) =>
   error.issues.map(({ path, message }) => `${path.join('.') || 'input'}: ${message}`).join('; ');
 
 /** What the plugin, the skill and the MCP registry say too (`tests/plugin.test.ts`). It goes up when a tool or the skill changes. */
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 
 /** For whoever uses any of the tools, a model above all. */
 export const INSTRUCTIONS = `${SITE.name} (${SITE.url}) publishes information on mental health in Uruguay: where to get help, services, benefits, rights, psychiatrists, official commitments, research and news, each fact with its source. Everything here is read only and in Spanish.

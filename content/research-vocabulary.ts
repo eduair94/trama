@@ -94,6 +94,48 @@ export const METHODS = {
 export type MethodKey = keyof typeof METHODS;
 export const methodKeys = Object.keys(METHODS) as [MethodKey, ...MethodKey[]];
 
+/** What a work adds to mental health. The model chooses among these, and the page of the work draws each one. */
+export const CONTRIBUTIONS = {
+  medir: { label: 'Pone un número', covers: 'Dice cuánto pasa algo o en cuántas personas.' },
+  entender: { label: 'Ayuda a entender', covers: 'Muestra cómo se vive algo o con qué se relaciona.' },
+  tratar: { label: 'Prueba algo que puede ayudar', covers: 'Mide qué cambia con un tratamiento, un programa o una intervención.' },
+  atender: { label: 'Mira cómo se atiende', covers: 'Muestra cómo funcionan los servicios, el acceso o los cuidados.' },
+  prevenir: { label: 'Sirve para prevenir', covers: 'Señala qué conviene detectar o cuidar antes.' },
+  herramienta: { label: 'Deja una herramienta', covers: 'Una escala probada acá, un protocolo o un método que otros pueden usar.' },
+  derechos: { label: 'Toca leyes y derechos', covers: 'Compara lo que dicen las leyes o las políticas con lo que pasa.' },
+  memoria: { label: 'Guarda la historia', covers: 'Cuenta de dónde vienen las ideas, las instituciones o las prácticas.' },
+} as const satisfies Record<string, Theme>;
+export type ContributionKey = keyof typeof CONTRIBUTIONS;
+export const contributionKeys = Object.keys(CONTRIBUTIONS) as [ContributionKey, ...ContributionKey[]];
+
+/** Who can use what a work found. */
+export const AUDIENCES = {
+  personas: 'Personas y familias',
+  equipos: 'Equipos de salud',
+  ensenanza: 'Centros de enseñanza',
+  trabajo: 'Lugares de trabajo',
+  decisiones: 'Quienes deciden políticas y servicios',
+  investigacion: 'Quienes investigan',
+} as const;
+export type AudienceKey = keyof typeof AUDIENCES;
+export const audienceKeys = Object.keys(AUDIENCES) as [AudienceKey, ...AudienceKey[]];
+
+/** What each kind of study cannot say, whatever it found. Written by hand: it depends on the method and not on the work. */
+export const CANNOT_SAY: Record<MethodKey, string> = {
+  'ensayo-clinico': 'Compara grupos, y eso ayuda a saber si algo funciona. Vale para personas parecidas a las que participaron.',
+  seguimiento: 'Muestra qué pasó con el tiempo. Que una cosa venga después de otra no prueba que la haya causado.',
+  encuesta: 'Es la foto de un momento. Muestra qué cosas aparecen juntas, no cuál causa la otra.',
+  registros: 'Cuenta sólo lo que alguien anotó. Lo que no llegó a un servicio o a una planilla queda afuera.',
+  evaluacion: 'Evalúa un programa en un lugar. En otro lugar puede dar distinto.',
+  cualitativo: 'Explica cómo viven algo las personas que hablaron. No dice a cuántas más les pasa.',
+  instrumento: 'Prueba si un cuestionario mide bien. No dice cuántas personas tienen el problema.',
+  caso: 'Cuenta lo que pasó con una o pocas personas. No se puede trasladar a las demás.',
+  revision: 'Depende de los estudios que reunió: si eran pocos o débiles, su conclusión también lo es.',
+  documental: 'Trabaja con documentos. No mide cómo están hoy las personas.',
+  teorico: 'Propone ideas y argumentos. No las pone a prueba con datos.',
+  laboratorio: 'Se hizo en un laboratorio. Falta saber qué cambia para las personas.',
+};
+
 export const FORMATS = {
   articulo: 'Artículo',
   doctorado: 'Tesis de doctorado',

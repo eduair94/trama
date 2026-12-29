@@ -10,7 +10,7 @@ import { ATTEMPTS, PSYCHIATRY_HOURS } from './series';
  * `atMost`, a test fails: somebody must read the new works and say again what is missing. Say "we did not find", never
  * "there is none". `question`, `design` and `data` are proposals of ours, and the page says so.
  */
-export const GAPS_CHECKED_ON = '2026-12-24';
+export const GAPS_CHECKED_ON = '2026-12-29';
 
 export interface Fact {
   text: string;
@@ -68,8 +68,8 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'psicoterapia', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'Hay mucha reflexión clínica y pocos resultados medidos. Los estudios con comparación son de grupos puntuales, como sobrevivientes de cáncer. Lo más cercano a un servicio público es un sistema para medir resultados en adolescentes y jóvenes.',
-    works: ['openalex:W4296192922', 'openalex:W7216675848', 'UY_d8b8323fea49b53aa904c018e5921bdb'],
+      'Hay mucha reflexión clínica y pocos resultados medidos. Los estudios con comparación son de grupos puntuales, como sobrevivientes de cáncer. Dos midieron antes y después en servicios de salud y encontraron mejoras, sin grupo de comparación: uno con 49 usuarios del primer nivel de ASSE, a los tres meses, y otro con jóvenes de cuatro servicios, donde muchos abandonaron.',
+    works: ['openalex:W4296192922', 'UY_eeae974c07e716bbc2c4225ed4e103ce', 'openalex:W7216675848', 'UY_d8b8323fea49b53aa904c018e5921bdb'],
     missing: 'Cuántas personas empiezan, cuántas abandonan y cuántas mejoran, por prestador, modalidad y problema de consulta.',
     decision: {
       by: 2026,
@@ -103,8 +103,8 @@ export const GAPS: Gap[] = [
       { label: 'sobre suicidio que incluyen a adolescentes', filters: { tema: 'suicidio', edad: 'adolescencia' }, atMost: 100 },
     ],
     found:
-      'La edad más estudiada es la adolescencia. La mayoría de los que incluyen a personas mayores son comparaciones entre países hechas con estadísticas. El trabajo local que encontramos sobre intentos e ideación estudió a personas que vivían en una institución pública de Montevideo.',
-    works: ['pubmed:26060947', 'pubmed:40239422'],
+      'La edad más estudiada es la adolescencia. La mayoría de los que incluyen a personas mayores son comparaciones entre países hechas con estadísticas. En una, de 2002 a 2019 la tasa de las personas de 65 años o más bajó en Argentina, Chile, España y Portugal, y en Uruguay no. Dicen cuántos mueren, no qué atención tuvieron antes. El trabajo local que encontramos sobre intentos e ideación estudió a personas que vivían en una institución pública de Montevideo.',
+    works: ['pubmed:40239422', 'openalex:W3132168443', 'pubmed:26060947'],
     missing:
       'Qué contacto con los servicios de salud tuvieron antes unos y otros, si se detectó depresión, dolor, duelo o aislamiento, y qué respuesta recibieron.',
     decision: {
@@ -142,9 +142,11 @@ export const GAPS: Gap[] = [
       { label: 'que hablan de externación', filters: { q: 'externación' }, atMost: 5 },
     ],
     found:
-      'Hay un análisis de quiénes estaban en internación prolongada en el Vilardebó y por qué, y varios trabajos sobre cómo debería ser el egreso. Un póster de 2023 miró cuánto duró la internación según el diagnóstico en una sala de ese hospital. Un centro de día siguió a sus usuarios durante diez años. No encontramos un estudio que siga a quienes ya egresaron de un asilo.',
+      'Hay un análisis de quiénes estaban en internación prolongada en el Vilardebó y por qué, y varios trabajos sobre cómo debería ser el egreso. Un póster de 2023 miró cuánto duró la internación según el diagnóstico en una sala de ese hospital. Un centro de día evaluó a quienes pasaron por él en un período de diez años. Un trabajo de 2024 entrevistó a quienes trabajan en las viviendas que sustituyen al asilo, sobre cómo cuidan. En 2026, la comisión que controla la ley señaló que esos lugares se crean lentamente. No encontramos un estudio que siga a quienes ya egresaron de un asilo.',
     works: [
       'spu:2020-analisis-de-la-poblacion-ingresada-con-internacion',
+      'UY_674de5701d2184e6b1f37bdd305bbd37',
+      'spu:2026-puntos-criticos-en-la-implementacion-de-la-ley-19529-la',
       'researchgate:377398132',
       'spu:2014-evaluacion-de-resultados-de-un-programa-de-rehabilitacion',
       'UY_1be15d57e6600c5bc3b62173ba97d08a',
@@ -168,7 +170,7 @@ export const GAPS: Gap[] = [
     processes: ['estrategia-2025-2030'],
     why: [
       {
-        text: 'La última medición que encontramos es de 2010 y sólo de Montevideo: 16,5 % de las madres de bebés de entre seis semanas y un año tenía síntomas de depresión.',
+        text: 'La medición más amplia que encontramos es de 2010 y sólo de Montevideo: 16,5 % de las madres de bebés de entre seis semanas y un año tenía síntomas de depresión.',
         source: { name: 'MSP, Depresiones maternas, 2010, pág. 9', url: `${MSP}/documentos/publicaciones/Depresiones%20Maternas.pdf` },
       },
     ],
@@ -176,8 +178,9 @@ export const GAPS: Gap[] = [
       { label: 'sobre embarazo, parto y crianza', filters: { tema: 'perinatal' }, atMost: 50 },
       { label: 'sobre esa etapa que nombran la depresión', filters: { tema: 'perinatal', q: 'depre' }, atMost: 7 },
     ],
-    found: 'Los trabajos se concentran en el consumo de sustancias durante el embarazo, el vínculo temprano y la crianza.',
-    works: ['openalex:W7202147382', 'pubmed:24351109', 'openalex:W438267475'],
+    found:
+      'Los trabajos se concentran en el consumo de sustancias durante el embarazo, el vínculo temprano y la crianza. Entre 99 madres de bajos ingresos de Montevideo, 31,3 % tenía síntomas de depresión de moderados a graves. Una encuesta nacional de primera infancia también preguntó por la depresión de las madres, pero el resumen la usa para explicar la conducta de los niños y no dice cuántas la tenían. Fray Bentos contó cómo atiende esta etapa en su hospital público.',
+    works: ['pubmed:24351109', 'pubmed:32537665', 'openalex:W7202147382', 'openalex:W438267475'],
     missing: 'Cuántas mujeres tienen depresión, ansiedad o psicosis perinatal en el país, cuántas se detectan y cuántas llegan a tratarse.',
     decision: {
       by: 2027,
@@ -216,8 +219,14 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'suicidio', metodo: 'seguimiento' }, atMost: 0 },
     ],
     found:
-      'Hay dos trabajos recientes sobre el sistema que registra los intentos en tiempo real, y descripciones de quienes consultan en una emergencia. El más cercano es de un hospital pediátrico de Montevideo, con datos de 2012 y 2013: de 102 niños y adolescentes atendidos en nueve meses, 90 seguían en tratamiento y 12 % había reingresado. No encontramos ninguno que siga a las personas durante un año o más, ni uno así con personas adultas.',
-    works: ['pubmed:40238570', 'openalex:W3196308149', 'UY_ba84ae0dd0c4698922f01f0374e8ae44'],
+      'Hay dos trabajos recientes sobre el sistema que registra los intentos en tiempo real, y descripciones de quienes consultan en una emergencia. El más cercano es de un hospital pediátrico de Montevideo, con datos de 2012 y 2013: de 102 niños y adolescentes atendidos en nueve meses, 90 seguían en tratamiento y 12 % había reingresado. En otro, con menores de 15 años internados en el Hospital Pereira Rossell a comienzos de 2024, 81,2 % tuvo después control con psiquiatra infantil y 15,6 % volvió a internarse por otro intento. Los autores consideran alta esa repetición, a pesar del seguimiento. No encontramos ninguno que siga a las personas durante un año o más, ni uno así con personas adultas.',
+    works: [
+      'openalex:W7223294521',
+      'openalex:W3196308149',
+      'openalex:W4408343797',
+      'pubmed:40238570',
+      'UY_ba84ae0dd0c4698922f01f0374e8ae44',
+    ],
     missing:
       'Cuántas personas repiten el intento a los tres meses, al año y a los cinco años, y si el seguimiento que marca el protocolo cambia eso.',
     decision: {
@@ -247,8 +256,13 @@ export const GAPS: Gap[] = [
     ],
     counts: [{ label: 'que nombran la prevalencia en el título o en su descripción', filters: { q: 'prevalencia' }, atMost: 20 }],
     found:
-      'Las mediciones que encontramos son de un grupo, como estudiantes de medicina, personal de salud o pacientes de un servicio, o usan cuestionarios que detectan riesgo y no diagnostican. En la niñez hay una muestra nacional de escolares, publicada en 2011.',
-    works: ['pubmed:21424940', 'openalex:W4366082420'],
+      'Las mediciones que encontramos son de un grupo, como estudiantes de medicina, personal de salud o pacientes de un servicio, o usan cuestionarios que detectan riesgo y no diagnostican. La niñez es la edad mejor medida: una muestra de Montevideo, donde 20,1 % tenía problemas emocionales y de conducta, una nacional de escolares, publicada en 2011, y otra nacional de primera infancia, de 2020. Las tres usan cuestionarios que contestan los adultos.',
+    works: [
+      'pubmed:21424940',
+      'pubmed:32537665',
+      'spu:2008-caracteristicas-epidemiologicas-de-la-salud-mental-de-los',
+      'openalex:W4366082420',
+    ],
     missing:
       'Una medición nacional con entrevista diagnóstica, que diga cuántas personas tienen cada trastorno y cuántas de ellas reciben tratamiento.',
     decision: {
@@ -276,8 +290,9 @@ export const GAPS: Gap[] = [
       { label: 'que evalúan un servicio', filters: { tema: 'servicios', metodo: 'evaluacion' }, atMost: 40 },
       { label: 'que nombran la espera en su título o descripción', filters: { q: 'espera' }, atMost: 5 },
     ],
-    found: 'Ninguno de los que nombran la espera mide cuánto demora una consulta de salud mental. El acceso se estudió con entrevistas.',
-    works: ['UY_d2344ad825b52bf5f4640ffbe953d01f', 'pubmed:40528284'],
+    found:
+      'Ninguno de los que nombran la espera mide cuánto demora una consulta de salud mental. El acceso se estudió con entrevistas. Lo más cercano son las demoras hasta un diagnóstico: 35 meses en promedio desde los primeros síntomas de demencia, en ocho departamentos, y 24 meses desde la primera preocupación por autismo, en un estudio de seis países.',
+    works: ['researchgate:269875483', 'pubmed:36602228', 'pubmed:40528284', 'UY_d2344ad825b52bf5f4640ffbe953d01f'],
     missing: 'Los días entre el pedido y la primera consulta, y entre la primera y la segunda, por departamento, edad y prestador.',
     decision: {
       by: 2030,
@@ -306,8 +321,10 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'medicacion', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Dos estudios con datos de farmacias de instituciones que atienden a más de seis de cada diez habitantes muestran un consumo alto de benzodiacepinas, uno entre 2010 y 2012 y otro entre 2014 y 2018. En ese segundo período subió 7 %, casi todo por el clonazepam, que no todas las instituciones informaron: sin él quedó casi igual. Cuentan dosis entregadas, no cuántas personas las toman ni desde cuándo.',
+      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Dos estudios con datos de farmacias de instituciones que atienden a más de seis de cada diez habitantes muestran un consumo alto de benzodiacepinas, uno entre 2010 y 2012 y otro entre 2014 y 2018. En ese segundo período subió 7 %, casi todo por el clonazepam, que no todas las instituciones informaron: sin él quedó casi igual. Cuentan dosis entregadas, no cuántas personas las toman ni desde cuándo. Sobre el uso sostenido encontramos dos, de la policlínica del Vilardebó. De 2009 a 2010, 47 % siguió con las mismas benzodiacepinas todo el período. De 398 personas con esquizofrenia que seguían en tratamiento después de diez años, 184 mantenían una. Ninguno prueba cómo dejarlas.',
     works: [
+      'spu:2012-estudio-de-consumo-de-benzodiacepinas-en-la-policlinica',
+      'spu:2021-estudio-de-utilizacion-de-psicofarmacos-en-usuarios-de-la',
       'spu:2026-uso-ambulatorio-de-psicofarmacos-potencialmente-inadecuados',
       'spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante',
       'UY_a3d7a0385be959539a6353d95f08d4b4',
@@ -343,8 +360,14 @@ export const GAPS: Gap[] = [
       { label: 'que nombran Treinta y Tres', filters: { depto: 'Treinta y Tres' }, atMost: 2 },
     ],
     found:
-      'Hay un estudio del suicidio con mirada territorial y uno de equipos de salud del norte. La mayoría de los trabajos que dicen dónde se hicieron son de Montevideo.',
-    works: ['openalex:W3014432920', 'openalex:W7225289983'],
+      'Hay un estudio del suicidio con mirada territorial y uno de equipos de salud del norte. Otro miró en Maldonado el programa para adolescentes «Ni Silencio ni Tabú» y encontró distancia entre lo planeado y lo que se hace. En las entrevistas sobre autismo, quienes viven fuera de la capital contaron dificultades de más para llegar a un diagnóstico. La mayoría de los trabajos que dicen dónde se hicieron son de Montevideo.',
+    works: [
+      'openalex:W3014432920',
+      'UY_7f978912a160a15f75de443f91e4ef7d',
+      'openalex:W7225289983',
+      'pubmed:40528284',
+      'openalex:W7202147382',
+    ],
     missing:
       'Cómo se atiende una crisis donde no hay psiquiatra de guardia, cuánto se viaja para una consulta y qué resuelve la atención a distancia.',
     question:
@@ -373,12 +396,13 @@ export const GAPS: Gap[] = [
       { label: 'que nombran la mortalidad', filters: { tema: 'psicosis', q: 'mortalidad' }, atMost: 1 },
     ],
     found:
-      'La línea más firme es la de clozapina: niveles en sangre, genética, cambio de marca y, en 81 personas que la empezaron en el Vilardebó, cuántas tuvieron una baja de glóbulos blancos. Hay estudios de qué medicación se usa en el Vilardebó y uno de diez años en un centro de día.',
+      'La línea más firme es la de clozapina: niveles en sangre, genética, cambio de marca y, en 81 personas que la empezaron en el Vilardebó, cuántas tuvieron una baja de glóbulos blancos. Hay estudios de qué medicación se usa en el Vilardebó: de 621 personas con esquizofrenia que atendía su policlínica en 2006, 398 seguían en tratamiento en 2016, y el resumen no dice qué pasó con las demás. Un centro de día y un programa de trabajo con apoyo siguieron a quienes participaron, sin grupo de comparación.',
     works: [
       'pubmed:39714785',
       'researchgate:381468359',
       'spu:2021-estudio-de-utilizacion-de-psicofarmacos-en-usuarios-de-la',
       'spu:2014-evaluacion-de-resultados-de-un-programa-de-rehabilitacion',
+      'spu:2005-descripcion-y-evaluacion-de-un-programa-de-rehabilitacion',
     ],
     missing:
       'Cuánto tarda en tratarse un primer episodio, cuántas personas vuelven a internarse, cuántas trabajan o estudian, y a qué edad y de qué mueren.',
@@ -414,8 +438,14 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que vuelve a ver a las personas al año, con 22 participantes y varias sustancias, y dos para dejar de fumar.',
-    works: ['UY_d2af9661ea68448741cf80c4b90a4acb', 'openalex:W7124470093', 'UY_2b8ecd7209c7633a06c91a08257e18f7', 'pubmed:41284177'],
+      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que vuelve a ver a las personas al año, con 22 participantes y varias sustancias, y dos para dejar de fumar. En el Vilardebó, la mayoría de los pacientes entrevistados en tratamiento por alcohol estaba disconforme con la atención y pedía que la escucharan más.',
+    works: [
+      'UY_d2af9661ea68448741cf80c4b90a4acb',
+      'spu:2022-abordar-a-la-persona-entre-trayectorias-alcoholicas-y',
+      'openalex:W7124470093',
+      'UY_2b8ecd7209c7633a06c91a08257e18f7',
+      'pubmed:41284177',
+    ],
     missing: 'Cuántas personas con dependencia del alcohol reciben tratamiento, qué medicación se usa, y cuántas siguen bien al año.',
     question: '¿Cuántas personas atendidas por alcohol siguen en tratamiento a los tres meses y cómo están al año?',
     design:
@@ -488,8 +518,14 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [{ label: 'que nombran la internación involuntaria', filters: { q: 'internación involuntaria' }, atMost: 4 }],
-    found: 'Hay un análisis del proceso judicial y una experiencia para mejorar las notificaciones.',
-    works: ['openalex:W7225289983'],
+    found:
+      'Hay un análisis del proceso judicial, una experiencia para mejorar las notificaciones en el norte y dos recuentos de lo que se notificó. Uno sistematizó 194 formularios que recibió la INDDHH en tres años y no encontró ninguno de gran parte del país. El otro contó 224 en cinco meses de 2022, 4 de ellas del interior. Miden qué se avisa y no cuántas internaciones hubo.',
+    works: [
+      'openalex:W7152991294',
+      'spu:2024-puntos-criticos-en-la-implementacion-de-la-ley-19529-la',
+      'openalex:W7225289983',
+      'openalex:W7250355303',
+    ],
     missing: 'Cuántas internaciones son involuntarias, cuánto duran y cómo terminan.',
     question: '¿En qué se diferencian la duración, el alta y la reinternación cuando el ingreso es involuntario?',
     design: 'Registro único por episodio en los servicios que internan, con criterios acordados, y seguimiento a seis meses.',

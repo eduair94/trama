@@ -225,6 +225,15 @@ export const PAGES = {
     symbol: 'escalera',
     sensitive: true,
   },
+  '/investigacion/que-se-sabe': {
+    title: 'Qué se sabe de salud mental en Uruguay',
+    description:
+      'Qué dicen juntos los estudios de salud mental hechos en Uruguay: qué se repite, qué no coincide y qué conclusión sale al leerlos a la vez.',
+    headline: 'Qué dicen juntas las investigaciones de Uruguay',
+    tone: 'black',
+    symbol: 'libro',
+    sensitive: true,
+  },
   '/investigacion/conclusiones': {
     title: 'Hipótesis y temas de tesis en salud mental de Uruguay',
     description:

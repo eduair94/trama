@@ -1,5 +1,6 @@
 import type { PagePath } from './pages';
 import { shareImage } from './metadata';
+import { workPath, type Work } from './research';
 import type { Service } from './services';
 import { absolute, SITE } from './site';
 import { WEBSITE_ID } from './trail';
@@ -93,6 +94,23 @@ export const catalogueData = (set: { description: string; from: number; to: numb
   temporalCoverage: `${set.from}/${set.to}`,
   spatialCoverage: 'Uruguay',
   distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute('/investigacion/trabajos.csv') },
+});
+
+/** The page of a work: ours is what it says about it, and the work belongs to whoever signs it. */
+export const workData = (work: Work) => ({
+  ...CONTEXT,
+  '@type': 'WebPage',
+  '@id': absolute(workPath(work)),
+  publisher: PUBLISHER,
+  mainEntity: {
+    '@type': work.format === 'articulo' ? 'ScholarlyArticle' : 'CreativeWork',
+    name: work.title,
+    url: work.url,
+    datePublished: String(work.year),
+    inLanguage: work.lang ?? 'es',
+    author: work.authors.map((name) => ({ '@type': 'Person', name })),
+    ...(work.where && { publisher: { '@type': 'Organization', name: work.where } }),
+  },
 });
 
 /** What a program can ask. */

@@ -53,11 +53,12 @@ const Step = ({ href, children }: { href: string; children: ReactNode }) => (
 /**
  * The field every inner page opens with: where the page sits and how to send it, then its title. `trail`: the list it
  * belongs to. `path`: the address of a page without one, for what it tells search engines; not for a page they must not
- * keep. `symbol`: what the section is about, cut large at its side where there is room. `alone`: there is no page here to send.
+ * keep. `lang`: of a title in another language. `symbol`: what the section is about, cut large at its side where there is room. `alone`: there is no page here to send.
  */
 export const Heading = ({
   title,
   tone = 'blue',
+  lang,
   symbol,
   trail,
   path = trail?.path,
@@ -66,6 +67,7 @@ export const Heading = ({
 }: {
   title: string;
   tone?: Tone;
+  lang?: string;
   symbol?: SymbolName;
   trail?: Trail;
   path?: string;
@@ -97,7 +99,10 @@ export const Heading = ({
             <Drawing name={symbol} className={cx('enters h-48 w-48 rounded-card p-7', TONES[tone])} />
           </div>
         )}
-        <h1 className="enters max-w-[24ch] text-h1">{title}</h1>
+        {/* The title of a paper may be a whole paragraph: at full size it would take the first screen of a phone. */}
+        <h1 lang={lang} className={cx('enters', title.length > 110 ? 'max-w-text text-h2' : 'max-w-[24ch] text-h1')}>
+          {title}
+        </h1>
         {children && <div className="enters stack mt-4 max-w-text text-lead [--after:1]">{children}</div>}
       </Page>
     </Band>
@@ -331,7 +336,7 @@ export const Inside = ({
   way,
   className,
   ...rest
-}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; way?: boolean }) => {
+}: Omit<ComponentProps<'a'>, 'href'> & { href: string; alone?: boolean; strong?: boolean; way?: boolean; prefetch?: false }) => {
   // The router only knows pages: a file, a place in this page or an endpoint is an ordinary link, never asked for ahead.
   // The assistant is a document of its own: only one that begins there may talk to Puter (proxy.ts).
   const Tag = /^(#|\/api\/|\/asistente$)|\.(xml|csv|txt)$/.test(href) ? 'a' : Link;

@@ -201,6 +201,36 @@
     text-decoration-thickness: 3px;
   }
 }
+/* One of several things that hang from the same thread: it runs behind their drawings, from the first to the last. */
+@utility thread {
+  position: relative;
+  &:not(:last-child) {
+    padding-bottom: --spacing(8);
+    @media (width >= 30rem) {
+      &::before {
+        content: '';
+        position: absolute;
+        inset: --spacing(20) auto 0 calc(--spacing(10) - 1.5px);
+        width: 3px;
+        background: currentColor;
+      }
+    }
+  }
+}
+/* Where something is tied to the line at its side, which is 3px wide and 20px away. */
+@utility knot {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: calc(--spacing(-5) - 1.5px - 0.4375rem);
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+}
 /* A field of colour: what is written on it, its lines and its links take the colour of its text. */
 @utility field {
   --color-link: currentColor;
@@ -740,8 +770,11 @@
     justify-content: space-between;
     gap: --spacing(3);
     width: 100%;
-    min-height: 3.75rem;
+    min-height: 2.75rem;
     padding: --spacing(1.5) --spacing(4);
+    @media (width >= 22.5rem) {
+      min-height: 3.75rem;
+    }
     border: 2px solid var(--color-line);
     border-radius: var(--radius-control);
     background-color: var(--color-surface);

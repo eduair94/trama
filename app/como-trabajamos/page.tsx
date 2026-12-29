@@ -124,10 +124,18 @@ export default function Method() {
       </p>
       <p>
         La inteligencia artificial leyó el título y el resumen de cada uno, descartó los que no tratan de salud mental o no estudian a
-        Uruguay, y ordenó los {thousands(WORKS.length)} que quedaron con una lista cerrada de temas, edades y métodos. La frase que describe
-        cada trabajo también es suya: dice qué se estudió y no los resultados. Un programa comprueba que esa frase no agregue cifras y que
-        cada departamento esté nombrado en la ficha. No leemos los trabajos enteros, y ninguna persona revisó uno por uno. Desde diciembre
-        de 2026 no suma los que sólo tratan de las leyes o el mercado de las drogas, ni homenajes, noticias o reseñas de congresos.
+        Uruguay, y ordenó los {thousands(WORKS.length)} que quedaron con una lista cerrada de temas, edades y métodos. Un programa comprueba
+        que cada departamento esté nombrado en la ficha. Ninguna persona revisó uno por uno. Desde diciembre de 2026 no suma los que sólo
+        tratan de las leyes o el mercado de las drogas, ni homenajes, noticias o reseñas de congresos.
+      </p>
+      <p>
+        Cada trabajo tiene su página. La inteligencia artificial la escribe a partir del resumen que publicaron los autores. De los
+        artículos sin resumen de la Revista de Psiquiatría leyó el comienzo y las conclusiones. No leyó ningún trabajo entero. La página
+        dice qué encontró, qué aporta a la salud mental, qué hicieron y qué dicen los autores que falta. Cada resultado lleva la frase de
+        los autores que lo prueba. Un programa comprueba que esa frase y cada cifra estén ahí, y una segunda lectura saca lo que no se
+        sostiene o promete de más. Lo que no pasa no se publica: {thousands(WORKS.filter(({ digest }) => !digest).length)} trabajos sin
+        resumen suficiente, o que fallaron dos veces, muestran sólo su ficha. Lo que un tipo de estudio no puede probar está escrito aparte
+        y es igual para todos los de ese tipo. Ningún profesional revisó estas páginas.
       </p>
       <p>
         Para medir los errores, otro modelo leyó por separado {SECOND_READING.sample} fichas al azar. Coincidió en si el trabajo entraba o
@@ -142,6 +150,12 @@ export default function Method() {
           ` Hay ${plural(RESEARCH.withheld, 'trabajo que no listamos', 'trabajos que no listamos')} porque el título habla de suicidio de un modo que no repetimos.`}{' '}
         Sacamos uno por uno los que encontramos repetidos en otro idioma, con el resumen de otro artículo o con el nombre de la persona
         atendida en el título.
+      </p>
+      <p>
+        En <Inside href="/investigacion/que-se-sabe">Qué se sabe</Inside> leemos juntos trabajos que se publicaron por separado. Una
+        inteligencia artificial buscó coincidencias y diferencias entre ellos, y quedaron las que se sostenían al volver a leer cada
+        resumen. Cada frase enlaza a los trabajos que la dicen, y un programa comprueba que sus cifras estén ahí. La conclusión es nuestra:
+        ningún especialista la revisó.
       </p>
       <p>
         <Inside href="/investigacion/conclusiones">Las conclusiones</Inside> salen de poner juntas cifras oficiales y estudios publicados.

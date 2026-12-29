@@ -1,8 +1,23 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { EXCEPTIONS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
 import { departments, themeKeys } from '@/content/research-vocabulary';
-import { findWorks, RESEARCH, signedBy, workFilters, worksAddress, WORKS, type Work } from '@/lib/research';
+import { languageOf } from '@/lib/text';
+import {
+  areOfAuthor,
+  findWorks,
+  markOf,
+  relatedTo,
+  RESEARCH,
+  signedBy,
+  workBySlug,
+  workFilters,
+  workPath,
+  worksAddress,
+  workSlug,
+  WORKS,
+  type Work,
+} from '@/lib/research';
 import { HttpError } from '@/pipeline/http';
 import {
   candidatesOf,
@@ -17,8 +32,6 @@ import {
   GaveUp,
   isAbout,
   isHarmful,
-  languageOf,
-  markOf,
   mayBelong,
   merge,
   placesIn,
@@ -28,8 +41,11 @@ import {
   safeAbout,
   standIn,
   toWork,
+  writtenFrom,
   type Found,
 } from '@/pipeline/research';
+
+afterEach(() => vi.unstubAllGlobals());
 
 const found = (rest: Partial<Found> = {}): Found => ({
   id: 'UY_1',
@@ -167,6 +183,31 @@ describe('reading the catalogs', () => {
     // The same work, that another catalog has by now.
     const here = found({ id: 'openalex:W7', title: 'Otro nombre', doi: '10.13140/rg.2.2.1', year: listed.year });
     expect(candidatesOf([standIn(listed), here])).toHaveLength(1);
+  });
+  test('the page of a work waits when its text did not arrive, and is given up only when there is none', async () => {
+    const abstract = 'Se entrevistó a personas de tres departamentos. '.repeat(8);
+    const old = found({ id: 'spu:2005-uno', abstract: '', url: 'https://www.spu.org.uy/uno.pdf' });
+    const answering = (answer: () => Promise<Response>) => vi.stubGlobal('fetch', vi.fn(answer));
+    expect(await writtenFrom({ methods: [] }, found({ abstract }))).toBe(abstract);
+    // Our own words are not the ones of its authors, however long.
+    const theirs = standIn({ ...WORKS[0]!, id: 'researchgate:7', about: abstract });
+    expect(await writtenFrom({ methods: [] }, theirs)).toBeUndefined();
+    answering(() => Promise.reject(new Error('timeout')));
+    expect(await writtenFrom({ methods: [] }, old)).toBeUndefined();
+    answering(() => Promise.resolve(new Response('', { status: 503 })));
+    expect(await writtenFrom({ methods: [] }, old)).toBeUndefined();
+    answering(() => Promise.resolve(new Response('', { status: 404 })));
+    expect(await writtenFrom({ methods: [] }, old)).toBe('');
+    // Sorted by how its file begins: a case is not told from there, and the rest is read from the file again.
+    const fromFile = { ...old, abstract, isFromFile: true as const };
+    expect(await writtenFrom({ methods: ['caso'] }, fromFile)).toBe('');
+    answering(() => Promise.reject(new Error('timeout')));
+    expect(await writtenFrom({ methods: [] }, fromFile)).toBeUndefined();
+    // The abstract that another catalog gives takes the place of ours, and never the other way round.
+    const here = found({ id: 'openalex:W7', title: theirs.title, year: theirs.year, authors: theirs.authors, abstract: 'Breve.' });
+    const [joined] = merge([theirs, here]);
+    expect(joined).toMatchObject({ abstract: 'Breve.' });
+    expect(joined!.isStandIn).toBeUndefined();
   });
   test('waits what a 429 says, tries once more after another failure, and stops when it is the service', async () => {
     const answers = (...list: (HttpError | string)[]) => {
@@ -501,6 +542,24 @@ describe('searching', () => {
     expect(workFilters({ tema: 'toString', edad: 'mayores', q: ' litio ', depto: 'Narnia' })).toEqual({ edad: 'mayores', q: 'litio' });
     expect(worksAddress({ tema: 'bipolar', q: 'litio' }, 2)).toBe('/investigacion/trabajos?tema=bipolar&q=litio&pagina=2');
   });
+  test('a word that only the page of a work says finds it, when no list shows it', () => {
+    const work = WORKS.find(({ digest }) => digest)!;
+    const digest = { ...work.digest!, answer: 'Usaron zubralina.' };
+    const [told, shown] = [
+      { ...work, digest },
+      { ...work, title: 'La zubralina' },
+    ];
+    expect(findWorks({ q: 'zubralina' }, [told])).toEqual([told]);
+    expect(findWorks({ q: 'zubralina' }, [told, shown])).toEqual([shown]);
+  });
+  test('a word is a name when most of the works it finds are signed with it', () => {
+    const [signed, other] = [
+      { ...WORKS[0]!, authors: ['Mara Quintrel'] },
+      { ...WORKS[0]!, authors: ['Eva Zubrán'] },
+    ];
+    expect(areOfAuthor([signed], 'quintrel')).toBe(true);
+    expect(areOfAuthor([signed, other], 'quintrel')).toBe(false);
+  });
   test('signs alone find nothing', () => expect(findWorks({ q: '???' })).toEqual([]));
   test('finds without accents and by author', () => {
     const [work] = WORKS;
@@ -527,5 +586,37 @@ describe('searching', () => {
     expect(signedBy(work)).toBe('Uno, Dos, Tres, Cuatro, Cinco, Seis y otros');
     expect(signedBy({ ...work, authors: authors.slice(0, 2) })).toBe('Uno, Dos');
     expect(WORKS.filter((work) => work.authors.includes('y otros'))).toEqual([]);
+  });
+});
+
+describe('the page of a work', () => {
+  const [work] = WORKS;
+  test('its address leads to it whatever its words say, and to no other', () => {
+    expect(workBySlug(workSlug(work!))).toBe(work);
+    expect(workBySlug(`otro-titulo-${markOf(work!.id)}`)).toBe(work);
+    expect(workBySlug(markOf('nada'))).toBeUndefined();
+    expect(new Set(WORKS.map(workPath)).size).toBe(WORKS.length);
+  });
+  test('a record that joined another one keeps its old address', () => {
+    const listed = { ...work!, id: 'pubmed:1' };
+    const source = found({ id: 'UY_9', also: ['pubmed:1'], title: listed.title });
+    const [now] = refresh({ works: [listed], discarded: [] }, [source]).works.values();
+    expect(now).toMatchObject({ id: 'UY_9', was: ['pubmed:1'] });
+    const [later] = refresh({ works: [now!], discarded: [] }, [source]).works.values();
+    expect(later!.was).toEqual(['pubmed:1']);
+  });
+  test('the works beside it share a theme, and are neither itself nor its twin', () => {
+    for (const one of WORKS.slice(0, 200)) {
+      const beside = relatedTo(one);
+      expect(beside.length).toBeLessThanOrEqual(4);
+      expect(beside).not.toContain(one);
+      for (const other of beside) {
+        expect(
+          other.themes.some((theme) => one.themes.includes(theme)),
+          one.id,
+        ).toBe(true);
+        expect(other.title).not.toBe(one.title);
+      }
+    }
   });
 });

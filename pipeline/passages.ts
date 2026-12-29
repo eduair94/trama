@@ -127,10 +127,12 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
 
 /**
  * The pages worth reading: not the people, the lists that only narrow another one, nor the issues, which repeat the
- * stories. The guides of /que-hacer say other things to each of their two readers.
+ * stories. The guides of /que-hacer say other things to each of their two readers. More than a thousand studies would bury
+ * the pages that help: `find_research` looks for them.
  */
 const isRead = (path: string) =>
-  (!path.includes('?') || path.startsWith('/que-hacer/')) && !/^\/(?:psiquiatras\/(?!mapa$)|boletin\/|buscar|asistente|cuenta)/.test(path);
+  (!path.includes('?') || path.startsWith('/que-hacer/')) &&
+  !/^\/(?:psiquiatras\/(?!mapa$)|investigacion\/trabajos\/|boletin\/|buscar|asistente|cuenta)/.test(path);
 /** What is due changes with the day, without anybody touching the page. */
 const DAILY = /^\/(?:$|seguimiento)/;
 

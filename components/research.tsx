@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
 import type { Gap } from '@/content/research-gaps';
 import { FORMATS, METHODS, THEMES, type ThemeKey } from '@/content/research-vocabulary';
-import { RECENT_FROM, RESEARCH, signedBy, themeAddress, WORKS, type Work } from '@/lib/research';
+import { RECENT_FROM, RESEARCH, signedBy, themeAddress, workPath, WORKS, type Work } from '@/lib/research';
 import { thousands } from '@/lib/text';
 import { Report, WayList } from './blocks';
 import { Box, Cover, cx, Day, Entries, Entry, Inside, Outside, Row, Small } from './ui';
 
-/** Works with a link to where each one can be read. `bare` leaves out the themes, for a page that is already about one. */
+/**
+ * Works, each one with its page and where it can be read. Under the title goes what it found; what it studied when nobody
+ * could tell that. `bare` leaves out the themes, for a page that is already about one.
+ */
 export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 | 3 | 5; bare?: boolean }) => {
   const Title = `h${level}` as const;
   return (
@@ -14,12 +17,12 @@ export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 
       {works.map((work) => (
         <Row key={work.id}>
           <article className="stack">
-            <Title className="text-h3">
-              <Outside href={work.url} lang={work.lang} className="outside link">
+            <Title lang={work.lang} className="text-h3">
+              <Inside href={workPath(work)} prefetch={false}>
                 {work.title}
-              </Outside>
+              </Inside>
             </Title>
-            {work.about && <p className="max-w-text">{work.about}</p>}
+            {(work.digest || work.about) && <p className="max-w-text">{work.digest?.answer ?? work.about}</p>}
             <div>
               <Small muted>
                 {FORMATS[work.format]}, {work.year}. {work.where && `${work.where}. `}
@@ -29,6 +32,11 @@ export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 
                 {!bare && `${work.themes.map((theme) => THEMES[theme].label).join(', ')}. `}
                 {work.methods.map((method) => METHODS[method]).join('. ')}
                 {work.shared && '. Estudió varios países, entre ellos Uruguay'}
+              </Small>
+              <Small>
+                <Outside href={work.url} alone>
+                  Leer el original<span className="sr-only">: {work.title}</span>
+                </Outside>
               </Small>
             </div>
           </article>
@@ -78,7 +86,7 @@ export const CatalogBox = ({ children, className }: { children?: ReactNode; clas
       las monografías de posgrado sin publicar.
     </p>
     <p>
-      Una inteligencia artificial ordenó cada trabajo por tema, edad y método a partir de su resumen. Puede equivocarse:{' '}
+      Una inteligencia artificial ordenó cada trabajo y escribió su página a partir del resumen o de una parte del texto. Puede equivocarse:{' '}
       <Report about="/investigacion">avisanos</Report>.
     </p>
     <p>

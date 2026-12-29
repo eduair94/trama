@@ -217,7 +217,7 @@ test('every page of the sitemap is shared with its own image, words and address'
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const all = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(([, url]) => url!.replaceAll('&amp;', '&'));
   // One of each kind is enough for the kinds with many: they share their code.
-  const kinds = new Map(all.map((url) => [url.replace(/(\/[a-z]+\/|[?]\w+=)[^?]+/, '$1'), url]));
+  const kinds = new Map(all.map((url) => [url.replace(/(\/(?:investigacion\/)?[a-z]+\/|[?]\w+=)[^?]+/, '$1'), url]));
   expect(kinds.size).toBeGreaterThan(20);
   const titles = new Set<string>();
   for (const url of kinds.values()) {

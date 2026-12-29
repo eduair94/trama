@@ -80,6 +80,12 @@ In the page of a centre a press opens them over the whole window (`PhotoWindow`)
 arrows or the buttons, and closer with two fingers, a double tap or the buttons, with the same camera as the map
 (`components/window.tsx`). Its description and its credit stay under it. Without JavaScript the picture leads to the large one.
 
+## The page of a work
+
+The answer goes on the band, before anything else. A share is a big figure with what it is of, beside a hundred dots; the dots
+only repeat it. What the work adds is on a black sheet, one drawing for each kind of contribution (`Contributions`), and a
+thread runs through them. What it cannot say has its own title, never small print.
+
 ## What goes first
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide

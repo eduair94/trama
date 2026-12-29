@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { load } from 'cheerio';
@@ -19,10 +18,11 @@ import {
   type FormatKey,
 } from '@/content/research-vocabulary';
 import { today } from '@/lib/dates';
-import type { Catalog, Work } from '@/lib/research';
-import { plain, slugify } from '@/lib/text';
+import { markOf, type Catalog, type Work } from '@/lib/research';
+import { languageOf, plain, slugify } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
+import { digestsOf, ENOUGH, type Readable } from './digests';
 import { HttpError, fetchBytes, fetchJson, fetchText, mapLimit } from './http';
 import { pdfText } from './pdf';
 import { NCBI } from './readers';
@@ -55,6 +55,10 @@ export interface Found {
   keywords: string[];
   /** Ids of the records of other catalogs that were joined to this one. */
   also?: string[];
+  /** Our own words stand for its abstract, because its catalog did not answer: nothing is written from them. */
+  isStandIn?: true;
+  /** Its abstract is how its file begins: enough to sort it, and not what its authors chose to tell of a patient. */
+  isFromFile?: true;
 }
 
 const tidy = (text: string) =>
@@ -297,17 +301,6 @@ interface ResearchGateRecord {
   journal?: string | null;
   authors?: { name: string | null }[];
 }
-/** It does not say the language of a work: the short words of its title do. */
-export function languageOf(title: string) {
-  const words = plain(title).split(/[^a-z]+/);
-  const count = (list: RegExp) => words.filter((word) => list.test(word)).length;
-  const [es, en, pt] = [
-    count(/^(?:el|la|los|las|del|en|y|una|un|con|para|por|al|su)$/),
-    count(/^(?:the|of|and|in|for|with|an|on|from|to|by|among)$/),
-    count(/^(?:o|os|da|do|das|dos|na|no|em|e|uma|um|com|ao)$/),
-  ];
-  return en > es && en > pt ? 'en' : pt > es ? 'pt' : 'es';
-}
 /** Its search answers with whatever has one of the words, so a work stays only when its own text names the country. */
 const namesUruguay = ({ title, abstract, journal }: ResearchGateRecord) =>
   /urugua|montevide|vilardebo/.test(plain(`${title} ${abstract ?? ''} ${journal ?? ''}`));
@@ -447,6 +440,7 @@ export const standIn = ({ id, title, authors, year, format, where, url, lang = '
   url,
   lang,
   abstract: about,
+  isStandIn: true,
   // The model read already that it belongs, and the words that say so may be only in the abstract.
   keywords: ['salud mental'],
 });
@@ -567,7 +561,7 @@ async function withAbstract(work: Found) {
   if (work.abstract || !work.id.startsWith('spu:') || !work.url.endsWith('.pdf')) return;
   try {
     const text = tidy(await pdfText(await fetchBytes(work.url)));
-    if (isAbout(text.slice(0, 6000), work.title)) work.abstract = text.slice(0, 4000);
+    if (isAbout(text.slice(0, 6000), work.title)) Object.assign(work, { abstract: text.slice(0, 4000), isFromFile: true });
     // The index sends some titles to the file of another article: the reader goes to the index instead.
     else if (text.length > 1000)
       work.url = JOURNAL_YEARS.map((years) => [years, ...years.split('-').map(Number)] as [string, number, number])
@@ -581,6 +575,59 @@ async function withAbstract(work: Found) {
 export function isAbout(text: string, title: string) {
   const [long, inside] = [plain(title).match(/[a-z]{5,}/g) ?? [], plain(text)];
   return long.filter((word) => inside.includes(word)).length >= long.length * 0.6;
+}
+
+/**
+ * An old article without its abstract is read from its file: how it begins and what it concludes. Nothing when the file did
+ * not arrive: another day it may.
+ */
+async function wholeText(work: Found) {
+  if (!work.id.startsWith('spu:') || !work.url.endsWith('.pdf')) return '';
+  const file = await fetchBytes(work.url).catch((error: unknown) =>
+    error instanceof HttpError && error.status === 404 ? null : undefined,
+  );
+  if (!file) return file === null ? '' : undefined;
+  try {
+    const text = tidy(await pdfText(file));
+    if (!isAbout(text.slice(0, 6000), work.title)) return '';
+    const end = Math.max(text.lastIndexOf('Conclusi'), text.lastIndexOf('CONCLUSI'), text.lastIndexOf('Discusión'));
+    return end > 4500 ? `${text.slice(0, 4500)}\n(…)\n${text.slice(end, end + 2500)}` : text.slice(0, 7000);
+  } catch {
+    // An old file in pictures: its page shows the record alone.
+    return '';
+  }
+}
+/** What the page of a work is written from, or nothing when that is for another day: its catalog or its file did not answer. */
+export async function writtenFrom(work: Pick<Work, 'methods'>, found: Found) {
+  if (found.isStandIn) return undefined;
+  // The file of a clinical case tells of somebody far more than its abstract does.
+  const abstract = found.isFromFile ? '' : found.abstract;
+  return abstract.length >= ENOUGH || work.methods.includes('caso') ? abstract : wholeText(found);
+}
+/** Writes the pages of the works that have none, and says how many nobody answered for. */
+async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) {
+  const without = [...works.values()].filter(({ digest }) => digest === undefined).sort((a, b) => a.id.localeCompare(b.id));
+  const texts = await mapLimit(without, 5, async (work): Promise<Readable | undefined> => {
+    const found = byId.get(work.id)!;
+    const text = await writtenFrom(work, found);
+    if (text === undefined) return undefined;
+    const isOnSuicide = work.themes.includes('suicidio') || undefined;
+    return {
+      id: work.id,
+      title: work.title,
+      year: work.year,
+      text: text.slice(0, 7200),
+      isHarmful: (said) => isHarmful(said, found, isOnSuicide),
+    };
+  });
+  const readable = texts.filter((text) => text !== undefined);
+  const long = readable.filter(({ text }) => text.length >= ENOUGH);
+  const digests = await digestsOf(long);
+  for (const { id, text } of readable) {
+    const digest = text.length >= ENOUGH ? digests.get(id) : null;
+    if (digest !== undefined) works.set(id, { ...works.get(id)!, digest });
+  }
+  return { written: [...digests.values()].filter(Boolean).length, waiting: without.length - readable.length + long.length - digests.size };
 }
 
 // One list out of all
@@ -659,7 +706,10 @@ export function merge(found: Found[]): Found[] {
       (isOfResearchGate(record) ? startOf(record) : undefined);
     if (known) {
       known.also = [...(known.also ?? []), record.id];
-      if (record.abstract.length > known.abstract.length) known.abstract = record.abstract;
+      if (!record.isStandIn && record.abstract.length > (known.isStandIn ? 0 : known.abstract.length)) {
+        known.abstract = record.abstract;
+        delete known.isStandIn;
+      }
       known.keywords = [...new Set([...known.keywords, ...record.keywords])];
       known.doi ??= record.doi;
       if (Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
@@ -749,7 +799,6 @@ ${words(METHODS)}`;
 export const card = (work: Found, index: number) =>
   `### ${index + 1}\nTítulo: ${work.title}\nTipo: ${work.format}, ${work.year}. Publicado en: ${work.where}\nPalabras clave: ${work.keywords.slice(0, 15).join('; ')}\nResumen: ${work.abstract.slice(0, work.id.startsWith('spu:') ? 3000 : 1600) || '(sin resumen)'}`;
 
-export const markOf = (id: string) => createHash('sha256').update(id).digest('hex').slice(0, 10);
 /** A method, a note, or suicide called an epidemic. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
 const METHOD =
   /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemia/;
@@ -914,7 +963,8 @@ export function refresh(known: Known, candidates: Found[]) {
     if (!source || withheld.has(source.id) || works.has(source.id)) continue;
     const isBad = isHarmful(work.about, source, work.themes.includes('suicidio'));
     const url = MOVED[source.id] ?? (source.id === work.id ? work.url : source.url);
-    works.set(source.id, { ...work, ...factsOf(source), id: source.id, url, about: isBad ? '' : work.about });
+    const was = [...new Set([...(work.was ?? []), work.id])].filter((id) => id !== source.id);
+    works.set(source.id, { ...work, ...factsOf(source), id: source.id, url, about: isBad ? '' : work.about, ...(was.length && { was }) });
   }
   const discarded = new Set(known.discarded);
   const pending = candidates
@@ -988,11 +1038,14 @@ export async function research() {
     }
   });
 
+  const { written, waiting } = await writeDigests(works, state.byId);
   const catalog = catalogOf(state);
   save(sizes, catalog);
   return [
     `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex, ${sizes.journal} de la Revista de Psiquiatría y ${sizes.researchgate} de ResearchGate; ${sizes.candidates} candidatos sin repetir`,
     `${read} leídos ahora de ${pending.length} pendientes; ${catalog.works.length} trabajos en el catálogo, ${catalog.withheld} sin listar por su título, ${gone} que ya no están con ese nombre`,
+    `${written} páginas de trabajos escritas ahora; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
+    ...(waiting ? [`AVISO quedan ${waiting} trabajos sin página: se escriben en la próxima lectura`] : []),
     ...(silent ? [`AVISO ResearchGate no contestó (${silent}): sus trabajos quedan como estaban y no se buscaron nuevos`] : []),
     ...(unanswered ? [`AVISO pedidos que ResearchGate no contestó: ${unanswered}; puede faltar algún trabajo nuevo`] : []),
     ...[...new Set(problems)].map((problem) => `REVISAR quedaron trabajos sin leer: ${problem}`),

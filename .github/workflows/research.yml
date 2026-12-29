@@ -13,7 +13,7 @@ on:
         description: Catalogs whose loss of works you looked at and is real (repositories, pubmed, openalex, journal, researchgate, candidates)
         default: ''
   pull_request:
-    paths: [pipeline/research.ts, .github/workflows/research.yml]
+    paths: [pipeline/research.ts, pipeline/digests.ts, .github/workflows/research.yml]
 
 permissions:
   contents: write
@@ -81,7 +81,7 @@ jobs:
       # and CI fails on the pull request until they are written again.
       - name: Write the issue
         run: |
-          npx vitest run tests/research.test.ts tests/research-gaps.test.ts --reporter=json --outputFile="$RUNNER_TEMP/tests.json" > /dev/null || echo 'Some tests fail: the issue names them.'
+          npx vitest run tests/research.test.ts tests/research-gaps.test.ts tests/syntheses.test.ts --reporter=json --outputFile="$RUNNER_TEMP/tests.json" > /dev/null || echo 'Some tests fail: the issue names them.'
           cd "$RUNNER_TEMP"
           jq -r '.testResults[].assertionResults[] | select(.status == "failed") | "- \(.title)"' tests.json > outgrown.txt
           section() { [ ! -s "$2" ] || printf '\n## %s (%s)\n\n%s\n' "$1" "$(wc -l < "$2")" "$(cat "$2")"; }
@@ -90,11 +90,11 @@ jobs:
           sed -n 's/^SALE /- /p' log.txt > gone.txt
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"
           {
-            sed -n '2,3p' log.txt
+            sed -n '2,4p' log.txt
             sed -n 's/^AVISO /\n**Aviso:** /p' log.txt
             printf '\nNada de esto está en el sitio todavía. Para publicarlo: [abrir el pull request](%s). Al terminar, cerrar este issue: mientras siga abierto no hay otra lectura.\n\n' "$link"
             echo '1. Leer los trabajos nuevos. El que nombra a un paciente, está mal en su catálogo o repite otro va en `content/research-exceptions.ts`, y se corre el trabajo de nuevo en la rama.'
-            echo '2. Si hay textos superados, leer esos trabajos, escribir de nuevo lo que falta en `content/research-gaps.ts` y recién entonces subir el número.'
+            echo '2. Si hay textos superados, leer esos trabajos, escribir de nuevo lo que falta en `content/research-gaps.ts` y recién entonces subir el número. Los cruces que perdieron un trabajo están en `content/syntheses.ts`.'
             section 'Textos superados por el catálogo' outgrown.txt
             section 'Trabajos nuevos' new.txt
             section 'Trabajos con otro título, autores o enlace' changed.txt
