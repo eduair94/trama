@@ -1334,7 +1334,10 @@ html:has(.reader-bar) {
     /* The row of what is chosen pulls itself up while it is empty: that stays inside, and does not eat this space. */
     display: flow-root;
     &:not(:last-child) {
-      margin-bottom: --spacing(5);
+      margin-bottom: --spacing(4);
+      @variant md {
+        margin-bottom: --spacing(5);
+      }
     }
   }
   .stack > * + :not(a) {

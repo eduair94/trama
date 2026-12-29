@@ -250,6 +250,8 @@ CREATE TABLE IF NOT EXISTS job_notices (
   published_on TEXT NOT NULL,
   seen_at TEXT NOT NULL,
   state TEXT NOT NULL DEFAULT 'new' CHECK (state IN ('new', 'off', 'used', 'held')),
+  -- The offer it became, or the one it says again: its source can give that one more time.
+  job INTEGER,
   note TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS job_notices_state ON job_notices (state, id);

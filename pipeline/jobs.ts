@@ -177,7 +177,7 @@ const SEARCHES = [
   'enfermer',
 ];
 const askPortal = <T>(url: string) => fetchJson<T>(url, { headers: { 'x-api-key': process.env.JOBS_API_KEY ?? '' } }, 30_000);
-/** After these many searches in a row without an answer, the portal is not there: the run has other things to do. */
+/** After these many questions in a row without an answer, the portal is not there: the run has other things to do. */
 const GIVE_UP = 3;
 
 /** A moment is a day in Uruguay; a day on its own already is one, and must not move to the one before. */
@@ -254,16 +254,24 @@ async function readPortal(source: JobSource) {
 /** Asks for each offer on our list that the portal did not bring: the private ones close without saying when. */
 async function lookAgain(source: JobSource, found: Set<string>) {
   let gone = 0;
-  for (const { id, ref } of jobsToLookAt(source.id))
+  let inARow = 0;
+  for (const { id, ref } of jobsToLookAt(source.id)) {
+    if (inARow === GIVE_UP) break;
     try {
       if (!found.has(ref)) await askPortal(`${source.url}/${encodeURIComponent(ref)}`);
       noteMissing(id, false);
+      inARow = 0;
     } catch (error) {
-      // Anything else is not an answer about this offer, nor will there be one about the next.
-      if (!(error instanceof HttpError && error.status === 404)) break;
+      // Anything else is not an answer about this offer.
+      if (!(error instanceof HttpError && error.status === 404)) {
+        inARow++;
+        continue;
+      }
       noteMissing(id, true);
       gone++;
+      inARow = 0;
     }
+  }
   return gone;
 }
 
@@ -334,8 +342,8 @@ interface Kept {
 }
 const waiting = (ready: 0 | 1, limit: number) =>
   all<Kept>("SELECT * FROM job_notices WHERE state = 'new' AND ready = ? ORDER BY id LIMIT ?", ready, limit);
-const close = (id: number, state: 'off' | 'used' | 'held', note: string) =>
-  run('UPDATE job_notices SET state = ?, note = ? WHERE id = ?', state, note, id);
+const close = (id: number, state: 'off' | 'used' | 'held', note: string, job: number | null = null) =>
+  run('UPDATE job_notices SET state = ?, note = ?, job = ? WHERE id = ?', state, note, job, id);
 
 const PAGES_PER_RUN = 45;
 /** After this long without its page, what the list says is all there is. */
@@ -447,8 +455,8 @@ interface Twin extends Pick<Offer, 'title' | 'employer' | 'reference' | 'kind' |
   missing_since: string | null;
 }
 /**
- * An offer we already have, from another source or from a second notice of the same call. Without a last day, only while
- * the first one is still on the list: the same words months later are another opening.
+ * An offer we already have, from another source or from a second notice of the same call. One that was taken down is not it,
+ * and without a last day, neither is one that left the list: the same words months later are another opening.
  */
 export function twinOf(offer: Offer, day = today()) {
   if (same(offer.employer, NAMELESS)) return undefined;
@@ -459,7 +467,7 @@ export function twinOf(offer: Offer, day = today()) {
     offer.closes_on,
     offer.reference,
   );
-  const isCurrent = (one: Twin) => one.closes_on !== null || (lastDay(one) >= day && !isGone(one, day));
+  const isCurrent = (one: Twin) => !isGone(one, day) && (one.closes_on !== null || lastDay(one) >= day);
   return rows.find(
     (one) =>
       same(one.employer, offer.employer) &&
@@ -507,11 +515,11 @@ export function settle(notice: Kept, summary: Summary, day = today()) {
           now(),
           twin.id,
         );
-      close(notice.id, 'used', `la misma oferta que ${twin.id}`);
+      close(notice.id, 'used', '', twin.id);
       return 'twin';
     }
     const id = keepJob(offer, 'open', { source: notice.source });
-    close(notice.id, 'used', `oferta ${id}`);
+    close(notice.id, 'used', '', id);
     return 'new';
   }
   return 'off';

@@ -4,15 +4,18 @@ import { expect, test } from '@playwright/test';
 const PAGES = [
   '/apps',
   '/beneficios',
+  '/internacion',
   '/investigacion',
   '/investigacion/trabajos',
   '/noticias',
   '/profesionales',
+  '/psiquiatras',
   '/recursos',
+  '/servicios',
   '/trabajo',
   '/tratamientos',
 ];
-/** In px; `--spacing(4)` is the least that a page leaves with a margin of its own. */
+/** In px: what `.filters` leaves on a phone. */
 const LEAST = 16;
 
 /** Runs in the page: from the lower edge of the filters to the first thing in sight under them. */

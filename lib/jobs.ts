@@ -178,9 +178,14 @@ export const jobsToLookAt = (source: string, day = today()) =>
     `+${UNDATED_DAYS} days`,
     day,
   );
-/** Its source gives it more time: whoever looks at it must see the last day it has now. */
-export const extendJob = (url: string, closes_on: string) =>
-  void run('UPDATE jobs SET closes_on = ?, updated_at = ? WHERE url = ? AND closes_on < ?', closes_on, now(), url, closes_on);
+/** A list gives more time to the offer of one of its notices: whoever looks at it must see the last day it has now. */
+export const extendJob = (notice: string, closes_on: string) =>
+  void run(
+    'UPDATE jobs SET closes_on = ?1, updated_at = ?2 WHERE id = (SELECT job FROM job_notices WHERE url = ?3) AND closes_on < ?1',
+    closes_on,
+    now(),
+    notice,
+  );
 export const noteMissing = (id: number, missing: boolean, day = today()) =>
   void run('UPDATE jobs SET missing_since = CASE WHEN ? THEN coalesce(missing_since, ?) END WHERE id = ?', missing ? 1 : 0, day, id);
 export const hideJob = (id: number) =>

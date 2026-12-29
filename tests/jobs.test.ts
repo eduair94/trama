@@ -197,9 +197,11 @@ describe('the portals, through the API', () => {
     url: 'https://portal.example/oferta-a1#lc=ListOffers-0',
     ...more,
   });
-  /** What the API answers to each search and to each offer; a number is an error with that status. */
+  /** What the API answers from now on to each search and to each offer; a number is an error with that status. */
   const api = (list: PortalJob[], one: (id: string) => PortalJob | number = () => 404, site = 'gallito', status = 200) => {
     vi.stubEnv('JOBS_API_KEY', 'de-prueba');
+    // Every list is due again.
+    run('UPDATE sources SET read_at = NULL');
     const asked: string[] = [];
     vi.stubGlobal('fetch', async (address: string, init: RequestInit) => {
       const url = new URL(address);
@@ -212,7 +214,6 @@ describe('the portals, through the API', () => {
     });
     return asked;
   };
-  const due = () => run('UPDATE sources SET read_at = NULL');
 
   test('only the title tells the field, and what is over or repeated stays out', () => {
     const portal = source('empleo-computrabajo');
@@ -239,18 +240,30 @@ describe('the portals, through the API', () => {
       'Sueldo: A convenir\nSe busca psicóloga.',
     );
   });
-  test('the same call with more time moves the last day of the offer', async () => {
+  test('the same call with more time moves the last day, also of the offer another list told first', async () => {
     const list = (days: number) => [found({ deadline: addDays(today(), days) })];
-    const [first] = parsePortal(source('empleo-uruguay_concursa'), list(5));
-    const id = keepJob(offer({ url: first!.url, closes_on: first!.closes_on! }), 'open', { source: 'empleo-uruguay_concursa' });
-    api(list(20), undefined, 'uruguay_concursa');
-    await jobs();
-    expect(jobById(id)!.closes_on).toBe(addDays(today(), 20));
+    const read = async (days: number) => {
+      api(list(days), undefined, 'uruguay_concursa');
+      await jobs();
+      return jobById(id)!.closes_on;
+    };
+    const id = keepJob(offer({ closes_on: addDays(today(), 5) }), 'open', { source: 'empleo-impo' });
+    await read(5);
+    run("UPDATE job_notices SET state = 'used', job = ? WHERE source = 'empleo-uruguay_concursa'", id);
+    expect(await read(20)).toBe(addDays(today(), 20));
     // A day before the one it has is not more time.
-    api(list(2), undefined, 'uruguay_concursa');
-    due();
+    expect(await read(2)).toBe(addDays(today(), 20));
+  });
+  test('an offer whose page fails does not stop the look at the next one', async () => {
+    api([found({ id: 'falla', url: 'https://portal.example/falla' }), found({ id: 'no-esta', url: 'https://portal.example/no-esta' })]);
     await jobs();
-    expect(jobById(id)!.closes_on).toBe(addDays(today(), 20));
+    const [bad, gone] = ['falla', 'no-esta'].map((ref) =>
+      keepJob(offer({ title: ref, url: `https://portal.example/${ref}`, closes_on: null }), 'open', { source: 'empleo-gallito' }),
+    );
+    api([], (id) => (id === 'falla' ? 502 : 404));
+    await jobs();
+    const missing = (id: number) => get<{ missing_since: string | null }>('SELECT missing_since FROM jobs WHERE id = ?', id)!.missing_since;
+    expect([missing(bad!), missing(gone!)]).toEqual([null, today()]);
   });
   test('a portal that does not answer is left after three searches', async () => {
     const asked = api([], undefined, 'gallito', 503);
@@ -272,17 +285,14 @@ describe('the portals, through the API', () => {
     const tomorrow = addDays(today(), 1);
     // It fails: that is not an answer.
     api([], () => 502);
-    due();
     await jobs();
     expect(seen(tomorrow)).toBe(true);
     api([]);
-    due();
     await jobs();
     expect(seen()).toBe(true);
     expect(seen(tomorrow)).toBe(false);
     expect(jobBySlug(jobById(id)!.slug)).toBeDefined();
     api([], () => found({}));
-    due();
     await jobs();
     expect(seen(tomorrow)).toBe(true);
   });
@@ -346,6 +356,7 @@ describe('checking what the model wrote', () => {
     const again = kept({ source: 'empleo-inau' });
     expect(settle(again, good, '2026-12-29')).toBe('twin');
     expect(stateOf(again.id)).toBe('used');
+    expect(all('SELECT DISTINCT job FROM job_notices')).toHaveLength(1);
     const url = 'https://example.org/numerado';
     settle(kept({ url }), { ...good, title: 'Otro puesto', reference: '7/2026' }, '2026-12-29');
     settle(kept(), { ...good, title: 'Otro puesto', reference: '7/2026', closes_on: '2027-02-10' }, '2026-12-29');
@@ -358,13 +369,14 @@ describe('checking what the model wrote', () => {
     const undated = { ...good, closes_on: '' };
     expect(settle(kept(), undated, '2026-12-29')).toBe('new');
     expect(settle(kept(), undated, '2026-12-30')).toBe('twin');
-    expect(settle(kept(), undated, '2027-04-01')).toBe('new');
+    expect(settle({ ...kept(), published_on: '2027-04-01' }, undated, '2027-04-01')).toBe('new');
   });
   test('one that was taken down does not stop the one published again', () => {
-    const undated = { ...good, closes_on: '' };
-    settle(kept(), undated, '2026-12-29');
-    run("UPDATE jobs SET missing_since = '2026-12-29'");
-    expect(settle(kept(), undated, '2026-12-30')).toBe('new');
+    for (const call of [good, { ...good, closes_on: '' }]) {
+      settle(kept(), call, '2026-12-29');
+      run("UPDATE jobs SET missing_since = '2026-12-29'");
+      expect(settle(kept(), call, '2026-12-30')).toBe('new');
+    }
   });
   test('two that do not say who hires are two', () => {
     const nameless = { ...good, employer: NAMELESS };
