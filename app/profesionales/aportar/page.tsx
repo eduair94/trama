@@ -143,8 +143,9 @@ export default async function Contribute({ searchParams }: { searchParams: Searc
                 Si había un error, lo corregimos y lo anotamos en <Inside href="/correcciones">Correcciones</Inside>.
               </>,
               <>
-                El <Inside href="/investigacion">catálogo</Inside> se arma solo con los repositorios de las universidades, PubMed, OpenAlex
-                y la Revista de Psiquiatría del Uruguay. Si tu trabajo no está en ninguno, puede servir igual como fuente de una página.
+                El <Inside href="/investigacion">catálogo</Inside> se arma solo con los repositorios de las universidades, PubMed, OpenAlex,
+                la Revista de Psiquiatría del Uruguay y ResearchGate. Si tu trabajo no está en ninguno, puede servir igual como fuente de
+                una página.
               </>,
               'No decimos que revisaste ni que avalás el sitio.',
             ]}

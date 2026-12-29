@@ -101,6 +101,7 @@ export const FORMATS = {
   tesis: 'Tesis',
   libro: 'Libro o capítulo',
   informe: 'Informe',
+  poster: 'Póster o presentación en un congreso',
   datos: 'Base de datos',
 } as const;
 export type FormatKey = keyof typeof FORMATS;

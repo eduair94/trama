@@ -10,7 +10,7 @@ export const CONTRIBUTIONS = {
   },
   trabajo: {
     label: 'Una tesis o un artículo',
-    about: 'Tuyo o de otra persona, sobre salud mental en Uruguay. Sirve el enlace a ResearchGate, que no leemos por nuestra cuenta.',
+    about: 'Tuyo o de otra persona, sobre salud mental en Uruguay. Sirve el enlace a ResearchGate.',
   },
   llamado: {
     label: 'Un llamado, un curso o una jornada',

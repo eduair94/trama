@@ -4,13 +4,23 @@ const USER_AGENT = 'Mozilla/5.0 (compatible; TramaBot/1.0; +https://github.com/e
 /** The official gazette still writes in Latin-1, and says so in its header. */
 const charsetOf = (response: Response) => /charset=["']?([\w-]+)/i.exec(response.headers.get('content-type') ?? '')?.[1] ?? 'utf-8';
 
+/** A page that did not come, with the seconds the site asks to wait when it says so. */
+export class HttpError extends Error {
+  constructor(
+    readonly status: number,
+    readonly wait?: number,
+  ) {
+    super(`HTTP ${status}`);
+  }
+}
+
 async function request(url: string, init: RequestInit = {}, timeout = 25_000) {
   const response = await fetch(url, {
     ...init,
     headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'es-UY,es;q=0.9', ...init.headers },
     signal: AbortSignal.timeout(timeout),
   });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.ok) throw new HttpError(response.status, Number(response.headers.get('retry-after')) || undefined);
   return response;
 }
 /** What an address gives, for who does not know yet whether it is a page or a file. */

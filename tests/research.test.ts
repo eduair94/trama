@@ -3,6 +3,7 @@ import { EXCEPTIONS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
 import { departments, themeKeys } from '@/content/research-vocabulary';
 import { findWorks, RESEARCH, signedBy, workFilters, worksAddress, WORKS, type Work } from '@/lib/research';
+import { HttpError } from '@/pipeline/http';
 import {
   candidatesOf,
   catalogOf,
@@ -12,15 +13,20 @@ import {
   fromNetwork,
   fromOpenAlex,
   fromPubmed,
+  fromResearchGate,
+  GaveUp,
   isAbout,
   isHarmful,
+  languageOf,
   markOf,
   mayBelong,
   merge,
   placesIn,
+  politely,
   readingsOf,
   refresh,
   safeAbout,
+  standIn,
   toWork,
   type Found,
 } from '@/pipeline/research';
@@ -89,6 +95,141 @@ describe('reading the catalogs', () => {
       abstract_inverted_index: { salud: [1], La: [0], mental: [2] },
     });
     expect(work).toMatchObject({ id: 'openalex:W1', format: 'tesis', abstract: 'La salud mental' });
+  });
+  test('a work of ResearchGate: with its DOI when it has one, and only when its own text names the country', () => {
+    const record = {
+      id: '42',
+      title: 'Anxiety of nurses in the hospitals of Montevideo',
+      url: 'https://www.researchgate.net/publication/42_Anxiety',
+      type: 'ARTICLE',
+      date: '2021-03-01',
+      abstract: null,
+      doi: null,
+      journal: null,
+      authors: [{ name: 'Ana Prueba' }, { name: null }],
+    };
+    expect(fromResearchGate(record)).toEqual([
+      found({
+        id: 'researchgate:42',
+        title: record.title,
+        year: 2021,
+        where: '',
+        url: record.url,
+        lang: 'en',
+        abstract: '',
+        doi: undefined,
+      }),
+    ]);
+    expect(fromResearchGate({ ...record, doi: '10.1234/ABC.5' })[0]).toMatchObject({
+      doi: '10.1234/abc.5',
+      url: 'https://doi.org/10.1234/abc.5',
+    });
+    expect(fromResearchGate({ ...record, title: 'Anxiety of nurses in the hospitals of Lima' })).toEqual([]);
+    expect(fromResearchGate({ ...record, type: 'POSTER' })[0]!.format).toBe('poster');
+    const both = 'Profile of the people discharged from Vilardebó (Perfil de egreso de usuarios del Hospital Vilardebó)';
+    expect(fromResearchGate({ ...record, title: both })[0]).toMatchObject({
+      title: 'Perfil de egreso de usuarios del Hospital Vilardebó',
+      lang: 'es',
+    });
+    const thesis = { ...record, type: 'THESIS', abstract: 'Trabajo presentado para la Licenciatura en Psicología.' };
+    expect(fromResearchGate(thesis)).toEqual([]);
+    expect(fromResearchGate({ ...thesis, abstract: 'Tesis de doctorado.' })).toHaveLength(1);
+    for (const rest of [{ type: 'DATASET' }, { date: null }, { title: null }]) expect(fromResearchGate({ ...record, ...rest })).toEqual([]);
+  });
+  test('a title with something pasted after it is the same work, and another part of a series is not', () => {
+    const title = 'Cocaína adulterada con levamisol en Montevideo: reporte de tres casos';
+    const pasted = found({ id: 'researchgate:5', title: `${title} Key words: cocaine, neutropenia, vasculitis, hospital` });
+    expect(merge([found({ title }), pasted])).toMatchObject([{ id: 'UY_1', also: ['researchgate:5'] }]);
+    expect(
+      merge([
+        found({ title: 'Salud mental en Rocha' }),
+        found({ id: 'researchgate:6', title: 'Salud mental en Rocha y en otros departamentos del interior del país' }),
+      ]),
+    ).toHaveLength(2);
+  });
+  test('what an author wrote as the journal fills a gap and does not replace the name another catalog gave', () => {
+    const pasted = found({ id: 'researchgate:5', where: 'Una facultad' });
+    expect(merge([found(), found({ id: 'openalex:W1', where: 'Fronteras' }), pasted])).toMatchObject([{ where: 'Fronteras' }]);
+    expect(merge([found(), pasted])).toMatchObject([{ where: 'Una facultad' }]);
+  });
+  test('a day without ResearchGate its works stay as they were', () => {
+    const listed: Work = {
+      ...WORKS[0]!,
+      id: 'researchgate:7',
+      title: 'Perfil de egreso de usuarios en sala',
+      about: 'Estudia cuánto duran las internaciones.',
+      url: 'https://doi.org/10.13140/rg.2.2.1',
+      themes: ['servicios'],
+    };
+    const state = refresh({ works: [listed], discarded: [] }, candidatesOf([standIn(listed)]));
+    expect(state.pending).toEqual([]);
+    expect([...state.works.values()]).toEqual([listed]);
+    // The same work, that another catalog has by now.
+    const here = found({ id: 'openalex:W7', title: 'Otro nombre', doi: '10.13140/rg.2.2.1', year: listed.year });
+    expect(candidatesOf([standIn(listed), here])).toHaveLength(1);
+  });
+  test('waits what a 429 says, tries once more after another failure, and stops when it is the service', async () => {
+    const answers = (...list: (HttpError | string)[]) => {
+      const waits: number[] = [];
+      let asked = 0;
+      const get = async () => {
+        const answer = list[Math.min(asked++, list.length - 1)]!;
+        if (answer instanceof HttpError) throw answer;
+        return answer;
+      };
+      const ask = politely(get, async (ms) => waits.push(ms));
+      return { ask, waits, asked: () => asked };
+    };
+    const limited = answers(new HttpError(429, 17), new HttpError(429), 'sí');
+    expect(await limited.ask('/')).toBe('sí');
+    expect(limited.waits).toEqual([17_000, 60_000]);
+    const down = answers(new HttpError(502));
+    await expect(down.ask('/')).rejects.toThrow('HTTP 502');
+    expect(down.waits).toEqual([3000]);
+    // One request that fails is not the service; five in a row are, and nothing else is asked.
+    await expect(down.ask('/')).rejects.toBeInstanceOf(HttpError);
+    for (let index = 0; index < 2; index++) await expect(down.ask('/')).rejects.toBeInstanceOf(HttpError);
+    await expect(down.ask('/')).rejects.toBeInstanceOf(GaveUp);
+    expect(down.asked()).toBe(10);
+    await expect(down.ask('/otra')).rejects.toBeInstanceOf(GaveUp);
+    expect(down.asked()).toBe(10);
+    const refused = answers(new HttpError(403));
+    await expect(refused.ask('/')).rejects.toBeInstanceOf(GaveUp);
+    expect(refused.waits).toEqual([]);
+    const both = answers(new HttpError(429, 5), new HttpError(502), 'sí');
+    expect(await both.ask('/')).toBe('sí');
+    expect(both.waits).toEqual([5000, 3000]);
+    const spent = answers(new HttpError(429, 40_000));
+    await expect(spent.ask('/')).rejects.toThrow('HTTP 429');
+    expect(spent.waits).toEqual([]);
+    const missing = answers(new HttpError(404), 'sí');
+    await expect(missing.ask('/')).rejects.toThrow('HTTP 404');
+    expect(await missing.ask('/otra')).toBe('sí');
+  });
+  test('while one waits for a limit nobody else asks', async () => {
+    let release = () => {};
+    const asked: string[] = [];
+    const ask = politely(
+      async (path) => {
+        asked.push(path);
+        if (asked.length === 1) throw new HttpError(429, 5);
+        return path;
+      },
+      () => new Promise<void>((resolve) => (release = resolve)),
+    );
+    const first = ask('/a');
+    await Promise.resolve();
+    await new Promise((resolve) => setImmediate(resolve));
+    const second = ask('/b');
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(asked).toEqual(['/a']);
+    release();
+    expect(await Promise.all([first, second])).toEqual(['/a', '/b']);
+  });
+  test('the language of a title', () => {
+    expect(languageOf('Perfil de egreso de usuarios en sala')).toBe('es');
+    expect(languageOf('The use of clozapine in Uruguay')).toBe('en');
+    expect(languageOf('O sofrimento psíquico dos trabalhadores da saúde')).toBe('pt');
   });
   test('the archive of the psychiatry journal: studies with their issue, and not its editorials', () => {
     const works = fromJournal(
@@ -213,7 +354,7 @@ describe('a second run', () => {
 describe('what somebody reads before a new reading is published', () => {
   const listed = (rest: Partial<Work>) => ({ ...WORKS[0]!, ...rest });
   test('a catalog cut short is told, and one that grew or lost a few is not', () => {
-    const before = { repositories: 800, pubmed: 900, openalex: 2000, journal: 200, candidates: 2700 };
+    const before = { repositories: 800, pubmed: 900, openalex: 2000, journal: 200, researchgate: 500, candidates: 2700 };
     expect(cutShort(before, { ...before, pubmed: 950, journal: 190 })).toEqual([]);
     expect(cutShort(before, { ...before, openalex: 200, journal: 0 })).toEqual(['openalex', 'journal']);
   });

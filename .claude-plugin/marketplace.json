@@ -7,7 +7,7 @@
       "name": "trama",
       "source": "./plugins/trama",
       "description": "Mental health in Uruguay: help lines, services, benefits, rights, psychiatrists, research and commitments, with sources.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "health",
       "homepage": "https://tramasalud.uy/desarrolladores"
     }

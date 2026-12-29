@@ -35,10 +35,10 @@ export interface Work {
   methods: MethodKey[];
   departments: string[];
 }
-interface Catalog {
+export interface Catalog {
   checkedOn: string;
   /** What the job read and why it left things out, for the page that explains the count. */
-  read: { repositories: number; pubmed: number; openalex: number; journal: number; candidates: number };
+  read: { repositories: number; pubmed: number; openalex: number; journal: number; researchgate: number; candidates: number };
   /** Works whose title names a method of suicide: counted here and never listed. */
   withheld: number;
   works: Work[];

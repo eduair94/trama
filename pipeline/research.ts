@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { load } from 'cheerio';
 import { z } from 'zod';
 import { EXCEPTIONS } from '@/content/research-exceptions';
@@ -18,11 +19,11 @@ import {
   type FormatKey,
 } from '@/content/research-vocabulary';
 import { today } from '@/lib/dates';
-import type { Work } from '@/lib/research';
+import type { Catalog, Work } from '@/lib/research';
 import { plain, slugify } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
-import { fetchBytes, fetchJson, fetchText, mapLimit } from './http';
+import { HttpError, fetchBytes, fetchJson, fetchText, mapLimit } from './http';
 import { pdfText } from './pdf';
 import { NCBI } from './readers';
 
@@ -31,10 +32,10 @@ import { NCBI } from './readers';
  * time. It writes `content/research.json`, and somebody reads what changed before it is published.
  *
  * It reads three open catalogs, LA Referencia (the network of national repositories: theses and articles of the
- * universities of Uruguay), PubMed and OpenAlex, and the archive of the Revista de Psiquiatría del Uruguay, which none
- * of them has whole. Colibrí itself turns programs away, so its works come from the network it shares them with. Code
- * decides what may be about mental health, the model says what each one studied with a closed list of words, and code
- * checks what it can of the answer.
+ * universities of Uruguay), PubMed and OpenAlex; the archive of the Revista de Psiquiatría del Uruguay, which none of
+ * them has whole; and ResearchGate, where authors put what no catalog has, through the owner's own API. Colibrí itself
+ * turns programs away, so its works come from the network it shares them with. Code decides what may be about mental
+ * health, the model says what each one studied with a closed list of words, and code checks what it can of the answer.
  */
 const FILE = 'content/research.json';
 export const FIRST_YEAR = 2000;
@@ -270,6 +271,186 @@ async function readOpenAlex() {
   return [...records.values()].flatMap(fromOpenAlex);
 }
 
+// ResearchGate, through an API of the owner (repository `researchgate-api`) that signs in with the owner's account
+
+const RESEARCHGATE = 'https://researchgate-api.checkleaked.cc';
+/** Data, code and questions to other people are left out. */
+const RESEARCHGATE_FORMATS: Record<string, FormatKey> = {
+  ARTICLE: 'articulo',
+  PREPRINT: 'articulo',
+  INPROCEEDINGS: 'articulo',
+  THESIS: 'tesis',
+  BOOK: 'libro',
+  INCOLLECTION: 'libro',
+  TECHNICAL_REPORT: 'informe',
+  POSTER: 'poster',
+  PRESENTATION: 'poster',
+};
+interface ResearchGateRecord {
+  id: string;
+  title: string | null;
+  url: string;
+  type: string;
+  date: string | null;
+  abstract?: string | null;
+  doi?: string | null;
+  journal?: string | null;
+  authors?: { name: string | null }[];
+}
+/** It does not say the language of a work: the short words of its title do. */
+export function languageOf(title: string) {
+  const words = plain(title).split(/[^a-z]+/);
+  const count = (list: RegExp) => words.filter((word) => list.test(word)).length;
+  const [es, en, pt] = [
+    count(/^(?:el|la|los|las|del|en|y|una|un|con|para|por|al|su)$/),
+    count(/^(?:the|of|and|in|for|with|an|on|from|to|by|among)$/),
+    count(/^(?:o|os|da|do|das|dos|na|no|em|e|uma|um|com|ao)$/),
+  ];
+  return en > es && en > pt ? 'en' : pt > es ? 'pt' : 'es';
+}
+/** Its search answers with whatever has one of the words, so a work stays only when its own text names the country. */
+const namesUruguay = ({ title, abstract, journal }: ResearchGateRecord) =>
+  /urugua|montevide|vilardebo/.test(plain(`${title} ${abstract ?? ''} ${journal ?? ''}`));
+/** Many titles come in two languages, the second in brackets: the one in Spanish stays, which is the one others list. */
+function ofTwoTitles(title: string) {
+  const halves = /^(.{20,}?)\s*[([](.{20,})[)\]]\.?$/.exec(title)?.slice(1) ?? [];
+  const spanish = halves.filter((half) => languageOf(half) === 'es');
+  return spanish.length === 1 ? spanish[0]! : title;
+}
+/** What a student hands in for a first degree is not in the catalog, wherever it comes from. */
+const FIRST_DEGREE = /trabajo final (?:de grado|para la licenciatura)|(?:tesis|monografia) de grado|\blicenciatura en\b/;
+export function fromResearchGate(record: ResearchGateRecord): Found[] {
+  const format = RESEARCHGATE_FORMATS[record.type];
+  const year = Number(record.date?.slice(0, 4));
+  if (!format || !record.title || !year || !namesUruguay(record)) return [];
+  if (format === 'tesis' && FIRST_DEGREE.test(plain(record.abstract ?? ''))) return [];
+  const title = ofTwoTitles(tidy(record.title));
+  const doi = doiOf(record.doi);
+  return [
+    {
+      id: `researchgate:${record.id}`,
+      doi,
+      title,
+      authors: (record.authors ?? []).flatMap(({ name }) => (name ? [tidy(name)] : [])),
+      year,
+      format,
+      where: tidy(record.journal ?? ''),
+      url: doi ? `https://doi.org/${doi}` : record.url,
+      lang: languageOf(title),
+      abstract: tidy(record.abstract ?? ''),
+      keywords: [],
+    },
+  ];
+}
+/**
+ * Each term goes with each of these. On 29 December 2026 the five first pages gave 287 works that may belong; eight pages
+ * of the first one alone, with more requests, gave 219.
+ */
+const RESEARCHGATE_PLACES = ['Uruguay', 'Montevideo', 'uruguayos', 'Uruguayan', 'Universidad de la República Uruguay'];
+/** Seconds. The limit of a minute passes; the one of a day does not, and the run goes on without this catalog. */
+const LONGEST_WAIT = 300;
+/** Requests in a row that failed for good: by then it is the service and not one search. */
+const TOO_MANY = 5;
+/** The service does not answer: nothing else is asked of it in this run. */
+export class GaveUp extends Error {}
+/**
+ * Asks as the API wants: it waits what a 429 says, with everybody else waiting too, and tries once more after any other
+ * failure of the server. One request that always fails is an error of its own; a refusal, or many in a row, end them all.
+ */
+export function politely(get: (path: string) => Promise<string>, pause: (ms: number) => Promise<unknown> = sleep) {
+  let open: Promise<unknown> = Promise.resolve();
+  let end: GaveUp | undefined;
+  let inRow = 0;
+  return async function ask(path: string, limits = 0, failures = 0): Promise<string> {
+    await open;
+    if (end) throw end;
+    try {
+      const text = await get(path);
+      inRow = 0;
+      return text;
+    } catch (error) {
+      const { status, wait = 60, message } = error instanceof HttpError ? error : { status: 500, message: String(error) };
+      if (status === 404) throw error;
+      if (status === 429 && wait <= LONGEST_WAIT && limits < 3) {
+        const rest = pause(wait * 1000);
+        open = Promise.all([open, rest]);
+        await rest;
+        return ask(path, limits + 1, failures);
+      }
+      if (status >= 500 && !failures) {
+        await pause(3000);
+        return ask(path, limits, failures + 1);
+      }
+      if (status >= 500 && ++inRow < TOO_MANY) throw error;
+      throw (end ??= new GaveUp(message));
+    }
+  };
+}
+/** `listed`: its works in the catalog. Its searches show the first hundred, and which ones changes from day to day. */
+async function readResearchGate(listed: Work[]) {
+  const key = process.env.RESEARCHGATE_API_KEY;
+  if (!key) throw new GaveUp('falta RESEARCHGATE_API_KEY');
+  const ask = politely((path) => fetchText(`${RESEARCHGATE}${path}`, { headers: { 'X-API-Key': key } }, 60_000));
+  let unanswered = 0;
+  /** What a path gives, or `instead` when that one request fails. */
+  const dataOf = async <T>(path: string, instead: T): Promise<T> => {
+    // Two at a time, each of more than two seconds: under the sixty a minute that the key allows.
+    const [data] = await Promise.all([
+      ask(path).then(
+        (text) => (JSON.parse(text) as { data: T }).data,
+        (error: Error) => {
+          if (error instanceof GaveUp) throw error;
+          if (error instanceof HttpError && error.status === 404) return undefined;
+          unanswered++;
+          return instead;
+        },
+      ),
+      sleep(2200),
+    ]);
+    return data as T;
+  };
+  const searches = TERMS.flatMap((term) => RESEARCHGATE_PLACES.map((place) => `${term.replace(/["*]/g, '')} ${place}`));
+  const pages = await mapLimit(searches, 2, (words) =>
+    dataOf<{ items: ResearchGateRecord[] }>(`/search/publications?${new URLSearchParams({ q: words, limit: '100', offset: '0' })}`, {
+      items: [],
+    }),
+  );
+  const records = new Map(pages.flatMap(({ items }) => items).map((record) => [record.id, record]));
+  const known = new Map(listed.map((work) => [work.id.replace('researchgate:', ''), work]));
+  const kept: Found[] = [];
+  const unseen = [...known].filter(([id]) => !records.has(id));
+  await mapLimit(unseen, 2, async ([id, work]) => {
+    const record = await dataOf<ResearchGateRecord | 'unknown' | undefined>(`/publications/${id}`, 'unknown');
+    if (record === 'unknown') kept.push(standIn(work));
+    else if (record) records.set(id, record);
+  });
+  // A search gives five authors at most and does not say how many there are: whoever signs sixth would not find the work.
+  const cut = [...records.values()].filter(({ authors, ...record }) => authors?.length === 5 && fromResearchGate(record).some(mayBelong));
+  await mapLimit(cut, 2, async (record) => {
+    const before = known.get(record.id)?.authors.map((name) => ({ name })) ?? [];
+    const answer = await dataOf<{ items: { name: string | null }[] } | undefined>(`/publications/${record.id}/authors?limit=100`, {
+      items: before,
+    });
+    if (answer && answer.items.length > 5) record.authors = answer.items;
+  });
+  return { works: [...[...records.values()].flatMap(fromResearchGate), ...kept], unanswered };
+}
+/** A listed work as if its catalog had given it again, for the day that ResearchGate does not answer. */
+export const standIn = ({ id, title, authors, year, format, where, url, lang = 'es', about }: Work): Found => ({
+  id,
+  doi: doiOf(url),
+  title,
+  authors,
+  year,
+  format,
+  where,
+  url,
+  lang,
+  abstract: about,
+  // The model read already that it belongs, and the words that say so may be only in the abstract.
+  keywords: ['salud mental'],
+});
+
 // Revista de Psiquiatría del Uruguay: no catalog has it whole, and it is where psychiatrists publish what they see here
 
 const JOURNAL = 'https://www.spu.org.uy';
@@ -405,8 +586,10 @@ export function isAbout(text: string, title: string) {
 // One list out of all
 
 const titleKey = (title: string) => plain(title).replace(/[^a-z0-9]+/g, '');
-const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3 };
+const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3, researchgate: 4 };
 const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? 3;
+
+const isOfResearchGate = ({ id }: { id: string }) => id.startsWith('researchgate:');
 
 const THESES = new Set<FormatKey>(['doctorado', 'maestria', 'tesis']);
 /**
@@ -452,14 +635,28 @@ const surnames = (work: Found) =>
 /** A repository dates some works by the day it received them, so years apart the same title needs an author in common. */
 const isSame = (a: Found, b: Found) => Math.abs(a.year - b.year) <= 2 || !surnames(a).isDisjointFrom(surnames(b));
 
-/** The same work comes from up to four catalogs, and under its DOI or only its title. The first catalog names it; the rest fill what it lacks. */
+/** An author may paste the subtitle in English or the keywords after the title that the journal gives. */
+const LONG_TITLE = 40;
+
+/** The same work comes from up to five catalogs, and under its DOI or only its title. The first catalog names it; the rest fill what it lacks. */
 export function merge(found: Found[]): Found[] {
   const byKey = new Map<string, Found>();
   const works = new Set<Found>();
+  const withJournal = new Set<Found>();
   const alike = sameWords();
+  const startOf = (record: Found) => {
+    const key = titleKey(record.title);
+    for (let length = key.length - 1; length >= LONG_TITLE; length--) {
+      const work = byKey.get(key.slice(0, length));
+      if (work && isSame(work, record)) return work;
+    }
+  };
   for (const record of found.toSorted((a, b) => rankOf(a.id) - rankOf(b.id) || a.id.localeCompare(b.id))) {
     const keys = [record.doi, titleKey(record.title)].filter((key): key is string => Boolean(key && key.length > 7));
-    const known = keys.map((key) => byKey.get(key)).find((work) => work && isSame(work, record)) ?? alike.find(record);
+    const known =
+      keys.map((key) => byKey.get(key)).find((work) => work && isSame(work, record)) ??
+      alike.find(record) ??
+      (isOfResearchGate(record) ? startOf(record) : undefined);
     if (known) {
       known.also = [...(known.also ?? []), record.id];
       if (record.abstract.length > known.abstract.length) known.abstract = record.abstract;
@@ -467,7 +664,12 @@ export function merge(found: Found[]): Found[] {
       known.doi ??= record.doi;
       if (Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
       // A thesis keeps its university; an article reads better with its journal.
-      if (known.format === 'articulo' && known.id.startsWith('UY') && record.where) known.where = record.where;
+      // In ResearchGate the author writes the journal by hand: it counts when no catalog said it.
+      const isBetter = known.format === 'articulo' && known.id.startsWith('UY') && !(isOfResearchGate(record) && withJournal.has(known));
+      if (record.where && (isBetter || !known.where)) {
+        known.where = record.where;
+        withJournal.add(known);
+      }
     }
     const work = known ?? { ...record };
     if (!known) alike.add(work);
@@ -618,22 +820,36 @@ export async function readingsOf(batch: Found[], question: (prompt: string, turn
 }
 
 /** Everything the catalogs have that may belong here, each work once. */
-export async function readCatalogs() {
-  const [repositories, pubmed, openalex, journal] = await Promise.all([readNetwork(), readPubmed(), readOpenAlex(), readJournal()]);
-  const candidates = candidatesOf([...repositories, ...pubmed, ...openalex, ...journal]);
+async function readCatalogs(known: Known) {
+  const listed = known.works.filter((work) => isOfResearchGate(work) && !Object.hasOwn(EXCEPTIONS, work.id));
+  const [repositories, pubmed, openalex, journal, researchgate] = await Promise.all([
+    readNetwork(),
+    readPubmed(),
+    readOpenAlex(),
+    readJournal(),
+    // It hangs from one account that may stop working any day: the other four do not wait for it.
+    readResearchGate(listed).then(
+      (reading) => ({ ...reading, silent: '' }),
+      (error: Error) => ({ works: listed.map(standIn), unanswered: 0, silent: error.message }),
+    ),
+  ]);
+  const candidates = candidatesOf([...repositories, ...pubmed, ...openalex, ...journal, ...researchgate.works]);
   return {
     candidates,
+    silent: researchgate.silent,
+    unanswered: researchgate.unanswered,
     read: {
       repositories: repositories.length,
       pubmed: pubmed.length,
       openalex: openalex.length,
       journal: journal.length,
+      researchgate: researchgate.silent ? (known.read?.researchgate ?? 0) : researchgate.works.length,
       candidates: candidates.length,
     },
   };
 }
 
-type Sizes = Awaited<ReturnType<typeof readCatalogs>>['read'];
+type Sizes = Catalog['read'];
 /** Catalogs that gave far fewer records than last time. They only grow: one cut short would take its works off the site. */
 export const cutShort = (before: Sizes, now: Sizes) =>
   (Object.keys(before) as (keyof Sizes)[]).filter((source) => now[source] < before[source] * 0.9);
@@ -729,9 +945,9 @@ export const save = (read: Sizes, { checkedOn, ...rest }: ReturnType<typeof cata
 
 export async function research() {
   const known: Known = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { works: [], discarded: [] };
-  const { candidates, read: sizes } = await readCatalogs();
+  const { candidates, read: sizes, silent, unanswered } = await readCatalogs(known);
   // `ACCEPT`: the catalogs whose loss a person looked at and is real.
-  const accepted = (process.env.ACCEPT ?? '').split(/[\s,]+/);
+  const accepted = [...(process.env.ACCEPT ?? '').split(/[\s,]+/), ...(silent ? ['candidates'] : [])];
   const short = known.read ? cutShort(known.read, sizes).filter((source) => !accepted.includes(source)) : [];
   if (short.length) {
     const figures = short.map((source) => `${source} ${sizes[source]} (antes ${known.read![source]})`);
@@ -740,6 +956,12 @@ export async function research() {
   const state = refresh(known, candidates);
   const { works, discarded, pending } = state;
   const gone = known.works.length - works.size;
+  // The name of some journals comes from ResearchGate alone.
+  if (silent)
+    for (const { id, where } of known.works) {
+      const work = works.get(id);
+      if (work) work.where = where;
+    }
 
   const batches = Array.from({ length: Math.ceil(pending.length / BATCH) }, (_, index) =>
     pending.slice(index * BATCH, (index + 1) * BATCH),
@@ -769,8 +991,10 @@ export async function research() {
   const catalog = catalogOf(state);
   save(sizes, catalog);
   return [
-    `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex y ${sizes.journal} de la Revista de Psiquiatría; ${sizes.candidates} candidatos sin repetir`,
+    `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex, ${sizes.journal} de la Revista de Psiquiatría y ${sizes.researchgate} de ResearchGate; ${sizes.candidates} candidatos sin repetir`,
     `${read} leídos ahora de ${pending.length} pendientes; ${catalog.works.length} trabajos en el catálogo, ${catalog.withheld} sin listar por su título, ${gone} que ya no están con ese nombre`,
+    ...(silent ? [`AVISO ResearchGate no contestó (${silent}): sus trabajos quedan como estaban y no se buscaron nuevos`] : []),
+    ...(unanswered ? [`AVISO pedidos que ResearchGate no contestó: ${unanswered}; puede faltar algún trabajo nuevo`] : []),
     ...[...new Set(problems)].map((problem) => `REVISAR quedaron trabajos sin leer: ${problem}`),
     ...changesOf(known.works, catalog.works),
   ];

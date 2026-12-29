@@ -71,7 +71,7 @@ export const CatalogBox = ({ children, className }: { children?: ReactNode; clas
   <Box title="Qué cuenta este catálogo" tone="wash" className={cx(className)}>
     <p>
       {thousands(WORKS.length)} trabajos sobre Uruguay publicados desde 2000. Salen de los repositorios de las universidades, PubMed,
-      OpenAlex y la Revista de Psiquiatría del Uruguay, leídos el <Day day={RESEARCH.checkedOn} long />.
+      OpenAlex, la Revista de Psiquiatría del Uruguay y ResearchGate, leídos el <Day day={RESEARCH.checkedOn} long />.
     </p>
     <p>
       <strong>Que no figure no prueba que no exista.</strong> No entran los trabajos finales de grado, lo que no está en esos catálogos ni
@@ -82,7 +82,7 @@ export const CatalogBox = ({ children, className }: { children?: ReactNode; clas
       <Report about="/investigacion">avisanos</Report>.
     </p>
     <p>
-      No leemos ResearchGate ni las páginas personales. Si falta un trabajo,{' '}
+      En ResearchGate cada autor sube lo suyo: no todo pasó por la revisión de una revista. Si falta un trabajo,{' '}
       <Inside href="/profesionales/aportar?tipo=trabajo#formulario">mandanos el enlace</Inside>: puede servir como fuente de una página.
     </p>
     {children}

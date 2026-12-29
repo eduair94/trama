@@ -142,9 +142,10 @@ export const GAPS: Gap[] = [
       { label: 'que hablan de externación', filters: { q: 'externación' }, atMost: 5 },
     ],
     found:
-      'Hay un análisis de quiénes estaban en internación prolongada en el Vilardebó y por qué, y varios trabajos sobre cómo debería ser el egreso. Un centro de día siguió a sus usuarios durante diez años. No encontramos un estudio que siga a quienes ya egresaron de un asilo.',
+      'Hay un análisis de quiénes estaban en internación prolongada en el Vilardebó y por qué, y varios trabajos sobre cómo debería ser el egreso. Un póster de 2023 miró cuánto duró la internación según el diagnóstico en una sala de ese hospital. Un centro de día siguió a sus usuarios durante diez años. No encontramos un estudio que siga a quienes ya egresaron de un asilo.',
     works: [
       'spu:2020-analisis-de-la-poblacion-ingresada-con-internacion',
+      'researchgate:377398132',
       'spu:2014-evaluacion-de-resultados-de-un-programa-de-rehabilitacion',
       'UY_1be15d57e6600c5bc3b62173ba97d08a',
     ],
@@ -372,9 +373,10 @@ export const GAPS: Gap[] = [
       { label: 'que nombran la mortalidad', filters: { tema: 'psicosis', q: 'mortalidad' }, atMost: 1 },
     ],
     found:
-      'La línea más firme es la de clozapina: niveles en sangre, genética y cambio de marca. Hay estudios de qué medicación se usa en el Vilardebó y uno de diez años en un centro de día.',
+      'La línea más firme es la de clozapina: niveles en sangre, genética, cambio de marca y, en 81 personas que la empezaron en el Vilardebó, cuántas tuvieron una baja de glóbulos blancos. Hay estudios de qué medicación se usa en el Vilardebó y uno de diez años en un centro de día.',
     works: [
       'pubmed:39714785',
+      'researchgate:381468359',
       'spu:2021-estudio-de-utilizacion-de-psicofarmacos-en-usuarios-de-la',
       'spu:2014-evaluacion-de-resultados-de-un-programa-de-rehabilitacion',
     ],
@@ -534,15 +536,16 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 8 },
+      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 9 },
       { label: 'sobre personas afrodescendientes', filters: { grupo: 'afrodescendientes' }, atMost: 3 },
       { label: 'sobre migrantes', filters: { grupo: 'migrantes' }, atMost: 7 },
       { label: 'sobre población rural', filters: { grupo: 'rural' }, atMost: 8 },
     ],
     found:
-      'De personas LGBTIQ+, la mayoría trata del acoso y la exclusión en los centros de enseñanza. De los demás grupos hay aspectos puntuales: leyes, embarazo, retorno al país. Dos cuentan el sufrimiento de niños y adolescentes migrantes a partir de casos que atendieron psicoanalistas. No encontramos cuántas personas de estos grupos tienen un trastorno ni cómo las atienden los servicios de salud mental.',
+      'De personas LGBTIQ+, la mayoría trata del acoso y la exclusión en los centros de enseñanza. Una encuesta de 2018 en 18 países, con Uruguay entre ellos, preguntó a hombres que tienen sexo con hombres por el consumo de drogas y por síntomas de ansiedad y depresión. De los demás grupos hay aspectos puntuales: leyes, embarazo, retorno al país. Dos cuentan el sufrimiento de niños y adolescentes migrantes a partir de casos que atendieron psicoanalistas. No encontramos cuántas personas de estos grupos tienen un trastorno ni cómo las atienden los servicios de salud mental.',
     works: [
       'openalex:W4403104550',
+      'researchgate:387244776',
       'openalex:W2980277764',
       'pubmed:38570200',
       'openalex:W4413323149',
