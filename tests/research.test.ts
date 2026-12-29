@@ -373,6 +373,9 @@ describe('searching', () => {
     ];
     expect(findWorks({ q: 'mara quintrel' }, both)).toEqual([both[0]]);
     expect(findWorks({ q: 'quintrel zubran' }, both)).toEqual(both);
+    const inside = both.map((work) => ({ ...work, about: 'Evalúa los usos de adolescentes.' }));
+    expect(findWorks({ q: 'eva quintrel' }, inside)).toEqual([inside[1]]);
+    expect(findWorks({ q: 'uso adolescente' }, inside)).toEqual(inside);
   });
   test('finds whoever signs last among many, and the line of the page stays short', () => {
     const authors = ['Uno', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Ana Última'];

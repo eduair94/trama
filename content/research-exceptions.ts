@@ -41,6 +41,7 @@ export const EXCEPTIONS: Record<string, Exception> = {
   // Half of the title: the other record of the same thesis has it whole.
   'openalex:W7125359591': 'same-work',
   UY_3a8f6594a579c4b3b73ee4e4f9f76f8b: 'same-work',
+  'openalex:W7125361434': 'same-work',
   // It compares the law of Uruguay with others and measures people of the United States.
   'openalex:W3007976747': 'other-country',
 };

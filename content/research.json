@@ -5,7 +5,7 @@
     "pubmed": 1202,
     "openalex": 3432,
     "journal": 198,
-    "candidates": 3933
+    "candidates": 3932
   },
   "withheld": 17,
   "works": [
@@ -14082,21 +14082,6 @@
       "groups": ["diversidad-sexual", "estudiantes", "varones"],
       "methods": ["cualitativo"],
       "departments": ["Montevideo"]
-    },
-    {
-      "id": "openalex:W7125361434",
-      "title": "Inclusión social en TI",
-      "about": "Propone una empresa de pruebas de software para favorecer la inclusión laboral de personas con síndrome de Asperger y autismo.",
-      "authors": ["Gabriela Iade", "Juan Francisco Semeco", "Soledad Turnes"],
-      "year": 2020,
-      "format": "tesis",
-      "where": "",
-      "url": "https://hdl.handle.net/20.500.11968/4846",
-      "themes": ["neurodesarrollo"],
-      "ages": [],
-      "groups": [],
-      "methods": ["encuesta"],
-      "departments": []
     },
     {
       "id": "openalex:W3113207370",

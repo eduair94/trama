@@ -97,7 +97,8 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
   // A name and a surname are of one person: among hundreds of authors they turn up in two. Two surnames look for two people.
   const ofOnePerson = matches.filter((work) => {
     const text = plain(`${work.title} ${work.about} ${work.where} ${work.year}`);
-    const names = words.filter((word) => !text.includes(word));
+    // "ana" is not in "semana" nor in "analiza", and "uso" is in "usos".
+    const names = words.filter((word) => !(word.length > 3 ? text.includes(word) : new RegExp(`\\b${word}\\w?\\b`).test(text)));
     return !names.length || work.authors.some((author) => includesAll(plain(author), names));
   });
   return ofOnePerson.length ? ofOnePerson : matches;
