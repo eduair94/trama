@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-/** Every page with `Filters`. What comes under them must not look like a part of them. */
+/** Every page with `Filters` (the search of psychiatrists is a column of its own). What comes under them must not look like a part of them. */
 const PAGES = [
   '/apps',
   '/beneficios',
@@ -9,7 +9,6 @@ const PAGES = [
   '/investigacion/trabajos',
   '/noticias',
   '/profesionales',
-  '/psiquiatras',
   '/recursos',
   '/servicios',
   '/trabajo',
