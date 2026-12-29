@@ -60,7 +60,7 @@ export default async function BenefitPage({ params }: Props) {
           </>
         }
       >
-        <Box title="Con un problema de salud mental" className="mb-9">
+        <Box title="Con un problema de salud mental" className="mb-5">
           <p>{benefit.mental}</p>
           {caveat && <p>{caveat}</p>}
         </Box>

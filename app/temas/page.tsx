@@ -60,7 +60,7 @@ export default async function Articles({ searchParams }: { searchParams: Search 
             ]}
           />
         )}
-        <Section id="lista" title={category ? CATEGORIES[category].label : 'Los más nuevos'} className="mt-8 first:mt-0">
+        <Section id="lista" title={category ? CATEGORIES[category].label : 'Los más nuevos'} className="mt-6 first:mt-0">
           {category && <p>{CATEGORIES[category].about}</p>}
           {articles.length ? (
             <ArticleList articles={articles} />

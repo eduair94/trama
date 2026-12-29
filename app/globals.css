@@ -35,6 +35,8 @@
   --color-surface: light-dark(#ffffff, #19223a);
   --color-ink: light-dark(#141a2e, #eef2fb);
   --color-muted: light-dark(#475069, #b5bfd8);
+  /* The example inside an empty box. A box keeps it on a field of colour too: in the ink of the box it would look written. */
+  --color-hint: light-dark(#5b6580, #a3afca);
   --color-line: light-dark(#66718c, #8390b2);
   --color-hair: light-dark(#cdd7e8, #34405f);
   --color-wash: light-dark(#e3eaf6, #222d49);
@@ -201,11 +203,87 @@
     text-decoration-thickness: 3px;
   }
 }
+/*
+ * Sheets side by side, two or up to three in a row. The last row is always full: a sheet alone in it takes it all, and two
+ * share it in halves, so that no list leaves a hole at its end. With letters of double size they need double the width.
+ */
+@utility in-pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  & > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@utility tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: --spacing(3);
+  @media (width >= 40rem) {
+    @variant usual-letters {
+      @apply in-pairs;
+    }
+  }
+  @media (width >= 80rem) {
+    @variant double-letters {
+      @apply in-pairs;
+    }
+  }
+}
+@utility tiles-three {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: --spacing(3);
+  @media (width >= 40rem) and (width < 75rem) {
+    @variant usual-letters {
+      @apply in-pairs;
+    }
+  }
+  @media (width >= 80rem) {
+    @variant double-letters {
+      @apply in-pairs;
+    }
+  }
+  @variant lg {
+    @variant usual-letters {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      & > * {
+        grid-column: span 2;
+      }
+      & > :nth-last-child(2):nth-child(3n + 1),
+      & > :last-child:nth-child(3n + 2) {
+        grid-column: span 3;
+      }
+      & > :last-child:nth-child(3n + 1) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+/* The space around what a page holds. Two of them, one after the other, share it. */
+@utility body-room {
+  padding-block: --spacing(5);
+  @variant md {
+    padding-block: --spacing(6);
+  }
+  .body-room + & {
+    padding-top: 0;
+  }
+}
+@utility beside-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  & > :first-child {
+    grid-row: span 2;
+  }
+  &::before {
+    top: --spacing(5.5);
+  }
+}
 /* One of several things that hang from the same thread: it runs behind their drawings, from the first to the last. */
 @utility thread {
   position: relative;
   &:not(:last-child) {
-    padding-bottom: --spacing(8);
+    padding-bottom: --spacing(5);
     @media (width >= 30rem) {
       &::before {
         content: '';
@@ -422,6 +500,21 @@
         scale: 1.03;
       }
     }
+    /* Alone in its row, the picture goes beside the words: over them it would take the whole window. */
+    @media (width >= 40rem) and (width < 75rem) {
+      @variant usual-letters {
+        &:last-child:nth-child(odd) {
+          @apply beside-photo;
+        }
+      }
+    }
+    @variant lg {
+      @variant usual-letters {
+        &:last-child:nth-child(3n + 1) {
+          @apply beside-photo;
+        }
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       & .photo {
         scale: none;
@@ -477,6 +570,13 @@
     }
     & > .fold-in {
       padding: --spacing(3) --spacing(4) --spacing(4);
+      /* Links that are a full row bring their own space. */
+      &:has(> ul > li > .tints, > nav .way) {
+        padding-block: --spacing(1) --spacing(2);
+        & > nav > ul {
+          margin-bottom: 0 !important;
+        }
+      }
       /* The space is of the fold: what it holds adds none of its own at the edges. */
       & > :first-child {
         margin-top: 0 !important;
@@ -770,6 +870,8 @@
     justify-content: space-between;
     gap: --spacing(3);
     width: 100%;
+    /* As tall as the ones beside it when what they hold takes two lines. */
+    height: 100%;
     min-height: 2.75rem;
     padding: --spacing(1.5) --spacing(4);
     @media (width >= 22.5rem) {
@@ -1181,6 +1283,7 @@ html[data-espacio='amplio'] {
     --color-surface: #000;
     --color-ink: #fff;
     --color-muted: #fff;
+    --color-hint: #bdbdbd;
     --color-line: #fff;
     --color-hair: #fff;
     --color-wash: #1c1c1c;
@@ -1252,7 +1355,8 @@ html:has(.reader-bar) {
   & > h2 {
     font-size: var(--text-h2);
     line-height: 1.1;
-    margin-top: --spacing(9);
+    margin-top: --spacing(6);
+    /* More than between two paragraphs, so that the title belongs to its text. */
     margin-bottom: --spacing(4);
   }
   & > h3 {

@@ -25,7 +25,7 @@ export default function Addictions() {
           </>
         }
       >
-        <Box title="Para hablar con alguien ahora" className="mb-9">
+        <Box title="Para hablar con alguien ahora" className="mb-5">
           <h3 className="font-bold">Alcohol y otras drogas, las 24 horas</h3>
           <div className="flex flex-wrap gap-2">
             <Phone strong number="*1020" className="text-h3" />
@@ -36,8 +36,8 @@ export default function Addictions() {
           <Phone number="0800 8631" className="text-h3" />
           <Small>De 10 a 14 y de 17 a 19, salvo feriados. También orienta a familiares.</Small>
         </Box>
-        <Emergency className="mb-9" />
-        <p className="mb-9">
+        <Emergency className="mb-5" />
+        <p className="mb-5">
           <Inside href={addressOf({ tipo: 'drogas' })} alone strong>
             Todos los centros y grupos, por departamento
           </Inside>

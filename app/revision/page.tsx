@@ -60,7 +60,7 @@ function Review({ story }: { story: Story }) {
         </>
       }
     >
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <form action="/api/revision" method="post" className="space-y-4">
           <input type="hidden" name="id" value={story.id} />
           {text('Título', 'titulo', story.title, 2)}
@@ -164,7 +164,7 @@ function Panel({ withKey }: { withKey: boolean }) {
   const said = opinions();
   const shown = said ? checkedOpinions(said) : [];
   return (
-    <div className="space-y-11">
+    <div className="space-y-5">
       <Section id="frenadas" title={`Frenadas (${held.length})`}>
         {held.length ? held.map((story) => <Review key={story.id} story={story} />) : <p>Ninguna.</p>}
       </Section>
@@ -199,6 +199,7 @@ function Panel({ withKey }: { withKey: boolean }) {
                         required
                         maxLength={8000}
                         rows={6}
+                        placeholder="Hola. Gracias por escribirnos…"
                         className={input}
                       />
                     )}

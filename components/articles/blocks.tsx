@@ -86,7 +86,7 @@ const VIEWS: Views = {
     </Box>
   ),
   compare: ({ block, numbers }) => (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <ul className="tiles">
       {block.options.map(({ title, points, href, label }) => (
         <Card key={title}>
           <h3 className="text-h3">{title}</h3>
@@ -156,7 +156,7 @@ const VIEWS: Views = {
     </figure>
   ),
   facts: ({ block, numbers }) => (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <ul className="tiles">
       {block.items.map(({ value, label, source }) => (
         <Card key={value + label}>
           <p className="font-display text-h2 font-bold">{value}</p>

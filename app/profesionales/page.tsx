@@ -41,7 +41,7 @@ export default async function Professionals({ searchParams }: { searchParams: Se
         <p>Normativa, investigación con autores en Uruguay, llamados y cursos. Con enlace directo al documento.</p>
       </Heading>
       <Body>
-        <Doors level={2} doors={DOORS} className="mb-10 sm:grid-cols-2 lg:grid-cols-3" />
+        <Doors level={2} doors={DOORS} three className="mb-5" />
         <Filters
           action="/profesionales"
           filters={filters}

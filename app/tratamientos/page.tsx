@@ -72,26 +72,6 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
                 ))}
               />
             </Section>
-            <Section title="Qué quiere decir «aprobado»">
-              <dl>
-                {treatmentKeys.map((key) => (
-                  <div key={key} className="stack border-t border-hair py-3">
-                    <dt className="font-bold">
-                      <Inside href={addressOf({ tipo: key })}>{TREATMENTS[key]}</Inside>
-                    </dt>
-                    <dd>
-                      {MEANINGS[key].means}
-                      <Sources sources={MEANINGS[key].sources} className="mt-2" />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <Small muted className="mt-0 border-t border-hair pt-3">
-                Consultado el <Day day={CHECKED_ON} />. Para saber si un medicamento está registrado:{' '}
-                <Outside href={REGISTER.url}>{REGISTER.name}</Outside>. Si no abre, está la{' '}
-                <Outside href={REGISTER_COPY.url}>{REGISTER_COPY.name}</Outside>, del <Day day={REGISTER_COPY.day} />.
-              </Small>
-            </Section>
           </>
         }
       >
@@ -117,6 +97,26 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
           </p>
         )}
         <Pager page={page} pages={pages} href={(to) => addressOf(filters, to)} />
+        <Section className="mt-6 md:mt-8" title="Qué quiere decir «aprobado»">
+          <dl>
+            {treatmentKeys.map((key) => (
+              <div key={key} className="stack border-t border-hair py-3">
+                <dt className="font-bold">
+                  <Inside href={addressOf({ tipo: key })}>{TREATMENTS[key]}</Inside>
+                </dt>
+                <dd>
+                  {MEANINGS[key].means}
+                  <Sources sources={MEANINGS[key].sources} className="mt-2" />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <Small muted className="mt-0 border-t border-hair pt-3">
+            Consultado el <Day day={CHECKED_ON} />. Para saber si un medicamento está registrado:{' '}
+            <Outside href={REGISTER.url}>{REGISTER.name}</Outside>. Si no abre, está la{' '}
+            <Outside href={REGISTER_COPY.url}>{REGISTER_COPY.name}</Outside>, del <Day day={REGISTER_COPY.day} />.
+          </Small>
+        </Section>
       </Columns>
       <Subscribe />
     </>

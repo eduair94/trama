@@ -232,7 +232,7 @@ export default function Method() {
         automático de sus videos oficiales, que reúne Con la tuya, otro sitio del mismo responsable. Ese texto puede oír mal un nombre o una
         cifra: por eso el enlace lleva al momento exacto del video.
       </p>
-      <ul>
+      <ul className="gap-x-10 sm:columns-2">
         {SOURCES.map((source) => {
           const state = reads.get(source.id);
           return (

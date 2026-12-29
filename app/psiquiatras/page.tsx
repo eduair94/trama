@@ -66,10 +66,9 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
       </Heading>
       <Body>
         <Directory initial={listing} />
-        <div className="mt-12 grid grid-cols-1 items-start gap-8 md:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 beside:grid-cols-2">
           <div id="costos" className="scroll-mt-4">
-            <Box title="Cuánto cuesta">
-              <h3 className="font-bold">Mutualistas</h3>
+            <Box title="Cuánto cuesta en una mutualista">
               <Table
                 caption="Lo máximo que pueden cobrar por una consulta con especialista en el consultorio, sin IVA ni timbres"
                 sortable
@@ -81,41 +80,47 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
                 a la psiquiatría: usamos «otras especialidades». También tiene filas de «consulta salud mental», de hasta unos $ 532, que
                 entendemos que son para psicoterapia. Preguntá cuál te corresponde. Con FONASA o un convenio podés pagar menos.
               </Small>
-              <h3 className="font-bold">ASSE</h3>
-              <p>
-                No se pagan órdenes ni tickets. <Outside href="https://www.gub.uy/tramites/afiliacion-asse">ASSE, afiliación</Outside>
-              </p>
-              <h3 className="font-bold">Particulares y seguros</h3>
-              <p>Ninguna de las páginas que leímos publica el precio de la consulta. Preguntalo antes de agendar.</p>
             </Box>
           </div>
-          <div className="space-y-8">
-            <div id="que-es" className="scroll-mt-4">
-              <Box title="Qué es esta lista" tone="wash">
+          <div>
+            <div className="flex h-full flex-col gap-4">
+              <Box title="Cuánto cuesta en otros lugares">
                 <p>
-                  No es una recomendación y nadie paga por figurar. Primero va quien sabemos dónde atiende; al final, quien sólo está en el
-                  registro. En cada parte, por orden alfabético.
+                  <strong>ASSE:</strong> no se pagan órdenes ni tickets.{' '}
+                  <Outside href="https://www.gub.uy/tramites/afiliacion-asse">ASSE, afiliación</Outside>
                 </p>
                 <p>
-                  El registro dice quién tiene el título, no quién trabaja: puede haber personas jubiladas, que viven en otro país o que
-                  murieron.
-                </p>
-                <p>
-                  Que no sepamos dónde atiende alguien no quiere decir que no atienda. ASSE y varias mutualistas no publican sus médicos, o
-                  no dejan que un programa los lea.
-                </p>
-                <p>
-                  Leemos la mayoría de las páginas cada semana y cada ficha dice qué día. El{' '}
-                  <Outside href={REGISTER.url}>registro del MSP</Outside> tiene datos al <Day day={DIRECTORY.registerOn} long />.
-                </p>
-                <p>
-                  <Report about="/psiquiatras" alone>
-                    Pedir que te agreguemos o te quitemos
-                  </Report>
+                  <strong>Particulares y seguros:</strong> ninguna de las páginas que leímos publica el precio de la consulta. Preguntalo
+                  antes de agendar.
                 </p>
               </Box>
+              <div id="que-es" className="grow scroll-mt-4">
+                <Box title="Qué es esta lista" tone="wash" className="h-full">
+                  <p>
+                    No es una recomendación y nadie paga por figurar. Primero va quien sabemos dónde atiende; al final, quien sólo está en
+                    el registro. En cada parte, por orden alfabético.
+                  </p>
+                  <p>
+                    El registro dice quién tiene el título, no quién trabaja: puede haber personas jubiladas, que viven en otro país o que
+                    murieron.
+                  </p>
+                  <p>
+                    Que no sepamos dónde atiende alguien no quiere decir que no atienda. ASSE y varias mutualistas no publican sus médicos,
+                    o no dejan que un programa los lea.
+                  </p>
+                  <p>
+                    Leemos la mayoría de las páginas cada semana y cada ficha dice qué día. El{' '}
+                    <Outside href={REGISTER.url}>registro del MSP</Outside> tiene datos al <Day day={DIRECTORY.registerOn} long />.
+                  </p>
+                  <p>
+                    <Report about="/psiquiatras" alone>
+                      Pedir que te agreguemos o te quitemos
+                    </Report>
+                  </p>
+                </Box>
+              </div>
+              <HelpBox />
             </div>
-            <HelpBox />
           </div>
         </div>
       </Body>

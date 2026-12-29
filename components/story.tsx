@@ -26,10 +26,10 @@ export const NotAdvice = ({ className, children }: { className?: string; childre
   </Box>
 );
 
-export function StoryList({ stories, level = 2, className }: { stories: Story[]; level?: 2 | 3; className?: string }) {
+export function StoryList({ stories, level = 2, ...rest }: { stories: Story[]; level?: 2 | 3; two?: boolean; three?: boolean }) {
   const sources = sourcesOf(stories.map((story) => story.id));
   return (
-    <Entries className={className}>
+    <Entries {...rest}>
       {stories.map((story) => (
         <Entry key={story.id}>
           {/* The drawing beside the title; with very big letters there is no room for it. */}

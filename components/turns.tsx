@@ -81,7 +81,7 @@ export const Questions = ({
 }) => (
   <div className={cx('scriptless:hidden', className)}>
     <p className="mb-2 text-small font-bold text-muted">{title}</p>
-    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <ul className="tiles">
       {questions.map((question) => (
         <li key={question} className="flex">
           <button

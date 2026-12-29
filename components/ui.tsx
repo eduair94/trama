@@ -17,7 +17,7 @@ export const Page = ({ className, ...rest }: ComponentProps<'div'>) => (
 );
 
 /** The space between the band of a page and its footer. */
-const BODY = 'py-8 md:py-11';
+const BODY = 'body-room';
 export const Body = ({ className, ...rest }: ComponentProps<'div'>) => <Page {...rest} className={cx(BODY, className)} />;
 
 const TONES = {
@@ -76,9 +76,9 @@ export const Heading = ({
 }) => (
   <header>
     {path && <JsonLd data={pageData({ path, title, trail })} />}
-    <Band tone={tone} className="pt-3 pb-9 max-lg:pb-12 md:pt-5 md:pb-14">
+    <Band tone={tone} className="pt-1.5 pb-5 max-lg:pb-6 md:pt-3 md:pb-7">
       <Page className="relative">
-        <div data-chrome className="mb-4 flex max-w-text flex-wrap items-center justify-between gap-x-4 md:mb-6">
+        <div data-chrome className="mb-2.5 flex max-w-text flex-wrap items-center justify-between gap-x-4 md:mb-4">
           <nav aria-label="Dónde estás">
             <ol className="flex flex-wrap items-center gap-x-2.5">
               <li>
@@ -103,7 +103,7 @@ export const Heading = ({
         <h1 lang={lang} className={cx('enters', title.length > 110 ? 'max-w-text text-h2' : 'max-w-[24ch] text-h1')}>
           {title}
         </h1>
-        {children && <div className="enters stack mt-4 max-w-text text-lead [--after:1]">{children}</div>}
+        {children && <div className="enters stack mt-3 max-w-text text-lead [--after:1]">{children}</div>}
       </Page>
     </Band>
   </header>
@@ -116,19 +116,19 @@ export const Heading = ({
  * box of its own, because what sticks in a grid can climb over the row above it.
  */
 export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside?: ReactNode }) => (
-  <Body className="grid grid-cols-1 gap-8 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:grid-rows-[auto_1fr] beside:gap-x-14">
+  <Body className="grid grid-cols-1 gap-4 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:grid-rows-[auto_1fr] beside:gap-x-14">
     {/* `gap`, not `space-y`: that one also counts what is hidden on a phone. */}
     {first && (
-      <div className={cx('-mb-2 flex min-w-0 flex-col beside:col-start-2 beside:mb-0', !aside && 'beside:row-span-2')}>
-        <div className={cx('flex flex-col gap-5', !aside && 'side')}>{first}</div>
+      <div className={cx('flex min-w-0 flex-col beside:col-start-2', !aside && 'beside:row-span-2')}>
+        <div className={cx('flex flex-col gap-4', !aside && 'side')}>{first}</div>
       </div>
     )}
-    <div className="enters min-w-0 [--after:2] beside:col-start-1 beside:row-span-2 beside:row-start-1 [&>section+section]:mt-8 md:[&>section+section]:mt-11">
+    <div className="enters min-w-0 [--after:2] beside:col-start-1 beside:row-span-2 beside:row-start-1 [&>*+section]:mt-6 md:[&>*+section]:mt-8">
       {children}
     </div>
     {aside && (
       <div className={cx('flex min-w-0 flex-col beside:col-start-2', !first && 'beside:row-span-2')}>
-        <div className="side space-y-8">{aside}</div>
+        <div className="side space-y-4">{aside}</div>
       </div>
     )}
   </Body>
@@ -164,19 +164,19 @@ export const Small = ({ muted, className, ...rest }: ComponentProps<'p'> & { mut
 
 /** What a reader should know about the whole page, at its end. */
 export const Footnote = ({ children }: { children: ReactNode }) => (
-  <Small muted className="mt-8 max-w-text border-t border-hair pt-4">
+  <Small muted className="mt-5 max-w-text border-t border-hair pt-3">
     {children}
   </Small>
 );
 
 /** One entry of a list divided by thin lines, without a page of its own. `compact` is for side columns and long lists. */
 export const Row = ({ compact, className, ...rest }: ComponentProps<'li'> & { compact?: boolean }) => (
-  <li {...rest} className={cx('stack border-t border-hair', compact ? 'py-3' : 'py-4', className)} />
+  <li {...rest} className={cx('stack border-t border-hair', compact ? 'py-3' : 'py-4', 'last:pb-0', className)} />
 );
 
-/** A list whose entries have their own page. `two`: side by side where there is room. */
-export const Entries = ({ two, className, ...rest }: ComponentProps<'ul'> & { two?: boolean }) => (
-  <ul {...rest} className={cx('grid grid-cols-1 gap-3', two && 'sm:grid-cols-2', className)} />
+/** A list whose entries have their own page. `two`, `three`: how many side by side where there is room. */
+export const Entries = ({ two, three, className, ...rest }: ComponentProps<'ul'> & { two?: boolean; three?: boolean }) => (
+  <ul {...rest} className={cx(three ? 'tiles-three' : two ? 'tiles' : 'grid grid-cols-1 gap-3', className)} />
 );
 /** One of them: a sheet that is pressed anywhere. It holds one link, `Cover` or `TitleLink`. */
 export const Entry = ({ className, ...rest }: ComponentProps<'li'>) => <li {...rest} className={cx('entry stack', className)} />;
@@ -348,7 +348,7 @@ export const Inside = ({
 /** Older and newer pages of a list; nothing when it fits in one. */
 export const Pager = ({ page, pages, href }: { page: number; pages: number; href: (page: number) => string }) =>
   pages > 1 ? (
-    <nav aria-label="Páginas" className="mt-6 flex flex-wrap items-center gap-4">
+    <nav aria-label="Páginas" className="mt-5 flex flex-wrap items-center gap-4">
       {page > 1 && (
         <Inside rel="prev" href={href(page - 1)} alone>
           Más nuevas
@@ -413,21 +413,31 @@ export const whenOf = (milestone: Milestone) => (
   </>
 );
 
-/** Every outside link says it is one, and the address stays readable for people who cannot see the page. `alone`: as in `Inside`. */
+/**
+ * Every outside link says it is one, and the address stays readable for people who cannot see the page. `alone`: as in
+ * `Inside`. `apart`: its target takes room above, for one that comes under a text that may end in a phone.
+ */
 export const Outside = ({
   href,
   lang,
   alone,
+  apart,
   children,
   className = 'link',
 }: {
   href: string;
   lang?: string;
   alone?: boolean;
+  apart?: boolean;
   children: ReactNode;
   className?: string;
 }) => (
-  <a href={href} lang={lang} rel="noopener external" className={cx(alone && 'outside inline-block py-2.5', className)}>
+  <a
+    href={href}
+    lang={lang}
+    rel="noopener external"
+    className={cx(alone && 'outside inline-block py-2.5 text-balance', alone && (apart ? '-mb-1.5' : '-my-1.5'), className)}
+  >
     {children}
   </a>
 );

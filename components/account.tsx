@@ -3,7 +3,7 @@ import { followsOf, hasSaved, type FollowKind } from '@/lib/account';
 import { accountsOpen } from '@/lib/identity';
 import type { Story } from '@/lib/stories';
 import { visitor } from '@/lib/visitor';
-import { Field, input, Trap } from './forms';
+import { Field, MailBox, Trap } from './forms';
 import { PostForm } from './post-form';
 import { Button, Inside } from './ui';
 
@@ -22,7 +22,7 @@ export const WaysIn = ({ back, forget, error }: { back: string; forget?: boolean
     </p>
     <PostForm action="/api/cuenta/correo" className="space-y-4">
       <Field label="O con un enlace a tu correo" hint="Sin contraseña: te mandamos un enlace y lo abrís." error={error}>
-        {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
+        {(ids) => <MailBox {...ids} required />}
       </Field>
       <input type="hidden" name="volver" value={back} />
       {forget && <input type="hidden" name="para" value="borrar" />}

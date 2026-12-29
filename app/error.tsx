@@ -3,7 +3,7 @@
 /** Plain on purpose: it shows when something the other components need may be what failed. The help line stays. */
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <div className="mx-auto max-w-page space-y-4 px-5 py-10">
+    <div className="mx-auto max-w-page space-y-4 px-5 py-5">
       <h1 className="text-h1">Algo falló de nuestro lado</h1>
       <p>No es un problema de tu conexión. Probá de nuevo en un momento.</p>
       <p>

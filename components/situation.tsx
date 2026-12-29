@@ -46,9 +46,9 @@ export const Doorways = ({ about, ways }: { about: string; ways: Partial<Record<
 
 /** The guides, one card each. */
 export const SituationCards = ({ situations }: { situations: Situation[] }) => (
-  <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+  <ul className="tiles">
     {situations.map((situation) => (
-      <Card key={situation.slug} className="sm:last:odd:col-span-2">
+      <Card key={situation.slug}>
         <h3 className="text-h3">{situation.name}</h3>
         <p className="mb-3">{situation.summary}</p>
         <div className="mt-auto">
@@ -142,7 +142,7 @@ export function SituationPage({ situation, reader }: { situation: Situation; rea
   /** First aid: the ambulance goes before the line to talk, which on a phone is the first number of the page. */
   const body = phones[0] === '105';
   const emergency = (
-    <Emergency className={body ? undefined : 'mb-9'}>
+    <Emergency className={body ? undefined : 'mb-5'}>
       {phones.includes('105') && (
         <p>
           <Dialable>También podés llamar al 105, emergencia médica.</Dialable>
@@ -217,7 +217,7 @@ export function SituationPage({ situation, reader }: { situation: Situation; rea
 /** From the page of an addiction or a disorder: the guides for when it is happening now. */
 export const HappeningNow = ({ situations }: { situations: Situation[] }) =>
   situations.length > 0 && (
-    <Box title="Si está pasando ahora" className="mb-9">
+    <Box title="Si está pasando ahora" className="mb-5">
       <p>Qué hacer paso a paso, y por qué.</p>
       <ul className="space-y-4">
         {situations.map((situation) => (

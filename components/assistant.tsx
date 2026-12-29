@@ -411,7 +411,10 @@ export function Assistant({
         {chatsList()}
         {how('-ml-2.5')}
       </section>
-      <div className="flex min-h-[calc(100dvh-var(--spacing-header))] min-w-0 flex-col">
+      <div
+        data-room="Un chat ocupa la ventana y se escribe al pie"
+        className="flex min-h-[calc(100dvh-var(--spacing-header))] min-w-0 flex-col"
+      >
         <div
           data-chrome
           className="chat-bar top-header z-10 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 beside:hidden scriptless:hidden pinned:sticky"
@@ -451,7 +454,7 @@ export function Assistant({
           </div>
           {!talking && !arriving && <Questions title="Por ejemplo" questions={samples} onAsk={ask} />}
           {talking && (
-            <section aria-label="Conversación" className="space-y-7">
+            <section aria-label="Conversación" className="space-y-6">
               {turns.slice(0, question).map((turn, index) =>
                 turn.by === 'reader' ? (
                   <Asked key={index} turn={turn} />

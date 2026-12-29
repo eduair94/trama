@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { MayBeTold, NotForHelp } from '@/components/blocks';
-import { Field, input, Radios, Trap } from '@/components/forms';
+import { Field, input, MailBox, Radios, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
 import { Button, Columns, Heading, Mail, Notice, Outside } from '@/components/ui';
 import { pageMetadata } from '@/lib/metadata';
@@ -55,7 +55,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
         <div className="max-w-text space-y-5">
           {estado === 'enviado' && <Notice>Recibimos tu mensaje. Gracias.</Notice>}
           {error && <Notice tone="alert">No se envió: {error}</Notice>}
-          <PostForm action="/api/contacto" className="space-y-5">
+          <PostForm action="/api/contacto" className="space-y-3">
             <Radios
               legend="¿Qué querés hacer?"
               name="tipo"
@@ -63,10 +63,23 @@ export default async function Contact({ searchParams }: { searchParams: Search }
               checked={reviews ? 'revision' : 'error'}
             />
             <Field label="Página" hint="Si es sobre una página del sitio, su dirección. Podés dejarlo vacío.">
-              {(ids) => <input {...ids} name="sobre" defaultValue={about} maxLength={300} className={input} />}
+              {(ids) => (
+                <input {...ids} name="sobre" defaultValue={about} maxLength={300} placeholder="tramasalud.uy/ayuda" className={input} />
+              )}
             </Field>
             <Field label="Mensaje" error={estado === 'mensaje' ? ERRORS.mensaje : undefined}>
-              {(ids) => <textarea {...ids} name="mensaje" required minLength={10} maxLength={4000} rows={7} className={input} />}
+              {(ids) => (
+                <textarea
+                  {...ids}
+                  name="mensaje"
+                  required
+                  minLength={10}
+                  maxLength={4000}
+                  rows={7}
+                  placeholder="El teléfono de la guardia cambió: ahora es…"
+                  className={input}
+                />
+              )}
             </Field>
             <Field
               label="Correo"
@@ -75,15 +88,7 @@ export default async function Contact({ searchParams }: { searchParams: Search }
             >
               {(ids) => (
                 // The pattern asks for the same as the server, so a wrong address does not cost the message already written.
-                <input
-                  {...ids}
-                  type="email"
-                  name="correo"
-                  autoComplete="email"
-                  pattern=".+@.+\..+"
-                  title="Con esta forma: nombre@ejemplo.com"
-                  className={input}
-                />
+                <MailBox {...ids} pattern=".+@.+\..+" title="Con esta forma: nombre@correo.com" />
               )}
             </Field>
             <Trap />

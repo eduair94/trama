@@ -13,13 +13,20 @@ import { Field } from './forms';
 import { from, Moving } from './moving';
 import { Picker } from './picker';
 import { input } from './search-input';
-import { Button, Notice, Small, TitleLink } from './ui';
+import { Button, Entries, Entry, Notice, Small, TitleLink } from './ui';
 
 /*
  * The search and the cards of the directory. The address changes in place and only the cards that are missing are asked
  * for (`/api/psiquiatras`). The address is the only truth: the back button, a link of the header or a filter all end up
  * in `show`.
  */
+
+/** Where else to look when nobody is found. */
+const ELSEWHERE = [
+  ['/ayuda#atenderte', 'Cómo atenderte', 'Tu mutualista o ASSE tienen que darte atención en salud mental: los pasos para pedirla.'],
+  ['/servicios', 'Servicios y centros', 'Policlínicas, grupos y centros, con teléfono, precio y cómo se entra.'],
+  ['/psiquiatras/mapa', 'Mapa por departamento', 'Cuántos psiquiatras encontramos en cada departamento.'],
+] as const;
 
 /** Lists already seen, by address: the back button brings them at once and the page keeps its height. */
 const seen = new Map<string, Listing>();
@@ -201,7 +208,7 @@ export function Directory({ initial }: { initial: Listing }) {
   const more = addressOf(listing.filters, page + 1);
   const idOf = (index: number) => `persona-${index + 1}`;
   return (
-    <div className="grid grid-cols-1 gap-8 beside:grid-cols-[17rem_minmax(0,1fr)] beside:gap-10">
+    <div className="grid grid-cols-1 gap-5 beside:grid-cols-[17rem_minmax(0,1fr)] beside:gap-x-10">
       <section aria-labelledby="buscar" className="min-w-0">
         <form
           action="/psiquiatras"
@@ -229,6 +236,7 @@ export function Directory({ initial }: { initial: Listing }) {
                 value={words}
                 maxLength={80}
                 autoComplete="off"
+                placeholder="Rocha, Pérez…"
                 className={input}
                 onChange={(event) => {
                   const typed = event.target.value;
@@ -267,13 +275,22 @@ export function Directory({ initial }: { initial: Listing }) {
             </Notice>
           </div>
         )}
+        {!total && state !== 'asking' && (
+          <Entries three>
+            {ELSEWHERE.map(([href, name, detail]) => (
+              <Entry key={href}>
+                <TitleLink href={href} level={3}>
+                  {name}
+                </TitleLink>
+                <p>{detail}</p>
+              </Entry>
+            ))}
+          </Entries>
+        )}
         <ul
           // A search still waiting for the next letter would take the reader back from the person they just chose.
           onClickCapture={() => clearTimeout(typing.current)}
-          className={cx(
-            'relative grid grid-cols-1 gap-3 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
-            state === 'asking' && 'opacity-60 delay-150',
-          )}
+          className={cx('relative tiles-three transition-opacity', state === 'asking' && 'opacity-60 delay-150')}
         >
           <Moving>
             <AnimatePresence initial={false} mode="popLayout">

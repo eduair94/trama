@@ -51,7 +51,16 @@ function Kept({
             <label htmlFor={id} className="mb-1 block font-bold">
               Nombre nuevo
             </label>
-            <input id={id} name="nombre" defaultValue={chat.title} maxLength={60} autoFocus autoComplete="off" className={input} />
+            <input
+              id={id}
+              name="nombre"
+              defaultValue={chat.title}
+              maxLength={60}
+              placeholder="Trámites de mi madre"
+              autoFocus
+              autoComplete="off"
+              className={input}
+            />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button strong>Guardar</Button>

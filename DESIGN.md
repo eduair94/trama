@@ -91,7 +91,9 @@ thread runs through them. What it cannot say has its own title, never small prin
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide
 screen. The text stops at 42rem, because a longer line is hard to read, so the side column goes along with the reader
 (`.side`): a long page is never a column of text beside nothing. A page of plain text is a `TextPage`, which puts its own index
-there. `Heading symbol` puts the drawing of a subject on its band, only on a wide screen. A long list shows the first few
+there. What is short sits beside what is long, and a side column never goes on alone: `e2e/hollow.ts` looks for the largest empty
+field of each page, counting as full the way that `.side` travels, and `e2e/airy.ts` for the gaps from side to side.
+`Heading symbol` puts the drawing of a subject on its band, only on a wide screen. A long list shows the first few
 and says how many there are; on a phone, `Ways`, `PageIndex` and the footer fold. What stands beside something uses the variant
 `beside`, not `md`: with letters of double size it waits for a wider screen.
 
@@ -138,8 +140,8 @@ the bar. The ruler of `ReadingRuler` leaves a strip of light and never takes a p
 On a wide screen the header has three buttons (`Sections`), one for each thing a reader comes for. They share one panel,
 which goes from one to the next and says in a few words what each page holds. Under 64rem the same three groups are in
 `Menu`, as titles that open (`MenuGroups`): one at a time, first the one where the reader is, or the first one. Its pages go
-one under the other, 48 px each, and move up and down with the finger; the title of the open group stays on top meanwhile.
-Do not squeeze them so that everything fits at once: the owner asked for room (2026-12-28). Whoever signed in has `AccountMenu` there: go to the account, or sign out from any page. It never shows their address.
+one under the other, 44 px each and with nothing between them, and move up and down with the finger; the title of the open group stays on top meanwhile.
+The titles are 48 px high and the pages begin under their words. The owner asked for room on 2026-12-28 and for less of it, at the left and between rows, on 2026-12-29: 44 px is the floor. Whoever signed in has `AccountMenu` there: go to the account, or sign out from any page. It never shows their address.
 The lens is in the header from 30rem, and in `Menu` on a phone, where it leads to `/buscar`. In the header it opens `Finder`
 (also Ctrl+K): a box near the top that finds while one types. The arrows choose, Enter opens, and what is chosen has the
 tint of a selected thing. Whoever seems to be in danger sees a yellow strip with the phone over the results.
@@ -186,7 +188,7 @@ when it was not Trama's model.
 ## A line that opens
 
 `Details` is the only one. Its spaces are the same everywhere: 8 px between two of them, 12 px from the line to what it
-opens, 16 px at the sides and below, and 8 to 32 px to whatever comes next. `e2e/folds.spec.ts` measures them on the
+opens, 16 px at the sides and below (less when it holds links that are a full row: they bring their own space), and 8 to 32 px to whatever comes next. `e2e/folds.spec.ts` measures them on the
 public pages that have one.
 
 ## Limits

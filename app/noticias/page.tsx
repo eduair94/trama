@@ -61,7 +61,13 @@ export default async function News({ searchParams }: { searchParams: Search }) {
         </Small>
       </Heading>
       <Body>
-        <Filters action="/noticias" filters={filters} addressOf={addressOf} search="Buscar en las noticias" questions={[TOPIC_QUESTION]} />
+        <Filters
+          action="/noticias"
+          filters={filters}
+          addressOf={addressOf}
+          search={{ label: 'Buscar en las noticias', example: 'Vilardebó, presupuesto, ley…' }}
+          questions={[TOPIC_QUESTION]}
+        />
         {topic && (
           <div className="mt-4">
             <Follow kind="tema" id={topic} path={addressOf({ tema: topic, q: undefined })}>
@@ -74,7 +80,7 @@ export default async function News({ searchParams }: { searchParams: Search }) {
           {filters.q && ` con «${filters.q}»`}
         </Small>
         {stories.length ? (
-          <StoryList stories={stories} className="lg:grid-cols-2" />
+          <StoryList stories={stories} two />
         ) : (
           <p className="max-w-text">
             No hay notas con ese filtro. <Inside href="/noticias">Ver todas</Inside>

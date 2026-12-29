@@ -81,6 +81,28 @@ export default async function Services({ searchParams }: { searchParams: Search 
       />
     </Box>
   );
+  // Beside the list while there is one: with nothing found, it takes the place of what is missing.
+  const isEmpty = chosen && !found.length && !unsure.length;
+  const toAsk = (
+    <div id="elegir" className="scroll-mt-4">
+      <Box title="Qué preguntar antes de elegir">
+        <Bullets
+          items={[
+            '¿Está habilitado por el Ministerio de Salud Pública? ¿Pueden mostrarte la habilitación?',
+            '¿Quién dirige el tratamiento y qué profesionales trabajan ahí? ¿Con qué frecuencia te ven?',
+            '¿Cuánto cuesta por mes, qué incluye y qué se paga aparte?',
+            '¿Cómo son las visitas, las llamadas y las salidas?',
+            '¿Qué pasa si alguien se quiere ir antes?',
+            '¿Qué hacen ante una urgencia y a qué emergencia llaman?',
+            '¿Cómo coordinan con tu psiquiatra y con tu prestador?',
+          ]}
+        />
+        <p>
+          Si algo no está bien, <Inside href="/ayuda#reclamar">podés reclamar</Inside>.
+        </p>
+      </Box>
+    </div>
+  );
   return (
     <>
       <Heading path={isOwnPage(filters) ? addressOf(filters) : '/servicios'} title={titleOf(filters)} symbol="casa">
@@ -101,24 +123,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
           <>
             {!helpFirst && <HelpBox />}
             {chosen && start}
-            <div id="elegir" className="scroll-mt-4">
-              <Box title="Qué preguntar antes de elegir">
-                <Bullets
-                  items={[
-                    '¿Está habilitado por el Ministerio de Salud Pública? ¿Pueden mostrarte la habilitación?',
-                    '¿Quién dirige el tratamiento y qué profesionales trabajan ahí? ¿Con qué frecuencia te ven?',
-                    '¿Cuánto cuesta por mes, qué incluye y qué se paga aparte?',
-                    '¿Cómo son las visitas, las llamadas y las salidas?',
-                    '¿Qué pasa si alguien se quiere ir antes?',
-                    '¿Qué hacen ante una urgencia y a qué emergencia llaman?',
-                    '¿Cómo coordinan con tu psiquiatra y con tu prestador?',
-                  ]}
-                />
-                <p>
-                  Si algo no está bien, <Inside href="/ayuda#reclamar">podés reclamar</Inside>.
-                </p>
-              </Box>
-            </div>
+            {!isEmpty && toAsk}
             <Box title="Qué es esta lista" tone="wash">
               <p>No es una recomendación. Nadie paga por figurar y no probamos los servicios ni llamamos a los teléfonos.</p>
               <p>
@@ -135,13 +140,13 @@ export default async function Services({ searchParams }: { searchParams: Search 
           </>
         }
       >
-        {helpFirst && <HelpBox className="mb-9" />}
+        {helpFirst && <HelpBox className="mb-5" />}
         <Section id="buscar" title="Buscar">
           <Narrow
             action="/servicios"
             filters={filters}
             addressOf={addressOf}
-            search="Nombre, ciudad o tema"
+            search={{ label: 'Nombre, ciudad o tema', example: 'Salto, autismo, grupo…' }}
             questions={[
               {
                 name: 'tipo',
@@ -167,6 +172,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
                 </p>
               )}
             </Section>
+            {isEmpty && <div className="mt-5">{toAsk}</div>}
             {unsure.length > 0 && (
               <Section
                 id="sin-dato"
@@ -195,7 +201,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
               })}
             />
             {kindKeys.map((kind) => (
-              <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-8">
+              <Section key={kind} id={kind} title={KINDS[kind].label} className="mt-6">
                 <p>{KINDS[kind].about}</p>
                 <SomeOf kind={kind} />
               </Section>

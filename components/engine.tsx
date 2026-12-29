@@ -90,6 +90,7 @@ function KeyWay({ onChoose }: { onChoose: Choose }) {
               type={seen ? 'text' : 'password'}
               required
               maxLength={300}
+              placeholder="Pegá la clave acá"
               autoComplete="off"
               autoCapitalize="none"
               spellCheck={false}

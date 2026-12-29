@@ -32,8 +32,8 @@ export function Filters<Wanted extends object>({
   questions?: Question[];
   toggles?: Toggle[];
   addressOf: (filters: Wanted) => string;
-  /** The name of the box for words, when the list has one. */
-  search?: string;
+  /** The name of the box for words, when the list has one, and words that find something there. */
+  search?: { label: string; example: string };
 }) {
   const valuesOf = (name: string) => listOf((filters as Record<string, Several | undefined>)[name]);
   const [words = ''] = valuesOf('q');
@@ -49,7 +49,7 @@ export function Filters<Wanted extends object>({
       {search && (
         <div className="flex max-w-text flex-wrap items-end gap-2">
           <div className="min-w-0 grow">
-            <Field label={search}>{(ids) => <SearchInput {...ids} words={words} />}</Field>
+            <Field label={search.label}>{(ids) => <SearchInput {...ids} words={words} placeholder={search.example} />}</Field>
           </div>
           <Button strong className="min-h-12">
             Buscar

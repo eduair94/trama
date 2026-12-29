@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Emergency, HelpBox, Part, Report } from '@/components/blocks';
 import { Agreements, Comments, Gallery, Opinions, Precedents, Score } from '@/components/centre';
 import { Phones } from '@/components/service';
-import { Box, Columns, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
+import { Box, Columns, cx, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { centreBySlug, hasPoints } from '@/lib/inpatient';
 import { pageMetadata } from '@/lib/metadata';
 import { addressOf, findServices, KINDS, PEOPLE, RUN_BY, searchTitleOf, serviceBySlug, whereOf, type Service } from '@/lib/services';
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const Contact = ({ service }: { service: Service }) => (
-  <Box title="Contacto" className="mb-9">
+  <Box title="Contacto" className="mb-5">
     {service.phones.length > 0 && <Phones phones={service.phones} />}
     {service.hours && <p>{service.hours}</p>}
     {service.mail && (
@@ -102,7 +102,7 @@ export default async function ServicePage({ params }: Props) {
           </>
         )}
         {service.caveat && (
-          <Box title="Para tener en cuenta" tone="wash" className="mb-9">
+          <Box title="Para tener en cuenta" tone="wash" className="mb-5">
             <p>{service.caveat}</p>
           </Box>
         )}
@@ -118,7 +118,7 @@ export default async function ServicePage({ params }: Props) {
         )}
         {service.places.length > 0 && (
           <Section id="lugares" title="Dónde queda">
-            <ul>
+            <ul className={cx('grid gap-x-8', service.places.length > 1 && 'sm:grid-cols-2')}>
               {service.places.map((place) => (
                 <Row key={[place.name, place.address, place.city, place.department].join()} compact>
                   {place.name && <strong className="block">{place.name}</strong>}

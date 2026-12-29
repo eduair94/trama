@@ -70,9 +70,9 @@ export default function Help() {
         }
       >
         <Part id="lineas">
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <ul className="tiles">
             {LINES.slice(1).map((line) => (
-              <Card key={line.name} className="sm:last:odd:col-span-2">
+              <Card key={line.name}>
                 <h3 className="text-h3">{line.name}</h3>
                 <p className="flex flex-wrap gap-3">
                   {line.numbers.map((number, index) => (
@@ -97,8 +97,8 @@ export default function Help() {
             andá directo a la emergencia.
           </p>
           <Steps steps={CARE_STEPS} />
-          <Doors two doors={DOORS} className="mt-6" />
-          <Box tone="wash" className="mt-6">
+          <Doors two doors={DOORS} className="mt-5" />
+          <Box tone="wash" className="mt-5">
             <StepText step={YOUTH_CENTRES} />
           </Box>
         </Part>
@@ -108,7 +108,7 @@ export default function Help() {
         <Part id="acompanar">
           <Steps steps={COMPANY} />
           <Doors
-            className="mt-6"
+            className="mt-5"
             doors={[
               ['/que-hacer', 'Qué hacer en una crisis', 'Enojo, ideas de morir, consumo, voces: paso a paso, y por qué sirve cada paso.'],
               ['/familias', 'Guía para familiares', 'Cómo acompañar un trastorno mental y cómo hablar con su psiquiatra.'],
