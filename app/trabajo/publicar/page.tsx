@@ -8,6 +8,7 @@ import { today } from '@/lib/dates';
 import { JOB_KINDS, PROFESSIONS } from '@/lib/jobs';
 import { pageMetadata } from '@/lib/metadata';
 import { one, textFor, type Search } from '@/lib/requests';
+import { visitorIfKnown } from '@/lib/visitor';
 
 const PATH = '/trabajo/publicar';
 const ERRORS: Record<string, string> = {
@@ -25,6 +26,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 }
 
 export default async function Publish({ searchParams }: { searchParams: Search }) {
+  const mail = (await visitorIfKnown())?.email;
   const estado = one((await searchParams).estado);
   const error = textFor(ERRORS, estado);
   const wrong = (state: string) => (estado === state ? ERRORS[state] : undefined);
@@ -133,7 +135,7 @@ export default async function Publish({ searchParams }: { searchParams: Search }
                 {(ids) => <input {...ids} type="date" name="cierre" min={today()} className={input} />}
               </Field>
               <Field label="Tu correo" hint="Para avisarte cuando salga. No se publica, y lo borramos al año." error={wrong('contacto')}>
-                {(ids) => <MailBox {...ids} name="contacto" required placeholder="nombre@institucion.uy" />}
+                {(ids) => <MailBox {...ids} name="contacto" defaultValue={mail} required placeholder="nombre@institucion.uy" />}
               </Field>
               <Trap />
               <Small>

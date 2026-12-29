@@ -68,6 +68,22 @@ test('the list, the newsletter, the file with their data, and the way out', asyn
   expect((await page.context().cookies()).filter((cookie) => cookie.name.startsWith('__Host-'))).toEqual([]);
 });
 
+test('the forms start with the mail of the account, never about a ward nor after signing out', async ({ page }) => {
+  const mail = page.getByRole('main').getByRole('textbox', { name: /^(Correo|Tu correo)$/ });
+  const name = await enter(page);
+  for (const path of ['/contacto', '/profesionales/aportar', '/trabajo/publicar']) {
+    await page.goto(path);
+    await expect(mail, path).toHaveValue(`${name}@example.org`);
+  }
+  await page.goto('/contacto?sobre=%2Finternacion');
+  await expect(mail).toHaveValue('');
+  await page.goto('/cuenta');
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+  await expect(page.getByText('Cerraste la sesión.')).toBeVisible();
+  await page.goto('/contacto');
+  await expect(mail).toHaveValue('');
+});
+
 test('everything is deleted, here and in Firebase', async ({ page }) => {
   const name = await enter(page);
   await page.getByText('Borrar mi cuenta').click();

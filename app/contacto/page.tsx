@@ -6,6 +6,7 @@ import { Button, Columns, Heading, Mail, Notice, Outside } from '@/components/ui
 import { pageMetadata } from '@/lib/metadata';
 import { one, textFor, type Search } from '@/lib/requests';
 import { SITE } from '@/lib/site';
+import { visitorIfKnown } from '@/lib/visitor';
 
 const ERRORS: Record<string, string> = {
   mensaje: 'contanos un poco más, con diez letras alcanza.',
@@ -34,6 +35,8 @@ export default async function Contact({ searchParams }: { searchParams: Search }
   const reviews = one(search.tipo) === 'revision';
   const error = textFor(ERRORS, estado);
   const about = sobre.startsWith('/') ? sobre.slice(0, 300) : '';
+  // What is told about a ward is published without saying who wrote: whoever wants an answer writes their address.
+  const mail = about.startsWith('/internacion') ? undefined : (await visitorIfKnown())?.email;
   return (
     <>
       <Heading path="/contacto" title="Contacto">
@@ -83,12 +86,16 @@ export default async function Contact({ searchParams }: { searchParams: Search }
             </Field>
             <Field
               label="Correo"
-              hint="Sólo si querés que te respondamos. Podés dejarlo vacío."
+              hint={
+                mail
+                  ? 'Es el de tu cuenta, para responderte. Podés cambiarlo o borrarlo.'
+                  : 'Sólo si querés que te respondamos. Podés dejarlo vacío.'
+              }
               error={estado === 'correo' ? ERRORS.correo : undefined}
             >
               {(ids) => (
                 // The pattern asks for the same as the server, so a wrong address does not cost the message already written.
-                <MailBox {...ids} pattern=".+@.+\..+" title="Con esta forma: nombre@correo.com" />
+                <MailBox {...ids} defaultValue={mail} pattern=".+@.+\..+" title="Con esta forma: nombre@correo.com" />
               )}
             </Field>
             <Trap />
