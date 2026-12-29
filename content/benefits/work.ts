@@ -96,6 +96,7 @@ export const WORK: Benefit[] = [
   {
     slug: 'policias-incapacidad',
     name: 'Policías: tareas compatibles, subsidio y retiro por incapacidad',
+    searchTitle: 'Policías: subsidio y retiro por incapacidad',
     area: 'trabajo',
     where: [],
     summary:

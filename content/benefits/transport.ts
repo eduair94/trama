@@ -113,6 +113,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'montevideo-boletos-tratamiento-consumo',
     name: 'Boletos gratis durante un tratamiento por consumo de sustancias',
+    searchTitle: 'Boletos gratis en Montevideo por tratamiento de consumo',
     area: 'transporte',
     where: ['Montevideo'],
     summary:
@@ -221,6 +222,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'montevideo-boleto-jubilados-pensionistas',
     name: 'Boleto más barato para jubilados y pensionistas en Montevideo',
+    searchTitle: 'Boleto de jubilados y pensionistas en Montevideo',
     area: 'transporte',
     where: ['Montevideo'],
     summary:
@@ -272,6 +274,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'metropolitano-jubilacion-incapacidad',
     name: 'Mitad de precio en el ómnibus metropolitano con jubilación por incapacidad',
+    searchTitle: 'Boleto metropolitano a mitad de precio por incapacidad',
     area: 'transporte',
     where: ['Montevideo', 'Canelones', 'San José'],
     summary: 'Tarjeta STM con 50 % de descuento en las líneas metropolitanas para jubilados por incapacidad, sin edad mínima.',
@@ -312,6 +315,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'interdepartamental-jubilacion-incapacidad',
     name: 'Descuento en ómnibus interdepartamentales con jubilación por incapacidad',
+    searchTitle: 'Pasajes con descuento por jubilación por incapacidad',
     area: 'transporte',
     where: [],
     summary:
@@ -436,6 +440,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'pasajes-gratis-tratamiento-hospital-publico',
     name: 'Pasajes gratis para tratarte en un hospital público de otra ciudad',
+    searchTitle: 'Pasajes gratis para tratarte en un hospital público',
     area: 'transporte',
     where: [],
     summary:
@@ -594,6 +599,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'bps-pasajes-a-montevideo',
     name: 'Pasaje a Montevideo pago por el BPS para una evaluación o consulta',
+    searchTitle: 'BPS: pasaje a Montevideo para una consulta o evaluación',
     area: 'transporte',
     where: [],
     summary:
@@ -737,6 +743,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'canelones-boletos-discapacidad',
     name: 'Boletos gratis en Canelones para ir a rehabilitación, estudio o salud',
+    searchTitle: 'Boletos gratis en Canelones por discapacidad',
     area: 'transporte',
     where: ['Canelones'],
     summary: 'Boletos gratis dentro de Canelones para personas con discapacidad y para quien las acompaña.',
@@ -1069,6 +1076,7 @@ export const TRANSPORT: Benefit[] = [
   {
     slug: 'rivera-boleto-pasivos',
     name: 'Mitad de precio en ómnibus para jubilados y pensionistas de Rivera',
+    searchTitle: 'Boleto a mitad de precio para jubilados en Rivera',
     area: 'transporte',
     where: ['Rivera'],
     summary: 'Carné con 50 % de descuento en boletos dentro de Rivera para jubilados, pensionistas y mayores de 65.',

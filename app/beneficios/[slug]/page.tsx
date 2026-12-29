@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const benefit = benefitBySlug((await params).slug);
   return benefit
     ? pageMetadata(`/beneficios/${benefit.slug}`, {
-        title: benefit.name,
+        title: benefit.searchTitle ?? benefit.name,
         description: clip(`${benefit.summary} Requisitos, papeles y pasos.`, 170),
       })
     : { title: 'No encontramos ese beneficio' };

@@ -55,6 +55,7 @@ export const STUDY: Benefit[] = [
   {
     slug: 'ajustes-en-la-facultad',
     name: 'Ajustes para cursar y dar exámenes en la facultad o en magisterio',
+    searchTitle: 'Ajustes en la facultad por salud mental: cómo pedirlos',
     area: 'estudio',
     where: [],
     summary:

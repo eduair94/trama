@@ -23,6 +23,8 @@ export const areaKeys = Object.keys(AREAS) as Area[];
 export interface Benefit {
   slug: string;
   name: string;
+  /** For search results, when the name is longer than they show. */
+  searchTitle?: string;
   area: Area;
   /** Departments where it is given; none named means the whole country. */
   where: string[];

@@ -3,16 +3,23 @@ import { ImageResponse } from 'next/og';
 import { createElement } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { ShareCard } from '@/components/share-card';
+import { BENEFITS } from '@/content/benefits';
 import { PROCESSES } from '@/content/processes';
 import { cardAddress, cardOf, cardPath, CARD_SIZE, cardVersion, drawable } from '@/lib/cards';
 import { pageMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
 import { isPrivate } from '@/lib/share';
+import { TITLE_ROOM } from '@/lib/site';
 
 const files = globSync('app/**/page.tsx').map((file) => file.replaceAll('\\', '/'));
 const pathOf = (file: string) => file.replace(/^app/, '').replace(/\/page\.tsx$/, '') || '/';
 
 describe('pages', () => {
+  test('the title of each benefit fits in a search result: the rest would be cut', () => {
+    const cut = BENEFITS.filter(({ name, searchTitle }) => (searchTitle ?? name).length > TITLE_ROOM).map(({ slug }) => slug);
+    expect(cut).toEqual([]);
+  });
+
   test('each one with a fixed address is in the register, and nothing else is', () => {
     const fixed = files.map(pathOf).filter((path) => !path.includes('[') && !isPrivate(path));
     expect(Object.keys(PAGES).sort()).toEqual(fixed.sort());
