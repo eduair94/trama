@@ -20,6 +20,7 @@ import {
   jobBySlug,
   jobById,
   jobPath,
+  jobsToLookAt,
   keepJob,
   openJobs,
   placeOf,
@@ -39,6 +40,7 @@ import {
   parseFmed,
   parseImpo,
   parseInau,
+  NAMELESS,
   parsePortal,
   portalText,
   problemsOf,
@@ -196,7 +198,7 @@ describe('the portals, through the API', () => {
     ...more,
   });
   /** What the API answers to each search and to each offer; a number is an error with that status. */
-  const api = (list: PortalJob[], one: (id: string) => PortalJob | number = () => 404) => {
+  const api = (list: PortalJob[], one: (id: string) => PortalJob | number = () => 404, site = 'gallito', status = 200) => {
     vi.stubEnv('JOBS_API_KEY', 'de-prueba');
     const asked: string[] = [];
     vi.stubGlobal('fetch', async (address: string, init: RequestInit) => {
@@ -204,7 +206,7 @@ describe('the portals, through the API', () => {
       if (url.hostname !== 'empleos.checkleaked.cc') return new Response('', { status: 503 });
       expect(new Headers(init.headers).get('x-api-key')).toBe('de-prueba');
       asked.push(url.pathname + url.search);
-      if (url.pathname.endsWith('/search')) return Response.json({ jobs: url.searchParams.get('site') === 'gallito' ? list : [] });
+      if (url.pathname.endsWith('/search')) return Response.json({ jobs: url.searchParams.get('site') === site ? list : [] }, { status });
       const answer = one(url.pathname.split('/').at(-1)!);
       return typeof answer === 'number' ? new Response('{"error":"Job not found"}', { status: answer }) : Response.json(answer);
     });
@@ -236,6 +238,24 @@ describe('the portals, through the API', () => {
     expect(portalText(source('empleo-computrabajo'), found({ description, salary: 'A convenir' }))).toBe(
       'Sueldo: A convenir\nSe busca psicóloga.',
     );
+  });
+  test('the same call with more time moves the last day of the offer', async () => {
+    const list = (days: number) => [found({ deadline: addDays(today(), days) })];
+    const [first] = parsePortal(source('empleo-uruguay_concursa'), list(5));
+    const id = keepJob(offer({ url: first!.url, closes_on: first!.closes_on! }), 'open', { source: 'empleo-uruguay_concursa' });
+    api(list(20), undefined, 'uruguay_concursa');
+    await jobs();
+    expect(jobById(id)!.closes_on).toBe(addDays(today(), 20));
+    // A day before the one it has is not more time.
+    api(list(2), undefined, 'uruguay_concursa');
+    due();
+    await jobs();
+    expect(jobById(id)!.closes_on).toBe(addDays(today(), 20));
+  });
+  test('a portal that does not answer is left after three searches', async () => {
+    const asked = api([], undefined, 'gallito', 503);
+    await jobs();
+    expect(asked.filter((url) => url.includes('site=gallito'))).toHaveLength(3);
   });
   test('without the key they are not asked', async () => {
     const asked = api([]);
@@ -292,6 +312,7 @@ describe('checking what the model wrote', () => {
   test('anything it does not say is stopped', () => {
     expect(wrong({ closes_on: '2027-01-20' })).toContain('no está escrita en el aviso');
     expect(wrong({ closes_on: '19/01/2027' })).toContain('no está escrita');
+    for (const closes_on of ['0000-00-00', '2027-13-01', '2027-02-31']) expect(wrong({ closes_on })).toContain('no está escrita');
     expect(wrong({ summary: 'Pagan 85000 pesos.' })).toContain('85000');
     expect(wrong({ quote: 'Se busca una psicóloga con experiencia' })).toContain('no aparece textual');
     expect(wrong({ professions: [] })).toContain('profesiones');
@@ -332,6 +353,30 @@ describe('checking what the model wrote', () => {
       '2027-01-19',
       '2027-02-10',
     ]);
+  });
+  test('without a last day, the same words are another offer once the first one left the list', () => {
+    const undated = { ...good, closes_on: '' };
+    expect(settle(kept(), undated, '2026-12-29')).toBe('new');
+    expect(settle(kept(), undated, '2026-12-30')).toBe('twin');
+    expect(settle(kept(), undated, '2027-04-01')).toBe('new');
+  });
+  test('one that was taken down does not stop the one published again', () => {
+    const undated = { ...good, closes_on: '' };
+    settle(kept(), undated, '2026-12-29');
+    run("UPDATE jobs SET missing_since = '2026-12-29'");
+    expect(settle(kept(), undated, '2026-12-30')).toBe('new');
+  });
+  test('two that do not say who hires are two', () => {
+    const nameless = { ...good, employer: NAMELESS };
+    expect(settle(kept(), nameless, '2026-12-29')).toBe('new');
+    expect(settle(kept(), nameless, '2026-12-29')).toBe('new');
+  });
+  test('one that another source extends is of that source from then on', () => {
+    settle(kept({ source: 'empleo-gallito' }), { ...good, reference: '7/2026' }, '2026-12-29');
+    settle(kept(), { ...good, reference: '7/2026', closes_on: '2027-02-10' }, '2026-12-29');
+    expect(all('SELECT source FROM jobs')).toEqual([{ source: 'empleo-impo' }]);
+    // The gazette has no name of its own for it: nobody asks a portal for an offer without one.
+    expect(jobsToLookAt('empleo-impo')).toEqual([]);
   });
   test('what closed, or comes without a day from a list that keeps old calls, is not shown', () => {
     expect(settle(kept(), good, '2027-01-20')).toBe('off');
@@ -388,7 +433,7 @@ describe('the alert', () => {
     expect(all('SELECT id FROM job_alerts')).toEqual([]);
   });
   test('says what is wrong, and does not tell a program that it was found out', async () => {
-    expect(await send(ask, { correo: 'ana', profesion: 'psicologia' })).toBe('/trabajo?estado=correo#avisos');
+    expect(await send(ask, { correo: 'ana', profesion: 'psicologia' })).toBe('/trabajo?profesion=psicologia&estado=correo#avisos');
     expect(await send(ask, { correo: 'ana@example.org' })).toBe('/trabajo?estado=profesion#avisos');
     expect(await send(ask, { correo: 'ana@example.org', profesion: 'psicologia', sitio: 'x' })).toBe('/trabajo?estado=pendiente');
     expect(await send(confirm, { t: 'nada' })).toBe('/trabajo?estado=vencida#avisos');
@@ -457,7 +502,7 @@ describe('sending', () => {
     for (let n = 0; n < 65; n++) subscribe(`p${n}@example.org`);
     open();
     await sendOffers(NOON);
-    expect(state.mails).toHaveLength(60);
+    expect(state.mails).toHaveLength(40);
   });
 });
 
@@ -512,6 +557,7 @@ describe('an offer from an institution', () => {
     expect(await wrong({ profesion: 'inventada' })).toBe('profesion');
     expect(await wrong({ cierre: addDays(today(), -1) })).toBe('cierre');
     expect(await wrong({ cierre: '2027-02-31' })).toBe('cierre');
+    expect(await wrong({ cierre: '2027-13-01' })).toBe('cierre');
     expect(await wrong({ contacto: 'ana' })).toBe('contacto');
     expect(await wrong({ sitio: 'x' })).toBe('enviada');
     expect(waitingJobs()).toEqual([]);

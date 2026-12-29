@@ -173,11 +173,14 @@ export const publishJob = (id: number) =>
 export const jobsToLookAt = (source: string, day = today()) =>
   all<{ id: number; ref: string }>(
     `SELECT jobs.id, job_notices.ref FROM jobs JOIN job_notices ON job_notices.url = jobs.url
-     WHERE jobs.source = ? AND jobs.state = 'open' AND coalesce(closes_on, date(jobs.published_on, ?)) >= ?`,
+     WHERE jobs.source = ? AND job_notices.ref <> '' AND jobs.state = 'open' AND coalesce(closes_on, date(jobs.published_on, ?)) >= ?`,
     source,
     `+${UNDATED_DAYS} days`,
     day,
   );
+/** Its source gives it more time: whoever looks at it must see the last day it has now. */
+export const extendJob = (url: string, closes_on: string) =>
+  void run('UPDATE jobs SET closes_on = ?, updated_at = ? WHERE url = ? AND closes_on < ?', closes_on, now(), url, closes_on);
 export const noteMissing = (id: number, missing: boolean, day = today()) =>
   void run('UPDATE jobs SET missing_since = CASE WHEN ? THEN coalesce(missing_since, ?) END WHERE id = ?', missing ? 1 : 0, day, id);
 export const hideJob = (id: number) =>

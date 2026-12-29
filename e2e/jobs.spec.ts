@@ -14,6 +14,16 @@ test('from an offer to the alert, with its profession already marked', async ({ 
   await expect(page.locator('main').getByRole('status')).toContainText('Te mandamos un correo');
 });
 
+test('what is wrong is told where it is, and what was written stays', async ({ page }) => {
+  await visit(page, '/trabajo?profesion=psiquiatria');
+  const alert = page.locator('form').filter({ has: page.getByLabel('Tu correo') });
+  await page.getByLabel('Tu correo').fill('ana@example.org');
+  await alert.getByRole('checkbox', { name: 'Psiquiatría' }).uncheck();
+  await alert.getByRole('button', { name: 'Avisame' }).click();
+  await expect(page.locator('main').getByRole('alert')).toBeFocused();
+  await expect(page.getByLabel('Tu correo')).toHaveValue('ana@example.org');
+});
+
 test('an offer that closed is not on the list', async ({ page }) => {
   await page.goto('/trabajo');
   await expect(page.locator('main')).not.toContainText('ya cerró');

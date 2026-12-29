@@ -59,7 +59,11 @@ export interface Question {
   title: string;
   /** How it reads while nothing is chosen. */
   none: string;
-  groups: { label?: string; options: Choice[] }[];
+  groups: {
+    label?: string;
+    options: Choice[]; /** The answers tell something about the reader: whoever measures the site does not see them pressed. */
+    unmeasured?: boolean;
+  }[];
   /** What to know about the answers. */
   note?: string;
 }

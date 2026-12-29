@@ -61,7 +61,8 @@ describe('pages', () => {
     expect(Object.keys(DESERVED).filter((one) => !found.includes(one))).toEqual([]);
   });
   test('every box to write in shows an example', () => {
-    const NOT_WRITTEN_IN = /type="(?:hidden|radio|checkbox|file|password)"|type=\{type\}|readOnly|\{\.\.\.rest\}/;
+    // A box for a date shows how it is written by itself, and no browser shows an example in it.
+    const NOT_WRITTEN_IN = /type="(?:hidden|radio|checkbox|file|password|date)"|type=\{type\}|readOnly|\{\.\.\.rest\}/;
     const EMPTY_ON_PURPOSE = ['name="sitio"', 'name={field}'];
     const boxes = globSync('{app,components}/**/*.tsx').flatMap((file) =>
       [...readFileSync(file, 'utf8').matchAll(/<(?:input|textarea)\b[\s\S]*?\/>/g)].map(([box]) => ({ file, box })),

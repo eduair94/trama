@@ -68,9 +68,15 @@ export default async function Jobs({ searchParams }: { searchParams: Search }) {
             filters={filters}
             addressOf={jobsAt}
             questions={[
-              { name: 'profesion', title: 'Profesión', none: 'Todas', groups: [{ options: choicesOf(PROFESSIONS) }] },
-              { name: 'clase', title: 'Tipo de trabajo', none: 'Cualquiera', groups: [{ options: choicesOf(JOB_KINDS) }] },
-              { name: 'donde', title: 'Dónde', none: 'Todo el país', groups: [{ options: namesOf(JOB_DEPARTMENTS) }] },
+              { unmeasured: true, name: 'profesion', title: 'Profesión', none: 'Todas', groups: [{ options: choicesOf(PROFESSIONS) }] },
+              {
+                unmeasured: true,
+                name: 'clase',
+                title: 'Tipo de trabajo',
+                none: 'Cualquiera',
+                groups: [{ options: choicesOf(JOB_KINDS) }],
+              },
+              { unmeasured: true, name: 'donde', title: 'Dónde', none: 'Todo el país', groups: [{ options: namesOf(JOB_DEPARTMENTS) }] },
             ]}
           />
           {jobs.length ? (
@@ -124,8 +130,6 @@ export default async function Jobs({ searchParams }: { searchParams: Search }) {
         </div>
       </Body>
       <JobAlert
-        // What was chosen above is what one wants to hear of, also without a new page.
-        key={jobsAt(filters)}
         error={Object.hasOwn(FAILED, estado) ? FAILED[estado] : undefined}
         wants={{
           professions: professionKeys.filter((key) => listOf(filters.profesion).includes(key)),

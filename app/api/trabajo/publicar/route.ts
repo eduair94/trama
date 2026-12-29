@@ -1,11 +1,9 @@
-import { addDays, today } from '@/lib/dates';
+import { addDays, isDay, today } from '@/lib/dates';
 import { wantsFrom } from '@/lib/job-alerts';
 import { jobKindKeys, keepJob } from '@/lib/jobs';
 import { tellOwner } from '@/lib/messages';
 import { answerForm, field, formOf, isOwnForm, tooMany } from '@/lib/requests';
 import { isEmail } from '@/lib/subscribers';
-
-const isDay = (text: string) => /^\d{4}-\d\d-\d\d$/.test(text) && addDays(text, 0) === text;
 
 /** An offer from an institution. It waits in the review panel: nothing of it is seen until a person approves it. */
 export async function POST(request: Request) {

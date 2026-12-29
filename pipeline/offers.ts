@@ -9,7 +9,7 @@ import { ANSWER, escape, frame, renderConfirmation, SANS, signature } from './ne
 import { isWakingHour, startOfDay } from './notify';
 
 /** Of the 100 mails a day of the provider: the newsletter and the confirmations need their part. Whoever is left out goes first tomorrow. */
-const PER_DAY = 60;
+const PER_DAY = 40;
 /** Offers written out in a mail; the rest are one press away. */
 const SHOWN = 10;
 
@@ -21,6 +21,7 @@ export const renderAlertConfirmation = (token: string) =>
     asked: 'Alguien pidió recibir en este correo avisos de ofertas de trabajo en salud mental, o cambiar los que ya recibe.',
     button: 'Ver y confirmar',
     subject: 'Confirmá tus avisos de trabajo',
+    otherwise: 'sin tu confirmación no cambia nada, y no te vamos a escribir por este pedido.',
   });
 
 export function renderOffers({ token, jobs }: Pick<Due, 'token' | 'jobs'>): Omit<Mail, 'to'> {

@@ -21,6 +21,9 @@ export const dayOf = (moment: Date | string) => dayFormat.format(new Date(moment
 export const today = () => dayOf(new Date());
 export const addDays = (day: string, days: number) =>
   new Date(Date.parse(`${day}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+/** Whether a text is a day that exists: neither "2027-02-31" nor "2027-13-01". */
+export const isDay = (text: string) =>
+  /^\d{4}-\d\d-\d\d$/.test(text) && !Number.isNaN(Date.parse(`${text}T12:00:00Z`)) && addDays(text, 0) === text;
 export const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000);
 /** 0 is Sunday. */

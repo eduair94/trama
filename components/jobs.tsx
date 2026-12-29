@@ -55,14 +55,19 @@ export const JobAlert = ({ error, wants }: { error?: { field: 'mail' | 'professi
           Recibí las ofertas por correo
         </h2>
         {mailReady() ? (
-          <PostForm action="/api/trabajo/avisos" className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14">
+          <PostForm
+            data-unmeasured
+            action="/api/trabajo/avisos"
+            className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14"
+          >
             <div className="space-y-3">
               <p>Te escribimos sólo cuando aparece algo para vos, y una vez por día como máximo. No hace falta registrarse.</p>
               <Field label="Tu correo" error={error?.field === 'mail' ? error.says : undefined}>
                 {(ids) => <MailBox {...ids} required />}
               </Field>
             </div>
-            <div className="space-y-3 md:col-start-2 md:row-span-2 md:row-start-1">
+            {/* What the list was narrowed to is what one wants to hear of, also without a new page; the address written stays. */}
+            <div key={JSON.stringify(wants)} className="space-y-3 md:col-start-2 md:row-span-2 md:row-start-1">
               <Checks legend="Tu profesión" name="profesion" options={PROFESSIONS} checked={wants.professions ?? []} inline />
               {error && error.field !== 'mail' && (
                 <p role="alert" className="font-bold">

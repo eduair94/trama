@@ -1330,8 +1330,12 @@ html:has(.reader-bar) {
  */
 @layer components {
   /* What a list is narrowed with never touches the list: the space is of the piece, so that no page can forget it. */
-  .filters:not(:last-child) {
-    margin-bottom: --spacing(5);
+  .filters {
+    /* The row of what is chosen pulls itself up while it is empty: that stays inside, and does not eat this space. */
+    display: flow-root;
+    &:not(:last-child) {
+      margin-bottom: --spacing(5);
+    }
   }
   .stack > * + :not(a) {
     margin-top: --spacing(2);

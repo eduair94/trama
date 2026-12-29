@@ -83,15 +83,16 @@ const NEWSLETTER = {
   asked: 'Alguien pidió recibir el boletín semanal de Trama en este correo.',
   button: 'Confirmar suscripción',
   subject: 'Confirmá tu suscripción a Trama',
+  otherwise: 'borramos el correo a los 7 días.',
 };
 /** The mail that proves that an address belongs to who typed it, for the newsletter unless told otherwise. */
-export function renderConfirmation(token: string, { path, asked, button, subject } = NEWSLETTER): Omit<Mail, 'to'> {
+export function renderConfirmation(token: string, { path, asked, button, subject, otherwise } = NEWSLETTER): Omit<Mail, 'to'> {
   const url = absolute(`${path}?t=${token}`);
-  const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">${escape(subject)}</h1><p>${escape(asked)} Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">${escape(button)}</a></p><p>Si no fuiste vos, no hagas nada: borramos el correo a los 7 días.</p></div>`;
+  const body = `<div style="padding:22px 24px"><h1 style="${SANS};font-size:26px;margin:0 0 12px">${escape(subject)}</h1><p>${escape(asked)} Si fuiste vos, confirmalo:</p><p><a href="${url}" style="${SANS};display:inline-block;background:#1443ad;color:#ffffff;padding:12px 20px;font-weight:bold">${escape(button)}</a></p><p>Si no fuiste vos, no hagas nada: ${escape(otherwise)}</p></div>`;
   return {
     subject,
     html: frame(subject, 'Un paso y listo.', body, `${ANSWER} ${escape(signature())}`),
-    text: `${asked} Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: borramos el correo a los 7 días.\n\n${ANSWER}\n${signature()}`,
+    text: `${asked} Si fuiste vos, confirmalo acá:\n${url}\n\nSi no fuiste vos, no hagas nada: ${otherwise}\n\n${ANSWER}\n${signature()}`,
   };
 }
 

@@ -1,12 +1,14 @@
 import * as cheerio from 'cheerio';
 import { z } from 'zod';
 import { figures, harmIn, knownFigures } from '@/lib/careful';
-import { addDays, dayOf, today } from '@/lib/dates';
+import { addDays, dayOf, isDay, today } from '@/lib/dates';
 import { all, now, run } from '@/lib/db';
 import {
   JOB_DEPARTMENTS,
   jobKindKeys,
   JOB_KINDS,
+  extendJob,
+  isGone,
   jobsToLookAt,
   keepJob,
   lastDay,
@@ -34,6 +36,8 @@ export interface Notice {
   published_on: string;
   /** How its source calls it, when its page is not what we read. */
   ref?: string;
+  /** Its last day, when the list has it apart from the text. */
+  closes_on?: string;
 }
 
 const tidy = (text: string) =>
@@ -111,8 +115,10 @@ export function parseFmed(html: string, base: string, day = today()): Notice[] {
       const days = call
         .find('.field--name-field-plazo-de-inscripcion time[datetime]')
         .toArray()
-        .map((time) => dayOf($(time).attr('datetime')!).split('-').reverse().join('/'));
-      const term = days.length === 2 ? `Inscripción: del ${days[0]} al ${days[1]}` : '';
+        .map((time) => dayOf($(time).attr('datetime')!));
+      const [first, last] = days.length === 2 ? days : [];
+      const written = (day: string) => day.split('-').reverse().join('/');
+      const term = first && last ? `Inscripción: del ${written(first)} al ${written(last)}` : '';
       return [
         {
           url: cleanUrl(href, base),
@@ -120,6 +126,7 @@ export function parseFmed(html: string, base: string, day = today()): Notice[] {
           body: ['Facultad de Medicina, Universidad de la República', title, term].filter(Boolean).join('\n'),
           whole: false,
           published_on: day,
+          ...(last && { closes_on: last }),
         },
       ];
     });
@@ -169,7 +176,9 @@ const SEARCHES = [
   'adicciones',
   'enfermer',
 ];
-const askPortal = <T>(url: string) => fetchJson<T>(url, { headers: { 'x-api-key': process.env.JOBS_API_KEY ?? '' } }, 60_000);
+const askPortal = <T>(url: string) => fetchJson<T>(url, { headers: { 'x-api-key': process.env.JOBS_API_KEY ?? '' } }, 30_000);
+/** After these many searches in a row without an answer, the portal is not there: the run has other things to do. */
+const GIVE_UP = 3;
 
 /** A moment is a day in Uruguay; a day on its own already is one, and must not move to the one before. */
 const dayFrom = (value: string) => (/^\d{4}-\d\d-\d\d$/.test(value) ? value : dayOf(value));
@@ -192,7 +201,17 @@ export function parsePortal(source: JobSource, found: PortalJob[], day = today()
       job.location && `Lugar: ${oneLine(job.location)}`,
       closes_on && `Último día para anotarse: ${closes_on.split('-').reverse().join('/')}`,
     ];
-    return [{ url: cleanUrl(job.url), title, body: says.filter(Boolean).join('\n'), whole: false, published_on, ref: job.id }];
+    return [
+      {
+        url: cleanUrl(job.url),
+        title,
+        body: says.filter(Boolean).join('\n'),
+        whole: false,
+        published_on,
+        ref: job.id,
+        ...(closes_on && { closes_on }),
+      },
+    ];
   });
 }
 
@@ -206,23 +225,30 @@ export function portalText({ endsAt }: JobSource, { salary, contract, descriptio
 async function readPortal(source: JobSource) {
   const found: PortalJob[] = [];
   const failed: string[] = [];
+  let asked = 0;
+  let inARow = 0;
   // One after the other: behind the API there is a site that answers us for free.
-  for (const words of SEARCHES)
+  for (const words of SEARCHES) {
+    if (inARow === GIVE_UP) break;
+    asked++;
     try {
       const list = new URL('search', source.url);
       list.search = String(new URLSearchParams({ site: source.url.split('/').at(-1)!, q: words, limit: '50' }));
       const { jobs, errors } = await askPortal<{ jobs: PortalJob[]; errors?: unknown[] }>(list.toString());
       if (errors?.length) throw new Error(JSON.stringify(errors).slice(0, 120));
       found.push(...jobs);
+      inARow = 0;
     } catch (error) {
       failed.push((error as Error).message);
+      inARow++;
     }
-  if (failed.length > SEARCHES.length / 2) throw new Error(`${failed.length} búsquedas sin respuesta: ${failed[0]}`);
+  }
+  if (failed.length > asked / 2) throw new Error(`${failed.length} búsquedas sin respuesta: ${failed[0]}`);
   const notices = parsePortal(source, found);
   const gone = await lookAgain(source, new Set(found.map(({ id }) => id)));
   const told = [failed.length && `${failed.length} búsquedas sin respuesta`, gone && `${gone} que ya no están`].filter(Boolean).join(', ');
   // A portal may have nothing for this field: that it answered is what tells that it was read.
-  return { notices, listed: found.length || SEARCHES.length - failed.length, told };
+  return { notices, listed: found.length || asked - failed.length, told };
 }
 
 /** Asks for each offer on our list that the portal did not bring: the private ones close without saying when. */
@@ -233,7 +259,8 @@ async function lookAgain(source: JobSource, found: Set<string>) {
       if (!found.has(ref)) await askPortal(`${source.url}/${encodeURIComponent(ref)}`);
       noteMissing(id, false);
     } catch (error) {
-      if (!(error instanceof HttpError && error.status === 404)) continue;
+      // Anything else is not an answer about this offer, nor will there be one about the next.
+      if (!(error instanceof HttpError && error.status === 404)) break;
       noteMissing(id, true);
       gone++;
     }
@@ -276,8 +303,9 @@ const FIELD =
 export const isOfTheField = (text: string) => FIELD.test(plain(text));
 
 const MAX_TEXT = 12_000;
-const saveNotice = (source: string, notice: Notice) =>
-  Number(
+function saveNotice(source: string, notice: Notice) {
+  if (notice.closes_on) extendJob(notice.url, notice.closes_on);
+  return Number(
     run(
       `INSERT INTO job_notices (source, url, ref, title, body, ready, published_on, seen_at, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (url) DO NOTHING`,
@@ -292,6 +320,7 @@ const saveNotice = (source: string, notice: Notice) =>
       notice.whole && !isOfTheField(notice.body) ? 'off' : 'new',
     ).changes,
   );
+}
 
 interface Kept {
   id: number;
@@ -346,6 +375,9 @@ const options = (entries: Record<string, string>) =>
   Object.entries(entries)
     .map(([key, label]) => `${key} = ${label}`)
     .join('; ');
+/** What the model writes for whoever does not say who they are: two of them are not the same one. */
+export const NAMELESS = 'Empresa que no da su nombre';
+
 export const SYSTEM = `Trabajás para Trama, un sitio público uruguayo sobre salud mental. Tiene una lista de ofertas de trabajo para profesionales de la salud mental en Uruguay. Recibís un aviso y decidís si va en la lista. Si va, lo resumís.
 
 VA (offer = true):
@@ -363,7 +395,7 @@ Ante la duda, no va.
 CÓMO SE RESUME:
 - Español de Uruguay, claro y sobrio. Sin elogios, sin signos de exclamación y sin guiones largos.
 - title: el puesto y dónde, con las formas que incluyan a cualquier persona cuando el aviso las usa. Sin mayúsculas sostenidas, sin siglas de escalafón ni grado.
-- employer: la dependencia y después la institución, por ejemplo «Facultad de Psicología, Universidad de la República». Si el aviso no dice quién contrata o pone «Confidencial», escribí «Empresa que no da su nombre».
+- employer: la dependencia y después la institución, por ejemplo «Facultad de Psicología, Universidad de la República». Si el aviso no dice quién contrata o pone «Confidencial», escribí «${NAMELESS}».
 - summary: qué se hace, cuántos puestos y horas si lo dice, y qué se pide. Sólo lo que está en el aviso. No escribas teléfonos, correos, enlaces, nombres de personas ni la fecha de cierre: el sitio la muestra aparte.
 - professions: a quiénes está abierto. Usá "otra" sólo si se pide una profesión que no está en la lista. Valores: ${options(PROFESSIONS)}.
 - kind: ${options(JOB_KINDS)}. Un cargo docente de la universidad es docencia aunque también atienda.
@@ -384,7 +416,6 @@ export function isWritten(day: string, text: string) {
   return digits.test(said) || [...said.matchAll(words)].some(([, written]) => !written || Number(written) === year);
 }
 
-const isDay = (text: string) => /^\d{4}-\d\d-\d\d$/.test(text) && addDays(text, 0) === text;
 /** What code can tell is wrong in a summary, as sentences the model can act on. */
 export function problemsOf(summary: Summary, notice: Pick<Kept, 'title' | 'body' | 'published_on'>) {
   const text = `${notice.title}\n${notice.body}`;
@@ -410,26 +441,29 @@ export function problemsOf(summary: Summary, notice: Pick<Kept, 'title' | 'body'
 }
 
 const same = (a: string, b: string) => plain(a) === plain(b);
-/** An offer we already have, from another source or from a second notice of the same call. */
-export function twinOf(offer: Offer) {
-  const rows = all<{
-    id: number;
-    title: string;
-    employer: string;
-    reference: string;
-    professions: string;
-    kind: string;
-    closes_on: string | null;
-  }>(
-    'SELECT id, title, employer, reference, professions, kind, closes_on FROM jobs WHERE url = ? OR closes_on IS ? OR (reference <> ? AND reference = ?)',
+interface Twin extends Pick<Offer, 'title' | 'employer' | 'reference' | 'kind' | 'closes_on' | 'published_on'> {
+  id: number;
+  professions: string;
+  missing_since: string | null;
+}
+/**
+ * An offer we already have, from another source or from a second notice of the same call. Without a last day, only while
+ * the first one is still on the list: the same words months later are another opening.
+ */
+export function twinOf(offer: Offer, day = today()) {
+  if (same(offer.employer, NAMELESS)) return undefined;
+  const rows = all<Twin>(
+    `SELECT id, title, employer, reference, professions, kind, closes_on, published_on, missing_since FROM jobs
+     WHERE url = ? OR closes_on IS ? OR (reference <> '' AND reference = ?)`,
     offer.url,
     offer.closes_on,
-    '',
     offer.reference,
   );
+  const isCurrent = (one: Twin) => one.closes_on !== null || (lastDay(one) >= day && !isGone(one, day));
   return rows.find(
     (one) =>
       same(one.employer, offer.employer) &&
+      isCurrent(one) &&
       ((same(one.title, offer.title) && one.closes_on === offer.closes_on) ||
         (offer.reference !== '' &&
           one.reference === offer.reference &&
@@ -461,11 +495,18 @@ export function settle(notice: Kept, summary: Summary, day = today()) {
     close(notice.id, 'off', 'no dice hasta cuándo, y su lista guarda llamados viejos');
   else if (lastDay(offer) < day) close(notice.id, 'off', 'ya cerró');
   else {
-    const twin = twinOf(offer);
+    const twin = twinOf(offer, day);
     if (twin) {
       // The same call with more time: whoever looks at it must see the last day it has now.
       if (offer.closes_on && twin.closes_on && offer.closes_on > twin.closes_on)
-        run('UPDATE jobs SET closes_on = ?, url = ?, updated_at = ? WHERE id = ?', offer.closes_on, offer.url, now(), twin.id);
+        run(
+          'UPDATE jobs SET closes_on = ?, url = ?, source = ?, missing_since = NULL, updated_at = ? WHERE id = ?',
+          offer.closes_on,
+          offer.url,
+          notice.source,
+          now(),
+          twin.id,
+        );
       close(notice.id, 'used', `la misma oferta que ${twin.id}`);
       return 'twin';
     }
