@@ -7,6 +7,7 @@ import { CONTRIBUTIONS, isContribution, type Contribution } from '@/lib/contribu
 import { pageMetadata } from '@/lib/metadata';
 import { one, textFor, type Search } from '@/lib/requests';
 import { SITE } from '@/lib/site';
+import { visitorIfKnown } from '@/lib/visitor';
 
 const PATH = '/profesionales/aportar';
 const PARTS = {
@@ -30,6 +31,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 
 export default async function Contribute({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
+  const mail = (await visitorIfKnown())?.email;
   const estado = one(search.estado);
   const tipo = one(search.tipo);
   const chosen: Contribution = isContribution(tipo) ? tipo : 'correccion';
@@ -127,10 +129,10 @@ export default async function Contribute({ searchParams }: { searchParams: Searc
             </Field>
             <Field
               label="Correo"
-              hint="Sólo si querés que te respondamos. No lo publicamos."
+              hint={`${mail ? 'Es el de tu cuenta, para responderte. Podés cambiarlo o borrarlo.' : 'Sólo si querés que te respondamos.'} No lo publicamos.`}
               error={estado === 'correo' ? ERRORS.correo : undefined}
             >
-              {(ids) => <MailBox {...ids} pattern=".+@.+\..+" title="Con esta forma: nombre@correo.com" />}
+              {(ids) => <MailBox {...ids} defaultValue={mail} pattern=".+@.+\..+" title="Con esta forma: nombre@correo.com" />}
             </Field>
             <Field label="Tu nombre" hint="Sólo si querés que te nombremos cuando usemos tu aporte. Vacío, no decimos quién fue.">
               {(ids) => (

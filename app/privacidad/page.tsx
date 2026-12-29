@@ -245,6 +245,8 @@ export default async function Privacy() {
       <p>
         Lo que mandás por el formulario lo guardamos nosotros, con tu correo, tu nombre y en qué trabajás si los dejaste, y con lo que te
         respondemos. Lo borramos al año.
+        {accountsOpen() &&
+          ' Si entraste con tu cuenta, el correo ya viene escrito y lo podés borrar antes de mandar. Cuando escribís desde la página de un lugar de internación viene vacío.'}
       </p>
       <p>
         Si nos contás algo de un lugar de internación y no lo podemos confirmar, podemos ponerlo en su ficha como comentario anónimo: con
