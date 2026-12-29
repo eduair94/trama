@@ -107,6 +107,10 @@ export const THEME_COUNTS = (Object.keys(THEMES) as ThemeKey[])
   })
   .sort((a, b) => b.all - a.all);
 
+/** Whoever signs, for a line of text: some works carry dozens of names, and the search and the CSV have them all. */
+export const signedBy = ({ authors }: Work, most = 6) =>
+  authors.length > most ? `${authors.slice(0, most).join(', ')} y otros` : authors.join(', ');
+
 const includesAll = (text: string, words: string[]) => words.every((word) => text.includes(word));
 
 /** How many works carry each value of a list, most first. */

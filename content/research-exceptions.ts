@@ -9,8 +9,12 @@ export const EXCEPTIONS: Record<string, Exception> = {
   // The title carries the name given to the person of a clinical case.
   'openalex:W7216741607': 'names-a-patient',
   'openalex:W4394700089': 'names-a-patient',
+  UY_1681e11f4f881b2bd514c26e5601c4ae: 'names-a-patient',
   // The journal published this title with the abstract of another article, about people who survived cancer.
   'openalex:W7217798310': 'wrong-record',
+  // OpenAlex joined the title of one article to the abstract of another, about drugs in Uruguay.
+  'openalex:W4391709009': 'wrong-record',
+  'openalex:W2940644373': 'wrong-record',
   // The same article in another language, or with a cut title: the one in Spanish stays.
   UY_3e69dda37b1ab66416ccc4cceff4de26: 'same-work',
   UY_ce695cf82703afb2eb7e049fbf208fca: 'same-work',
@@ -22,4 +26,12 @@ export const EXCEPTIONS: Record<string, Exception> = {
   'openalex:W4406371346': 'same-work',
   'pubmed:31017994': 'same-work',
   'openalex:W3187964483': 'same-work',
+  'openalex:W7217508921': 'same-work',
+  'openalex:W7216201452': 'same-work',
+  'openalex:W4403333741': 'same-work',
+  'openalex:W4406337879': 'same-work',
+  'openalex:W2290359769': 'same-work',
+  'openalex:W3200859175': 'same-work',
+  // The first version, before the journal published it.
+  'openalex:W4389568976': 'same-work',
 };

@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { z } from 'zod';
 import { EXCEPTIONS } from '@/content/research-exceptions';
+import { MOVED } from '@/content/research-links';
 import {
   ageKeys,
   AGES,
@@ -70,7 +71,7 @@ const doiOf = (text?: string | null) => /10\.\d{4,9}\/[^\s?#"]+/.exec(text ?? ''
 
 const NETWORK = 'https://www.lareferencia.info/vufind/api/v1/search';
 const TERMS =
-  '"salud mental"|"mental health"|psiquiatr*|psychiatr*|suicid*|"autoeliminación"|autolesiones|depresión|depression|ansiedad|anxiety|esquizofrenia|schizophrenia|psicosis|bipolar|autismo|autism|"déficit atencional"|ADHD|"consumo problemático"|"uso problemático"|adicciones|alcoholismo|"trastornos mentales"|"mental disorders"|demencia|"trastornos de la conducta alimentaria"|anorexia|psicoterapia|psychotherapy|manicomi*|Vilardebó|desmanicomialización|burnout|"estrés postraumático"|psicofármacos|benzodiazepinas|antidepresivos|antipsicóticos|"trastorno de personalidad"|"sufrimiento psíquico"|"padecimiento psíquico"|"bienestar psicológico"|"malestar psicológico"'.split(
+  '"salud mental"|"mental health"|psiquiatr*|psychiatr*|suicid*|"autoeliminación"|autolesiones|depresión|depression|ansiedad|anxiety|esquizofrenia|schizophrenia|psicosis|bipolar|autismo|autism|"déficit atencional"|ADHD|"consumo problemático"|"uso problemático"|adicciones|alcoholismo|"trastornos mentales"|"mental disorders"|demencia|"trastornos de la conducta alimentaria"|anorexia|psicoterapia|psychotherapy|manicomi*|Vilardebó|desmanicomialización|burnout|"estrés postraumático"|psicofármacos|benzodiazepinas|antidepresivos|antipsicóticos|"trastorno de personalidad"|"sufrimiento psíquico"|"padecimiento psíquico"|"bienestar psicológico"|"malestar psicológico"|clozapina|psicotrópicos|metilfenidato|"trastorno obsesivo"|"ataques de pánico"|"trastornos del espectro"|"discapacidad intelectual"|"discapacidad psicosocial"|"depresión posparto"|"depresión postparto"|"deterioro cognitivo"|Alzheimer|cannabis|cocaína|"pasta base"|"consumo de drogas"|"consumo de alcohol"|ludopatía|"juego patológico"|"rehabilitación psicosocial"|"estrés laboral"|electroconvulsiva|"acoso escolar"|bullying'.split(
     '|',
   );
 const NETWORK_FORMATS: Record<string, FormatKey> = {
@@ -132,7 +133,7 @@ async function readNetwork() {
 // PubMed
 
 const PUBMED = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils';
-const PUBMED_QUERY = `(Uruguay[Affiliation] OR Uruguay[tiab] OR uruguayan*[tiab] OR Montevideo[tiab]) AND ("mental health"[tiab] OR "mental disorders"[MeSH] OR psychiatr*[tiab] OR suicid*[tiab] OR depressi*[tiab] OR anxiety[tiab] OR schizophreni*[tiab] OR psychosis[tiab] OR bipolar[tiab] OR autis*[tiab] OR ADHD[tiab] OR "substance use"[tiab] OR alcohol*[tiab] OR dementia[tiab] OR psychotherap*[tiab] OR burnout[tiab] OR "psychological distress"[tiab] OR antipsychotic*[tiab] OR antidepress*[tiab] OR "eating disorder*"[tiab])`;
+const PUBMED_QUERY = `(Uruguay[Affiliation] OR Uruguay[tiab] OR uruguayan*[tiab] OR Montevideo[tiab]) AND ("mental health"[tiab] OR "mental disorders"[MeSH] OR psychiatr*[tiab] OR suicid*[tiab] OR depressi*[tiab] OR anxiety[tiab] OR schizophreni*[tiab] OR psychosis[tiab] OR bipolar[tiab] OR autis*[tiab] OR ADHD[tiab] OR "substance use"[tiab] OR alcohol*[tiab] OR dementia[tiab] OR psychotherap*[tiab] OR burnout[tiab] OR "psychological distress"[tiab] OR antipsychotic*[tiab] OR antidepress*[tiab] OR "eating disorder*"[tiab] OR clozapin*[tiab] OR psychotropic*[tiab] OR benzodiazepin*[tiab] OR methylphenidate[tiab] OR lithium[tiab] OR cannabis[tiab] OR marijuana[tiab] OR cocaine[tiab] OR "drug use"[tiab] OR gambling[tiab] OR alzheimer*[tiab] OR "cognitive impairment"[tiab] OR "intellectual disability"[tiab] OR neurodevelopment*[tiab] OR postpartum[tiab] OR "obsessive-compulsive"[tiab] OR "posttraumatic stress"[tiab] OR "post-traumatic stress"[tiab] OR "personality disorder*"[tiab] OR electroconvulsive[tiab] OR bullying[tiab] OR "emotional distress"[tiab])`;
 export function fromPubmed(xml: string): Found[] {
   const $ = load(xml, { xml: true });
   return $('PubmedArticle')
@@ -191,7 +192,7 @@ async function readPubmed() {
 // OpenAlex
 
 const OPENALEX_WORDS =
-  'title_and_abstract.search:("mental health" OR "salud mental" OR psychiatry OR psiquiatría OR suicide OR suicidio OR "mental disorder" OR schizophrenia OR esquizofrenia OR psicosis OR bipolar OR autism OR autismo OR ADHD OR depressive OR depresión OR anxiety OR ansiedad OR psicoterapia OR psychotherapy OR burnout OR dementia OR demencia OR antidepressant OR antipsychotic OR psicofármacos OR alcoholismo OR "consumo problemático")';
+  'title_and_abstract.search:("mental health" OR "salud mental" OR psychiatry OR psiquiatría OR suicide OR suicidio OR "mental disorder" OR schizophrenia OR esquizofrenia OR psicosis OR bipolar OR autism OR autismo OR ADHD OR depressive OR depresión OR anxiety OR ansiedad OR psicoterapia OR psychotherapy OR burnout OR dementia OR demencia OR antidepressant OR antipsychotic OR psicofármacos OR alcoholismo OR "consumo problemático" OR clozapine OR clozapina OR psychotropic OR psicotrópicos OR benzodiazepine OR benzodiacepinas OR antidepresivos OR antipsicóticos OR methylphenidate OR cannabis OR cocaine OR cocaína OR "pasta base" OR "substance use" OR "consumo de drogas" OR "consumo de alcohol" OR gambling OR alzheimer OR "cognitive impairment" OR "deterioro cognitivo" OR "intellectual disability" OR "discapacidad intelectual" OR "postpartum depression" OR "obsessive compulsive" OR "posttraumatic stress" OR "estrés postraumático" OR "personality disorder" OR "eating disorder" OR anorexia OR electroconvulsive OR bullying OR "acoso escolar" OR psicoanálisis OR "malestar psicológico" OR "psychological distress")';
 /** Health, psychology and social science journals of Uruguay, and Colibrí: many of their abstracts do not say where the study was done. */
 const URUGUAYAN_JOURNALS =
   'S4306527688|S4210203377|S2737205574|S2736436647|S2737656322|S4210211699|S4393915348|S4210178704|S4210183778|S4210193703|S2736309709|S4210175727|S4210172707|S7407161484|S5406938279|S4210199571';
@@ -256,7 +257,7 @@ async function readOpenAlex() {
   for (const filter of OPENALEX_QUERIES) {
     for (let page = 1; ; page++) {
       const query = new URLSearchParams({
-        filter,
+        filter: `${filter},is_retracted:false`,
         'per-page': '200',
         page: String(page),
         select: 'id,doi,title,publication_year,type,language,primary_location,authorships,abstract_inverted_index,keywords',
@@ -472,7 +473,7 @@ export function merge(found: Found[]): Found[] {
 }
 
 const MENTAL =
-  /salud mental|mental health|psiqui|psychiat|psicotic|psicosis|psychosis|psychotic|suicid|autoelimina|autolesi|self.?harm|depresion\b|trastornos? depresiv|sintom\w+ depresiv|depressi(?:on|ve)\b|ansiedad|anxiety|esquizofren|schizophren|bipolar|\bautis|deficit atencional|attention deficit|\badhd\b|\btdah\b|adiccion|addicti|consumo problematico|uso problematico|substance (?:use|abuse)|alcoholi|binge|pasta base|trastornos? mental|mental disorder|mental illness|demencia|dementia|alzheimer|deterioro cognitivo|cognitive (?:impairment|decline)|anorexia nerv|bulimia|conducta alimentaria|eating disorder|psicoterap|psychotherap|psicoanal|psychoanal|manicomi|vilardebo|burnout|desgaste profesional|post.?traumatic|psicofarmac|psychotropic|benzodiazep|antidepres|antipsic|antipsych|trastornos? (?:limite )?de (?:la )?personalidad|personality disorder|sufrimiento psiquic|padecimientos? (?:psiquic|mental)|(?:bienestar|malestar) (?:psicologic|emocional|subjetivo|psiquic)|psychological (?:distress|well)|electroconvul/;
+  /salud mental|mental health|psiqui|psychiat|psicotic|psicosis|psychosis|psychotic|suicid|autoelimina|autolesi|self.?harm|depresion\b|trastornos? depresiv|sintom\w+ depresiv|depressi(?:on|ve)\b|ansiedad|anxiety|esquizofren|schizophren|bipolar|\bautis|deficit atencional|attention deficit|\badhd\b|\btdah\b|adiccion|addicti|consumo problematico|uso problematico|substance (?:use|abuse)|alcoholi|binge|pasta base|trastornos? mental|mental disorder|mental illness|demencia|dementia|alzheimer|deterioro cognitivo|cognitive (?:impairment|decline)|anorexia nerv|bulimia|conducta alimentaria|eating disorder|psicoterap|psychotherap|psicoanal|psychoanal|manicomi|vilardebo|burnout|desgaste profesional|post.?traumatic|psicofarmac|psychotropic|psicotropic|clozapin|benzodia[cz]ep|antidepres|antipsic|antipsych|trastornos? (?:limite )?de (?:la )?personalidad|personality disorder|sufrimiento psiquic|padecimientos? (?:psiquic|mental)|(?:bienestar|malestar) (?:psicologic|emocional|subjetivo|psiquic)|psychological (?:distress|well)|electroconvul/;
 /** Words that say little inside an abstract ("stress" in plants, "alcohol" in chemistry): they count in a title or a keyword. */
 const MAYBE =
   /alcohol|cannabis|mari[jh]uana|cocain|drogas|drug use|substance|well.?being|bienestar|malestar|estres\b|stress|duelo|grief|emocional|emotional|psicolog|psycholog/;
@@ -514,7 +515,10 @@ export const SYSTEM = `Clasificás trabajos académicos para un catálogo públi
 
 Para cada ficha devolvé:
 - n: su número.
-- mental: true si el tema central o uno de los principales es la salud mental, los trastornos mentales, el consumo de sustancias, las demencias, el neurodesarrollo, la psicoterapia o la atención, historia o políticas de salud mental. false si es sólo tangencial (por ejemplo, depresión respiratoria, estrés en animales o plantas, estrés oxidativo, personalidad jurídica).
+- mental: true si el tema central o uno de los principales es la salud mental, los trastornos mentales, el consumo de sustancias, las demencias, el neurodesarrollo, la psicoterapia o la atención, historia o políticas de salud mental. false si es sólo tangencial (por ejemplo, depresión respiratoria, estrés en animales o plantas, estrés oxidativo, personalidad jurídica). También false, aunque hable de Uruguay, si:
+  - trata de leyes, mercado, comercio, impuestos, delito o política internacional de las drogas y no estudia quién consume, qué efectos tiene en las personas, la prevención, el tratamiento o cómo se atiende a quienes consumen;
+  - es un tratado, una noticia, un obituario, un homenaje, las palabras de apertura o la reseña de un congreso, o la presentación de una revista o de un número;
+  - es sobre arte, literatura o filosofía y sólo toma palabras del psicoanálisis.
 - country: "uruguay" si estudia personas, servicios, leyes, datos, instituciones o historia de Uruguay, o es una tesis de una universidad uruguaya con trabajo de campo que no nombra otro país. "varios" si estudia varios países y Uruguay es uno de ellos. "no" si estudia otro país, o es teoría, laboratorio o revisión general sin nada propio de Uruguay, aunque sus autores sean uruguayos.
 - themes: los temas centrales, de uno a tres. Sólo los que el trabajo estudia, no los que menciona al pasar.
 - ages: edades de las personas estudiadas, sólo si la ficha las dice o se deducen sin duda (escolares, liceales, universitarios). Vacío si no.
@@ -558,7 +562,7 @@ export function safeAbout(about: string, work: Found) {
 /** What the catalogs say of a work, as the site shows it. */
 const factsOf = (work: Found) => ({
   title: work.title,
-  authors: work.authors.slice(0, 6).concat(work.authors.length > 6 ? ['y otros'] : []),
+  authors: work.authors,
   year: work.year,
   format: work.format,
   where: work.where,
@@ -571,7 +575,7 @@ export function toWork(work: Found, reading: Reading): Work {
     id: work.id,
     about: safeAbout(reading.about, work),
     ...factsOf(work),
-    url: work.url,
+    url: MOVED[work.id] ?? work.url,
     ...(work.lang !== 'es' && { lang: work.lang }),
     ...(reading.country === 'varios' && { shared: true as const }),
     themes: unique(reading.themes),
@@ -672,7 +676,7 @@ export function refresh(known: Known, candidates: Found[]) {
     const source = byId.get(work.id) ?? joined.get(work.id);
     if (!source || withheld.has(source.id) || works.has(source.id)) continue;
     const isBad = isHarmful(work.about, source, work.themes.includes('suicidio'));
-    const url = source.id === work.id ? work.url : source.url;
+    const url = MOVED[source.id] ?? (source.id === work.id ? work.url : source.url);
     works.set(source.id, { ...work, ...factsOf(source), id: source.id, url, about: isBad ? '' : work.about });
   }
   const discarded = new Set(known.discarded);

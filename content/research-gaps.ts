@@ -305,11 +305,12 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'medicacion', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Casi todo describe un momento.',
+      'Es uno de los temas con más datos locales: qué se receta al alta en el Vilardebó, qué reciben las personas mayores, qué se entrega en las farmacias. Dos estudios con datos de farmacias de instituciones que atienden a más de seis de cada diez habitantes muestran un consumo alto de benzodiacepinas de 2010 a 2018. Entre 2014 y 2018 subió 7 %, casi todo por el clonazepam, que no todas las instituciones informaron: sin él quedó casi igual. Cuentan dosis entregadas, no cuántas personas las toman ni desde cuándo.',
     works: [
       'spu:2026-uso-ambulatorio-de-psicofarmacos-potencialmente-inadecuados',
       'spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante',
       'UY_a3d7a0385be959539a6353d95f08d4b4',
+      'openalex:W4293175816',
     ],
     missing:
       'Cuántas personas llevan años con benzodiacepinas, quién les renueva la receta y qué forma de retirarlas funciona en una policlínica de acá.',
@@ -406,13 +407,13 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre alcohol y otras drogas', filters: { tema: 'consumo' }, atMost: 190 },
+      { label: 'sobre alcohol y otras drogas', filters: { tema: 'consumo' }, atMost: 290 },
       { label: 'con grupo de comparación', filters: { tema: 'consumo', metodo: 'ensayo-clinico' }, atMost: 4 },
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 5 },
     ],
     found:
-      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los tratamientos hay descripciones y muy pocos resultados: los que siguen a personas son en su mayoría de tabaco.',
-    works: ['UY_d2af9661ea68448741cf80c4b90a4acb', 'openalex:W7124470093'],
+      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que vuelve a ver a las personas al año, con 22 participantes y varias sustancias, y dos para dejar de fumar.',
+    works: ['UY_d2af9661ea68448741cf80c4b90a4acb', 'openalex:W7124470093', 'UY_2b8ecd7209c7633a06c91a08257e18f7', 'pubmed:41284177'],
     missing: 'Cuántas personas con dependencia del alcohol reciben tratamiento, qué medicación se usa, y cuántas siguen bien al año.',
     question: '¿Cuántas personas atendidas por alcohol siguen en tratamiento a los tres meses y cómo están al año?',
     design:
