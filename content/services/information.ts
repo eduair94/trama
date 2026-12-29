@@ -15,6 +15,7 @@ export const INFORMACION: Service[] = [
   {
     slug: 'appia',
     name: 'APPIA: psicopatología y psiquiatría de la infancia y la adolescencia',
+    searchTitle: 'APPIA Uruguay: teléfonos y dirección',
     kind: 'informacion',
     runBy: 'sociedad-civil',
     people: [],
@@ -63,6 +64,7 @@ export const INFORMACION: Service[] = [
   {
     slug: 'comision-contralor-salud-mental',
     name: 'Comisión Nacional de Contralor de la Atención en Salud Mental',
+    searchTitle: 'Comisión de Contralor en Salud Mental: cómo denunciar',
     kind: 'informacion',
     runBy: 'publico',
     people: [],
@@ -212,6 +214,7 @@ export const INFORMACION: Service[] = [
   {
     slug: 'inddhh',
     name: 'Institución Nacional de Derechos Humanos y Defensoría del Pueblo',
+    searchTitle: 'INDDHH: teléfonos, dirección y cómo denunciar',
     kind: 'informacion',
     runBy: 'publico',
     people: [],

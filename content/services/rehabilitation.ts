@@ -115,6 +115,7 @@ export const REHABILITACION: Service[] = [
   {
     slug: 'centro-benito-menni',
     name: 'Centro de Rehabilitación Psicosocial Benito Menni (Hermanas Hospitalarias)',
+    searchTitle: 'Centro Benito Menni: teléfono y dirección',
     kind: 'rehabilitacion',
     runBy: 'sociedad-civil',
     people: [],
@@ -165,6 +166,7 @@ export const REHABILITACION: Service[] = [
   {
     slug: 'centro-el-taller-paysandu',
     name: 'Centro de Rehabilitación Psicosocial El Taller (ASSE), Paysandú',
+    searchTitle: 'Centro El Taller, Paysandú: teléfono y dirección',
     kind: 'rehabilitacion',
     runBy: 'publico',
     people: [],
@@ -322,6 +324,7 @@ export const REHABILITACION: Service[] = [
   {
     slug: 'centro-martinez-visca',
     name: 'Centro Nacional de Rehabilitación Psíquica Dr. Alberto Martínez Visca',
+    searchTitle: 'Centro Martínez Visca: teléfonos y dirección',
     kind: 'rehabilitacion',
     runBy: 'publico',
     people: ['adultos', 'mayores', 'familias'],
@@ -570,6 +573,7 @@ export const REHABILITACION: Service[] = [
   {
     slug: 'centros-de-rehabilitacion-asse-interior',
     name: 'Centros de rehabilitación en salud mental de ASSE en el interior',
+    searchTitle: 'Centros de rehabilitación de ASSE en el interior',
     kind: 'rehabilitacion',
     runBy: 'publico',
     people: [],

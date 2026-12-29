@@ -356,6 +356,7 @@ export const PSICOTERAPIA: Service[] = [
   {
     slug: 'clinica-universitaria-ucu-psicologia',
     name: 'Clínica Universitaria de la Salud (UCU), atención psicológica',
+    searchTitle: 'Clínica de psicología de la UCU: precio y dirección',
     kind: 'psicoterapia',
     runBy: 'universidad',
     people: ['ninos', 'adolescentes', 'adultos', 'mayores', 'familias'],
@@ -654,6 +655,7 @@ export const PSICOTERAPIA: Service[] = [
   {
     slug: 'atencion-psicologica-lgbt-udelar-mides',
     name: 'Servicio de Atención Psicológica para población LGBT+ (Facultad de Psicología y MIDES)',
+    searchTitle: 'Atención psicológica gratuita para personas LGBT+',
     kind: 'psicoterapia',
     runBy: 'universidad',
     people: ['ninos', 'adolescentes', 'adultos', 'mayores', 'familias'],

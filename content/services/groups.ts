@@ -116,6 +116,7 @@ export const APOYO: Service[] = [
   {
     slug: 'casa-comunitaria-salud-mental-montevideo',
     name: 'Casa Comunitaria de Promoción de Salud Mental (Intendencia de Montevideo)',
+    searchTitle: 'Casa Comunitaria de Salud Mental: teléfono y dirección',
     kind: 'apoyo',
     runBy: 'publico',
     people: [],

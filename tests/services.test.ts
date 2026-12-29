@@ -17,6 +17,7 @@ import {
   whereOf,
   type Service,
 } from '@/lib/services';
+import { TITLE_ROOM } from '@/lib/site';
 import { serviceData } from '@/lib/structured';
 import { harmfulWords } from '@/pipeline/check';
 import { DEPARTMENTS, DIALLABLE } from './support';
@@ -125,6 +126,10 @@ describe('the title for search results', () => {
     const added = SERVICES.filter((entry) => !entry.searchTitle && searchTitleOf(entry) !== entry.name);
     expect(added.length).toBeGreaterThan(50);
     for (const entry of added) expect(searchTitleOf(entry).length, entry.slug).toBeLessThanOrEqual(60);
+  });
+  test('no title is longer than what a search result shows: the rest would be cut', () => {
+    const cut = SERVICES.filter((entry) => searchTitleOf(entry).length > TITLE_ROOM).map(({ slug }) => slug);
+    expect(cut).toEqual([]);
   });
   test('a name that fills the result or already explains itself stays alone', () => {
     expect(of({ name: 'Helpers: apoyo emocional', places: [salto] })).toBe('Helpers: apoyo emocional');

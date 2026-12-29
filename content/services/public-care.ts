@@ -4,6 +4,7 @@ export const PUBLICO: Service[] = [
   {
     slug: 'mujeres-con-discapacidad-violencia',
     name: 'Atención a mujeres con discapacidad que viven violencia de género',
+    searchTitle: 'Violencia de género y discapacidad: teléfono y dirección',
     kind: 'publico',
     runBy: 'publico',
     people: [],
@@ -133,6 +134,7 @@ export const PUBLICO: Service[] = [
   {
     slug: 'inau-maltrato-y-abuso',
     name: 'Centros de INAU para niños y adolescentes víctimas de violencia',
+    searchTitle: 'INAU: maltrato y abuso de niños y adolescentes',
     kind: 'publico',
     runBy: 'publico',
     people: ['ninos', 'adolescentes', 'familias'],
@@ -1645,6 +1647,7 @@ export const PUBLICO: Service[] = [
   {
     slug: 'violencia-de-genero-mides',
     name: 'Servicios de atención a mujeres en situación de violencia (MIDES)',
+    searchTitle: 'Violencia de género: teléfonos y servicios del MIDES',
     kind: 'publico',
     runBy: 'publico',
     people: ['adultos', 'mayores'],
@@ -1916,6 +1919,7 @@ export const PUBLICO: Service[] = [
   {
     slug: 'centros-diurnos-personas-mayores-montevideo',
     name: 'Centros diurnos para personas mayores de la Intendencia de Montevideo',
+    searchTitle: 'Centros diurnos para personas mayores en Montevideo',
     kind: 'publico',
     runBy: 'publico',
     people: ['mayores'],
@@ -1990,6 +1994,7 @@ export const PUBLICO: Service[] = [
   {
     slug: 'inmayores-personas-mayores-vulnerabilidad',
     name: 'Inmayores: servicio para personas mayores en situación de vulnerabilidad',
+    searchTitle: 'Inmayores (MIDES): teléfono y dirección',
     kind: 'publico',
     runBy: 'publico',
     people: ['mayores'],

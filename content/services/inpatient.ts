@@ -85,7 +85,7 @@ export const INTERNACION: Service[] = [
   {
     slug: 'sanatorio-parque',
     name: 'Sanatorio Parque',
-    searchTitle: 'Sanatorio Parque: internación en salud mental, fotos y opiniones',
+    searchTitle: 'Sanatorio Parque: internación, fotos y opiniones',
     kind: 'clinica',
     runBy: 'privado',
     people: ['mayores'],
