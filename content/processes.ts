@@ -59,7 +59,7 @@ export const PROCESSES: Process[] = [
         kind: 'fact',
         title: 'El Parlamento aprueba reponer la prohibición de internar en los asilos existentes',
         detail:
-          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. Al 25 de diciembre de 2026 no está en la lista de leyes promulgadas del Parlamento.',
+          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. Al 29 de diciembre de 2026 no está en la lista de leyes promulgadas del Parlamento.',
         sources: [
           {
             name: 'Cámara de Representantes, video de la sesión del 15/12/2026, desde 5:56:23',
@@ -74,7 +74,7 @@ export const PROCESSES: Process[] = [
             url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',
           },
           {
-            name: 'Parlamento, leyes promulgadas (consultado el 25/12/2026)',
+            name: 'Parlamento, leyes promulgadas (consultado el 29/12/2026)',
             url: 'https://parlamento.gub.uy/index.php/actividad-parlamentaria/documentos/leyes-promulgadas',
           },
         ],
@@ -177,7 +177,7 @@ export const PROCESSES: Process[] = [
         owner: 'Poder Ejecutivo, MSP y ASSE',
         sources: [
           {
-            name: 'IMPO, Ley 19.529, artículo 38 vigente (consultado el 25/12/2026)',
+            name: 'IMPO, Ley 19.529, artículo 38 vigente (consultado el 29/12/2026)',
             url: 'https://www.impo.com.uy/bases/leyes/19529-2017',
           },
         ],
@@ -210,10 +210,10 @@ export const PROCESSES: Process[] = [
       },
       {
         who: 'Federación de Funcionarios de Salud Pública (FFSP)',
-        says: 'Dice que hoy no están dadas las condiciones para cerrar, porque al sistema le cuesta absorber la demanda. Habló Martín Pereira.',
+        says: 'Comparte que el modelo tiene que cambiar, pero no la forma, los tiempos ni las condiciones. Dice que las medidas de ASSE fueron apresuradas y que faltan psiquiatras y dispositivos en la comunidad. Lo escribió en un documento de 12 páginas que citó El País; no lo encontramos publicado entero.',
         source: {
-          name: 'UyPress, 23/12/2026',
-          url: 'https://www.uypress.net/Secciones/FFSP-advierte-que-es-imposible-cerrar-el-Vilardebo-uc158847',
+          name: 'El País, 29/12/2026',
+          url: 'https://www.elpais.com.uy/informacion/salud/fueron-apresuradas-las-medidas-que-tomo-asse-tras-homicidio-en-el-vilardebo-aseguro-el-sindicato-ffsp',
         },
       },
       {
@@ -234,7 +234,7 @@ export const PROCESSES: Process[] = [
       },
     ],
     unknowns: [
-      'Si ASSE ya presentó el plan de los 10 días. Al 25 de diciembre de 2026 ninguna página que abrimos lo muestra, y el plazo todavía no venció.',
+      'Si ASSE ya presentó el plan de los 10 días. Al 29 de diciembre de 2026 no lo encontramos en ninguna página que abrimos, y el plazo todavía no venció.',
       'En qué fecha se notificó la ordenanza a ASSE. De eso depende el día exacto en que vencen los 120 días.',
       'Si los plazos se cuentan en días corridos o hábiles.',
       'Quiénes integran el comité de seguimiento. La ordenanza dice ASSE y Dirección General de la Salud del MSP. Según Búsqueda (23/12/2026), todavía se estaba armando.',
