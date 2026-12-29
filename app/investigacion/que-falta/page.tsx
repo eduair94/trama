@@ -22,7 +22,7 @@ const PARTS = {
 };
 
 const Entry = ({ gap }: { gap: Gap }) => (
-  <Section id={gap.id} title={gap.title} level={3} className="border-t-3 border-line pt-5 [&+section]:mt-9">
+  <Section id={gap.id} title={gap.title} level={3} className="border-t-3 border-line pt-5 [&+section]:mt-6">
     <div className="max-w-text space-y-4">
       {gap.why.map((fact) => (
         <div key={fact.text} className="stack">

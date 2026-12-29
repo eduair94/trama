@@ -37,6 +37,41 @@ describe('pages', () => {
     for (const [path, { title }] of Object.entries(PAGES)) expect(title, path).toMatch(/^(?!Trama:)¿?\p{Lu}/u);
   });
 
+  /**
+   * The owner's rule of 2026-12-29: no more empty space than a thing needs. `e2e/pages.spec.ts` measures what is seen in
+   * the built pages; this one stops it before, and also in what those pages do not show. A new exception needs a reason.
+   */
+  test('no space is taller than the rule, unless it says why', () => {
+    const DESERVED: Record<string, string> = {
+      'components/ui.tsx p-7': 'inside the drawing of a page, around its lines',
+      'components/finder.tsx md:pt-20': 'the search opens under the header',
+      'app/page.tsx max-md:pb-21': 'the first story lies over the end of the field',
+      'app/page.tsx md:pb-27': 'the first story lies over the end of the field',
+    };
+    // In steps of 4 px, or a size written by hand.
+    const SPACE =
+      /(?<![\w-])((?:[^\s'"`:]+:)*)(?:m|my|mt|mb|p|py|pt|pb|gap|gap-y|space-y)-(?:(\d+(?:\.\d+)?)(?![\w.-])|\[([\d.]+)(px|rem)\])/g;
+    const stepsOf = (steps?: string, size?: string, unit?: string) => (steps ? Number(steps) : Number(size) / (unit === 'px' ? 4 : 0.25));
+    const found = globSync('{app,components}/**/*.tsx').flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(SPACE)]
+        .filter(([, when = '', ...size]) => stepsOf(...size) > (/(?:^|:)(?:sm|md|lg|beside):/.test(when) ? 8 : 6))
+        .map(([all]) => `${file.replaceAll('\\', '/')} ${all}`),
+    );
+    expect(found.filter((one) => !Object.hasOwn(DESERVED, one))).toEqual([]);
+    expect(Object.keys(DESERVED).filter((one) => !found.includes(one))).toEqual([]);
+  });
+  test('every box to write in shows an example', () => {
+    const NOT_WRITTEN_IN = /type="(?:hidden|radio|checkbox|file|password)"|type=\{type\}|readOnly|\{\.\.\.rest\}/;
+    const EMPTY_ON_PURPOSE = ['name="sitio"', 'name={field}'];
+    const boxes = globSync('{app,components}/**/*.tsx').flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/<(?:input|textarea)\b[\s\S]*?\/>/g)].map(([box]) => ({ file, box })),
+    );
+    expect(boxes.length).toBeGreaterThan(30);
+    const without = boxes.filter(({ box }) => !NOT_WRITTEN_IN.test(box) && !box.includes('placeholder='));
+    // The trap for programs, and the drafts of the review, which come written.
+    expect(without.filter(({ box }) => !EMPTY_ON_PURPOSE.some((name) => box.includes(name)))).toEqual([]);
+  });
+
   /** What `components/` already has. A page that writes it again is how pages start to look different. */
   const SHARED = {
     Inside: /className="(link|way)"|<(a|Link)\b[^>]*className="[^"]*\b(link|action|way)\b|items-center[^"]* link"/,

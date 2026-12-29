@@ -192,7 +192,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Sear
           )}
         </Section>
         <Section id="seguir" title="Qué seguís">
-          <PostForm action="/api/cuenta/seguir" className="space-y-5">
+          <PostForm action="/api/cuenta/seguir" className="space-y-3">
             <input type="hidden" name="lista" value="si" />
             <Checks
               legend="Temas de las noticias"
@@ -265,17 +265,6 @@ const SignedOut = ({ state, back, forget }: { state: string; back: string; forge
                 ]}
               />
             </Box>
-            <Box title="Qué guardamos" tone="wash">
-              <p>
-                Tu correo, lo que elegís seguir y las notas que guardás. Tus conversaciones con la IA, sólo si lo pedís. No guardamos tu
-                nombre ni tu foto, ni qué páginas leés. Podés bajar o borrar todo cuando quieras.
-              </p>
-              <p>
-                <Inside href="/privacidad#cuenta" alone>
-                  Privacidad de la cuenta
-                </Inside>
-              </p>
-            </Box>
           </>
         }
       >
@@ -283,6 +272,17 @@ const SignedOut = ({ state, back, forget }: { state: string; back: string; forge
           {done && <Notice>{done}</Notice>}
           {failed && state !== 'correo' && <Notice tone="alert">Error: {failed}</Notice>}
           <WaysIn back={back} error={state === 'correo' ? failed : undefined} />
+        </Section>
+        <Section title="Qué guardamos">
+          <p className="max-w-text">
+            Tu correo, lo que elegís seguir y las notas que guardás. Tus conversaciones con la IA, sólo si lo pedís. No guardamos tu nombre
+            ni tu foto, ni qué páginas leés. Podés bajar o borrar todo cuando quieras.
+          </p>
+          <p>
+            <Inside href="/privacidad#cuenta" alone>
+              Privacidad de la cuenta
+            </Inside>
+          </p>
         </Section>
       </Columns>
     </>

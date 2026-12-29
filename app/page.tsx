@@ -64,8 +64,8 @@ export default function Home() {
       <Band tone="blue">
         <Page
           className={cx(
-            'grid grid-cols-1 gap-7 py-8 md:py-14 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:items-center beside:gap-14',
-            lead ? 'max-md:pb-24 md:pb-32' : 'max-lg:pb-12',
+            'grid grid-cols-1 gap-5 py-5 md:py-7 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:items-center beside:gap-x-14',
+            lead ? 'max-md:pb-21 md:pb-27' : 'max-lg:pb-6',
           )}
         >
           <section className="stack">
@@ -104,7 +104,7 @@ export default function Home() {
           </Entries>
         </Page>
       )}
-      <Page className="enters pt-10 [--after:3] md:pt-14">
+      <Page className="enters pt-5 [--after:3] md:pt-7">
         <Section id="ayuda-por-tema" title="Encontrá ayuda por tema">
           <SiteSearch />
           <p>
@@ -119,7 +119,7 @@ export default function Home() {
               ],
             ]}
           />
-          <Doors doors={DOORS} className="sm:grid-cols-2 lg:grid-cols-3" />
+          <Doors doors={DOORS} three />
         </Section>
       </Page>
       <Columns
@@ -168,7 +168,7 @@ export default function Home() {
         </Section>
       </Columns>
       <Band tone="black" strip>
-        <Page className="grid grid-cols-1 gap-7 py-10 max-md:pb-12 md:grid-cols-2 md:items-center md:gap-14 md:py-14">
+        <Page className="grid grid-cols-1 gap-5 py-5 max-md:pb-6 md:grid-cols-2 md:items-center md:gap-x-14 md:py-7">
           <Section
             id="muertes"
             title={`Las muertes por suicidio ${last.deaths < before.deaths ? 'bajaron' : 'no bajaron'} en ${last.year}`}

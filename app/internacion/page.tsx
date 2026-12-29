@@ -60,7 +60,7 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
           </Inside>
         </Small>
       </Heading>
-      <Body className="space-y-8">
+      <Body className="space-y-5">
         <Section
           id="lista"
           title={chosen ? plural(found.length, 'clínica', 'clínicas') : 'El top de clínicas, por información y opiniones'}
@@ -208,31 +208,35 @@ export default async function Inpatient({ searchParams }: { searchParams: Search
           <p className="max-w-text">
             Son cuatro partes que suman 100. Un puntaje bajo puede querer decir que el centro publica poco, no que atienda mal.
           </p>
-          <Bullets
-            items={criteria.map((key) => (
-              <>
-                <strong>
-                  {CRITERIA[key].label}, hasta {CRITERIA[key].most}.
-                </strong>{' '}
-                {CRITERIA[key].how}
-              </>
-            ))}
-          />
-          <p className="max-w-text">
-            Las seis respuestas que buscamos en su página:{' '}
-            {Object.values(ANSWERS)
-              .map((answer) => answer.toLowerCase())
-              .join('; ')}
-            .
-          </p>
-          <p className="max-w-text">
-            Se restan {PENALTY.points} puntos si un juez o un organismo público encontró una falla en su atención en los últimos{' '}
-            {PENALTY.years} años.
-          </p>
-          <p className="max-w-text">
-            Un centro con una investigación abierta por un daño grave durante la internación no tiene puesto hasta que se cierre. Lo
-            mostramos al final, con el dato a la vista.
-          </p>
+          <div className="grid grid-cols-1 gap-x-14 gap-y-3 beside:grid-cols-2">
+            <Bullets
+              items={criteria.map((key) => (
+                <>
+                  <strong>
+                    {CRITERIA[key].label}, hasta {CRITERIA[key].most}.
+                  </strong>{' '}
+                  {CRITERIA[key].how}
+                </>
+              ))}
+            />
+            <div className="stack">
+              <p className="max-w-text">
+                Las seis respuestas que buscamos en su página:{' '}
+                {Object.values(ANSWERS)
+                  .map((answer) => answer.toLowerCase())
+                  .join('; ')}
+                .
+              </p>
+              <p className="max-w-text">
+                Se restan {PENALTY.points} puntos si un juez o un organismo público encontró una falla en su atención en los últimos{' '}
+                {PENALTY.years} años.
+              </p>
+              <p className="max-w-text">
+                Un centro con una investigación abierta por un daño grave durante la internación no tiene puesto hasta que se cierre. Lo
+                mostramos al final, con el dato a la vista.
+              </p>
+            </div>
+          </div>
           <Details summary="Ver los puntos de cada centro">
             <Table
               sortable

@@ -48,16 +48,19 @@ export function ReadingForm() {
       onChange={(event) => change({ ...reading, ...Object.fromEntries(new FormData(event.currentTarget)) } as Reading)}
       className="space-y-4 scriptless:hidden"
     >
-      {questions.map((question) => (
-        <Radios
-          key={question}
-          legend={READING[question].legend}
-          name={question}
-          options={READING[question].options}
-          checked={reading[question]}
-          inline
-        />
-      ))}
+      {/* In columns where there is room: one under the other, half of the page would stay empty. */}
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(20rem,100%),1fr))] gap-x-8 gap-y-2">
+        {questions.map((question) => (
+          <Radios
+            key={question}
+            legend={READING[question].legend}
+            name={question}
+            options={READING[question].options}
+            checked={reading[question]}
+            inline
+          />
+        ))}
+      </div>
       <Button type="button" onClick={() => change(USUAL)}>
         Volver todo a lo normal
       </Button>

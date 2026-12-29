@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { airy, ON_A_PHONE, ON_A_WIDE_SCREEN } from './airy';
 import { enter } from './enter';
+import { HOLE, hollow } from './hollow';
 import { sideways } from './sideways';
 
 /** WCAG 2.2 A and AA plus axe's good practices: a page with one violation does not ship. */
@@ -231,5 +233,41 @@ test.describe('nothing scrolls sideways or is cut on a phone', () => {
         await page.evaluate((value) => (document.documentElement.style.fontSize = value), text ?? '');
         expect.soft(await page.evaluate(sideways, 'body'), `${size.width}x${size.height}${text ? `, text at ${text}` : ''}`).toEqual([]);
       }
+    });
+});
+
+/** Pages that are emptier here than on the site, and why. No other reason is good enough to be on this list. */
+const EMPTIER_HERE: Record<string, string> = {
+  '/temas': 'the tests have one made-up page, and the site gets two more every day',
+  '/temas?sobre=entender': 'the same page',
+};
+/** Boxes to write in that do not show an example of what goes in them. */
+const withoutExample = () =>
+  [
+    ...document.querySelectorAll<HTMLInputElement>(
+      'textarea, input:is([type=text], [type=search], [type=email], [type=url], [type=tel], :not([type]))',
+    ),
+  ]
+    .filter((box) => !box.placeholder && !box.readOnly && box.checkVisibility())
+    .map((box) => box.name || box.outerHTML);
+/** The owner asked for it on 2026-12-29: space with nothing in it needs a reason, on a phone and on a wide screen. */
+test.describe('no more empty space than it needs', () => {
+  for (const path of PAGES)
+    test(path, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await open(page, path);
+      expect.soft(await page.evaluate(withoutExample), 'boxes without an example').toEqual([]);
+      for (const { room, ...size } of [
+        { width: 1440, height: 900, room: ON_A_WIDE_SCREEN },
+        { width: 1100, height: 800, room: ON_A_WIDE_SCREEN },
+        { width: 390, height: 844, room: ON_A_PHONE },
+      ]) {
+        await page.setViewportSize(size);
+        expect.soft(await page.evaluate(airy, room), `between one thing and the next, ${size.width} px`).toEqual([]);
+        if (size.width > 1000 && !EMPTIER_HERE[path])
+          expect.soft(await page.evaluate(hollow, HOLE), `a hole in the page, ${size.width} px`).toBe('');
+      }
+      await page.evaluate(() => document.querySelectorAll('details').forEach((closed) => (closed.open = true)));
+      expect.soft(await page.evaluate(airy, ON_A_PHONE), 'with everything that opens, 390 px').toEqual([]);
     });
 });

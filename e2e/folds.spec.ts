@@ -25,6 +25,8 @@ const PAGES = [
 ];
 /** The spaces of `Details`, in px. The same numbers are in app/globals.css, by `.fold`. */
 const STANDARD = { between: 8, above: 12, side: 16, below: 16, line: 44, after: [8, 32] } as const;
+/** Links that take a whole row of 44 px have space of their own above and below their words, and the fold adds less. */
+const OF_ROWS = { above: 4, side: 16, below: 8 } as const;
 
 /** Runs in the page. What each fold in sight leaves around it and, open, inside. */
 const measure = () => {
@@ -55,6 +57,7 @@ const measure = () => {
     const [first, last] = [box(parts[0]!), box(parts.at(-1)!)];
     const measured = {
       name,
+      isOfRows: inside.matches(':has(> ul > li > .tints, > nav .way)'),
       shared: fold.matches('.fold'),
       line,
       isNextAFold: Boolean(under?.matches('details')),
@@ -77,12 +80,11 @@ for (const width of [390, 1280])
       const folds = await page.evaluate(measure);
       if (path === 'story') expect(folds.map(({ name }) => name)).toContainEqual(expect.stringContaining('En qué se basa'));
       if (width === 390) expect(folds.length).toBeGreaterThanOrEqual(4);
-      for (const { name, shared, line, isNextAFold, after, above, below, side } of folds) {
+      for (const { name, isOfRows, shared, line, isNextAFold, after, above, below, side } of folds) {
+        const { above: top, below: bottom, side: sides } = isOfRows ? OF_ROWS : STANDARD;
         expect.soft(shared, `${name}: made with Details`).toBe(true);
         expect.soft(line, `${name}: a target for a finger`).toBeGreaterThanOrEqual(STANDARD.line);
-        expect
-          .soft({ above, below, side }, `${name}: inside`)
-          .toEqual({ above: STANDARD.above, below: STANDARD.below, side: STANDARD.side });
+        expect.soft({ above, below, side }, `${name}: inside`).toEqual({ above: top, below: bottom, side: sides });
         if (after === undefined) continue;
         if (isNextAFold) expect.soft(after, `${name}: to the next one`).toBe(STANDARD.between);
         else if (width === 390) {

@@ -29,7 +29,7 @@ export default function SubjectIndex() {
       >
         <Letters letters={letters.map(([letter]) => letter)} />
         {letters.map(([letter, subjects]) => (
-          <Section key={letter} id={letterId(letter)} title={letter} className="mt-8">
+          <Section key={letter} id={letterId(letter)} title={letter} className="mt-6">
             <SubjectList subjects={subjects} />
           </Section>
         ))}

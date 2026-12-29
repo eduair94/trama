@@ -20,7 +20,7 @@ const Sheet = ({ site }: { site: Site }) => (
       <strong>Para:</strong> {site.uses.map((use) => USES[use].toLowerCase()).join(', ')}. <strong>La hace:</strong> {site.maker}.
     </Small>
     {site.note && <Small>{site.note}</Small>}
-    <p className="flex flex-wrap gap-x-5 font-bold wrap-anywhere">
+    <p className="flex flex-wrap gap-x-5 gap-y-3 font-bold wrap-anywhere">
       <Outside href={site.url} alone>
         Ir a {placeOf(site)}
       </Outside>
@@ -106,7 +106,7 @@ export default async function Resources({ searchParams }: { searchParams: Search
           />
         </Section>
         {!found.length && (
-          <p className="mt-9">
+          <p className="mt-6">
             Ninguna con esos filtros. <Inside href="/recursos">Mirá la lista completa</Inside>.
           </p>
         )}
@@ -114,7 +114,7 @@ export default async function Resources({ searchParams }: { searchParams: Search
           const sites = found.filter((site) => site.origin === origin);
           return (
             sites.length > 0 && (
-              <Section key={origin} id={origin} title={ORIGINS[origin].label} className="mt-9">
+              <Section key={origin} id={origin} title={ORIGINS[origin].label} className="mt-6">
                 <p>{ORIGINS[origin].about}</p>
                 <ul className="space-y-4">
                   {sites.map((site) => (

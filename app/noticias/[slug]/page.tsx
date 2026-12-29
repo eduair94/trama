@@ -85,7 +85,6 @@ export default async function StoryPage({ params, searchParams }: Props) {
                 <p>{story.disagreement}</p>
               </Box>
             )}
-            <Unknowns items={story.unknowns} />
             <Section title="Fuentes">
               <StorySources sources={sources} />
               {process && (
@@ -99,16 +98,16 @@ export default async function StoryPage({ params, searchParams }: Props) {
         }
       >
         <ReadingLevel path={path} forPros={forPros} />
-        <div className="prose mt-6">
+        <div className="prose mt-5">
           {(forPros ? story.pro : story.plain).map((text) => (
             <p key={text}>{text}</p>
           ))}
         </div>
-        <div className="mt-6">
+        <div className="mt-4">
           <Save story={story} path={path} />
         </div>
         {claims.length > 0 && (
-          <Details className="mt-8 max-w-text" summary="En qué se basa cada afirmación">
+          <Details className="mt-4 max-w-text" summary="En qué se basa cada afirmación">
             {process && (
               <Small className="mb-4">
                 Una afirmación puede sumar algo que su cita no dice, como lo que pasó después. Eso está, con sus documentos, en{' '}
@@ -118,6 +117,7 @@ export default async function StoryPage({ params, searchParams }: Props) {
             <Claims claims={claims} sources={sources} />
           </Details>
         )}
+        <Unknowns items={story.unknowns} />
         <Footnote>
           {story.reviewed_at ? (
             <>
@@ -133,7 +133,7 @@ export default async function StoryPage({ params, searchParams }: Props) {
       {others.length > 0 && (
         <Body className="pt-0 md:pt-0">
           <Section title={`Más sobre ${label.toLowerCase()}`}>
-            <StoryList stories={others.slice(0, 3)} level={3} className="lg:grid-cols-3" />
+            <StoryList stories={others.slice(0, 3)} level={3} three />
             <p className="mt-5">
               <Inside href={`/noticias?tema=${story.topic}`} alone>
                 Todas las noticias de este tema

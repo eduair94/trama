@@ -16,7 +16,7 @@ import { Menu } from './menu';
 import { MenuGroups } from './menu-groups';
 import { Sections } from './sections';
 import { Finder } from './finder';
-import { Field, input, Radios, Trap } from './forms';
+import { Field, MailBox, Radios, Trap } from './forms';
 import { PostForm } from './post-form';
 import { Band, Button, Details, Inside, Outside, Page, Phone, Small } from './ui';
 
@@ -87,7 +87,7 @@ export async function Header() {
             {admin && (
               <Link
                 href={ADMIN.href}
-                className="press flex min-h-15 items-center gap-3 border-b border-hair px-4 py-2 font-display text-lead font-bold hover:bg-wash"
+                className="press flex min-h-12 items-center gap-2 border-b border-hair px-3 py-1.5 font-display text-lead font-bold hover:bg-wash"
               >
                 <Drawing name="casa" className="size-6 shrink-0" />
                 {ADMIN.label}
@@ -141,7 +141,7 @@ const footer = (): Record<string, readonly { href: string; label: string }[]> =>
 
 /** Whole rows of a list of links: they need no line under each one until it is pointed at. */
 const FooterLinks = ({ links }: { links: readonly { href: string; label: string }[] }) => (
-  <ul>
+  <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(7.5rem,100%),1fr))] gap-x-4">
     {links.map(({ href, label }) => (
       <li key={href}>
         <Inside href={href} className="tints flex min-h-11 items-center no-underline">
@@ -155,8 +155,8 @@ const FooterLinks = ({ links }: { links: readonly { href: string; label: string 
 export const Footer = ({ children }: { children?: ReactNode }) => (
   <footer data-chrome className="text-small">
     <Band tone="black" strip>
-      <Page className="py-10 md:py-14">
-        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
+      <Page className="py-5 md:py-7">
+        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
           <p className="flex items-center gap-3 font-display text-h2 font-bold">
             <Mark className="size-10" />
             Trama
@@ -166,7 +166,7 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
             <Phone yellow number={NATIONAL_LINE.number} className="text-h3" />
           </div>
         </div>
-        <nav id={ALL_PAGES} aria-label="Todo el sitio" className="mt-8">
+        <nav id={ALL_PAGES} aria-label="Todo el sitio" className="mt-5 md:mt-6">
           {/* On a phone four lines that open: the whole list would be longer than most pages. */}
           <div className="md:hidden">
             {Object.entries(footer()).map(([title, links]) => (
@@ -175,16 +175,17 @@ export const Footer = ({ children }: { children?: ReactNode }) => (
               </Details>
             ))}
           </div>
-          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(11rem,100%),1fr))] gap-x-8 gap-y-6 max-md:hidden">
+          {/* Three columns as tall as each other: the browser puts the short parts one under the other. */}
+          <ul className="columns-3 gap-x-10 max-md:hidden">
             {Object.entries(footer()).map(([title, links]) => (
-              <li key={title}>
-                <h2 className="mb-2 border-b border-hair pb-3 font-display text-h3 font-bold">{title}</h2>
+              <li key={title} className="break-inside-avoid pb-2">
+                <h2 className="mb-1 border-b border-hair pb-2 font-display text-h3 font-bold">{title}</h2>
                 <FooterLinks links={links} />
               </li>
             ))}
           </ul>
         </nav>
-        <div className="mt-8 grid grid-cols-1 gap-x-14 gap-y-5 border-t border-hair pt-7 md:mt-10 md:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-x-14 gap-y-3 border-t border-hair pt-4 md:grid-cols-2">
           <div className="stack max-w-text">
             <p>
               Trama reúne información pública y enlaza siempre a la fuente. Los textos los escribe una IA con controles automáticos. Todavía
@@ -211,15 +212,15 @@ const SUBSCRIBE_TO: Record<Edition, string> = { general: 'General', profesional:
 /** The newsletter form, or how to follow the site while mail is not set up. */
 export const Subscribe = ({ error, edition = 'general' }: { error?: string; edition?: Edition }) => (
   <section aria-labelledby="suscribirse" id="boletin">
-    <Band tone="blue" className="py-10 max-lg:pb-14 md:py-14">
+    <Band tone="blue" className="py-5 max-lg:pb-6 md:py-7">
       <Page>
         <h2 id="suscribirse" className="text-h2">
           Lo importante de la semana, los viernes
         </h2>
         {mailReady() ? (
-          <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text grid-cols-1 gap-4">
+          <PostForm action="/api/suscripcion" className="mt-4 grid max-w-text grid-cols-1 gap-3">
             <Field label="Tu correo" error={error}>
-              {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
+              {(ids) => <MailBox {...ids} required />}
             </Field>
             <Radios legend="Edición" name="edicion" options={SUBSCRIBE_TO} checked={edition} inline />
             <Trap />

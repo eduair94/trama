@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { EditionChoices, HelpBox } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
-import { Body, Day, Entries, Entry, Heading, Inside, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
+import { Columns, Day, Entries, Entry, Heading, Inside, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
 import { longDate } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
 import { EDITIONS, isEdition, issueOf, issuePath } from '@/lib/newsletter';
@@ -42,38 +42,39 @@ export default async function IssuePage(props: Props) {
           Boletín del <Day day={issue.day} long />. {EDITIONS[issue.edition]}
         </Small>
       </Heading>
-      <Body className="space-y-11">
-        <EditionChoices day={issue.day} current={issue.edition} />
-        {sections.map((section) => (
-          <Section key={section.title} title={section.title} className="max-w-text">
-            <Entries>
-              {section.stories.map((story) => (
-                <Entry key={story.slug}>
-                  <TitleLink href={`/noticias/${story.slug}`} level={3}>
-                    {story.title}
-                  </TitleLink>
-                  <p>{story.summary}</p>
-                </Entry>
-              ))}
-            </Entries>
-          </Section>
-        ))}
-        {deadlines.length > 0 && (
-          <Section title="Plazos que miramos" className="max-w-text">
-            <ul>
-              {deadlines.map((entry) => (
-                <Row key={entry.title}>
-                  <Day day={entry.date} className="font-bold" />
-                  {entry.estimated && ' (fecha estimada)'}: <Inside href={`/seguimiento/${entry.process}`}>{entry.title}</Inside>
-                  <br />
-                  <StatusMark status={entry.status} />
-                </Row>
-              ))}
-            </ul>
-          </Section>
-        )}
-        <HelpBox className="max-w-text" />
-      </Body>
+      <Columns aside={<HelpBox />}>
+        <div className="space-y-5">
+          <EditionChoices day={issue.day} current={issue.edition} />
+          {sections.map((section) => (
+            <Section key={section.title} title={section.title}>
+              <Entries>
+                {section.stories.map((story) => (
+                  <Entry key={story.slug}>
+                    <TitleLink href={`/noticias/${story.slug}`} level={3}>
+                      {story.title}
+                    </TitleLink>
+                    <p>{story.summary}</p>
+                  </Entry>
+                ))}
+              </Entries>
+            </Section>
+          ))}
+          {deadlines.length > 0 && (
+            <Section title="Plazos que miramos">
+              <ul>
+                {deadlines.map((entry) => (
+                  <Row key={entry.title}>
+                    <Day day={entry.date} className="font-bold" />
+                    {entry.estimated && ' (fecha estimada)'}: <Inside href={`/seguimiento/${entry.process}`}>{entry.title}</Inside>
+                    <br />
+                    <StatusMark status={entry.status} />
+                  </Row>
+                ))}
+              </ul>
+            </Section>
+          )}
+        </div>
+      </Columns>
       <Subscribe edition={issue.edition} />
     </>
   );

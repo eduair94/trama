@@ -14,7 +14,7 @@ export const DOOR_ERRORS: Record<string, string> = {
 export async function PanelDoor({ back, error }: { back: '/admin' | '/revision'; error?: string }) {
   if (!reviewOpen()) return <p>El panel está cerrado: falta configurar su clave.</p>;
   return (
-    <div className="max-w-text space-y-8">
+    <div className="max-w-text space-y-5">
       {accountsOpen() && (
         <Section title="Con tu cuenta">
           {(await isSomebodyIn()) ? (

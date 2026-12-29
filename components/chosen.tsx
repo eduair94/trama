@@ -52,7 +52,7 @@ export function Chosen({ chosen, all }: { chosen: (Way & { label: string })[]; a
               exit={{ height: 0, opacity: 0 }}
               className="overflow-clip [overflow-clip-margin:8px]"
             >
-              <ul aria-label="Elegido" className="relative flex flex-wrap items-center gap-2 pt-3">
+              <ul aria-label="Elegido" className="relative -mb-1.5 flex flex-wrap items-center gap-2 pt-3">
                 <AnimatePresence initial={false} mode="popLayout">
                   {chosen.map(({ label, href, onPress }) => (
                     <m.li key={label} layout initial={from(GONE)} animate={HERE} exit={GONE} className="max-w-full wrap-anywhere">

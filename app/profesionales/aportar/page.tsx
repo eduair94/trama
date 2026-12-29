@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Doors, MayBeTold, NotForHelp, PageIndex } from '@/components/blocks';
-import { Field, input, Radios, Trap } from '@/components/forms';
+import { Field, input, MailBox, Radios, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
 import { Box, Bullets, Button, Columns, Heading, Inside, Mail, Notice, Section } from '@/components/ui';
 import { CONTRIBUTIONS, isContribution, type Contribution } from '@/lib/contributions';
@@ -73,12 +73,12 @@ export default async function Contribute({ searchParams }: { searchParams: Searc
         }
       >
         {estado === 'enviado' && (
-          <div className="mb-8">
+          <div className="mb-5">
             <Notice>Recibimos tu aporte. Gracias por tomarte el tiempo.</Notice>
           </div>
         )}
         {error && (
-          <div className="mb-8">
+          <div className="mb-5">
             <Notice tone="alert">No se envió: {error}</Notice>
           </div>
         )}
@@ -94,7 +94,7 @@ export default async function Contribute({ searchParams }: { searchParams: Searc
           </p>
         </Section>
         <Section id="formulario" title={PARTS.formulario}>
-          <PostForm action="/api/aportar" className="max-w-text space-y-5">
+          <PostForm action="/api/aportar" className="max-w-text space-y-3">
             {/* Whoever comes from one of the doors finds it chosen, also without a new page. */}
             <Radios key={chosen} legend="¿Qué querés aportar?" name="tipo" options={KINDS} checked={chosen} />
             <Field
@@ -102,33 +102,40 @@ export default async function Contribute({ searchParams }: { searchParams: Searc
               hint="Si es sobre una página del sitio, decinos cuál. Si algo puede poner en riesgo a una persona, empezá con la palabra URGENTE."
               error={estado === 'mensaje' ? ERRORS.mensaje : undefined}
             >
-              {(ids) => <textarea {...ids} name="mensaje" required minLength={10} maxLength={4000} rows={7} className={input} />}
+              {(ids) => (
+                <textarea
+                  {...ids}
+                  name="mensaje"
+                  required
+                  minLength={10}
+                  maxLength={4000}
+                  rows={7}
+                  placeholder="En la página de depresión falta…"
+                  className={input}
+                />
+              )}
             </Field>
             <Field label="Enlace o DOI" hint="Donde se pueda comprobar: una página, un documento, un artículo. Podés dejarlo vacío.">
-              {(ids) => <input {...ids} name="enlace" maxLength={500} inputMode="url" className={input} />}
+              {(ids) => (
+                <input {...ids} name="enlace" maxLength={500} placeholder="https://doi.org/10…" inputMode="url" className={input} />
+              )}
             </Field>
-            <Field label="En qué trabajás" hint="Por ejemplo: psicología en un centro comunitario. Podés dejarlo vacío.">
-              {(ids) => <input {...ids} name="trabajo" maxLength={200} className={input} />}
+            <Field label="En qué trabajás" hint="Podés dejarlo vacío.">
+              {(ids) => (
+                <input {...ids} name="trabajo" maxLength={200} placeholder="Psicología en un centro comunitario" className={input} />
+              )}
             </Field>
             <Field
               label="Correo"
               hint="Sólo si querés que te respondamos. No lo publicamos."
               error={estado === 'correo' ? ERRORS.correo : undefined}
             >
-              {(ids) => (
-                <input
-                  {...ids}
-                  type="email"
-                  name="correo"
-                  autoComplete="email"
-                  pattern=".+@.+\..+"
-                  title="Con esta forma: nombre@ejemplo.com"
-                  className={input}
-                />
-              )}
+              {(ids) => <MailBox {...ids} pattern=".+@.+\..+" title="Con esta forma: nombre@correo.com" />}
             </Field>
             <Field label="Tu nombre" hint="Sólo si querés que te nombremos cuando usemos tu aporte. Vacío, no decimos quién fue.">
-              {(ids) => <input {...ids} name="nombre" maxLength={200} autoComplete="name" className={input} />}
+              {(ids) => (
+                <input {...ids} name="nombre" maxLength={200} placeholder="Nombre y apellido" autoComplete="name" className={input} />
+              )}
             </Field>
             <Trap />
             <MayBeTold />

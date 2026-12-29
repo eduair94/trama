@@ -42,7 +42,10 @@ export const Picture = ({ photo, sizes, first, className }: { photo: Photo; size
 );
 /** In the place of a picture, when the centre publishes none that can be used. */
 const NoPicture = () => (
-  <div className="relative isolate flex aspect-3/2 w-full items-center justify-center bg-blue text-cream">
+  <div
+    data-room="Ocupa el lugar de una foto"
+    className="relative isolate flex aspect-3/2 w-full items-center justify-center bg-blue text-cream"
+  >
     <span aria-hidden="true" className="cuts absolute inset-0 -z-10 opacity-20 forced-colors:hidden" />
     <Drawing name="casa" className="h-2/5" />
   </div>
@@ -162,7 +165,7 @@ export const CentreCard = ({ centre, first }: { centre: Shown | Listed; first?: 
 /** A free licence asks for its credit wherever the picture is; the ones of an institution are credited in its page. */
 export const CentreCards = ({ centres, first }: { centres: (Shown | Listed)[]; first?: boolean }) => (
   <>
-    <ul className="grid grid-cols-1 gap-5 pt-3 min-[40rem]:grid-cols-2 lg:grid-cols-3">
+    <ul className="tiles-three pt-3">
       {centres.map((centre, index) => (
         <CentreCard key={centre.slug} centre={centre} first={first && index < 1} />
       ))}
@@ -211,7 +214,7 @@ export const Credits = ({ photos }: { photos: Photo[] }) => {
 /** Its pictures at the top of its page: one large and the others under it. A press opens them over the whole window. */
 export const Gallery = ({ photos }: { photos: Photo[] }) =>
   photos.length > 0 && (
-    <figure className="mb-9">
+    <figure className="mb-5">
       <PhotoWindow
         slides={photos.map((photo, index) => ({
           file: photo.file,
@@ -236,7 +239,7 @@ export const Gallery = ({ photos }: { photos: Photo[] }) =>
 /** Before what the centre says of itself: whoever is choosing has to know. */
 export const Precedents = ({ centre }: { centre: Centre }) =>
   centre.precedents.length > 0 && (
-    <Section id="antecedentes" title="Fallas y hechos graves publicados" className="mb-9">
+    <Section id="antecedentes" title="Fallas y hechos graves publicados" className="mb-6">
       <ul>
         {centre.precedents.map(({ year, text, stage, sources }) => (
           <Row key={text}>

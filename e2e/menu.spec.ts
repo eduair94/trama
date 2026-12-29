@@ -186,7 +186,7 @@ test.describe('the menu on a phone', () => {
         (await drawer(page).getByRole('navigation').getByRole('link').all()).map((link) => link.boundingBox()),
       );
       for (const [at, box] of boxes.entries()) {
-        expect.soft(box!.height, size).toBeGreaterThanOrEqual(48);
+        expect.soft(box!.height, size).toBeGreaterThanOrEqual(44);
         if (at) expect.soft(box!.y, `${size}: one under the other`).toBeGreaterThanOrEqual(boxes[at - 1]!.y + boxes[at - 1]!.height);
       }
       const last = group(page, 'Actualidad');

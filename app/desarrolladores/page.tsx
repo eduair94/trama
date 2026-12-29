@@ -141,7 +141,7 @@ export default function Developers() {
           </p>
         </Section>
         <Section id="consultas" title={`Las ${TOOLS.length} consultas`}>
-          <ul>
+          <ul className="grid gap-x-8 sm:grid-cols-2">
             {TOOLS.map(({ name, path, title }) => (
               <Row key={name} compact>
                 <h3 className="text-h3">{title}</h3>

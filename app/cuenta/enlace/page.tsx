@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { Field, input } from '@/components/forms';
+import { Field, MailBox } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
 import { Body, Button, Heading, Inside } from '@/components/ui';
 import { accountsOpen } from '@/lib/identity';
@@ -36,7 +36,7 @@ export default async function MailLink({ searchParams }: { searchParams: Search 
                 hint="Escribilo de nuevo: lo pediste en otro navegador."
                 error={one(search.estado) === 'correo' ? 'revisá la dirección, por ejemplo nombre@correo.com.' : undefined}
               >
-                {(ids) => <input {...ids} type="email" name="correo" required autoComplete="email" className={input} />}
+                {(ids) => <MailBox {...ids} required />}
               </Field>
             )}
             <Button strong>{trip?.forget ? 'Borrar de Firebase' : 'Entrar'}</Button>

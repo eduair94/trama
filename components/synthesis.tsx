@@ -8,7 +8,7 @@ const cited = (work: Work) => `${signedBy(work, 1)}, ${work.year}`;
 /** What each work found, on threads of their own, and what they say when they are tied together. */
 export const Together = ({ shows, so }: Pick<Synthesis, 'shows' | 'so'>) => (
   <div className="rounded-card bg-black p-5 text-cream field md:p-7">
-    <ul className="space-y-5 border-l-3 border-line pl-5">
+    <ul className="space-y-3 border-l-3 border-line pl-5">
       {shows.map(({ text, works }) => (
         <li key={text} className="stack knot">
           <p>{text}</p>
@@ -22,7 +22,7 @@ export const Together = ({ shows, so }: Pick<Synthesis, 'shows' | 'so'>) => (
         </li>
       ))}
     </ul>
-    <div className="mt-6 rounded-control bg-cream p-5 text-night">
+    <div className="mt-4 rounded-control bg-cream p-5 text-night">
       <h3 className="text-h3">Juntas, qué dicen</h3>
       <div className="stack mt-2">
         {so.map((text) => (

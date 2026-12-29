@@ -93,7 +93,7 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
       >
         {/* First, not in the side column: on a phone that column comes last. */}
         {concern.urgent?.length ? (
-          <Emergency className="mb-9">
+          <Emergency className="mb-5">
             <Bullets
               items={concern.urgent.map((sign) => (
                 <Dialable key={sign}>{sign}</Dialable>
@@ -103,7 +103,7 @@ export function ConcernPage({ section, slug }: { section: SectionKey; slug: stri
         ) : null}
         <HappeningNow situations={situationsAbout(path)} />
         {concern.notice && (
-          <Box title="Para tener en cuenta" tone="wash" className="mb-9">
+          <Box title="Para tener en cuenta" tone="wash" className="mb-5">
             <p>
               <Dialable>{concern.notice}</Dialable>
             </p>

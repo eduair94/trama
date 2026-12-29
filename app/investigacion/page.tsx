@@ -90,7 +90,12 @@ export default function Research() {
           </p>
         </Section>
         <Section title="Buscar un trabajo">
-          <Filters action="/investigacion/trabajos" filters={{}} addressOf={worksAddress} search="Buscar por título, autor o revista" />
+          <Filters
+            action="/investigacion/trabajos"
+            filters={{}}
+            addressOf={worksAddress}
+            search={{ label: 'Buscar por título, autor o revista', example: 'Esquizofrenia, liceos, Vilardebó…' }}
+          />
           <Inside href="/investigacion/trabajos" alone>
             Ver todos, con filtros por edad, método y departamento
           </Inside>

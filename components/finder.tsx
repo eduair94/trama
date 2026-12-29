@@ -165,7 +165,7 @@ export function Finder({ className }: { className?: string }) {
                   aria-label="Buscar en todo el sitio"
                   placeholder="Un tema, un trámite o una pregunta"
                   maxLength={300}
-                  className="min-h-11 min-w-0 grow rounded-control bg-surface px-2 text-body text-ink placeholder:text-muted"
+                  className="min-h-11 min-w-0 grow rounded-control bg-surface px-2 text-body text-ink placeholder:text-hint"
                 />
                 <Dialog.Close
                   aria-label="Cerrar"

@@ -15,7 +15,7 @@ export default function Tracking() {
         <p>Las noticias duran un día y los plazos duran años. Acá queda anotado quién se comprometió a qué, para cuándo y qué lo prueba.</p>
       </Heading>
       <Body>
-        <Entries className="md:grid-cols-2">
+        <Entries two>
           {PROCESSES.map((process) => {
             const next = deadlines([process], day)[0];
             return (

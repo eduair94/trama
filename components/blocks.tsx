@@ -85,7 +85,7 @@ export const StepText = ({ step }: { step: Step }) => (
     )}
     <Small data-unread>
       {/* A phone at the end of the text above reaches down to here: a full-size target keeps the two apart. */}
-      <Outside href={step.source.url} alone>
+      <Outside href={step.source.url} alone apart>
         {step.source.name}
       </Outside>
     </Small>
@@ -197,7 +197,7 @@ export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
 type WaysTo = readonly (readonly [href: string, name: string])[];
 /** Links one under the other, each one a full row. */
 export const WayList = ({ ways }: { ways: WaysTo }) => (
-  <ul className="-ml-3">
+  <ul className="-mb-1.5 -ml-3">
     {ways.map(([href, name]) => (
       <li key={href}>
         <Inside href={href} way>
@@ -262,14 +262,16 @@ export const Doors = ({
   doors,
   level = 3,
   two,
+  three,
   className,
 }: {
   doors: readonly (readonly [href: string, name: string, detail: string])[];
   level?: 2 | 3;
   two?: boolean;
+  three?: boolean;
   className?: string;
 }) => (
-  <Entries two={two} className={className}>
+  <Entries two={two} three={three} className={className}>
     {doors.map(([href, name, detail]) => (
       <Entry key={href}>
         <TitleLink href={href} level={level}>

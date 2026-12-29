@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HelpBox, Report } from '@/components/blocks';
-import { Box, Bullets, Columns, Day, Heading, Inside, JsonLd, Outside, Phone, Row, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, cx, Day, Heading, Inside, JsonLd, Outside, Phone, Row, Section, Small, Sources } from '@/components/ui';
 import { CEILINGS, institution } from '@/content/institutions';
 import { LINKEDIN } from '@/content/linkedin';
 import type { PrivatePractice } from '@/content/private-practice';
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const Places = ({ places }: { places: Place[] }) => (
-  <ul className="space-y-2">
+  <ul className={cx('grid grid-cols-1 gap-x-6 gap-y-3', places.length > 2 && 'sm:grid-cols-2')}>
     {places.map((place) => (
       <li key={place.name + place.department + place.note}>
         <strong>{place.name}</strong>

@@ -49,7 +49,7 @@ const Sheet = ({ app }: { app: App }) => (
         />
       </div>
     )}
-    <ul className="flex flex-wrap gap-3 font-bold">
+    <ul className="flex flex-wrap gap-x-5 gap-y-3 font-bold">
       {storesOf(app).map((store) => (
         <li key={store.name}>
           <Outside href={store.url} alone>
@@ -193,18 +193,11 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
                 </p>
               </Box>
             </div>
-            <Box title="Lo que no encontramos">
-              <Bullets items={GAPS} />
-              <p>
-                <Outside href="https://www.abrigo.info/">Abrigo</Outside>, hecha en Uruguay, salió en octubre de 2026. No cumple las
-                condiciones de arriba: no encontramos estudios ni que la haga un organismo público o sin fines de lucro.
-              </p>
-            </Box>
           </>
         }
       >
         {isCrisis && (
-          <div className="mb-9 space-y-5">
+          <div className="mb-5 space-y-5">
             <Emergency />
             <HelpBox />
           </div>
@@ -233,6 +226,16 @@ export default async function Apps({ searchParams }: { searchParams: Search }) {
             </p>
           )}
         </Section>
+        <div className="mt-5">
+          <Box title="Lo que no encontramos">
+            <Bullets items={GAPS} />
+            <p>
+              <Outside href="https://www.abrigo.info/">Abrigo</Outside>, hecha en Uruguay, salió en octubre de 2026. No cumple{' '}
+              <Inside href="#elegimos">nuestras condiciones</Inside>: no encontramos estudios ni que la haga un organismo público o sin
+              fines de lucro.
+            </p>
+          </Box>
+        </div>
       </Columns>
     </>
   );
