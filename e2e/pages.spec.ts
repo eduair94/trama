@@ -243,7 +243,11 @@ const EMPTIER_HERE: Record<string, string> = {
 };
 /** Boxes to write in that do not show an example of what goes in them. */
 const withoutExample = () =>
-  [...document.querySelectorAll<HTMLInputElement>('textarea, input:is([type=text], [type=search], [type=email], [type=url], [type=tel], :not([type]))')]
+  [
+    ...document.querySelectorAll<HTMLInputElement>(
+      'textarea, input:is([type=text], [type=search], [type=email], [type=url], [type=tel], :not([type]))',
+    ),
+  ]
     .filter((box) => !box.placeholder && !box.readOnly && box.checkVisibility())
     .map((box) => box.name || box.outerHTML);
 /** The owner asked for it on 2026-12-29: space with nothing in it needs a reason, on a phone and on a wide screen. */
