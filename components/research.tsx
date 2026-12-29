@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Gap } from '@/content/research-gaps';
 import { FORMATS, METHODS, THEMES, type ThemeKey } from '@/content/research-vocabulary';
-import { RECENT_FROM, RESEARCH, themeAddress, WORKS, type Work } from '@/lib/research';
+import { RECENT_FROM, RESEARCH, signedBy, themeAddress, WORKS, type Work } from '@/lib/research';
 import { thousands } from '@/lib/text';
 import { Report, WayList } from './blocks';
 import { Box, Cover, cx, Day, Entries, Entry, Inside, Outside, Row, Small } from './ui';
@@ -23,7 +23,7 @@ export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 
             <div>
               <Small muted>
                 {FORMATS[work.format]}, {work.year}. {work.where && `${work.where}. `}
-                {work.authors.join(', ')}
+                {signedBy(work)}
               </Small>
               <Small muted>
                 {!bare && `${work.themes.map((theme) => THEMES[theme].label).join(', ')}. `}

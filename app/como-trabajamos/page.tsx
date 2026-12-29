@@ -125,7 +125,8 @@ export default function Method() {
         La inteligencia artificial leyó el título y el resumen de cada uno, descartó los que no tratan de salud mental o no estudian a
         Uruguay, y ordenó los {thousands(WORKS.length)} que quedaron con una lista cerrada de temas, edades y métodos. La frase que describe
         cada trabajo también es suya: dice qué se estudió y no los resultados. Un programa comprueba que esa frase no agregue cifras y que
-        cada departamento esté nombrado en la ficha. No leemos los trabajos enteros, y ninguna persona revisó uno por uno.
+        cada departamento esté nombrado en la ficha. No leemos los trabajos enteros, y ninguna persona revisó uno por uno. Desde diciembre
+        de 2026 no suma los que sólo tratan de las leyes o el mercado de las drogas, ni homenajes, noticias o reseñas de congresos.
       </p>
       <p>
         Para medir los errores, otro modelo leyó por separado {SECOND_READING.sample} fichas al azar. Coincidió en si el trabajo entraba o

@@ -82,7 +82,7 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
-  return from.filter(
+  const matches = from.filter(
     (work) =>
       fits(tema, work.themes) &&
       fits(edad, work.ages) &&
@@ -94,6 +94,14 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
         (words.length > 0 &&
           includesAll(plain(`${work.title} ${work.about} ${work.authors.join(' ')} ${work.where} ${work.year}`), words))),
   );
+  // A name and a surname are of one person: among hundreds of authors they turn up in two. Two surnames look for two people.
+  const ofOnePerson = matches.filter((work) => {
+    const text = plain(`${work.title} ${work.about} ${work.where} ${work.year}`);
+    // "ana" is not in "semana" nor in "analiza", and "uso" is in "usos".
+    const names = words.filter((word) => !(word.length > 3 ? text.includes(word) : new RegExp(`\\b${word}\\w?\\b`).test(text)));
+    return !names.length || work.authors.some((author) => includesAll(plain(author), names));
+  });
+  return ofOnePerson.length ? ofOnePerson : matches;
 }
 /** Pages of the theme, and what each one counts. */
 export const themeAddress = (theme: ThemeKey) => `/investigacion/temas/${theme}`;
@@ -106,6 +114,10 @@ export const THEME_COUNTS = (Object.keys(THEMES) as ThemeKey[])
     return { theme, all: works.length, recent: recent(works).length };
   })
   .sort((a, b) => b.all - a.all);
+
+/** Whoever signs, for a line of text: some works carry dozens of names, and the search and the CSV have them all. */
+export const signedBy = ({ authors }: Work, most = 6) =>
+  authors.length > most ? `${authors.slice(0, most).join(', ')} y otros` : authors.join(', ');
 
 const includesAll = (text: string, words: string[]) => words.every((word) => text.includes(word));
 

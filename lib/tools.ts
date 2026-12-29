@@ -474,7 +474,7 @@ export const TOOLS: Tool[] = [
           .map(({ title, about, authors, year, format: kind, where, url, themes }) => ({
             title,
             about,
-            authors: authors.slice(0, 6),
+            authors: authors.length > 6 ? [...authors.slice(0, 6), 'y otros'] : authors,
             year,
             format: FORMATS[kind],
             published_in: where,
