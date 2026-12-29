@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Gap } from '@/content/research-gaps';
 import { FORMATS, METHODS, THEMES, type ThemeKey } from '@/content/research-vocabulary';
-import { RECENT_FROM, RESEARCH, signedBy, themeAddress, workPath, WORKS, type Work } from '@/lib/research';
+import { placesOf, RECENT_FROM, RESEARCH, signedBy, themeAddress, workPath, WORKS, type Work } from '@/lib/research';
 import { thousands } from '@/lib/text';
 import { Report, WayList } from './blocks';
 import { Box, Cover, cx, Day, Entries, Entry, Inside, Outside, Row, Small } from './ui';
@@ -34,9 +34,14 @@ export const WorkList = ({ works, level = 3, bare }: { works: Work[]; level?: 2 
                 {work.shared && '. Estudió varios países, entre ellos Uruguay'}
               </Small>
               <Small>
-                <Outside href={work.url} alone>
-                  Leer el original<span className="sr-only">: {work.title}</span>
-                </Outside>
+                {placesOf(work)
+                  .filter(({ isFile }, index) => isFile || !index)
+                  .map(({ href, label }) => (
+                    <Outside key={href} href={href} alone className="mr-5">
+                      {label}
+                      <span className="sr-only">: {work.title}</span>
+                    </Outside>
+                  ))}
               </Small>
             </div>
           </article>

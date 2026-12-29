@@ -64,7 +64,8 @@ export default function Known() {
             <Box title="Qué valor tienen" tone="wash">
               <p>
                 <strong>Son lecturas nuestras y no resultados.</strong> Las escribió una inteligencia artificial a partir de lo que cuenta
-                la página de cada trabajo, y casi siempre de su resumen y no del texto completo. Ningún especialista las revisó.
+                la página de cada trabajo, que sale del documento completo cuando está abierto y de su resumen cuando no. Ningún
+                especialista las revisó.
               </p>
               <p>
                 Los trabajos usaron métodos, años y grupos distintos. Por eso no sumamos ni promediamos sus cifras. No es una revisión

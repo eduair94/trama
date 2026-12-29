@@ -4,7 +4,7 @@
   "title": "Trama: salud mental en Uruguay",
   "description": "Mental health in Uruguay: help lines, services, benefits, rights, psychiatrists, research, news",
   "repository": { "url": "https://github.com/eduair94/trama", "source": "github" },
-  "version": "1.3.0",
+  "version": "1.4.0",
   "websiteUrl": "https://tramasalud.uy/desarrolladores",
   "remotes": [{ "type": "streamable-http", "url": "https://tramasalud.uy/mcp" }]
 }

@@ -13,7 +13,7 @@ on:
         description: Catalogs whose loss of works you looked at and is real (repositories, pubmed, openalex, journal, researchgate, candidates)
         default: ''
   pull_request:
-    paths: [pipeline/research.ts, pipeline/digests.ts, .github/workflows/research.yml]
+    paths: [pipeline/research.ts, pipeline/digests.ts, pipeline/whole.ts, .github/workflows/research.yml]
 
 permissions:
   contents: write
@@ -63,6 +63,8 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           RESEARCHGATE_API_KEY: ${{ secrets.RESEARCHGATE_API_KEY }}
           ACCEPT: ${{ inputs.accept }}
+          # The documents have an owner: out of the folder that the cache and the artifact below leave within reach of anybody.
+          TRAMA_TEXTS: ${{ runner.temp }}/textos
         run: |
           npm run jobs --silent -- research | tee "$RUNNER_TEMP/log.txt"
           # As the rest of the repository, so that only what changed shows as changed.

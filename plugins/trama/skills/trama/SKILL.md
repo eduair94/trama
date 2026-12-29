@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Trama MCP server (https://tramasalud.uy/mcp) or outbound HTTPS to tramasalud.uy. No key, no account; read only.
 metadata:
   author: tramasalud.uy
-  version: '1.3.0'
+  version: '1.4.0'
   homepage: https://tramasalud.uy/desarrolladores
 ---
 

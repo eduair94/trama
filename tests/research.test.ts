@@ -30,14 +30,15 @@ import {
   fromPubmed,
   fromResearchGate,
   GaveUp,
-  isAbout,
   isHarmful,
   mayBelong,
   merge,
+  pageThere,
   placesIn,
   politely,
   readingsOf,
   refresh,
+  orAsBefore,
   safeAbout,
   standIn,
   toWork,
@@ -98,18 +99,25 @@ describe('reading the catalogs', () => {
     });
     expect(fromPubmed(article('Published Erratum'))).toEqual([]);
   });
+  const inOpenAlex = {
+    id: 'https://openalex.org/W1',
+    doi: 'https://doi.org/10.1/abcdef',
+    title: 'Un título',
+    publication_year: 2022,
+    type: 'dissertation',
+    language: 'es',
+    primary_location: null,
+    authorships: [],
+    abstract_inverted_index: { salud: [1], La: [0], mental: [2] },
+  };
+  test('a title that OpenAlex gives twice is written once', () => {
+    const titled = (title: string) => fromOpenAlex({ ...inOpenAlex, title })[0]!.title;
+    const title = 'Drug policy: Trajectories in Portugal and Uruguay';
+    expect(titled(`${title}Trajectories in Portugal and Uruguay`)).toBe(title);
+    expect(titled(title)).toBe(title);
+  });
   test('an abstract that OpenAlex gives as a list of places', () => {
-    const [work] = fromOpenAlex({
-      id: 'https://openalex.org/W1',
-      doi: 'https://doi.org/10.1/abcdef',
-      title: 'Un título',
-      publication_year: 2022,
-      type: 'dissertation',
-      language: 'es',
-      primary_location: null,
-      authorships: [],
-      abstract_inverted_index: { salud: [1], La: [0], mental: [2] },
-    });
+    const [work] = fromOpenAlex(inOpenAlex);
     expect(work).toMatchObject({ id: 'openalex:W1', format: 'tesis', abstract: 'La salud mental' });
   });
   test('a work of ResearchGate: with its DOI when it has one, and only when its own text names the country', () => {
@@ -134,16 +142,19 @@ describe('reading the catalogs', () => {
         lang: 'en',
         abstract: '',
         doi: undefined,
+        researchgate: { id: '42' },
       }),
     ]);
+    expect(fromResearchGate({ ...record, hasFullText: true })[0]!.researchgate).toEqual({ id: '42', file: true });
     expect(fromResearchGate({ ...record, doi: '10.1234/ABC.5' })[0]).toMatchObject({
       doi: '10.1234/abc.5',
       url: 'https://doi.org/10.1234/abc.5',
     });
     expect(fromResearchGate({ ...record, title: 'Anxiety of nurses in the hospitals of Lima' })).toEqual([]);
     expect(fromResearchGate({ ...record, type: 'POSTER' })[0]!.format).toBe('poster');
-    const both = 'Profile of the people discharged from Vilardebó (Perfil de egreso de usuarios del Hospital Vilardebó)';
-    expect(fromResearchGate({ ...record, title: both })[0]).toMatchObject({
+    const [english, spanish] = ['Profile of the people discharged from Vilardebó', 'Perfil de egreso de usuarios del Hospital Vilardebó'];
+    expect(fromResearchGate({ ...record, title: `${english} / ${spanish}` })[0]!.title).toBe(spanish);
+    expect(fromResearchGate({ ...record, title: `${english} (${spanish})` })[0]).toMatchObject({
       title: 'Perfil de egreso de usuarios del Hospital Vilardebó',
       lang: 'es',
     });
@@ -184,11 +195,32 @@ describe('reading the catalogs', () => {
     const here = found({ id: 'openalex:W7', title: 'Otro nombre', doi: '10.13140/rg.2.2.1', year: listed.year });
     expect(candidatesOf([standIn(listed), here])).toHaveLength(1);
   });
+  test('the page a work has in ResearchGate: the one with its DOI, or its title and an author; with its document if it can be', () => {
+    const work: Work = { ...WORKS[0]!, title: 'Salud mental en liceos de Rocha', authors: ['Ana Prueba'], url: 'https://hdl.handle.net/1' };
+    const record = {
+      id: '5',
+      url: '',
+      type: 'ARTICLE',
+      date: '2020',
+      title: 'Salud Mental en liceos de Rocha.',
+      authors: [{ name: 'A. Prueba' }],
+    };
+    expect(pageThere(work, [record])).toEqual({ id: '5' });
+    expect(pageThere(work, [record, { ...record, id: '6', hasFullText: true }])).toEqual({ id: '6', file: true });
+    expect(pageThere(work, [{ ...record, authors: [{ name: 'Beto Ejemplo' }] }])).toBeUndefined();
+    expect(pageThere(work, [{ ...record, title: 'Salud mental en liceos' }])).toBeUndefined();
+    const other = { ...record, title: 'Mental health in schools', doi: '10.1234/abc.5' };
+    expect(pageThere({ ...work, url: 'https://doi.org/10.1234/ABC.5' }, [other])).toEqual({ id: '5' });
+  });
   test('the page of a work waits when its text did not arrive, and is given up only when there is none', async () => {
     const abstract = 'Se entrevistó a personas de tres departamentos. '.repeat(8);
     const old = found({ id: 'spu:2005-uno', abstract: '', url: 'https://www.spu.org.uy/uno.pdf' });
     const answering = (answer: () => Promise<Response>) => vi.stubGlobal('fetch', vi.fn(answer));
-    expect(await writtenFrom({ methods: [] }, found({ abstract }))).toBe(abstract);
+    expect(await writtenFrom({ methods: [] }, found({ abstract }))).toEqual({ text: abstract });
+    // Its document is open and did not answer: the page does not wait, and the next reading asks again.
+    answering(() => Promise.reject(new Error('timeout')));
+    const late = found({ abstract, copies: ['https://tarde.example/a.pdf'] });
+    expect(await writtenFrom({ methods: [] }, late)).toEqual({ text: abstract, isLate: true });
     // Our own words are not the ones of its authors, however long.
     const theirs = standIn({ ...WORKS[0]!, id: 'researchgate:7', about: abstract });
     expect(await writtenFrom({ methods: [] }, theirs)).toBeUndefined();
@@ -197,10 +229,10 @@ describe('reading the catalogs', () => {
     answering(() => Promise.resolve(new Response('', { status: 503 })));
     expect(await writtenFrom({ methods: [] }, old)).toBeUndefined();
     answering(() => Promise.resolve(new Response('', { status: 404 })));
-    expect(await writtenFrom({ methods: [] }, old)).toBe('');
+    expect(await writtenFrom({ methods: [] }, old)).toEqual({ text: '' });
     // Sorted by how its file begins: a case is not told from there, and the rest is read from the file again.
     const fromFile = { ...old, abstract, isFromFile: true as const };
-    expect(await writtenFrom({ methods: ['caso'] }, fromFile)).toBe('');
+    expect(await writtenFrom({ methods: ['caso'] }, fromFile)).toEqual({ text: '' });
     answering(() => Promise.reject(new Error('timeout')));
     expect(await writtenFrom({ methods: [] }, fromFile)).toBeUndefined();
     // The abstract that another catalog gives takes the place of ours, and never the other way round.
@@ -208,6 +240,19 @@ describe('reading the catalogs', () => {
     const [joined] = merge([theirs, here]);
     expect(joined).toMatchObject({ abstract: 'Breve.' });
     expect(joined!.isStandIn).toBeUndefined();
+  });
+  test('ResearchGate cut short is as if it had not answered: its works stay as they were', () => {
+    const listed = [{ ...WORKS[0]!, id: 'researchgate:7' }];
+    const reading = (count: number) => ({
+      works: Array.from({ length: count }, (_, id) => found({ id: `researchgate:${id}` })),
+      unanswered: 1,
+    });
+    expect(orAsBefore(reading(80), listed, 100)).toMatchObject({
+      works: [{ id: 'researchgate:7', isStandIn: true }],
+      silent: expect.stringMatching(/80 .* 100/),
+    });
+    expect(orAsBefore(reading(95), listed, 100)).toMatchObject({ silent: '', unanswered: 1 });
+    expect(orAsBefore(reading(1), listed).silent).toBe('');
   });
   test('waits what a 429 says, tries once more after another failure, and stops when it is the service', async () => {
     const answers = (...list: (HttpError | string)[]) => {
@@ -237,6 +282,11 @@ describe('reading the catalogs', () => {
     const refused = answers(new HttpError(403));
     await expect(refused.ask('/')).rejects.toBeInstanceOf(GaveUp);
     expect(refused.waits).toEqual([]);
+    const wall = () => new HttpError(403, undefined, 'edge_challenge');
+    const stopped = answers(wall(), 'sí');
+    expect(await stopped.ask('/')).toBe('sí');
+    expect(stopped.waits).toEqual([60_000]);
+    await expect(answers(wall(), wall(), wall(), wall()).ask('/')).rejects.toBeInstanceOf(GaveUp);
     const both = answers(new HttpError(429, 5), new HttpError(502), 'sí');
     expect(await both.ask('/')).toBe('sí');
     expect(both.waits).toEqual([5000, 3000]);
@@ -306,10 +356,6 @@ describe('reading the catalogs', () => {
       [2005, []],
       [2008, ['Dana Muestra']],
     ]);
-  });
-  test('a file belongs to a title when it says most of its words', () => {
-    expect(isAbout('INTERNACIÓN prolongada en el hospital, por Ana Prueba', 'Internación prolongada en un hospital')).toBe(true);
-    expect(isAbout('Cartas al editor sobre otra cosa', 'Internación prolongada en un hospital')).toBe(false);
   });
 });
 
@@ -495,6 +541,10 @@ describe('our sentence about a work', () => {
       'Suicidio con armas',
       'Estudio de suicidios consumados',
       'Intentos fallidos',
+      'El desencadenante más frecuente fueron las discusiones',
+      'The main triggers were arguments',
+      'The triggering factors were arguments',
+      'La crisis habría desencadenado más casos',
     ])
       expect(isHarmful(title, suicide), title).toBe(true);
     expect(isHarmful('La persona con arma: porte de armas', suicide)).toBe(false);

@@ -23,9 +23,10 @@ import { languageOf, plain, slugify } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
 import { digestsOf, ENOUGH, type Readable } from './digests';
-import { HttpError, fetchBytes, fetchJson, fetchText, mapLimit } from './http';
+import { HttpError, fetchBytes, fetchJson, fetchText, mapLimit, patiently } from './http';
 import { pdfText } from './pdf';
 import { NCBI } from './readers';
+import { essence, isAbout, wholeOf, type Document } from './whole';
 
 /*
  * The catalog of research. `.github/workflows/research.yml` runs it every month and `npm run jobs -- research` at any
@@ -41,18 +42,15 @@ const FILE = 'content/research.json';
 export const FIRST_YEAR = 2000;
 
 /** A record as any of the catalogs gives it. */
-export interface Found {
-  id: string;
-  doi?: string;
-  title: string;
+export interface Found extends Document {
   authors: string[];
   year: number;
   format: FormatKey;
   where: string;
-  url: string;
   lang: string;
   abstract: string;
   keywords: string[];
+  researchgate?: Work['researchgate'];
   /** Ids of the records of other catalogs that were joined to this one. */
   also?: string[];
   /** Our own words stand for its abstract, because its catalog did not answer: nothing is written from them. */
@@ -123,7 +121,7 @@ async function readNetwork() {
     const query = new URLSearchParams({ lookfor: term, type: 'AllFields', limit: '100', page: String(page) });
     query.append('filter[]', 'network_acronym_str:"UY"');
     for (const field of ['id', 'title', 'formats', 'languages', 'urls', 'rawData']) query.append('field[]', field);
-    return fetchJson<{ resultCount: number; records?: NetworkRecord[] }>(`${NETWORK}?${query}`);
+    return patiently(() => fetchJson<{ resultCount: number; records?: NetworkRecord[] }>(`${NETWORK}?${query}`, undefined, 90_000));
   };
   const records = new Map<string, NetworkRecord>();
   await mapLimit(TERMS, 4, async (term) => {
@@ -155,7 +153,8 @@ export function fromPubmed(xml: string): Found[] {
       return [
         {
           id: `pubmed:${pmid}`,
-          doi: doiOf(article.find('PubmedData ArticleId[IdType="doi"]').first().text()),
+          doi: doiOf(article.find('PubmedData > ArticleIdList > ArticleId[IdType="doi"]').text()),
+          pmc: article.find('PubmedData > ArticleIdList > ArticleId[IdType="pmc"]').text() || undefined,
           title: tidy(article.find('ArticleTitle').first().text())
             .replace(/^\[(.*)\]\.?$/, '$1')
             .replace(/\.$/, ''),
@@ -180,10 +179,12 @@ export function fromPubmed(xml: string): Found[] {
 }
 async function readPubmed() {
   const post = (tool: string, body: Record<string, string>) =>
-    fetchText(
-      `${PUBMED}/${tool}.fcgi`,
-      { ...NCBI, method: 'POST', body: new URLSearchParams({ tool: 'trama', db: 'pubmed', ...body }) },
-      90_000,
+    patiently(() =>
+      fetchText(
+        `${PUBMED}/${tool}.fcgi`,
+        { ...NCBI, method: 'POST', body: new URLSearchParams({ tool: 'trama', db: 'pubmed', ...body }) },
+        90_000,
+      ),
     );
   const search = JSON.parse(await post('esearch', { term: PUBMED_QUERY, retmode: 'json', retmax: '5000' })) as {
     esearchresult: { idlist: string[] };
@@ -228,20 +229,26 @@ interface OpenAlexRecord {
   authorships: { author: { display_name: string } }[];
   abstract_inverted_index: Record<string, number[]> | null;
   keywords?: { display_name: string }[];
+  ids?: { pmcid?: string };
+  best_oa_location?: { pdf_url: string | null } | null;
+  locations?: { pdf_url: string | null; is_oa: boolean }[];
 }
 /** For a copy in a repository OpenAlex gives the name of the repository, which says nothing of where it came out. */
 const placeOf = (name: string) => (/referencia|colibri|repositor/i.test(name) ? '' : name);
+/** It gives the title of some books with their subtitle twice. */
+const withoutEcho = (title: string) => title.replace(/(.{20,})\1$/u, '$1');
 export function fromOpenAlex(record: OpenAlexRecord): Found[] {
   const format = OPENALEX_FORMATS[record.type];
   const url = record.doi ?? record.primary_location?.landing_page_url;
   if (!format || !url || !record.title) return [];
   const words: string[] = [];
+  const copies = [record.best_oa_location, ...(record.locations ?? []).filter(({ is_oa }) => is_oa)].flatMap((copy) => copy?.pdf_url ?? []);
   for (const [word, places] of Object.entries(record.abstract_inverted_index ?? {})) for (const place of places) words[place] = word;
   return [
     {
       id: record.id.replace('https://openalex.org/', 'openalex:'),
       doi: doiOf(record.doi),
-      title: tidy(record.title),
+      title: withoutEcho(tidy(record.title)),
       authors: record.authorships.map(({ author }) => author.display_name),
       year: record.publication_year,
       format,
@@ -250,6 +257,8 @@ export function fromOpenAlex(record: OpenAlexRecord): Found[] {
       lang: record.language ?? 'es',
       abstract: tidy(words.join(' ')),
       keywords: (record.keywords ?? []).map((keyword) => keyword.display_name),
+      pmc: /PMC\d+|\d+$/.exec(record.ids?.pmcid ?? '')?.[0],
+      copies: [...new Set(copies)],
     },
   ];
 }
@@ -265,9 +274,10 @@ async function readOpenAlex() {
         filter: `${filter},is_retracted:false`,
         'per-page': '200',
         page: String(page),
-        select: 'id,doi,title,publication_year,type,language,primary_location,authorships,abstract_inverted_index,keywords',
+        select:
+          'id,doi,title,publication_year,type,language,primary_location,authorships,abstract_inverted_index,keywords,ids,best_oa_location,locations',
       });
-      const { results } = await fetchJson<{ results: OpenAlexRecord[] }>(`https://api.openalex.org/works?${query}`, init);
+      const { results } = await patiently(() => fetchJson<{ results: OpenAlexRecord[] }>(`https://api.openalex.org/works?${query}`, init));
       for (const record of results) records.set(record.id, record);
       if (results.length < 200) break;
     }
@@ -300,13 +310,14 @@ interface ResearchGateRecord {
   doi?: string | null;
   journal?: string | null;
   authors?: { name: string | null }[];
+  hasFullText?: boolean;
 }
 /** Its search answers with whatever has one of the words, so a work stays only when its own text names the country. */
 const namesUruguay = ({ title, abstract, journal }: ResearchGateRecord) =>
   /urugua|montevide|vilardebo/.test(plain(`${title} ${abstract ?? ''} ${journal ?? ''}`));
-/** Many titles come in two languages, the second in brackets: the one in Spanish stays, which is the one others list. */
+/** Many titles come in two languages, the second in brackets or after a bar: the one in Spanish stays, which is the one others list. */
 function ofTwoTitles(title: string) {
-  const halves = /^(.{20,}?)\s*[([](.{20,})[)\]]\.?$/.exec(title)?.slice(1) ?? [];
+  const halves = (/^(.{20,}?)\s*[([](.{20,})[)\]]\.?$/.exec(title) ?? /^(.{20,}?) \/ (.{20,})$/.exec(title))?.slice(1) ?? [];
   const spanish = halves.filter((half) => languageOf(half) === 'es');
   return spanish.length === 1 ? spanish[0]! : title;
 }
@@ -332,6 +343,7 @@ export function fromResearchGate(record: ResearchGateRecord): Found[] {
       lang: languageOf(title),
       abstract: tidy(record.abstract ?? ''),
       keywords: [],
+      researchgate: { id: record.id, ...(record.hasFullText && { file: true as const }) },
     },
   ];
 }
@@ -340,6 +352,13 @@ export function fromResearchGate(record: ResearchGateRecord): Found[] {
  * of the first one alone, with more requests, gave 219.
  */
 const RESEARCHGATE_PLACES = ['Uruguay', 'Montevideo', 'uruguayos', 'Uruguayan', 'Universidad de la República Uruguay'];
+/**
+ * Records of a page, and where a search ends whatever it still has: on 29 December 2026 all of them stopped at 1,100. The
+ * last pages gave as many works of Uruguay as the third one.
+ */
+const [PAGE, LAST] = [100, 2000];
+/** Ten requests a second, which is what the API lets this site ask (owner, 2026-12-29). */
+const [LANES, GAP] = [25, 100];
 /** Seconds. The limit of a minute passes; the one of a day does not, and the run goes on without this catalog. */
 const LONGEST_WAIT = 300;
 /** Requests in a row that failed for good: by then it is the service and not one search. */
@@ -347,8 +366,8 @@ const TOO_MANY = 5;
 /** The service does not answer: nothing else is asked of it in this run. */
 export class GaveUp extends Error {}
 /**
- * Asks as the API wants: it waits what a 429 says, with everybody else waiting too, and tries once more after any other
- * failure of the server. One request that always fails is an error of its own; a refusal, or many in a row, end them all.
+ * Asks as the API wants: it waits what a 429 says, or a minute when the wall of ResearchGate stops the API itself, with
+ * everybody else waiting too, and tries once more after any other failure of the server. One request that always fails is an error of its own; a refusal, or many in a row, end them all.
  */
 export function politely(get: (path: string) => Promise<string>, pause: (ms: number) => Promise<unknown> = sleep) {
   let open: Promise<unknown> = Promise.resolve();
@@ -362,9 +381,15 @@ export function politely(get: (path: string) => Promise<string>, pause: (ms: num
       inRow = 0;
       return text;
     } catch (error) {
-      const { status, wait = 60, message } = error instanceof HttpError ? error : { status: 500, message: String(error) };
+      const {
+        status,
+        wait = 60,
+        reason,
+        message,
+      } = error instanceof HttpError ? error : { status: 500, reason: '', message: String(error) };
       if (status === 404) throw error;
-      if (status === 429 && wait <= LONGEST_WAIT && limits < 3) {
+      const isTooFast = status === 429 || reason === 'edge_challenge';
+      if (isTooFast && wait <= LONGEST_WAIT && limits < 3) {
         const rest = pause(wait * 1000);
         open = Promise.all([open, rest]);
         await rest;
@@ -379,54 +404,94 @@ export function politely(get: (path: string) => Promise<string>, pause: (ms: num
     }
   };
 }
-/** `listed`: its works in the catalog. Its searches show the first hundred, and which ones changes from day to day. */
-async function readResearchGate(listed: Work[]) {
+/** Asks its API, at the pace it allows. `unanswered`: requests that failed for good. */
+function openResearchGate() {
   const key = process.env.RESEARCHGATE_API_KEY;
   if (!key) throw new GaveUp('falta RESEARCHGATE_API_KEY');
   const ask = politely((path) => fetchText(`${RESEARCHGATE}${path}`, { headers: { 'X-API-Key': key } }, 60_000));
   let unanswered = 0;
+  let next = 0;
+  const turn = () => {
+    const now = Date.now();
+    const at = Math.max(now, next);
+    next = at + GAP;
+    return sleep(at - now);
+  };
   /** What a path gives, or `instead` when that one request fails. */
   const dataOf = async <T>(path: string, instead: T): Promise<T> => {
-    // Two at a time, each of more than two seconds: under the sixty a minute that the key allows.
-    const [data] = await Promise.all([
-      ask(path).then(
-        (text) => (JSON.parse(text) as { data: T }).data,
-        (error: Error) => {
-          if (error instanceof GaveUp) throw error;
-          if (error instanceof HttpError && error.status === 404) return undefined;
-          unanswered++;
-          return instead;
-        },
-      ),
-      sleep(2200),
-    ]);
-    return data as T;
+    await turn();
+    return ask(path).then(
+      (text) => (JSON.parse(text) as { data: T }).data,
+      (error: Error) => {
+        if (error instanceof GaveUp) throw error;
+        if (error instanceof HttpError && error.status === 404) return undefined as T;
+        unanswered++;
+        return instead;
+      },
+    );
   };
+  const search = async (words: string, limit = PAGE, offset = 0) => {
+    const query = new URLSearchParams({ q: words, limit: String(limit), offset: String(offset) });
+    return (await dataOf<{ items: ResearchGateRecord[] }>(`/search/publications?${query}`, { items: [] })).items;
+  };
+  return { dataOf, search, unanswered: () => unanswered };
+}
+/** `listed`: its works in the catalog. What a search shows changes from day to day. */
+async function readResearchGate(listed: Work[]) {
+  const { dataOf, search, unanswered } = openResearchGate();
   const searches = TERMS.flatMap((term) => RESEARCHGATE_PLACES.map((place) => `${term.replace(/["*]/g, '')} ${place}`));
-  const pages = await mapLimit(searches, 2, (words) =>
-    dataOf<{ items: ResearchGateRecord[] }>(`/search/publications?${new URLSearchParams({ q: words, limit: '100', offset: '0' })}`, {
-      items: [],
-    }),
-  );
-  const records = new Map(pages.flatMap(({ items }) => items).map((record) => [record.id, record]));
+  const records = new Map<string, ResearchGateRecord>();
+  await mapLimit(searches, LANES, async (words) => {
+    for (let offset = 0; offset < LAST; offset += PAGE) {
+      const items = await search(words, PAGE, offset);
+      if (!items.length) break;
+      // Most of them only share a word with the search.
+      for (const record of items) if (fromResearchGate(record).length) records.set(record.id, record);
+    }
+  });
   const known = new Map(listed.map((work) => [work.id.replace('researchgate:', ''), work]));
   const kept: Found[] = [];
   const unseen = [...known].filter(([id]) => !records.has(id));
-  await mapLimit(unseen, 2, async ([id, work]) => {
+  await mapLimit(unseen, LANES, async ([id, work]) => {
     const record = await dataOf<ResearchGateRecord | 'unknown' | undefined>(`/publications/${id}`, 'unknown');
     if (record === 'unknown') kept.push(standIn(work));
     else if (record) records.set(id, record);
   });
   // A search gives five authors at most and does not say how many there are: whoever signs sixth would not find the work.
   const cut = [...records.values()].filter(({ authors, ...record }) => authors?.length === 5 && fromResearchGate(record).some(mayBelong));
-  await mapLimit(cut, 2, async (record) => {
+  await mapLimit(cut, LANES, async (record) => {
     const before = known.get(record.id)?.authors.map((name) => ({ name })) ?? [];
     const answer = await dataOf<{ items: { name: string | null }[] } | undefined>(`/publications/${record.id}/authors?limit=100`, {
       items: before,
     });
     if (answer && answer.items.length > 5) record.authors = answer.items;
   });
-  return { works: [...[...records.values()].flatMap(fromResearchGate), ...kept], unanswered };
+  return { works: [...[...records.values()].flatMap(fromResearchGate), ...kept], unanswered: unanswered() };
+}
+/** The page of a work there: the one with its DOI, or with its title and one of its authors. With its document if it can be. */
+export function pageThere(work: Work, records: ResearchGateRecord[]): Work['researchgate'] {
+  const doi = doiOf(work.url);
+  const same = records.filter(
+    ({ title, authors, ...record }) =>
+      (doi && doiOf(record.doi) === doi) ||
+      (titleKey(ofTwoTitles(tidy(title ?? ''))) === titleKey(work.title) &&
+        !surnames(work).isDisjointFrom(surnames({ authors: (authors ?? []).flatMap(({ name }) => name ?? []) }))),
+  );
+  const best = same.find(({ hasFullText }) => hasFullText) ?? same[0];
+  return best && { id: best.id, ...(best.hasFullText && { file: true as const }) };
+}
+/** Looks for each work that has no page there by its title: most come from another catalog, and no search by subject showed them. */
+async function linkResearchGate(works: Map<string, Work>) {
+  const { search } = openResearchGate();
+  const without = [...works.values()].filter(({ researchgate }) => !researchgate);
+  let linked = 0;
+  await mapLimit(without, LANES, async (work) => {
+    const researchgate = pageThere(work, await search(work.title, 10));
+    if (!researchgate) return;
+    works.set(work.id, { ...work, researchgate });
+    linked++;
+  });
+  return linked;
 }
 /** A listed work as if its catalog had given it again, for the day that ResearchGate does not answer. */
 export const standIn = ({ id, title, authors, year, format, where, url, lang = 'es', about }: Work): Found => ({
@@ -553,7 +618,9 @@ function studiesOf(issue: Line[], year: number, page: string) {
 }
 const readJournal = async () =>
   (
-    await mapLimit(JOURNAL_YEARS, 4, async (years) => fromJournal(await fetchText(`${JOURNAL}/${years}`, NCBI), `${JOURNAL}/${years}`))
+    await mapLimit(JOURNAL_YEARS, 4, async (years) =>
+      fromJournal(await patiently(() => fetchText(`${JOURNAL}/${years}`, NCBI)), `${JOURNAL}/${years}`),
+    )
   ).flat();
 
 /** The index gives no abstract: it is at the start of each file, read only for the works nobody sorted yet. */
@@ -571,63 +638,52 @@ async function withAbstract(work: Found) {
     // An old file in pictures or a broken link: the model reads the title.
   }
 }
-/** Most of the long words of the title are at the start of the file. */
-export function isAbout(text: string, title: string) {
-  const [long, inside] = [plain(title).match(/[a-z]{5,}/g) ?? [], plain(text)];
-  return long.filter((word) => inside.includes(word)).length >= long.length * 0.6;
-}
-
 /**
- * An old article without its abstract is read from its file: how it begins and what it concludes. Nothing when the file did
- * not arrive: another day it may.
+ * What the page of a work is written from: its whole document when it is open, or its abstract, which is `isLate` when the
+ * document is open and did not answer. Nothing when all is for another day.
  */
-async function wholeText(work: Found) {
-  if (!work.id.startsWith('spu:') || !work.url.endsWith('.pdf')) return '';
-  const file = await fetchBytes(work.url).catch((error: unknown) =>
-    error instanceof HttpError && error.status === 404 ? null : undefined,
-  );
-  if (!file) return file === null ? '' : undefined;
-  try {
-    const text = tidy(await pdfText(file));
-    if (!isAbout(text.slice(0, 6000), work.title)) return '';
-    const end = Math.max(text.lastIndexOf('Conclusi'), text.lastIndexOf('CONCLUSI'), text.lastIndexOf('Discusión'));
-    return end > 4500 ? `${text.slice(0, 4500)}\n(…)\n${text.slice(end, end + 2500)}` : text.slice(0, 7000);
-  } catch {
-    // An old file in pictures: its page shows the record alone.
-    return '';
-  }
-}
-/** What the page of a work is written from, or nothing when that is for another day: its catalog or its file did not answer. */
-export async function writtenFrom(work: Pick<Work, 'methods'>, found: Found) {
+export async function writtenFrom(
+  work: Pick<Work, 'methods'>,
+  found: Found,
+): Promise<{ text: string; file?: string; isWhole?: true; isLate?: true } | undefined> {
   if (found.isStandIn) return undefined;
-  // The file of a clinical case tells of somebody far more than its abstract does.
   const abstract = found.isFromFile ? '' : found.abstract;
-  return abstract.length >= ENOUGH || work.methods.includes('caso') ? abstract : wholeText(found);
+  // The file of a clinical case tells of somebody far more than its abstract does.
+  if (work.methods.includes('caso')) return { text: abstract };
+  const whole = await wholeOf(found);
+  if (whole) return { text: essence(whole.text), file: whole.file, isWhole: true };
+  if (abstract.length >= ENOUGH) return { text: abstract.slice(0, 7200), ...(whole === undefined && { isLate: true as const }) };
+  return whole === null ? { text: '' } : undefined;
 }
-/** Writes the pages of the works that have none, and says how many nobody answered for. */
+/**
+ * Writes the pages of the works that have none, or whose document did not answer last time, and says how many nobody
+ * answered for. `REREAD`: also the ones written from an abstract whose document can be read today. The page that is there
+ * stays when the new one does not pass.
+ */
 async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) {
-  const without = [...works.values()].filter(({ digest }) => digest === undefined).sort((a, b) => a.id.localeCompare(b.id));
-  const texts = await mapLimit(without, 5, async (work): Promise<Readable | undefined> => {
+  const isPending = ({ digest, isLate }: Work) => digest === undefined || isLate || (Boolean(process.env.REREAD) && !digest?.isWhole);
+  const pending = [...works.values()].filter(isPending).sort((a, b) => a.id.localeCompare(b.id));
+  const texts = await mapLimit(pending, 12, async (work): Promise<(Readable & { file?: string; isLate?: true }) | undefined> => {
     const found = byId.get(work.id)!;
-    const text = await writtenFrom(work, found);
-    if (text === undefined) return undefined;
+    const written = await writtenFrom(work, found);
+    if (!written) return undefined;
+    // Until its page is written from the document it stays late: the model may not answer today.
+    if (!written.isWhole) works.set(work.id, { ...work, isLate: written.isLate });
     const isOnSuicide = work.themes.includes('suicidio') || undefined;
-    return {
-      id: work.id,
-      title: work.title,
-      year: work.year,
-      text: text.slice(0, 7200),
-      isHarmful: (said) => isHarmful(said, found, isOnSuicide),
-    };
+    return { id: work.id, title: work.title, year: work.year, ...written, isHarmful: (said) => isHarmful(said, found, isOnSuicide) };
   });
-  const readable = texts.filter((text) => text !== undefined);
+  const readable = texts.filter((text) => text !== undefined).filter(({ id, isWhole }) => isWhole || works.get(id)!.digest === undefined);
   const long = readable.filter(({ text }) => text.length >= ENOUGH);
   const digests = await digestsOf(long);
-  for (const { id, text } of readable) {
+  let waiting = 0;
+  for (const { id, text, file, isLate } of readable) {
+    const work = works.get(id)!;
     const digest = text.length >= ENOUGH ? digests.get(id) : null;
-    if (digest !== undefined) works.set(id, { ...works.get(id)!, digest });
+    if (digest === undefined) waiting++;
+    else works.set(id, { ...work, isLate, ...(file && { file }), digest: digest ?? work.digest ?? null });
   }
-  return { written: [...digests.values()].filter(Boolean).length, waiting: without.length - readable.length + long.length - digests.size };
+  const unanswered = pending.filter(({ id, digest }, index) => !texts[index] && digest === undefined && works.has(id)).length;
+  return { written: [...digests.values()].filter(Boolean).length, waiting: waiting + unanswered };
 }
 
 // One list out of all
@@ -672,7 +728,7 @@ function sameWords() {
 }
 
 /** Without the first name, which strangers share. Some records give a last name alone. */
-const surnames = (work: Found) =>
+const surnames = (work: Pick<Found, 'authors'>) =>
   new Set(
     work.authors.flatMap((name) => {
       const all = plain(name).split(/\s+/);
@@ -712,6 +768,10 @@ export function merge(found: Found[]): Found[] {
       }
       known.keywords = [...new Set([...known.keywords, ...record.keywords])];
       known.doi ??= record.doi;
+      known.pmc ??= record.pmc;
+      if (record.copies) known.copies = [...new Set([...(known.copies ?? []), ...record.copies])];
+      // Of two records there, the one with the document.
+      if (record.researchgate && !known.researchgate?.file) known.researchgate = record.researchgate;
       if (Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
       // A thesis keeps its university; an article reads better with its journal.
       // In ResearchGate the author writes the journal by hand: it counts when no catalog said it.
@@ -799,9 +859,9 @@ ${words(METHODS)}`;
 export const card = (work: Found, index: number) =>
   `### ${index + 1}\nTítulo: ${work.title}\nTipo: ${work.format}, ${work.year}. Publicado en: ${work.where}\nPalabras clave: ${work.keywords.slice(0, 15).join('; ')}\nResumen: ${work.abstract.slice(0, work.id.startsWith('spu:') ? 3000 : 1600) || '(sin resumen)'}`;
 
-/** A method, a note, or suicide called an epidemic. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
+/** A method, a note, what "triggered" it as if it were a cause, or suicide called an epidemic. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
 const METHOD =
-  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemia/;
+  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemia|desencaden|detonante|\btrigger/;
 /** Whether a text of ours or a title says what a text about suicide must not say. */
 export const isHarmful = (text: string, work: Found, isAbout = isAboutSuicide(textOf(work))) =>
   isAbout &&
@@ -839,6 +899,7 @@ export function toWork(work: Found, reading: Reading): Work {
     groups: unique(reading.groups),
     methods: unique(reading.methods),
     departments: unique(reading.departments.filter((name) => named.has(name))),
+    ...(work.researchgate && { researchgate: work.researchgate }),
   };
 }
 
@@ -868,18 +929,32 @@ export async function readingsOf(batch: Found[], question: (prompt: string, turn
   return readings;
 }
 
+/** Without one of the catalogs nothing is saved, and whoever reads the log must know which. */
+const readingOf = <T>(catalog: string, reading: Promise<T>) =>
+  reading.catch((error: Error) => {
+    throw new Error(`${catalog} no contestó: ${error.message}`, { cause: error });
+  });
+
+/** The part of what it gave last time that a catalog has to give for its answer to be whole. */
+const LEAST = 0.9;
+const asBefore = (listed: Work[], silent: string) => ({ works: listed.map(standIn), unanswered: 0, silent });
+/** An answer cut short, as on the day its service was started again in the middle of a reading, is no answer: its works stay as they were. */
+export const orAsBefore = (reading: { works: Found[]; unanswered: number }, listed: Work[], before = 0) =>
+  reading.works.length < before * LEAST
+    ? asBefore(listed, `dio ${reading.works.length} registros y la vez anterior ${before}`)
+    : { ...reading, silent: '' };
 /** Everything the catalogs have that may belong here, each work once. */
-async function readCatalogs(known: Known) {
+async function readCatalogs(known: Known, accepted: string[]) {
   const listed = known.works.filter((work) => isOfResearchGate(work) && !Object.hasOwn(EXCEPTIONS, work.id));
   const [repositories, pubmed, openalex, journal, researchgate] = await Promise.all([
-    readNetwork(),
-    readPubmed(),
-    readOpenAlex(),
-    readJournal(),
+    readingOf('el buscador de repositorios', readNetwork()),
+    readingOf('PubMed', readPubmed()),
+    readingOf('OpenAlex', readOpenAlex()),
+    readingOf('la Revista de Psiquiatría', readJournal()),
     // It hangs from one account that may stop working any day: the other four do not wait for it.
     readResearchGate(listed).then(
-      (reading) => ({ ...reading, silent: '' }),
-      (error: Error) => ({ works: listed.map(standIn), unanswered: 0, silent: error.message }),
+      (reading) => orAsBefore(reading, listed, accepted.includes('researchgate') ? 0 : known.read?.researchgate),
+      (error: Error) => asBefore(listed, error.message),
     ),
   ]);
   const candidates = candidatesOf([...repositories, ...pubmed, ...openalex, ...journal, ...researchgate.works]);
@@ -901,7 +976,7 @@ async function readCatalogs(known: Known) {
 type Sizes = Catalog['read'];
 /** Catalogs that gave far fewer records than last time. They only grow: one cut short would take its works off the site. */
 export const cutShort = (before: Sizes, now: Sizes) =>
-  (Object.keys(before) as (keyof Sizes)[]).filter((source) => now[source] < before[source] * 0.9);
+  (Object.keys(before) as (keyof Sizes)[]).filter((source) => now[source] < before[source] * LEAST);
 
 /** A title is text of others: in an issue it must not become a link, a mark or a call to somebody. */
 const inMarkdown = (text: string) => text.replace(/[\\`*_[\]<>|~]/g, '\\$&').replaceAll('@', '@\u200b');
@@ -964,7 +1039,17 @@ export function refresh(known: Known, candidates: Found[]) {
     const isBad = isHarmful(work.about, source, work.themes.includes('suicidio'));
     const url = MOVED[source.id] ?? (source.id === work.id ? work.url : source.url);
     const was = [...new Set([...(work.was ?? []), work.id])].filter((id) => id !== source.id);
-    works.set(source.id, { ...work, ...factsOf(source), id: source.id, url, about: isBad ? '' : work.about, ...(was.length && { was }) });
+    // What a search shows changes: a page that was there is still there.
+    const researchgate = source.researchgate ?? work.researchgate;
+    works.set(source.id, {
+      ...work,
+      ...factsOf(source),
+      id: source.id,
+      url,
+      about: isBad ? '' : work.about,
+      ...(was.length && { was }),
+      ...(researchgate && { researchgate }),
+    });
   }
   const discarded = new Set(known.discarded);
   const pending = candidates
@@ -995,9 +1080,10 @@ export const save = (read: Sizes, { checkedOn, ...rest }: ReturnType<typeof cata
 
 export async function research() {
   const known: Known = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { works: [], discarded: [] };
-  const { candidates, read: sizes, silent, unanswered } = await readCatalogs(known);
   // `ACCEPT`: the catalogs whose loss a person looked at and is real.
-  const accepted = [...(process.env.ACCEPT ?? '').split(/[\s,]+/), ...(silent ? ['candidates'] : [])];
+  const accepted = (process.env.ACCEPT ?? '').split(/[\s,]+/);
+  const { candidates, read: sizes, silent, unanswered } = await readCatalogs(known, accepted);
+  if (silent) accepted.push('candidates');
   const short = known.read ? cutShort(known.read, sizes).filter((source) => !accepted.includes(source)) : [];
   if (short.length) {
     const figures = short.map((source) => `${source} ${sizes[source]} (antes ${known.read![source]})`);
@@ -1039,16 +1125,21 @@ export async function research() {
   });
 
   const { written, waiting } = await writeDigests(works, state.byId);
+  // A link less is no reason to lose what was read: it is told, and the run goes on.
+  let unlinked = '';
+  const linked = silent ? 0 : await linkResearchGate(works).catch((error: Error) => void (unlinked = error.message));
   const catalog = catalogOf(state);
   save(sizes, catalog);
   return [
     `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex, ${sizes.journal} de la Revista de Psiquiatría y ${sizes.researchgate} de ResearchGate; ${sizes.candidates} candidatos sin repetir`,
     `${read} leídos ahora de ${pending.length} pendientes; ${catalog.works.length} trabajos en el catálogo, ${catalog.withheld} sin listar por su título, ${gone} que ya no están con ese nombre`,
     `${written} páginas de trabajos escritas ahora; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
+    `${linked ?? 0} trabajos enlazados ahora a su página de ResearchGate; ${catalog.works.filter(({ researchgate }) => researchgate).length} la tienen`,
     ...(waiting ? [`AVISO quedan ${waiting} trabajos sin página: se escriben en la próxima lectura`] : []),
     ...(silent ? [`AVISO ResearchGate no contestó (${silent}): sus trabajos quedan como estaban y no se buscaron nuevos`] : []),
     ...(unanswered ? [`AVISO pedidos que ResearchGate no contestó: ${unanswered}; puede faltar algún trabajo nuevo`] : []),
-    ...[...new Set(problems)].map((problem) => `REVISAR quedaron trabajos sin leer: ${problem}`),
+    ...(unlinked ? [`AVISO ResearchGate dejó de contestar (${unlinked}): quedan enlaces para la próxima lectura`] : []),
+    ...[...new Set(problems)].map((problem) => `REVISAR quedó algo sin leer: ${problem}`),
     ...changesOf(known.works, catalog.works),
   ];
 }

@@ -12,7 +12,8 @@ export class Refused extends NoAnswer {}
 /** The run already asked all it may for this. Nothing is wrong: the next one goes on. */
 export class NoRoom extends Error {}
 
-const CALLS_PER_RUN = 60;
+/** A run by hand over the whole catalog says how many it may ask. */
+const CALLS_PER_RUN = Number(process.env.CALLS_PER_RUN) || 60;
 let calls = 0;
 let client: Anthropic | undefined;
 

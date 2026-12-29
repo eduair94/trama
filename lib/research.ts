@@ -41,16 +41,24 @@ export interface Work {
   groups: GroupKey[];
   methods: MethodKey[];
   departments: string[];
-  /** Its page, written from its abstract. `null`: there was nothing to write it from, or what came out did not pass the checks. */
+  /** Its page there, by the number that ResearchGate gives it. `file`: whoever opens it can download the document. */
+  researchgate?: { id: string; file?: true };
+  /** Where the document that we read is open to anybody. */
+  file?: string;
+  /** Somebody has its document open and did not answer: its page comes from the abstract, and the next reading asks again. */
+  isLate?: true;
+  /** Its page, written from its document or its abstract. `null`: there was neither, or what came out did not pass the checks. */
   digest?: Digest | null;
 }
-/** What a work found and what it adds, each sentence checked against the abstract that `pipeline/digests.ts` read. */
+/** What a work found and what it adds, each sentence checked against the text that `pipeline/digests.ts` read. */
 export interface Digest {
+  /** Written from the whole document and not from its abstract. */
+  isWhole?: true;
   /** What it answers, in one or two sentences. It goes first. */
   answer: string;
   /** What they did, with whom and when. */
   did: string;
-  /** Empty when the abstract does not tell its results. `quote` is what proves it, in the words of the authors. */
+  /** Empty when what was read does not tell its results. `quote` is what proves it, in the words of the authors. */
   found: { text: string; quote: string; share?: { percent: number; of: string } }[];
   adds: { kind: ContributionKey; text: string; audience: AudienceKey[] }[];
   /** What the authors say that their work does not show. */
@@ -170,6 +178,24 @@ export const audienceOf = ({ digest }: Work) => [...new Set((digest?.adds ?? [])
 export const markOf = (id: string) => createHash('sha256').update(id).digest('hex').slice(0, 10);
 export const workSlug = ({ id, title }: Work) => `${slugify(title, 60)}-${markOf(id)}`;
 export const workPath = (work: Work) => `/investigacion/trabajos/${workSlug(work)}`;
+/** Its page in ResearchGate, where whoever has an account can also ask its authors for the document. */
+export const inResearchGate = ({ researchgate }: Work) => researchgate && `https://www.researchgate.net/publication/${researchgate.id}`;
+/** Where a work can be read, the place that names it first. `isFile`: the document itself, open to anybody. */
+export function placesOf(work: Work): { href: string; label: string; isFile?: true }[] {
+  const { url, file, researchgate } = work;
+  const there = inResearchGate(work);
+  const page = there && {
+    href: there,
+    ...(researchgate!.file ? { label: 'Bajarlo de ResearchGate', isFile: true as const } : { label: 'Su ficha en ResearchGate' }),
+  };
+  // The DOIs that ResearchGate gives lead to that same page.
+  if (page && /researchgate\.net|\/10\.13140\//i.test(url)) return [page];
+  return [
+    { href: url, label: 'Leer el trabajo original' },
+    ...(file && file !== url ? [{ href: file, label: 'Abrir el documento', isFile: true as const }] : []),
+    ...(page ? [page] : []),
+  ];
+}
 const BY_MARK = new Map([
   ...WORKS.flatMap((work) => (work.was ?? []).map((id) => [markOf(id), work] as const)),
   ...WORKS.map((work) => [markOf(work.id), work] as const),

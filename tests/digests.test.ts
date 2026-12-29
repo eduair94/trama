@@ -29,7 +29,7 @@ const draft = (over: Partial<Draft> = {}): Draft => ({
 const passed = (over?: Partial<Draft>) => sound(draft(over), work) as Digest;
 
 describe('the page of a work', () => {
-  test('keeps what its abstract supports, each audience once', () => {
+  test('keeps what its text supports, each audience once', () => {
     expect(passed()).toMatchObject({
       found: [{ share: { percent: 66.2 } }],
       adds: [{ audience: ['ensenanza', 'equipos'] }],
@@ -39,11 +39,19 @@ describe('the page of a work', () => {
   test('writes figures as in Uruguay', () =>
     expect(passed({ answer: 'El 66.2 % de los liceales duerme mal.' }).answer).toBe('El 66,2\u00a0% de los liceales duerme mal.'));
   test.each([
-    ['a figure that the abstract does not have', { answer: 'Dormir mal afecta a 7 de cada 9 liceales.' }, /cifras no están/],
+    ['a figure that its text does not have', { answer: 'Dormir mal afecta a 7 de cada 9 liceales.' }, /cifras no están/],
     ['a mark of ours that is forbidden', { did: 'Encuestaron a 400 liceales; todos de Rocha.' }, /punto y coma/],
     ['a harmful word', { answer: 'Habla de ahorcamiento en liceales.' }, /suicidio/],
     ['nothing that it adds', { adds: [] }, /aporte/],
   ])('fails with %s, and says why', (_, over, why) => expect(sound(draft(over), work)).toMatch(why));
+  test('a document gives more findings than an abstract, and the page knows where it was written from', () => {
+    const many = { found: Array.from({ length: 8 }, () => draft().found[0]!) };
+    expect(passed(many).found).toHaveLength(4);
+    expect(passed(many).isWhole).toBeUndefined();
+    const whole = sound(draft(many), { ...work, isWhole: true }) as Digest;
+    expect(whole.found).toHaveLength(6);
+    expect(whole.isWhole).toBe(true);
+  });
   test('a finding needs the very words of its authors', () => {
     const [finding] = draft().found;
     expect(passed({ found: [{ ...finding!, quote: 'Casi todos los liceales duermen mal siempre' }] }).found).toEqual([]);

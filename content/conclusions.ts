@@ -132,7 +132,7 @@ export const DEPRESSION_STUDIES: {
     scale: 'HADS',
     any: 23.8,
     strict: null,
-    source: { name: 'López y otros, 2026', url: 'https://doi.org/10.29193/rmu.42.2.7' },
+    source: { name: 'Zurbruck y otros, 2026', url: 'https://doi.org/10.29193/rmu.42.2.7' },
   },
 ];
 const INPATIENTS_2015: Source = { name: 'Moreira y otros, 2018', url: 'https://doi.org/10.4067/s0717-92272018000400219' };
@@ -147,8 +147,13 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [SCHOOL_SURVEY.source, ATTEMPT_RATES_2024.source],
     known: {
-      text: 'El MSP ya avisa que el registro cuenta sólo lo que llega a una emergencia. Otro trabajo analizó la misma encuesta para ver qué se asocia con los intentos, sin compararla con el registro. No encontramos que alguien lo haya comparado con la encuesta escolar para saber cuánto falta.',
-      sources: [MSP_2025, REGISTER_ARTICLE, { name: 'Santillán y otros, 2025', url: 'https://doi.org/10.18004/rspp.2025.abr.03' }],
+      text: 'El MSP ya avisa que el registro cuenta sólo lo que llega a una emergencia. Quienes lo crearon suponen además que faltan casos, porque algunos hospitales todavía no anotan todos los que atienden. Otro trabajo analizó la misma encuesta para ver qué se asocia con los intentos, sin compararla con el registro. No encontramos que alguien lo haya comparado con la encuesta escolar para saber cuánto falta.',
+      sources: [
+        MSP_2025,
+        REGISTER_ARTICLE,
+        { name: 'Rando y otros, 2025', url: 'https://pubmed.ncbi.nlm.nih.gov/40238570/' },
+        { name: 'Santillán y otros, 2025', url: 'https://doi.org/10.18004/rspp.2025.abr.03' },
+      ],
     },
     limits: [
       'Son años distintos: 2019 y 2024.',
@@ -203,12 +208,13 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [VITAL_STATISTICS, POPULATION],
     known: {
-      text: 'La suba entre los 10 y los 29 años está publicada hasta 2021. También, que entre 2005 y 2015 la tasa de los varones mayores de Uruguay estaba entre las más altas de ocho países, y que entre 2002 y 2019 la tasa de 65 o más no bajó. Un estudio de 1887 a 2010 encontró subas tanto de 15 a 34 años como en mayores de 65, sobre todo en 2002 y 2010. No encontramos la comparación de todas las edades hasta 2025 ni cuánto aporta cada una a la diferencia.',
+      text: 'La suba entre los 10 y los 29 años está publicada hasta 2021. También, que entre 2005 y 2015 la tasa de los varones mayores de Uruguay estaba entre las más altas de ocho países, y que entre 2002 y 2019 la tasa de 65 o más no bajó. Un estudio de 1887 a 2010 encontró subas tanto de 15 a 34 años como en mayores de 65, sobre todo en 2002 y 2010. Otro, que mira las últimas cuatro décadas, dice que subieron todas las edades, los adultos jóvenes más que nadie y los mayores apenas en los últimos años. En los mayores no coincide con lo nuestro. Puede deberse a los años que toma cada cuenta, porque ese trabajo llega a 2018, pero no lo pudimos comprobar. No encontramos la comparación de todas las edades hasta 2025 ni cuánto aporta cada una a la diferencia.',
       sources: [
         YOUTH_ARTICLE,
         { name: 'Cárdenas, 2021', url: 'https://doi.org/10.31406/relap2021.v15.i2.n29.1' },
         { name: 'Rojas Cabrera y otros, 2025', url: 'https://pubmed.ncbi.nlm.nih.gov/40239422/' },
         { name: 'Vignolo y otros, 2013', url: 'https://doaj.org/article/0023c957c92d4acda8a12938a8d3734d' },
+        { name: 'González y Hein, 2021', url: 'https://doi.org/10.18764/2236-9473.v18n3p511-540' },
       ],
     },
     limits: [
@@ -264,11 +270,12 @@ export const CONCLUSIONS: Conclusion[] = [
     ],
     sources: [SUICIDE_BY_DEPARTMENT.source, POPULATION],
     known: {
-      text: 'El MSP advierte que las tasas de los departamentos chicos oscilan mucho. También está publicado que los departamentos se diferencian entre sí: de 2001 a 2010, Rocha ya tenía la tasa más alta. Una tesis buscó zonas con más muertes que las esperadas entre 2016 y 2018. No encontramos que alguien haya medido cuánto del cambio de un año a otro es azar.',
+      text: 'El MSP advierte que las tasas de los departamentos chicos oscilan mucho. También está publicado que los departamentos se diferencian entre sí: de 2001 a 2010, Rocha ya tenía la tasa más alta. Una tesis buscó zonas con más muertes que las esperadas entre 2016 y 2018. Otro trabajo da el promedio de cada departamento de 2012 a 2017, y avisa que con pocos casos la tasa cambia mucho. No encontramos que alguien haya medido cuánto del cambio de un año a otro es azar.',
       sources: [
         { ...SUICIDE_BY_DEPARTMENT.source, name: 'MSP, 17/07/2025, pág. 15' },
         { name: 'Vignolo y otros, 2015', url: 'https://doaj.org/article/a444652beae24d4cb7b56f17ad736de2' },
         { name: 'Méndez Pizzo, 2021', url: 'https://arca.fiocruz.br/handle/icict/47595' },
+        { name: 'González y Hein, 2021', url: 'https://doi.org/10.18764/2236-9473.v18n3p511-540' },
       ],
     },
     limits: [
