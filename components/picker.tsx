@@ -18,7 +18,7 @@ const MANY = 8;
  * button of the sheet sends it, and to leave in any other way changes nothing.
  */
 export function Picker({ question, chosen }: { question: Question; chosen: readonly string[] }) {
-  const { name, title, groups, note } = question;
+  const { name, title, groups, note, unmeasured } = question;
   const [open, setOpen] = useOpen();
   /** What the list was asked for, and what is marked in the open sheet. */
   const [taken, setTaken] = useState(chosen);
@@ -84,6 +84,7 @@ export function Picker({ question, chosen }: { question: Question; chosen: reado
         )}
         <div
           data-answers
+          data-unmeasured={unmeasured}
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-y border-hair px-2 py-2"
           onKeyDown={(event) => {
             if (event.key === 'Enter') apply();

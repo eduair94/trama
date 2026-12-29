@@ -107,3 +107,16 @@ export const field = (form: FormData, name: string, max: number) => {
   const value = form.get(name);
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
 };
+
+/**
+ * Unsubscribing: the button of our page, and the one-click that mail programs post on their own (RFC 8058). The key
+ * comes in the address, and the answer is the same whether it was there or not.
+ */
+export async function leaving(request: Request, leave: (token: string) => unknown, done: string) {
+  const token = new URL(request.url).searchParams.get('t')?.slice(0, 64) ?? '';
+  const form = await formOf(request);
+  const oneClick = form.get('List-Unsubscribe') === 'One-Click';
+  if (!oneClick && !isOwnForm(request)) return new Response('Origen no permitido', { status: 403 });
+  leave(token);
+  return oneClick ? new Response(null, { status: 200 }) : goTo(done);
+}

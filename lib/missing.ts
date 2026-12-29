@@ -2,6 +2,7 @@ import { articleBySlug, articleMovedTo } from './articles';
 import { PROCESSES } from '@/content/processes';
 import { benefitBySlug } from './benefits';
 import { CONCERNS } from '@/content/concerns';
+import { jobBySlug } from './jobs';
 import { isEdition, issueOf } from './newsletter';
 import { pageInfo } from './pages';
 import { PSYCHIATRISTS } from './psychiatrists';
@@ -25,11 +26,12 @@ export const HAS: Record<string, (slug: string, search: URLSearchParams) => unkn
     const edition = search.get('edicion');
     return issueOf(day, isEdition(edition) ? edition : 'general');
   },
+  '/trabajo': jobBySlug,
   '/investigacion/temas': isTheme,
   '/investigacion/trabajos': workBySlug,
 };
 /** Steps of a form that live inside a list. */
-const STEPS = ['/boletin/confirmar', '/boletin/baja'];
+const STEPS = ['/boletin/confirmar', '/boletin/baja', '/trabajo/confirmar', '/trabajo/baja'];
 
 /**
  * Whether an address of one of those lists leads nowhere: a withdrawn story, a mistyped link. `proxy.ts` asks before the

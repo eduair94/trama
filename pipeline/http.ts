@@ -31,7 +31,8 @@ export async function fetchDocument(url: string, init?: RequestInit, timeout?: n
 }
 export const fetchText = async (url: string, init?: RequestInit, timeout?: number) => (await fetchDocument(url, init, timeout)).text();
 export const fetchBytes = async (url: string) => (await request(url)).arrayBuffer();
-export const fetchJson = async <T>(url: string, init?: RequestInit) => JSON.parse(await fetchText(url, init)) as T;
+export const fetchJson = async <T>(url: string, init?: RequestInit, timeout?: number) =>
+  JSON.parse(await fetchText(url, init, timeout)) as T;
 
 /** Runs `work` over `items` with at most `limit` at a time. */
 export async function mapLimit<T, R>(items: T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {

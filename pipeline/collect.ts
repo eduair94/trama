@@ -14,9 +14,10 @@ const INSERT = `INSERT INTO items (source, url, title, excerpt, body, published_
 export const saveItem = (source: string, item: Found) =>
   Number(run(INSERT, source, item.url, item.title, item.excerpt, item.body ?? '', item.published, now()).changes);
 
-const isDue = (source: SourceConfig) => {
-  const last = get<{ read_at: string | null }>('SELECT read_at FROM sources WHERE id = ?', source.id)?.read_at;
-  return !last || Date.now() - Date.parse(last) >= ((source.every ?? 30) - 5) * 60_000;
+/** `every`: minutes between reads. */
+export const isDue = (id: string, every = 30) => {
+  const last = get<{ read_at: string | null }>('SELECT read_at FROM sources WHERE id = ?', id)?.read_at;
+  return !last || Date.now() - Date.parse(last) >= (every - 5) * 60_000;
 };
 
 const isReadable = (source: SourceConfig) =>
@@ -24,32 +25,40 @@ const isReadable = (source: SourceConfig) =>
 
 const MAY_BE_EMPTY: SourceConfig['reader'][] = ['instagram', 'pubmed', 'parliament'];
 
-async function readOne(source: SourceConfig) {
+/** Reads a source and notes whether it answered: one that fails for long is told to a person. */
+export async function noting(id: string, read: () => Promise<string>) {
   try {
-    const lastRead = get<{ ok_at: string | null }>('SELECT ok_at FROM sources WHERE id = ?', source.id)?.ok_at;
-    const found = await readSource(source, lastRead ?? undefined);
-    // A list that parses to nothing usually means the page changed: that is a failure to look at, not a quiet day.
-    if (!found.length && !MAY_BE_EMPTY.includes(source.reader)) throw new Error('la lista llegó vacía');
-    const added = withoutRepeats(source, keep(source, found)).reduce((sum, item) => sum + saveItem(source.id, item), 0);
+    const told = await read();
     run(
       `INSERT INTO sources (id, read_at, ok_at) VALUES (?1, ?2, ?2)
        ON CONFLICT (id) DO UPDATE SET read_at = ?2, ok_at = ?2, failures = 0, error = ''`,
-      source.id,
+      id,
       now(),
     );
-    return `${source.id}: ${found.length} leídas, ${added} nuevas`;
+    return `${id}: ${told}`;
   } catch (error) {
     const reason = (error as Error).message.slice(0, 200);
     run(
       `INSERT INTO sources (id, read_at, failures, error) VALUES (?1, ?2, 1, ?3)
        ON CONFLICT (id) DO UPDATE SET read_at = ?2, failures = failures + 1, error = ?3`,
-      source.id,
+      id,
       now(),
       reason,
     );
-    return `${source.id}: FALLÓ (${reason})`;
+    return `${id}: FALLÓ (${reason})`;
   }
 }
+/** A list that parses to nothing usually means the page changed: that is a failure to look at, not a quiet day. */
+export const EMPTY_LIST = 'la lista llegó vacía';
+
+const readOne = (source: SourceConfig) =>
+  noting(source.id, async () => {
+    const lastRead = get<{ ok_at: string | null }>('SELECT ok_at FROM sources WHERE id = ?', source.id)?.ok_at;
+    const found = await readSource(source, lastRead ?? undefined);
+    if (!found.length && !MAY_BE_EMPTY.includes(source.reader)) throw new Error(EMPTY_LIST);
+    const added = withoutRepeats(source, keep(source, found)).reduce((sum, item) => sum + saveItem(source.id, item), 0);
+    return `${found.length} leídas, ${added} nuevas`;
+  });
 
 /** The ministry lists some norms twice, under two addresses and two dates: the first one signed, or already stored, stays. */
 export function withoutRepeats(source: SourceConfig, found: Found[]) {
@@ -104,7 +113,7 @@ export async function collect() {
   readPicturesOfOldAnswers();
   readObservatorioAgain();
   const lines = await mapLimit(
-    SOURCES.filter((source) => isReadable(source) && isDue(source)),
+    SOURCES.filter((source) => isReadable(source) && isDue(source.id, source.every)),
     5,
     readOne,
   );

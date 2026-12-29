@@ -32,7 +32,7 @@ test('every page has its image to share and says what it is, with the address it
 });
 
 test('what is not for search engines still has an image, and no data', async ({ request }) => {
-  for (const path of ['/no-existe', '/admin', '/boletin/confirmar?t=x']) {
+  for (const path of ['/no-existe', '/admin', '/boletin/confirmar?t=x', '/trabajo/baja?t=x']) {
     const { meta, nodes } = read(await (await request.get(path)).text());
     expect.soft(meta('og:image'), path).toMatch(/\/og\/.*\.png/);
     expect.soft(nodes, path).toEqual([]);

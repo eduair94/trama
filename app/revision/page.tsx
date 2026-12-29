@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import { Field, input } from '@/components/forms';
 import { DOOR_ERRORS, PanelDoor } from '@/components/panel-door';
 import { Claims, StorySources } from '@/components/story';
-import { Body, Bullets, Button, Day, Details, Heading, Inside, Notice, Row, Section, Small } from '@/components/ui';
+import { Body, Bullets, Button, Day, Details, Heading, Inside, Notice, Outside, Row, Section, Small } from '@/components/ui';
 import { copiesToRead, copiesWaiting } from '@/lib/audit';
 import { all } from '@/lib/db';
 import { dayOf } from '@/lib/dates';
+import { alertCount } from '@/lib/job-alerts';
+import { closingOf, heldNotices, JOB_KINDS, openJobs, placeOf, professionsOf, waitingJobs, type Job } from '@/lib/jobs';
 import { checkedOpinions, opinions, opinionsToCheck, wordsOf } from '@/lib/opinions';
 import { textFor } from '@/lib/requests';
 import { hasKey, isReviewer } from '@/lib/session';
@@ -23,6 +25,9 @@ const STATES: Record<string, string> = {
   oculta: 'La nota ya no se ve en el sitio.',
   opinion: 'Tu decisión sobre la opinión quedó guardada.',
   listo: 'Mensaje marcado como atendido.',
+  'oferta-publicada': 'La oferta quedó publicada. Le avisamos a quien la mandó.',
+  'oferta-afuera': 'La oferta no se ve en el sitio.',
+  'aviso-descartado': 'El aviso quedó descartado.',
   leida: 'Conversación marcada como leída.',
   respondido: 'La respuesta salió y el mensaje quedó como atendido.',
 };
@@ -36,6 +41,9 @@ const ERRORS: Record<string, string> = {
   enviandose:
     'ya hay una respuesta en camino para ese mensaje. Lo que escribiste recién no se guardó: en quince minutos podés mandar otra.',
   'no-salio': 'la respuesta no salió. Quedó guardada en el mensaje: probá de nuevo.',
+  'oferta-no-esta': 'esa oferta ya estaba atendida.',
+  'oferta-vencida': 'esa oferta ya cerró, así que no se publicó.',
+  'oferta-sin-aviso': 'la oferta quedó publicada, pero no salió el correo a quien la mandó.',
   dudosa: 'no sabemos si la respuesta salió. Quedó guardada en el mensaje; en quince minutos se puede mandar otra vez.',
 };
 
@@ -139,6 +147,90 @@ const Conversation = ({ copy }: { copy: Copy }) => (
   </Details>
 );
 
+/** What an institution sent, or an offer that is on the list and can come out of it. */
+const Offer = ({ job }: { job: Job }) => (
+  <Details
+    summary={
+      <>
+        {job.title}{' '}
+        <span className="text-small font-normal text-muted">
+          {job.employer}. {closingOf(job)}
+        </span>
+      </>
+    }
+  >
+    <div className="max-w-text space-y-4">
+      <p className="wrap-anywhere whitespace-pre-line">{job.summary}</p>
+      {job.apply && (
+        <p className="wrap-anywhere whitespace-pre-line">
+          <b>Cómo anotarse:</b> {job.apply}
+        </p>
+      )}
+      <Small>
+        {professionsOf(job)}. {JOB_KINDS[job.kind]}. {placeOf(job)}.{' '}
+        {job.source ? sourceName(job.source) : `La mandó ${job.contact || 'una institución'}`}.
+      </Small>
+      <p>
+        <Outside href={job.url}>{clip(job.url, 80)}</Outside>
+      </p>
+      <form action="/api/revision" method="post" className="flex flex-wrap gap-3">
+        <input type="hidden" name="id" value={job.id} />
+        {job.state === 'waiting' && (
+          <Button strong name="accion" value="publicar-oferta">
+            Publicar
+          </Button>
+        )}
+        <Button name="accion" value="sacar-oferta">
+          {job.state === 'waiting' ? 'No publicar' : 'Sacar de la lista'}
+        </Button>
+      </form>
+    </div>
+  </Details>
+);
+
+const Offers = () => {
+  const waiting = waitingJobs();
+  const held = heldNotices();
+  const open = openJobs();
+  return (
+    <>
+      <Section id="ofertas" title={`Ofertas de trabajo para revisar (${waiting.length})`}>
+        <p className="max-w-text">
+          Abrí el enlace y fijate que la institución exista y que el puesto sea para trabajar en salud mental. Al publicarla sale por correo
+          a quienes pidieron avisos.
+        </p>
+        {waiting.length ? waiting.map((job) => <Offer key={job.id} job={job} />) : <p>Ninguna.</p>}
+      </Section>
+      <Section id="avisos-frenados" title={`Avisos de trabajo frenados (${held.length})`}>
+        <p className="max-w-text">
+          El resumen no pasó los controles. Si el aviso sirve, cargalo con <Inside href="/trabajo/publicar">el formulario</Inside> y
+          descartalo acá.
+        </p>
+        <ul>
+          {held.map((notice) => (
+            <Row key={notice.id} className="max-w-text">
+              <p>
+                <Outside href={notice.url}>{clip(notice.title, 120)}</Outside>
+              </p>
+              <Small muted>{sourceName(notice.source)}</Small>
+              <Bullets items={notice.note.split('\n')} />
+              <form action="/api/revision" method="post">
+                <input type="hidden" name="id" value={notice.id} />
+                <Button name="accion" value="descartar-aviso" aria-label={`Descartar: ${clip(notice.title, 80)}`}>
+                  Descartar
+                </Button>
+              </form>
+            </Row>
+          ))}
+        </ul>
+      </Section>
+      <Section id="ofertas-abiertas" title={`Ofertas en la lista (${open.length})`}>
+        {open.length ? open.map((job) => <Offer key={job.id} job={job} />) : <p>Ninguna.</p>}
+      </Section>
+    </>
+  );
+};
+
 interface Message {
   id: number;
   kind: string;
@@ -219,6 +311,7 @@ function Panel({ withKey }: { withKey: boolean }) {
           ))}
         </ul>
       </Section>
+      <Offers />
       <Section id="conversaciones" title={`Conversaciones con la IA (${copiesWaiting()})`}>
         <p className="max-w-text">
           Copias de las que su lector nos dejó leer, sin saber de quién son. Buscá dónde contestó mal. No las copies a otro lado: se borran
@@ -266,6 +359,7 @@ function Panel({ withKey }: { withKey: boolean }) {
         <Bullets
           items={[
             `Suscriptores confirmados: ${subscribers.map((row) => `${row.edition} ${row.n}`).join(', ') || 'ninguno'}.`,
+            `Avisos de trabajo confirmados: ${alertCount()}.`,
             ...(failing.length
               ? failing.map((source) => `${sourceName(source.id)} falla hace ${source.failures} lecturas: ${source.error}`)
               : ['Todas las fuentes responden.']),

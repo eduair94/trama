@@ -153,7 +153,79 @@ export const SOURCES: SourceConfig[] = [
   instagram('ig-asse', 'ASSE', 'assecomunica'),
 ];
 
+/** Where the offers of /trabajo come from (pipeline/jobs.ts). They are not news: no story is written from them. */
+export interface JobSource {
+  id: string;
+  name: string;
+  reader: 'impo' | 'calls' | 'fmed' | 'inau' | 'wordpress' | 'portal';
+  url: string;
+  home: string;
+  /** Its list keeps what already closed: an offer whose last day nobody can read is not shown. */
+  keepsOld?: boolean;
+  /** Its text ends here: what follows are other offers and the notices of the portal. */
+  endsAt?: string;
+}
+/** The portals are read through the owner's own API (owner, 2026-12-29), where each one has this name. */
+const portal = (site: string, name: string, home: string, more: Partial<JobSource> = {}): JobSource => ({
+  id: `empleo-${site}`,
+  name,
+  reader: 'portal',
+  url: `https://empleos.checkleaked.cc/jobs/${site}`,
+  home,
+  ...more,
+});
+const calls = (id: string, name: string, office: string): JobSource => {
+  const url = `https://www.gub.uy/${office}/comunicacion/convocatorias`;
+  return { id, name, reader: 'calls', url, home: url };
+};
+export const JOB_SOURCES: JobSource[] = [
+  {
+    id: 'empleo-impo',
+    name: 'IMPO, concursos del Diario Oficial',
+    reader: 'impo',
+    url: 'https://www.impo.com.uy/concursos',
+    home: 'https://www.impo.com.uy/concursos',
+  },
+  {
+    id: 'empleo-smu',
+    name: 'Sindicato Médico del Uruguay, llamados',
+    reader: 'wordpress',
+    url: 'https://www.smu.org.uy/wp-json/wp/v2/posts?per_page=20&categories=960',
+    home: 'https://www.smu.org.uy/',
+  },
+  {
+    id: 'empleo-fmed',
+    name: 'Facultad de Medicina, llamados',
+    reader: 'fmed',
+    url: 'https://www.fmed.edu.uy/gestion/concursos/llamados',
+    home: 'https://www.fmed.edu.uy/gestion/concursos/llamados',
+  },
+  {
+    id: 'empleo-inau',
+    name: 'INAU, llamados',
+    reader: 'inau',
+    url: 'https://www.inau.gub.uy/llamados',
+    home: 'https://www.inau.gub.uy/llamados',
+    keepsOld: true,
+  },
+  calls('empleo-msp', 'Ministerio de Salud Pública, convocatorias', 'ministerio-salud-publica'),
+  calls('empleo-mides', 'Ministerio de Desarrollo Social, convocatorias', 'ministerio-desarrollo-social'),
+  calls('empleo-jnd', 'Junta Nacional de Drogas, convocatorias', 'junta-nacional-drogas'),
+  calls('empleo-interior', 'Ministerio del Interior, convocatorias', 'ministerio-interior'),
+  calls('empleo-inddhh', 'Institución Nacional de Derechos Humanos, convocatorias', 'institucion-nacional-derechos-humanos-uruguay'),
+  calls('empleo-cuidados', 'Sistema de Cuidados, convocatorias', 'sistema-cuidados'),
+  calls('empleo-fiscalia', 'Fiscalía General de la Nación, convocatorias', 'fiscalia-general-nacion'),
+  portal('uruguay_concursa', 'Uruguay Concursa', 'https://www.uruguayconcursa.gub.uy/', { keepsOld: true }),
+  portal('computrabajo', 'Computrabajo', 'https://uy.computrabajo.com/', { endsAt: 'Aptitudes asociadas a esta oferta' }),
+  portal('buscojobs', 'BuscoJobs', 'https://www.buscojobs.com.uy/'),
+  portal('gallito', 'Gallito', 'https://trabajo.gallito.com.uy/'),
+];
+/** The ones this server can read: without the key of the API, all but the portals. */
+export const readableJobSources = () => JOB_SOURCES.filter(({ reader }) => reader !== 'portal' || Boolean(process.env.JOBS_API_KEY));
+
 const byId = new Map(SOURCES.map((source) => [source.id, source]));
+const jobSources = new Map(JOB_SOURCES.map((source) => [source.id, source]));
 export const sourceOf = (id: string): SourceConfig | undefined => byId.get(id);
-export const sourceName = (id: string) => byId.get(id)?.name ?? id;
+export const jobSourceOf = (id: string) => jobSources.get(id);
+export const sourceName = (id: string) => (byId.get(id) ?? jobSources.get(id))?.name ?? id;
 export const isLead = (id: string) => byId.get(id)?.lead ?? false;

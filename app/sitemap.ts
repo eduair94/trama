@@ -8,6 +8,7 @@ import { articlePath, categoryKeys, countByCategory } from '@/lib/articles';
 import { all } from '@/lib/db';
 import { addressOf as benefitsAt, FILTER_PAGES as BENEFIT_PAGES } from '@/lib/benefits';
 import { pathOf } from '@/lib/concerns';
+import { jobPath, openJobs } from '@/lib/jobs';
 import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
 import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
@@ -47,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articles.map(({ slug, loaded_at }) => page(articlePath(slug), loaded_at)),
     ...BENEFIT_PAGES.map((filters) => page(benefitsAt(filters))),
     ...BENEFITS.map((benefit) => page(`/beneficios/${benefit.slug}`, benefit.checkedOn)),
+    ...openJobs().map((job) => page(jobPath(job), job.updated_at)),
     ...issues.map(({ day, edition }) => page(issuePath(edition, day), day)),
     ...stories.map((story) => page(`/noticias/${story.slug}`, story.updated_at)),
   ];

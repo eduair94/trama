@@ -132,9 +132,9 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
  */
 const isRead = (path: string) =>
   (!path.includes('?') || path.startsWith('/que-hacer/')) &&
-  !/^\/(?:psiquiatras\/(?!mapa$)|investigacion\/trabajos\/|boletin\/|buscar|asistente|cuenta)/.test(path);
+  !/^\/(?:psiquiatras\/(?!mapa$)|investigacion\/trabajos\/|trabajo\/|boletin\/|buscar|asistente|cuenta)/.test(path);
 /** What is due changes with the day, without anybody touching the page. */
-const DAILY = /^\/(?:$|seguimiento)/;
+const DAILY = /^\/(?:$|seguimiento|trabajo$)/;
 
 const AT_ONCE = 3;
 type Get = (path: string) => Promise<string>;

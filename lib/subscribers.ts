@@ -12,6 +12,12 @@ export function inboxOf(email: string) {
 }
 
 /**
+ * How many mails to confirm go out in a day, of the newsletter and of the offers together: from one visitor (phones share
+ * their address with others), to one inbox, and from everybody. The provider's free plan sends 100, and the rest needs its part.
+ */
+export const CONFIRMATIONS = { minutes: 24 * 60, perVisitor: 15, perInbox: 3, perDay: 50 };
+
+/**
  * Notes who asked to subscribe. Returns the token to confirm with, or nothing when the address is already
  * confirmed (then only its edition may change, once the person confirms again it is them: we send nothing).
  */
@@ -48,7 +54,7 @@ export const subscribeProved = (email: string, edition: Edition) =>
   );
 export const deleteSubscription = (email: string) => void run('DELETE FROM subscribers WHERE email = ?', email);
 
-const UNCONFIRMED_DAYS = 7;
+export const UNCONFIRMED_DAYS = 7;
 export const forgetUnconfirmed = () =>
   Number(
     run(

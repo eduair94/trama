@@ -4,6 +4,8 @@ import { bringArticles } from './articles';
 import { collect } from './collect';
 import { sendIssues } from './newsletter';
 import { notify } from './notify';
+import { jobs } from './jobs';
+import { sendOffers } from './offers';
 import { index } from './passages';
 import { psychiatrists } from './psychiatrists';
 import { references } from './references';
@@ -25,18 +27,22 @@ const JOBS: Record<string, () => string[] | Promise<string[]>> = {
     return [...pages, ...(await collect())];
   },
   triage,
-  // The notices go right after what they are about, and then what the searches know, ours and the others. The timer that runs
-  // `write` is on the server and knows no other name.
+  // The notices go right after what they are about; then the offers of /trabajo and who waits for them, and what the
+  // searches know, ours and the others. The timer that runs `write` is on the server and knows no other name.
   write: async () => {
     const lines = await write();
     return [
       ...lines,
       ...(await orTell('avisos', notify())),
+      ...(await orTell('ofertas', jobs())),
+      ...(await orTell('avisos de trabajo', sendOffers())),
       ...(await orTell('índice', index())),
       ...(await orTell('buscadores', announce())),
     ];
   },
   notify: () => notify(),
+  jobs: () => jobs(),
+  offers: () => sendOffers(),
   index: () => index(),
   announce: () => announce(),
   issue: () => closeIssues(),

@@ -1329,6 +1329,17 @@ html:has(.reader-bar) {
  * A lone link is left out: its 44 px target already brings the space. Any `mt-*` on a child wins: utilities come later.
  */
 @layer components {
+  /* What a list is narrowed with never touches the list: the space is of the piece, so that no page can forget it. */
+  .filters {
+    /* The row of what is chosen pulls itself up while it is empty: that stays inside, and does not eat this space. */
+    display: flow-root;
+    &:not(:last-child) {
+      margin-bottom: --spacing(4);
+      @variant md {
+        margin-bottom: --spacing(5);
+      }
+    }
+  }
   .stack > * + :not(a) {
     margin-top: --spacing(2);
   }

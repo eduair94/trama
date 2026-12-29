@@ -291,6 +291,22 @@ export const PAGES = {
     symbol: 'persona',
     sensitive: true,
   },
+  '/trabajo': {
+    title: 'Trabajo en salud mental: llamados en Uruguay',
+    description:
+      'Llamados, concursos y suplencias para psiquiatras, psicólogos y otras profesiones de la salud mental en Uruguay, con aviso gratis por correo.',
+    headline: 'Trabajo en salud mental en Uruguay, con aviso por correo',
+    tone: 'blue',
+    symbol: 'persona',
+  },
+  '/trabajo/publicar': {
+    title: 'Publicar una oferta de trabajo en salud mental',
+    description:
+      'Si tu institución busca psiquiatras, psicólogos u otros profesionales de la salud mental en Uruguay, mandanos la oferta. Es gratis.',
+    headline: '¿Buscás a alguien para trabajar en salud mental? Publicalo gratis',
+    tone: 'blue',
+    symbol: 'carta',
+  },
   '/boletin': {
     title: 'Boletín semanal de salud mental en Uruguay',
     description: 'Lo importante de la semana sobre salud mental en Uruguay, los viernes, en dos ediciones.',

@@ -97,6 +97,18 @@ const PAGES = [
   '/profesionales/aportar?estado=correo',
   '/profesionales/revisar',
   '/profesionales/salud-mental',
+  '/trabajo',
+  '/trabajo?profesion=psicologia&clase=docencia',
+  '/trabajo?profesion=psicopedagogia&donde=Rocha',
+  '/trabajo?estado=profesion',
+  '/trabajo?estado=pendiente',
+  'job?profesion=trabajo-social',
+  'job?clase=docencia',
+  '/trabajo/publicar',
+  '/trabajo/publicar?estado=enlace',
+  '/trabajo/publicar?estado=enviada',
+  '/trabajo/confirmar?t=x',
+  '/trabajo/baja?t=x',
   '/boletin',
   'issue',
   '/boletin?estado=correo',
@@ -153,6 +165,7 @@ async function open(page: Page, path: string) {
   // Whoever is first on the list: a person who asks to be removed must not break the tests.
   if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/', '#lista ~ ul ');
   if (path.startsWith('work')) real = await firstLink(page, `/investigacion/trabajos${path.slice(4)}`, '/investigacion/trabajos/');
+  if (path.startsWith('job')) real = await firstLink(page, `/trabajo${path.slice(3)}`, '/trabajo/', '#ofertas ~ * ');
   if (path.startsWith('service')) real = await firstLink(page, `/servicios${path.slice(7)}`, '/servicios/');
   const response = await page.goto(real);
   expect(response!.status()).toBe(path === '/no-existe' ? 404 : 200);

@@ -10,6 +10,10 @@ import { mapLimit } from './http';
 const HOURS = { from: 9, until: 21 };
 const hourIn = (time: Date) =>
   Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'America/Montevideo' }).format(time));
+/** Whether it is an hour to write to somebody. */
+export const isWakingHour = (time: Date) => hourIn(time) >= HOURS.from && hourIn(time) < HOURS.until;
+/** The moment the day of `time` began in Uruguay. */
+export const startOfDay = (time: Date) => new Date(`${dayOf(time)}T00:00:00-03:00`).toISOString();
 const HALF_A_DAY = 12 * 3600;
 
 type Send = (device: Device, payload: string) => Promise<unknown>;
@@ -30,12 +34,11 @@ const isGone = (error: unknown) => error instanceof WebPushError && [404, 410].i
  * show on a locked screen, next to other people, so the notice never says about what.
  */
 export async function notify(time = new Date(), deliver: Send = send) {
-  const hour = hourIn(time);
-  if (hour < HOURS.from || hour >= HOURS.until) return ['avisos: fuera de hora'];
+  if (!isWakingHour(time)) return ['avisos: fuera de hora'];
   const waiting = all<{ id: number; since: string }>(
     `SELECT id, max(seen_at, coalesce(notified_at, '')) since FROM accounts
      WHERE id IN (SELECT account_id FROM devices) AND (notified_at IS NULL OR notified_at < ?)`,
-    new Date(`${dayOf(time)}T00:00:00-03:00`).toISOString(),
+    startOfDay(time),
   );
   const count = { sent: 0, gone: 0, failed: 0 };
   await mapLimit(waiting, 8, async ({ id, since }) => {

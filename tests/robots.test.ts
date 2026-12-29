@@ -43,6 +43,7 @@ test('a crawler does not get lost in mixes of filters', () => {
     '/psiquiatras?depto=Salto&edad=ninos',
     '/contacto?sobre=%2Fservicios%3Ftipo%3Ddrogas',
     '/profesionales/aportar?tipo=trabajo',
+    '/trabajo?profesion=psicologia',
     '/admin',
     '/revision',
     '/cuenta',

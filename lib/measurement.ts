@@ -10,6 +10,8 @@ import { READING_COOKIE } from './reading';
 const MEASURED = [
   /^\/$/,
   /^\/(?:noticias|seguimiento)(?:\/[a-z0-9-]+)?$/,
+  // An offer of work, never with the filters of its list: a profession and a department can be one person.
+  /^\/trabajo(?:\/(?!publicar$|confirmar$|baja$)[a-z0-9-]+)?$/,
   /^\/boletin(?:\/\d{4}-\d\d-\d\d)?$/,
   /^\/(?:datos|profesionales|como-trabajamos|correcciones|privacidad)$/,
 ];

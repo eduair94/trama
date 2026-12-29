@@ -21,6 +21,8 @@ test('the news and the sections are measured, with their filters', () => {
   expect(may(`${HERE}/noticias/una-nota?utm_source=whatsapp&fbclid=abc`)).toBe(true);
   expect(may('/boletin/2026-12-25')).toBe(true);
   expect(may('/boletin?estado=pendiente')).toBe(true);
+  expect(may('/trabajo')).toBe(true);
+  expect(may('/trabajo/psicologa-o-en-salto-3')).toBe(true);
 });
 test('what tells something about a person is not', () => {
   for (const address of [
@@ -55,12 +57,26 @@ test('what tells something about a person is not', () => {
     '/boletin?estado=baja',
     '/boletin?estado=vencida',
     '/boletin?estado=pendiente&estado=baja',
+    '/trabajo?profesion=psiquiatria&donde=Artigas',
+    '/trabajo/publicar',
+    '/trabajo/confirmar?t=clave',
+    '/trabajo/baja?t=clave',
     'https://otro.example/',
   ])
     expect(may(address), address).toBe(false);
 });
 test('a section nobody has thought about yet is not measured', () => {
-  const decided = ['noticias', 'seguimiento', 'boletin', 'datos', 'profesionales', 'como-trabajamos', 'correcciones', 'privacidad'];
+  const decided = [
+    'noticias',
+    'seguimiento',
+    'boletin',
+    'datos',
+    'profesionales',
+    'trabajo',
+    'como-trabajamos',
+    'correcciones',
+    'privacidad',
+  ];
   const sections = readdirSync('app', { withFileTypes: true }).filter(
     (entry) => entry.isDirectory() && existsSync(`app/${entry.name}/page.tsx`),
   );

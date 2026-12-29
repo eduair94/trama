@@ -62,6 +62,8 @@ export interface Question {
   groups: { label?: string; options: Choice[] }[];
   /** What to know about the answers. */
   note?: string;
+  /** The answers tell something about the reader: whoever measures the site does not see them pressed. */
+  unmeasured?: boolean;
 }
 /** "Montevideo", "Montevideo y Salto", "3 opciones". */
 export const summaryOf = ({ none, groups }: Pick<Question, 'none' | 'groups'>, chosen: readonly string[]) => {

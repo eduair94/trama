@@ -114,6 +114,17 @@ export default function Method() {
         organismo informan un hecho grave en su atención que sigue sin aclararse. Que figure no quiere decir que esté habilitado. Lo que su
         página no dice figura como pregunta para hacer. Nadie paga por figurar.
       </p>
+      <h2 id="trabajo">Ofertas de trabajo</h2>
+      <p>
+        En <Inside href="/trabajo">Trabajo</Inside> juntamos llamados para quienes trabajan en salud mental. Un programa lee las páginas de
+        quienes los publican, y la inteligencia artificial decide cuáles van y los resume. Otro programa comprueba que las cifras y la fecha
+        de cierre estén escritas en el aviso. Si algo no coincide después de corregirlo una vez, no sale hasta que lo mira una persona.
+        Pueden faltar llamados y puede haber errores: valen las bases.
+      </p>
+      <p>
+        Las que manda una institución las lee una persona antes de publicarlas. Nadie paga por figurar ni por salir primero, y no
+        participamos en la selección.
+      </p>
       <h2 id="investigacion">Catálogo de investigación</h2>
       <p>
         En <Inside href="/investigacion">Investigación</Inside> juntamos tesis, artículos, libros, informes y pósters de congresos sobre

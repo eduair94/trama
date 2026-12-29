@@ -8,6 +8,7 @@ import { pageInfo, type Tone } from './pages';
 import { articleBySlug, labelOf } from './articles';
 import { AREAS, benefitBySlug, whereOf as whereGiven } from './benefits';
 import { concernAt, SECTIONS, type SectionKey } from './concerns';
+import { jobBySlug, placeOf } from './jobs';
 import { deadlines } from './processes';
 import { KINDS, serviceBySlug, whereOf } from './services';
 import { isDelicateTheme, isTheme, workBySlug } from './research';
@@ -156,6 +157,20 @@ const article = (slug: string): Card | undefined => {
   );
 };
 
+/** Without the day it closes: whoever shares it keeps the image, and an offer can get more time. */
+const job = (slug: string): Card | undefined => {
+  const found = jobBySlug(slug);
+  return (
+    found && {
+      kicker: 'Trabajo en salud mental',
+      title: clip(found.title, 110),
+      note: clip(`${found.employer}. ${placeOf(found)}`, 110),
+      tone: 'blue',
+      symbol: 'persona',
+    }
+  );
+};
+
 /** Subjects that never travel without the help line. */
 export const isDelicate = (subjects: string[]) => subjects.includes('suicidio') || subjects.includes('violencia');
 
@@ -185,6 +200,7 @@ function wordsOf(path: string): Card | undefined {
   if (section === 'que-hacer' && !edition) return situation(slug);
   if (section === 'temas' && !edition) return article(slug);
   if (section === 'beneficios' && !edition) return benefit(slug);
+  if (section === 'trabajo' && !edition) return job(slug);
   if (section === 'boletin') return issue(slug, edition);
   return undefined;
 }

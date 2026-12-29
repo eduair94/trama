@@ -1,5 +1,6 @@
 import { addDays, today } from '@/lib/dates';
 import { all, get, now, run } from '@/lib/db';
+import { keepJob, type Offer } from '@/lib/jobs';
 import { closeIssues } from '@/lib/newsletter';
 import { topicKeys, TOPICS, type Treatment } from '@/lib/site';
 import { fromFolder, loadArticles } from '@/pipeline/articles';
@@ -82,6 +83,34 @@ for (const name of ['ana', 'beto'])
     `Hola, soy ${name} y tengo una duda.`,
     `${name}@example.org`,
     now(),
+  );
+
+// Offers of every kind of closing day; the last one waits for a person (e2e/jobs.spec.ts).
+const offers: [string, Partial<Offer>, string | null][] = [
+  ['Profesor o profesora adjunta en Psicología Clínica', { kind: 'docencia', closes_on: addDays(today(), 60) }, 'empleo-impo'],
+  ['Psiquiatra para una policlínica en Artigas', { professions: ['psiquiatria'], departments: ['Artigas'] }, 'empleo-smu'],
+  ['Trabajadora o trabajador social para un centro de drogas', { professions: ['trabajo-social'], closes_on: null }, 'empleo-jnd'],
+  ['Psicóloga o psicólogo para atender a distancia', { apply: 'Mandá tu currículum a rrhh@example.org' }, null],
+  ['Enfermera o enfermero para una sala que ya cerró', { closes_on: addDays(today(), -3) }, 'empleo-msp'],
+];
+for (const [index, [title, more, source]] of offers.entries())
+  keepJob(
+    {
+      title,
+      employer: 'Institución de prueba',
+      summary: 'Un puesto de 20 horas por semana. Se pide título habilitado y experiencia en salud mental.',
+      professions: ['psicologia'],
+      departments: [],
+      kind: 'atencion',
+      url: `https://example.org/llamado/${index}`,
+      apply: '',
+      reference: source ? `${index + 1}/2026` : '',
+      published_on: today(),
+      closes_on: addDays(today(), 5),
+      ...more,
+    },
+    'open',
+    { source },
   );
 
 // What the job `index` leaves (e2e/open.spec.ts): one page is enough to know that it was read.

@@ -30,6 +30,7 @@ const KINDS: Partial<Record<PagePath, string>> = {
   '/investigacion': LIST,
   '/investigacion/trabajos': LIST,
   '/profesionales': LIST,
+  '/trabajo': LIST,
   '/boletin': LIST,
   '/como-trabajamos': 'AboutPage',
   '/contacto': 'ContactPage',

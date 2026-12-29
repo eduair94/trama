@@ -45,7 +45,7 @@ export function Filters<Wanted extends object>({
   );
   const isOn = Object.values(filters).some(Boolean);
   return (
-    <Form action={action} prefetch={false} scroll={false} role="search" className="space-y-3">
+    <Form action={action} prefetch={false} scroll={false} role="search" className="filters space-y-3">
       {search && (
         <div className="flex max-w-text flex-wrap items-end gap-2">
           <div className="min-w-0 grow">
