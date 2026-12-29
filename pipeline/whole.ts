@@ -81,7 +81,7 @@ export function essence(text: string) {
 
 /** Whether a `robots.txt` lets us read a path, for its text to be an input of a model. */
 export function allows(robots: string, path: string) {
-  if (/^\s*content-signal:.*\b(?:ai-input\s*=\s*no|use\s*=\s*reference)\b/im.test(robots)) return false;
+  if (/^[ \t]*content-signal:.*\b(?:ai-input\s*=\s*no|use\s*=\s*reference)\b/im.test(robots)) return false;
   const groups: { agents: string[]; rules: { isAllowed: boolean; path: string }[] }[] = [];
   let isNaming = false;
   for (const line of robots.split(/\r?\n/)) {

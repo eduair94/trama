@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { HttpError, patiently } from '@/pipeline/http';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { HttpError, fetchText, patiently } from '@/pipeline/http';
 
 /** Fails with each error in turn, and then answers. */
 function site(...errors: Error[]) {
@@ -34,5 +34,18 @@ describe('patiently', () => {
     expect(await busy.read()).toBe('texto');
     expect(busy.waits).toEqual([60]);
     await expect(site(new HttpError(429, 3600)).read()).rejects.toThrow('HTTP 429');
+  });
+});
+
+describe('a site that says no', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it.each([
+    [Response.json({ error: { code: 'device_verification_required' } }, { status: 403 }), 'HTTP 403 (device_verification_required)'],
+    [new Response('<html>', { status: 403, headers: { 'cf-mitigated': 'challenge' } }), 'HTTP 403 (Cloudflare: challenge)'],
+    [new Response('No', { status: 500 }), 'HTTP 500'],
+    [Response.json(null, { status: 404 }), 'HTTP 404'],
+  ])('tells why when it does (%#)', async (answer, message) => {
+    vi.stubGlobal('fetch', async () => answer);
+    await expect(fetchText('https://sitio.example/')).rejects.toMatchObject({ message });
   });
 });

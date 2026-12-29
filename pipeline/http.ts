@@ -11,14 +11,22 @@ export class HttpError extends Error {
   constructor(
     readonly status: number,
     readonly wait?: number,
+    reason = '',
   ) {
-    super(`HTTP ${status}`);
+    super(`HTTP ${status}${reason && ` (${reason})`}`);
   }
 }
 
 /** A no, and not a site that is busy or down: asking again would not change it. */
 export const isRefusal = (error: unknown) => error instanceof HttpError && error.status < 500 && error.status !== 429;
 
+/** Why a site says no, when it does: the wall of Cloudflare, or the code that an API gives. */
+async function reasonOf(response: Response) {
+  const wall = response.headers.get('cf-mitigated');
+  if (wall) return `Cloudflare: ${wall}`;
+  const { error } = ((await response.json().catch(() => undefined)) ?? {}) as { error?: { code?: unknown } };
+  return typeof error?.code === 'string' ? error.code.slice(0, 60) : '';
+}
 async function request(url: string, init: RequestInit = {}, timeout = 25_000) {
   const response = await fetch(url, {
     ...init,
@@ -26,7 +34,8 @@ async function request(url: string, init: RequestInit = {}, timeout = 25_000) {
     signal: AbortSignal.timeout(timeout),
   });
   const isSentOn = init.redirect === 'manual' && response.status >= 300 && response.status < 400;
-  if (!response.ok && !isSentOn) throw new HttpError(response.status, Number(response.headers.get('retry-after')) || undefined);
+  if (!response.ok && !isSentOn)
+    throw new HttpError(response.status, Number(response.headers.get('retry-after')) || undefined, await reasonOf(response));
   return response;
 }
 /** What an address gives, for who does not know yet whether it is a page or a file. `to`: where it sends whoever asked with `redirect: 'manual'`. */
