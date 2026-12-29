@@ -1,0 +1,614 @@
+{
+  "title": "Quetiapina: para qué sirve, si ayuda a dormir y riesgos",
+  "description": "Para qué se usa la quetiapina, por qué no se recomienda solo para dormir, qué cuidar en personas mayores, efectos, qué no mezclar y qué dicen las normas en Uruguay.",
+  "heading": "Quetiapina: para qué sirve, qué pasa si es solo para dormir y qué cuidar",
+  "summary": [
+    "La quetiapina es un antipsicótico. Se usa para la esquizofrenia y el trastorno bipolar y, junto con otros medicamentos, para la depresión grave.[^nhs]",
+    "Da sueño, y por eso también se indica para dormir. Para tratar el insomnio, ni el Ministerio de Salud Pública ni la guía europea la recomiendan.[^msp-2017][^guia] Si la tomás, no la cortes de golpe: hablalo con quien te la indicó.[^medline]"
+  ],
+  "category": "medicacion",
+  "searches": [
+    "quetiapina",
+    "quetiapina para que sirve",
+    "quetiapina para dormir",
+    "quetiapina efectos secundarios",
+    "quetiapina en adultos mayores",
+    "quetiapina uruguay"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 3600 búsquedas por mes «quetiapina», 1600 «quetiapina para que sirve» y 90 «quetiapina para dormir»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2026-12-29",
+  "checkedOn": "2026-12-29",
+  "related": [
+    "/trastornos/trastorno-bipolar",
+    "/trastornos/esquizofrenia-y-psicosis",
+    "/trastornos/insomnio",
+    "/trastornos/demencias-y-alzheimer",
+    "/consulta",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "para-que",
+      "title": "Para qué se indica",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Usos con respaldo",
+              "points": [
+                "Esquizofrenia.[^nhs]",
+                "Trastorno bipolar, para tratar o prevenir tanto el ánimo muy bajo como el muy acelerado.[^nhs]",
+                "Depresión grave, sumada a otros medicamentos.[^nhs]"
+              ]
+            },
+            {
+              "title": "Usos que no se recomiendan",
+              "points": [
+                "El insomnio.[^msp-2017][^guia]",
+                "Los problemas de conducta de una persona mayor con demencia: en Estados Unidos no está aprobada para eso, y puede aumentar el riesgo de muerte.[^medline]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "La misma persona puede tener más de un motivo para tomarla. Si no sabés para qué te la indicaron, podés pedir que te lo expliquen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dormir",
+      "title": "Si te la dieron para dormir",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Un informe del Ministerio de Salud Pública de 2017 dijo que no está aprobada ni recomendada para el insomnio, porque no había evidencia que lo respaldara.[^msp-2017] La guía europea de 2023 llegó a lo mismo: falta evidencia y tiene efectos secundarios.[^guia]",
+            "Eso no quiere decir que hayas hecho algo mal, ni que haya que cortarla hoy."
+          ]
+        },
+        {
+          "type": "paths",
+          "question": "¿Cómo es en tu caso?",
+          "options": [
+            {
+              "when": "La tomás solo para dormir",
+              "answer": "Pedí una consulta para revisarla. Preguntá para qué te la indicaron, hasta cuándo, y qué otra opción hay. Hasta esa consulta seguí como te lo indicaron: cortarla de golpe puede dejarte sin dormir.[^medline] Si tenés una señal de urgencia de las de esta página, no esperes: llamá al 105.[^inau]",
+              "href": "/consulta",
+              "label": "Cómo preparar la consulta"
+            },
+            {
+              "when": "La tomás por esquizofrenia, por trastorno bipolar o, junto con otros medicamentos, por depresión grave",
+              "answer": "Para eso sí tiene respaldo.[^nhs] Lo que dice esta parte no es un motivo para dejarla, aunque te sientas bien.[^nhs]"
+            },
+            {
+              "when": "Te la ofreció alguien que la toma",
+              "answer": "No la tomes. Se receta para una persona, después de mirar su corazón, su azúcar y qué más toma.[^medline]",
+              "href": "/trastornos/insomnio",
+              "label": "Qué hacer si no podés dormir"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Para el insomnio que dura, lo primero que recomienda la guía europea es una [terapia cognitivo conductual](/temas/terapia-cognitivo-conductual) específica, a cualquier edad adulta.[^guia]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mayores",
+      "title": "En personas mayores",
+      "blocks": [
+        {
+          "type": "bars",
+          "caption": "Los cinco medicamentos con más riesgos que beneficios que más se entregaron a personas de 65 años o más, según las dosis entregadas. Red de atención primaria de ASSE en el área metropolitana, 2019",
+          "rows": [
+            {
+              "label": "Clonazepam",
+              "value": 69
+            },
+            {
+              "label": "Quetiapina",
+              "value": 65.6,
+              "strong": true
+            },
+            {
+              "label": "Alprazolam",
+              "value": 43.7
+            },
+            {
+              "label": "Flunitrazepam",
+              "value": 42.7
+            },
+            {
+              "label": "Zolpidem",
+              "value": 36.4
+            }
+          ],
+          "unit": " por 1.000",
+          "digits": 1,
+          "note": "Dosis por día cada 1.000 personas mayores: no es la cantidad de personas. Para el clonazepam y la quetiapina, los autores contaron con las dosis bajas que se usan para calmar. Con la dosis estándar serían 8,6 y 8,2. El estudio no dice para qué se le indicó a cada persona.[^rmu]",
+          "source": "rmu"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Los autores llaman «potencialmente inapropiados» a los medicamentos que en esta edad suelen tener más riesgos que beneficios.[^rmu] No quiere decir que esté mal en todos los casos: quiere decir que hay que revisarlos seguido.",
+            "**Caídas.** Puede dar sueño y mareo, sobre todo al levantarse.[^medline] Conviene levantarse despacio, con los pies apoyados unos minutos antes de pararse.[^medline]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si la persona tiene demencia",
+          "text": [
+            "Con demencia, los antipsicóticos como la quetiapina pueden aumentar el riesgo de muerte y de un ataque cerebral.[^medline] El prospecto español dice que una persona mayor con demencia no debe tomarla.[^prospecto]",
+            "Si cuidás a alguien que la toma, no se la cortes por tu cuenta. Llamá esta semana a quien la indicó y preguntá por qué la toma, si sigue haciendo falta y qué se puede probar en su lugar. Si se le cae un lado de la cara, pierde fuerza de golpe o habla raro, llamá al 105 o a su emergencia móvil.[^acv][^inau]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efectos",
+      "title": "Efectos: qué esperar y cuándo avisar",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Frecuentes:** sueño y cansancio, boca seca, mareos, estreñimiento, más apetito y aumento de peso.[^nhs][^medline]",
+            "**También puede pasar:** inquietud, temblor, rigidez o dificultad para moverte, y cambios en la menstruación.[^nhs] Contalo en la consulta: puede haber formas de reducirlos.[^nhs]",
+            "**Llamá a tu médico apenas lo notes:** mucha sed, ganas de orinar muy seguido, mucha hambre, vista borrosa o debilidad. Puede ser que te subió el azúcar.[^medline] También si movés la cara o la lengua sin querer,[^medline] si tenés fiebre, dolor de garganta u otra señal de infección,[^prospecto] si estás muy estreñido y te duele la panza,[^prospecto] o si tenés una erección que duele y no se va.[^prospecto] Si no lo encontrás, andá a una emergencia.[^medline]"
+          ]
+        },
+        {
+          "type": "emergency",
+          "signs": [
+            "Fiebre con mucha rigidez en los músculos, sobre todo si hay sudor o confusión.[^medline]",
+            "Convulsiones.[^medline]",
+            "Se le hincha la garganta o la lengua, o le cuesta respirar.[^nhs]",
+            "Desmayo, dolor en el pecho, falta de aire, o latidos muy rápidos o irregulares.[^prospecto]",
+            "No se despierta, cuesta mucho despertarla o respira mal.[^medline]",
+            "Mucha sed o ganas de orinar junto con vómitos, falta de aire, aliento a fruta, mucho sueño o confusión: puede ser una complicación grave del azúcar alto.[^medline]",
+            "Ampollas, piel que se pela, o un sarpullido con fiebre.[^nhs][^prospecto]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "En esos casos llamá al 105 o a tu emergencia móvil.[^inau] Con una reacción así en la piel, el prospecto español dice que hay que dejar de tomarla y pedir atención de inmediato.[^prospecto]",
+            "**Si tomaste, o alguien tomó, más de lo indicado sin querer** y no hay ninguna de esas señales, llamá enseguida al CIAT, el centro de toxicología, al 1722, aunque se sienta bien.[^ciat] Tené la caja a mano. Si aparece alguna señal, llamá al 105.[^inau]",
+            "**Si fuiste vos y querías hacerte daño**, llamá ahora al 105, aunque te sientas bien, y avisale a alguien que esté cerca.[^inau][^prospecto] **Si fue otra persona**, quedate con ella y llamá al 105, aunque parezca estar bien.[^inau]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Pensamientos de suicidio al empezar o en un cambio",
+          "text": [
+            "Con depresión, los pensamientos de hacerse daño pueden aumentar al empezar el tratamiento, con un cambio de dosis o si se corta de golpe.[^prospecto][^medline] Pasa más en menores de 25 años.[^prospecto]",
+            "Si te pasa, no te quedes a solas con eso. Llamá al 0800 0767, o al *0767 desde el celular: es gratis y a toda hora.[^msp] Si estás en peligro ahora, llamá al 911 o al 105.[^inau] Avisale enseguida a quien te la indicó.[^medline]",
+            "**Para quien convive con vos.** Conviene que conozca las señales: mucha agitación, ataques de pánico, no poder dormir, irritabilidad o actuar sin pensar.[^medline]"
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "cuidados",
+      "title": "Qué contar antes y qué controlar después",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Decile a tu médico si",
+          "items": [
+            "Vos o alguien de tu familia tiene un problema del corazón o del ritmo del corazón.[^nhs]",
+            "Tenés diabetes, presión baja, un problema del hígado, o tuviste convulsiones.[^nhs]",
+            "Tuviste un ataque cerebral, o coágulos en la sangre, vos o tu familia.[^prospecto]",
+            "Dejás de respirar por momentos mientras dormís, o te cuesta vaciar la vejiga.[^prospecto]",
+            "Tomás eritromicina, claritromicina, algunos remedios para hongos o algunos para el VIH: el prospecto español pide no combinarlos con quetiapina. No dejes ninguno por tu cuenta: llamá antes a tu médico.[^prospecto]",
+            "Tomás otros medicamentos que dan sueño, antidepresivos, o remedios para la presión o para el corazón.[^prospecto]",
+            "Estás embarazada, buscás un embarazo o amamantás.[^medline]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Controles.** Preguntá cada cuánto te van a controlar el peso y el azúcar, y si te toca un análisis de colesterol y triglicéridos: pueden subir.[^prospecto][^medline] La guía de Estados Unidos pide además un examen de la vista al empezar y cada seis meses, porque puede causar cataratas.[^medline]"
+          ]
+        },
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Puedo tomar alcohol?",
+              "answer": ["Mejor no: aumenta el sueño que da el medicamento.[^medline] Tampoco tomes jugo de pomelo.[^nhs]"]
+            },
+            {
+              "question": "¿Puedo manejar?",
+              "answer": [
+                "No manejes ni uses máquinas hasta saber cómo te cae. Si te da sueño o mareo, esperá a que se te pase.[^medline][^nhs]"
+              ]
+            },
+            {
+              "question": "¿Y los días de mucho calor?",
+              "answer": [
+                "Puede hacer que al cuerpo le cueste enfriarse. Tomá bastante líquido, usá ropa liviana y evitá el sol y el ejercicio fuerte.[^medline]"
+              ]
+            },
+            {
+              "question": "¿Se puede tomar en el embarazo o la lactancia?",
+              "answer": [
+                "En el embarazo puede usarse si hace falta, con más controles.[^nhs] Sobre amamantar, las guías no coinciden: la británica dice que se puede, con control del bebé,[^nhs] y el prospecto español dice que no.[^prospecto] Si se toma en los últimos tres meses, el bebé puede nacer con temblor, sueño o problemas para respirar: avisá en el hospital que la tomás.[^prospecto] Si te enterás de un embarazo mientras la tomás, no la cortes por tu cuenta: llamá a tu médico.[^medline]"
+              ]
+            },
+            {
+              "question": "¿La pueden tomar menores de 18 años?",
+              "answer": [
+                "No suele recomendarse. En el Reino Unido a veces se indica entre los 12 y los 17 años, con control médico.[^nhs] El prospecto español dice que no se debe usar antes de los 18.[^prospecto] Si tu hijo ya la toma, no se la cortes: preguntá para qué es y cómo lo van a controlar."
+              ]
+            },
+            {
+              "question": "¿Puede alterar un análisis de drogas?",
+              "answer": [
+                "En algunos análisis de orina puede dar positivo a metadona o a ciertos antidepresivos sin que los tomes. Avisá antes que la tomás: hay una prueba más precisa para aclararlo.[^prospecto]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dejarla",
+      "title": "Cómo se deja",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Cortarla de golpe puede dar insomnio, náuseas, vómitos, dolor de cabeza, mareo e irritabilidad.[^prospecto] No poder dormir al cortarla puede ser por eso, y no una prueba de que la necesitás para siempre. El médico la reduce de a poco.[^nhs]"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pedí la consulta antes de quedarte sin medicación",
+              "text": "Llevá anotado desde cuándo la tomás, para qué empezó y qué más tomás."
+            },
+            {
+              "title": "Salí con un plan escrito",
+              "text": "Cómo se va bajando, qué puede aparecer y a quién llamar. Si la tomás por esquizofrenia o trastorno bipolar, preguntá también cuáles son las primeras señales de una recaída."
+            },
+            {
+              "title": "Si te olvidaste de una toma",
+              "text": "Nunca tomes el doble para compensar.[^nhs] Si ya casi es hora de la siguiente, salteala.[^nhs]"
+            },
+            {
+              "title": "Si pasaste una semana o más sin tomarla",
+              "text": "No la retomes por tu cuenta: llamá antes a tu médico.[^medline]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "Receta y precio en Uruguay",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Quetiapina en Uruguay: qué dicen las normas que leímos",
+          "columns": [
+            {
+              "label": "Pregunta",
+              "text": true
+            },
+            {
+              "label": "Respuesta",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["¿Se vende sin receta?", "No"],
+            ["¿Cuánto cubre una receta?", "Hasta 180 días. Tu médico puede indicar menos"],
+            ["¿Cómo la entrega la farmacia?", "Por mes, 30 días completos cada vez"],
+            ["¿Tu mutualista o ASSE puede poner un tope menor para todos?", "No"]
+          ],
+          "source": "decreto-receta"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Fijate que la receta diga cuánto dura el tratamiento: si falta, te pueden entregar menos.[^msp-receta]",
+            "**Para qué figura.** La lista oficial de medicamentos de 2012 la incluye para la esquizofrenia y el trastorno bipolar, con indicación de un especialista en la consulta común.[^ftm] No nombra el insomnio, y tampoco la depresión. La propia lista aclara que esos textos orientan y no definen todo lo que se puede recetar.[^ftm]",
+            "**Cuánto cuesta.** No encontramos un precio oficial. En una mutualista, ningún ticket puede pasar de $ 880, el tope que fijó el decreto de julio de 2026.[^decreto-ticket] En ASSE la atención es gratis si tu afiliación es gratuita o por Fonasa, y con afiliación por cuota tampoco se pagan tickets ni órdenes.[^asse]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuántas personas la toman en Uruguay solo para dormir. En 2018 el Ministerio dijo que no había datos para saberlo,[^msp-2018] y no encontramos otros más nuevos.",
+    "Si sigue vigente que en la consulta común la tenga que indicar un especialista. No encontramos una versión completa de la lista más nueva que la de 2012.[^ftm]",
+    "Cuánto cuesta comprarla sin pasar por tu prestador. No encontramos una lista oficial de precios."
+  ],
+  "sources": [
+    {
+      "id": "nhs",
+      "name": "Quetiapine",
+      "url": "https://www.nhs.uk/medicines/quetiapine/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "treat or prevent symptoms of bipolar disorder, including low mood (depression) and high mood (mania)",
+        "It can also be used, along with other medicines, to treat severe depression.",
+        "It's important to keep taking your medicine, even if you feel better.",
+        "If it's nearly time for your next dose, skip the dose you missed and take your next dose at the usual time.",
+        "Do not take 2 doses to make up for a missed dose.",
+        "Do not stop taking it suddenly because it may cause withdrawal symptoms.",
+        "your dose will usually need to be reduced gradually",
+        "drowsiness, tiredness and problems sleeping",
+        "missed or irregular periods",
+        "shaking, muscle stiffness or difficulty moving",
+        "putting on weight",
+        "They may be able to give you advice about how to reduce any side effects.",
+        "causing symptoms such as a swollen throat or tongue, a raised, itchy rash or difficulty breathing",
+        "It's not usually recommended for children and young people under the age of 18. But children aged 12 to 17 may sometimes be given it under the supervision of a doctor.",
+        "you or someone in your family has a heart condition, such as a heart rhythm problem or a weak heart",
+        "such as low blood pressure, a liver problem, or diabetes",
+        "you've had a seizure (fit) in the past",
+        "Quetiapine can be used while breastfeeding but your baby will be regularly checked.",
+        "Quetiapine can be used during pregnancy if needed.",
+        "Do not drink grapefruit juice while taking quetiapine.",
+        "do not drive, ride a bike or use machinery until you no longer have these symptoms",
+        "a severe skin reaction, such as painful blisters or peeling skin"
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Quetiapina",
+      "url": "https://medlineplus.gov/spanish/druginfo/meds/a698019-es.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "pueden tener un mayor riesgo de muerte si se les trata con medicamentos antipsicóticos como la quetiapina",
+        "un mayor riesgo de sufrir un accidente cerebrovascular o un mini accidente cerebrovascular durante el tratamiento con antipsicóticos",
+        "La quetiapina no está aprobada por la Administración de Medicamentos y Alimentos (FDA, Food and Drug Administration) para el tratamiento de problemas de conducta en adultos mayores que padecen demencia.",
+        "Asegúrese de que su familia o su cuidador conozcan los síntomas que pudieran ser graves",
+        "Si no toma quetiapina por una semana o más, debe llamar a su médico antes de empezar a tomar el medicamento nuevamente.",
+        "Si deja de tomar la quetiapina repentinamente, podría experimentar síntomas de abstinencia como náusea, vómitos y dificultad para conciliar el sueño o permanecer dormido.",
+        "si usted o cualquier miembro de su familia tiene diabetes o sufre o sufrió un intervalo del síndrome de QT prolongado",
+        "si está embarazada, si planea quedar embarazada o está en período de lactancia",
+        "Llame a su médico si queda embarazada mientras toma quetiapina.",
+        "No conduzca automóviles ni opere maquinaria y tome precauciones para evitar caídas hasta que sepa cómo le afecta este medicamento.",
+        "No ingiera alcohol mientras toma quetiapina.",
+        "puede experimentar hiperglicemia (aumento del nivel de azúcar en la sangre)",
+        "puede dificultar la capacidad de su cuerpo de enfriarse cuando hay mucho calor",
+        "mareos, aturdimiento y desmayo cuando se levanta muy rápido",
+        "apoyando sus pies en el suelo por unos minutos antes de ponerse de pie",
+        "aumento del apetito, aumento de peso",
+        "movimientos incontrolables de brazos, piernas, lengua, cara o labios",
+        "fiebre, rigidez muscular, sudoración, confusión, o ritmo cardíaco rápido, fuertes o irregular",
+        "La quetiapina puede causar cataratas.",
+        "al inicio de su tratamiento y cada seis meses durante el mismo",
+        "tiene problemas para respirar o no puede despertarse, llame inmediatamente a los servicios de emergencia",
+        "No deje que otras personas usen su medicamento.",
+        "en cualquier momento en que se modifique la dosis prescrita",
+        "náusea y vómitos, falta de aliento, aliento con olor a fruta y disminución del nivel de conciencia",
+        "tiene problemas para respirar o no puede despertarse",
+        "ataques de pánico",
+        "busque tratamiento médico de emergencia"
+      ]
+    },
+    {
+      "id": "prospecto",
+      "name": "Prospecto de quetiapina (Psicotric)",
+      "url": "https://cima.aemps.es/cima/pdfs/p/80459/P_80459.pdf",
+      "by": "Agencia Española de Medicamentos y Productos Sanitarios",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "si es una persona de edad avanzada con demencia (pérdida de las funciones en el cerebro). Si es así, no debe tomar quetiapina",
+        "si ha tenido un accidente cerebrovascular, especialmente si tiene una edad avanzada",
+        "si usted o algún familiar tiene antecedentes de coágulos en la sangre",
+        "en la que no puede vaciar completamente su vejiga",
+        "Eritromicina o claritromicina (para las infecciones)",
+        "Algunos medicamentos para el VIH",
+        "Barbitúricos (para la dificultad en dormirse)",
+        "Medicamentos para la presión arterial alta",
+        "Latidos cardíacos rápidos e irregulares, incluso cuando está en reposo, palpitaciones, problemas respiratorios, dolor de pecho o cansancio inexplicable",
+        "Fiebre, síntomas similares a la gripe, dolor de garganta, o cualquier otra infección",
+        "Estreñimiento junto con dolor abdominal persistente",
+        "Esto puede aumentar al principio de comenzar el tratamiento",
+        "Estos pensamientos pueden también aumentar si deja de tomar bruscamente su medicación.",
+        "en adultos jóvenes menores de 25 años con depresión",
+        "Usted y su médico deben controlar su peso regularmente.",
+        "Cambios en la cantidad de ciertas grasas (triglicéridos y colesterol total)",
+        "Quetiapina no se debe utilizar en niños y adolescentes menores de 18 años de edad.",
+        "No debe utilizar Psicotric si está en período de lactancia materna.",
+        "la toma de quetiapina puede producir resultados positivos para metadona o ciertos medicamentos para la depresión",
+        "se puede realizar una prueba más específica",
+        "puede ser incapaz de dormirse (insomnio), puede sentir náuseas o puede experimentar dolor de cabeza, diarrea, vómitos, mareo o irritabilidad",
+        "reacciones adversas graves de la piel (SCARs), que pueden poner la vida en peligro o ser mortales",
+        "Algunos medicamentos para el VIH",
+        "Medicamentos de tipo azol (para las infecciones producidas por hongos)",
+        "Antes de dejar de utilizar alguno de sus medicamentos, consulte primero a su médico.",
+        "Fiebre, síntomas similares a la gripe, dolor de garganta, o cualquier otra infección",
+        "palpitaciones, problemas respiratorios, dolor de pecho",
+        "Una erección de larga duración y dolorosa (priapismo)",
+        "Quetiapina no se debe utilizar en niños y adolescentes menores de 18 años de edad.",
+        "en el último trimestre (últimos tres meses de su embarazo): temblor, rigidez muscular y/o debilidad, somnolencia, agitación, problemas respiratorios",
+        "deje de usar quetiapina y contacte con su médico o busque atención médica de inmediato",
+        "acuda al hospital más próximo"
+      ]
+    },
+    {
+      "id": "guia",
+      "name": "The European Insomnia Guideline: An update on the diagnosis and treatment of insomnia 2023",
+      "url": "https://pure.uva.nl/ws/files/260029353/Journal_of_Sleep_Research_-_2023_-_Riemann_-_The_European_Insomnia_Guideline.pdf",
+      "by": "Sociedad Europea de Investigación del Sueño, en Journal of Sleep Research",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Because of insufficient evidence and in light of their side-effects, antipsychotics are not recommended for insomnia treatment",
+        "the scientific evidence does not recommend the use of antipsychotics (including quetiapine) in the treatment of insomnia without comorbidities, in either the short or long term",
+        "recommended as the first-line treatment for chronic insomnia in adults of any age",
+        "The European Insomnia Guideline An update on the diagnosis and treatment of insomnia 2023"
+      ]
+    },
+    {
+      "id": "msp-2017",
+      "name": "Consumo de benzodiacepinas y otros sicofármacos en territorio nacional, 2017",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Consumo%20de%20Benzodiacepinas%20y%20otros%20sicof%C3%A1rmacos%20en%20territorio%20nacional%C2%A02017.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "la misma no se encuentra aprobada ni recomendada para el tratamiento del insomnio dado que actualmente no existe evidencia que respalde su uso como tal",
+        "a nivel mundial también se percibe un uso elevado del antisicótico de nueva generación Quetiapina",
+        "Eugenia Couture. (2017)"
+      ]
+    },
+    {
+      "id": "msp-2018",
+      "name": "Dispensación de medicamentos controlados en Uruguay, enero a octubre de 2018",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Dispensaci%C3%B3n%20medicamentos%20controlados.pdf",
+      "by": "Ministerio de Salud Pública, División Sustancias Controladas",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Periodo: enero-octubre 2018",
+        "actualmente no se dispone de datos que cuantifiquen la extensión de este uso de la quetiapina por fuera de las indicaciones para las que fue aprobado el fármaco"
+      ]
+    },
+    {
+      "id": "rmu",
+      "name": "Uso ambulatorio de medicamentos potencialmente inapropiados en adultos mayores usuarios de la RAP Metropolitana de ASSE durante 2019",
+      "url": "https://revista.rmu.org.uy/index.php/rmu/article/download/1011/985/2160",
+      "by": "Facultad de Medicina, Udelar, en la Revista Médica del Uruguay",
+      "kind": "cientifica",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "los más usados fueron clonazepam (DHD 69), quetiapina (65,6), alprazolam (DHD 43,7), flunitrazepam (DHD 42,7) y zolpidem (DHD 36,4)",
+        "Los medicamentos potencialmente inapropiados son aquellos que representan mayores riesgos que beneficios en este grupo etario.",
+        "El consumo se expresó en Dosis Diarias Definidas por cada 1000 adultos mayores-año (DHD).",
+        "Consumo de medicamentos potencialmente inapropiados en adultos mayores de 65 años usuarios de la RAP Metropolitana de ASSE durante 2019",
+        "dosis diarias definidas (DDD) por 1000 habitantes y día (DHD)",
+        "10 Clonazepam 8,6 11,3 4,6 11 Quetiapina 8,2 10,1 5,2"
+      ]
+    },
+    {
+      "id": "decreto-receta",
+      "name": "Decreto 454/976, recetas de psicofármacos, con los cambios del Decreto 66/026",
+      "url": "https://www.impo.com.uy/bases/decretos/454-1976",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "se realizará únicamente previa presentación de receta profesional",
+        "Ciento ochenta (180) días de tratamiento para el resto de los psicofármacos",
+        "Los prestadores de salud no podrán imponer restricciones que reduzcan los límites establecidos",
+        "exclusivamente podrán realizar dispensaciones mensuales, debiendo cada una de ellas asegurar 30 días completos de tratamiento por cada entrega"
+      ]
+    },
+    {
+      "id": "msp-receta",
+      "name": "Adecuación de la prescripción de psicofármacos, Decreto 66/026",
+      "url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/comunicados/adecuacion-prescripcion-psicofarmacos-decreto-66026",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "La omisión de datos esenciales, en particular la duración del tratamiento impedirá la correcta interpretación de la prescripción, debiendo la dispensación ajustarse a criterios de tratamiento agudo"
+      ]
+    },
+    {
+      "id": "ftm",
+      "name": "Formulario Terapéutico de Medicamentos, noviembre de 2012",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Formulario%20Terap%C3%A9utico%20de%20Medicamentos%20del%202012.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Tratamiento de la esquizofrenia. Tratamiento del trastorno bipolar",
+        "noviembre de 2012",
+        "Indicación por especialista en asistencia ambulatoria",
+        "No constituyen una definición expresa del ámbito de prescripción"
+      ]
+    },
+    {
+      "id": "decreto-ticket",
+      "name": "Decreto 163/026, tope de las tasas moderadoras",
+      "url": "https://www.impo.com.uy/bases/decretos/163-2026",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "en ningún caso las Instituciones de Asistencia Médica Colectiva podrán tener valores de tasas moderadoras que superen los $ 880",
+        "JULIO DE 2026"
+      ]
+    },
+    {
+      "id": "asse",
+      "name": "Afiliación a ASSE",
+      "url": "https://www.gub.uy/tramites/afiliacion-asse",
+      "by": "ASSE",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Las personas con afiliación Gratuita tienen derecho a la atención integral de su salud de manera gratuita",
+        "no pagan órdenes ni tickets, por ningún concepto de su atención",
+        "Las personas con afiliación Fonasa tienen derecho a la atención integral de su salud de manera gratuita",
+        "No se pagan tickets ni ordenes."
+      ]
+    },
+    {
+      "id": "acv",
+      "name": "Accidente cerebrovascular",
+      "url": "https://medlineplus.gov/spanish/ency/article/000726.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Debilidad muscular en la cara, el brazo o la pierna (por lo regular solo en un lado)",
+        "Problemas para hablar o entender a otros que estén hablando"
+      ]
+    },
+    {
+      "id": "ciat",
+      "name": "Más info, menos riesgos: claves para comprender y abordar los usos de drogas, 2026",
+      "url": "https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/documentos/publicaciones/INFO_RIESGOS_GUIA_digital_2026.pdf",
+      "by": "Junta Nacional de Drogas",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": ["al teléfono 1722. Allí lo atenderá un médico especialista en toxicología"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": ["Prevención de Suicidio 0800 0767 / *0767", "Gratuitas, atención las 24 horas, todos los días."]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "title": "Parálisis del sueño: qué es, por qué pasa y qué hacer",
+  "description": "Despertarte sin poder moverte asusta, pero suele durar poco y pasar sola. Qué hacer en el momento, por qué se ven cosas, cómo prevenirla y cuándo consultar.",
+  "heading": "Parálisis del sueño: te despertás y no podés moverte. Qué es y qué hacer",
+  "summary": [
+    "La parálisis del sueño es estar despierto y no poder moverte ni hablar, justo cuando te dormís o te despertás.[^nhs] Dura de unos segundos a unos minutos y termina sola.[^aasm] Asusta mucho, pero no es peligrosa por sí misma, y durante el episodio seguís respirando.[^aasm]",
+    "Le pasa a mucha gente.[^medline] Conviene consultar si se repite, si te da miedo dormirte o si de día te dormís sin querer.[^nhs][^medline][^narcolepsia]"
+  ],
+  "category": "entender",
+  "searches": [
+    "parálisis del sueño",
+    "parálisis del sueño causas",
+    "parálisis del sueño por qué sucede",
+    "se te sube el muerto",
+    "parálisis del sueño qué hacer",
+    "no me puedo mover al despertar"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 1000 búsquedas por mes «parálisis del sueño»; Google sugiere las demás",
+  "publishedOn": "2026-12-29",
+  "checkedOn": "2026-12-29",
+  "related": [
+    "/trastornos/insomnio",
+    "/trastornos/ataques-de-panico",
+    "/trastornos/estres-postraumatico",
+    "/trastornos/ansiedad",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "en-el-momento",
+      "title": "Si te está pasando o te acaba de pasar",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Acordate de que termina sola",
+              "text": "El cuerpo sigue en modo sueño y la cabeza ya se despertó. Se pasa sin que hagas nada.[^medline]"
+            },
+            {
+              "title": "Dejá que el aire entre y salga",
+              "text": "Podés sentir un peso en el pecho o que algo te aprieta.[^nhs] En un episodio de parálisis del sueño se sigue respirando con normalidad, aunque parezca que no.[^aasm]"
+            },
+            {
+              "title": "Probá mover algo, o esperá",
+              "text": "A veces un esfuerzo fuerte por moverte corta el episodio.[^aasm] Si no sale, no pasa nada: esperá a que termine."
+            },
+            {
+              "title": "Si hay alguien al lado",
+              "text": "Que te toque o te hable puede terminarlo.[^aasm] Contale antes, de día, qué te pasa y qué tiene que hacer."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Cuándo no es esto",
+          "text": [
+            "**Un lado del cuerpo.** Si de golpe se te cae un lado de la cara, no tenés fuerza en un brazo o una pierna, o hablás raro, puede ser un ataque cerebral, también si lo notás al despertarte.[^acv] Llamá al 105 o a tu emergencia móvil enseguida, aunque se te pase.[^inau][^nhs-acv]",
+            "**La respiración.** Si ya podés moverte y te cuesta mucho respirar, llamá al 105 o a tu emergencia móvil.[^inau][^aire] Si la falta de aire te despierta de noche, consultá.[^aire]",
+            "**El tiempo.** Un episodio suele durar segundos o unos minutos.[^aasm] Si pasan los minutos y la persona sigue sin poder moverse, llamen al 105.[^inau]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "por-que",
+      "title": "Por qué pasa",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Mientras soñás, en la etapa que se llama sueño MOR, el cerebro deja los músculos quietos.[^aasm] Así no hacés con el cuerpo lo que soñás. Si te despertás de golpe en esa etapa, la cabeza está despierta y el cuerpo todavía no.[^medline]",
+            "La causa exacta no se conoce.[^nhs] Sí se sabe con qué se relaciona:"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dormir poco, o a horas que cambian, como en el trabajo por turnos.[^medline]",
+            "Dormir boca arriba.[^medline][^nhs]",
+            "El estrés.[^medline]",
+            "Que le pase a alguien de tu familia.[^nhs]",
+            "La narcolepsia, una enfermedad que hace dormirse de golpe durante el día.[^nhs][^narcolepsia]",
+            "El insomnio, el trastorno de pánico, la ansiedad generalizada y el estrés postraumático.[^nhs] También el trastorno bipolar.[^medline]",
+            "Algunos medicamentos, como los del TDAH, y el consumo de sustancias.[^medline] Si creés que es por un medicamento, no lo cortes por tu cuenta: contalo en la consulta."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Tener parálisis del sueño no alcanza para saber si hay alguno de esos problemas. Cuando no hay otro problema detrás, se llama parálisis del sueño aislada.[^medline]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lo-que-se-ve",
+      "title": "La sensación de que hay alguien en el cuarto",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Algunas personas ven, oyen o sienten cosas que no están: que hay alguien en la pieza, o que algo las aplasta.[^aasm][^nhs] Es una parte del sueño que se cuela cuando ya estás despierto.[^jalal] Ver u oír cosas durante el episodio es parte de la parálisis del sueño.[^aasm]",
+            "En todo el mundo hay explicaciones sobrenaturales para esto, y cambian según la cultura.[^jalal] «Se te sube el muerto» es una de ellas. Los estudios lo explican por el sueño MOR, que se mezcla con la vigilia.[^jalal] Si tu fe te ayuda a estar en calma, no se contradice con dormir mejor ni con consultar."
+          ]
+        },
+        {
+          "type": "image",
+          "file": "paralisis-del-sueno.webp",
+          "alt": "Grabado de una persona que duerme tranquila de costado, tapada con una manta, con una lámpara encendida y la luna en la ventana.",
+          "credit": "Ilustración hecha con IA para Trama. No muestra a personas ni lugares reales."
+        },
+        {
+          "type": "note",
+          "title": "Si te pasa estando bien despierto",
+          "text": [
+            "Lo de esta página ocurre solo al dormirte o al despertar.[^aasm] Si ves u oís cosas que otras personas no perciben en otros momentos del día, no esperes a que se vaya: pedí hora hoy en tu prestador o andá a la emergencia. Mirá [qué hacer y a dónde ir](/trastornos/esquizofrenia-y-psicosis)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-cuantos",
+      "title": "A cuántas personas les pasa, y cómo es",
+      "blocks": [
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "7,6 %",
+              "label": "de las personas tuvo al menos un episodio en su vida, según una revisión de estudios",
+              "source": "denis"
+            },
+            {
+              "value": "75 %",
+              "label": "de los episodios, más o menos, viene con cosas que se ven, se oyen o se sienten y no están",
+              "source": "denis"
+            },
+            {
+              "value": "90 %",
+              "label": "de los episodios, como máximo, da miedo. Asustarse es lo más común",
+              "source": "denis"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Son datos de otros países, reunidos en un artículo de 2018.[^denis] La primera cifra es la más dudosa: según el estudio, va de 2 % a 60 %. Es más frecuente entre estudiantes y entre quienes se atienden en psiquiatría.[^denis]",
+            "Las fuentes no coinciden en cuántas veces se ven u oyen cosas: MedlinePlus dice que pasa en pocas ocasiones.[^medline]",
+            "Suele empezar en la adolescencia y ser más frecuente en los 20 y los 30 años.[^aasm]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prevenir",
+      "title": "Cómo hacer que pase menos",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Lo que recomienda el servicio de salud británico",
+          "items": [
+            "Si sos adulto, dormir de 7 a 9 horas todos los días que puedas.[^nhs]",
+            "Acostarte y levantarte más o menos a la misma hora.[^nhs]",
+            "Moverte durante el día, pero no en la última hora antes de acostarte.[^nhs]",
+            "No comer pesado, fumar, ni tomar alcohol o cafeína (café, mate) cerca de la hora de dormir.[^nhs]",
+            "No dormir boca arriba.[^nhs]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Si te pasa por dormir poco, muchas veces alcanza con dormir lo suficiente.[^medline] Si te cuesta, mirá [qué ayuda con el insomnio](/trastornos/insomnio).",
+            "**Una técnica que se está estudiando.** Tiene cuatro pasos: cambiar lo que pensás del episodio, tomar distancia del miedo, llevar la atención hacia adentro y aflojar los músculos.[^jalal] En un estudio de 2020 la practicaron 6 personas y otras 4 hicieron respiración profunda. Las 6 tuvieron en promedio menos días con episodios, pero no menos miedo. Todas tenían narcolepsia y los grupos no se sortearon: todavía no se sabe si sirve para los demás.[^jalal]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consultar",
+      "title": "Cuándo consultar y qué te pueden ofrecer",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Cómo es en tu caso?",
+          "options": [
+            {
+              "when": "Te pasó una vez, o muy de vez en cuando",
+              "answer": "En la mayoría de los casos no hace falta tratamiento.[^medline] Cuidá las horas de sueño."
+            },
+            {
+              "when": "Se repite, te da miedo dormirte o estás siempre cansado",
+              "answer": "Pedí hora con medicina general o familiar.[^nhs] Llevá anotado cuándo te pasa, cuánto dormís y qué medicamentos tomás.[^aasm]",
+              "href": "/consulta",
+              "label": "Guía para preparar una consulta"
+            },
+            {
+              "when": "De día te dormís sin poder evitarlo, o se te aflojan los músculos al reírte o enojarte",
+              "answer": "Pueden ser signos de narcolepsia, una enfermedad del sueño que tiene tratamiento.[^narcolepsia] Consultá pronto y no manejes mientras tanto: el sueño puede llegar de golpe.[^narcolepsia]"
+            },
+            {
+              "when": "Empezó después de algo muy grave, o viene con mucha ansiedad",
+              "answer": "Tratar lo que hay detrás puede resolver también la parálisis.[^medline]",
+              "href": "/trastornos/estres-postraumatico",
+              "label": "Estrés postraumático y trauma"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Casi siempre alcanza con la charla. Un estudio del sueño se pide si hay otros síntomas de narcolepsia, si sospechan otro trastorno o si los episodios no te dejan dormir bien.[^medline][^aasm] Si se repite mucho, un especialista puede proponer [terapia cognitivo conductual](/temas/terapia-cognitivo-conductual) o, a veces, un medicamento.[^nhs]",
+            "En Uruguay podés empezar por medicina general en tu mutualista o en ASSE. El Hospital de Clínicas tiene una Unidad de Sueño.[^clinicas] El hospital atiende a usuarios de ASSE mayores de 15 años de su zona, y la consulta con un especialista la pide el médico que te trata. También hay consulta particular.[^hc] Lo que leímos de la unidad es sobre apneas, y no dice si atiende parálisis del sueño.[^clinicas]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuántas personas la tienen en Uruguay. No encontramos ninguna encuesta.",
+    "Si la Unidad de Sueño del Hospital de Clínicas atiende parálisis del sueño. No encontramos una página de la unidad que lo diga.",
+    "Qué tratamiento funciona mejor cuando se repite mucho. Encontramos muy pocos estudios, y son chicos."
+  ],
+  "sources": [
+    {
+      "id": "nhs",
+      "name": "Sleep paralysis",
+      "url": "https://www.nhs.uk/conditions/sleep-paralysis/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Sleep paralysis is when you cannot move or speak as you are waking up or falling asleep. It can be scary but it's harmless.",
+        "like someone is in your room",
+        "like something is pushing you down",
+        "These feelings can last up to several minutes.",
+        "It's not clear why sleep paralysis can happen but it has been linked with:",
+        "post-traumatic stress disorder (PTSD)",
+        "generalised anxiety disorder",
+        "a family history of sleep paralysis",
+        "try to regularly get 7 to 9 hours of sleep a day",
+        "go to bed at roughly the same time each night and get up at the same time each morning",
+        "get regular exercise, but not in the last hour before going to bed",
+        "do not eat a big meal, smoke, or drink alcohol or caffeine shortly before going to bed",
+        "do not sleep on your back – this can make sleep paralysis more likely to happen",
+        "very anxious or scared to go to sleep",
+        "tired all the time due to lack of sleep",
+        "You might be given medicine usually used to treat depression.",
+        "You might also be referred for cognitive behavioural therapy (CBT)",
+        "narcolepsy – a long-term condition that causes a person to suddenly fall asleep"
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Parálisis del sueño",
+      "url": "https://medlineplus.gov/spanish/ency/article/000801.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "La parálisis del sueño es muy común. Muchas personas han tenido por lo menos un episodio durante su vida.",
+        "No dormir lo suficiente",
+        "No tener un horario regular para dormir, como quienes trabajan por turnos",
+        "Estrés mental",
+        "Dormir boca arriba",
+        "Algunas afecciones de salud mental, como el trastorno bipolar",
+        "Uso de ciertos medicamentos como para el trastorno de hiperactividad con déficit de atención",
+        "se conoce como parálisis del sueño aislada",
+        "Cuando despierta súbitamente del sueño MOR, su cerebro está despierto, pero su cuerpo aún está en modo MOR y no puede moverse",
+        "Estos episodios terminan por sí solos o cuando se toca o mueve a la persona.",
+        "si usted no tiene otros síntomas de narcolepsia, por lo regular no es necesario llevar a cabo estudios del sueño",
+        "En la mayoría de los casos, la parálisis del sueño ocurre tan poco que no se necesita tratamiento.",
+        "corregir dicha causa durmiendo lo suficiente, a menudo resuelve el problema",
+        "para ayudar a tratar el padecimiento de salud mental pueden resolver la parálisis del sueño",
+        "Discuta su afección con el proveedor si tiene episodios repetitivos de parálisis del sueño.",
+        "En pocas ocasiones, la persona puede tener sensaciones similares a sueños o alucinaciones, que pueden causarle temor."
+      ]
+    },
+    {
+      "id": "aasm",
+      "name": "Sleep Paralysis",
+      "url": "https://sleepeducation.org/sleep-disorders/sleep-paralysis/",
+      "by": "Academia Estadounidense de Medicina del Sueño (AASM)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Normally your brain causes your muscles to relax and be still in REM sleep.",
+        "You are still able to breathe normally. You are also fully aware of what is happening. An episode can last for seconds or minutes. The episode usually ends on its own.",
+        "It may also end when someone touches you or speaks to you. Making an intense effort to move can also end an episode.",
+        "They may see, hear or feel things that are not there. They may even think that another person is in the room with them.",
+        "Sleep paralysis tends to first appear in the teen years. It then occurs most often when you are in your 20s and 30s.",
+        "it is not a serious medical risk on its own",
+        "When falling asleep (hypnagogic or predormital form)",
+        "Your doctor may have you do a sleep study if your problem is disturbing your sleep or they suspect an additional sleep disorder.",
+        "She will want to know how often it occurs and how long it lasts.",
+        "Be sure to inform her of any past or present drug and medication use."
+      ]
+    },
+    {
+      "id": "denis",
+      "name": "Relationships between sleep paralysis and sleep quality: current insights",
+      "url": "https://www.dovepress.com/relationships-between-sleep-paralysis-and-sleep-quality-current-insigh-peer-reviewed-fulltext-article-NSS",
+      "by": "Dan Denis, en Nature and Science of Sleep, 2018",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Published 2 November 2018",
+        "Prevalence estimates of lifetime episodes of sleep paralysis vary widely, with one systematic review suggesting a lifetime prevalence estimate of 7.6% (with individual study estimates ranging from 2% to 60%).",
+        "around 75% of sleep paralysis episodes are typically accompanied by a wide range of bizarre and often terrifying hallucinations",
+        "The vast majority (up to 90%) of sleep paralysis episodes are associated with fear.",
+        "sleep paralysis is more common in student and psychiatric samples"
+      ]
+    },
+    {
+      "id": "jalal",
+      "name": "Meditation-Relaxation (MR Therapy) for Sleep Paralysis: A Pilot Study in Patients With Narcolepsy",
+      "url": "https://www.frontiersin.org/articles/10.3389/fneur.2020.00922/full",
+      "by": "Jalal y otros, en Frontiers in Neurology, 2020",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Step I: Reappraisal of the meaning of the attack",
+        "Step II: psychological and emotional distancing",
+        "Step III: inward focused-attention meditation",
+        "Step IV: Muscle relaxation",
+        "The study included ten patients",
+        "There was a reduction in the number of days with SP",
+        "wakefulness consciousness, and, eventually REM dream mentation",
+        "The average fear of SP",
+        "Published 12 August 2020",
+        "Supernatural interpretations of SP are found worldwide and often reflect the cultural background of the population in question.",
+        "MR therapy (n = 6)",
+        "control intervention (deep breathing) ( n = 4)"
+      ]
+    },
+    {
+      "id": "narcolepsia",
+      "name": "Narcolepsia",
+      "url": "https://medlineplus.gov/spanish/ency/article/000802.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Usted no puede controlar cuando se queda dormido.",
+        "Los ataques pueden ocurrir mientras usted está conduciendo o haciendo otras actividades donde quedarse dormido puede ser peligroso.",
+        "Las emociones fuertes, como la risa o la ira, pueden desencadenar la cataplexia.",
+        "el tratamiento puede ayudar a controlar los síntomas"
+      ]
+    },
+    {
+      "id": "acv",
+      "name": "Accidente cerebrovascular",
+      "url": "https://medlineplus.gov/spanish/ency/article/000726.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Debilidad muscular en la cara, el brazo o la pierna (por lo regular solo en un lado)",
+        "Problemas para hablar o entender a otros que estén hablando",
+        "Un accidente cerebrovascular es una emergencia médica. Se necesita tratamiento inmediato.",
+        "accidentes isquémicos transitorios (que ocurren cuando la sangre fluye a una parte del cerebro que se detiene por un período breve)"
+      ]
+    },
+    {
+      "id": "clinicas",
+      "name": "El registro de CO2 transcutáneo contribuye a la subclasificación de las apneas del sueño obstructivas",
+      "url": "https://www.scielo.edu.uy/j/afm/a/pygknvPKFkG9bNrkMGnPrsS/?lang=es",
+      "by": "Unidad de Sueño del Hospital de Clínicas, Udelar, en Anales de la Facultad de Medicina",
+      "kind": "cientifica",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "Se analizaron los datos de 242 pacientes que consultaron consecutivamente en la Unidad de Sueño del Hospital de Clínicas entre abril de 2018 y diciembre de 2024"
+      ]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    },
+    {
+      "id": "nhs-acv",
+      "name": "Symptoms of a stroke",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "lang": "en",
+      "quotes": [
+        "Symptoms of a stroke can sometimes stop after a short time, so you may think you're OK. Even if this happens, get medical help straight away."
+      ]
+    },
+    {
+      "id": "aire",
+      "name": "Dificultad respiratoria",
+      "url": "https://medlineplus.gov/spanish/ency/article/003075.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-29",
+      "quotes": ["de manera súbita o que interfiere de manera seria con la respiración", "Falta de aliento que lo despierta en la noche"]
+    },
+    {
+      "id": "hc",
+      "name": "Cómo agendarse y atenderse",
+      "url": "https://www.hc.edu.uy/categoria/Como-agendarse-atenderse-44",
+      "by": "Hospital de Clínicas, Universidad de la República",
+      "kind": "oficial",
+      "readOn": "2026-12-29",
+      "quotes": [
+        "usuarios de ASSE mayores de 15 años de su área de referencia",
+        "realizará directamente en la historia clínica la solicitud de consulta con la especialidad requerida",
+        "Cualquier persona podrá realizar una consulta como particular"
+      ]
+    }
+  ]
+}
