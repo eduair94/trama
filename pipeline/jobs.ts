@@ -233,7 +233,8 @@ async function readPortal(source: JobSource) {
     asked++;
     try {
       const list = new URL('search', source.url);
-      list.search = String(new URLSearchParams({ site: source.url.split('/').at(-1)!, q: words, limit: '50' }));
+      // Only what is open: Uruguay Concursa would answer with its archive, where the open calls are lost.
+      list.search = String(new URLSearchParams({ site: source.url.split('/').at(-1)!, q: words, limit: '50', open: '1' }));
       const { jobs, errors } = await askPortal<{ jobs: PortalJob[]; errors?: unknown[] }>(list.toString());
       if (errors?.length) throw new Error(JSON.stringify(errors).slice(0, 120));
       found.push(...jobs);
