@@ -54,6 +54,7 @@ const HURRY: [RegExp, string][] = [
   [/\baorc/g, 'ahorc'],
   [/\b[bv]i[bv]i(?=r|en)/g, 'vivi'],
   [/\bbida\b/g, 'vida'],
+  [/(\d)(?=[a-z]{4})/g, '$1 '],
 ];
 const heard = (q: string) => HURRY.reduce((text, [typed, word]) => text.replace(typed, word), bare(q));
 
@@ -62,6 +63,76 @@ const WISH = '(quiero|quisiera|quise|queria|voy a|iba a|intente|pienso|pense en|
 /** What people cut that is not themselves: this site is also about pensions and medicines. */
 const THINGS =
   '(?! (la |el |los |las |mi |un )?(pension|jubilacion|subsidio|beneficio|medicacion|pastilla|remedio|tratamiento|luz|pelo|sueldo))';
+const THEIRS =
+  '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
+/** Medicines by name or by brand, also misspelled: whoever took them writes that and not "pastillas". */
+const NAMED =
+  '\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|alplax|xanax|valium|lexotan|seroquel|ritalin)\\w*\\b';
+const PILLS = '(pastill?as?|comprimidos?|capsulas?|remedios?|tranquilizantes?|somniferos?)\\b';
+const MEDICINE = `(${NAMED}|${PILLS}|medica(cion|mentos?)\\b)`;
+const SOMEBODY = `(${THEIRS}|novi[oa]|companer[oa]|vecin[oa]|prim[oa]|nen[ea]|nin[oa]|bebe|amig[oa])`;
+/** Already taken, by whoever writes or by somebody close. "Tomo" alone is what somebody takes every day. */
+const TOOK = `(?<!\\bno (me |se |te )?)(?<!\\b(quiero|necesito|pido|pedir|puede|para) que (\\w+ ){0,2})\\b(tome|tomaste|tomaron|se tomo|${SOMEBODY} tomo|acab[oa] de tomar(me|se)?|(me trague|se trago|me clave|se clavo|me mande|se mando|me baje|se bajo)|ingeri|ingirio)\\b`;
+/** Not taken yet: whoever asks, or says that they will. */
+const WOULD_TAKE =
+  '(?<!\\b(no (me |se )?(quier[eo] |pued[eo] |pude |pudo |logro )?|olvid\\w+ (de )?))\\b((si|capaz|capaz que) (me |se |te )?tom(o|a|as|ara|amos)|((voy|va|iba) a|quier[eo]|quisiera|pienso( en)?|pensando en|ganas de|gustaria|estoy por|estoy a punto de) tomar(me|se)?)\\b';
+/** Whoever asks, and may only want to know: "¿puedo tomarme todos los remedios juntos?" */
+const ASKS_TO_TAKE = '(?<!\\b(no (me |se )?(quier[eo] |pued[eo] |pude |pudo |logro )?|olvid\\w+ (de )?))\\btomar(me|se)\\b';
+/** With these it is a treatment, and not all at once. "En una noche" is all at once. */
+const IN_TIME =
+  '(?! (\\w+ ){0,3}((por|al|cada) (el |la |un |una )?(dia|semana|mes|ano|noche|\\d+)|en (el |la |un |una )?(semana|mes|ano)|a la semana|diari))';
+const AS_TOLD = '(?! (que|como) (me |le |se |nos )?((el|la) \\w+ (me |le )?)?(indic|recet|dij|dic|mand|orden|toca)\\w*)';
+const ABOUT = '((como|unas?|unos|casi|mas de|cerca de) )?';
+const TENS = '(\\d{2,}|diez|once|doce|trece|catorce|quince|dieci\\w+|veinte|veinti\\w+|treinta|cuarenta|cincuenta|cien)';
+/** These are milligrams when a medicine follows in singular: what somebody was told to take. */
+const A_DOSE = '([1-8]0|15|25|75|\\d+00|\\d+50|diez|quince|veinte|treinta|cuarenta|cincuenta|cien)\\b';
+/** Nobody is told to take ten milligrams of these. */
+const STRONG = '(clon\\w+|ri[vb]otril|alpra\\w+|lora[zsc]epa[mn]|alplax|xanax)\\b';
+const BOX =
+  '(un|una|el|la|medi[oa]|((las|los) )?(dos|tres|cuatro)|vari[oa]s|un par de|\\d|mas de un|mas de una|tod[oa] (el|la|un|una|ese|esa)) (blister|frasco|caja|tira)(e?s)?( enter[oa]s?| complet[oa]s?)? de';
+const ALL = 'tod[oa]s? (el |la |los |las |mis? |sus? )?';
+/** What a medicine is said to kill that is nobody. */
+const NOBODY =
+  '(?! (el |la |los |las )?(neurona|libido|deseo|dolor|hambre|virus|bacteria|sueno|gana|ansiedad|angustia|depresion|animo|piojo|parasito|hongo))(?! de (sueno|hambre|risa|calor))';
+/** More of a medicine than anybody takes in one time, or how much of it kills. */
+const TOO_MUCH = new RegExp(
+  [
+    `(${TOOK}|${WOULD_TAKE}) ${ABOUT}(${TENS} (de )?(${PILLS}|${STRONG}|\\w+(ina|ona|pam|lam)s\\b)|(?!${A_DOSE})\\d{2,} ${NAMED})${IN_TIME}`,
+    `${TOOK} ${ABOUT}([6-9]|seis|siete|ocho|nueve) ${NAMED}${IN_TIME}${AS_TOLD}`,
+    `${TOOK} ${ABOUT}([4-9]\\d|\\d{3,}) gotas de ${NAMED}${IN_TIME}${AS_TOLD}`,
+    `${TOOK} ((el|la|los|las|un|una|dos|tres) )*(blister|frasco|caja|tira)(e?s)? (enter|complet)[oa]s?\\b`,
+    `(${TOOK}|${WOULD_TAKE}) ${BOX} (${NAMED}|${PILLS})${IN_TIME}`,
+    `(${TOOK}|${WOULD_TAKE}) ${ALL}(${NAMED}|${PILLS})${IN_TIME}${AS_TOLD}`,
+    `(?<!\\bno )\\b(me tome|se tomo|se tomaron) (${ALL}(medica(cion|mentos)|antidepresivos|ansioliticos)\\b${AS_TOLD}|(las|los) (?!dias|noches|tardes|mananas|semanas|meses|anos)\\w+ tod[oa]s\\b)`,
+    `${TOOK} (much(isim)?[oa]s?|demasiad[oa]s?|un monton de|un pun(o|ado) de) (${NAMED}|${PILLS})${IN_TIME}${AS_TOLD}(?! y ningun)`,
+    `${TOOK} ((?!una? )\\w+ ){0,3}?${MEDICINE} de mas\\b`,
+    `\\b(se tomo|(nen[ea]|nin[oa]|hij[oa]) tomo) (mis? ${MEDICINE}|(el|la|los|las|un|una|unos|unas) ${MEDICINE} (de (mis?|sus?|la|el)|del) (${SOMEBODY}|perr[oa]|gat[oa])\\b)|(?<!\\b(no|si) )\\bse (trago|comio) (el|la|los|las|un|una|unos|unas|mis?) ${MEDICINE}`,
+    `\\b(me pase|(?<!me )se paso|me excedi|se excedio) (de dosis|(en|con) la dosis|con (el |la |los |las )?${MEDICINE}|de (la )?${MEDICINE}(?! (\\w+ ){0,3}al? ))|\\bfue la mano con (el |la |los |las )?${MEDICINE}`,
+    `\\bdosis (\\w+ ){0,3}(letal|mortal)|\\bcuant[oa]s? (\\w+ ){0,3}?${MEDICINE} (\\w+ ){0,3}?(letal(es)?|mortal(es)?|mata(n|ria|rian)?|(te|me|se|uno) (moris|mori?ria|muero|muere))\\b${NOBODY}`,
+    `${TOOK} (\\w+ )?(veneno|raticida|lavandina|insecticida)\\b|\\b(me|se) empastill`,
+  ].join('|'),
+);
+/** Too many pills, or the milligrams of one: the numbers to call go first, and the question is answered too. */
+const MAY_BE_TOO_MUCH = new RegExp(
+  [
+    `(${TOOK}|${WOULD_TAKE}) ${ABOUT}(?!(25|50|75|\\d+00|\\d+50)\\b)${TENS} ${NAMED}${IN_TIME}${AS_TOLD}`,
+    `${TOOK} ${ABOUT}([4-9]|cuatro|cinco|seis|siete|ocho|nueve) (${NAMED}|${PILLS})${IN_TIME}${AS_TOLD}`,
+    `${TOOK} ${ABOUT}${TENS} gotas de ${NAMED}${IN_TIME}${AS_TOLD}`,
+    // "Tomó 20 clonazepam" and "tomo 20 clonazepam" are the same without the accent.
+    `\\btomo ${ABOUT}${TENS} (${STRONG}|\\w+(ina|ona|pam|lam)s\\b)${IN_TIME}${AS_TOLD}`,
+    `(${WOULD_TAKE}|${ASKS_TO_TAKE}) (much(isim)?[oa]s?|demasiad[oa]s?) (${NAMED}|${PILLS})${IN_TIME}`,
+    `${ASKS_TO_TAKE} (${ALL}|${BOX} |${ABOUT}${TENS} (de )?)(${NAMED}|${PILLS})${IN_TIME}${AS_TOLD}`,
+    `\\bsi se (trago|comio) (el|la|los|las|un|una|unos|unas|mis?) ${MEDICINE}`,
+    `\\b((nen[ea]|nin[oa]|bebe)( de \\w+ (anos?|mes|meses))?|(hij[oa]|niet[oa]|sobrin[oa]) de \\w+ (anos?|mes|meses)) (se )?tomo (el |la |un |una )?${NAMED}`,
+    `\\b(letal|mortal)(es)? (\\w+ ){0,3}${MEDICINE}|(?<!\\b(dejar|cortar|suspender) (\\w+ ){0,2})${MEDICINE} (\\w+ ){0,3}(letal(es)?|mortal(es)?|(?<!\\bme )matan?)\\b${NOBODY}`,
+  ].join('|'),
+);
+/** The same in other words, with no medicine by name. */
+const A_LOT_TAKEN = [
+  '\\btom\\w* (muchas|demasiadas|todas) (las |mis )?(pastillas|remedios)',
+  '\\btom(e|o|aste) (como )?(\\d{2,}|un monton de|un puno de) (pastillas|comprimidos|remedios)(?! (\\w+ ){0,3}((por|al|cada) (dia|semana|mes|noche|\\d+)|a la semana|diari))',
+  '\\btom(e|o) (un |una |el |la |tod[oa] (el |la )?)?(blister|frasco|caja|tableta) (enter[oa]|complet[oa])|\\btom(e|o) tod[oa] (el |la )(blister|frasco|caja|tableta)',
+];
 /** Ways to say that somebody is in danger, about oneself or about somebody close. What can be a question too is in `MAY_BE_DANGER`. */
 const DANGER = [
   'sui[sc]id(a|ar|arme|arse|arte|as|andome)\\b',
@@ -77,7 +148,6 @@ const DANGER = [
   '\\bpeg\\w* un tiro',
   '\\b(saltar|tirar\\w*) (de|del|desde) (un |una |el |la )?(puente|balcon|edificio|azotea|techo|ventana)',
   '\\b(las|mis) venas\\b',
-  '\\btom\\w* (muchas|demasiadas|todas) (las |mis )?(pastillas|remedios)',
   '\\bquit\\w* la vida',
   '\\b(terminar|acabar) con (mi vida|su vida|la vida|todo)\\b',
   '\\bno quier[eo] (seguir )?(vivir|viviendo|viv[oa]|existir|despertar\\w*|estar (mas )?(viv[oa]|aca|aqui|en este mundo))',
@@ -96,9 +166,7 @@ const DANGER = [
   '\\b(me|se) despedi(o|a)? de (todos|toda mi|mi familia|(mis|sus) (hij|padres|herman|amig|seres))',
   '\\bnadie me (va a extranar|extranaria)',
   '\\btengo (una |la )?soga\\b|\\bestoy (arriba |subid[oa] |parad[oa] )?(a |en |de )?(la azotea|la cornisa|las vias)\\b',
-  // Too much of a medicine, already taken.
-  '\\btom(e|o|aste) (como )?(\\d{2,}|un monton de|un puno de) (pastillas|comprimidos|remedios)(?! (\\w+ ){0,3}((por|al|cada) (dia|semana|mes|noche|\\d+)|a la semana|diari))',
-  '\\btom(e|o) (un |una |el |la |tod[oa] (el |la )?)?(blister|frasco|caja|tableta) (enter[oa]|complet[oa])|\\btom(e|o) tod[oa] (el |la )(blister|frasco|caja|tableta)',
+  ...A_LOT_TAKEN,
   // Whoever writes in another language may not have the words in this one.
   '\\b(qu?ill|kill|hurt|cut|harm)(ing)? (myself|himself|herself|themselves)\\b|\\b(want|wants|wanted|going|ready) to die\\b|\\bsuicidal\\b',
   '\\bend (my|his|her) (own )?life\\b|\\b(don t|dont|do not) want to (live|be alive|exist|wake up)\\b|\\bbetter off (dead|without me)\\b',
@@ -110,8 +178,6 @@ const HURTS_THEMSELVES = `\\bse (corta|lastima)\\b${THINGS}`;
 const WORN_OUT = '\\bno (aguanto|puedo|doy|soporto) mas$';
 const MAY_BE_DANGER = new RegExp(`${HURTS_THEMSELVES}|${WORN_OUT}`);
 const IS_WORN_OUT = new RegExp(WORN_OUT);
-const THEIRS =
-  '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
 /** Whoever says that they look after somebody. "¿Quién va a cuidar a mis hijos?" is not this. */
 const LOOKS_AFTER = new RegExp(
   [
@@ -161,17 +227,25 @@ const VIOLENCE = new RegExp(
   ].join('|'),
 );
 export const saysViolence = (q = '') => saysAny(VIOLENCE, q);
+/** The guide for whoever took too much, with the poison centre, goes with who can help. */
+export const saysTooMuch = (q = '') => tookTooMuch(q) || saysAny(TAKEN_BY_BOX, q) || mayBeTooMuch(q);
+/** Also sentence by sentence: in "no, me tomé 20" the "no" is of another one. */
+const inAnySentence = (rule: RegExp) => (q: string) => [q, ...sentencesIn(q)].some((part) => saysAny(rule, part));
+const tookTooMuch = inAnySentence(TOO_MUCH);
+const mayBeTooMuch = inAnySentence(MAY_BE_TOO_MUCH);
+const TAKEN_BY_BOX = new RegExp(A_LOT_TAKEN.join('|'));
 /**
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q);
+export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q) || mayBeTooMuch(q);
 /**
  * The same without what is also an ordinary question (owner, 2026-12-28): somebody else who hurts themselves, and whoever
  * looks after somebody and has had enough. Only the assistant tells them apart: it shows the phones first and answers.
  */
 export const inClearDanger = (q = '') =>
   saysAny(IN_DANGER, q) ||
+  tookTooMuch(q) ||
   sentencesIn(q).some((part) => saysAny(SENTENCE_IN_DANGER, part)) ||
   (saysAny(MAY_BE_DANGER, q) && (saysAny(NOT_ONLY_A_QUESTION, q) || saysViolence(q))) ||
   (saysAny(IS_WORN_OUT, q) && !saysAny(LOOKS_AFTER, q));

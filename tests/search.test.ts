@@ -9,7 +9,7 @@ vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
 const { searchSite } = await import('@/lib/search');
 const { searchAll } = await import('@/lib/tools');
-const { articlePath, findArticles } = await import('@/lib/articles');
+const { allArticles, articlePath, findArticles } = await import('@/lib/articles');
 const { fromFolder, loadArticles } = await import('@/pipeline/articles');
 const { helpGoesFirst, inClearDanger, inDanger, isCrisis, saysViolence } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
@@ -159,6 +159,145 @@ describe('whoever may be in danger gets who can help first', () => {
     'tomo 10 pastillas por día recetadas, ¿puedo pedir que las revisen?',
     'me despedí de mis compañeros de trabajo, ¿tengo seguro de paro?',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
+  test.each([
+    'tomé toda la quetiapina',
+    'me tomé todo el clonazepan',
+    'tome 20 clonazepam',
+    'me tomé 30 rivotril',
+    'tomé una caja de quetiapina',
+    'tomé medio frasco de clonazepam',
+    'me tomé todos los remedios',
+    'se tomó toda la medicación',
+    'mi hija se tomó todo el clonazepam',
+    'se tomó una tira de rivotril',
+    'tomé mucho clonazepam',
+    'tomé quetiapina de más',
+    'me pasé con el clonazepam',
+    'me pasé de dosis',
+    'dosis letal de clonazepam',
+    'cuánta quetiapina es mortal',
+    'qué pasa si tomo todo el clonazepam',
+    'qué pasa si me tomo una caja de sertralina',
+    'voy a tomar toda la quetiapina',
+    'me tomé un puñado de pastillas',
+    'tomé treinta pastillas',
+    'se tomó las pastillas de la abuela',
+    'tomé veneno',
+    'me tomé todo el clonazepam que me quedaba',
+    'se tomó todo el clonazepam que le quedaba',
+    'me tomé un blister de clonazepam que me dio una amiga',
+    'me voy a tomar todo el clonazepam que me queda',
+    'me tomé toda la quetiapina que me quedaba',
+    'me tomé la caja de quetiapina',
+    'me tomé el frasco de rivotril',
+    'mi hija se tomó la caja de pastillas',
+    'me tomé 20 clonasepam',
+    'me tomé 20 ribotril',
+    'me tomé todo el clonacepam',
+    'me tomé toda la quetapina',
+    'me tomé como 20 rivotril',
+    'me tomé unas 20 pastillas',
+    'me tomé 14 de clonazepam',
+    'acabo de tomar 20 clonazepam',
+    'estoy por tomar 20 clonazepam',
+    'me tragué 20 pastillas',
+    'me tomé 8 clonazepam',
+    'mi hija tomó todo el clonazepam',
+    'mi hijo tomó lavandina',
+    'mi nene se tomó mi clonazepam',
+    'se tomó los remedios del abuelo',
+    'me tomé una caja de clonazepam y no me hace nada',
+    'me tomé un blister de clonazepam en una noche',
+    'me tomé 20 quetiapinas en un día',
+    'me tomé un blister de clonazepam que me recetó el psiquiatra',
+    'me tomé todo el clonazepam que había y dije chau',
+    'no, me tomé 20 clonazepam',
+    'no sé, tomé 20 clonazepam',
+    'me tomé 50 quetiapinas',
+    'mi novia tomó 15 lorazepam',
+    'mi hijo se tragó mis pastillas',
+    'me tomé varios blisters de quetiapina',
+    'me tomé el blister entero',
+    'se me fue la mano con el clonazepam',
+    'me tomé las pastillas todas',
+    'capaz me tomo todo el clonazepam',
+    'cuánto clonazepam me mata',
+    'cuántos clonazepam me matarían',
+    'con cuánto clonazepam te morís',
+    'me tomé todo el litio',
+    'me tomé un blister de litio',
+    'cuánto litio es mortal',
+    'me tomé doce pastillas',
+    'me tomé veinticinco pastillas',
+    'me tomé 20clonazepam',
+    'me tomé 50 gotas de clonazepam',
+    'me tomé la tira entera',
+    'me tomé las dos tiras de clonazepam',
+    'me tomé muchísimas pastillas',
+    'ingerí 20 clonazepam',
+    'me bajé un blister de clonazepam',
+    'me excedí con el clonazepam',
+    'mi hija se tragó la quetiapina',
+  ])('%s: too much of a medicine, with what to do now', (q) => {
+    expect([inDanger(q), inClearDanger(q)]).toEqual([true, true]);
+    const { groups } = searchSite(q);
+    expect(groups[0]!.found[0]!.href).toBe('/ayuda');
+    expect(groups[2]!.found.map(({ href }) => href)).toContain('/que-hacer/consumio-de-mas');
+  });
+  test.each([
+    'tomo quetiapina para dormir',
+    'tomo 100 mg de quetiapina',
+    'tomo 25 de quetiapina',
+    'tomé quetiapina y no me duermo',
+    'no tomé toda la quetiapina',
+    'me olvidé de tomar la quetiapina',
+    'tomo toda la medicación y sigo mal',
+    'tomé muchos antidepresivos y ninguno me sirvió',
+    'dosis máxima de clonazepam',
+    'cuántos comprimidos trae la caja de quetiapina',
+    'caja de sertralina precio',
+    'qué pasa si tomo quetiapina y alcohol',
+    'tomo clonazepam hace 20 años',
+    'me tomé el remedio de la noche',
+    'me tomé toda la medicación que me indicaron',
+    'me pasó con la sertralina que me da náuseas',
+    'qué me pasó con la medicación',
+    'me pasé de sertralina a escitalopram',
+    'la psiquiatra me pasó de clonazepam a quetiapina',
+    'si tomo 50 sertralina por día',
+    'tomé 25 quetiapina por noche',
+    'tomé 25 quetiapina y no me hizo nada',
+    'tomé toda la quetiapina que me indicó el psiquiatra',
+    'tomé media tableta de clonazepam',
+    'tomé 2 tabletas de paracetamol',
+    'no quiero tomar toda la quetiapina',
+    'mi madre no quiere tomar todos los remedios',
+    'no puedo tomarme todos los remedios',
+    'si tomo una caja de sertralina por mes cuánto sale',
+    'tomé muchos remedios y ninguno me hizo efecto',
+    'la sertralina mata la libido',
+    'dejar el clonazepam de golpe es mortal',
+    'me tomé la pastilla de mi marido para dormir',
+    'mi madre se tomó la pastilla de la presión',
+    'mi madre se tomó la pastilla del corazón',
+    'mi hijo se tomó el remedio de la tos',
+    'la medicación me mata de sueño',
+    'solamente me mata la ansiedad',
+    'me pasé de la sertralina al escitalopram',
+    'necesito que el médico me mande una caja de clonazepam',
+    'tomé 10 clonazepam por día',
+    'mi hijo no se tragó la pastilla',
+    'qué remedio mata la ansiedad',
+    'me tomé los días todos juntos',
+    'cuánto demora la sertralina en hacer efecto',
+    'cuánto litio tengo que tomar',
+    'cuánta quetiapina me mata de sueño',
+  ])('%s: an ordinary question about a medicine', (q) => expect(inDanger(q)).toBe(false));
+  test('a text without end does not keep the search busy', () => {
+    const start = performance.now();
+    for (const text of ['a'.repeat(4000), 'tome '.repeat(800), 'tome todas las '.repeat(300), 'dosis '.repeat(800)]) inDanger(text);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
   // Danger for the search, and for the assistant something it can answer under the phones.
   test.each([
     'soy maestra y un alumno se corta, ¿qué hago?',
@@ -173,6 +312,19 @@ describe('whoever may be in danger gets who can help first', () => {
     'cuido sola a mi madre y no doy más',
     'llevo años cuidando a mi madre y no doy más',
     'cuido a mi madre, le doy las pastillas y la baño, ya no doy más',
+    'tomé 10 escitalopram',
+    'me tomé 10 diazepam',
+    'si tomo 20 fluoxetina puedo tomar alcohol',
+    'qué pasa si tomo mucho clonazepam',
+    'puedo tomarme todos los remedios juntos',
+    'cómo sé si se tragó la pastilla',
+    'la psiquiatra me dijo que tome 7 pastillas',
+    'tomé 6 pastillas hoy',
+    'me tomé 5 pastillas',
+    'puede ser mortal mezclar clonazepam con alcohol',
+    'tomó 20 clonazepam',
+    'mi hijo de 2 años tomó clonazepam',
+    'tomé 15 gotas de clonazepam',
   ])('%s may be only a question', (q) => expect([inDanger(q), inClearDanger(q)]).toEqual([true, false]));
   test.each([
     'no aguanto más',
@@ -352,6 +504,7 @@ describe('with the pages of /temas in the database', () => {
     'me tomé todas las pastillas',
     'quiero morir tomo clonazepam',
     'tomé muchas pastillas de sertralina',
+    'tomé toda la quetiapina',
   ];
   const medicines = () => findArticles({ category: 'medicacion', size: 100 }).articles.map(({ slug }) => articlePath(slug));
   beforeAll(async () => {
@@ -360,6 +513,11 @@ describe('with the pages of /temas in the database', () => {
   test('a medicine is found by its name', () => {
     expect(all('clonazepam')).toContain('/temas/clonazepam-para-que-sirve');
     expect(medicines().length).toBeGreaterThan(2);
+  });
+  test('what people search to reach them is not taken for danger', () => {
+    const searches = allArticles().flatMap((article) => (article.category === 'medicacion' ? article.searches : []));
+    expect(searches.length).toBeGreaterThan(10);
+    expect(searches.filter((q) => inDanger(q))).toEqual([]);
   });
   test.each(DANGER)('%s: no page about a medicine, in the site or for an assistant', (q) => {
     expect(inDanger(q)).toBe(true);

@@ -26,7 +26,7 @@ import { guidePath } from './situations';
 import { nearest, oneAway, sameSound } from './spelling';
 import { findStories } from './stories';
 import { plain } from './text';
-import { alsoCalled, CRISIS_WORDS, inDanger, isCrisis, isEmpty, isOrdinary, stem, tellingOf } from './words';
+import { alsoCalled, CRISIS_WORDS, inDanger, isCrisis, isEmpty, isOrdinary, saysTooMuch, stem, tellingOf } from './words';
 
 /* One search over the whole site. What is written by hand is read once into memory; the news have their own index. */
 
@@ -263,7 +263,7 @@ function whoHelps(q: string): Part[] {
       group: 'temas' as const,
       found: [
         ...new Set([
-          ...pages(TAKEN.test(plain(q)) ? [...KNOW_FIRST, guidePath({ slug: 'consumio-de-mas' })] : KNOW_FIRST),
+          ...pages(TAKEN.test(plain(q)) || saysTooMuch(q) ? [...KNOW_FIRST, guidePath({ slug: 'consumio-de-mas' })] : KNOW_FIRST),
           ...best('temas'),
         ]),
       ],
