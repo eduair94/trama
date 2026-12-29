@@ -356,7 +356,7 @@ export const SYNTHESES: Synthesis[] = [
     ],
     so: [
       'Cada trabajo mira un lugar, un año o un grupo. Juntos muestran que el uso no es de un solo hospital ni de un momento: aparece en lo público y en lo privado, al salir de una internación, en la vejez y en tratamientos de años.',
-      'Los autores que siguieron a las personas con esquizofrenia piden revisar el uso prolongado. No encontramos un trabajo que cuente qué pasó cuando se intentó reducirlas.',
+      'Los autores que siguieron a las personas con esquizofrenia piden revisar el uso prolongado. No encontramos un trabajo que cuente qué pasó cuando se intentó reducir las benzodiacepinas.',
     ],
     limits: [
       'Retirar un medicamento, tenerlo indicado al salir de una internación y contar dosis entregadas son medidas distintas. No es una serie.',

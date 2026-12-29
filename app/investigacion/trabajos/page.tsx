@@ -27,7 +27,7 @@ const question = (name: keyof WorkFilters, title: string, none: string, options:
 });
 const QUESTIONS = [
   question('tema', 'Tema', 'Todos los temas', choicesOf(labels(THEMES))),
-  question('aporte', 'Qué aporta', 'Cualquier aporte', choicesOf(labels(CONTRIBUTIONS))),
+  question('aporte', 'Aporte', 'Cualquiera', choicesOf(labels(CONTRIBUTIONS))),
   question('sirve', 'A quién le sirve', 'A cualquiera', choicesOf(AUDIENCES)),
   question('formato', 'Tipo', 'Todos los tipos', choicesOf(FORMATS)),
   question('edad', 'Edad', 'Cualquier edad', choicesOf(AGES)),

@@ -128,9 +128,11 @@ function toldBy(work: Work) {
   const { answer = '', did = '', found = [], adds = [] } = work.digest ?? {};
   return (shownOf(work).told ??= plain([answer, did, ...[...found, ...adds].map(({ text }) => text)].join(' ')));
 }
-/** Whether somebody who signs one of these works has all these words in the name. */
-export const areOfAuthor = (works: Work[], words: string) =>
-  works.some((work) => shownOf(work).authors.some((author) => includesAll(author, plain(words).split(' '))));
+/** Whether these words are a name: somebody who signs most of these works has them all. A team may be called "Addictions". */
+export const areOfAuthor = (works: Work[], words: string) => {
+  const signed = works.filter((work) => shownOf(work).authors.some((author) => includesAll(author, plain(words).split(' '))));
+  return signed.length > works.length / 2;
+};
 
 export function findWorks({ tema, edad, grupo, metodo, formato, depto, aporte, sirve, q }: WorkFilters, from = WORKS) {
   const words = plain(q ?? '')

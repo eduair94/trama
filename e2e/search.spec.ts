@@ -14,7 +14,7 @@ test('from the front page to the page of a topic', async ({ page }) => {
 test('a surname that only signs works finds them, though it looks like a misspelling', async ({ page }) => {
   await page.goto('/buscar?q=m%C3%ADguez');
   await expect(page.getByRole('status')).toContainText(/\d+ trabajos? (de investigación )?con «míguez»|\d+ resultados? con «míguez»/);
-  await expect(page.locator('#trabajos')).toContainText('Míguez');
+  await expect(page.locator('main section').filter({ has: page.locator('#trabajos') })).toContainText('Míguez');
 });
 
 /** How far down the page is, once it has stopped. */

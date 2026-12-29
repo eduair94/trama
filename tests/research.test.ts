@@ -4,6 +4,7 @@ import { DROPPED, MOVED } from '@/content/research-links';
 import { departments, themeKeys } from '@/content/research-vocabulary';
 import { languageOf } from '@/lib/text';
 import {
+  areOfAuthor,
   findWorks,
   markOf,
   relatedTo,
@@ -550,6 +551,14 @@ describe('searching', () => {
     ];
     expect(findWorks({ q: 'zubralina' }, [told])).toEqual([told]);
     expect(findWorks({ q: 'zubralina' }, [told, shown])).toEqual([shown]);
+  });
+  test('a word is a name when most of the works it finds are signed with it', () => {
+    const [signed, other] = [
+      { ...WORKS[0]!, authors: ['Mara Quintrel'] },
+      { ...WORKS[0]!, authors: ['Eva Zubrán'] },
+    ];
+    expect(areOfAuthor([signed], 'quintrel')).toBe(true);
+    expect(areOfAuthor([signed, other], 'quintrel')).toBe(false);
   });
   test('signs alone find nothing', () => expect(findWorks({ q: '???' })).toEqual([]));
   test('finds without accents and by author', () => {
