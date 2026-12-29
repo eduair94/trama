@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { NotForHelp } from '@/components/blocks';
-import { Checks, Field, input, Radios, Trap } from '@/components/forms';
+import { Checks, Field, input, MailBox, Radios, Trap } from '@/components/forms';
 import { DEPARTMENT_OPTIONS } from '@/components/jobs';
 import { PostForm } from '@/components/post-form';
 import { Body, Box, Bullets, Button, Heading, Inside, Notice, Section, Small } from '@/components/ui';
@@ -37,18 +37,18 @@ export default async function Publish({ searchParams }: { searchParams: Search }
       </Heading>
       <Body>
         {estado === 'enviada' && (
-          <div className="mb-8">
+          <div className="mb-5">
             <Notice>Recibimos la oferta. Cuando esté publicada te escribimos.</Notice>
           </div>
         )}
         {error && (
-          <div className="mb-8">
+          <div className="mb-5">
             <Notice tone="alert">No se envió: {error}</Notice>
           </div>
         )}
         <Section id="formulario" title="La oferta">
-          <PostForm action="/api/trabajo/publicar" className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-14">
-            <div className="space-y-5">
+          <PostForm action="/api/trabajo/publicar" className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-x-14">
+            <div className="space-y-3">
               <Field label="Puesto y lugar" hint="Es el título con el que sale.">
                 {(ids) => (
                   <input
@@ -97,7 +97,7 @@ export default async function Publish({ searchParams }: { searchParams: Search }
               <Radios legend="Tipo de trabajo" name="clase" options={JOB_KINDS} checked="atencion" inline />
               <Checks legend="Dónde (vacío si es a distancia)" name="donde" options={DEPARTMENT_OPTIONS} checked={[]} inline />
             </div>
-            <div className="space-y-5">
+            <div className="space-y-3">
               <Field
                 label="Qué se hace y qué se pide"
                 hint="Horas, sueldo, requisitos. Una oferta que dice el sueldo recibe mejores respuestas."
@@ -133,17 +133,7 @@ export default async function Publish({ searchParams }: { searchParams: Search }
                 {(ids) => <input {...ids} type="date" name="cierre" min={today()} className={input} />}
               </Field>
               <Field label="Tu correo" hint="Para avisarte cuando salga. No se publica, y lo borramos al año." error={wrong('contacto')}>
-                {(ids) => (
-                  <input
-                    {...ids}
-                    type="email"
-                    name="contacto"
-                    required
-                    autoComplete="email"
-                    placeholder="nombre@institucion.uy"
-                    className={input}
-                  />
-                )}
+                {(ids) => <MailBox {...ids} name="contacto" required placeholder="nombre@institucion.uy" />}
               </Field>
               <Trap />
               <Small>
@@ -153,7 +143,7 @@ export default async function Publish({ searchParams }: { searchParams: Search }
             </div>
           </PostForm>
         </Section>
-        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-11 md:grid-cols-3">
+        <div className="tiles-three mt-5">
           <Box title="Qué pasa después">
             <Bullets
               items={[

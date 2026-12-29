@@ -1,4 +1,4 @@
-import { Checks, Field, input, Trap } from '@/components/forms';
+import { Checks, Field, MailBox, Trap } from '@/components/forms';
 import { PostForm } from '@/components/post-form';
 import { Band, Button, Details, Entries, Entry, Inside, Page, Small, StatusMark, TitleLink } from '@/components/ui';
 import type { Wants } from '@/lib/job-alerts';
@@ -49,30 +49,20 @@ export const JobList = ({ jobs }: { jobs: Job[] }) => (
 /** The form of the alert, on a field of its own. */
 export const JobAlert = ({ error, wants }: { error?: { field: 'mail' | 'professions' | 'all'; says: string }; wants: Partial<Wants> }) => (
   <section aria-labelledby="avisos">
-    <Band tone="blue" strip className="pt-10 pb-14 md:pt-14 md:pb-16">
+    <Band tone="blue" strip className="pt-5 pb-6 md:pt-7 md:pb-8">
       <Page>
         <h2 id="avisos" className="text-h2">
           Recibí las ofertas por correo
         </h2>
         {mailReady() ? (
-          <PostForm action="/api/trabajo/avisos" className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14">
-            <div className="space-y-4">
+          <PostForm action="/api/trabajo/avisos" className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-14">
+            <div className="space-y-3">
               <p>Te escribimos sólo cuando aparece algo para vos, y una vez por día como máximo. No hace falta registrarse.</p>
               <Field label="Tu correo" error={error?.field === 'mail' ? error.says : undefined}>
-                {(ids) => (
-                  <input
-                    {...ids}
-                    type="email"
-                    name="correo"
-                    required
-                    autoComplete="email"
-                    placeholder="nombre@correo.com"
-                    className={input}
-                  />
-                )}
+                {(ids) => <MailBox {...ids} required />}
               </Field>
             </div>
-            <div className="space-y-4 md:col-start-2 md:row-span-2 md:row-start-1">
+            <div className="space-y-3 md:col-start-2 md:row-span-2 md:row-start-1">
               <Checks legend="Tu profesión" name="profesion" options={PROFESSIONS} checked={wants.professions ?? []} inline />
               {error && error.field !== 'mail' && (
                 <p role="alert" className="font-bold">
@@ -85,7 +75,7 @@ export const JobAlert = ({ error, wants }: { error?: { field: 'mail' | 'professi
                 <Checks legend="Dónde" name="donde" options={DEPARTMENT_OPTIONS} checked={wants.departments ?? []} inline />
               </Details>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3">
               <Trap />
               <Button onField>Avisame</Button>
               <Small>

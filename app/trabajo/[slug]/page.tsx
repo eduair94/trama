@@ -67,7 +67,7 @@ export default async function JobPage({ params }: Props) {
         }
       >
         {!open && (
-          <div className="mb-8">
+          <div className="mb-5">
             <Notice tone="alert">
               {isGone(job)
                 ? 'Esta oferta ya no está publicada donde la encontramos.'

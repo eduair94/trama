@@ -58,7 +58,7 @@ export default async function Jobs({ searchParams }: { searchParams: Search }) {
       </Heading>
       <Body>
         {done && (
-          <div className="mb-8">
+          <div className="mb-5">
             <Notice>{done}</Notice>
           </div>
         )}
@@ -88,7 +88,7 @@ export default async function Jobs({ searchParams }: { searchParams: Search }) {
             </p>
           )}
         </Section>
-        <div className="mt-8 grid grid-cols-1 gap-5 md:mt-11 md:grid-cols-2">
+        <div className="tiles mt-5">
           <Box title="¿Tu institución busca a alguien?">
             <p>
               Publicar es gratis y no hace falta registrarse. Una persona de Trama lee la oferta antes de que salga, y después le llega por
@@ -111,7 +111,7 @@ export default async function Jobs({ searchParams }: { searchParams: Search }) {
             </p>
           </Box>
         </div>
-        <div className="mt-5">
+        <div className="mt-3">
           <Details summary="Qué páginas leemos">
             <Bullets
               items={sources.map((source) => (
