@@ -220,7 +220,7 @@ export function Directory({ initial }: { initial: Listing }) {
           <h2 id="buscar" className="hidden text-h2 beside:block">
             Buscar
           </h2>
-          <Field label="Nombre o apellido">
+          <Field label="Nombre, apellido o ciudad">
             {(ids) => (
               <input
                 {...ids}

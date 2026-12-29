@@ -111,13 +111,24 @@ const jobsOf = (person: Psychiatrist): Job[] =>
       ]
     : [{ where: ['registro'], care: [], places: [] }];
 const byName = (a: string, b: string) => a.localeCompare(b, 'es');
-export const departmentsOf = (person: Psychiatrist) =>
-  [
-    ...new Set(
-      [...person.practices.flatMap((practice) => practice.places), ...person.own.flatMap((own) => own.places)].map((p) => p.department),
-    ),
-  ].sort(byName);
+const placesOf = (person: Psychiatrist) => [...person.practices, ...person.own].flatMap((job) => job.places);
+export const departmentsOf = (person: Psychiatrist) => [...new Set(placesOf(person).map((place) => place.department))].sort(byName);
 export const DEPARTMENTS = [...new Set(PSYCHIATRISTS.flatMap(departmentsOf))].sort(byName);
+/** The town of a place, as people say it: "Sede Las Piedras" is "Las Piedras", and "Ciudad de Maldonado", "Maldonado". */
+const townOf = ({ name, department }: Place) => {
+  const town = name.replace(/^(Sede |Policlínica |Consultorio( o domicilio)?( en |$))/, '');
+  return town === `Ciudad de ${department}` ? department : town;
+};
+/** Where somebody sees patients outside the capital. In Montevideo the name of a place is a branch or a clinic. */
+export const TOWNS = [
+  ...new Set(
+    PSYCHIATRISTS.flatMap(placesOf)
+      .filter(({ department }) => department !== 'Montevideo')
+      .map(townOf),
+  ),
+]
+  .filter((town) => town && !DEPARTMENTS.includes(town))
+  .sort(byName);
 
 const BY_INSTITUTION = (Object.keys(INSTITUTIONS) as InstitutionKey[])
   .map((key): [InstitutionKey, string] => [key, institution(key).name])
@@ -142,30 +153,45 @@ const meets = (job: Job, { donde, depto, edad }: Filters) =>
     job.places.map((place) => place.department),
   ) &&
   fits(edad, seesOf(job));
-function named(q: string | undefined, from: Psychiatrist[]) {
-  const words = plain(q ?? '')
+const wordsOf = (text: string) =>
+  plain(text)
     .split(/[^a-z0-9]+/)
-    .filter((word) => word && !/^dra?$/.test(word));
-  if (!words.length) return from;
-  return from.filter((person) => {
-    const name = plain(`${person.name} ${person.register}`);
-    return words.every((word) => name.includes(word));
-  });
+    .filter(Boolean);
+/** Who answers a search, each with the jobs that count for it. */
+type Answer = { person: Psychiatrist; jobs: Job[] };
+/** First those with that name, with all their jobs; then those who work in that town or department, with their jobs there. */
+function answersTo(q = '', from: Psychiatrist[]): Answer[] {
+  const told = wordsOf(q).filter((word) => !/^(dra?|psiquiatras?)$/.test(word));
+  const words = told.some((word) => word !== 'en') ? told.filter((word) => word !== 'en') : told;
+  const place = words.join(' ');
+  const isDepartment = DEPARTMENTS.some((name) => wordsOf(name).join(' ') === place);
+  /** From the start of its name, or "Costa" would bring a whole city; a department whole, or "Colonia" would bring Colonia Nicolich. */
+  const isPlace = (name: string) => {
+    const found = wordsOf(name).join(' ');
+    return isDepartment ? found === place : place.length > 3 && found.startsWith(place);
+  };
+  const isCalled = ({ name, register }: Psychiatrist) => words.every((word) => plain(`${name} ${register}`).includes(word));
+  const isThere = ({ places }: Job) => places.some((one) => isPlace(townOf(one)) || isPlace(one.department));
+  return [
+    ...from.filter(isCalled).map((person) => ({ person, jobs: jobsOf(person) })),
+    ...from.filter((person) => !isCalled(person)).map((person) => ({ person, jobs: jobsOf(person).filter(isThere) })),
+  ];
 }
-export const findPsychiatrists = (filters: Filters, from = PSYCHIATRISTS) =>
-  named(filters.q, from).filter((person) => jobsOf(person).some((job) => meets(job, filters)));
+const thatMeet = (answers: Answer[], filters: Filters) =>
+  answers.filter(({ jobs }) => jobs.some((job) => meets(job, filters))).map(({ person }) => person);
+export const findPsychiatrists = (filters: Filters, from = PSYCHIATRISTS) => thatMeet(answersTo(filters.q, from), filters);
 /** Whoever publishes that they also see patients by video call. */
 export const seesOnline = (person: Psychiatrist) => person.own.some(({ online }) => online);
 
 /** How many people each value of a filter leaves by itself, with the other filters as they are. */
-function countsOf(name: 'donde' | 'edad' | 'depto', filters: Filters, people: Psychiatrist[]) {
+function countsOf(name: 'donde' | 'edad' | 'depto', filters: Filters, answers: Answer[]) {
   const others = { ...filters, [name]: undefined };
   const valuesOf = (job: Job): string[] =>
     name === 'donde' ? job.where : name === 'edad' ? seesOf(job) : job.places.map((place) => place.department);
   const counts = new Map<string, number>();
-  for (const person of people) {
-    const jobs = jobsOf(person).filter((job) => meets(job, others));
-    for (const value of new Set(jobs.flatMap(valuesOf))) counts.set(value, (counts.get(value) ?? 0) + 1);
+  for (const { jobs } of answers) {
+    const left = jobs.filter((job) => meets(job, others));
+    for (const value of new Set(left.flatMap(valuesOf))) counts.set(value, (counts.get(value) ?? 0) + 1);
   }
   /** What would leave nobody is not offered, unless it is what the reader chose. */
   return (options: [string, string][]): Choice[] =>
@@ -258,11 +284,11 @@ function detailOf(person: Psychiatrist) {
  */
 export function listingOf(search: Record<string, string | string[] | undefined>, from = 1): Listing {
   const filters = filtersFrom(search);
-  const people = named(filters.q, PSYCHIATRISTS);
-  const found = findPsychiatrists(filters, people);
+  const answers = answersTo(filters.q, PSYCHIATRISTS);
+  const found = thatMeet(answers, filters);
   const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, Math.floor(Number(search.pagina)) || 1));
-  const [where, ages, departments] = (['donde', 'edad', 'depto'] as const).map((name) => countsOf(name, filters, people));
+  const [where, ages, departments] = (['donde', 'edad', 'depto'] as const).map((name) => countsOf(name, filters, answers));
   return {
     filters,
     total: found.length,

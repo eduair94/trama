@@ -20,7 +20,7 @@ import { AREAS, whereOf as whereGiven } from './benefits';
 import { pathOf } from './concerns';
 import { lone, withFilters } from './filters';
 import { PAGES, type PagePath } from './pages';
-import { addressOf as psychiatristsAt, DEPARTMENT_PAGES, PSYCHIATRISTS } from './psychiatrists';
+import { addressOf as psychiatristsAt, DEPARTMENTS, PSYCHIATRISTS, TOWNS } from './psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
 import { guidePath } from './situations';
 import { nearest, oneAway, sameSound } from './spelling';
@@ -148,9 +148,10 @@ const build = (): Entry[] => [
   ...(Object.keys(PAGES) as PagePath[])
     .filter((path) => !['/', '/buscar', '/asistente'].includes(path))
     .map((path) => entry('paginas', path, PAGES[path].title, PAGES[path].description, textsIn(INSIDE[path]).join(' '))),
-  ...DEPARTMENT_PAGES.map((depto) =>
-    entry('psiquiatras', psychiatristsAt({ depto }), `Psiquiatras en ${depto}`, 'Dónde trabajan, en qué horarios y cuánto cuesta.'),
-  ),
+  ...[
+    ...DEPARTMENTS.map((depto) => ({ place: depto, href: psychiatristsAt({ depto }) })),
+    ...TOWNS.map((town) => ({ place: town, href: psychiatristsAt({ q: town }) })),
+  ].map(({ place, href }) => entry('psiquiatras', href, `Psiquiatras en ${place}`, 'Dónde trabajan, en qué horarios y cuánto cuesta.')),
   ...PSYCHIATRISTS.map((person) => entry('psiquiatras', `/psiquiatras/${person.slug}`, person.name, undefined)),
   ...APPS.map((app) => entry('apps', `/apps#${app.slug}`, app.name, app.summary, app.needs.map((need) => NEEDS[need]).join(' '))),
   ...PROCESSES.map((process) =>

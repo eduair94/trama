@@ -498,6 +498,14 @@ test('an answer takes a few thousandths of a second over the whole site', () => 
   expect(each).toBeLessThan(100);
 });
 
+test.each([
+  ['psiquiatra las piedras', '/psiquiatras?q=Las+Piedras'],
+  ['psiquiatras en pando', '/psiquiatras?q=Pando'],
+  ['psiquiatra punta del este', '/psiquiatras?q=Punta+del+Este'],
+  ['psiquiatra bella union', '/psiquiatras?q=Bella+Uni%C3%B3n'],
+  ['psiquiatra artigas', '/psiquiatras?depto=Artigas'],
+])('%s: whoever works there', (q, href) => expect(all(q)).toContain(href));
+
 describe('with the pages of /temas in the database', () => {
   const DANGER = [
     'no quiero vivir más',

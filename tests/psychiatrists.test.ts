@@ -7,6 +7,7 @@ import { REMOVED } from '@/content/removed-psychiatrists';
 import {
   addressOf,
   caresOf,
+  DEPARTMENTS,
   departmentsOf,
   DIRECTORY,
   filtersFrom,
@@ -19,6 +20,7 @@ import {
   onlyTeaches,
   PAGE_SIZE,
   PSYCHIATRISTS,
+  TOWNS,
   resultOf,
   type Care,
   type Psychiatrist,
@@ -471,6 +473,41 @@ describe('filters', () => {
     const [first] = own;
     expect(findPsychiatrists({ donde: 'particular', q: `Dra. ${first!.name.toUpperCase()}` })).toEqual([first]);
   });
+  test('by the town where they work, after whoever has that name', () => {
+    expect(TOWNS).toEqual(expect.arrayContaining(['Las Piedras', 'Pando', 'Ciudad de la Costa', 'Punta del Este', 'Bella Unión']));
+    expect(TOWNS.filter((town) => /^(Sede|Policlínica|Consultorio)/.test(town) || DEPARTMENTS.includes(town))).toEqual([]);
+    const inTown = findPsychiatrists({ q: 'psiquiatra en las piedras' });
+    expect(inTown.length).toBeGreaterThan(0);
+    for (const one of inTown) expect(JSON.stringify(one.practices)).toContain('Las Piedras');
+    for (const town of TOWNS) expect(findPsychiatrists({ q: town }).length, town).toBeGreaterThan(0);
+
+    const person = (name: string, town: string): Psychiatrist => ({
+      ...{ slug: name, name, register: name.toUpperCase(), titles: ['adultos'], own: [] },
+      practices: [{ institution: 'mp', care: ['adultos'], places: [{ name: town, department: 'Canelones' }] }],
+    });
+    const [works, isCalled] = [person('Ana Prueba', 'Sede Pando'), person('Eva Pando', 'Ciudad de la Costa')];
+    expect(findPsychiatrists({ q: 'pando' }, [works, isCalled])).toEqual([isCalled, works]);
+    expect(findPsychiatrists({ q: 'costa' }, [works, isCalled])).toEqual([]);
+    expect(findPsychiatrists({ q: 'pan' }, [works])).toEqual([]);
+
+    // A department brings its people, and not those of a town of another one that starts the same.
+    const nicolich = person('Luz Prueba', 'Colonia Nicolich');
+    expect(findPsychiatrists({ q: 'colonia' }, [nicolich])).toEqual([]);
+    expect(findPsychiatrists({ q: 'colonia nicolich' }, [nicolich])).toEqual([nicolich]);
+    expect(findPsychiatrists({ q: 'minas' }).flatMap(departmentsOf)).toContain('Lavalleja');
+    expect(findPsychiatrists({ q: 'en' }).length).toBeLessThan(PSYCHIATRISTS.length);
+  });
+  test('the job of that town is the one that meets the other filters', () => {
+    const one: Psychiatrist = {
+      ...{ slug: 'ana-prueba', name: 'Ana Prueba', register: 'ANA PRUEBA', titles: ['adultos'], own: [] },
+      practices: [
+        { institution: 'smi', care: ['adultos'], places: [{ name: 'Montevideo', department: 'Montevideo' }] },
+        { institution: 'mp', care: ['adultos'], places: [{ name: 'Punta del Este', department: 'Maldonado' }] },
+      ],
+    };
+    expect(findPsychiatrists({ q: 'punta del este', donde: 'mp' }, [one])).toEqual([one]);
+    expect(findPsychiatrists({ q: 'punta del este', donde: 'smi' }, [one])).toEqual([]);
+  });
   test('one job has to meet every filter', () => {
     const place = (department: string) => [{ name: department, department }];
     const one: Psychiatrist = {
@@ -502,7 +539,7 @@ describe('the list that comes in parts', () => {
     expect(known.lastIndexOf(true)).toBeLessThan(known.indexOf(false));
   });
   test('every option says how many people it leaves', () => {
-    for (const search of [{}, { depto: 'Montevideo' }, { donde: 'mutualista', edad: 'ninos' }, { q: 'garcia' }]) {
+    for (const search of [{}, { depto: 'Montevideo' }, { donde: 'mutualista', edad: 'ninos' }, { q: 'garcia' }, { q: 'punta del este' }]) {
       const { filters, choices } = listingOf(search);
       const options = { donde: choices.donde.flatMap((group) => group.options), edad: choices.edad, depto: choices.depto };
       for (const [name, list] of Object.entries(options))

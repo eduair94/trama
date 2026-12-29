@@ -13,7 +13,7 @@ test('a search from far down the list goes up to its answer', async ({ page }) =
   await expect(cards(page)).toHaveCount(48);
   await cards(page).nth(40).scrollIntoViewIfNeeded();
   expect(await topOf(page)).toBeLessThan(-500);
-  await page.getByLabel('Nombre o apellido').pressSequentially('tamara', { delay: 20 });
+  await page.getByLabel('Nombre, apellido o ciudad').pressSequentially('tamara', { delay: 20 });
   await expect(cards(page).first()).toContainText('Tamara');
   await expect(page.locator('#lista')).toBeInViewport();
   await expect(cards(page).first()).toBeInViewport();
@@ -43,7 +43,7 @@ test.describe('on a phone', () => {
 
   test('the box stays in sight while the reader types, and to send it shows the answer', async ({ page }) => {
     await visit(page, '/psiquiatras');
-    const box = page.getByLabel('Nombre o apellido');
+    const box = page.getByLabel('Nombre, apellido o ciudad');
     await box.tap();
     const before = await page.evaluate(() => window.scrollY);
     await box.pressSequentially('tamara', { delay: 20 });

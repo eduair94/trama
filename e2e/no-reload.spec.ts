@@ -23,7 +23,7 @@ test('the directory filters, searches and grows in place, and the address can be
   await expect(cards(page)).toHaveCount(Math.min(total, 24));
 
   const [surname] = (await cards(page).first().getByRole('link').innerText()).split(' ').slice(-1);
-  await page.getByLabel('Nombre o apellido').pressSequentially(surname!, { delay: 20 });
+  await page.getByLabel('Nombre, apellido o ciudad').pressSequentially(surname!, { delay: 20 });
   await expect(page).toHaveURL(new RegExp(`depto=Colonia&q=`));
   await expect(cards(page).first()).toContainText(surname!);
   // Fewer than before, and as many as it says: the others have finished going out.
@@ -40,7 +40,7 @@ test('the directory filters, searches and grows in place, and the address can be
   await page.getByRole('link', { name: 'Quitar filtros' }).click();
   await expect(page).toHaveURL(/\/psiquiatras$/);
   await expect(cards(page)).toHaveCount(24);
-  await expect(page.getByLabel('Nombre o apellido')).toHaveValue('');
+  await expect(page.getByLabel('Nombre, apellido o ciudad')).toHaveValue('');
   expect(await isSame(page)).toBe(true);
 });
 
