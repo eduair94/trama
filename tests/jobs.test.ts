@@ -270,6 +270,13 @@ describe('the portals, through the API', () => {
     await jobs();
     expect(asked.filter((url) => url.includes('site=gallito'))).toHaveLength(3);
   });
+  test('only what is open is asked for', async () => {
+    const searches = api([]);
+    await jobs();
+    const asked = searches.filter((url) => url.includes('/search'));
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked.every((url) => url.includes('open=1'))).toBe(true);
+  });
   test('without the key they are not asked', async () => {
     const asked = api([]);
     vi.stubEnv('JOBS_API_KEY', '');
