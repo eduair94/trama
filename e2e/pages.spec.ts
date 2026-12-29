@@ -81,11 +81,14 @@ const PAGES = [
   '/datos',
   '/investigacion',
   '/investigacion/que-falta',
+  '/investigacion/que-se-sabe',
   '/investigacion/conclusiones',
   '/investigacion/cruces',
   '/investigacion/trabajos?tema=suicidio&edad=mayores',
   '/investigacion/trabajos?q=nadaquever',
   '/investigacion/temas/medicacion',
+  'work',
+  'work?tema=suicidio',
   '/profesionales',
   '/profesionales/aportar',
   '/profesionales/aportar?tipo=trabajo',
@@ -147,6 +150,7 @@ async function open(page: Page, path: string) {
   if (path === 'issue') real = await firstLink(page, '/boletin', '/boletin/2');
   // Whoever is first on the list: a person who asks to be removed must not break the tests.
   if (path.startsWith('psychiatrist')) real = await firstLink(page, `/psiquiatras${path.slice(12)}`, '/psiquiatras/', '#lista ~ ul ');
+  if (path.startsWith('work')) real = await firstLink(page, `/investigacion/trabajos${path.slice(4)}`, '/investigacion/trabajos/');
   if (path.startsWith('service')) real = await firstLink(page, `/servicios${path.slice(7)}`, '/servicios/');
   const response = await page.goto(real);
   expect(response!.status()).toBe(path === '/no-existe' ? 404 : 200);

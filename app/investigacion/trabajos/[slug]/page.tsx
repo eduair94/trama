@@ -1,0 +1,145 @@
+import type { Metadata } from 'next';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { HelpBox, Report, WayList, Ways } from '@/components/blocks';
+import { GapLinks, WorkList } from '@/components/research';
+import { Box, Columns, Heading, JsonLd, Outside, Section, Small } from '@/components/ui';
+import { Contributions, Findings, Reach } from '@/components/work';
+import { AGES, FORMATS, GROUPS, THEMES } from '@/content/research-vocabulary';
+import { GAPS } from '@/content/research-gaps';
+import { pageMetadata } from '@/lib/metadata';
+import { isDelicateTheme, relatedTo, signedBy, tellsResults, themeAddress, workBySlug, workPath, type Work } from '@/lib/research';
+import { workData } from '@/lib/structured';
+import { synthesesWith, synthesisPath } from '@/lib/syntheses';
+import { clip } from '@/lib/text';
+
+type Props = { params: Promise<{ slug: string }> };
+
+const recordOf = ({ format, year, where }: Work) => `${FORMATS[format]}, ${year}.${where && ` ${where}.`}`;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const work = workBySlug((await params).slug);
+  if (!work) return { title: 'No encontramos ese trabajo' };
+  return pageMetadata(workPath(work), {
+    title: work.title,
+    description: clip(work.digest?.answer ?? (work.about || `${recordOf(work)} ${signedBy(work, 3)}`), 165),
+    index: tellsResults(work),
+  });
+}
+
+const TREATS = ['medicacion', 'otros-tratamientos', 'psicoterapia'];
+
+export default async function WorkPage({ params }: Props) {
+  const { slug } = await params;
+  const work = workBySlug(slug);
+  if (!work) notFound();
+  const path = workPath(work);
+  // Its title was corrected, or its record joined another one.
+  if (!path.endsWith(`/${slug}`)) permanentRedirect(path);
+  const { digest } = work;
+  const related = relatedTo(work);
+  const together = synthesesWith(work);
+  const gaps = GAPS.filter((gap) => gap.works.includes(work.id));
+  const who = [...work.ages.map((key) => AGES[key]), ...work.groups.map((key) => GROUPS[key]), ...work.departments];
+  return (
+    <>
+      <JsonLd data={workData(work)} />
+      <Heading
+        title={work.title}
+        lang={work.lang}
+        trail={{ section: '/investigacion/trabajos', label: 'Tesis y artículos', path }}
+        tone="black"
+      >
+        {(digest || work.about) && <p>{digest?.answer ?? work.about}</p>}
+        <Small>
+          {recordOf(work)} {signedBy(work, 12)}
+        </Small>
+        <p>
+          <Outside href={work.url} className="outside action action-cream text-body">
+            Leer el trabajo original
+          </Outside>
+        </p>
+      </Heading>
+      <Columns
+        first={work.themes.some(isDelicateTheme) ? <HelpBox /> : undefined}
+        aside={
+          <>
+            {work.themes.some((theme) => TREATS.includes(theme)) && (
+              <Box title="Un estudio no es una receta" tone="wash">
+                <p>
+                  Cuenta qué pasó con quienes participaron. Si tomás una medicación, no la dejes ni la cambies por tu cuenta: consultá con
+                  quien te atiende.
+                </p>
+              </Box>
+            )}
+            <Ways title="Sus temas" ways={work.themes.map((theme) => [themeAddress(theme), THEMES[theme].label])} />
+            <Box title="Cómo se escribió esta página" tone="wash">
+              {digest ? (
+                <>
+                  <p>
+                    La escribió una inteligencia artificial a partir del resumen que publicaron los autores o, si es un artículo sin
+                    resumen, de su comienzo y sus conclusiones. No leyó el trabajo entero. Un programa comprobó que cada cifra y cada cita
+                    estén en ese texto. Una segunda lectura sacó las frases que no se sostenían.
+                  </p>
+                  <p>
+                    <strong>Ningún profesional la revisó.</strong> Antes de usar un dato, leelo en el original.
+                  </p>
+                </>
+              ) : (
+                <p>
+                  Este trabajo no tiene un resumen publicado que alcance para contar qué encontró, o lo que salió no pasó nuestros
+                  controles. Preferimos mostrar sólo su ficha.
+                </p>
+              )}
+              <p>
+                Si algo está mal, o es tu trabajo y querés cambiar o sacar esta página, <Report about={path}>avisanos</Report>.
+              </p>
+            </Box>
+          </>
+        }
+      >
+        {digest && (
+          <>
+            {digest.found.length > 0 ? (
+              <Section title="Qué encontró">
+                <Findings found={digest.found} />
+              </Section>
+            ) : (
+              <Section title="Qué encontró">
+                <p className="max-w-text">El resumen publicado no cuenta sus resultados. Están en el trabajo original.</p>
+              </Section>
+            )}
+            <Section title="Qué aporta a la salud mental">
+              <Contributions adds={digest.adds} />
+            </Section>
+            <Section title="Qué hicieron">
+              <p className="max-w-text">{digest.did}</p>
+              {who.length > 0 && <Small muted>A quiénes o qué lugares mira: {who.join(', ')}.</Small>}
+              {work.shared && <Small muted>Estudió varios países, y Uruguay es uno de ellos.</Small>}
+            </Section>
+          </>
+        )}
+        {(work.methods.length > 0 || digest) && (
+          <Section title="Hasta dónde llega">
+            <Reach work={work} />
+          </Section>
+        )}
+        {together.length > 0 && (
+          <Section title="Qué dice junto a otros trabajos">
+            <WayList ways={together.map((synthesis) => [synthesisPath(synthesis), synthesis.title])} />
+          </Section>
+        )}
+        {gaps.length > 0 && (
+          <Section title="Qué falta saber">
+            <p className="max-w-text">Este trabajo está entre los más cercanos a una pregunta que sigue sin respuesta en Uruguay:</p>
+            <GapLinks gaps={gaps} />
+          </Section>
+        )}
+        {related.length > 0 && (
+          <Section title="Trabajos parecidos">
+            <WorkList works={related} />
+          </Section>
+        )}
+      </Columns>
+    </>
+  );
+}

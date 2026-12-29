@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { Filters } from '@/components/filters';
 import { CatalogBox, WorkList } from '@/components/research';
 import { Columns, Heading, Pager, Small } from '@/components/ui';
-import { AGES, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
+import { AGES, AUDIENCES, CONTRIBUTIONS, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
 import { choicesOf, namesOf, type Choice, type Question } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { pageOf, type Search } from '@/lib/requests';
@@ -27,9 +27,11 @@ const question = (name: keyof WorkFilters, title: string, none: string, options:
 });
 const QUESTIONS = [
   question('tema', 'Tema', 'Todos los temas', choicesOf(labels(THEMES))),
-  question('formato', 'Tipo de trabajo', 'Todos los tipos', choicesOf(FORMATS)),
-  question('edad', 'Edad estudiada', 'Cualquier edad', choicesOf(AGES)),
-  question('grupo', 'Grupo estudiado', 'Cualquier grupo', choicesOf(GROUPS)),
+  question('aporte', 'Qué aporta', 'Cualquier aporte', choicesOf(labels(CONTRIBUTIONS))),
+  question('sirve', 'A quién le sirve', 'A cualquiera', choicesOf(AUDIENCES)),
+  question('formato', 'Tipo', 'Todos los tipos', choicesOf(FORMATS)),
+  question('edad', 'Edad', 'Cualquier edad', choicesOf(AGES)),
+  question('grupo', 'Grupo', 'Cualquier grupo', choicesOf(GROUPS)),
   question('metodo', 'Método', 'Cualquier método', choicesOf(METHODS)),
   question('depto', 'Departamento', 'Todo el país', namesOf(DEPARTMENTS)),
 ];
@@ -49,7 +51,7 @@ export default async function Works({ searchParams }: { searchParams: Search }) 
         trail={{ section: '/investigacion', label: 'Investigación', path: '/investigacion/trabajos' }}
         tone="black"
       >
-        <p>Cada título lleva al trabajo original. La frase de abajo dice qué estudia, no qué concluye.</p>
+        <p>Cada título lleva a su página: qué encontró, qué aporta y hasta dónde llega. Desde ahí se abre el trabajo original.</p>
       </Heading>
       <Columns aside={<CatalogBox />}>
         <Filters

@@ -1,22 +1,29 @@
+import { createHash } from 'node:crypto';
 import catalog from '@/content/research.json';
 import {
   AGES,
+  AUDIENCES,
+  CONTRIBUTIONS,
   FORMATS,
   GROUPS,
   METHODS,
   THEMES,
   type AgeKey,
+  type AudienceKey,
+  type ContributionKey,
   type FormatKey,
   type GroupKey,
   type MethodKey,
   type ThemeKey,
 } from '@/content/research-vocabulary';
 import { chosenFrom, fits, given, withFilters, wordsFrom, type Several, type Word } from './filters';
-import { plain } from './text';
+import { plain, slugify } from './text';
 
 /** A thesis, article, book or report about mental health in Uruguay. An entry of `content/research.json`, written by the `research` job. */
 export interface Work {
   id: string;
+  /** Ids it had before its record joined another one: its page had another address. */
+  was?: string[];
   title: string;
   /** What it studied, in one sentence of ours: never its results. */
   about: string;
@@ -34,6 +41,20 @@ export interface Work {
   groups: GroupKey[];
   methods: MethodKey[];
   departments: string[];
+  /** Its page, written from its abstract. `null`: there was nothing to write it from, or what came out did not pass the checks. */
+  digest?: Digest | null;
+}
+/** What a work found and what it adds, each sentence checked against the abstract that `pipeline/digests.ts` read. */
+export interface Digest {
+  /** What it answers, in one or two sentences. It goes first. */
+  answer: string;
+  /** What they did, with whom and when. */
+  did: string;
+  /** Empty when the abstract does not tell its results. `quote` is what proves it, in the words of the authors. */
+  found: { text: string; quote: string; share?: { percent: number; of: string } }[];
+  adds: { kind: ContributionKey; text: string; audience: AudienceKey[] }[];
+  /** What the authors say that their work does not show. */
+  limits: string[];
 }
 export interface Catalog {
   checkedOn: string;
@@ -51,6 +72,9 @@ export const SECOND_READING = { sample: 160, included: 155, both: 56, theme: 55,
 
 export const RESEARCH = catalog as unknown as Catalog;
 export const WORKS = RESEARCH.works;
+const BY_ID = new Map(WORKS.map((work) => [work.id, work]));
+/** These works, in this order, without the ones that left the catalog. */
+export const worksWith = (ids: readonly string[]) => ids.map((id) => BY_ID.get(id)).filter((work) => work !== undefined);
 /** The years the analysis of gaps looks at: what is older no longer says how things are today. */
 export const RECENT_FROM = 2016;
 export const recent = (works: Work[]) => works.filter((work) => work.year >= RECENT_FROM);
@@ -62,9 +86,19 @@ export interface WorkFilters {
   metodo?: Several<MethodKey>;
   formato?: Several<FormatKey>;
   depto?: Several;
+  aporte?: Several<ContributionKey>;
+  sirve?: Several<AudienceKey>;
   q?: string;
 }
-const OPTIONS = { tema: THEMES, edad: AGES, grupo: GROUPS, metodo: METHODS, formato: FORMATS } as const;
+const OPTIONS = {
+  tema: THEMES,
+  edad: AGES,
+  grupo: GROUPS,
+  metodo: METHODS,
+  formato: FORMATS,
+  aporte: CONTRIBUTIONS,
+  sirve: AUDIENCES,
+} as const;
 export const DEPARTMENTS = [...new Set(WORKS.flatMap((work) => work.departments))].sort((a, b) => a.localeCompare(b, 'es'));
 
 /** Reads the address of the page; a value that does not exist counts as no filter. */
@@ -78,11 +112,31 @@ export function workFilters(search: Record<string, Word>): WorkFilters {
 }
 export const worksAddress = (filters: WorkFilters, page = 1) => withFilters('/investigacion/trabajos', filters, page);
 
-export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: WorkFilters, from = WORKS) {
+/** What a list of the catalog shows of a work, as the search compares it. Worked out once: they are over a thousand. */
+const SHOWN = new WeakMap<Work, { record: string; all: string; authors: string[]; told?: string }>();
+function shownOf(work: Work) {
+  let shown = SHOWN.get(work);
+  if (!shown) {
+    const record = plain(`${work.title} ${work.about} ${work.where} ${work.year}`);
+    const authors = work.authors.map(plain);
+    SHOWN.set(work, (shown = { record, all: `${record} ${authors.join(' ')}`, authors }));
+  }
+  return shown;
+}
+/** What the page of a work tells, for a word that no list shows, such as the name of a medicine. */
+function toldBy(work: Work) {
+  const { answer = '', did = '', found = [], adds = [] } = work.digest ?? {};
+  return (shownOf(work).told ??= plain([answer, did, ...[...found, ...adds].map(({ text }) => text)].join(' ')));
+}
+/** Whether somebody who signs one of these works has all these words in the name. */
+export const areOfAuthor = (works: Work[], words: string) =>
+  works.some((work) => shownOf(work).authors.some((author) => includesAll(author, plain(words).split(' '))));
+
+export function findWorks({ tema, edad, grupo, metodo, formato, depto, aporte, sirve, q }: WorkFilters, from = WORKS) {
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
-  const matches = from.filter(
+  const chosen = from.filter(
     (work) =>
       fits(tema, work.themes) &&
       fits(edad, work.ages) &&
@@ -90,19 +144,73 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, q }: Work
       fits(metodo, work.methods) &&
       fits(formato, [work.format]) &&
       fits(depto, work.departments) &&
-      (!q ||
-        (words.length > 0 &&
-          includesAll(plain(`${work.title} ${work.about} ${work.authors.join(' ')} ${work.where} ${work.year}`), words))),
+      fits(aporte, kindsOf(work)) &&
+      fits(sirve, audienceOf(work)),
   );
+  if (!q) return chosen;
+  if (!words.length) return [];
+  const matches = chosen.filter((work) => includesAll(shownOf(work).all, words));
+  if (!matches.length) return chosen.filter((work) => includesAll(`${shownOf(work).all} ${toldBy(work)}`, words));
   // A name and a surname are of one person: among hundreds of authors they turn up in two. Two surnames look for two people.
   const ofOnePerson = matches.filter((work) => {
-    const text = plain(`${work.title} ${work.about} ${work.where} ${work.year}`);
+    const { record, authors } = shownOf(work);
     // "ana" is not in "semana" nor in "analiza", and "uso" is in "usos".
-    const names = words.filter((word) => !(word.length > 3 ? text.includes(word) : new RegExp(`\\b${word}\\w?\\b`).test(text)));
-    return !names.length || work.authors.some((author) => includesAll(plain(author), names));
+    const names = words.filter((word) => !(word.length > 3 ? record.includes(word) : new RegExp(`\\b${word}\\w?\\b`).test(record)));
+    return !names.length || authors.some((author) => includesAll(author, names));
   });
   return ofOnePerson.length ? ofOnePerson : matches;
 }
+/** What a work adds and who can use it, as its page says. */
+export const kindsOf = ({ digest }: Work) => (digest?.adds ?? []).map(({ kind }) => kind);
+export const audienceOf = ({ digest }: Work) => [...new Set((digest?.adds ?? []).flatMap(({ audience }) => audience))];
+
+/** A short mark of an id. The address of a page ends with it, so that it still leads there when the title is corrected. */
+export const markOf = (id: string) => createHash('sha256').update(id).digest('hex').slice(0, 10);
+export const workSlug = ({ id, title }: Work) => `${slugify(title, 60)}-${markOf(id)}`;
+export const workPath = (work: Work) => `/investigacion/trabajos/${workSlug(work)}`;
+const BY_MARK = new Map([
+  ...WORKS.flatMap((work) => (work.was ?? []).map((id) => [markOf(id), work] as const)),
+  ...WORKS.map((work) => [markOf(work.id), work] as const),
+]);
+/** The work of an address, whatever its words say: `workPath` tells the one it has today. */
+export const workBySlug = (slug: string) => BY_MARK.get(slug.slice(slug.lastIndexOf('-') + 1));
+/** A page of a work with nothing to tell but its record is for whoever looks for it here, not for search engines. */
+export const tellsResults = ({ digest }: Work) => Boolean(digest?.found.length);
+
+/** What makes two works alike, and how much: what they study before whom, and who signs last. */
+const SHARED: [weight: number, field: (work: Work) => readonly string[]][] = [
+  [2, ({ themes }) => themes],
+  [1, ({ groups }) => groups],
+  [1, ({ ages }) => ages],
+  [0.5, ({ departments }) => departments],
+  [0.5, ({ methods }) => methods],
+  // A name is so rare that at full weight everything of one person would go before everything of the subject.
+  [0.25, ({ authors }) => authors],
+];
+const COUNTS = SHARED.map(([weight, field]) => ({ weight, field, counts: new Map(tally(WORKS, field)) }));
+/** The works closest to one, always of a theme of its own. What few works share says more than what half of them do. */
+export function relatedTo(work: Work, most = 4) {
+  const weights = COUNTS.map(
+    ({ weight, field, counts }) =>
+      [field, new Map(field(work).map((key) => [key, weight * Math.log(WORKS.length / (counts.get(key) ?? 1))]))] as const,
+  );
+  const worthOf = (other: Work) =>
+    weights.reduce((sum, [field, worth]) => sum + field(other).reduce((own, key) => own + (worth.get(key) ?? 0), 0), 0);
+  // The same work may be there twice, as a thesis and as an article.
+  const titles = new Set([plain(work.title)]);
+  const related: Work[] = [];
+  const near = WORKS.filter((other) => other !== work && other.themes.some((theme) => work.themes.includes(theme)))
+    .map((other) => ({ other, worth: worthOf(other) }))
+    .sort((a, b) => b.worth - a.worth || b.other.year - a.other.year);
+  for (const { other } of near) {
+    if (related.length === most) break;
+    const title = plain(other.title);
+    if (!titles.has(title)) related.push(other);
+    titles.add(title);
+  }
+  return related;
+}
+
 /** Pages of the theme, and what each one counts. */
 export const themeAddress = (theme: ThemeKey) => `/investigacion/temas/${theme}`;
 export const isTheme = (value: string): value is ThemeKey => Object.hasOwn(THEMES, value);

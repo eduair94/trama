@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import { AskLink } from '@/components/ask-link';
 import { Doors, Emergency, HelpBox, Report } from '@/components/blocks';
+import { WorkList } from '@/components/research';
 import { SiteSearch } from '@/components/site-search';
 import { Box, Columns, Details, Entries, Entry, Heading, Inside, Section, Small, TitleLink } from '@/components/ui';
 import { wordsFrom } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
+import { areOfAuthor, findWorks, worksAddress, type Work } from '@/lib/research';
 import type { Search } from '@/lib/requests';
 import { GROUPS, searchSite, type Found } from '@/lib/search';
 import { plural } from '@/lib/text';
-import { helpGoesFirst, inDanger, isCrisis } from '@/lib/words';
+import { helpGoesFirst, inDanger, isCrisis, tellingOf } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const q = wordsFrom((await searchParams).q);
@@ -40,11 +42,36 @@ const FoundList = ({ found }: { found: Found[] }) => (
 /** The rest of a part opens in its place. One left over is shown too: a line for it would take the same room. */
 const SHOWN = 4;
 
+const NOTHING = { words: '', works: [] as Work[] };
+const asWords = (q: string | undefined) => tellingOf(q ?? '').join(' ');
+const worksWith = (q: string | undefined) => {
+  const words = asWords(q);
+  const works = words ? findWorks({ q: words }) : [];
+  return works.length ? { words, works } : undefined;
+};
+
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
   const q = wordsFrom((await searchParams).q);
   const { groups, total, nearly, instead } = searchSite(q ?? '');
   const danger = inDanger(q) || inDanger(instead);
+  // What was typed first: a surname that no page has may sign a work, and look like the misspelling of another one.
+  const { words, works } = danger ? NOTHING : (worksWith(q) ?? worksWith(instead) ?? NOTHING);
+  const isOnlyInWorks = Boolean(instead) && works.length > 0 && words === asWords(q);
+  // Whoever looks for a person wants what they signed, not what the pages say of a word that looks like the name.
+  const areFirst = isOnlyInWorks && areOfAuthor(works, words);
   const helpFirst = helpGoesFirst(q, !total || nearly || Boolean(instead));
+  const studies = works.length > 0 && (
+    <Section id="trabajos" title="Trabajos de investigación">
+      <WorkList works={works.slice(0, SHOWN)} />
+      {works.length > SHOWN && (
+        <p className="mt-4">
+          <Inside href={worksAddress({ q: words })} alone>
+            Ver los {works.length} trabajos
+          </Inside>
+        </p>
+      )}
+    </Section>
+  );
   return (
     <>
       <Heading path={q ? undefined : '/buscar'} title={q && !danger ? `«${q}»` : 'Buscar en Trama'}>
@@ -63,9 +90,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           <>
             {!helpFirst && <HelpBox />}
             <Box title="Qué busca" tone="wash">
-              <p>Temas, servicios, beneficios, psiquiatras, guías, apps, compromisos y noticias de este sitio. Trama no diagnostica.</p>
+              <p>Temas, servicios, beneficios, psiquiatras, guías, apps, compromisos, noticias e investigación. Trama no diagnostica.</p>
               <Small>
-                No guardamos lo que escribís. Las tesis y los artículos tienen{' '}
+                No guardamos lo que escribís. Las tesis y los artículos tienen, además,{' '}
                 <Inside href="/investigacion/trabajos">su propio buscador</Inside>.
               </Small>
             </Box>
@@ -77,17 +104,20 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             <p>
               {danger
                 ? 'No tenés que resolverlo a solas. Acá hay quien puede ayudar:'
-                : !total
+                : !(total + works.length)
                   ? `No encontramos nada con «${q}».`
-                  : instead
-                    ? `No hay nada con «${q}». Esto es lo que encontramos con «${instead}»:`
-                    : nearly
-                      ? 'Nada tiene todas esas palabras. Esto es lo que más se acerca:'
-                      : `${plural(total, 'resultado', 'resultados')} con «${q}».`}
+                  : isOnlyInWorks
+                    ? `${plural(works.length, 'trabajo', 'trabajos')} de investigación con «${q}». En las demás páginas no está: mostramos lo que tienen con «${instead}».`
+                    : instead
+                      ? `No hay nada con «${q}». Esto es lo que encontramos con «${instead}»:`
+                      : nearly
+                        ? 'Ninguna página tiene todas esas palabras. Esto es lo que más se acerca:'
+                        : `${plural(total + works.length, 'resultado', 'resultados')} con «${q}».`}
             </p>
             {!danger && <AskLink question={q}>Preguntarle a la IA de Trama</AskLink>}
           </div>
         )}
+        {areFirst && studies}
         {groups.map(({ group, found, more }) => {
           const shown = found.length > SHOWN + 1 ? found.slice(0, SHOWN) : found;
           const rest = found.slice(shown.length);
@@ -109,7 +139,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             </Section>
           );
         })}
-        {!total && (
+        {/* After everything else: whoever looks for help has it before a study about it. */}
+        {!areFirst && studies}
+        {!total && !works.length && (
           <Section id="secciones" title={q ? 'Probá por acá' : 'O entrá por sección'}>
             {q && (
               <p>

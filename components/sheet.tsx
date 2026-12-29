@@ -107,7 +107,9 @@ export function Sheet({
       ) : (
         <Kit.Trigger className="picker press">
           <span className="min-w-0 wrap-anywhere">
-            <span className="block text-small text-muted">{title}</span> <span className="block font-bold">{summary}</span>
+            {/* On the narrowest phones they stand one under the other: in one line, they leave room for the list. */}
+            <span className="text-small text-muted min-[22.5rem]:block">{title}</span>{' '}
+            <span className="font-bold min-[22.5rem]:block">{summary}</span>
           </span>
         </Kit.Trigger>
       )}

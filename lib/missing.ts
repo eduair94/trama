@@ -5,7 +5,7 @@ import { CONCERNS } from '@/content/concerns';
 import { isEdition, issueOf } from './newsletter';
 import { pageInfo } from './pages';
 import { PSYCHIATRISTS } from './psychiatrists';
-import { isTheme } from './research';
+import { isTheme, workBySlug } from './research';
 import { serviceBySlug } from './services';
 import { situationBySlug } from './situations';
 import { movedTo, storyBySlug } from './stories';
@@ -26,6 +26,7 @@ export const HAS: Record<string, (slug: string, search: URLSearchParams) => unkn
     return issueOf(day, isEdition(edition) ? edition : 'general');
   },
   '/investigacion/temas': isTheme,
+  '/investigacion/trabajos': workBySlug,
 };
 /** Steps of a form that live inside a list. */
 const STEPS = ['/boletin/confirmar', '/boletin/baja'];

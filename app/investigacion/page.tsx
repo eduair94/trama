@@ -4,10 +4,12 @@ import { Filters } from '@/components/filters';
 import { Box, Columns, Heading, Inside, JsonLd, Section } from '@/components/ui';
 import { CONCLUSIONS } from '@/content/conclusions';
 import { GAPS } from '@/content/research-gaps';
+import { SYNTHESES } from '@/content/syntheses';
 import { staticMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
 import { RESEARCH, RECENT_FROM, recent, THEME_COUNTS, WORKS, worksAddress } from '@/lib/research';
 import { catalogueData } from '@/lib/structured';
+import { synthesisPath } from '@/lib/syntheses';
 import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion');
@@ -47,6 +49,16 @@ export default function Research() {
           </>
         }
       >
+        <Section title="Qué se sabe">
+          <p className="max-w-text">
+            Leímos juntos trabajos que se publicaron por separado. Salieron {SYNTHESES.length} conclusiones que ninguno dice solo, cada una
+            con sus fuentes y sus límites. Por ejemplo:
+          </p>
+          <WayList ways={SYNTHESES.slice(0, 4).map((synthesis) => [synthesisPath(synthesis), synthesis.title])} />
+          <Inside href="/investigacion/que-se-sabe" alone strong>
+            Ver qué dicen juntas las investigaciones
+          </Inside>
+        </Section>
         <Section title="Qué falta">
           <p className="max-w-text">
             Comparamos el catálogo con las cifras oficiales y los plazos de la Estrategia 2025-2030. Encontramos {GAPS.length} preguntas sin

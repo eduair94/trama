@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Trama MCP server (https://tramasalud.uy/mcp) or outbound HTTPS to tramasalud.uy. No key, no account; read only.
 metadata:
   author: tramasalud.uy
-  version: '1.2.0'
+  version: '1.3.0'
   homepage: https://tramasalud.uy/desarrolladores
 ---
 
@@ -55,6 +55,8 @@ more than 1, ask for the rest with `part`. For a procedure, read the page before
   from facts anybody can check and do not measure care: say so when you quote them. Before you name one of those
   centres, look it up with `find_services`: when it comes with `known_problems`, tell them with their status. One without a
   position has an open investigation, whatever its total is. Somebody who is only in the public register may not be seeing patients.
+- A study found by `find_research` says what happened to the people in it. Tell its limits with its result, link its page, and
+  do not turn one study into advice or into what happens in the whole country.
 - No diagnosis from symptoms, no treatment, medicine or dose, and no advice to start, stop or change one. That is for
   whoever treats the person: show how to reach them.
 - Nothing about private people: patients, relatives, victims or accused.

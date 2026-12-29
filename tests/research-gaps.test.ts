@@ -4,8 +4,10 @@ import { GAPS, GAPS_CHECKED_ON } from '@/content/research-gaps';
 import { departments } from '@/content/research-vocabulary';
 import { PSYCHIATRY_HOURS, SUICIDE_BY_AGE_2021_2025, SUICIDE_BY_DEPARTMENT, SUICIDE_DEATHS } from '@/content/series';
 import { answersByTheme, byDepartment, childShare, suicideByAge, suicideBySex, suicideWorks } from '@/lib/crosses';
+import { knownFigures } from '@/lib/careful';
 import { findWorks, isTheme, workFilters, WORKS } from '@/lib/research';
 import { thousands } from '@/lib/text';
+import { figures } from '@/pipeline/check';
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
@@ -39,6 +41,11 @@ describe('what is missing', () => {
   /** It fails when the catalog grows past what a person read: read the new works, write again what is missing, then raise the number. */
   test.each(GAPS.flatMap((gap) => gap.counts.map((count) => [`${gap.id}: ${count.label}`, count] as const)))('%s', (_, count) => {
     expect(findWorks(count.filters).length).toBeLessThanOrEqual(count.atMost);
+  });
+  test.each(GAPS.map((gap) => [gap.id, gap] as const))('%s: each figure of what we found is in a work it lists', (_, gap) => {
+    const works = WORKS.filter((work) => gap.works.includes(work.id));
+    const known = knownFigures(JSON.stringify(works));
+    expect(figures(gap.found).filter((figure) => !known.has(figure))).toEqual([]);
   });
   test('the figures of suicide by sex and age are the ones of the series', () => {
     const { text } = GAPS.find((gap) => gap.id === 'suicidio-varones-y-mayores')!.why[0]!;

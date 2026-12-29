@@ -164,6 +164,9 @@ describe('what they answer', () => {
     expect(ask('find_services', { kind: 'drogas', free: true }).total).toBeLessThan(ask('find_services', { kind: 'drogas' }).total);
     expect(ask('find_benefits', { query: 'boleto' }).results[0].steps.length).toBeGreaterThan(0);
     expect(ask('find_research', { theme: 'suicidio' }).total).toBeGreaterThan(50);
+    const [study] = ask('find_research', { theme: 'suicidio' }).results;
+    expect(study.limits.length).toBeGreaterThan(0);
+    expect(ask('fetch', { id: study.id }).text).toContain('Ningún profesional lo revisó');
     expect(ask('official_commitments', { slug: 'vilardebo' }).results[0].steps[0].sources.length).toBeGreaterThan(0);
     expect(ask('latest_news', { topic: 'normas' }).results[0].id).toBe('/noticias/nota');
   });

@@ -11,6 +11,9 @@ export const SYMBOLS = {
   escalera: 'M13 4v32M27 4v32M13 11h14M13 20h14M13 29h14',
   sol: 'M20 13a7 7 0 1 0 .1 0M20 3v5M20 32v5M3 20h5M32 20h5M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4',
   carta: 'M5 10h30v21H5zM5 10l15 12 15-12',
+  barras: 'M5 34h30M8 34V22h6v12M17 34V14h6v20M26 34V6h6v28',
+  faro: 'M14 35l3-20h6l3 20M9 35h22M14 15h12M17 15V8h6v7M4 7l8 3M36 7l-8 3M20 8V4',
+  llave: 'M13 12a7 7 0 1 0 .1 0M18 24l16-16M28 14l5 5M23 19l4 4',
 } as const;
 export type SymbolName = keyof typeof SYMBOLS;
 

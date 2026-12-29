@@ -12,7 +12,7 @@ import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
 import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES } from '@/lib/services';
-import { RESEARCH, THEME_COUNTS, themeAddress } from '@/lib/research';
+import { RESEARCH, tellsResults, THEME_COUNTS, themeAddress, workPath, WORKS } from '@/lib/research';
 import { absolute, type Topic } from '@/lib/site';
 import { guidePath, readerKeys } from '@/lib/situations';
 
@@ -35,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...topics.map(({ topic, updated_at }) => page(`/noticias?tema=${topic}`, updated_at)),
     ...PROCESSES.map((process) => page(`/seguimiento/${process.slug}`, process.checkedOn)),
     ...THEME_COUNTS.map(({ theme }) => page(themeAddress(theme), RESEARCH.checkedOn)),
+    // Without a date: a month's reading of the catalog changes few of them, and each one is told when it comes in.
+    ...WORKS.filter(tellsResults).map((work) => page(workPath(work))),
     ...DEPARTMENT_PAGES.map((depto) => page(addressOf({ depto }))),
     ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
     ...FILTER_PAGES.map((filters) => page(servicesAt(filters))),
