@@ -116,9 +116,10 @@ export default function Method() {
       </p>
       <h2 id="investigacion">Catálogo de investigación</h2>
       <p>
-        En <Inside href="/investigacion">Investigación</Inside> juntamos tesis, artículos, libros e informes sobre salud mental en Uruguay
-        desde 2000. Un programa los busca en LA Referencia, que reúne los repositorios de las universidades del país, en PubMed, en OpenAlex
-        y en el archivo de la Revista de Psiquiatría del Uruguay. En la última lectura, del <Day day={RESEARCH.checkedOn} long />, separó{' '}
+        En <Inside href="/investigacion">Investigación</Inside> juntamos tesis, artículos, libros, informes y pósters de congresos sobre
+        salud mental en Uruguay desde 2000. Un programa los busca en LA Referencia, que reúne los repositorios de las universidades del
+        país, en PubMed, en OpenAlex, en el archivo de la Revista de Psiquiatría del Uruguay y en ResearchGate, donde los autores suben sus
+        trabajos y no todo pasó por la revisión de una revista. En la última lectura, del <Day day={RESEARCH.checkedOn} long />, separó{' '}
         {thousands(RESEARCH.read.candidates)} trabajos que podían corresponder.
       </p>
       <p>

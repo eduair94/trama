@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       accept:
-        description: Catalogs whose loss of works you looked at and is real (repositories, pubmed, openalex, journal, candidates)
+        description: Catalogs whose loss of works you looked at and is real (repositories, pubmed, openalex, journal, researchgate, candidates)
         default: ''
   pull_request:
     paths: [pipeline/research.ts, .github/workflows/research.yml]
@@ -31,7 +31,7 @@ jobs:
     # A fork has no key for the model.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -61,6 +61,7 @@ jobs:
         env:
           CLAUDE_CLI_API_KEY: ${{ secrets.CLAUDE_CLI_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          RESEARCHGATE_API_KEY: ${{ secrets.RESEARCHGATE_API_KEY }}
           ACCEPT: ${{ inputs.accept }}
         run: |
           npm run jobs --silent -- research | tee "$RUNNER_TEMP/log.txt"
@@ -74,6 +75,7 @@ jobs:
           key: research-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Stop if the model left works unread
         run: |
+          sed -n 's/^AVISO /::warning::/p' "$RUNNER_TEMP/log.txt"
           if grep '^REVISAR' "$RUNNER_TEMP/log.txt" | sed 's/^/::error::/'; then exit 1; fi
       # A test that fails here is not a fault of the run: it names a text the catalog has outgrown. The issue lists them,
       # and CI fails on the pull request until they are written again.
@@ -89,6 +91,7 @@ jobs:
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"
           {
             sed -n '2,3p' log.txt
+            sed -n 's/^AVISO /\n**Aviso:** /p' log.txt
             printf '\nNada de esto está en el sitio todavía. Para publicarlo: [abrir el pull request](%s). Al terminar, cerrar este issue: mientras siga abierto no hay otra lectura.\n\n' "$link"
             echo '1. Leer los trabajos nuevos. El que nombra a un paciente, está mal en su catálogo o repite otro va en `content/research-exceptions.ts`, y se corre el trabajo de nuevo en la rama.'
             echo '2. Si hay textos superados, leer esos trabajos, escribir de nuevo lo que falta en `content/research-gaps.ts` y recién entonces subir el número.'
