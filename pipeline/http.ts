@@ -11,7 +11,7 @@ export class HttpError extends Error {
   constructor(
     readonly status: number,
     readonly wait?: number,
-    reason = '',
+    readonly reason = '',
   ) {
     super(`HTTP ${status}${reason && ` (${reason})`}`);
   }

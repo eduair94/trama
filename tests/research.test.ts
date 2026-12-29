@@ -282,6 +282,11 @@ describe('reading the catalogs', () => {
     const refused = answers(new HttpError(403));
     await expect(refused.ask('/')).rejects.toBeInstanceOf(GaveUp);
     expect(refused.waits).toEqual([]);
+    const wall = () => new HttpError(403, undefined, 'edge_challenge');
+    const stopped = answers(wall(), 'sí');
+    expect(await stopped.ask('/')).toBe('sí');
+    expect(stopped.waits).toEqual([60_000]);
+    await expect(answers(wall(), wall(), wall(), wall()).ask('/')).rejects.toBeInstanceOf(GaveUp);
     const both = answers(new HttpError(429, 5), new HttpError(502), 'sí');
     expect(await both.ask('/')).toBe('sí');
     expect(both.waits).toEqual([5000, 3000]);

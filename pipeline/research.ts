@@ -366,8 +366,8 @@ const TOO_MANY = 5;
 /** The service does not answer: nothing else is asked of it in this run. */
 export class GaveUp extends Error {}
 /**
- * Asks as the API wants: it waits what a 429 says, with everybody else waiting too, and tries once more after any other
- * failure of the server. One request that always fails is an error of its own; a refusal, or many in a row, end them all.
+ * Asks as the API wants: it waits what a 429 says, or a minute when the wall of ResearchGate stops the API itself, with
+ * everybody else waiting too, and tries once more after any other failure of the server. One request that always fails is an error of its own; a refusal, or many in a row, end them all.
  */
 export function politely(get: (path: string) => Promise<string>, pause: (ms: number) => Promise<unknown> = sleep) {
   let open: Promise<unknown> = Promise.resolve();
@@ -381,9 +381,15 @@ export function politely(get: (path: string) => Promise<string>, pause: (ms: num
       inRow = 0;
       return text;
     } catch (error) {
-      const { status, wait = 60, message } = error instanceof HttpError ? error : { status: 500, message: String(error) };
+      const {
+        status,
+        wait = 60,
+        reason,
+        message,
+      } = error instanceof HttpError ? error : { status: 500, reason: '', message: String(error) };
       if (status === 404) throw error;
-      if (status === 429 && wait <= LONGEST_WAIT && limits < 3) {
+      const isTooFast = status === 429 || reason === 'edge_challenge';
+      if (isTooFast && wait <= LONGEST_WAIT && limits < 3) {
         const rest = pause(wait * 1000);
         open = Promise.all([open, rest]);
         await rest;
