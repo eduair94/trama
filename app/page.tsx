@@ -5,23 +5,7 @@ import { Subscribe } from '@/components/chrome';
 import { PageTools } from '@/components/page-tools';
 import { SiteSearch } from '@/components/site-search';
 import { StoryList } from '@/components/story';
-import {
-  Band,
-  Body,
-  Box,
-  Columns,
-  Day,
-  Entries,
-  Entry,
-  Inside,
-  JsonLd,
-  Page,
-  Phone,
-  Row,
-  Section,
-  Small,
-  TitleLink,
-} from '@/components/ui';
+import { Band, Body, Box, Columns, Day, Inside, JsonLd, Page, Phone, Row, Section, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
 import { addDays, today } from '@/lib/dates';
@@ -49,9 +33,7 @@ const NEEDS: readonly Need[] = [
 export default function Home() {
   const day = today();
   const lead = leadStory(addDays(day, -5));
-  const latest = findStories({ size: 5 })
-    .stories.filter((story) => story.id !== lead?.id)
-    .slice(0, 4);
+  const latest = [...(lead ? [lead] : []), ...findStories({ size: 5 }).stories.filter((story) => story.id !== lead?.id)].slice(0, 5);
   const next = deadlines(PROCESSES, day)
     .filter((entry) => entry.status !== 'late')
     .slice(0, 3);
@@ -85,15 +67,21 @@ export default function Home() {
           <Needs needs={NEEDS} />
         </Section>
       </Body>
-      <Body>
+      <Body className="mt-3 md:mt-4">
         <Section id="buscar" title="¿No lo encontrás?">
-          <SiteSearch />
-          <p>
-            <AskLink>Preguntale a la IA de Trama</AskLink>
-          </p>
+          <div className="grid grid-cols-1 gap-4 beside:grid-cols-2 beside:items-end beside:gap-x-14">
+            <SiteSearch />
+            <div className="stack">
+              <p className="font-bold">O preguntalo con tus palabras</p>
+              <p>
+                <AskLink>Preguntarle a la IA de Trama</AskLink>
+              </p>
+            </div>
+          </div>
         </Section>
       </Body>
       <Columns
+        className="mt-3 md:mt-4"
         aside={
           <>
             <Section id="plazos" title="Próximas fechas" className="rounded-card bg-red p-5 text-cream field">
@@ -123,19 +111,6 @@ export default function Home() {
         }
       >
         <Section id="lo-ultimo" title="Últimas noticias">
-          {lead && (
-            <Entries>
-              <Entry>
-                <TitleLink href={`/noticias/${lead.slug}`} level={3}>
-                  {lead.title}
-                </TitleLink>
-                <p className="max-w-text">{lead.summary}</p>
-                <Small muted>
-                  <Day day={lead.happened_on} long />
-                </Small>
-              </Entry>
-            </Entries>
-          )}
           {latest.length ? (
             <StoryList stories={latest} level={3} brief />
           ) : (
