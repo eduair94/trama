@@ -9,6 +9,8 @@ export function plain(text: string) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+/** A title without what one catalog writes and another does not: accents, signs, spaces. */
+export const titleKey = (title: string) => plain(title).replace(/[^a-z0-9]+/g, '');
 
 export function slugify(text: string, max = 70) {
   const words = plain(text)
@@ -45,3 +47,12 @@ export function languageOf(text: string) {
   ];
   return en > es && en > pt ? 'en' : pt > es ? 'pt' : 'es';
 }
+
+/** The names of these authors without the first one, which strangers share. Some records give a last name alone. */
+export const surnames = (authors: string[]) =>
+  new Set(
+    authors.flatMap((name) => {
+      const all = plain(name).split(/\s+/);
+      return (all.length > 1 ? all.slice(1) : all).flatMap((word) => word.match(/[a-z]{4,}/g) ?? []);
+    }),
+  );

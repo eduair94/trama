@@ -43,6 +43,7 @@ import {
   safeAbout,
   standIn,
   toWork,
+  toWrite,
   writtenFrom,
   type Found,
 } from '@/pipeline/research';
@@ -683,5 +684,31 @@ describe('the page of a work', () => {
         expect(other.title).not.toBe(one.title);
       }
     }
+  });
+});
+
+describe('the pages that a run writes', () => {
+  type Page = Pick<Work, 'id' | 'digest' | 'isLate'>;
+  const page = (isWhole?: true) => ({ isWhole }) as NonNullable<Work['digest']>;
+  const catalog = (): Page[] => [
+    ...Array.from({ length: 50 }, (_, index) => ({ id: `late:${index}`, digest: index % 2 ? page() : null, isLate: true as const })),
+    { id: 'z:new', digest: undefined },
+    { id: 'whole', digest: page(true) },
+    { id: 'abstract', digest: page() },
+  ];
+  const idsOf = (day: string, isReread?: boolean) => toWrite(catalog(), day, isReread).map(({ id }) => id);
+
+  test('first the works without one, and then some that wait for their document, not always the same', () => {
+    const today = idsOf('2027-01-05');
+    expect(today).toHaveLength(21);
+    expect(today[0]).toBe('z:new');
+    expect(idsOf('2027-01-05')).toEqual(today);
+    expect(idsOf('2027-02-05')).not.toEqual(today);
+    expect(today).not.toContain('abstract');
+  });
+  test('a run that reads again takes every page made from an abstract', () => {
+    const all = idsOf('2027-01-05', true);
+    expect(all).toHaveLength(52);
+    expect(all).not.toContain('whole');
   });
 });

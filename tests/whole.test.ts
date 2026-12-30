@@ -22,6 +22,7 @@ function web(answers: Record<string, () => Response>) {
 const work = (rest: Partial<Parameters<typeof wholeOf>[0]> = {}) => ({
   id: 'openalex:W1',
   title: 'Internación prolongada en un hospital',
+  authors: ['Ana Prueba'],
   url: 'https://doi.org/10.1/abc',
   ...rest,
 });
@@ -104,6 +105,20 @@ describe('the whole document of a work', () => {
     await wholeOf(work({ pmc: 'PMC77' }));
     expect([readdirSync(data).length, readdirSync(texts).length]).toEqual([0, 1]);
     for (const folder of [data, texts]) rmSync(folder, { recursive: true });
+  });
+  test('what nobody has open is looked for in Colibrí, with the key of the owner', async () => {
+    const asked = web({ '/colibri/search': () => Response.json({ data: { items: [] } }) });
+    vi.stubEnv('RESEARCHGATE_API_KEY', '');
+    expect(await wholeOf(work())).toBeNull();
+    // A file that is known to be there waits for the key.
+    expect(await wholeOf(work({ url: 'https://hdl.handle.net/20.500.12008/9902' }))).toBeUndefined();
+    expect(await wholeOf(work({ researchgate: { id: '1', file: true } }))).toBeUndefined();
+    expect(asked).toEqual([]);
+    vi.stubEnv('RESEARCHGATE_API_KEY', 'clave');
+    expect(await wholeOf(work())).toBeNull();
+    expect(asked).toHaveLength(1);
+    web({ '/colibri/search': () => new Response('', { status: 401 }) });
+    expect(await wholeOf(work())).toBeUndefined();
   });
   test('nobody has it open, or somebody did not answer: only the second waits for another day', async () => {
     expect(await wholeOf(work())).toBeNull();

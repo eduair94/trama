@@ -13,7 +13,7 @@ on:
         description: Catalogs whose loss of works you looked at and is real (repositories, pubmed, openalex, journal, researchgate, candidates)
         default: ''
   pull_request:
-    paths: [pipeline/research.ts, pipeline/digests.ts, pipeline/whole.ts, .github/workflows/research.yml]
+    paths: [pipeline/research.ts, pipeline/digests.ts, pipeline/whole.ts, pipeline/papers.ts, .github/workflows/research.yml]
 
 permissions:
   contents: write
