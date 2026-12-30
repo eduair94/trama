@@ -2,9 +2,9 @@ import type { Situation } from '@/lib/situations';
 import { INAU } from '../help';
 import {
   CHECKED_ON,
+  CIAT,
   CRISIS_LINE,
   DRUGS_LINE,
-  JND_ALERT,
   JND_GUIDE,
   MEDICAL_EMERGENCY,
   MEDLINE_DRUGS,
@@ -75,7 +75,7 @@ export const TOO_MUCH: Situation = {
               title: 'Averiguá qué consumió, cuánto y cuándo',
               detail: 'Guardá los envases o lo que haya quedado, y contáselo al equipo médico. Para orientarte, llamá al 1722.',
               why: 'Son datos que el equipo médico necesita para atenderla.',
-              sources: [MEDLINE_DRUGS, JND_GUIDE],
+              sources: [MEDLINE_DRUGS, JND_GUIDE, CIAT],
             },
             {
               title: 'Si fue alcohol, abrigala',
@@ -159,9 +159,9 @@ export const TOO_MUCH: Situation = {
             },
             {
               title: 'Contá la verdad a quien te atienda',
-              detail: 'Qué fue, cuánto y a qué hora. También podés llamar al 1722: atienden médicos toxicólogos.',
+              detail: 'Qué fue, cuánto y a qué hora. También podés llamar al 1722. Te atiende un médico del CIAT.',
               why: 'Son datos que el equipo médico necesita para atenderte.',
-              sources: [MEDLINE_DRUGS, JND_GUIDE],
+              sources: [MEDLINE_DRUGS, JND_GUIDE, CIAT],
             },
             {
               title: 'No sigas, y no mezcles',
@@ -220,8 +220,8 @@ export const TOO_MUCH: Situation = {
     {
       phone: '1722',
       name: 'Centro de toxicología (CIAT)',
-      source: JND_ALERT,
-      why: 'Atienden médicos toxicólogos, que te orientan según lo que consumió. Un informe oficial de 2022 dice que está disponible las 24 horas. Si no te atienden, llamá al 105 o a tu emergencia móvil.',
+      source: CIAT,
+      why: 'Los médicos del CIAT atienden las 24 horas, todos los días. Te orientan según lo que consumió. Si no te atienden, llamá al 105 o a tu emergencia móvil.',
     },
     CRISIS_LINE,
     DRUGS_LINE,
@@ -237,9 +237,9 @@ export const TOO_MUCH: Situation = {
     ['/adicciones/cannabis', 'Cannabis'],
   ],
   unknowns: [
-    'No llamamos al 1722 ni al *1020: no sabemos cuánto demoran en atender. Las 24 horas del 1722 salen de un informe de 2022: no encontramos una página más nueva que lo diga. Tampoco una que diga si el 105 llega a todo el país.',
+    'No llamamos al 1722 ni al *1020, así que no sabemos cuánto demoran en atender. Tampoco encontramos una página que diga si el 105 llega a todo el país.',
   ],
-  checkedOn: CHECKED_ON,
+  checkedOn: '2026-12-30',
 };
 
 export const RELAPSE: Situation = {
