@@ -1,10 +1,9 @@
 import Form from 'next/form';
 import { listOf, without, type Question, type Several } from '@/lib/filters';
 import { Chosen } from './chosen';
-import { Field } from './forms';
+import { SearchRow } from './forms';
 import { Picker } from './picker';
-import { SearchInput } from './search-input';
-import { Button, Choices } from './ui';
+import { Choices } from './ui';
 
 /** Something that is or is not: one press puts it on or takes it off. */
 interface Toggle {
@@ -46,16 +45,7 @@ export function Filters<Wanted extends object>({
   const isOn = Object.values(filters).some(Boolean);
   return (
     <Form action={action} prefetch={false} scroll={false} role="search" className="filters space-y-3">
-      {search && (
-        <div className="flex max-w-text flex-wrap items-end gap-2">
-          <div className="min-w-0 grow">
-            <Field label={search.label}>{(ids) => <SearchInput {...ids} words={words} placeholder={search.example} />}</Field>
-          </div>
-          <Button strong className="min-h-12">
-            Buscar
-          </Button>
-        </div>
-      )}
+      {search && <SearchRow label={search.label} words={words} placeholder={search.example} />}
       {questions.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {questions.map((question) => (

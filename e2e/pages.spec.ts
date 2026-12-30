@@ -195,6 +195,32 @@ const crampedTitles = () =>
       return gap(title, first) <= gap(first, second);
     })
     .map((title) => title.textContent);
+/** Buttons that touch the words or the button above them: a button is not one more line of the text. */
+const gluedButtons = () => {
+  /** Where what is seen of something ends. A link in a text takes a finger's height, and nobody sees that. */
+  const end = (node: Node): number => {
+    if (node instanceof Element) {
+      const { backgroundColor, borderBottomWidth } = getComputedStyle(node);
+      const isPainted = !/^(?:transparent|rgba\(.*, 0\))$/.test(backgroundColor) || parseFloat(borderBottomWidth) > 0;
+      if (isPainted || node.matches('input, img, svg')) return node.getBoundingClientRect().bottom;
+      return Math.max(...[...node.childNodes].map(end));
+    }
+    if (node.nodeType !== Node.TEXT_NODE) return -Infinity;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return Math.max(...[...range.getClientRects()].map((box) => box.bottom));
+  };
+  return [...document.querySelectorAll<HTMLElement>('main .action')].flatMap((button) => {
+    let under: Element = button;
+    while (!under.previousElementSibling && under.parentElement && !under.parentElement.matches('main, li, section'))
+      under = under.parentElement;
+    const above = under.previousElementSibling;
+    if (!button.checkVisibility() || !above?.checkVisibility()) return [];
+    const gap = Math.round(button.getBoundingClientRect().top - end(above));
+    // Far below zero, they are side by side.
+    return gap < 8 && gap > -20 ? [`${gap}px: ${button.textContent}`] : [];
+  });
+};
 
 for (const view of VIEWS)
   for (const scheme of ['light', 'dark'] as const)
@@ -224,6 +250,7 @@ for (const view of VIEWS)
             .toEqual([]);
           expect.soft(await page.evaluate(overflowing)).toEqual([]);
           expect.soft(await page.evaluate(crampedTitles)).toEqual([]);
+          expect.soft(await page.evaluate(gluedButtons)).toEqual([]);
           expect.soft(await page.evaluate(repeatedIds)).toEqual([]);
           expect.soft(errors).toEqual([]);
           // The strip of the four sites is everywhere but beside the phone numbers.
