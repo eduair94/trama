@@ -21,7 +21,7 @@ import { PostForm } from './post-form';
 import { Band, Button, Details, Inside, Outside, Page, Phone, Small } from './ui';
 
 /** The list of the footer: where the menus of the header lead when there is no JavaScript to open them. */
-const ALL_PAGES = 'paginas';
+const ALL_PAGES = 'todo-el-sitio';
 /** In the menu of a phone, only for whoever opens the panels. `/admin` leads to all of them. */
 const ADMIN = { href: '/admin', label: 'Administración' };
 const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
