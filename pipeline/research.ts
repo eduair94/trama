@@ -353,10 +353,10 @@ export function fromResearchGate(record: ResearchGateRecord): Found[] {
  */
 const RESEARCHGATE_PLACES = ['Uruguay', 'Montevideo', 'uruguayos', 'Uruguayan', 'Universidad de la República Uruguay'];
 /**
- * Records of a page, and where a search ends whatever it still has: on 29 December 2026 all of them stopped at 1,100. The
+ * Records of a page, and pages of a search whatever it still has: on 29 December 2026 all of them ended at 1,100 records. The
  * last pages gave as many works of Uruguay as the third one.
  */
-const [PAGE, LAST] = [100, 2000];
+const [PAGE, MOST_PAGES] = [100, 20];
 /** Ten requests a second, which is what the API lets this site ask (owner, 2026-12-29). */
 const [LANES, GAP] = [25, 100];
 /** Seconds. The limit of a minute passes; the one of a day does not, and the run goes on without this catalog. */
@@ -404,6 +404,26 @@ export function politely(get: (path: string) => Promise<string>, pause: (ms: num
     }
   };
 }
+interface Results<T> {
+  items: T[];
+  /** What the next page is asked with. */
+  endCursor?: string | number | null;
+  hasNextPage?: boolean;
+}
+/** A search to its end. A cursor that comes back means that the API is giving the same page again. */
+export async function everyPage<T>(read: (after?: string) => Promise<Results<T>>) {
+  const all: T[] = [];
+  const asked = new Set<string>();
+  let after: string | undefined;
+  while (asked.size < MOST_PAGES) {
+    const { items, endCursor, hasNextPage } = await read(after);
+    all.push(...items);
+    after = String(endCursor ?? '');
+    if (!items.length || !hasNextPage || !after || asked.has(after)) break;
+    asked.add(after);
+  }
+  return all;
+}
 /** Asks its API, at the pace it allows. `unanswered`: requests that failed for good. */
 function openResearchGate() {
   const key = process.env.RESEARCHGATE_API_KEY;
@@ -430,9 +450,9 @@ function openResearchGate() {
       },
     );
   };
-  const search = async (words: string, limit = PAGE, offset = 0) => {
-    const query = new URLSearchParams({ q: words, limit: String(limit), offset: String(offset) });
-    return (await dataOf<{ items: ResearchGateRecord[] }>(`/search/publications?${query}`, { items: [] })).items;
+  const search = (words: string, limit = PAGE, after?: string) => {
+    const query = new URLSearchParams({ q: words, limit: String(limit), ...(after && { after }) });
+    return dataOf<Results<ResearchGateRecord>>(`/search/publications?${query}`, { items: [] });
   };
   return { dataOf, search, unanswered: () => unanswered };
 }
@@ -442,12 +462,9 @@ async function readResearchGate(listed: Work[]) {
   const searches = TERMS.flatMap((term) => RESEARCHGATE_PLACES.map((place) => `${term.replace(/["*]/g, '')} ${place}`));
   const records = new Map<string, ResearchGateRecord>();
   await mapLimit(searches, LANES, async (words) => {
-    for (let offset = 0; offset < LAST; offset += PAGE) {
-      const items = await search(words, PAGE, offset);
-      if (!items.length) break;
-      // Most of them only share a word with the search.
-      for (const record of items) if (fromResearchGate(record).length) records.set(record.id, record);
-    }
+    const items = await everyPage((after) => search(words, PAGE, after));
+    // Most of them only share a word with the search.
+    for (const record of items) if (fromResearchGate(record).length) records.set(record.id, record);
   });
   const known = new Map(listed.map((work) => [work.id.replace('researchgate:', ''), work]));
   const kept: Found[] = [];
@@ -486,7 +503,7 @@ async function linkResearchGate(works: Map<string, Work>) {
   const without = [...works.values()].filter(({ researchgate }) => !researchgate);
   let linked = 0;
   await mapLimit(without, LANES, async (work) => {
-    const researchgate = pageThere(work, await search(work.title, 10));
+    const researchgate = pageThere(work, (await search(work.title, 10)).items);
     if (!researchgate) return;
     works.set(work.id, { ...work, researchgate });
     linked++;

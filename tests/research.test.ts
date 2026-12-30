@@ -28,6 +28,7 @@ import {
   fromNetwork,
   fromOpenAlex,
   fromPubmed,
+  everyPage,
   fromResearchGate,
   GaveUp,
   isHarmful,
@@ -253,6 +254,20 @@ describe('reading the catalogs', () => {
     });
     expect(orAsBefore(reading(95), listed, 100)).toMatchObject({ silent: '', unanswered: 1 });
     expect(orAsBefore(reading(1), listed).silent).toBe('');
+  });
+  test('a search is read to its end, and not for ever when the same page comes again', async () => {
+    const read = (...cursors: (number | null)[]) => {
+      const asked: (string | undefined)[] = [];
+      return everyPage(async (after) => {
+        asked.push(after);
+        const at = Math.min(asked.length, cursors.length) - 1;
+        return { items: [`${asked.length}`], endCursor: cursors[at], hasNextPage: at < cursors.length - 1 || cursors.length === 1 };
+      }).then((items) => ({ items, asked }));
+    };
+    expect(await read(100, 200, 300)).toEqual({ items: ['1', '2', '3'], asked: [undefined, '100', '200'] });
+    // On 2026-12-29 its API stopped understanding `offset`, and gave the first page every time.
+    expect((await read(100)).asked).toEqual([undefined, '100']);
+    expect((await read(null)).asked).toEqual([undefined]);
   });
   test('waits what a 429 says, tries once more after another failure, and stops when it is the service', async () => {
     const answers = (...list: (HttpError | string)[]) => {
