@@ -4,41 +4,41 @@ import { Directory } from '@/components/directory';
 import { Table } from '@/components/table';
 import { Body, Box, Day, Heading, Inside, Outside, Small } from '@/components/ui';
 import { CEILINGS, institution, INSTITUTIONS, PRICES_CHECKED_ON, type InstitutionKey } from '@/content/institutions';
-import { lone } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import {
   addressOf,
   DEPARTMENT_PAGES,
   DIRECTORY,
   filtersFrom,
-  findPsychiatrists,
   hasWork,
   listingOf,
   onlyTeaches,
+  placeOf,
   PSYCHIATRISTS,
   REGISTER,
-  type Filters,
+  TOWN_PAGES,
 } from '@/lib/psychiatrists';
 import type { Search } from '@/lib/requests';
 import { decimal, plural } from '@/lib/text';
 
-/** The department when it is the only filter: the page is then about that place. */
-const onlyDepartment = (filters: Filters) => (Object.keys(filters).length === 1 ? lone(filters.depto) : undefined);
-
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const filters = filtersFrom(await searchParams);
-  const depto = onlyDepartment(filters);
+  const place = placeOf(filters);
   // More open cards are the same page.
-  if (!depto) return pageMetadata('/psiquiatras', { index: !Object.keys(filters).length });
+  if (!place) return pageMetadata('/psiquiatras', { index: !Object.keys(filters).length });
   return pageMetadata('/psiquiatras', {
-    canonical: addressOf(filters),
-    index: DEPARTMENT_PAGES.includes(depto),
-    title: `Psiquiatras en ${depto}`,
-    description: `${plural(findPsychiatrists(filters).length, 'psiquiatra', 'psiquiatras')} con título registrado en el MSP que trabajan en ${depto}: lugares, horarios y cuánto cuesta la consulta cuando es público.`,
+    canonical: place.href,
+    index: place.index,
+    title: `Psiquiatras en ${place.name}`,
+    description: `${plural(place.people, 'psiquiatra', 'psiquiatras')} con título registrado en el MSP que trabajan en ${place.name}: lugares, horarios y cuánto cuesta la consulta cuando es público.`,
   });
 }
 
 const WORKING = PSYCHIATRISTS.filter((person) => hasWork(person) && !onlyTeaches(person)).length;
+const PLACES = [
+  ...DEPARTMENT_PAGES.map((depto) => [depto, addressOf({ depto })] as const),
+  ...TOWN_PAGES.map((town) => [town, addressOf({ q: town })] as const),
+].sort(([a], [b]) => a.localeCompare(b, 'es'));
 const PRICED = (Object.keys(INSTITUTIONS) as InstitutionKey[]).map(institution).filter((place) => place.ceiling);
 
 export default async function Psychiatrists({ searchParams }: { searchParams: Search }) {
@@ -47,7 +47,7 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
   const filters = filtersFrom(search);
   return (
     <>
-      <Heading path={onlyDepartment(filters) ? addressOf(filters) : '/psiquiatras'} title="Psiquiatras en Uruguay">
+      <Heading path={placeOf(filters)?.href ?? '/psiquiatras'} title="Psiquiatras en Uruguay">
         <p>
           Están las {PSYCHIATRISTS.length} personas con título de psiquiatría en el registro del Ministerio de Salud Pública. De {WORKING}{' '}
           sabemos dónde atienden, porque lo publica su institución o su propia página.
@@ -66,6 +66,19 @@ export default async function Psychiatrists({ searchParams }: { searchParams: Se
       </Heading>
       <Body>
         <Directory initial={listing} />
+        <div className="mt-5">
+          <Box title="Por departamento y por ciudad">
+            <ul className="flex flex-wrap gap-2">
+              {PLACES.map(([name, href]) => (
+                <li key={href}>
+                  <Inside href={href} alone>
+                    {name}
+                  </Inside>
+                </li>
+              ))}
+            </ul>
+          </Box>
+        </div>
         <div className="mt-5 grid grid-cols-1 gap-5 beside:grid-cols-2">
           <div id="costos" className="scroll-mt-4">
             <Box title="Cuánto cuesta en una mutualista">

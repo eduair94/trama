@@ -20,6 +20,8 @@ import {
   onlyTeaches,
   PAGE_SIZE,
   PSYCHIATRISTS,
+  placeOf,
+  TOWN_PAGES,
   TOWNS,
   resultOf,
   type Care,
@@ -496,6 +498,20 @@ describe('filters', () => {
     expect(findPsychiatrists({ q: 'colonia nicolich' }, [nicolich])).toEqual([nicolich]);
     expect(findPsychiatrists({ q: 'minas' }).flatMap(departmentsOf)).toContain('Lavalleja');
     expect(findPsychiatrists({ q: 'en' }).length).toBeLessThan(PSYCHIATRISTS.length);
+  });
+  test('a town with three or more has its own page in a search engine, and a surname does not count as a town', () => {
+    expect(TOWN_PAGES).toEqual(expect.arrayContaining(['Las Piedras', 'Ciudad de la Costa']));
+    for (const name of TOWN_PAGES) {
+      const place = placeOf({ q: name.toUpperCase() })!;
+      expect(place, name).toMatchObject({ name, href: addressOf({ q: name }), index: true });
+      expect(place.people, name).toBeGreaterThanOrEqual(3);
+      expect(place.people, name).toBeLessThanOrEqual(findPsychiatrists({ q: name }).length);
+    }
+    expect(placeOf({ depto: 'Montevideo' })).toMatchObject({ name: 'Montevideo', index: true });
+    // Another filter, a name or a town with fewer is a search, not a page.
+    const few = TOWNS.find((town) => !TOWN_PAGES.includes(town))!;
+    for (const filters of [{}, { q: few }, { q: 'ana' }, { q: 'Las Piedras', donde: 'mp' as const }])
+      expect(placeOf(filters)).toBeUndefined();
   });
   test('the job of that town is the one that meets the other filters', () => {
     const one: Psychiatrist = {

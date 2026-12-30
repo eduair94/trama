@@ -6,6 +6,7 @@ import { REMOVED } from '@/content/removed-psychiatrists';
 import {
   CARES,
   KINDS,
+  addressOf,
   PAGE_SIZE,
   TITLES,
   type Care,
@@ -15,7 +16,7 @@ import {
   type PersonCard,
   type Where,
 } from './directory';
-import { chosenFrom, fits, given, listOf, wordsFrom, type Choice } from './filters';
+import { chosenFrom, fits, given, listOf, lone, wordsFrom, type Choice } from './filters';
 import type { Source } from './processes';
 import { plain } from './text';
 
@@ -307,5 +308,24 @@ export function listingOf(search: Record<string, string | string[] | undefined>,
   };
 }
 
-/** People look for a psychiatrist by department. With fewer than three, the filter works but is not a page for search engines. */
-export const DEPARTMENT_PAGES = DEPARTMENTS.filter((depto) => findPsychiatrists({ depto }).length >= 3);
+/** People look for a psychiatrist by department and by town. With fewer than three, the filter works but is not a page for search engines. */
+const ENOUGH = 3;
+export const DEPARTMENT_PAGES = DEPARTMENTS.filter((depto) => findPsychiatrists({ depto }).length >= ENOUGH);
+/** Not `findPsychiatrists({ q })`: that one also brings whoever has the town as a surname. */
+const worksIn = (town: string) => PSYCHIATRISTS.filter((person) => placesOf(person).some((place) => townOf(place) === town));
+export const TOWN_PAGES = TOWNS.filter((town) => worksIn(town).length >= ENOUGH);
+
+/** The place that an address is about, when that is all it asks for: its page has its own name in a search engine. */
+export function placeOf(filters: Filters): { name: string; people: number; href: string; index: boolean } | undefined {
+  if (Object.keys(filters).length !== 1) return undefined;
+  const depto = lone(filters.depto);
+  if (depto)
+    return {
+      name: depto,
+      people: findPsychiatrists({ depto }).length,
+      href: addressOf({ depto }),
+      index: DEPARTMENT_PAGES.includes(depto),
+    };
+  const town = TOWN_PAGES.find((name) => plain(name) === plain(filters.q ?? ''));
+  return town ? { name: town, people: worksIn(town).length, href: addressOf({ q: town }), index: true } : undefined;
+}

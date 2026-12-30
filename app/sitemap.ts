@@ -11,7 +11,7 @@ import { pathOf } from '@/lib/concerns';
 import { jobPath, openJobs } from '@/lib/jobs';
 import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
-import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS } from '@/lib/psychiatrists';
+import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS, TOWN_PAGES } from '@/lib/psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES } from '@/lib/services';
 import { RESEARCH, tellsResults, THEME_COUNTS, themeAddress, workPath, WORKS } from '@/lib/research';
 import { absolute, type Topic } from '@/lib/site';
@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Without a date: a month's reading of the catalog changes few of them, and each one is told when it comes in.
     ...WORKS.filter(tellsResults).map((work) => page(workPath(work))),
     ...DEPARTMENT_PAGES.map((depto) => page(addressOf({ depto }))),
+    ...TOWN_PAGES.map((town) => page(addressOf({ q: town }))),
     ...PSYCHIATRISTS.filter(hasWork).map((person) => page(`/psiquiatras/${person.slug}`)),
     ...FILTER_PAGES.map((filters) => page(servicesAt(filters))),
     ...SERVICES.map((service) => page(`/servicios/${service.slug}`, service.checkedOn)),
