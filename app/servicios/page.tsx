@@ -107,7 +107,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
     <>
       <Heading path={isOwnPage(filters) ? addressOf(filters) : '/servicios'} title={titleOf(filters)} symbol="casa">
         <p>{kind ? KINDS[kind].about : 'Centros, clínicas, hospitales y grupos de apoyo.'}</p>
-        <p>De cada lugar te contamos cómo se entra, cuánto cuesta y dónde queda.</p>
+        <p>De cada lugar te contamos cómo se entra, dónde queda y cuánto cuesta, si lo publican.</p>
         <Small className="flex flex-wrap gap-3">
           <Inside href="#elegir" alone>
             Qué preguntar antes de elegir

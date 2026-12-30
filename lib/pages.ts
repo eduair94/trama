@@ -26,7 +26,7 @@ export const PAGES = {
   '/': {
     // The subject first: Google turns "Trama: salud…" around, and what it shows begins in lower case.
     title: `Salud mental en Uruguay | ${SITE.name}`,
-    description: 'Dónde atenderse, a quién llamar y qué se puede pedir por salud mental en Uruguay. Y las noticias, con sus fuentes.',
+    description: SITE.description,
     headline: 'Encontrá ayuda de salud mental en Uruguay',
     tone: 'blue',
     symbol: 'casa',

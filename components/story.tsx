@@ -39,7 +39,7 @@ export function StoryList({
   two?: boolean;
   three?: boolean;
 }) {
-  const sources = sourcesOf(stories.map((story) => story.id));
+  const sources = sourcesOf(brief ? [] : stories.map((story) => story.id));
   return (
     <Entries {...rest}>
       {stories.map((story) => (

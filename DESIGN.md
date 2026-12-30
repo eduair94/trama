@@ -74,8 +74,10 @@ has in the hand, fingers or mouse. "Cerrar", Esc and the back button leave it, a
 
 For somebody who never saw the site, on a phone and maybe worried (owner, 2026-12-29: "que si mi tía entra pueda entender").
 One question, "¿Qué necesitás?", answered by eight drawings with the words people use, never those of the institutions. Before
-it, what the site is in one sentence and the number to call; after it, the search, then the news with their title and date only.
-Nothing else goes in: what is not one of those has its place in the menu. No picture made for decoration: on a phone it would push
+it, what the site is in one sentence, the number to call and the buttons to hear the page or enlarge its letters; after it, the
+search and the assistant, then the last news with their title and date only, the next dates of what was promised, and the
+newsletter. Nothing else goes in: what is not one of those has its place in the menu. What a drawing promises must be true of
+every line behind it: most psychiatrists of the list have no known place of work, and most services publish no price. No picture made for decoration: on a phone it would push
 down the number and the drawings, which are what people come for.
 
 The drawings are from [Lucide](https://lucide.dev), one component each, so only the ones in use are sent. The symbols of the wall

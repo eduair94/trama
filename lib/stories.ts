@@ -143,17 +143,6 @@ export const publishedSince = ({ tema, proceso }: { tema: string[]; proceso: str
     limit,
   ).map(read);
 
-/** The story that opens the front page: the weightiest of the last days, then the newest. */
-export function leadStory(since: string) {
-  const row =
-    get<Row>(
-      `SELECT * FROM stories WHERE status = 'published' AND happened_on >= ? AND topic NOT IN ('llamados', 'agenda', 'investigacion')
-       ORDER BY weight DESC, happened_on DESC, id DESC LIMIT 1`,
-      since,
-    ) ?? get<Row>("SELECT * FROM stories WHERE status = 'published' ORDER BY happened_on DESC, weight DESC, id DESC LIMIT 1");
-  return row && read(row);
-}
-
 export function storyBySlug(slug: string) {
   const row = get<Row>("SELECT * FROM stories WHERE slug = ? AND status = 'published'", slug);
   return row && read(row);

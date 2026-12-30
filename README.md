@@ -1,6 +1,6 @@
 # Trama
 
-Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.
+Dónde atenderse, a quién llamar y qué se puede pedir por salud mental en Uruguay. Y las noticias, con seguimiento de lo que se prometió: quién, qué y para cuándo.
 
 **Sitio:** https://tramasalud.uy
 

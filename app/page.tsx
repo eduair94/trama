@@ -8,10 +8,10 @@ import { StoryList } from '@/components/story';
 import { Band, Body, Box, Columns, Day, Inside, JsonLd, Page, Phone, Row, Section, Small } from '@/components/ui';
 import { NATIONAL_LINE } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
-import { addDays, today } from '@/lib/dates';
+import { today } from '@/lib/dates';
 import { staticMetadata } from '@/lib/metadata';
 import { deadlines } from '@/lib/processes';
-import { findStories, leadStory } from '@/lib/stories';
+import { findStories } from '@/lib/stories';
 import { websiteData } from '@/lib/structured';
 import { pageData } from '@/lib/trail';
 
@@ -22,7 +22,7 @@ const TITLE = 'Encontrá ayuda de salud mental en Uruguay';
 const NEEDS: readonly Need[] = [
   ['/que-hacer', LifeBuoy, 'Estoy en una crisis', 'O alguien cercano: qué hacer'],
   ['/servicios', Hospital, 'Dónde atenderse', 'Centros, clínicas y hospitales'],
-  ['/psiquiatras', Stethoscope, 'Buscar psiquiatra', 'Dónde trabaja cada uno'],
+  ['/psiquiatras', Stethoscope, 'Buscar psiquiatra', 'Lista con título comprobado'],
   ['/trastornos', Brain, 'Ansiedad, depresión y más', 'Por dónde empezar'],
   ['/adicciones', Unlink, 'Alcohol, drogas y juego', 'Quién te puede ayudar'],
   ['/familias', HeartHandshake, 'Ayudar a un familiar', 'Cómo acompañar'],
@@ -32,8 +32,7 @@ const NEEDS: readonly Need[] = [
 
 export default function Home() {
   const day = today();
-  const lead = leadStory(addDays(day, -5));
-  const latest = [...(lead ? [lead] : []), ...findStories({ size: 5 }).stories.filter((story) => story.id !== lead?.id)].slice(0, 5);
+  const latest = findStories({ size: 4 }).stories;
   const next = deadlines(PROCESSES, day)
     .filter((entry) => entry.status !== 'late')
     .slice(0, 3);
@@ -46,8 +45,9 @@ export default function Home() {
           <section className="stack">
             <h1 className="enters text-h1">{TITLE}</h1>
             <p className="enters max-w-text text-lead [--after:1]">
-              Te decimos a dónde ir, a quién llamar y qué podés pedir. Es gratis y no hace falta registrarse.
+              Te decimos a dónde ir, a quién llamar y qué podés pedir. Usar Trama es gratis y no hace falta registrarse.
             </p>
+            <PageTools />
           </section>
           <Box tone="yellow" title="¿Necesitás hablar ahora?">
             <Phone strong number={NATIONAL_LINE.number} className="text-h1" />
@@ -83,31 +83,25 @@ export default function Home() {
       <Columns
         className="mt-3 md:mt-4"
         aside={
-          <>
-            <Section id="plazos" title="Próximas fechas" className="rounded-card bg-red p-5 text-cream field">
-              <p>Lo que se prometió, y para cuándo.</p>
-              <ul>
-                {next.map(({ process, milestone }) => (
-                  <Row key={`${process.slug}-${milestone.title}`} compact>
-                    <Day day={milestone.date} className="block font-bold" />
-                    <Inside href={`/seguimiento/${process.slug}`} way className="-ml-3">
-                      {milestone.title}
-                      {milestone.estimated && '. Fecha estimada'}
-                    </Inside>
-                  </Row>
-                ))}
-              </ul>
-              <p>
-                <Inside href="/seguimiento" alone>
-                  Ver todo lo prometido
-                </Inside>
-              </p>
-            </Section>
-            <Box title="¿Te cuesta leer la pantalla?">
-              <p>Podés escuchar la página o agrandar la letra.</p>
-              <PageTools />
-            </Box>
-          </>
+          <Section id="plazos" title="Próximas fechas" className="rounded-card bg-red p-5 text-cream field">
+            <p>Lo que se prometió, y para cuándo.</p>
+            <ul>
+              {next.map(({ process, milestone }) => (
+                <Row key={`${process.slug}-${milestone.title}`} compact>
+                  <Day day={milestone.date} className="block font-bold" />
+                  <Inside href={`/seguimiento/${process.slug}`} way className="-ml-3">
+                    {milestone.title}
+                    {milestone.estimated && '. Fecha estimada'}
+                  </Inside>
+                </Row>
+              ))}
+            </ul>
+            <p>
+              <Inside href="/seguimiento" alone>
+                Ver todo lo prometido
+              </Inside>
+            </p>
+          </Section>
         }
       >
         <Section id="lo-ultimo" title="Últimas noticias">
