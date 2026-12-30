@@ -4,7 +4,7 @@
   "heading": "Alprazolam: para qué sirve, por cuánto tiempo y qué no se mezcla",
   "summary": [
     "El alprazolam es una benzodiacepina, un tranquilizante. Se indica en personas adultas para la ansiedad grave, la que no deja hacer la vida de todos los días, y por poco tiempo.[^aemps] También se usa para el trastorno de pánico.[^medline] Xanax y Trankimazin son dos de sus marcas.[^medline][^aemps]",
-    "Puede crear dependencia. **Si ya lo tomás, no lo cortes ni lo bajes por tu cuenta:** hablalo antes con tu médico.[^medline] No lo mezcles con alcohol ni con calmantes opioides: juntos pueden frenar la respiración.[^msp-ansiedad]"
+    "Puede crear dependencia. **Si ya lo tomás, no lo cortes ni lo bajes por tu cuenta:** hablalo antes con tu médico.[^medline] Evitá el alcohol. Combinar alprazolam con un calmante opioide puede frenar la respiración.[^msp-ansiedad] Si te indicaron ambos, consultá hoy con tu médico sin cambiar el tratamiento por tu cuenta.[^aemps]"
   ],
   "category": "medicacion",
   "searches": [
@@ -19,6 +19,12 @@
   "sensitive": true,
   "publishedOn": "2026-12-30",
   "checkedOn": "2026-12-30",
+  "updates": [
+    {
+      "on": "2026-12-30",
+      "what": "Agregamos el prospecto de ASSE y aclaramos cuándo buscar atención de emergencia y qué consultar si ya tomás otros medicamentos."
+    }
+  ],
   "related": [
     "/adicciones/tranquilizantes",
     "/trastornos/ansiedad",
@@ -76,8 +82,8 @@
           "items": [
             {
               "value": "2 a 4 semanas",
-              "label": "es la duración máxima según el prospecto español.",
-              "source": "aemps"
+              "label": "es el máximo habitual según el prospecto de Alprazolam Dorrego, de ASSE.",
+              "source": "dorrego"
             },
             {
               "value": "12 semanas",
@@ -94,7 +100,7 @@
         {
           "type": "text",
           "text": [
-            "Son plazos generales, no una orden para vos. El prospecto prevé que el médico lo prolongue si hace falta, por períodos limitados y con controles frecuentes.[^aemps]",
+            "Son plazos generales, no una orden para vos. Tanto el prospecto de ASSE como el de España prevén que el médico lo prolongue si hace falta, por períodos limitados y con controles frecuentes.[^dorrego][^aemps]",
             "**Si ya pasaste esos plazos, no lo cortes hoy.** Seguí como te lo indicaron y pedí hora para revisarlo. Es algo común: en 2016 se estimaba que la mitad de quienes tomaban benzodiacepinas en Uruguay lo hacía de forma crónica.[^rumi] Entre 2014 y 2018 el alprazolam fue la segunda más consumida para la ansiedad, después del clonazepam, en las siete instituciones de salud que estudió la Revista Médica del Uruguay.[^rmu]"
           ]
         }
@@ -108,7 +114,7 @@
           "type": "list",
           "items": [
             "**Alcohol:** no tomes mientras dure el tratamiento.[^aemps] Juntos pueden frenar la respiración y poner en peligro la vida.[^msp-ansiedad]",
-            "**Calmantes opioides,** como la morfina, y algunos medicamentos para la tos: pueden causar sueño profundo, dificultad para respirar, coma y muerte.[^aemps] Si te indicaron las dos cosas, no cambies nada por tu cuenta: preguntá hoy a quien te las indicó si sabe que tomás ambas.",
+            "**Calmantes opioides,** como la morfina, y algunos medicamentos para la tos: pueden causar sueño profundo, dificultad para respirar, coma y muerte.[^aemps] El prospecto español sólo contempla indicarlos juntos si no hay otra opción.[^aemps] Si te indicaron las dos cosas, no cambies nada por tu cuenta. Preguntá hoy a quien te las indicó si sabe que tomás ambas.",
             "**Otra benzodiacepina,** como clonazepam o diazepam: el Ministerio no recomienda indicar más de una.[^msp-ansiedad] Si te indicaron dos, consultalo antes de dejar cualquiera.",
             "**Otros medicamentos que dan sueño,** como pastillas para dormir, antipsicóticos y algunos para la alergia: juntos pueden dar demasiado sueño y frenar la respiración.[^aemps][^msp-ansiedad] Si te los indicaron, no dejes ninguno por tu cuenta: consultalo hoy. Contá todo lo que tomás, también lo de venta libre y las hierbas, como la hierba de San Juan.[^medline]",
             "**Medicamentos para los hongos,** como ketoconazol o itraconazol: no se recomienda tomarlos al mismo tiempo.[^aemps] Si ya te indicaron los dos, llamá hoy a tu médico y no dejes ninguno por tu cuenta."
@@ -119,6 +125,7 @@
           "signs": [
             "Le cuesta respirar o respira muy lento.[^medline]",
             "Tiene muchísimo sueño, está confundida o no se despierta.[^medline]",
+            "Le cuesta hablar, coordinar los movimientos o mantener el equilibrio.[^medline]",
             "Tiene convulsiones.[^medline]",
             "Se le hincha la cara, la lengua o la garganta.[^medline]"
           ]
@@ -144,17 +151,17 @@
           "title": "Decilo antes de empezar, o ahora si ya lo tomás y no lo hablaste",
           "items": [
             "Tenés alergia a alguna benzodiacepina, apnea del sueño u otro problema para respirar, miastenia gravis o una enfermedad grave del hígado: con eso no se debe empezar.[^aemps] Si ya lo tomás, no lo cortes de golpe: llamá hoy a tu médico. Si se te hincha la cara o te cuesta respirar, llamá al 105.[^medline][^inau]",
-            "Tenés glaucoma, una enfermedad del riñón o de los pulmones, o tuviste convulsiones alguna vez.[^medline]",
+            "Tenés una enfermedad del riñón o de los pulmones, glaucoma o antecedentes de convulsiones.[^medline] El prospecto de Alprazolam Dorrego incluye el glaucoma entre las contraindicaciones.[^dorrego] Si ya lo tomás, consultá hoy sin suspenderlo por tu cuenta.",
             "Tenés o tuviste depresión, o pensamientos de suicidio.[^aemps][^medline]",
             "Tomás o tomabas mucho alcohol, o usás drogas.[^aemps][^medline]",
-            "Estás embarazada, buscás un embarazo o das el pecho. Puede dañar al feto, y no se recomienda amamantar mientras se toma.[^medline] Tampoco lo cortes de golpe por eso: llamá a tu médico.",
+            "Estás embarazada, buscás un embarazo o das el pecho. Puede dañar al feto.[^medline] El prospecto de ASSE desaconseja su uso durante el embarazo y la lactancia, salvo que el médico considere que el beneficio supera el riesgo para el bebé.[^dorrego] Llamá a tu médico sin suspenderlo de golpe.",
             "Tomás antidepresivos, antibióticos, anticonceptivos orales, o medicamentos para la epilepsia, la presión, el corazón o el VIH. Algunos cambian el efecto del alprazolam.[^aemps] No dejes ninguno por tu cuenta."
           ]
         },
         {
           "type": "text",
           "text": [
-            "**Mayores de 65 años.** Puede no ser recomendable: puede haber opciones más seguras.[^medline] Las benzodiacepinas aumentan el riesgo de caídas.[^msp-ansiedad][^rumi] Si ya lo tomás, no lo cortes: preguntá en la consulta.",
+            "**65 años o más.** Puede no ser recomendable: puede haber opciones más seguras.[^medline] Las benzodiacepinas aumentan el riesgo de caídas.[^msp-ansiedad][^rumi] Si ya lo tomás, no lo cortes: preguntá en la consulta.",
             "**Menores de 18 años.** No está recomendado, porque no se sabe si es seguro ni si funciona. Sólo un médico puede indicarlo, si es estrictamente necesario.[^aemps] Si ya lo toma, no se lo cortes: llamá a su médico."
           ]
         }
@@ -176,7 +183,7 @@
           "type": "note",
           "title": "Cuándo avisar enseguida",
           "text": [
-            "Si hay confusión, llamá al 105 o a tu emergencia móvil.[^inau] Si cuesta hablar o mantenerse en pie, llamá al médico enseguida o andá a una emergencia.[^medline]",
+            "Si hay confusión, llamá al 105 o a tu emergencia móvil.[^inau] Si te cuesta hablar, coordinar los movimientos o mantener el equilibrio, buscá atención médica de emergencia y avisale a tu médico enseguida.[^medline]",
             "Si aparecen agitación, agresividad, ataques de ira o alucinaciones, llamá a tu médico enseguida: tiene que decidir si se suspende y cómo.[^aemps] Si no lo ubicás, andá a una emergencia.",
             "Si aparecen pensamientos de hacerte daño, no esperes a la consulta: llamá al 0800 0767 o al *0767.[^msp] Si estás en peligro, al 911 o al 105.[^inau]"
           ]
@@ -206,7 +213,7 @@
             },
             {
               "title": "Avisá si aparecen síntomas",
-              "text": "Que vuelva la ansiedad unos días no quiere decir que no puedas vivir sin la pastilla: puede ser un efecto de la bajada, y suele ser pasajero.[^aemps][^rumi] Pero si aparecen temblores, o ves u oís cosas que no están, llamá a tu médico enseguida o andá a una emergencia.[^aemps][^medline] Con ideas de hacerte daño, llamá al 0800 0767 o al *0767, a toda hora.[^msp] Con convulsiones o confusión, al 105.[^inau]"
+              "text": "Si vuelve la ansiedad, tenés temblores o ves u oís cosas que no están, avisale enseguida a tu médico o buscá atención de emergencia.[^medline] La ansiedad puede ser un efecto pasajero de la bajada.[^aemps][^rumi] Con ideas de hacerte daño, llamá al 0800 0767 o al *0767, a toda hora.[^msp] Con convulsiones o confusión, al 105.[^inau]"
             }
           ]
         },
@@ -253,10 +260,23 @@
   ],
   "unknowns": [
     "Cuánto cuesta comprarlo sin pasar por tu prestador. No encontramos una lista oficial de precios.",
-    "Cuántas personas lo toman en Uruguay. Encontramos cuánto se consume hasta 2018, no cuántas personas son.[^rmu]",
-    "Un prospecto oficial uruguayo que se pueda leer en internet. Por eso citamos el de España."
+    "Cuántas personas lo toman en Uruguay. Encontramos cuánto se consume hasta 2018, no cuántas personas son.[^rmu]"
   ],
   "sources": [
+    {
+      "id": "dorrego",
+      "name": "Prospecto de Alprazolam Dorrego",
+      "url": "https://www.asse.com.uy/aucdocumento.aspx?13420,115763",
+      "by": "ASSE, Laboratorio Dorrego",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "La duración máxima del tratamiento no debe ser superior a 2-4 semanas.",
+        "lo hará durante períodos limitados y le hará un seguimiento frecuente de su situación",
+        "padece glaucoma",
+        "salvo que, a criterio médico, el beneficio supere el riesgo para el niño"
+      ]
+    },
     {
       "id": "aemps",
       "name": "Prospecto de Trankimazin",
@@ -270,6 +290,7 @@
         "La duración máxima del tratamiento no debe ser superior a 2-4 semanas",
         "Si su médico considera que en su caso es necesario prolongar el tratamiento, lo hará durante períodos limitados y le hará un seguimiento frecuente de su situación.",
         "Durante el tratamiento evite las bebidas alcohólicas.",
+        "el uso concomitante solo debe considerarse cuando otras opciones de tratamiento no son posibles",
         "analgésicos potentes, medicamentos para terapia de sustitución",
         "algunos medicamentos para la tos) aumenta el riesgo de somnolencia, dificultad para respirar (depresión respiratoria), coma y puede ser potencialmente mortal",
         "infecciones por hongos como ketoconazol, itraconazol, posaconazol o voriconazol. No se recomienda tomarlos al mismo tiempo que Trankimazin.",
@@ -310,7 +331,11 @@
         "mareos inusuales, aturdimiento, somnolencia extrema, respiración difícil o lenta o si pierde la capacidad de respuesta",
         "informe a su médico si tiene glaucoma",
         "hierba de San Juan",
+        "llame a su médico inmediatamente y busque tratamiento médico de emergencia",
+        "problemas con el lenguaje",
         "problemas de coordinación o equilibrio",
+        "Llame a su médico o busque tratamiento médico de emergencia si experimenta alguno de los siguientes síntomas",
+        "zumbido en los oídos, ansiedad",
         "ver u oír cosas que otros no ven ni oyen, pensamientos de hacerse daño",
         "convulsiones, problemas pulmonares o respiratorios, o enfermedad renal o hepática",
         "si alguna vez ha bebido grandes cantidades de alcohol, si usa o alguna vez ha usado drogas ilícitas",

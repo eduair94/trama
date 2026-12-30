@@ -12,6 +12,12 @@
   "sensitive": true,
   "publishedOn": "2026-12-30",
   "checkedOn": "2026-12-30",
+  "updates": [
+    {
+      "on": "2026-12-30",
+      "what": "Aclaramos cómo denunciar en la web de INAU, qué protección tiene quien avisa y cuándo se puede extender la licencia."
+    }
+  ],
   "related": [
     "/ayuda",
     "/servicios/violencia-de-genero-mides",
@@ -202,9 +208,10 @@
             {
               "question": "¿Quién puede denunciar?",
               "answer": [
-                "Quien lo vive y también cualquier persona que lo sepa. Se puede en una comisaría, en el 0800 5000 (con nombre o sin él), en denuncia.minterior.gub.uy,[^interior] en el juzgado o en la fiscalía.[^ley-19580] No encontramos el horario del 0800 5000. Quien avisa al juzgado o a la fiscalía de algo creíble no carga con ninguna responsabilidad por haberlo hecho.[^ley-19580]",
+                "Quien lo vive y también cualquier persona que lo sepa. Podés denunciar en una comisaría, en el 0800 5000 (con nombre o sin él) o en denuncia.minterior.gub.uy.[^interior] No pudimos confirmar el horario del 0800 5000 para estas denuncias.",
+                "En casos de violencia doméstica, podés avisar al juzgado competente. Si lo que contás es creíble, la ley te exime de responsabilidad por dar ese aviso.[^ley-17514] En casos de violencia basada en género contra una mujer, la ley da esa protección a quien avise al juzgado o a la fiscalía competente.[^ley-19580]",
                 "A la persona denunciada le notifican lo que resuelve el juzgado o la fiscalía.[^interior] Si vas a denunciar por una persona adulta, hablalo antes con ella, salvo que haya peligro ahora: en ese caso, 911.[^inau]",
-                "Si es menor de 18, no esperes: llamá a la Línea Azul, 0800 5050 o *5050, o al 911 si hay peligro o está cerrada.[^inau]"
+                "Si es menor de 18 y hay peligro ahora, llamá al 911. Para denunciar, llamá a la Línea Azul, 0800 5050 o *5050.[^inau] También podés hacer la denuncia en la web de INAU.[^formulario]"
               ]
             },
             {
@@ -222,7 +229,7 @@
             {
               "question": "¿Puedo faltar al trabajo para ir a una audiencia?",
               "answer": [
-                "Si sos mujer y estás en uno de esos procesos, te tienen que pagar entero el tiempo de las audiencias y las pericias. Tenés además veinticuatro horas de licencia paga, que corren desde que presentás la denuncia en la policía o en el juzgado, y se pueden extender por otro tanto si hay medidas del juzgado.[^ley-19580]"
+                "Si sos mujer y estás en uno de esos procesos, te tienen que pagar entero el tiempo de las audiencias y las pericias. Tenés además veinticuatro horas de licencia paga, que corren desde que presentás la denuncia en la policía o en el juzgado, y se pueden extender por otro tanto si el juzgado dispone medidas cautelares.[^ley-19580]"
               ]
             },
             {
@@ -234,7 +241,7 @@
             {
               "question": "¿Y si soy menor de 18?",
               "answer": [
-                "Llamá a la Línea Azul de INAU: 0800 5050 o *5050. Es gratis y podés no dar tu nombre. Atiende de lunes a viernes de 8 a 20 y sábados y domingos de 9 a 19 y feriados laborables de 10 a 16. A otra hora, o si hay peligro, llamá al 911.[^inau]"
+                "Llamá a la Línea Azul de INAU: 0800 5050 o *5050. Es gratis y podés no dar tu nombre. Atiende de lunes a viernes de 8 a 20 y sábados y domingos de 9 a 19 y feriados laborables de 10 a 16. Si hay peligro ahora, llamá al 911. Si no, también podés hacer la denuncia en la web de INAU.[^inau][^formulario]"
               ]
             },
             {
@@ -266,7 +273,7 @@
   "unknowns": [
     "Cuántas personas viven gaslighting en Uruguay. La encuesta que encontramos mide la violencia psicológica entera.[^encuesta]",
     "Una encuesta más nueva que la de 2019 con el mismo detalle.",
-    "Una línea nacional para varones adultos que viven violencia de su pareja, y el horario del 0800 5000, el teléfono de denuncias del Ministerio del Interior."
+    "Una línea nacional para varones adultos que viven violencia de su pareja, y el horario del 0800 5000 para denuncias de violencia doméstica."
   ],
   "sources": [
     {
@@ -386,6 +393,8 @@
       "readOn": "2026-12-30",
       "quotes": [
         "causada por otra con la cual tenga o haya tenido una relación de noviazgo o con la cual tenga o haya tenido una relación afectiva basada en la cohabitación y originada por parentesco, por matrimonio o por unión de hecho",
+        "Cualquier persona que tome conocimiento de un hecho de violencia doméstica, podrá dar noticia al Juez competente en la materia",
+        "Siempre que la noticia presente verosimilitud, no le cabrá responsabilidad de tipo alguno a quien la hubiere dado.",
         "Son manifestaciones de violencia doméstica, constituyan o no delito",
         "a perturbar, degradar o controlar la conducta, el comportamiento, las creencias o las decisiones de una persona, mediante la humillación, intimidación, aislamiento o cualquier otro medio que afecte la estabilidad psicológica o emocional"
       ]
@@ -411,6 +420,15 @@
         "de lunes a viernes , en el horario de 18.00 a 21.00 . Podrán recurrir a ella hombres mayores de edad que vivan en Montevideo.",
         "Conferencia de prensa por presentación de línea de escucha para hombres, 26 de setiembre de 2023"
       ]
+    },
+    {
+      "id": "formulario",
+      "name": "Línea Azul, hacer una denuncia en línea",
+      "url": "https://www.inau.gub.uy/linea-azul/denuncia",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["Hacer una denuncia en línea"]
     },
     {
       "id": "inau",
