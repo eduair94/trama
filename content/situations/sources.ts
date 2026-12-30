@@ -26,6 +26,11 @@ export const JND_GUIDE: Source = {
   name: 'Junta Nacional de Drogas, guía de riesgos y cuidados 2026 (PDF)',
   url: 'https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/documentos/publicaciones/INFO_RIESGOS_GUIA_digital_2026.pdf',
 };
+/** The only official text found with the hours of the 1722. Read on 2026-12-30. */
+export const JND_ALERT: Source = {
+  name: 'Junta Nacional de Drogas, alerta temprana (documento de Word, 2022)',
+  url: 'https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/documentos/noticias/Informe%20t%C3%A9cnico%20del%20Sistema%20de%20Alerta%20Temprana%20en%20Drogas.docx',
+};
 export const NIMH_SUICIDE: Source = {
   name: 'NIMH (Estados Unidos), preguntas frecuentes sobre el suicidio',
   url: 'https://www.nimh.nih.gov/health/publications/espanol/preguntas-frecuentes-sobre-el-suicidio',

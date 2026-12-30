@@ -4,6 +4,7 @@ import {
   CHECKED_ON,
   CRISIS_LINE,
   DRUGS_LINE,
+  JND_ALERT,
   JND_GUIDE,
   MEDICAL_EMERGENCY,
   MEDLINE_DRUGS,
@@ -219,8 +220,8 @@ export const TOO_MUCH: Situation = {
     {
       phone: '1722',
       name: 'Centro de toxicología (CIAT)',
-      source: JND_GUIDE,
-      why: 'Atienden médicos toxicólogos, que te orientan según lo que consumió.',
+      source: JND_ALERT,
+      why: 'Atienden médicos toxicólogos, que te orientan según lo que consumió. Un informe oficial de 2022 dice que está disponible las 24 horas. Si no te atienden, llamá al 105 o a tu emergencia móvil.',
     },
     CRISIS_LINE,
     DRUGS_LINE,
@@ -236,7 +237,7 @@ export const TOO_MUCH: Situation = {
     ['/adicciones/cannabis', 'Cannabis'],
   ],
   unknowns: [
-    'No llamamos al 1722 ni al *1020: no sabemos cuánto demoran en atender. Tampoco encontramos publicado el horario del 1722, ni una página que diga si el 105 llega a todo el país.',
+    'No llamamos al 1722 ni al *1020: no sabemos cuánto demoran en atender. Las 24 horas del 1722 salen de un informe de 2022: no encontramos una página más nueva que lo diga. Tampoco una que diga si el 105 llega a todo el país.',
   ],
   checkedOn: CHECKED_ON,
 };
