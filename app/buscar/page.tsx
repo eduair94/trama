@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { AskLink } from '@/components/ask-link';
-import { Doors, Emergency, HelpBox, Report } from '@/components/blocks';
+import { Doors, Emergency, HelpBox, IfHurt, Report } from '@/components/blocks';
 import { WorkList } from '@/components/research';
 import { SiteSearch } from '@/components/site-search';
 import { Box, Columns, Details, Entries, Entry, Heading, Inside, Section, Small, TitleLink } from '@/components/ui';
@@ -10,11 +10,14 @@ import { areOfAuthor, findWorks, worksAddress, type Work } from '@/lib/research'
 import type { Search } from '@/lib/requests';
 import { GROUPS, searchSite, type Found } from '@/lib/search';
 import { plural } from '@/lib/text';
-import { helpGoesFirst, inDanger, isCrisis, tellingOf } from '@/lib/words';
+import { helpGoesFirst, inDanger, isAboutViolence, isCrisis, tellingOf } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
   const q = wordsFrom((await searchParams).q);
-  return pageMetadata('/buscar', q ? { ...(!inDanger(q) && { title: `«${q}» en Trama` }), index: false } : {});
+  if (!q) return pageMetadata('/buscar', {});
+  // What somebody in danger typed, or meant, does not stay in the tab nor in the history of the browser.
+  const isPrivate = [q, searchSite(q).instead].some((said) => inDanger(said) || isAboutViolence(said));
+  return pageMetadata('/buscar', { ...(!isPrivate && { title: `«${q}» en Trama` }), index: false });
 }
 
 /** The way in by section, for whoever has not typed anything or found nothing. */
@@ -60,6 +63,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   // Whoever looks for a person wants what they signed, not what the pages say of a word that looks like the name.
   const areFirst = isOnlyInWorks && areOfAuthor(works, words);
   const helpFirst = helpGoesFirst(q, !total || nearly || Boolean(instead));
+  const isInCrisis = isCrisis(q) || isCrisis(instead);
+  const violence = isAboutViolence(q) || isAboutViolence(instead);
   const studies = works.length > 0 && (
     <Section id="trabajos" title="Trabajos de investigación">
       <WorkList works={works.slice(0, SHOWN)} />
@@ -74,15 +79,16 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   );
   return (
     <>
-      <Heading path={q ? undefined : '/buscar'} title={q && !danger ? `«${q}»` : 'Buscar en Trama'}>
+      <Heading path={q ? undefined : '/buscar'} title={q && !danger && !violence ? `«${q}»` : 'Buscar en Trama'}>
         <SiteSearch words={q} onField />
       </Heading>
       <Columns
         first={
-          helpFirst ? (
+          helpFirst || violence ? (
             <>
-              <HelpBox />
-              {(isCrisis(q) || isCrisis(instead)) && <Emergency />}
+              {isInCrisis && <HelpBox />}
+              {violence ? <IfHurt /> : isInCrisis && <Emergency />}
+              {!isInCrisis && helpFirst && <HelpBox />}
             </>
           ) : undefined
         }

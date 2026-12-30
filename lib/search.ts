@@ -28,7 +28,22 @@ import { guidePath } from './situations';
 import { nearest, oneAway, sameSound } from './spelling';
 import { findStories } from './stories';
 import { plain } from './text';
-import { alsoCalled, CRISIS_WORDS, inDanger, isCrisis, isEmpty, isOrdinary, saysTooMuch, stem, tellingOf } from './words';
+import { whoSeesThem } from './violence';
+import {
+  alsoCalled,
+  CRISIS_WORDS,
+  inDanger,
+  isAboutAChild,
+  isAboutAnElder,
+  isAboutViolence,
+  isCrisis,
+  isEmpty,
+  isOrdinary,
+  namesGaslighting,
+  saysTooMuch,
+  stem,
+  tellingOf,
+} from './words';
 
 /* One search over the whole site. What is written by hand is read once into memory; the news have their own index. */
 
@@ -136,7 +151,7 @@ const build = (): Entry[] => [
       'servicios',
       `/servicios/${service.slug}`,
       service.name,
-      `${service.summary} ${whereOf(service)}.`,
+      [service.summary, whereOf(service)].filter(Boolean).join(' ').replace(/\.?$/, '.'),
       `${wordsIn(service)} ${KINDS[service.kind].label}`,
     ),
   ),
@@ -340,12 +355,47 @@ function mended(q: string) {
 }
 
 export function searchSite(q: string): Answer {
+  const answer = asTypedOrMeant(q);
+  return withWhoSeesThem(answer.instead ?? q, answer);
+}
+function asTypedOrMeant(q: string): Answer {
   const typed = answerTo(q);
   // Whoever may be in danger gets who can help, whatever the spelling.
   if (inDanger(q) || (typed.total && !typed.nearly)) return typed;
   const instead = mended(q);
   const better = instead ? answerTo(instead) : undefined;
-  return better?.total && (!better.nearly || !typed.total || isCrisis(instead)) ? { ...better, instead } : typed;
+  return better?.total && (!better.nearly || !typed.total || isCrisis(instead) || isAboutViolence(instead))
+    ? { ...better, instead }
+    : typed;
+}
+
+/** What to know when a partner hurts without a blow. */
+const NOT_ONLY_BLOWS = articlePath('gaslighting-que-es');
+/** Two answers as one, a page once: the parts of the first go first, and so does what they have. */
+function joined(before: Part[], after: Part[]): Part[] {
+  const seen = new Set<string>();
+  const together = new Map<Group, Part>();
+  for (const { group, found, more } of [...before, ...after]) {
+    const added = found.filter(({ href }) => !seen.has(href) && seen.add(href));
+    const part = together.get(group) ?? { group, found: [] };
+    together.set(group, { ...part, ...(more && { more }), found: [...part.found, ...added] });
+  }
+  return [...together.values()].filter(({ found }) => found.length);
+}
+/**
+ * Whoever is hurt by somebody, or asks about it: who sees them goes before what has the words, which speaks of anger or of
+ * pregnancy. In a crisis, who helps now keeps its place and this comes after.
+ */
+function withWhoSeesThem(q: string, answer: Answer): Answer {
+  if (!isAboutViolence(q)) return answer;
+  const pages = (hrefs: string[]) => hrefs.flatMap((href) => all().filter((one) => one.href === href)).map(shown);
+  const whose = isAboutAChild(q) ? 'child' : isAboutAnElder(q) ? 'elder' : undefined;
+  const seen: Part = { group: 'servicios', found: pages(whoSeesThem(whose).map(({ slug }) => `/servicios/${slug}`)) };
+  const known: Part = { group: 'lecturas', found: pages([NOT_ONLY_BLOWS]) };
+  const forThem: Part[] = [...(namesGaslighting(q) ? [known, seen] : [seen, known]), { group: 'paginas', found: pages(['/ayuda']) }];
+  const groups = isCrisis(q) ? joined(answer.groups, forThem) : joined(forThem, answer.groups);
+  const count = (parts: Part[]) => parts.reduce((sum, { found }) => sum + found.length, 0);
+  return { ...answer, groups, total: answer.total + count(groups) - count(answer.groups), nearly: false };
 }
 
 function answerTo(q: string): Answer {

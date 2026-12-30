@@ -4,6 +4,7 @@ import type { TalkList } from '@/content/care-sources';
 import { NATIONAL_LINE, type Step } from '@/content/help';
 import { cx } from './cx';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
+import { CHILDREN_LINE, ELDERS_LINE, WOMEN_LINE } from '@/lib/violence';
 import {
   Box,
   Bullets,
@@ -170,6 +171,22 @@ export const Emergency = ({ className, children }: { className?: string; childre
   <Box title="Si es urgente" className={className}>
     <InDanger />
     {children}
+  </Box>
+);
+
+/** Who to call when somebody hurts them, or hurts who they speak of. */
+export const IfHurt = ({ className }: { className?: string }) => (
+  <Box title="Si alguien te lastima, te amenaza o te controla" tone="yellow" className={className}>
+    <InDanger />
+    <ul className="stack">
+      {[WOMEN_LINE, CHILDREN_LINE, ELDERS_LINE].map(({ name, numbers, hours }) => (
+        <li key={name}>
+          <strong>{name}</strong>
+          <br />
+          <Phone inline number={numbers[0]!} />. {hours}
+        </li>
+      ))}
+    </ul>
   </Box>
 );
 

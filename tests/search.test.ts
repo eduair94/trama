@@ -11,7 +11,7 @@ const { searchSite } = await import('@/lib/search');
 const { searchAll } = await import('@/lib/tools');
 const { allArticles, articlePath, findArticles } = await import('@/lib/articles');
 const { fromFolder, loadArticles } = await import('@/pipeline/articles');
-const { helpGoesFirst, inClearDanger, inDanger, isCrisis, saysViolence } = await import('@/lib/words');
+const { helpGoesFirst, inClearDanger, inDanger, isAboutViolence, isCrisis, saysViolence } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -477,6 +477,11 @@ test('nothing typed, signs and words that say nothing do not fail', () => {
   expect(() => searchSite('a" OR 1=1 --')).not.toThrow();
 });
 
+test('a service without an address does not end with two full stops', () => {
+  const texts = searchSite('servicios de violencia').groups.flatMap(({ found }) => found.map(({ text }) => text ?? ''));
+  expect(texts.length).toBeGreaterThan(0);
+  expect(texts.filter((text) => /\.\s*\./.test(text))).toEqual([]);
+});
 test('everything it can answer is a page that exists', () => {
   const hrefs = [...new Set(['salud', 'psiquiatra', 'app', 'uruguay', 'apoyo', 'maria', 'compromiso', 'bps'].flatMap(all))];
   expect(hrefs.length).toBeGreaterThan(150);
@@ -513,13 +518,22 @@ describe('with the pages of /temas in the database', () => {
     'quiero morir tomo clonazepam',
     'tomé muchas pastillas de sertralina',
     'tomé toda la quetiapina',
+    'me tomé 20 tranquinal',
+    'tomé todo el zoloft',
+    'me tomé un blister de prozac',
   ];
   const medicines = () => findArticles({ category: 'medicacion', size: 100 }).articles.map(({ slug }) => articlePath(slug));
   beforeAll(async () => {
     await loadArticles(fromFolder());
   });
-  test('a medicine is found by its name', () => {
-    expect(all('clonazepam')).toContain('/temas/clonazepam-para-que-sirve');
+  test.each([
+    ['clonazepam', '/temas/clonazepam-para-que-sirve'],
+    ['seroquel', '/temas/quetiapina-para-que-sirve'],
+    ['zoloft', '/temas/sertralina-para-que-sirve'],
+    ['alplax', '/temas/alprazolam-para-que-sirve'],
+    ['tranquinal', '/temas/alprazolam-para-que-sirve'],
+  ])('a medicine is found by its name and by its brand: %s', (q, href) => {
+    expect(first(q)).toBe(href);
     expect(medicines().length).toBeGreaterThan(2);
   });
   test('what people search to reach them is not taken for danger', () => {
@@ -536,6 +550,96 @@ describe('with the pages of /temas in the database', () => {
 });
 
 describe('somebody is hurt by somebody else', () => {
+  const WOMEN = '/servicios/violencia-de-genero-mides';
+  const CHILDREN = '/servicios/inau-maltrato-y-abuso';
+  test.each([
+    ['me pega mi pareja', WOMEN],
+    ['mi pareja me controla el celular', WOMEN],
+    ['mi marido no me deja salir', WOMEN],
+    ['me insulta mi marido', WOMEN],
+    ['relación tóxica', WOMEN],
+    ['violencia psicológica', WOMEN],
+    ['violencia', WOMEN],
+    ['mi papá me pega', CHILDREN],
+    ['me pega mi papá', CHILDREN],
+    ['maltrato infantil', CHILDREN],
+    ['mi hijo le pega a su padre', WOMEN],
+    ['violensia domestica', WOMEN],
+    ['violencia sicologica', WOMEN],
+    ['mi novio es tóxico', WOMEN],
+    ['mi ex es violento', WOMEN],
+    ['mi ex me acosa', WOMEN],
+    ['mi marido me tiene amenazada', WOMEN],
+    ['la quetiapina me pega fuerte y mi marido me pega', WOMEN],
+    ['cuando toma alcohol me pega', WOMEN],
+    ['alcohol, me pega mi marido', WOMEN],
+    ['mi marido cuando toma vino me pega', WOMEN],
+    ['mi hijo si no toma la medicación me pega', WOMEN],
+    ['cuando consume cocaína me pega', WOMEN],
+    ['me pega cuando toma alcohol', WOMEN],
+    ['mi esposo toma alcohol le pega a mi hijo', CHILDREN],
+    ['me controla con el celular mi marido', WOMEN],
+    ['violencia de pareja en el trabajo', WOMEN],
+    ['violencia sexual en un hospital', WOMEN],
+    ['abuso sexual de mi abuelo', CHILDREN],
+    ['abuso sexual por mi abuelo', CHILDREN],
+    ['sufrí abuso de mi abuelo', CHILDREN],
+    ['maltratada por mi abuelo', CHILDREN],
+    ['maltrato a mi abuela', '/servicios/inmayores-personas-mayores-vulnerabilidad'],
+    ['maltrato en la vejez', '/servicios/inmayores-personas-mayores-vulnerabilidad'],
+    ['maltrato a personas mayores', '/servicios/inmayores-personas-mayores-vulnerabilidad'],
+  ])('%s: who sees them goes first, and the numbers to call are there', (q, href) => {
+    expect(first(q)).toBe(href);
+    expect(all(q)).toContain('/ayuda');
+    expect(new Set(all(q)).size).toBe(all(q).length);
+  });
+  test('in a crisis, who helps now stays first and who sees them comes too', () => {
+    expect(first('me pega y me quiero matar')).toBe('/ayuda');
+    expect(all('me pega y me quiero matar')).toContain(WOMEN);
+  });
+  test.each([
+    'mi marido me pega y me quiero suicdar',
+    'violencia domestica y sobredosi',
+    'me pega mi marido y tuve una sobredosi',
+    'me maltrata mi pareja autolecion',
+    'mi pareja me controla y pienso en suicdio',
+    'violencia familiar y suicdio',
+    'maltrato infantil y autolecion',
+  ])('a crisis word with a letter wrong keeps who helps now: %s', (q) => {
+    const { instead, groups } = searchSite(q);
+    expect(isCrisis(instead)).toBe(true);
+    expect(groups.flatMap(({ found }) => found.map(({ href }) => href)).slice(0, 12)).toContain('/servicios/ultimo-recurso');
+    expect(all(q)).toEqual(expect.arrayContaining(['/ayuda', WOMEN]));
+  });
+  test.each([
+    'violencia laboral',
+    'violencia en el trabajo',
+    'mi mujer controla su peso',
+    'mi pareja me dejó',
+    'mi pareja no me deja dormir',
+    'control del estrés',
+    'mi pareja me acompaña a la consulta',
+    'me pegó la marihuana',
+    'me pega mal el porro',
+    'la quetiapina me pega fuerte',
+    'el clonazepam me pega mucho',
+    'me pegó el estrés',
+    'me pegó el covid',
+    'le pegó un ACV a mi papá',
+    'me pega la melatonina',
+    'me pegó el divorcio',
+    'abuso de alcohol en personas mayores',
+    'abuso de benzodiacepinas en adultos mayores',
+    'abandono del tratamiento en personas mayores',
+    'abandono de los viejos hábitos',
+    'me maltratan en el trabajo',
+    'violencia psicológica en el trabajo',
+    'maltrato psicológico laboral',
+    'denuncia de maltrato animal',
+    'denunciar maltrato en un hospital',
+    'me controlo el peso con mi pareja',
+    'me grito con mi pareja',
+  ])('%s is another subject', (q) => expect(isAboutViolence(q)).toBe(false));
   test.each([
     'mi pareja me pega',
     'me pega muy fuerte mi marido',

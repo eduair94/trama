@@ -37,6 +37,11 @@ const ALSO = new Map<string, string[]>(
       ['abogado abogada', ['juridico', 'defensoria']],
       ['maltrata maltratan maltrato', ['acoso', 'malos tratos']],
       ['asistida', ['con apoyo', 'medio camino']],
+      // Brands, by what they are made of: that is the name the pages use.
+      ['seroquel', ['quetiapina']],
+      ['zoloft', ['sertralina']],
+      ['xanax alplax tranquinal', ['alprazolam']],
+      ['ritalina', ['metilfenidato']],
     ] as const
   ).flatMap(([typed, used]) => typed.split(' ').map((word): [string, string[]] => [word, [...used]])),
 );
@@ -67,7 +72,7 @@ const THEIRS =
   '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
 /** Medicines by name or by brand, also misspelled: whoever took them writes that and not "pastillas". */
 const NAMED =
-  '\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|alplax|xanax|valium|lexotan|seroquel|ritalin)\\w*\\b';
+  '\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|alplax|xanax|valium|lexotan|seroquel|ritalin|tranquinal|zoloft|prozac|venvanse)\\w*\\b';
 const PILLS = '(pastill?as?|comprimidos?|capsulas?|remedios?|tranquilizantes?|somniferos?)\\b';
 const MEDICINE = `(${NAMED}|${PILLS}|medica(cion|mentos?)\\b)`;
 const SOMEBODY = `(${THEIRS}|novi[oa]|companer[oa]|vecin[oa]|prim[oa]|nen[ea]|nin[oa]|bebe|amig[oa])`;
@@ -87,7 +92,7 @@ const TENS = '(\\d{2,}|diez|once|doce|trece|catorce|quince|dieci\\w+|veinte|vein
 /** These are milligrams when a medicine follows in singular: what somebody was told to take. */
 const A_DOSE = '([1-8]0|15|25|75|\\d+00|\\d+50|diez|quince|veinte|treinta|cuarenta|cincuenta|cien)\\b';
 /** Nobody is told to take ten milligrams of these. */
-const STRONG = '(clon\\w+|ri[vb]otril|alpra\\w+|lora[zsc]epa[mn]|alplax|xanax)\\b';
+const STRONG = '(clon\\w+|ri[vb]otril|alpra\\w+|lora[zsc]epa[mn]|alplax|xanax|tranquinal)\\b';
 const BOX =
   '(un|una|el|la|medi[oa]|((las|los) )?(dos|tres|cuatro)|vari[oa]s|un par de|\\d|mas de un|mas de una|tod[oa] (el|la|un|una|ese|esa)) (blister|frasco|caja|tira)(e?s)?( enter[oa]s?| complet[oa]s?)? de';
 const ALL = 'tod[oa]s? (el |la |los |las |mis? |sus? )?';
@@ -227,6 +232,54 @@ const VIOLENCE = new RegExp(
   ].join('|'),
 );
 export const saysViolence = (q = '') => saysAny(VIOLENCE, q);
+const PARTNER = '((mi|el|la) )?(ex )?(pareja|marido|mujer|espos[oa]|novi[oa]|ex)';
+const CONTROLS =
+  '(control[ao]|revis[ao]|vigila|persigue|acos[ao]|encierra|insult[ao]|humill[ao]|aisla|cela|manipul[ao]|grit[ao]|prohibe|obliga|desprecia|menosprecia|hace sentir loc[oa]|trata mal|tiene (amenazad|controlad|encerrad)[oa]|deja (salir|trabajar|estudiar|hablar|ver a|tener))';
+const GASLIGHTING = '\\bgas ?light\\w*|\\bluz de gas\\b';
+/** At work or in a hospital there are other pages for it, and animals are another matter. */
+const NOT_AT_HOME =
+  '(?! ((en|de|a) )?((el|la|mi|un|una|los|las) )?(laboral|trabajo|laburo|empleo|oficina|animal|hospital|clinica|sanatorio|obstetric|medic|escolar))';
+const ELDER = '(vejez|personas? mayor(es)?|adult[oa]s? mayor(es)?|ancian[oa]s?)';
+/** "A mi abuela" is who is hurt; "de mi abuelo" and "por mi abuelo" are who hurts. "Abuso de alcohol en ancianos" is neither. */
+const TO_AN_ELDER = `\\b(maltrat\\w+|abuso|violencia|abandono) ((fisic|psicologic|emocional|economic|sexual)\\w* )?((en|a|al|de|hacia|contra) ((el|la|los|las|mi|mis|un|una) )?${ELDER}|(a|al|hacia|contra) ((el|la|los|las|mi|mis|un|una) )?abuel[oa]s?)\\b`;
+const PARENT = '(papa|mama|padre|madre|padrastro|madrastra)';
+const HURT_BY = '\\b(maltratad|abusad|violad|golpead|amenazad|humillad)[oa]s? por\\b';
+/**
+ * The same as a subject, or said of who controls and humiliates without a blow. Only for the search, where who attends goes
+ * first and nothing is hidden: the assistant's alarm keeps to `VIOLENCE`.
+ */
+const ABOUT_VIOLENCE = new RegExp(
+  [
+    `\\bviolencia (psicologica|emocional|verbal|fisica|economica)\\b${NOT_AT_HOME}|\\b(maltrato|abuso) (psicologico|emocional|verbal|fisico)\\b${NOT_AT_HOME}|${HURT_BY}${NOT_AT_HOME}`,
+    '^violencia$|\\bviolencia (patrimonial|vicaria|machista|intrafamiliar|familiar|conyugal|sexual|(en|de) (la |mi )?(pareja|casa|familia|noviazgo)|en el noviazgo|(contra|hacia|a) (la |las )?mujer(es)?)\\b',
+    '\\b(maltrato|abuso) (intrafamiliar|familiar|infantil|de (mi|la) pareja)\\b',
+    `\\b${PARTNER} ((siempre|tambien|ya|no|todo el tiempo) )*(me|nos) ${CONTROLS}\\b`,
+    // "Me controlo con mi pareja" is said of oneself.
+    `\\b(me|nos) ${CONTROLS} (\\w+ ){0,3}?(?<!\\bcon )(mi|el|la) (ex )?(pareja|marido|mujer|espos[oa]|novi[oa]|ex)\\b`,
+    '\\b(pareja|relacion|marido|mujer|novi[oa]|espos[oa]|ex) ((es|era|muy|re|un|una|bastante) )*(toxic[oa]|violent[oa]|agresiv[oa]|abusiv[oa]|controladora?|golpeadora?|maltratadora?)\\b',
+    `\\b(denunciar|denuncia) (por |de |a )?(violencia|maltrato|mi (ex|pareja|marido|novio|esposo))\\b${NOT_AT_HOME}`,
+    TO_AN_ELDER,
+    GASLIGHTING,
+  ].join('|'),
+);
+const SUBSTANCE = `(${NAMED}|${PILLS}|medicacion|marihuana|porro|faso|cannabis|cocaina|merca|pasta base|lsd|extasis|mdma|ketamina|hongos|drogas?|alcohol|vino|cerveza|cafe|mate|cigarrillo|tabaco|melatonina|anestesia|cbd)`;
+const ILLNESS =
+  '(estres|covid|gripe|acv|infarto|fiebre|alergia|resaca|migrana|jaqueca|menopausia|virus|enfermedad|brote|burnout|edad|cancer|parkinson|alzheimer|divorcio|pandemia|cuarentena)';
+/** "Me pegó la marihuana", "la quetiapina me pega fuerte": an effect, and nobody hits anybody. "Cuando toma alcohol me pega" is somebody. */
+const EFFECT = new RegExp(
+  `^((el|la|los|las|un|una) )?${SUBSTANCE} (no )?(me|le|te|nos) (pega|pego|golpeo)\\b(?! mis? )|\\b(me|le|te|nos) (pega|pego|golpeo) ((muy|mucho|tan|re|mal|bien|fuerte|duro|el|la|los|las|un|una) )*(${SUBSTANCE}|${ILLNESS})\\b|\\bme maltrat(an|aron) en (el|mi) (trabajo|laburo|empleo)\\b`,
+  'g',
+);
+export const isAboutViolence = (q = '') => saysViolence(bare(q).replace(EFFECT, ' ')) || saysAny(ABOUT_VIOLENCE, q);
+const NAMES_GASLIGHTING = new RegExp(GASLIGHTING);
+export const namesGaslighting = (q = '') => saysAny(NAMES_GASLIGHTING, q);
+/** By a parent, or to a child: who sees children goes first. "Mi hijo le pega a su padre" is not this. */
+const TO_A_CHILD = new RegExp(
+  `\\b(mi|el|la) ${PARENT} ((siempre|tambien|ya|no) )*(me|nos)\\b|\\b(me|nos) (\\w+ ){1,3}?(mi|el|la) ${PARENT}\\b|\\b(abus|maltrat|viol|golpe)\\w+ ((sexual|fisico) )?(de|por) (mi|el|un) (${PARENT}|abuel[oa]|ti[oa]|herman[oa]|prim[oa])\\b|\\binfantil\\b|\\ba (mi|mis|su|sus|un|una|los|las|la) (hij|niet|sobrin|nen|nin|alumn)`,
+);
+export const isAboutAChild = (q = '') => saysAny(TO_A_CHILD, q);
+const ABOUT_AN_ELDER = new RegExp(TO_AN_ELDER);
+export const isAboutAnElder = (q = '') => saysAny(ABOUT_AN_ELDER, q);
 /** The guide for whoever took too much, with the poison centre, goes with who can help. */
 export const saysTooMuch = (q = '') => tookTooMuch(q) || saysAny(TAKEN_BY_BOX, q) || mayBeTooMuch(q);
 /** Also sentence by sentence: in "no, me tomé 20" the "no" is of another one. */

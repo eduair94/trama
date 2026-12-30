@@ -87,6 +87,18 @@ test('to somebody in danger the page does not repeat their words nor count', asy
   await expect(page.locator('main .entry a').first()).toHaveAttribute('href', '/ayuda');
 });
 
+test('whoever is hurt by somebody sees who to call before any answer, and their words are not a heading', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/buscar?q=mi+pareja+me+controla');
+  await expect(page).not.toHaveTitle(/pareja/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Buscar en Trama');
+  const answer = await page.locator('main .entry').first().boundingBox();
+  for (const number of ['911', '08004141', '08005050', '098846943']) {
+    const line = await page.locator(`main a[href="tel:${number}"]`).first().boundingBox();
+    expect(line!.y, number).toBeLessThan(answer!.y);
+  }
+});
+
 test('a search is not for search engines, and the box alone is', async ({ page }) => {
   await page.goto('/buscar?q=ansiedad');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);

@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { LINES, NATIONAL_LINE } from '@/content/help';
+import { NATIONAL_LINE } from '@/content/help';
 import { ABOUT_IT, MAX_PICTURE, MAX_PICTURES } from './attached';
 import { MAX_QUESTION, MAX_REPLY, MAX_SAID, MAX_SEEN, type Event, type From, type Reply, type Said } from './conversation';
 import { takeTurn } from './daily';
@@ -10,10 +10,10 @@ import { modelOf, reasonOf, type Model, type Opening } from './models';
 import { readPage } from './passages';
 import { paysForAnswers } from './settings';
 import { isNotNow, searchSite } from './search';
-import { serviceBySlug } from './services';
 import { SITE } from './site';
 import { answerOf, INSTRUCTIONS, inputProblems, searchAll, ToolError, toolNamed, TOOLS } from './tools';
 import { plain } from './text';
+import { CHILDREN_LINE, whoSeesThem, WOMEN_LINE } from './violence';
 import { inClearDanger, inDanger, isCrisis, saysViolence, sentencesIn, somebodyIsHurting } from './words';
 
 /*
@@ -183,17 +183,11 @@ function use(name: string, given: string, evidence: Evidence, tell: (event: Even
   }
 }
 
-const numbersOf = (line: string) =>
-  LINES.find(({ name }) => name.startsWith(line))!
-    .numbers.map((number) => `**${number}**`)
-    .join(' o al ');
+const numbersOf = ({ numbers }: typeof WOMEN_LINE) => numbers.map((number) => `**${number}**`).join(' o al ');
 /** Who to call when it is somebody else who hurts them, or hurts who they speak of. */
 const ifHurt = () =>
-  `Si alguien te amenaza o te lastima: **911**. Si sos mujer y es tu pareja, tu ex o alguien de tu familia, también al ${numbersOf('Violencia doméstica')}. Por una niña, un niño o un adolescente, al ${numbersOf('Niñas, niños')}.`;
-/** Who sees whoever is hurt by somebody. A service that leaves the directory leaves this too. */
-const WHO_SEES_THEM = ['violencia-de-genero-mides', 'inau-maltrato-y-abuso'];
-const pagesIfHurt = (): From[] =>
-  WHO_SEES_THEM.flatMap((slug) => serviceBySlug(slug) ?? []).map(({ slug, name }) => ({ href: `/servicios/${slug}`, title: name }));
+  `Si alguien te amenaza o te lastima: **911**. Si sos mujer y es tu pareja, tu ex o alguien de tu familia, también al ${numbersOf(WOMEN_LINE)}. Por una niña, un niño o un adolescente, al ${numbersOf(CHILDREN_LINE)}.`;
+const pagesIfHurt = (): From[] => whoSeesThem().map(({ slug, name }) => ({ href: `/servicios/${slug}`, title: name }));
 const uniqueOf = (pages: From[], most: number) =>
   [...new Map(pages.map((page) => [page.href.split('#')[0], page])).values()].slice(0, most);
 /** Written by us: nobody in danger waits for a model, nor reads what it makes up. `violence`: somebody threatens or hurts them. */
