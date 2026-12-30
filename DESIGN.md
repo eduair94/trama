@@ -14,8 +14,10 @@ typography:
   display: Rambla
   text: Atkinson Hyperlegible Next
 rounded:
+  tick: 0.375rem
   control: 0.625rem
   card: 1rem
+  sheet: 1.5rem
 ---
 
 # Design
