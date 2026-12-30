@@ -12,13 +12,19 @@ jobs:
       fail-fast: false
       matrix:
         form: [mobile, desktop]
+        # The home page, every door it opens, and some pages of other kinds.
+        pages:
+          - / /ayuda /datos /noticias /seguimiento/vilardebo
+          - /que-hacer /servicios /psiquiatras /trastornos /adicciones
+          - /familias /beneficios /asistente /contacto /internacion
     steps:
       - name: Measure
         env:
           FORM: ${{ matrix.form }}
+          PAGES: ${{ matrix.pages }}
         run: |
           [ "$FORM" = desktop ] && preset=--preset=desktop
-          for page in / /ayuda /datos /noticias /seguimiento/vilardebo; do
+          for page in $PAGES; do
             for run in 1 2 3; do
               for try in 1 2 3; do
                 xvfb-run -a npx --yes lighthouse@13 "https://tramasalud.uy$page" $preset --quiet --output=json \
