@@ -94,7 +94,7 @@ export default function Research() {
             action="/investigacion/trabajos"
             filters={{}}
             addressOf={worksAddress}
-            search={{ label: 'Buscar por título, autor o revista', example: 'Esquizofrenia, liceos, Vilardebó…' }}
+            search={{ label: 'Título, autor o revista', example: 'Esquizofrenia, liceos, Vilardebó…' }}
           />
           <Inside href="/investigacion/trabajos" alone>
             Ver todos, con filtros por edad, método y departamento

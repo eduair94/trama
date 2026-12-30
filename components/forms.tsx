@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { input } from './search-input';
 import { cx } from './cx';
+import { input, SearchInput } from './search-input';
+import { Button } from './ui';
 
 export { input };
 
@@ -36,6 +37,21 @@ export const Field = ({
     </div>
   );
 };
+
+/**
+ * A box for words with its button beside it, or under it when the letters are too big for both. The width of the box
+ * decides that, never the one of its label: the button would change rows when the font arrives.
+ */
+export const SearchRow = ({ label, onField, ...box }: { label: string; onField?: boolean } & ComponentProps<typeof SearchInput>) => (
+  <div className="flex max-w-text flex-wrap items-end gap-2">
+    <div className="min-w-0 flex-1 basis-[10rem]">
+      <Field label={label}>{(ids) => <SearchInput {...ids} {...box} />}</Field>
+    </div>
+    <Button strong={!onField} onField={onField} className="min-h-12">
+      Buscar
+    </Button>
+  </div>
+);
 
 /** Where a reader writes their address, with an example of one. */
 export const MailBox = (props: ComponentProps<'input'>) => (

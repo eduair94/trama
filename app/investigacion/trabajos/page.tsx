@@ -58,7 +58,7 @@ export default async function Works({ searchParams }: { searchParams: Search }) 
           action="/investigacion/trabajos"
           filters={filters}
           addressOf={worksAddress}
-          search={{ label: 'Buscar por título, autor o revista', example: 'Esquizofrenia, liceos, Vilardebó…' }}
+          search={{ label: 'Título, autor o revista', example: 'Esquizofrenia, liceos, Vilardebó…' }}
           questions={QUESTIONS}
         />
         <Small muted role="status" className="my-4 border-t border-hair pt-4">

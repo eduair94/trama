@@ -105,3 +105,25 @@ test('the way back over the title leads to the list, and search engines read the
   await page.getByRole('navigation', { name: 'Dónde estás' }).getByRole('link', { name: 'Beneficios' }).click();
   await expect(page).toHaveURL(/\/beneficios$/);
 });
+
+// It went to a row of its own when the font arrived and the label took more room than before, and moved the page with it.
+test('the button of a search stays beside its box, whatever its label says', async ({ page }) => {
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 780 });
+    for (const path of ['/investigacion/trabajos', '/servicios', '/buscar']) {
+      await page.goto(path);
+      const form = page.locator('main').getByRole('search').first();
+      const between = () =>
+        form.evaluate((node) => {
+          const [box, button] = ['input[type=search]', 'button:not([aria-haspopup])'].map((one) => node.querySelector(one)!);
+          return Math.round(box!.getBoundingClientRect().bottom - button!.getBoundingClientRect().bottom);
+        });
+      expect(await between(), `${path} at ${width}`).toBe(0);
+      await form
+        .locator('label')
+        .first()
+        .evaluate((label) => label.append(' y muchas palabras más de las que entran'));
+      expect(await between(), `${path} at ${width}, with a long label`).toBe(0);
+    }
+  }
+});
