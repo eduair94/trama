@@ -14,6 +14,14 @@ const ORIGINAL: Source = {
   url: 'https://www.impo.com.uy/bases/leyes-originales/19529-2017/38',
 };
 const BUDGET: Source = { name: 'Ley 20.446, artículo 381', url: 'https://www.impo.com.uy/bases/leyes-originales/20446-2025/381' };
+const LAW_20585: Source = {
+  name: 'Parlamento, Ley 20.585, promulgada el 24/12/2026',
+  url: 'https://parlamento.gub.uy/documentosyleyes/ficha-asunto/171530',
+};
+const LAW_20585_TEXT: Source = {
+  name: 'Parlamento, Repartido 736 (2026), texto aprobado',
+  url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',
+};
 /** The official site has one address per article. */
 const article = (number: number): Source => ({ name: `Ley 19.529, artículo ${number}`, url: `${LAW_URL}/${number}` });
 const decree = (number: number): Source => ({ name: `Decreto 226/018, artículo ${number}`, url: `${DECREE.url}/${number}` });
@@ -231,5 +239,10 @@ export const LAW_HISTORY: { day: string; text: string; sources: Source[] }[] = [
     day: '2025-12-16',
     text: 'La Ley de Presupuesto cambia el artículo 38: el límite pasa a 2029 y desaparece la frase que prohibía internar en los asilos existentes.',
     sources: [BUDGET, ORIGINAL],
+  },
+  {
+    day: '2026-12-24',
+    text: 'La Ley 20.585 cambia otra vez el artículo 38: vuelve la prohibición de internar en los asilos existentes y el límite sigue en 2029.',
+    sources: [LAW_20585, LAW_20585_TEXT],
   },
 ];

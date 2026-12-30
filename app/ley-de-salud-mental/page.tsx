@@ -66,8 +66,8 @@ export default function Law() {
             </ul>
             {part === 'cierre' && (
               <p className="max-w-text">
-                Hasta 2025 la ley también prohibía internar en los asilos existentes. En diciembre de 2026 el Parlamento aprobó volver a
-                poner esa prohibición en el artículo 38, pero todavía no encontramos su promulgación.{' '}
+                La ley también prohíbe internar en los asilos que ya existen. Esa prohibición había salido del artículo 38 a fines de 2025 y
+                volvió con la Ley 20.585, promulgada el 24 de diciembre de 2026.{' '}
                 <Inside href="/seguimiento/vilardebo">El detalle, y qué pasa con el Hospital Vilardebó</Inside>.
               </p>
             )}

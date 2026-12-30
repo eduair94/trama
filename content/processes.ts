@@ -15,6 +15,12 @@ const REPLY_1846 = {
   url: 'https://www.gub.uy/ministerio-salud-publica/institucional/informacion-gestion/informes-sobre-solicitudes-acceso-informacion-publica-2026-375',
 };
 
+/** Its text at the official site (impo.com.uy/bases/leyes/20585-2026) was still closed to the public on 30 December 2026. */
+const LAW_20585 = {
+  name: 'Parlamento, ficha del asunto 171530, Ley 20.585 (promulgada el 24/12/2026)',
+  url: 'https://parlamento.gub.uy/documentosyleyes/ficha-asunto/171530',
+};
+
 export const PROCESSES: Process[] = [
   {
     slug: 'vilardebo',
@@ -22,15 +28,16 @@ export const PROCESSES: Process[] = [
     searchTitle: 'Vilardebó: cierre como hospital psiquiátrico y plazos',
     symbol: 'casa',
     summary: 'El MSP le pidió a ASSE un plan para que deje de ser un hospital sólo psiquiátrico. La ley pone 2029 como límite.',
-    checkedOn: '2026-12-25',
+    checkedOn: '2026-12-30',
     sensitive: true,
     plain: [
       'El 21 de diciembre de 2026 el Ministerio de Salud Pública le pidió a ASSE un plan para que el Hospital Vilardebó deje de funcionar como hospital exclusivamente psiquiátrico.',
-      'La ordenanza no pone una fecha de cierre: pone plazos para presentar planes e informes. El límite que marca la ley es el año 2029.',
+      'La ordenanza no pone una fecha de cierre: pone plazos para presentar planes e informes. El 29 de diciembre el Ministerio dijo que el cierre va a ser en 2027. El límite que marca la ley es el año 2029.',
+      'Desde el 24 de diciembre hay una ley nueva, la 20.585, que vuelve a prohibir internar en los asilos que ya existen.',
     ],
     pro: [
       'La Ordenanza 1436/2026 solicita a ASSE un plan de continuidad asistencial en un máximo de 10 días, informes de avance cada 30 días y, en hasta 120 días desde la notificación, el plan de acción 2027 para el cese de actividades como establecimiento monovalente.',
-      'El tope vigente surge del artículo 38 de la Ley 19.529 en la redacción del artículo 381 de la Ley 20.446, que lo llevó de 2025 a 2029. Un proyecto sancionado el 15 de diciembre de 2026 mantiene 2029 y repone la prohibición de internar en los asilos existentes.',
+      'El tope vigente surge del artículo 38 de la Ley 19.529 en la redacción del artículo 381 de la Ley 20.446, que lo llevó de 2025 a 2029. La Ley 20.585, promulgada el 24 de diciembre de 2026, sustituye otra vez el artículo 38: mantiene 2029 y repone la prohibición de internar en los asilos existentes.',
     ],
     milestones: [
       {
@@ -59,7 +66,7 @@ export const PROCESSES: Process[] = [
         kind: 'fact',
         title: 'El Parlamento aprueba reponer la prohibición de internar en los asilos existentes',
         detail:
-          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25. Al 29 de diciembre de 2026 no está en la lista de leyes promulgadas del Parlamento.',
+          'Un proyecto de artículo único sustituye otra vez el artículo 38: repone la prohibición de internar en los asilos existentes y mantiene el límite de 2029. Diputados lo aprobó con 79 votos en 79. El Senado lo había aprobado el 18 de agosto de 2026, con 25 en 25.',
         sources: [
           {
             name: 'Cámara de Representantes, video de la sesión del 15/12/2026, desde 5:56:23',
@@ -72,10 +79,6 @@ export const PROCESSES: Process[] = [
           {
             name: 'Parlamento, Repartido 736 de la Cámara de Representantes (2026)',
             url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',
-          },
-          {
-            name: 'Parlamento, leyes promulgadas (consultado el 29/12/2026)',
-            url: 'https://parlamento.gub.uy/index.php/actividad-parlamentaria/documentos/leyes-promulgadas',
           },
         ],
       },
@@ -118,13 +121,31 @@ export const PROCESSES: Process[] = [
         ],
       },
       {
+        date: '2026-12-24',
+        kind: 'fact',
+        title: 'Se promulga la Ley 20.585: vuelve la prohibición de internar en los asilos existentes',
+        detail:
+          'Es el proyecto que el Parlamento aprobó el 15 de diciembre. El Código Civil dice que las leyes obligan desde que se promulgan, y que la promulgación se da por sabida a los diez días. La prohibición nombra a los "establecimientos asilares existentes"; para los hospitales sólo psiquiátricos, como el Vilardebó, habla de transformarlos y de un cronograma de cierre.',
+        sources: [
+          LAW_20585,
+          {
+            name: 'Parlamento, Repartido 736 de la Cámara de Representantes (2026), con el texto aprobado',
+            url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',
+          },
+          { name: 'IMPO, Código Civil, artículo 1', url: 'https://www.impo.com.uy/bases/codigo-civil/16603-1994/1' },
+        ],
+      },
+      {
         date: '2026-12-29',
-        kind: 'promise',
+        kind: 'fact',
         title: 'El MSP y ASSE van a la Comisión de Salud de Diputados',
         detail:
-          'Empieza a la hora 11, aunque el Parlamento está en receso. La pidieron Nibia Reisch (Partido Colorado) y José Luis Satdjian (Partido Nacional) por el homicidio en el hospital, la contratación de camas de salud mental y el seguimiento del protocolo de intentos de suicidio y salud mental. Estaba prevista para el 22 de diciembre y se pasó al 29.',
-        owner: 'MSP y ASSE',
+          'La directora general de la Salud, Laura Llambí, dijo que el Vilardebó deja de funcionar como hospital sólo psiquiátrico durante 2027. El presidente de ASSE, Álvaro Danza, calculó dos o tres meses, por lo menos, para la investigación administrativa del homicidio; una parte de la reunión fue reservada. La habían pedido Nibia Reisch (Partido Colorado) y José Luis Satdjian (Partido Nacional) por el homicidio en el hospital, la contratación de camas de salud mental y el seguimiento del protocolo de intentos de suicidio y salud mental.',
         sources: [
+          {
+            name: 'Montevideo Portal, 29/12/2026',
+            url: 'https://www.montevideo.com.uy/auc.aspx?987152',
+          },
           {
             name: 'Montevideo Portal, 26/12/2026',
             url: 'https://www.montevideo.com.uy/auc.aspx?986819',
@@ -140,14 +161,23 @@ export const PROCESSES: Process[] = [
         ],
       },
       {
-        date: '2026-12-31',
+        date: '2027-01-07',
         kind: 'promise',
         title: 'Plan de ASSE para asegurar la continuidad de la atención',
         detail:
-          'ASSE tiene que decir cómo sigue la atención mientras se hace el cambio. La fecha es una cuenta nuestra: 10 días corridos desde el 21 de diciembre. La ordenanza no aclara si son corridos o hábiles.',
+          'ASSE tiene que decir cómo sigue la atención mientras se hace el cambio. La ordenanza le da 10 días y no aclara si son corridos o hábiles. El 29 de diciembre, después de la reunión en Diputados, la prensa informó que vencen el 7 de enero. Antes contábamos acá el 31 de diciembre.',
         owner: 'ASSE',
-        estimated: true,
-        sources: [{ name: 'Ordenanza 1436/2026 del MSP, 21/12/2026', url: ORDER_1436 }],
+        sources: [
+          { name: 'Ordenanza 1436/2026 del MSP, 21/12/2026', url: ORDER_1436 },
+          {
+            name: 'Subrayado, 29/12/2026',
+            url: 'https://www.subrayado.com.uy/msp-reafirmo-vigencia-del-plazo-cerrar-el-vilardebo-casaretto-es-imposible-que-se-corto-plazo-n1027222',
+          },
+          {
+            name: 'Montevideo Portal, 29/12/2026',
+            url: 'https://www.montevideo.com.uy/auc.aspx?987152',
+          },
+        ],
       },
       {
         date: '2027-01-20',
@@ -173,13 +203,15 @@ export const PROCESSES: Process[] = [
         date: '2029',
         kind: 'promise',
         title: 'Límite legal para terminar el cierre de asilos y monovalentes',
-        detail: 'La ley solo dice "el año 2029". El límite vale para todo el cronograma de cierre del país, no solo para el Vilardebó.',
+        detail:
+          'La ley sólo dice "el año 2029", y la Ley 20.585 lo mantiene. El límite vale para todo el cronograma de cierre del país, no sólo para el Vilardebó.',
         owner: 'Poder Ejecutivo, MSP y ASSE',
         sources: [
           {
-            name: 'IMPO, Ley 19.529, artículo 38 vigente (consultado el 29/12/2026)',
+            name: 'IMPO, Ley 19.529, artículo 38 (el 30/12/2026 todavía sin el cambio de la Ley 20.585)',
             url: 'https://www.impo.com.uy/bases/leyes/19529-2017',
           },
+          LAW_20585,
         ],
       },
     ],
@@ -217,6 +249,14 @@ export const PROCESSES: Process[] = [
         },
       },
       {
+        who: 'Federico Casaretto, diputado del Partido Nacional',
+        says: 'Dice que es "absolutamente imposible" cerrar el hospital a corto plazo, por la dificultad de reubicar a quienes están internados.',
+        source: {
+          name: 'Montevideo Portal, 29/12/2026',
+          url: 'https://www.montevideo.com.uy/auc.aspx?987152',
+        },
+      },
+      {
         who: 'Sociedad de Psiquiatría del Uruguay (SPU), Sandra Romano',
         says: 'Dice que el anuncio va en línea con la ley, que no los convocaron y que todavía no conocen el proceso. Son declaraciones a la prensa, no un comunicado.',
         source: {
@@ -234,11 +274,11 @@ export const PROCESSES: Process[] = [
       },
     ],
     unknowns: [
-      'Si ASSE ya presentó el plan de los 10 días. Al 29 de diciembre de 2026 no lo encontramos en ninguna página que abrimos, y el plazo todavía no venció.',
+      'Si ASSE ya presentó el plan de los 10 días. Al 30 de diciembre de 2026 no lo encontramos en ninguna página que abrimos, y el plazo todavía no venció.',
       'En qué fecha se notificó la ordenanza a ASSE. De eso depende el día exacto en que vencen los 120 días.',
-      'Si los plazos se cuentan en días corridos o hábiles.',
+      'Cómo se cuentan los 120 días y los informes de cada 30. El 7 de enero que se informó para el primer plan no son diez días corridos desde el 21 de diciembre.',
       'Quiénes integran el comité de seguimiento. La ordenanza dice ASSE y Dirección General de la Salud del MSP. Según Búsqueda (23/12/2026), todavía se estaba armando.',
-      'A dónde van a ir las personas que hoy están internadas. Diario La R (23/12/2026) habla de unas 300, y según Danza la mitad está en situación de calle.',
+      'A dónde van a ir las personas que hoy están internadas. Según Llambí son entre 310 y 320, y unas 160 están ahí por situaciones judiciales. Según Danza, la mitad viene de situación de calle (Montevideo Portal, 29/12/2026).',
       'Cuánto cuesta el cambio y con qué recursos se hace.',
     ],
   },

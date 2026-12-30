@@ -11,7 +11,32 @@ export interface Correction {
 const FIRST_CHECK = '2026-12-26T00:00:00.000Z';
 /** When the writer starts to receive the verified facts: what the second look at every story found is written with them. */
 const WITH_FACTS = '2026-12-26T01:00:00.000Z';
+/** Ley 20.585 was promulgated on December 24, but we read it in Parliament's file on the 30th. */
+const LAW_PROMULGATED = '2026-12-30T08:30:00.000Z';
+const LAW_DETAIL =
+  'El Poder Ejecutivo la promulgó el 24 de diciembre de 2026: es la Ley 20.585. Vuelve a prohibir internar en los establecimientos asilares existentes y mantiene 2029 como límite para cerrarlos.';
 export const CORRECTIONS: Correction[] = [
+  {
+    day: '2026-12-30',
+    page: '/noticias/homicidio-en-el-vilardebo-lustemberg-y-danza-dieron-explicaciones-en',
+    title: 'La ley que prohíbe internar en los asilos existentes ya está promulgada',
+    detail: `La nota decía que al 29 de diciembre la ley aprobada el 15 de diciembre no figuraba como promulgada. ${LAW_DETAIL}`,
+    rewrite: LAW_PROMULGATED,
+  },
+  {
+    day: '2026-12-30',
+    page: '/noticias/el-observatorio-del-sistema-de-salud-pide-crear-la-red-que-reemplace-a',
+    title: 'La ley que prohíbe internar en los asilos existentes ya está promulgada',
+    detail: `La nota decía que al 25 de diciembre el proyecto aprobado el 15 de diciembre no figuraba promulgado. ${LAW_DETAIL}`,
+    rewrite: LAW_PROMULGATED,
+  },
+  {
+    day: '2026-12-30',
+    page: '/noticias/diputados-dio-sancion-definitiva-el-proyecto-que-prohibe-nuevas',
+    title: 'La ley que prohíbe internar en los asilos existentes ya está promulgada',
+    detail: `La nota decía que al 25 de diciembre el proyecto no figuraba promulgado. ${LAW_DETAIL}`,
+    rewrite: LAW_PROMULGATED,
+  },
   {
     day: '2026-12-25',
     page: '/noticias/recibimos-y-publicamos-comunicado-sobre-el-derecho-a-visitas-en-las',
