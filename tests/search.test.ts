@@ -521,6 +521,8 @@ describe('with the pages of /temas in the database', () => {
     'me tomé 20 tranquinal',
     'tomé todo el zoloft',
     'me tomé un blister de prozac',
+    'tomé todo el trankimazin',
+    'me tomé un blister de Trankimazin',
   ];
   const medicines = () => findArticles({ category: 'medicacion', size: 100 }).articles.map(({ slug }) => articlePath(slug));
   beforeAll(async () => {
@@ -532,9 +534,15 @@ describe('with the pages of /temas in the database', () => {
     ['zoloft', '/temas/sertralina-para-que-sirve'],
     ['alplax', '/temas/alprazolam-para-que-sirve'],
     ['tranquinal', '/temas/alprazolam-para-que-sirve'],
+    ['trankimazin', '/temas/alprazolam-para-que-sirve'],
+    ['xanax', '/temas/alprazolam-para-que-sirve'],
   ])('a medicine is found by its name and by its brand: %s', (q, href) => {
     expect(first(q)).toBe(href);
     expect(medicines().length).toBeGreaterThan(2);
+  });
+  test.each(['xanax', 'alplax', 'tranquinal', 'trankimazin'])('the same danger level for each brand of alprazolam: %s', (brand) => {
+    expect(inClearDanger(`me tomé 20 ${brand}`)).toBe(true);
+    expect(inDanger(`para qué sirve ${brand}`)).toBe(false);
   });
   test('what people search to reach them is not taken for danger', () => {
     const searches = allArticles().flatMap((article) => (article.category === 'medicacion' ? article.searches : []));
@@ -615,6 +623,7 @@ describe('somebody is hurt by somebody else', () => {
     'violencia laboral',
     'violencia en el trabajo',
     'mi mujer controla su peso',
+    'me pegó el trankimazin',
     'mi pareja me dejó',
     'mi pareja no me deja dormir',
     'control del estrés',
