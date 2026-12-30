@@ -1353,7 +1353,7 @@ html:has(.reader-bar) {
 /*
  * The vertical rhythm of a block: its container sets it, not each child. Preflight already leaves every margin at zero.
  * A title sits closer to its text than to what is above it, and never closer than two texts are to each other.
- * A lone link is left out: its 44 px target already brings the space. Any `mt-*` on a child wins: utilities come later.
+ * A lone link that is only words is left out: its 44 px target already brings the space. Any `mt-*` on a child wins: utilities come later.
  */
 @layer components {
   /* What a list is narrowed with never touches the list: the space is of the piece, so that no page can forget it. */
@@ -1373,8 +1373,11 @@ html:has(.reader-bar) {
   .stack > * + :is(h3, h4, h5) {
     margin-top: --spacing(5);
   }
-  /* A button is not one more line of the text or the list above it. */
-  .stack > :is(ul, ol) + :has(> .action) {
+  /* A button is not one more line of the text or the list above it. After a title, the space is the one of titles. */
+  .stack > :where(:not(.filters, h1, h2, h3, h4, h5, dt)) + .action {
+    margin-top: --spacing(2.5);
+  }
+  .stack > :is(ul, ol) + :is(.action, :has(> .action)) {
     margin-top: --spacing(4);
   }
   .stack > p:not(:has(> .action)) + :has(> .action) {

@@ -195,6 +195,21 @@ const crampedTitles = () =>
       return gap(title, first) <= gap(first, second);
     })
     .map((title) => title.textContent);
+/** Buttons that touch what is above them: a button is not one more line of the text. */
+const gluedButtons = () =>
+  [...document.querySelectorAll<HTMLElement>('main .action')].flatMap((button) => {
+    let under: Element = button;
+    while (!under.previousElementSibling && under.parentElement && !under.parentElement.matches('main, li, section'))
+      under = under.parentElement;
+    const above = under.previousElementSibling;
+    if (!button.checkVisibility() || !above?.checkVisibility()) return [];
+    const range = document.createRange();
+    range.selectNodeContents(above);
+    const bottom = Math.max(...[above.getBoundingClientRect(), ...range.getClientRects()].map((box) => box.bottom));
+    const gap = Math.round(button.getBoundingClientRect().top - bottom);
+    // Far below zero, they are side by side.
+    return gap < 8 && gap > -20 ? [`${gap}px: ${button.textContent}`] : [];
+  });
 
 for (const view of VIEWS)
   for (const scheme of ['light', 'dark'] as const)
@@ -224,6 +239,7 @@ for (const view of VIEWS)
             .toEqual([]);
           expect.soft(await page.evaluate(overflowing)).toEqual([]);
           expect.soft(await page.evaluate(crampedTitles)).toEqual([]);
+          expect.soft(await page.evaluate(gluedButtons)).toEqual([]);
           expect.soft(await page.evaluate(repeatedIds)).toEqual([]);
           expect.soft(errors).toEqual([]);
           // The strip of the four sites is everywhere but beside the phone numbers.
