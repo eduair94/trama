@@ -34,7 +34,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_39b2f7080ec5646a61e5652da94b6a88'],
       },
       {
-        text: 'En cuidados paliativos pediátricos, las señales de ansiedad llegaban a 64,9 % de los cuidadores y las de depresión a 44,3 %.',
+        text: 'En cuidados paliativos pediátricos, casi dos de cada tres cuidadores tenían señales de ansiedad, y 44,3 %, de depresión.',
         works: ['UY_aafde1182340e60e27f634ef3e38e5f7'],
       },
       {
@@ -59,6 +59,7 @@ export const SYNTHESES: Synthesis[] = [
       'De la ayuda sabemos mucho menos. El programa a domicilio es alentador, pero midió sólo a sus participantes. No encontramos un trabajo uruguayo que pruebe un apoyo para cuidadores con un grupo de comparación.',
     ],
     limits: [
+      'En el trabajo de cuidados paliativos, el resumen dice 64,9 % de ansiedad y su tabla, 62,9 % (44 de 70). La diferencia no cambia lo que muestra.',
       'Una prueba rápida positiva es una señal y no un diagnóstico. Sobrecarga, agotamiento, ansiedad y depresión son cosas distintas.',
       'Son grupos chicos de servicios concretos. Quienes cuidan sin contacto con un servicio pueden estar mejor o peor.',
       'En el programa a domicilio, las parejas que no llegaron al final pueden haber estado peor. Y sin comparar no se sabe qué parte de la mejora se debe al programa.',
@@ -91,7 +92,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['researchgate:269875483'],
       },
       {
-        text: 'En Canelones, la mayoría de los familiares ya sospechaba una dificultad del niño, y valoró mal cómo le comunicaron el diagnóstico. Algunos profesionales tenían poca o ninguna formación para hacerlo.',
+        text: 'En Canelones, la mayoría de los familiares ya sospechaba una dificultad del niño, y valoró mal varios aspectos de cómo le comunicaron el diagnóstico. Algunos profesionales tenían poca o ninguna formación para hacerlo.',
         works: ['openalex:W7167171053'],
       },
     ],
@@ -103,7 +104,7 @@ export const SYNTHESES: Synthesis[] = [
       'Las demoras se cuentan desde momentos distintos: la preocupación de quien cuida en un caso, los primeros síntomas en el otro.',
       'Los 24 meses y la lista de espera son de seis países juntos, y no encontramos el dato de Uruguay por separado.',
       'El dato de demencia es de 2014 y pudo cambiar.',
-      'El trabajo de Canelones trata de varios diagnósticos de la infancia y no sólo de autismo.',
+      'El trabajo de Canelones trata de varios diagnósticos de la infancia y no sólo de autismo. Son 15 entrevistas en una sola escuela especial.',
     ],
     use: 'A las familias, para insistir con lo que notan y anotar desde cuándo. A los servicios, para medir los meses entre la primera consulta y el diagnóstico, y para formar a quien lo comunica.',
     gap: 'tiempos-de-espera',
@@ -118,11 +119,11 @@ export const SYNTHESES: Synthesis[] = [
         works: ['openalex:W4296192922'],
       },
       {
-        text: 'En ASSE, 49 personas estaban mejor a los tres meses de empezar. En una clínica, 17 personas con síntomas obsesivos tuvieron puntajes distintos antes y después.',
+        text: 'En ASSE empezaron 49 personas. A los tres meses casi todas se midieron otra vez: tenían algo menos de síntomas, y su calidad de vida no cambió de manera clara. En una clínica, 17 personas con síntomas obsesivos tuvieron puntajes distintos antes y después.',
         works: ['UY_eeae974c07e716bbc2c4225ed4e103ce', 'openalex:W4401420534'],
       },
       {
-        text: 'Cuando se sorteó a veintinueve sobrevivientes de cáncer entre una psicoterapia y un grupo de comparación, quienes la recibieron mejoraron. Pero frente al otro grupo sólo una de las mejoras fue clara.',
+        text: 'Cuando se sorteó a veintinueve sobrevivientes de cáncer entre una psicoterapia y un grupo de comparación, quienes la recibieron mejoraron en varias medidas. Frente al otro grupo, dos mejoras fueron claras: más cambios positivos después de lo vivido y menos ansiedad. En el malestar general, la depresión y el estrés postraumático, la diferencia no fue clara.',
         works: ['UY_d8b8323fea49b53aa904c018e5921bdb'],
       },
       {
@@ -157,11 +158,11 @@ export const SYNTHESES: Synthesis[] = [
         works: ['spu:2019-satisfaccion-de-los-usuarios-internados-en-hospital'],
       },
       {
-        text: 'En el mismo hospital, un investigador entrevistó a cuarenta personas internadas por alcohol. Veintidós estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
+        text: 'En el mismo hospital, un investigador entrevistó a cuarenta personas internadas por consumo de alcohol, solo o con otras sustancias. Veintidós estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
         works: ['spu:2022-abordar-a-la-persona-entre-trayectorias-alcoholicas-y', 'UY_c636ec8fe2005e4ae4fd3bacb852accd'],
       },
       {
-        text: 'En el primer nivel de ASSE, los cuestionarios de 49 personas mostraron una satisfacción alta. Los autores proponen usarla como señal de calidad.',
+        text: 'En el primer nivel de ASSE, casi todas las personas que contestaron un cuestionario a los tres meses estaban satisfechas o muy satisfechas. La tesis propone usarla como una señal de calidad, y aclara que no alcanza para medir la calidad general de un servicio.',
         works: ['UY_eeae974c07e716bbc2c4225ed4e103ce'],
       },
     ],
@@ -279,7 +280,7 @@ export const SYNTHESES: Synthesis[] = [
     ],
     limits: [
       'Son entrevistas: muestran cómo se vive y no cuántas personas lo viven así.',
-      'Dos de los cuatro trabajos son de los mismos autores y pueden compartir entrevistas.',
+      'Dos de los cuatro trabajos son de los mismos autores y, por lo que describen, parten de las mismas diecinueve personas: cuentan como uno.',
       'Quien acepta una entrevista puede ser quien ya logra hablar.',
     ],
     use: 'A quien perdió a alguien, para saber que otras personas también contaron vergüenza y que se puede pedir compañía. A quien está cerca, para acercarse temprano y sin juzgar.',
@@ -438,7 +439,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_6c934651a068b46d00e4b924b31bca7f'],
       },
       {
-        text: 'Entre los niños internados en el Pereira Rossell que usaban psicofármacos, tomaban más de uno 21 de 46 en 2014 y 47 % en 2023. Los autores del segundo trabajo concluyen que esa combinación aumentó, y que el control no es el correcto.',
+        text: 'Entre los niños internados en el Pereira Rossell que usaban psicofármacos, tomaban más de uno 21 de los 43 con ese dato en 2014 y 47 % en 2023. Los autores del segundo trabajo concluyen que esa combinación aumentó, y que el control no es el correcto.',
         works: ['UY_88e3d91a8406567a4c2be5d81793c44b', 'openalex:W4411724354'],
       },
       {
@@ -493,7 +494,8 @@ export const SYNTHESES: Synthesis[] = [
     limits: [
       'Los análisis no son iguales, y no se comparan entre sí. Dos miran la primera materia fecal del recién nacido y uno, la sangre de la madre y del bebé, con otros puntos de corte.',
       'En ese último, los autores no saben por qué los recién nacidos tenían valores más altos que sus madres.',
-      'El 6 % es sólo del último tercio, y las otras cifras son de todo el embarazo. Tampoco es firme: en otra parte del mismo trabajo, el total de Uruguay y Brasil es 13,2 %. Aun así, la distancia con el análisis es grande.',
+      'El 6 % es sólo del último tercio. Las otras cifras declaradas son de todo el embarazo, y el análisis de la primera materia fecal muestra sólo la segunda mitad. El 6 % tampoco es firme: en otra parte del mismo trabajo, el total de Uruguay y Brasil es 13,2 %. Aun así, la distancia con el análisis es grande.',
+      'El resultado depende del límite que se use: en el Pereira Rossell, con uno más alto, los positivos bajan de 49,78 % a 12,78 %.',
       'Sin un análisis en 2013 y 2016, un aumento real sigue siendo posible.',
       'Un resultado positivo no dice cuánto ni cuántas veces.',
     ],

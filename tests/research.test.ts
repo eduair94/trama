@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { EXCEPTIONS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
@@ -7,6 +10,7 @@ import {
   areOfAuthor,
   findWorks,
   markOf,
+  placesOf,
   relatedTo,
   RESEARCH,
   signedBy,
@@ -228,6 +232,14 @@ describe('reading the catalogs', () => {
     // Our own words are not the ones of its authors, however long.
     const theirs = standIn({ ...WORKS[0]!, id: 'researchgate:7', about: abstract });
     expect(await writtenFrom({ methods: [] }, theirs)).toBeUndefined();
+    // Its document is theirs, and a case is not told from it.
+    const folder = mkdtempSync(join(tmpdir(), 'trama-'));
+    writeFileSync(join(folder, `${markOf('researchgate:7')}.json`), JSON.stringify({ text: 'El documento.' }));
+    vi.stubEnv('TRAMA_TEXTS', folder);
+    expect(await writtenFrom({ methods: [] }, theirs)).toEqual({ text: 'El documento.', isWhole: true });
+    expect(await writtenFrom({ methods: ['caso'] }, theirs)).toBeUndefined();
+    vi.unstubAllEnvs();
+    rmSync(folder, { recursive: true });
     answering(() => Promise.reject(new Error('timeout')));
     expect(await writtenFrom({ methods: [] }, old)).toBeUndefined();
     answering(() => Promise.resolve(new Response('', { status: 503 })));
@@ -713,4 +725,16 @@ describe('the pages that a run writes', () => {
     expect(all).toHaveLength(52);
     expect(all).not.toContain('whole');
   });
+});
+
+test('the document that Colibrí has is offered by its name, also when the work is only known by ResearchGate', () => {
+  const file = 'https://www.colibri.udelar.edu.uy/items/1';
+  const labelsOf = (rest: Partial<Work>) => placesOf({ ...WORKS[0]!, researchgate: { id: '5' }, ...rest }).map(({ label }) => label);
+  expect(labelsOf({ url: 'https://doi.org/10.1/a', file })).toEqual([
+    'Leer el trabajo original',
+    'Bajarlo de Colibrí',
+    'Su ficha en ResearchGate',
+  ]);
+  expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file })).toEqual(['Bajarlo de Colibrí', 'Su ficha en ResearchGate']);
+  expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file: undefined })).toEqual(['Su ficha en ResearchGate']);
 });

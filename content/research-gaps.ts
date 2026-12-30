@@ -68,7 +68,7 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'psicoterapia', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'Hay mucha reflexión clínica y pocos resultados medidos. Los estudios con comparación son de grupos puntuales, como sobrevivientes de cáncer. Dos midieron antes y después en servicios de salud y encontraron mejoras, sin grupo de comparación: uno con 49 usuarios del primer nivel de ASSE, a los tres meses, y otro con jóvenes de cuatro servicios, donde muchos abandonaron. Un programa del Hospital de Clínicas volvió a ver a sus pacientes después del alta, y la mayoría dijo que mantenía sus logros, al menos en parte. Se publicó en 2005 y tampoco comparó.',
+      'Hay mucha reflexión clínica y pocos resultados medidos. Los estudios con comparación son de grupos puntuales, como sobrevivientes de cáncer. Dos midieron antes y después en servicios de salud y encontraron mejoras, sin grupo de comparación: uno en el primer nivel de ASSE, donde empezaron 49 usuarios y 45 se midieron otra vez a los tres meses, con mejoras pequeñas, y otro con jóvenes de cuatro servicios, donde muchos abandonaron. Un programa del Hospital de Clínicas volvió a ver a sus pacientes después del alta, y la mayoría dijo que mantenía sus logros, al menos en parte. Se publicó en 2005 y tampoco comparó.',
     works: [
       'openalex:W4296192922',
       'UY_eeae974c07e716bbc2c4225ed4e103ce',
@@ -445,7 +445,7 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 6 },
     ],
     found:
-      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que vuelve a ver a las personas al año, con 22 participantes y varias sustancias, y dos para dejar de fumar. En el Vilardebó, veintidós de cuarenta personas internadas por alcohol estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
+      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que empezó con 22 participantes por varias sustancias y volvió a ver a 18 al año, y dos para dejar de fumar. En el Vilardebó, veintidós de cuarenta personas internadas por consumo de alcohol, solo o con otras sustancias, estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
     works: [
       'UY_d2af9661ea68448741cf80c4b90a4acb',
       'spu:2022-abordar-a-la-persona-entre-trayectorias-alcoholicas-y',

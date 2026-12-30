@@ -665,12 +665,12 @@ export async function writtenFrom(
   work: Pick<Work, 'methods' | 'researchgate'>,
   found: Found,
 ): Promise<{ text: string; file?: string; isWhole?: true; isLate?: true } | undefined> {
-  if (found.isStandIn) return undefined;
-  const abstract = found.isFromFile ? '' : found.abstract;
+  const abstract = found.isFromFile || found.isStandIn ? '' : found.abstract;
   // The file of a clinical case tells of somebody far more than its abstract does.
-  if (work.methods.includes('caso')) return { text: abstract };
+  if (work.methods.includes('caso')) return found.isStandIn ? undefined : { text: abstract };
   const whole = await wholeOf({ ...found, researchgate: work.researchgate });
   if (whole) return { text: essence(whole.text), file: whole.file, isWhole: true };
+  if (found.isStandIn) return undefined;
   if (abstract.length >= ENOUGH) return { text: abstract.slice(0, 7200), ...(whole === undefined && { isLate: true as const }) };
   return whole === null ? { text: '' } : undefined;
 }

@@ -422,7 +422,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "isLate": true
     },
     {
       "id": "researchgate:415306333",
@@ -20115,37 +20116,71 @@
       "methods": ["seguimiento", "registros"],
       "departments": [],
       "digest": {
-        "answer": "La neutropenia sigue siendo una preocupación en personas tratadas con clozapina, sobre todo en las primeras 18 semanas. El resumen no dice en cuántas personas apareció.",
-        "did": "Estudiaron a 81 personas tratadas con el medicamento clozapina en el Hospital Vilardebó, entre julio de 2022 y julio de 2023. Evaluaron edad, sexo, dosis y duración del tratamiento, entre otros datos.",
+        "isWhole": true,
+        "answer": "De 81 personas que empezaron a tomar clozapina, 4 (4,93 %) tuvieron neutropenia, una baja de un tipo de glóbulos blancos. En 3 fue severa y en 1 moderada.",
+        "did": "Revisaron registros de farmacia e historias clínicas de adultos que empezaron clozapina en el Hospital Vilardebó entre julio de 2022 y junio de 2023. La clozapina es un antipsicótico, y los autores estudiaron la neutropenia en las primeras 26 semanas de tratamiento.",
         "found": [
           {
-            "text": "Los resultados sugieren que hacen falta controles más rigurosos y adaptados para reducir el riesgo de complicaciones graves en la sangre.",
-            "quote": "Los resultados sugieren la necesidad de estrategias de monitoreo más rigurosas y adaptadas para minimizar el riesgo de complicaciones hematológicas severas."
+            "text": "Dos casos de neutropenia aparecieron en la semana 4, otro en la semana 12 y el caso moderado en la semana 24.",
+            "quote": "se registraron dos casos de neutropenia en la cuarta semana y otro en la duodécima semana de tratamiento con clozapina."
           },
           {
-            "text": "Los autores destacan que se debe vigilar de forma continua e intervenir temprano.",
-            "quote": "enfatiza la importancia de la vigilancia continua y la intervención temprana"
+            "text": "Pocas personas tuvieron el hemograma (análisis de sangre) semanal hasta la semana 18 sin llegar así hasta la 26, y solo una lo tuvo hasta la 26.",
+            "quote": "10 casos (12,35%) registraron hemogramas semanales hasta la semana 18, pero no hasta la semana 26.",
+            "share": {
+              "percent": 12.35,
+              "of": "de las personas tuvo hemogramas semanales hasta la semana 18, pero no hasta la 26"
+            }
+          },
+          {
+            "text": "Parte de las personas suspendió la clozapina antes de las 26 semanas, por abandono, neutropenia severa u otras causas.",
+            "quote": "Un total de 25 casos (30,49%) suspendieron el tratamiento con clozapina antes de alcanzar las 26 semanas.",
+            "share": {
+              "percent": 30.49,
+              "of": "de las personas suspendió la clozapina antes de las 26 semanas"
+            }
+          },
+          {
+            "text": "En los 3 casos de neutropenia severa se suspendió la clozapina.",
+            "quote": "En los 3 casos de neutropenia severa la conducta adoptada fue la de suspender el tratamiento"
+          },
+          {
+            "text": "El caso moderado ocurrió junto con una neumonía, se resolvió sin mayores complicaciones y no llevó a suspender la clozapina.",
+            "quote": "el caso de neutropenia moderada se resolvió sin mayores complicaciones y ocurrió en contexto de comorbilidad con neumonía"
+          },
+          {
+            "text": "No encontraron diferencias estadísticamente significativas en la neutropenia entre hombres y mujeres.",
+            "quote": "No se evidenciaron en nuestro estudio diferencias estadísticamente significativas en la incidencia de neutropenia entre sexos"
           }
         ],
         "adds": [
           {
-            "kind": "prevenir",
-            "text": "Señala las primeras 18 semanas con clozapina como un período para cuidar la neutropenia, que es la falta de un tipo de glóbulo blanco.",
-            "audience": ["equipos", "personas"]
+            "kind": "medir",
+            "text": "Aporta cifras del Hospital Vilardebó sobre cuántas personas tuvieron neutropenia al empezar clozapina y en qué semanas.",
+            "audience": ["equipos", "investigacion"]
           },
           {
             "kind": "atender",
-            "text": "Aporta elementos para revisar cómo el Hospital Vilardebó controla la sangre de las personas que reciben clozapina.",
+            "text": "Muestra dificultades para cumplir los hemogramas semanales, un dato útil para organizar el seguimiento de quienes toman clozapina.",
             "audience": ["equipos", "decisiones"]
+          },
+          {
+            "kind": "prevenir",
+            "text": "Apoya vigilar los neutrófilos (los glóbulos blancos afectados) en las primeras 18 semanas y también después.",
+            "audience": ["equipos"]
           }
         ],
-        "limits": []
+        "limits": [
+          "No tuvieron datos suficientes sobre las dosis para analizar su relación con la neutropenia.",
+          "Faltaron registros clínicos detallados, lo que dificulta sacar conclusiones más firmes.",
+          "El tamaño pequeño de la muestra podría limitar la capacidad de detectar diferencias entre hombres y mujeres."
+        ]
       },
       "researchgate": {
         "id": "381468359",
         "file": true
       },
-      "isLate": true
+      "file": "https://www.colibri.udelar.edu.uy/items/876036bf-1b74-4a71-b499-75dec505c6de"
     },
     {
       "id": "openalex:W4403104550",
@@ -23808,45 +23843,50 @@
       "methods": ["encuesta"],
       "departments": [],
       "digest": {
-        "answer": "En 26 estudiantes de danza de Uruguay, una peor calidad de sueño se asoció con más síntomas de depresión.",
-        "did": "Estudiaron a 26 bailarines uruguayos que entrenaban de mañana (9) o de noche (17). Respondieron cuestionarios sobre horarios de sueño, calidad del sueño y síntomas de depresión.",
+        "isWhole": true,
+        "answer": "En 26 estudiantes de danza, dormir peor se asoció con más síntomas depresivos. Un mayor desfase entre los horarios de sueño de días con actividades y libres se asoció con dormir peor, sobre todo con más síntomas.",
+        "did": "En agosto de 2019, 26 estudiantes de danza de la escuela del SODRE, en Uruguay, respondieron cuestionarios sobre sueño, horarios y ánimo. Nueve cursaban de mañana y 17 de noche.",
         "found": [
           {
-            "text": "La calidad del sueño fue peor cuanto mayor era el jet lag social, la diferencia de horarios de sueño entre días con obligaciones y días libres.",
-            "quote": "sleep quality deteriorated as social jetlag increased"
+            "text": "El desfase horario social (dormir en horarios distintos en días con actividades y libres) se asoció con dormir peor cuando había más síntomas depresivos, aun siendo mínimos.",
+            "quote": "this effect was found even when the higher scores of depressive symptoms among participants corresponded to minimally depressed individuals"
           },
           {
-            "text": "Esa relación entre jet lag social y peor sueño se vio sobre todo en las personas con más síntomas de depresión.",
-            "quote": "particularly in more depressed individuals"
+            "text": "En el turno de la mañana, dormir menos horas se asoció con más síntomas depresivos, pero el análisis conjunto con el turno no alcanzó significación estadística.",
+            "quote": "we found a marginal interaction between sleep duration and the shift to explain depressive mood (F(1,21)=4.06, p=0.057, η2=0.16)"
           },
           {
-            "text": "En promedio, el grupo tenía horarios de sueño tardíos, jet lag social alto y mala calidad de sueño, aunque dormía lo suficiente y tenía síntomas mínimos de depresión.",
-            "quote": "Participants reported high social jetlag (1.58±1.45h), late chronotypes (05:43±01:35), and poor sleep quality (6.77±2.67), while adequate sleep duration (7.10±1.31h) and minimal depression"
+            "text": "El cronotipo, es decir, la tendencia a dormir más temprano o más tarde, no se relacionó con los síntomas depresivos ni con la calidad del sueño.",
+            "quote": "neither depression nor sleep quality were affected by chronotype"
           },
           {
-            "text": "En el turno de la mañana, dormir menos podría asociarse con más síntomas de depresión, pero este resultado quedó en el límite estadístico.",
-            "quote": "we found a marginal interaction between sleep duration and the shift to explain depressive mood"
+            "text": "La mayor dificultad para dormir fue el tiempo que demoraban en conciliar el sueño.",
+            "quote": "The PSQI component in which the participants reported worse difficulties was sleep latency, followed by subjective quality and disturbances."
           }
         ],
         "adds": [
           {
             "kind": "entender",
-            "text": "Muestra que en estos bailarines los horarios, el sueño y el ánimo están relacionados entre sí y conviene mirarlos juntos.",
-            "audience": ["ensenanza", "investigacion"]
+            "text": "Muestra que, en estos bailarines, la calidad del sueño, el desfase de horarios y el ánimo se relacionan entre sí.",
+            "audience": ["personas", "investigacion"]
           },
           {
             "kind": "prevenir",
-            "text": "Señala que la calidad del sueño y el jet lag social son aspectos a observar en estudiantes de danza.",
+            "text": "Sugiere que en la formación en danza conviene atender la calidad del sueño y los horarios, además de las horas dormidas.",
             "audience": ["ensenanza", "equipos"]
           }
         ],
-        "limits": []
+        "limits": [
+          "Participaron pocas personas y más del 80 % eran mujeres. Los autores señalan que las asociaciones son frágiles y muy probablemente no valen para otras poblaciones.",
+          "El estudio observó sin intervenir, por lo que no permite saber qué causa qué.",
+          "Los datos salen sólo de cuestionarios que respondieron los propios estudiantes."
+        ]
       },
       "researchgate": {
         "id": "376391171",
         "file": true
       },
-      "isLate": true
+      "file": "https://sleep.biomedcentral.com/counter/pdf/10.1186/s41606-023-00093-1"
     },
     {
       "id": "openalex:W4322495897",
@@ -37514,7 +37554,8 @@
       },
       "researchgate": {
         "id": "353689487"
-      }
+      },
+      "isLate": true
     },
     {
       "id": "openalex:W4200584924",
@@ -43367,7 +43408,8 @@
       },
       "researchgate": {
         "id": "341315251"
-      }
+      },
+      "isLate": true
     },
     {
       "id": "openalex:W3109458863",
@@ -45063,7 +45105,8 @@
       },
       "researchgate": {
         "id": "341319177"
-      }
+      },
+      "isLate": true
     },
     {
       "id": "pubmed:32388170",
@@ -47573,67 +47616,71 @@
       "departments": [],
       "digest": {
         "isWhole": true,
-        "answer": "En una prueba breve de detección, el 64,9 % de los cuidadores principales dio positivo para ansiedad y el 44,3 % para depresión. Según ellos, lo más afectado en la calidad de vida de los niños era lo físico.",
-        "did": "Estudiaron a 70 niños de 1 mes a 18 años, atendidos en cuidados paliativos, y a sus cuidadores principales. Estaban internados en el Pereira Rossell entre enero y julio de 2019. Usaron cuestionarios de calidad de vida, ansiedad y depresión.",
+        "answer": "El 64,9 % de los cuidadores principales dio positivo en ansiedad y el 44,3 % en depresión en un cuestionario de detección. Según ellos, el funcionamiento físico fue lo más afectado en la calidad de vida de los niños.",
+        "did": "Estudiaron a 70 niños y adolescentes, de 1 mes a 18 años, y a sus cuidadores principales. Los niños tenían enfermedades que amenazan o limitan la vida. Estaban internados en el hospital Pereira Rossell entre enero y julio de 2019.",
         "found": [
           {
-            "text": "Muchos niños no pudieron contestar sobre su calidad de vida, porque su enfermedad afectaba gravemente su sistema nervioso.",
-            "quote": "En este estudio el 54% de la muestra de niños en edades de responder no pudieron hacerlo, lo que es un porcentaje muy alto.",
+            "text": "Muchos niños en edad de responder no pudieron contestar el cuestionario, y las respuestas obtenidas no resultaron confiables.",
+            "quote": "el 54% de la muestra de niños en edades de responder no pudieron hacerlo, lo que es un porcentaje muy alto.",
             "share": {
               "percent": 54,
-              "of": "de los niños en edad de responder el cuestionario no pudo hacerlo"
+              "of": "de los niños en edad de responder no pudo contestar el cuestionario"
             }
           },
           {
-            "text": "Los cuidadores con la salud emocional más afectada informaron peor calidad de vida propia, pero no se sabe qué influye en qué.",
-            "quote": "En este caso se comprobó una asociación que significa que a mayor afectación de la salud emocional mayor afectación de la CVRS"
+            "text": "Una mayor afectación emocional de los cuidadores se asoció con una peor calidad de vida de ellos mismos.",
+            "quote": "se comprobó una asociación que significa que a mayor afectación de la salud emocional mayor afectación de la CVRS"
           },
           {
-            "text": "A los cuidadores les preocupaban sobre todo los tratamientos y el futuro de su hijo.",
-            "quote": "hubo casi unanimidad en que los tratamientos y el futuro del hijo es lo que más preocupa"
+            "text": "En la calidad de vida de los cuidadores, lo más afectado fueron las preocupaciones y las actividades diarias.",
+            "quote": "Las dimensiones más afectada fue la de Preocupaciones (media = 45,5 y DE: 24,7) y la de Actividades Diarias"
           },
           {
-            "text": "Casi siempre la madre era quien se ocupaba de la mayor parte del cuidado.",
+            "text": "Casi todos los cuidadores principales eran las madres.",
             "quote": "El CPI fueron madres en el 92,9% de los casos.",
             "share": {
               "percent": 92.9,
-              "of": "de los cuidadores principales eran madres"
+              "of": "de los cuidadores principales eran las madres"
             }
           },
           {
-            "text": "Más de la mitad de las familias tenía ingresos menores a 15.000 pesos por mes.",
-            "quote": "En cuanto al monto de los ingresos por núcleo familiar el 57,2% percibía menos de 15000 pesos mensuales",
+            "text": "Casi la mitad de la muestra eran mujeres solas a cargo de sus hijos.",
+            "quote": "casi la mitad de la muestra estudiada (47%) son mujeres solas a cargo de sus hijos.",
             "share": {
-              "percent": 57.2,
-              "of": "de las familias recibía menos de 15.000 pesos por mes"
+              "percent": 47,
+              "of": "de la muestra eran mujeres solas a cargo de sus hijos"
             }
           },
           {
-            "text": "Los cuidadores de bebés de hasta 24 meses informaron mejor calidad de vida de sus hijos que los de niños más grandes.",
-            "quote": "en los bebés de hasta 24 meses los CPI reportan una mejor CVRS en comparación con los niños más grandes"
+            "text": "Entre los 24 niños de 5 años o más, una tercera parte estaba fuera del sistema educativo.",
+            "quote": "Si tomamos los niños a partir de 5 años (n = 24) el 33,3% no estaban integrados al sistema educativo",
+            "share": {
+              "percent": 33.3,
+              "of": "de los niños de 5 años o más no estaba en el sistema educativo"
+            }
           }
         ],
         "adds": [
           {
             "kind": "atender",
-            "text": "Apoya incluir la ansiedad y la depresión de los cuidadores en la atención de los niños en cuidados paliativos.",
+            "text": "Muestra que los equipos de cuidados paliativos pediátricos (alivio y apoyo integral) tienen motivos para atender también la salud emocional de los cuidadores.",
             "audience": ["equipos", "decisiones"]
           },
           {
             "kind": "herramienta",
-            "text": "Muestra que el cuestionario PedsQL para padres fue confiable en este grupo, salvo en la franja de 5 a 7 años.",
+            "text": "Aporta un cuestionario para padres sobre calidad de vida de bebés, usado por primera vez en Uruguay con buenos resultados.",
             "audience": ["equipos", "investigacion"]
           },
           {
             "kind": "entender",
-            "text": "Muestra condiciones que pesan sobre estas familias: madres solas, pocos recursos económicos y niños fuera del sistema educativo.",
-            "audience": ["equipos", "decisiones"]
+            "text": "Describe la sobrecarga de estas familias: madres que cuidan, muchas veces solas y con pocos recursos económicos.",
+            "audience": ["personas", "decisiones"]
           }
         ],
         "limits": [
-          "No se pudo obtener un dato confiable de la calidad de vida contada por los propios niños.",
-          "La muestra no representa al resto de los niños de la unidad de cuidados paliativos, por lo que los resultados de los niños no se pueden generalizar.",
-          "No compararon a estos niños internados con pacientes ambulatorios, y no saben cómo pudo influir la internación."
+          "No se pudo obtener un reporte confiable de los propios niños sobre su calidad de vida.",
+          "La muestra no representa al resto de los niños de la unidad de cuidados paliativos, por lo que los resultados no se pueden generalizar.",
+          "No compararon a los niños internados con los pacientes ambulatorios (no internados), y no saben cómo pudo influir la internación."
         ]
       }
     },
@@ -58751,33 +58798,61 @@
       "methods": ["laboratorio", "encuesta"],
       "departments": [],
       "digest": {
-        "answer": "El trabajo trata sobre el consumo de pasta base y cocaína durante el embarazo en Uruguay. El resumen disponible es un índice de capítulos y no cuenta resultados.",
-        "did": "El índice incluye capítulos sobre cómo detectar el consumo, sus efectos en la embarazada y en el recién nacido, y el desarrollo del niño. También incluye la maternidad y el consumo en contextos de pobreza.",
-        "found": [],
-        "adds": [
+        "isWhole": true,
+        "answer": "Los bebés expuestos a consumo alto de pasta base de cocaína (PBC) en el embarazo pesaron menos al nacer que los no expuestos. Según los autores, las alteraciones del desarrollo podrían relacionarse con la PBC, pero el ambiente y otros factores también influyen.",
+        "did": "El libro reúne investigaciones de un grupo de la Universidad de la República sobre PBC y embarazo. Un estudio de 2013 observó durante el primer año a 60 recién nacidos expuestos, del Programa Serenar.",
+        "found": [
           {
-            "kind": "entender",
-            "text": "Propone mirar el consumo de pasta base en el embarazo junto con la pobreza, la desigualdad, la violencia y los lazos familiares.",
-            "audience": ["equipos", "investigacion"]
+            "text": "Cuando el equipo de salud identificó el consumo, los recién nacidos pesaron en promedio 2.602 gramos, frente a 3.274 gramos en los no expuestos.",
+            "quote": "en el caso que el consumo fue identificado por el equipo de salud la media de peso al nacer fue casi 600 gramos menos, 2602 gramos."
           },
           {
-            "kind": "herramienta",
-            "text": "Incluye capítulos sobre cómo identificar el consumo en el embarazo con análisis de orina o de meconio, la primera materia fecal del recién nacido.",
-            "audience": ["equipos", "investigacion"]
+            "text": "La cabeza de los bebés expuestos a consumo alto midió en promedio 31,96 cm de contorno, frente a 34,01 cm en los no expuestos.",
+            "quote": "al observar la media de circunferencia del cráneo en los fetos expuestos a elevadas dosis, esta es 2 cm menor, de 31.96 cm."
           },
           {
-            "kind": "atender",
-            "text": "Trata el cuidado de niños expuestos a la pasta base antes de nacer, incluido el papel del fisioterapeuta.",
-            "audience": ["equipos"]
+            "text": "El 63 % de los 60 recién nacidos expuestos tuvo alteraciones en el examen neurológico de los primeros 3 meses.",
+            "quote": "Con respecto el examen neurológico realizado en los primeros 3 meses de vida, el 63 % presentaban alteraciones",
+            "share": {
+              "percent": 63,
+              "of": "de los 60 recién nacidos expuestos tuvo alteraciones en el examen neurológico de los primeros 3 meses"
+            }
+          },
+          {
+            "text": "De 30 niños con los músculos más tensos de lo esperado, 29 se normalizaron antes de los 6 meses.",
+            "quote": "De 30 niños que presentaron aumento de tono muscular 29 se comportaron como transitorios y se normalizaron antes de los 6 meses."
+          },
+          {
+            "text": "A los 9 meses, el retraso en el movimiento fue más frecuente en niños en instituciones (60 %) que en hogares con madre y padre (25 %).",
+            "quote": "En los niños institucionalizados, el 60 % presentó un comportamiento motor descendido para su edad, en los de hogares monoparentales un 27 %"
+          },
+          {
+            "text": "Los autores señalan que el ambiente, el consumo de otras sustancias, sobre todo alcohol, y la salud de la madre también influyen.",
+            "quote": "podrían relacionarse a efectos de la sustancia, pero están mediadas por los factores ambientales asociados, el policonsumo, principalmente el alcohol, y la comorbilidad biopsicosocial materna"
           }
         ],
-        "limits": []
+        "adds": [
+          {
+            "kind": "medir",
+            "text": "Aporta cifras de peso, tamaño de la cabeza y desarrollo en el primer año de niños expuestos a PBC en el embarazo.",
+            "audience": ["equipos", "investigacion"]
+          },
+          {
+            "kind": "prevenir",
+            "text": "Señala que conviene seguir el movimiento, el lenguaje y el sueño de estos niños, y mirar también el ambiente donde crecen.",
+            "audience": ["equipos", "personas"]
+          }
+        ],
+        "limits": [
+          "Los efectos de la PBC se mezclan con los del ambiente, otras sustancias y la salud de la madre.",
+          "Los autores plantean que hace falta seguir a estos niños hasta la edad escolar."
+        ]
       },
       "researchgate": {
         "id": "303858823",
         "file": true
       },
-      "isLate": true
+      "file": "https://www.colibri.udelar.edu.uy/items/af8ffe55-0441-4890-bae5-4a80c81617f1"
     },
     {
       "id": "openalex:W2738986146",
