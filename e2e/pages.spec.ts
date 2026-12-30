@@ -199,8 +199,13 @@ const crampedTitles = () =>
 const gluedButtons = () => {
   /** Where what is seen of something ends. A link in a text takes a finger's height, and nobody sees that. */
   const end = (node: Node): number => {
-    if (node instanceof Element && node.matches('.action, button, input, img, svg')) return node.getBoundingClientRect().bottom;
-    if (node.nodeType !== Node.TEXT_NODE) return Math.max(...[...node.childNodes].map(end));
+    if (node instanceof Element) {
+      const { backgroundColor, borderBottomWidth } = getComputedStyle(node);
+      const isPainted = !/^(?:transparent|rgba\(.*, 0\))$/.test(backgroundColor) || parseFloat(borderBottomWidth) > 0;
+      if (isPainted || node.matches('input, img, svg')) return node.getBoundingClientRect().bottom;
+      return Math.max(...[...node.childNodes].map(end));
+    }
+    if (node.nodeType !== Node.TEXT_NODE) return -Infinity;
     const range = document.createRange();
     range.selectNodeContents(node);
     return Math.max(...[...range.getClientRects()].map((box) => box.bottom));

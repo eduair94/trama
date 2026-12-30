@@ -76,7 +76,7 @@ const VIEWS: Views = {
         {block.items.map((text) => (
           <li key={text} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3">
             {/* To tick on paper: the page keeps nothing of what a reader does with it. */}
-            <span aria-hidden="true" className="mt-1 size-5 rounded-[4px] border-2 border-line" />
+            <span aria-hidden="true" className="mt-1 size-5 rounded-mark border-2 border-line" />
             <span>
               <Rich numbers={numbers}>{text}</Rich>
             </span>

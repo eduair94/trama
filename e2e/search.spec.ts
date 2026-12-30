@@ -111,7 +111,7 @@ test('the button of a search stays beside its box, whatever its label says', asy
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 780 });
     for (const path of ['/investigacion/trabajos', '/servicios', '/buscar']) {
-      await page.goto(path);
+      await visit(page, path);
       const form = page.locator('main').getByRole('search').first();
       const between = () =>
         form.evaluate((node) => {
@@ -124,6 +124,9 @@ test('the button of a search stays beside its box, whatever its label says', asy
         .first()
         .evaluate((label) => label.append(' y muchas palabras más de las que entran'));
       expect(await between(), `${path} at ${width}, with a long label`).toBe(0);
+      // With letters twice as big both do not fit, and the box would be too narrow to read what is typed.
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      expect(await between(), `${path} at ${width}, text at 200 %`).toBeLessThan(-40);
     }
   }
 });

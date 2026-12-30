@@ -49,7 +49,7 @@ export default async function Professionals({ searchParams }: { searchParams: Se
           addressOf={(chosen) => withFilters('/profesionales', chosen)}
           questions={[TOPIC_QUESTION]}
         />
-        <div>
+        <div className="stack">
           {stories.length ? <StoryList stories={stories} /> : <p>Todavía no hay publicaciones de este tipo.</p>}
           {topics.length > 0 && total > stories.length && (
             <Inside href={withFilters('/noticias', { tema: filters.tipo })} alone strong>

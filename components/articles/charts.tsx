@@ -167,13 +167,13 @@ export const ShareChart = ({ block, ...around }: { block: BlockOf<'share'> } & A
   <Chart caption={block.caption} {...around}>
     <div aria-hidden="true" className="flex h-7 gap-0.5 forced-color-adjust-none">
       {block.parts.map(({ label, value }, index) => (
-        <span key={label} className={cx('h-full rounded-[4px]', PARTS[index])} style={{ width: `${value}%` }} />
+        <span key={label} className={cx('h-full rounded-mark', PARTS[index])} style={{ width: `${value}%` }} />
       ))}
     </div>
     <ul className="space-y-1 text-small">
       {block.parts.map(({ label, value }, index) => (
         <li key={label} className="flex items-baseline gap-2">
-          <span aria-hidden="true" className={cx('size-3 shrink-0 rounded-[3px] forced-color-adjust-none', PARTS[index])} />
+          <span aria-hidden="true" className={cx('size-3 shrink-0 rounded-mark forced-color-adjust-none', PARTS[index])} />
           <span>
             <strong>{written(value, { unit: ' %' })}</strong> {label}
           </span>
