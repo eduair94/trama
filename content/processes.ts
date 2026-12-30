@@ -33,7 +33,7 @@ export const PROCESSES: Process[] = [
     plain: [
       'El 21 de diciembre de 2026 el Ministerio de Salud Pública le pidió a ASSE un plan para que el Hospital Vilardebó deje de funcionar como hospital exclusivamente psiquiátrico.',
       'La ordenanza no pone una fecha de cierre: pone plazos para presentar planes e informes. El 29 de diciembre el Ministerio dijo que el cierre va a ser en 2027. El límite que marca la ley es el año 2029.',
-      'Desde el 24 de diciembre hay una ley nueva, la 20.585, que vuelve a prohibir internar en los asilos que ya existen.',
+      'El 24 de diciembre se promulgó la Ley 20.585. Su texto vuelve a prohibir internar en los asilos que ya existen.',
     ],
     pro: [
       'La Ordenanza 1436/2026 solicita a ASSE un plan de continuidad asistencial en un máximo de 10 días, informes de avance cada 30 días y, en hasta 120 días desde la notificación, el plan de acción 2027 para el cese de actividades como establecimiento monovalente.',
@@ -163,6 +163,7 @@ export const PROCESSES: Process[] = [
       {
         date: '2027-01-07',
         kind: 'promise',
+        estimated: true,
         title: 'Plan de ASSE para asegurar la continuidad de la atención',
         detail:
           'ASSE tiene que decir cómo sigue la atención mientras se hace el cambio. La ordenanza le da 10 días y no aclara si son corridos o hábiles. El 29 de diciembre, después de la reunión en Diputados, la prensa informó que vencen el 7 de enero. Antes contábamos acá el 31 de diciembre.',
