@@ -45,8 +45,6 @@ describe('pages', () => {
     const DESERVED: Record<string, string> = {
       'components/ui.tsx p-7': 'inside the drawing of a page, around its lines',
       'components/finder.tsx md:pt-20': 'the search opens under the header',
-      'app/page.tsx max-md:pb-21': 'the first story lies over the end of the field',
-      'app/page.tsx md:pb-27': 'the first story lies over the end of the field',
     };
     // In steps of 4 px, or a size written by hand.
     const SPACE =

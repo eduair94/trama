@@ -258,6 +258,19 @@
     }
   }
 }
+/*
+ * What a reader may need, to choose with the eyes: two in a row on a phone and four on a wide screen, eight in all, so that
+ * every row is full. Never more: 34 % does not fit three times, nor 22 % five. With big letters, as many as fit.
+ */
+@utility needs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(max(8rem, 34%), 100%), 1fr));
+  gap: --spacing(3);
+  @media (width >= 40rem) {
+    grid-template-columns: repeat(auto-fill, minmax(min(max(8rem, 22%), 100%), 1fr));
+    gap: --spacing(4);
+  }
+}
 /* The space around what a page holds. Two of them, one after the other, share it. */
 @utility body-room {
   padding-block: --spacing(5);
@@ -480,6 +493,17 @@
           text-decoration: underline;
         }
       }
+    }
+  }
+  /* One of `needs`: the arrow is beside the drawing, so its words take all the width. */
+  .entry-need {
+    padding: --spacing(4);
+    &::before {
+      top: --spacing(4);
+      right: --spacing(4);
+    }
+    & .cover {
+      padding-right: 0;
     }
   }
   /* The same sheet with a picture on top, from edge to edge: it leads, and the arrow stays with the words. */

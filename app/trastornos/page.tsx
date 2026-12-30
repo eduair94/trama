@@ -10,13 +10,9 @@ export default function Disorders() {
   return (
     <>
       <Heading path="/trastornos" title="Trastornos y momentos difíciles" symbol="sol">
+        <p>Elegí lo que te pasa, o lo que le pasa a alguien cercano. No hace falta tener un diagnóstico.</p>
         <p>
-          Elegí lo que te pasa, o lo que le pasa a alguien cercano. En cada tema: por dónde empezar en Uruguay, dónde atenderse, grupos de
-          apoyo y recursos.
-        </p>
-        <p>
-          No hace falta tener un diagnóstico para consultar. Si buscás otra cosa, mirá{' '}
-          <Inside href="/indice">los temas de la A a la Z</Inside>.
+          ¿No está? Mirá <Inside href="/indice">todos los temas, de la A a la Z</Inside>.
         </p>
       </Heading>
       <Columns
