@@ -235,8 +235,11 @@ const VIOLENCE = new RegExp(
 );
 export const saysViolence = (q = '') => saysAny(VIOLENCE, q);
 const PARTNER = '((mi|el|la) )?(ex )?(pareja|marido|mujer|espos[oa]|novi[oa]|ex)';
-const CONTROLS =
-  '(control[ao]|revis[ao]|vigila|persigue|acos[ao]|encierra|insult[ao]|humill[ao]|aisla|cela|manipul[ao]|grit[ao]|prohibe|obliga|desprecia|menosprecia|hace sentir loc[oa]|trata mal|tiene (amenazad|controlad|encerrad)[oa]|deja (salir|trabajar|estudiar|hablar|ver a|tener))';
+/** A parent checking homework or a health condition is not the same as checking a child's phone. */
+const HEALTH_CHECK = ' (la|mi) (diabetes|presion|fiebre|temperatura|glucosa)$';
+const MISTREATS = `(vigila(?!${HEALTH_CHECK})|persigue|acos[ao]|encierra|insult[ao]|humill[ao]|aisla|cela|manipul[ao]|grit[ao]|desprecia|menosprecia|hace sentir loc[oa]|trata mal|tiene (amenazad|controlad|encerrad)[oa])`;
+const CONTROLS = `(${MISTREATS}|control[ao](?!${HEALTH_CHECK})|revis[ao]|prohibe|obliga|deja (salir|trabajar|estudiar|hablar|ver a|tener))`;
+const BY_FAMILY = `(${MISTREATS}|(controla|revisa) (el|mi) (celular|telefono)|maltrata)`;
 const GASLIGHTING = '\\bgas ?light\\w*|\\bluz de gas\\b';
 /** At work or in a hospital there are other pages for it, and animals are another matter. */
 const NOT_AT_HOME =
@@ -260,6 +263,9 @@ const ABOUT_VIOLENCE = new RegExp(
     `\\b(me|nos) ${CONTROLS} (\\w+ ){0,3}?(?<!\\bcon )(mi|el|la) (ex )?(pareja|marido|mujer|espos[oa]|novi[oa]|ex)\\b`,
     '\\b(pareja|relacion|marido|mujer|novi[oa]|espos[oa]|ex) ((es|era|muy|re|un|una|bastante) )*(toxic[oa]|violent[oa]|agresiv[oa]|abusiv[oa]|controladora?|golpeadora?|maltratadora?)\\b',
     `\\b(denunciar|denuncia) (por |de |a )?(violencia|maltrato|mi (ex|pareja|marido|novio|esposo))\\b${NOT_AT_HOME}`,
+    `\\b(mi|el|la) ${PARENT} (siempre |tambien |ya )?(me|nos) ${BY_FAMILY}\\b`,
+    `\\b(mi|el|la) ${PARENT} no (me|nos) deja (salir|trabajar|estudiar|hablar)\\b`,
+    `\\b(me|nos) ${BY_FAMILY} (mi|el|la) ${PARENT}\\b|\\b(maltrato|violencia) de mi (${PARENT}|abuel[oa])\\b`,
     TO_AN_ELDER,
     GASLIGHTING,
   ].join('|'),
