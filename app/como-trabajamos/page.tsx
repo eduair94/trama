@@ -140,16 +140,16 @@ export default function Method() {
         tratan de las leyes o el mercado de las drogas, ni homenajes, noticias o reseñas de congresos.
       </p>
       <p>
-        Cada trabajo tiene su página. La inteligencia artificial la escribe a partir del documento cuando está abierto a cualquiera: así se
+        Cada trabajo tiene su página. La inteligencia artificial la escribe a partir del documento entero cuando lo conseguimos: así se
         hicieron {thousands(WORKS.filter(({ digest }) => digest?.isWhole).length)}. De un documento muy largo, como una tesis, leyó el
-        comienzo y el final. Las demás salen del resumen que publicaron los autores, porque el documento no está abierto o su sitio no deja
-        que un programa lo lea, como el repositorio Colibrí de la Udelar y ResearchGate. De un caso clínico sólo leemos el resumen. Cada
-        página dice de cuál de los dos salió y enlaza al trabajo, y a ResearchGate cuando encontramos ahí su ficha. La página dice qué
-        encontró, qué aporta a la salud mental, qué hicieron y qué dicen los autores que falta. Cada resultado lleva la frase de los autores
-        que lo prueba. Un programa comprueba que esa frase y cada cifra estén ahí, y una segunda lectura saca lo que no se sostiene o
-        promete de más. Lo que no pasa no se publica: {thousands(WORKS.filter(({ digest }) => !digest).length)} trabajos sin un texto
-        suficiente, o que fallaron dos veces, muestran sólo su ficha. Lo que un tipo de estudio no puede probar está escrito aparte y es
-        igual para todos los de ese tipo. Ningún profesional revisó estas páginas.
+        comienzo y el final. Las demás salen del resumen que publicaron los autores, porque el documento no está abierto o no lo pudimos
+        bajar, como pasa seguido en ResearchGate. De un caso clínico sólo leemos el resumen. Cada página dice de cuál de los dos salió y
+        enlaza al trabajo, y a ResearchGate cuando encontramos ahí su ficha. La página dice qué encontró, qué aporta a la salud mental, qué
+        hicieron y qué dicen los autores que falta. Cada resultado lleva la frase de los autores que lo prueba. Un programa comprueba que
+        esa frase y cada cifra estén ahí, y una segunda lectura saca lo que no se sostiene o promete de más. Lo que no pasa no se publica:{' '}
+        {thousands(WORKS.filter(({ digest }) => !digest).length)} trabajos sin un texto suficiente, o que fallaron dos veces, muestran sólo
+        su ficha. Lo que un tipo de estudio no puede probar está escrito aparte y es igual para todos los de ese tipo. Ningún profesional
+        revisó estas páginas.
       </p>
       <p>
         Para medir los errores, otro modelo leyó por separado {SECOND_READING.sample} fichas al azar. Coincidió en si el trabajo entraba o

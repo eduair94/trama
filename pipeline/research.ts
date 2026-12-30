@@ -19,14 +19,15 @@ import {
 } from '@/content/research-vocabulary';
 import { today } from '@/lib/dates';
 import { markOf, type Catalog, type Work } from '@/lib/research';
-import { languageOf, plain, slugify } from '@/lib/text';
+import { languageOf, plain, slugify, surnames, titleKey } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
 import { digestsOf, ENOUGH, type Readable } from './digests';
 import { HttpError, fetchBytes, fetchJson, fetchText, mapLimit, patiently } from './http';
 import { pdfText } from './pdf';
 import { NCBI } from './readers';
-import { essence, isAbout, wholeOf, type Document } from './whole';
+import { API } from './papers';
+import { essence, isAbout, papersTroubles, wholeOf, type Document } from './whole';
 
 /*
  * The catalog of research. `.github/workflows/research.yml` runs it every month and `npm run jobs -- research` at any
@@ -34,8 +35,8 @@ import { essence, isAbout, wholeOf, type Document } from './whole';
  *
  * It reads three open catalogs, LA Referencia (the network of national repositories: theses and articles of the
  * universities of Uruguay), PubMed and OpenAlex; the archive of the Revista de Psiquiatría del Uruguay, which none of
- * them has whole; and ResearchGate, where authors put what no catalog has, through the owner's own API. Colibrí itself
- * turns programs away, so its works come from the network it shares them with. Code decides what may be about mental
+ * them has whole; and ResearchGate, where authors put what no catalog has, through the owner's own API. The works of
+ * Colibrí come from the network it shares them with, and their files through that same API. Code decides what may be about mental
  * health, the model says what each one studied with a closed list of words, and code checks what it can of the answer.
  */
 const FILE = 'content/research.json';
@@ -287,7 +288,6 @@ async function readOpenAlex() {
 
 // ResearchGate, through an API of the owner (repository `researchgate-api`) that signs in with the owner's account
 
-const RESEARCHGATE = 'https://researchgate-api.checkleaked.cc';
 /** Data, code and questions to other people are left out. */
 const RESEARCHGATE_FORMATS: Record<string, FormatKey> = {
   ARTICLE: 'articulo',
@@ -428,7 +428,7 @@ export async function everyPage<T>(read: (after?: string) => Promise<Results<T>>
 function openResearchGate() {
   const key = process.env.RESEARCHGATE_API_KEY;
   if (!key) throw new GaveUp('falta RESEARCHGATE_API_KEY');
-  const ask = politely((path) => fetchText(`${RESEARCHGATE}${path}`, { headers: { 'X-API-Key': key } }, 60_000));
+  const ask = politely((path) => fetchText(`${API}${path}`, { headers: { 'X-API-Key': key } }, 60_000));
   let unanswered = 0;
   let next = 0;
   const turn = () => {
@@ -492,7 +492,7 @@ export function pageThere(work: Work, records: ResearchGateRecord[]): Work['rese
     ({ title, authors, ...record }) =>
       (doi && doiOf(record.doi) === doi) ||
       (titleKey(ofTwoTitles(tidy(title ?? ''))) === titleKey(work.title) &&
-        !surnames(work).isDisjointFrom(surnames({ authors: (authors ?? []).flatMap(({ name }) => name ?? []) }))),
+        !surnames(work.authors).isDisjointFrom(surnames((authors ?? []).flatMap(({ name }) => name ?? [])))),
   );
   const best = same.find(({ hasFullText }) => hasFullText) ?? same[0];
   return best && { id: best.id, ...(best.hasFullText && { file: true as const }) };
@@ -505,7 +505,9 @@ async function linkResearchGate(works: Map<string, Work>) {
   await mapLimit(without, LANES, async (work) => {
     const researchgate = pageThere(work, (await search(work.title, 10)).items);
     if (!researchgate) return;
-    works.set(work.id, { ...work, researchgate });
+    // A page that waits for no document gets the one that is there.
+    const isLate = work.isLate || (researchgate.file && work.digest !== undefined && !work.digest?.isWhole) || undefined;
+    works.set(work.id, { ...work, researchgate, isLate });
     linked++;
   });
   return linked;
@@ -660,30 +662,49 @@ async function withAbstract(work: Found) {
  * document is open and did not answer. Nothing when all is for another day.
  */
 export async function writtenFrom(
-  work: Pick<Work, 'methods'>,
+  work: Pick<Work, 'methods' | 'researchgate'>,
   found: Found,
 ): Promise<{ text: string; file?: string; isWhole?: true; isLate?: true } | undefined> {
-  if (found.isStandIn) return undefined;
-  const abstract = found.isFromFile ? '' : found.abstract;
+  const abstract = found.isFromFile || found.isStandIn ? '' : found.abstract;
   // The file of a clinical case tells of somebody far more than its abstract does.
-  if (work.methods.includes('caso')) return { text: abstract };
-  const whole = await wholeOf(found);
+  if (work.methods.includes('caso')) return found.isStandIn ? undefined : { text: abstract };
+  const whole = await wholeOf({ ...found, researchgate: work.researchgate });
   if (whole) return { text: essence(whole.text), file: whole.file, isWhole: true };
+  if (found.isStandIn) return undefined;
   if (abstract.length >= ENOUGH) return { text: abstract.slice(0, 7200), ...(whole === undefined && { isLate: true as const }) };
   return whole === null ? { text: '' } : undefined;
 }
+/** Pages that wait for their document and are tried again in one run: each takes two or three questions to the model. */
+const LATE_PER_RUN = 20;
 /**
- * Writes the pages of the works that have none, or whose document did not answer last time, and says how many nobody
- * answered for. `REREAD`: also the ones written from an abstract whose document can be read today. The page that is there
- * stays when the new one does not pass.
+ * The works whose page a run writes: the ones that have none, and some of the ones whose document could not be had, other
+ * ones each day, so that a few that never come do not keep the rest waiting. `isReread`: also every page that was written
+ * from an abstract.
+ */
+export function toWrite<T extends Pick<Work, 'id' | 'digest' | 'isLate'>>(works: T[], day: string, isReread = false) {
+  const ofToday = (id: string) => markOf(`${id} ${day}`);
+  const late = works
+    .filter(({ digest, isLate }) => digest !== undefined && isLate)
+    .sort((a, b) => ofToday(a.id).localeCompare(ofToday(b.id)))
+    .slice(0, LATE_PER_RUN);
+  const chosen = new Set(isReread ? works.filter(({ digest }) => !digest?.isWhole) : late);
+  return works
+    .filter((work) => work.digest === undefined || chosen.has(work))
+    .sort((a, b) => Number(a.digest !== undefined) - Number(b.digest !== undefined) || a.id.localeCompare(b.id));
+}
+/**
+ * Writes those pages, and says how many works are still without one because nobody answered. `REREAD`: see `toWrite`. The
+ * page that is there stays when the new one does not pass.
  */
 async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) {
-  const isPending = ({ digest, isLate }: Work) => digest === undefined || isLate || (Boolean(process.env.REREAD) && !digest?.isWhole);
-  const pending = [...works.values()].filter(isPending).sort((a, b) => a.id.localeCompare(b.id));
+  const pending = toWrite([...works.values()], today(), Boolean(process.env.REREAD));
   const texts = await mapLimit(pending, 12, async (work): Promise<(Readable & { file?: string; isLate?: true }) | undefined> => {
     const found = byId.get(work.id)!;
     const written = await writtenFrom(work, found);
-    if (!written) return undefined;
+    if (!written) {
+      if (work.digest !== undefined) works.set(work.id, { ...work, isLate: true });
+      return undefined;
+    }
     // Until its page is written from the document it stays late: the model may not answer today.
     if (!written.isWhole) works.set(work.id, { ...work, isLate: written.isLate });
     const isOnSuicide = work.themes.includes('suicidio') || undefined;
@@ -696,7 +717,8 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
   for (const { id, text, file, isLate } of readable) {
     const work = works.get(id)!;
     const digest = text.length >= ENOUGH ? digests.get(id) : null;
-    if (digest === undefined) waiting++;
+    if (digest === undefined && work.digest === undefined) waiting++;
+    else if (digest === undefined) works.set(id, { ...work, isLate: true });
     else works.set(id, { ...work, isLate, ...(file && { file }), digest: digest ?? work.digest ?? null });
   }
   const unanswered = pending.filter(({ id, digest }, index) => !texts[index] && digest === undefined && works.has(id)).length;
@@ -705,7 +727,6 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
 
 // One list out of all
 
-const titleKey = (title: string) => plain(title).replace(/[^a-z0-9]+/g, '');
 const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3, researchgate: 4 };
 const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? 3;
 
@@ -744,16 +765,8 @@ function sameWords() {
   };
 }
 
-/** Without the first name, which strangers share. Some records give a last name alone. */
-const surnames = (work: Pick<Found, 'authors'>) =>
-  new Set(
-    work.authors.flatMap((name) => {
-      const all = plain(name).split(/\s+/);
-      return (all.length > 1 ? all.slice(1) : all).flatMap((word) => word.match(/[a-z]{4,}/g) ?? []);
-    }),
-  );
 /** A repository dates some works by the day it received them, so years apart the same title needs an author in common. */
-const isSame = (a: Found, b: Found) => Math.abs(a.year - b.year) <= 2 || !surnames(a).isDisjointFrom(surnames(b));
+const isSame = (a: Found, b: Found) => Math.abs(a.year - b.year) <= 2 || !surnames(a.authors).isDisjointFrom(surnames(b.authors));
 
 /** An author may paste the subtitle in English or the keywords after the title that the journal gives. */
 const LONG_TITLE = 40;
@@ -1141,10 +1154,11 @@ export async function research() {
     }
   });
 
-  const { written, waiting } = await writeDigests(works, state.byId);
-  // A link less is no reason to lose what was read: it is told, and the run goes on.
+  // First the links: they say which files can be asked for. A link less is no reason to lose what was read: it is told, and the run goes on.
   let unlinked = '';
   const linked = silent ? 0 : await linkResearchGate(works).catch((error: Error) => void (unlinked = error.message));
+  const { written, waiting } = await writeDigests(works, state.byId);
+  const late = [...works.values()].filter(({ isLate }) => isLate).length;
   const catalog = catalogOf(state);
   save(sizes, catalog);
   return [
@@ -1153,6 +1167,8 @@ export async function research() {
     `${written} páginas de trabajos escritas ahora; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
     `${linked ?? 0} trabajos enlazados ahora a su página de ResearchGate; ${catalog.works.filter(({ researchgate }) => researchgate).length} la tienen`,
     ...(waiting ? [`AVISO quedan ${waiting} trabajos sin página: se escriben en la próxima lectura`] : []),
+    ...papersTroubles().map((trouble) => `AVISO ${trouble}`),
+    ...(late ? [`AVISO ${late} trabajos esperan su documento entero: se piden de nuevo en la próxima lectura`] : []),
     ...(silent ? [`AVISO ResearchGate no contestó (${silent}): sus trabajos quedan como estaban y no se buscaron nuevos`] : []),
     ...(unanswered ? [`AVISO pedidos que ResearchGate no contestó: ${unanswered}; puede faltar algún trabajo nuevo`] : []),
     ...(unlinked ? [`AVISO ResearchGate dejó de contestar (${unlinked}): quedan enlaces para la próxima lectura`] : []),

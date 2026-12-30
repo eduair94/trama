@@ -4,14 +4,15 @@ import { load } from 'cheerio';
 import { markOf } from '@/lib/research';
 import { plain } from '@/lib/text';
 import { fetchDocument, fetchText, isRefusal } from './http';
+import { handleOf, openPapers, type Paper, type Wanted } from './papers';
 import { pdfText } from './pdf';
 import { NCBI } from './readers';
 
 /*
  * The whole document of a work of the catalog, from where its authors or its journal left it open: the archive of the
  * Revista de Psiquiatría, PubMed Central and the copies that OpenAlex knows. A site that turns programs away is not
- * insisted on: Colibrí and ResearchGate show their files to people only. What a person saved from there by hand waits in
- * the same folder. The texts have an owner: they stay out of the repository, and only what we write from them goes out.
+ * insisted on; the files of Colibrí and ResearchGate come only as `papers.ts` says. The texts have an owner: they stay out
+ * of the repository, and only what we write from them goes out.
  */
 
 /**
@@ -34,10 +35,8 @@ const TIMEOUT = 60_000;
 /** Addresses that one file may send to: a DOI, its journal, the journal's new site and the file itself. */
 const HOPS = 6;
 
-export interface Document {
+export interface Document extends Wanted {
   id: string;
-  title: string;
-  url: string;
   doi?: string;
   /** Its number in PubMed Central. */
   pmc?: string;
@@ -150,12 +149,32 @@ async function bytesOf(address: string) {
 }
 async function fromFile(address: string, work: Document): Promise<Whole | undefined> {
   const bytes = await bytesOf(address);
-  if (!bytes || new TextDecoder().decode(bytes.slice(0, 5)) !== '%PDF-') return;
+  const text = bytes && (await textOf(bytes, work));
+  return text ? { text, file: address } : undefined;
+}
+/** The text of a file, when it has one and is the work we look for. */
+async function textOf(bytes: ArrayBuffer, work: Document) {
+  if (new TextDecoder().decode(bytes.slice(0, 5)) !== '%PDF-') return;
   // An old file in pictures has no text, and a broken one does not open.
   const text = joined(await pdfText(bytes, MAX_PAGES).catch(() => ''));
   const start = text.slice(0, 8000);
   if (text.length < SHORTEST || !(isAbout(start, work.title) || (work.doi && start.toLowerCase().includes(work.doi)))) return;
-  return { text, file: address };
+  return text;
+}
+let papers: ReturnType<typeof openPapers> | undefined;
+/** What went wrong today with the files of Colibrí and ResearchGate. */
+export const papersTroubles = () => papers?.troubles() ?? [];
+async function fromPapers(work: Document, from: (open: NonNullable<typeof papers>) => AsyncGenerator<Paper>): Promise<Whole | undefined> {
+  const key = process.env.RESEARCHGATE_API_KEY;
+  if (!key) {
+    // Without it nobody can say that there is no file where one is known to be.
+    if (handleOf(work.url) || work.researchgate?.file) throw new Error('falta RESEARCHGATE_API_KEY');
+    return;
+  }
+  for await (const { bytes, file } of from((papers ??= openPapers(key)))) {
+    const text = await textOf(bytes, work);
+    if (text) return { text, ...(file && { file }) };
+  }
 }
 /** The text of an article of PubMed Central. It gives whole only what its licence lets programs read. */
 export function fromCentral(xml: string) {
@@ -184,6 +203,8 @@ export async function wholeOf(work: Document): Promise<Whole | null | undefined>
   const ways = [
     ...(work.pmc ? [() => fromPmc(work.pmc!)] : []),
     ...[...new Set(files)].filter((file) => !/\/\/(?:pmc|www)\.ncbi\./.test(file)).map((file) => () => fromFile(file, work)),
+    () => fromPapers(work, ({ ofColibri }) => ofColibri(work)),
+    () => fromPapers(work, ({ ofResearchGate }) => ofResearchGate(work)),
   ];
   let failed = false;
   for (const way of ways) {

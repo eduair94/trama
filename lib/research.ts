@@ -188,13 +188,12 @@ export function placesOf(work: Work): { href: string; label: string; isFile?: tr
     href: there,
     ...(researchgate!.file ? { label: 'Bajarlo de ResearchGate', isFile: true as const } : { label: 'Su ficha en ResearchGate' }),
   };
+  // Colibrí has a page for each document, with its files.
+  const label = file?.includes('colibri.udelar.edu.uy') ? 'Bajarlo de Colibrí' : 'Abrir el documento';
+  const open = file && file !== url ? [{ href: file, label, isFile: true as const }] : [];
   // The DOIs that ResearchGate gives lead to that same page.
-  if (page && /researchgate\.net|\/10\.13140\//i.test(url)) return [page];
-  return [
-    { href: url, label: 'Leer el trabajo original' },
-    ...(file && file !== url ? [{ href: file, label: 'Abrir el documento', isFile: true as const }] : []),
-    ...(page ? [page] : []),
-  ];
+  if (page && /researchgate\.net|\/10\.13140\//i.test(url)) return [...open, page];
+  return [{ href: url, label: 'Leer el trabajo original' }, ...open, ...(page ? [page] : [])];
 }
 const BY_MARK = new Map([
   ...WORKS.flatMap((work) => (work.was ?? []).map((id) => [markOf(id), work] as const)),

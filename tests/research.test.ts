@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { EXCEPTIONS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
@@ -7,6 +10,7 @@ import {
   areOfAuthor,
   findWorks,
   markOf,
+  placesOf,
   relatedTo,
   RESEARCH,
   signedBy,
@@ -43,6 +47,7 @@ import {
   safeAbout,
   standIn,
   toWork,
+  toWrite,
   writtenFrom,
   type Found,
 } from '@/pipeline/research';
@@ -217,7 +222,9 @@ describe('reading the catalogs', () => {
     const abstract = 'Se entrevistó a personas de tres departamentos. '.repeat(8);
     const old = found({ id: 'spu:2005-uno', abstract: '', url: 'https://www.spu.org.uy/uno.pdf' });
     const answering = (answer: () => Promise<Response>) => vi.stubGlobal('fetch', vi.fn(answer));
-    expect(await writtenFrom({ methods: [] }, found({ abstract }))).toEqual({ text: abstract });
+    expect(await writtenFrom({ methods: [] }, found({ abstract, url: 'https://doi.org/10.1/a' }))).toEqual({ text: abstract });
+    // Colibrí has its file, and here nobody has the key to ask for it.
+    expect(await writtenFrom({ methods: [] }, found({ abstract }))).toEqual({ text: abstract, isLate: true });
     // Its document is open and did not answer: the page does not wait, and the next reading asks again.
     answering(() => Promise.reject(new Error('timeout')));
     const late = found({ abstract, copies: ['https://tarde.example/a.pdf'] });
@@ -225,6 +232,14 @@ describe('reading the catalogs', () => {
     // Our own words are not the ones of its authors, however long.
     const theirs = standIn({ ...WORKS[0]!, id: 'researchgate:7', about: abstract });
     expect(await writtenFrom({ methods: [] }, theirs)).toBeUndefined();
+    // Its document is theirs, and a case is not told from it.
+    const folder = mkdtempSync(join(tmpdir(), 'trama-'));
+    writeFileSync(join(folder, `${markOf('researchgate:7')}.json`), JSON.stringify({ text: 'El documento.' }));
+    vi.stubEnv('TRAMA_TEXTS', folder);
+    expect(await writtenFrom({ methods: [] }, theirs)).toEqual({ text: 'El documento.', isWhole: true });
+    expect(await writtenFrom({ methods: ['caso'] }, theirs)).toBeUndefined();
+    vi.unstubAllEnvs();
+    rmSync(folder, { recursive: true });
     answering(() => Promise.reject(new Error('timeout')));
     expect(await writtenFrom({ methods: [] }, old)).toBeUndefined();
     answering(() => Promise.resolve(new Response('', { status: 503 })));
@@ -684,4 +699,42 @@ describe('the page of a work', () => {
       }
     }
   });
+});
+
+describe('the pages that a run writes', () => {
+  type Page = Pick<Work, 'id' | 'digest' | 'isLate'>;
+  const page = (isWhole?: true) => ({ isWhole }) as NonNullable<Work['digest']>;
+  const catalog = (): Page[] => [
+    ...Array.from({ length: 50 }, (_, index) => ({ id: `late:${index}`, digest: index % 2 ? page() : null, isLate: true as const })),
+    { id: 'z:new', digest: undefined },
+    { id: 'whole', digest: page(true) },
+    { id: 'abstract', digest: page() },
+  ];
+  const idsOf = (day: string, isReread?: boolean) => toWrite(catalog(), day, isReread).map(({ id }) => id);
+
+  test('first the works without one, and then some that wait for their document, not always the same', () => {
+    const today = idsOf('2027-01-05');
+    expect(today).toHaveLength(21);
+    expect(today[0]).toBe('z:new');
+    expect(idsOf('2027-01-05')).toEqual(today);
+    expect(idsOf('2027-02-05')).not.toEqual(today);
+    expect(today).not.toContain('abstract');
+  });
+  test('a run that reads again takes every page made from an abstract', () => {
+    const all = idsOf('2027-01-05', true);
+    expect(all).toHaveLength(52);
+    expect(all).not.toContain('whole');
+  });
+});
+
+test('the document that Colibrí has is offered by its name, also when the work is only known by ResearchGate', () => {
+  const file = 'https://www.colibri.udelar.edu.uy/items/1';
+  const labelsOf = (rest: Partial<Work>) => placesOf({ ...WORKS[0]!, researchgate: { id: '5' }, ...rest }).map(({ label }) => label);
+  expect(labelsOf({ url: 'https://doi.org/10.1/a', file })).toEqual([
+    'Leer el trabajo original',
+    'Bajarlo de Colibrí',
+    'Su ficha en ResearchGate',
+  ]);
+  expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file })).toEqual(['Bajarlo de Colibrí', 'Su ficha en ResearchGate']);
+  expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file: undefined })).toEqual(['Su ficha en ResearchGate']);
 });
