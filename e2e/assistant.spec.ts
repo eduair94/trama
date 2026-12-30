@@ -544,7 +544,11 @@ for (const [name, size, scheme] of [
         .toEqual([]);
       for (const text of ['', '200%']) {
         await page.evaluate((value) => (document.documentElement.style.fontSize = value), text);
-        expect.soft(await page.evaluate(sideways, 'body'), `${what} ${text}`).toEqual([]);
+        // A panel beside its button is put in place by a script, a moment after the letters grow: what counts is where it stays.
+        await expect
+          .configure({ soft: true })
+          .poll(() => page.evaluate(sideways, 'body'), { message: `${what} ${text}` })
+          .toEqual([]);
       }
       await page.evaluate(() => (document.documentElement.style.fontSize = ''));
     };
