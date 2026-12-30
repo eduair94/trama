@@ -92,7 +92,7 @@ const VIEWS: Views = {
           <h3 className="text-h3">{title}</h3>
           <Bullets items={riches(points, numbers)} />
           {href && (
-            <p className="mt-auto">
+            <p className="mt-auto pt-4">
               <Inside href={href} alone>
                 {label ?? `${title}: ver más`}
               </Inside>
