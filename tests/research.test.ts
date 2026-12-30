@@ -218,7 +218,9 @@ describe('reading the catalogs', () => {
     const abstract = 'Se entrevistó a personas de tres departamentos. '.repeat(8);
     const old = found({ id: 'spu:2005-uno', abstract: '', url: 'https://www.spu.org.uy/uno.pdf' });
     const answering = (answer: () => Promise<Response>) => vi.stubGlobal('fetch', vi.fn(answer));
-    expect(await writtenFrom({ methods: [] }, found({ abstract }))).toEqual({ text: abstract });
+    expect(await writtenFrom({ methods: [] }, found({ abstract, url: 'https://doi.org/10.1/a' }))).toEqual({ text: abstract });
+    // Colibrí has its file, and here nobody has the key to ask for it.
+    expect(await writtenFrom({ methods: [] }, found({ abstract }))).toEqual({ text: abstract, isLate: true });
     // Its document is open and did not answer: the page does not wait, and the next reading asks again.
     answering(() => Promise.reject(new Error('timeout')));
     const late = found({ abstract, copies: ['https://tarde.example/a.pdf'] });
