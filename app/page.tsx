@@ -81,7 +81,7 @@ export default function Home() {
         </Section>
       </Body>
       <Columns
-        className="mt-3 md:mt-4"
+        className="mt-3 gap-y-6 md:mt-4"
         aside={
           <Section id="plazos" title="Próximas fechas" className="rounded-card bg-red p-5 text-cream field">
             <p>Lo que se prometió, y para cuándo.</p>

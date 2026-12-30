@@ -113,8 +113,7 @@ export const Heading = ({
  * Main column and side column; one under the other on a phone. `first`: what heads the side column and on a phone goes
  * before everything, because whoever needs it will not scroll that far. The space between their blocks is set here.
  * The side column goes along with the reading (`side`): a page is much longer than what stands beside it. It moves inside a
- * box of its own, because what sticks in a grid can climb over the row above it. On a phone it stands as far
- * from the main column as the parts of that column from each other: closer, it looked glued to the last of them.
+ * box of its own, because what sticks in a grid can climb over the row above it.
  */
 export const Columns = ({
   children,
@@ -143,7 +142,7 @@ export const Columns = ({
       {children}
     </div>
     {aside && (
-      <div className={cx('mt-2 flex min-w-0 flex-col beside:col-start-2 beside:mt-0', !first && 'beside:row-span-2')}>
+      <div className={cx('flex min-w-0 flex-col beside:col-start-2', !first && 'beside:row-span-2')}>
         <div className="side space-y-4">{aside}</div>
       </div>
     )}
