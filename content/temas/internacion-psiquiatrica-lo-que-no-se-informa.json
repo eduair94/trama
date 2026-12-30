@@ -19,6 +19,12 @@
   "sensitive": true,
   "publishedOn": "2026-12-27",
   "checkedOn": "2026-12-27",
+  "updates": [
+    {
+      "on": "2026-12-30",
+      "what": "La ley que vuelve a prohibir internar en los asilos existentes se promulgó el 24 de diciembre: antes la página decía que el Parlamento la había votado."
+    }
+  ],
   "related": ["/temas/datos-de-pacientes-de-asse-a-la-vista", "/internacion", "/ley-de-salud-mental", "/seguimiento", "/guia", "/ayuda"],
   "sections": [
     {
@@ -142,14 +148,14 @@
               "text": "ASSE hace dos jornadas para preparar un plan de salida de las personas internadas en el Vilardebó y en el Ceremos, las ex colonias.[^ops]"
             },
             {
-              "when": "Diciembre de 2026",
-              "title": "El Parlamento vota reponer la prohibición",
-              "text": "Aprobó volver a prohibir las internaciones en los asilos que ya existen. En [el seguimiento del Vilardebó](/seguimiento/vilardebo) están el voto y si la ley ya se promulgó."
-            },
-            {
               "when": "21 de diciembre de 2026",
               "title": "El Ministerio pide un plan para el Vilardebó",
               "text": "Le da a ASSE diez días para decir cómo sigue la atención y hasta 120 para el plan de cese.[^ordenanza]"
+            },
+            {
+              "when": "24 de diciembre de 2026",
+              "title": "Vuelve la prohibición",
+              "text": "Se promulga la Ley 20.585, que vuelve a prohibir internar en los asilos que ya existen.[^ley-20585] El voto y los plazos están en [el seguimiento del Vilardebó](/seguimiento/vilardebo)."
             }
           ]
         },
@@ -288,6 +294,19 @@
     "Cuántas personas con el alta siguen internadas porque no tienen a dónde ir."
   ],
   "sources": [
+    {
+      "id": "ley-20585",
+      "name": "Ficha del asunto 171530, Ley 20.585",
+      "url": "https://parlamento.gub.uy/documentosyleyes/ficha-asunto/171530",
+      "by": "Parlamento del Uruguay",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "Se prohíbe la creación de nuevos centros y de nuevas internaciones en los ya existentes.",
+        "Fecha promulgación: 24/12/2026",
+        "Ley N° 20585"
+      ]
+    },
     {
       "id": "avisos",
       "name": "Internaciones en salud mental y garantías de derechos, abril de 2026 (menciona muertes de personas internadas)",

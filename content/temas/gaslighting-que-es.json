@@ -1,0 +1,438 @@
+{
+  "title": "Gaslighting: qué es, señales y qué hacer en Uruguay",
+  "description": "Qué es el gaslighting, cómo se nota, qué otras señales lo acompañan, a quién llamar gratis en Uruguay, qué dice la ley y cómo ayudar a alguien que lo está viviendo.",
+  "heading": "Gaslighting: cuando alguien te hace dudar de tu memoria y de tu cabeza",
+  "summary": [
+    "Gaslighting es manipular a otra persona para que dude de lo que percibe, de lo que vivió o de cómo entiende las cosas.[^apa] Puede ser parte de una relación de maltrato, y sirve para mantener el control sobre la otra persona.[^owh]",
+    "Si alguien te maltrata, nunca es tu culpa.[^owh] En Uruguay, el 0800 4141 y el *4141 orientan gratis a mujeres, y a quienes las acompañan, a toda hora.[^mides] **Si hay peligro ahora, llamá al 911.**[^inau]"
+  ],
+  "category": "entender",
+  "searches": ["gaslighting", "gaslighting que es", "gaslighting significado", "gaslighting en la pareja", "violencia psicologica"],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 720 búsquedas por mes «gaslighting»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2026-12-30",
+  "checkedOn": "2026-12-30",
+  "related": [
+    "/ayuda",
+    "/servicios/violencia-de-genero-mides",
+    "/servicios/comuna-mujer",
+    "/temas/acoso-laboral-en-uruguay",
+    "/trastornos/ansiedad",
+    "/trastornos/estres-postraumatico"
+  ],
+  "sections": [
+    {
+      "id": "antes",
+      "title": "Antes de seguir leyendo",
+      "blocks": [
+        {
+          "type": "note",
+          "title": "Si alguien revisa tu teléfono o tu computadora",
+          "text": [
+            "Quien tiene acceso a tu teléfono puede ver qué páginas abriste, y el historial no siempre se borra del todo. Puede ser más seguro leer esto en el teléfono de alguien de confianza o en una computadora pública, como la de una biblioteca.[^owh]",
+            "La llamada al 0800 4141 no figura en la factura.[^mvd] En el celular puede quedar en la lista de llamadas: si te lo revisan, llamá desde otro teléfono."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-es",
+      "title": "Qué es y qué no",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "La palabra se usa cuando alguien te hace sentir que estás perdiendo la cabeza o la memoria.[^owh] No es un diagnóstico: es una forma de tratar a otra persona. El diccionario de la Asociación Americana de Psicología dice que se la suele considerar una palabra de uso común, más que un término técnico.[^apa]",
+            "Que dos personas recuerden distinto una discusión no alcanza para llamarlo así. Lo que cambia es que se repite en el tiempo y que sirve para tener poder y control.[^owh] Al principio puede no notarse.[^owh]",
+            "Que alguien se preocupe por tu salud, o te hable de tu tratamiento, no es gaslighting por sí solo. No dejes un tratamiento por algo que leíste acá. Si los olvidos o las dudas te preocupan, pedí una consulta."
+          ]
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Lo que hace la otra persona",
+              "points": [
+                "Niega que algo pasó.[^owh]",
+                "Te dice que estás loca o loco, o que sos demasiado sensible.[^owh]",
+                "Cuenta lo que pasó de una forma totalmente distinta a como lo recordás.[^owh]"
+              ]
+            },
+            {
+              "title": "Lo que te puede pasar a vos",
+              "points": [
+                "Dudás de tu memoria: «¿eso pasó de verdad?».[^owh]",
+                "Cambiás lo que hacés por miedo a que la otra persona se enoje.[^owh]",
+                "Sentís vergüenza, culpa o que no podés hacer nada.[^owh]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["Dudar así también puede hacer que dependas más de esa persona y que sea más difícil irte.[^owh] No es debilidad."]
+        }
+      ]
+    },
+    {
+      "id": "otras-senales",
+      "title": "Otras señales de maltrato",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Quiere saber todo el tiempo qué hacés, o te pide las contraseñas.[^owh]",
+            "Te aleja de tus amistades, de tu familia, del trabajo o del estudio.[^owh]",
+            "Te controla la plata.[^owh]",
+            "No te deja ir al médico.[^owh]",
+            "Te insulta o te humilla delante de otras personas.[^owh]",
+            "Amenaza con hacerte daño a vos, a quienes querés o a tus mascotas.[^owh]",
+            "Amenaza con hacerse daño cuando se enoja con vos.[^owh]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Los efectos del maltrato sin golpes pueden ser tan graves como los de los golpes, y muchas veces es una señal de que pueden venir.[^owh] No hace falta esperar a eso para pedir ayuda.",
+            "Si alguien amenaza con matarse, tomalo en serio, y a la vez no te toca a vos quedarte para evitarlo. Pueden llamar al 0800 0767, a toda hora y gratis.[^msp] Si hay peligro ahora, llamá al 911 o al 105.[^inau]"
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "cuantas",
+      "title": "Es más común de lo que parece",
+      "blocks": [
+        {
+          "type": "bars",
+          "caption": "Mujeres de 15 años o más que vivieron violencia de una pareja o expareja alguna vez, por tipo, Uruguay 2019",
+          "rows": [
+            {
+              "label": "Psicológica",
+              "value": 44.6,
+              "strong": true
+            },
+            {
+              "label": "Patrimonial",
+              "value": 22.8
+            },
+            {
+              "label": "Física",
+              "value": 19.9
+            },
+            {
+              "label": "Sexual",
+              "value": 10.7
+            },
+            {
+              "label": "Digital",
+              "value": 5.5
+            }
+          ],
+          "unit": " %",
+          "digits": 1,
+          "note": "Una misma mujer puede haber vivido más de un tipo. La encuesta no pregunta por el gaslighting con ese nombre. Patrimonial es la que usa el dinero, los bienes o los documentos.",
+          "source": "encuesta"
+        },
+        {
+          "type": "text",
+          "text": [
+            "A las mujeres que lo habían vivido en el último año y no se lo contaron a nadie ni pidieron ayuda les preguntaron por qué. El motivo más mencionado fue que lo consideraron un hecho sin importancia.[^encuesta]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-hacer",
+      "title": "Qué podés hacer",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Si hay peligro ahora, llamá al 911",
+              "text": "También si te amenazó, si tiene un arma o si no te deja salir. Si alguien está lastimado, llamá al 105.[^inau]"
+            },
+            {
+              "title": "Contáselo a alguien de confianza",
+              "text": "Una amistad, alguien de tu familia o quien te atiende.[^owh] Alguien de afuera puede ayudarte a ver lo que pasa. No tenés que estar segura o seguro de cómo se llama."
+            },
+            {
+              "title": "Llamá al 0800 4141 o al *4141",
+              "text": "Es para mujeres mayores de 18 años que viven violencia, y también para familiares y otras personas que las acompañan. Es gratis y confidencial, las 24 horas, todos los días. Las mujeres sordas tienen videollamada en lengua de señas al 092 626 928, de lunes a viernes de 9 a 14.[^mides] El *4141 funciona desde un celular de Antel o Movistar.[^mvd]"
+            },
+            {
+              "title": "Antes de irte o de enfrentar a esa persona, pensalo con alguien que sepa",
+              "text": "Podés planear en esa llamada, o en uno de los servicios de abajo, cómo hacerlo con menos riesgo."
+            },
+            {
+              "title": "Cuidá tu salud",
+              "text": "Vivir así puede traer dolor, ansiedad y depresión.[^owh] Pedí una consulta en tu prestador de salud y contá lo que pasa. Pedí un momento a solas si la otra persona te acompaña."
+            }
+          ]
+        },
+        {
+          "type": "services",
+          "slugs": ["violencia-de-genero-mides", "comuna-mujer", "mujeres-con-discapacidad-violencia", "unidad-de-victimas-fiscalia"]
+        }
+      ]
+    },
+    {
+      "id": "ley",
+      "title": "Qué dice la ley en Uruguay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Las leyes no usan la palabra gaslighting, pero nombran la violencia psicológica: perturbar, degradar o controlar lo que una persona hace, cree o decide, con humillación, intimidación, aislamiento u otro medio que afecte su estabilidad emocional.[^ley-19580][^ley-17514] Un juzgado decide en cada caso."
+          ]
+        },
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Tiene que haber golpes, o vivir en la misma casa?",
+              "answer": [
+                "No. La violencia psicológica es una de las formas de violencia doméstica, sea o no un delito. La ley alcanza a parejas, exparejas y noviazgos, y a la familia con la que se convive o se convivió.[^ley-17514] Si sos mujer, la ley de violencia hacia las mujeres alcanza también a familiares con quienes nunca viviste.[^ley-19580]"
+              ]
+            },
+            {
+              "question": "¿Quién puede denunciar?",
+              "answer": [
+                "Quien lo vive y también cualquier persona que lo sepa. Se puede en una comisaría, en el 0800 5000 (con nombre o sin él), en denuncia.minterior.gub.uy,[^interior] en el juzgado o en la fiscalía.[^ley-19580] No encontramos el horario del 0800 5000. Quien avisa al juzgado o a la fiscalía de algo creíble no carga con ninguna responsabilidad por haberlo hecho.[^ley-19580]",
+                "A la persona denunciada le notifican lo que resuelve el juzgado o la fiscalía.[^interior] Si vas a denunciar por una persona adulta, hablalo antes con ella, salvo que haya peligro ahora: en ese caso, 911.[^inau]",
+                "Si es menor de 18, no esperes: llamá a la Línea Azul, 0800 5050 o *5050, o al 911 si hay peligro o está cerrada.[^inau]"
+              ]
+            },
+            {
+              "question": "¿Me pueden sentar frente a esa persona?",
+              "answer": [
+                "En el proceso de protección de la ley de violencia hacia las mujeres, no: el juzgado escucha a cada parte por separado, y la mediación y la conciliación están prohibidas. Un divorcio o una tenencia van por otras reglas: preguntale a tu abogada o abogado.[^ley-19580]"
+              ]
+            },
+            {
+              "question": "¿Qué puede ordenar el juzgado?",
+              "answer": [
+                "Entre otras cosas, que esa persona no se comunique con vos o no se acerque a tu casa, tu trabajo o tu lugar de estudio. En la ley de violencia hacia las mujeres, esas dos medidas duran por lo menos ciento ochenta días, aunque el juzgado las puede cambiar o terminar antes.[^ley-19580]"
+              ]
+            },
+            {
+              "question": "¿Puedo faltar al trabajo para ir a una audiencia?",
+              "answer": [
+                "Si sos mujer y estás en uno de esos procesos, te tienen que pagar entero el tiempo de las audiencias y las pericias. Tenés además veinticuatro horas de licencia paga, que corren desde que presentás la denuncia en la policía o en el juzgado, y se pueden extender por otro tanto si hay medidas del juzgado.[^ley-19580]"
+              ]
+            },
+            {
+              "question": "¿Y si soy varón?",
+              "answer": [
+                "La ley de violencia doméstica protege a cualquier persona, y los juzgados especializados también atienden a varones adultos.[^ley-17514][^ley-19580] El 0800 4141 es para mujeres, y no encontramos una línea nacional para varones que viven violencia. En Montevideo, la Intendencia abrió en 2023 una línea de escucha gratuita para hombres mayores de edad que viven en Montevideo: 1950 5151, de lunes a viernes de 18.00 a 21.00.[^hombres] También podés denunciar en una comisaría,[^interior] llamar al 911 si hay peligro[^inau] y pedir una consulta en tu prestador de salud."
+              ]
+            },
+            {
+              "question": "¿Y si soy menor de 18?",
+              "answer": [
+                "Llamá a la Línea Azul de INAU: 0800 5050 o *5050. Es gratis y podés no dar tu nombre. Atiende de lunes a viernes de 8 a 20 y sábados y domingos de 9 a 19 y feriados laborables de 10 a 16. A otra hora, o si hay peligro, llamá al 911.[^inau]"
+              ]
+            },
+            {
+              "question": "¿Y si pasa en el trabajo?",
+              "answer": ["Mirá [qué hacer ante el acoso laboral](/temas/acoso-laboral-en-uruguay)."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acompanar",
+      "title": "Si le pasa a alguien que querés",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Creele, y decile que no es su culpa.[^owh]",
+            "No le exijas que se vaya ya: preguntale qué necesita.",
+            "Llamá vos al 0800 4141 para saber cómo ayudar. También orientan a familiares y a otras personas cercanas.[^mides]",
+            "No enfrentes a quien la maltrata: puede empeorar las cosas.",
+            "No le escribas sobre esto si la otra persona puede leer sus mensajes.",
+            "Si hay peligro ahora, llamá al 911.[^inau]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuántas personas viven gaslighting en Uruguay. La encuesta que encontramos mide la violencia psicológica entera.[^encuesta]",
+    "Una encuesta más nueva que la de 2019 con el mismo detalle.",
+    "Una línea nacional para varones adultos que viven violencia de su pareja, y el horario del 0800 5000, el teléfono de denuncias del Ministerio del Interior."
+  ],
+  "sources": [
+    {
+      "id": "owh",
+      "name": "Emotional and verbal abuse",
+      "url": "https://womenshealth.gov/relationships-and-safety/other-types/emotional-and-verbal-abuse",
+      "by": "Oficina para la Salud de la Mujer, gobierno de Estados Unidos",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "is the word used when an abuser makes you feel like you are losing your mind or memory",
+        "Deny an event happened",
+        "Call you crazy or overly sensitive",
+        "Describe an event as completely different from how you remember it",
+        "Gaslighting is a form of emotional abuse that abusers use to maintain power and control.",
+        "she may be more likely to feel dependent on the abuser and stay in the relationship",
+        "Gaslighting happens over time, and you may not notice it at first.",
+        "Question your memory of events",
+        "Change your behavior for fear of upsetting your partner",
+        "Feel ashamed or guilty",
+        "Feel powerless and hopeless",
+        "Wants to know what you’re doing all the time",
+        "Demands passwords to things like your phone, email, and social media",
+        "Prevents or discourages you from seeing friends or family",
+        "Tries to stop you from going to work or school",
+        "Controls all your finances or how you spend your money",
+        "Stops you from seeing a doctor",
+        "Humiliates you in front of others",
+        "Threatens to hurt you, people you care about, or pets",
+        "Threatens to harm himself or herself when upset with you",
+        "effects that are just as serious as the effects of physical abuse",
+        "It is also often a sign that physical abuse may follow.",
+        "If you have been abused, it is never your fault.",
+        "including leading to chronic pain, depression , or anxiety",
+        "reach out to a trusted friend or family member, therapist",
+        "Anyone with access to your phone or computer can check which websites you visit. It’s not possible to clear your Internet history completely from your computer or phone. It may be safer to use a public computer, such as at a library, or a friend’s phone."
+      ]
+    },
+    {
+      "id": "apa",
+      "name": "Gaslight",
+      "url": "https://dictionary.apa.org/gaslight",
+      "by": "Diccionario de psicología de la Asociación Americana de Psicología",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "to manipulate another person into doubting their perceptions, experiences, or understanding of events",
+        "It is usually considered a colloquialism"
+      ]
+    },
+    {
+      "id": "mides",
+      "name": "Orientación telefónica a mujeres en situación de violencia doméstica",
+      "url": "https://www.gub.uy/ministerio-desarrollo-social/tramites-y-servicios/servicios/servicio-orientacion-telefonica-mujeres-situacion-violencia",
+      "by": "Ministerio de Desarrollo Social",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "Todas las mujeres mayores de 18 años que habitan el territorio nacional",
+        "Gratuito, confidencial y de alcance nacional que funciona los 365 días del año, las 24 horas del día.",
+        "a través de una videollamada al 092 626 928 de lunes a viernes de 9:00 a 14:00 horas",
+        "familiares u otras personas vinculadas (terceras personas) a situaciones de violencia doméstica",
+        "Desde teléfonos fijos: 0800 4141 Desde celulares: *4141"
+      ]
+    },
+    {
+      "id": "mvd",
+      "name": "0800 4141, orientación y apoyo",
+      "url": "https://montevideo.gub.uy/areas-tematicas/igualdad-de-genero/0800-4141-orientacion-y-apoyo",
+      "by": "Intendencia de Montevideo",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["la llamada efectuada no figura en la factura telefónica", "Línea *4141 desde Antel o Movistar"]
+    },
+    {
+      "id": "encuesta",
+      "name": "Segunda Encuesta Nacional de Prevalencia sobre Violencia Basada en Género y Generaciones, 2019",
+      "url": "https://www.gub.uy/ministerio-desarrollo-social/sites/ministerio-desarrollo-social/files/documentos/publicaciones/Segunda%20encuesta%C2%A0naciona.pdf",
+      "by": "Inmujeres, MIDES, con datos del INE",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "a lo largo de toda la vida la mayor prevalencia corresponde a la violencia psicológica con un 44,6 %, seguida de la violencia patrimonial (22,8 %), física (19,9 %), sexual (10,7 %) y por último violencia digital (5,5 %)",
+        "Porcentaje de mujeres de 15 años o más que vivieron situaciones de VBG en la pareja o expareja en los últimos 12 meses y a lo largo de toda la vida . Total país, 2019",
+        "Entre las mujeres que no hablaron con nadie ni solicitaron ayuda a partir de las situaciones de VBG vividas en los últimos 12 meses, considerarlas un hecho sin importancia es el motivo más mencionado"
+      ]
+    },
+    {
+      "id": "ley-19580",
+      "name": "Ley 19.580, violencia hacia las mujeres basada en género",
+      "url": "https://www.impo.com.uy/bases/leyes/19580-2017",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "de conducta dirigido a perturbar, degradar o controlar la conducta, el comportamiento, las creencias o las decisiones de una mujer, mediante la humillación, intimidación, aislamiento o cualquier otro medio que afecte su estabilidad psicológica o emocional",
+        "Cualquier persona que tome conocimiento de un hecho de violencia basada en género puede, por cualquier medio, dar noticia al Tribunal o a la Fiscalía competente",
+        "Siempre que la noticia presente verosimilitud, no le cabrá responsabilidad de tipo alguno a quien la hubiere dado.",
+        "ocasionada por una persona con la cual tenga o haya tenido una relación de parentesco, matrimonio, noviazgo, afectiva o concubinaria",
+        "Los procesos en materia de familia derivados de situaciones de violencia basada en género, doméstica o sexual, se regirán por las disposiciones del Código General del Proceso",
+        "Las partes deben ser escuchadas por separado",
+        "quedan prohibidas la mediación y la conciliación",
+        "La duración mínima de las medidas previstas en los literales B) y C) del artículo 65 es de ciento ochenta días, sin perjuicio de la posibilidad de su modificación o cese.",
+        "A recibir el pago íntegro de su salario o jornal el tiempo que conlleve la asistencia a audiencias, pericias u otras diligencias",
+        "A licencia extraordinaria con goce de sueldo por el lapso de veinticuatro horas a partir de la presentación de la denuncia en sede policial o judicial, prorrogables por igual período para el caso en que se dispusieran medidas cautelares en sede judicial.",
+        "respecto de la población no comprendida en la presente ley, si la violencia es ejercida contra varones adultos como contra niños o adolescentes"
+      ]
+    },
+    {
+      "id": "ley-17514",
+      "name": "Ley 17.514, violencia doméstica",
+      "url": "https://www.impo.com.uy/bases/leyes/17514-2002",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "causada por otra con la cual tenga o haya tenido una relación de noviazgo o con la cual tenga o haya tenido una relación afectiva basada en la cohabitación y originada por parentesco, por matrimonio o por unión de hecho",
+        "Son manifestaciones de violencia doméstica, constituyan o no delito",
+        "a perturbar, degradar o controlar la conducta, el comportamiento, las creencias o las decisiones de una persona, mediante la humillación, intimidación, aislamiento o cualquier otro medio que afecte la estabilidad psicológica o emocional"
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "Guía de recursos, 2025",
+      "url": "https://www.gub.uy/ministerio-interior/sites/ministerio-interior/files/documentos/publicaciones/GuiaDeRecursos2025finalizado.pdf",
+      "by": "Ministerio del Interior",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["0800 5000 (anónima o nominada)", "DENUNCIA EN LÍNEA denuncia.minterior.gub.uy", "usted y la persona denunciada será"]
+    },
+    {
+      "id": "hombres",
+      "name": "Nueva línea de atención telefónica para hombres, 2023",
+      "url": "https://montevideo.gub.uy/noticias/genero/nueva-linea-de-atencion-telefonica-para-hombres",
+      "by": "Intendencia de Montevideo",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "A través del 1950 5151, serán atendidas de forma gratuita situaciones vinculadas con la salud y el bienestar",
+        "de lunes a viernes , en el horario de 18.00 a 21.00 . Podrán recurrir a ella hombres mayores de edad que vivan en Montevideo.",
+        "Conferencia de prensa por presentación de línea de escucha para hombres, 26 de setiembre de 2023"
+      ]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "Llamá al 911 (Policía) o al 105 (emergencia médica).",
+        "Línea Azul 0800 5050 *5050 Gratis desde todo el país. Podés no dar tu nombre.",
+        "Horario de atención, de lunes a viernes de 8 a 20 horas, sábados y domingos de 9 a 19 horas, feriados laborables de 10 a 16 horas"
+      ]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["Prevención de Suicidio 0800 0767 / *0767", "Gratuitas, atención las 24 horas, todos los días."]
+    }
+  ]
+}

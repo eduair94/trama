@@ -1,0 +1,444 @@
+{
+  "title": "Alprazolam: para qué sirve, efectos y riesgos",
+  "description": "Para qué se indica el alprazolam, por cuánto tiempo se toma, con qué no se mezcla, qué contar en la consulta, cómo se deja y qué pide la receta en Uruguay.",
+  "heading": "Alprazolam: para qué sirve, por cuánto tiempo y qué no se mezcla",
+  "summary": [
+    "El alprazolam es una benzodiacepina, un tranquilizante. Se indica en personas adultas para la ansiedad grave, la que no deja hacer la vida de todos los días, y por poco tiempo.[^aemps] También se usa para el trastorno de pánico.[^medline] Xanax y Trankimazin son dos de sus marcas.[^medline][^aemps]",
+    "Puede crear dependencia. **Si ya lo tomás, no lo cortes ni lo bajes por tu cuenta:** hablalo antes con tu médico.[^medline] No lo mezcles con alcohol ni con calmantes opioides: juntos pueden frenar la respiración.[^msp-ansiedad]"
+  ],
+  "category": "medicacion",
+  "searches": [
+    "alprazolam",
+    "alprazolam para que sirve",
+    "alprazolam efectos secundarios",
+    "alprazolam para dormir",
+    "alprazolam y alcohol",
+    "xanax para que sirve"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 5400 búsquedas por mes «alprazolam» y 880 «alprazolam para que sirve»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2026-12-30",
+  "checkedOn": "2026-12-30",
+  "related": [
+    "/adicciones/tranquilizantes",
+    "/trastornos/ansiedad",
+    "/trastornos/ataques-de-panico",
+    "/temas/clonazepam-para-que-sirve",
+    "/consulta",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "para-que",
+      "title": "Para qué se indica",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Ansiedad",
+              "points": [
+                "Es para síntomas graves, que incapacitan o causan mucha angustia, y sólo a corto plazo.[^aemps]",
+                "En el Reino Unido, la guía oficial pide no ofrecer benzodiacepinas para la ansiedad generalizada, salvo por poco tiempo en una crisis.[^nice]"
+              ]
+            },
+            {
+              "title": "Ataques de pánico",
+              "points": [
+                "La lista oficial de medicamentos de Uruguay de 2012 lo incluye para el trastorno de pánico.[^ftm]",
+                "La guía del Reino Unido no aconseja las benzodiacepinas para eso: a la larga, los resultados son peores.[^nice]"
+              ]
+            },
+            {
+              "title": "Dormir",
+              "points": [
+                "El insomnio no aparece entre sus usos en las fichas que leímos.[^aemps][^medline][^ftm]",
+                "Si te lo indicaron para dormir, preguntá por qué y hasta cuándo. Acá está [qué ayuda con el insomnio](/trastornos/insomnio)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "La guía del Ministerio de Salud Pública dice que las benzodiacepinas alivian rápido, pero no recomienda tratar la ansiedad sólo con ellas y pide pensar en otros tratamientos.[^msp-ansiedad]",
+            "**Durante un ataque de pánico,** la guía pide empezar por otras medidas, como controlar la respiración. La medicación se piensa después, y siempre con un profesional.[^msp-ansiedad] Mirá [qué hacer durante un ataque](/trastornos/ataques-de-panico)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuanto-tiempo",
+      "title": "Por cuánto tiempo",
+      "blocks": [
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "2 a 4 semanas",
+              "label": "es la duración máxima según el prospecto español.",
+              "source": "aemps"
+            },
+            {
+              "value": "12 semanas",
+              "label": "es el máximo para las benzodiacepinas en la ansiedad según la guía del Ministerio de Salud Pública, contando el tiempo de dejarlas.",
+              "source": "msp-ansiedad"
+            },
+            {
+              "value": "10 a 30 %",
+              "label": "de las personas desarrolla dependencia con el uso prolongado de benzodiacepinas, según estima esa guía.",
+              "source": "msp-ansiedad"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Son plazos generales, no una orden para vos. El prospecto prevé que el médico lo prolongue si hace falta, por períodos limitados y con controles frecuentes.[^aemps]",
+            "**Si ya pasaste esos plazos, no lo cortes hoy.** Seguí como te lo indicaron y pedí hora para revisarlo. Es algo común: en 2016 se estimaba que la mitad de quienes tomaban benzodiacepinas en Uruguay lo hacía de forma crónica.[^rumi] Entre 2014 y 2018 el alprazolam fue la segunda más consumida para la ansiedad, después del clonazepam, en las siete instituciones de salud que estudió la Revista Médica del Uruguay.[^rmu]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-mezclar",
+      "title": "Qué no se mezcla y cuándo es una emergencia",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Alcohol:** no tomes mientras dure el tratamiento.[^aemps] Juntos pueden frenar la respiración y poner en peligro la vida.[^msp-ansiedad]",
+            "**Calmantes opioides,** como la morfina, y algunos medicamentos para la tos: pueden causar sueño profundo, dificultad para respirar, coma y muerte.[^aemps] Si te indicaron las dos cosas, no cambies nada por tu cuenta: preguntá hoy a quien te las indicó si sabe que tomás ambas.",
+            "**Otra benzodiacepina,** como clonazepam o diazepam: el Ministerio no recomienda indicar más de una.[^msp-ansiedad] Si te indicaron dos, consultalo antes de dejar cualquiera.",
+            "**Otros medicamentos que dan sueño,** como pastillas para dormir, antipsicóticos y algunos para la alergia: juntos pueden dar demasiado sueño y frenar la respiración.[^aemps][^msp-ansiedad] Si te los indicaron, no dejes ninguno por tu cuenta: consultalo hoy. Contá todo lo que tomás, también lo de venta libre y las hierbas, como la hierba de San Juan.[^medline]",
+            "**Medicamentos para los hongos,** como ketoconazol o itraconazol: no se recomienda tomarlos al mismo tiempo.[^aemps] Si ya te indicaron los dos, llamá hoy a tu médico y no dejes ninguno por tu cuenta."
+          ]
+        },
+        {
+          "type": "emergency",
+          "signs": [
+            "Le cuesta respirar o respira muy lento.[^medline]",
+            "Tiene muchísimo sueño, está confundida o no se despierta.[^medline]",
+            "Tiene convulsiones.[^medline]",
+            "Se le hincha la cara, la lengua o la garganta.[^medline]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "En esos casos llamá al 105 o a tu emergencia móvil.[^inau] Si tomó más de lo indicado y no tiene ninguna de esas señales, llamá enseguida al 1722, el centro de toxicología, aunque se sienta bien.[^ciat] Si no te atienden, llamá al 105 o a tu emergencia móvil. Tené la caja a mano. Si aparece alguna señal, llamá al 105.",
+            "Si fue porque la persona pensaba en morir, no la dejes sola. El 0800 0767 y el *0767 atienden gratis a toda hora.[^msp]"
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "consulta",
+      "title": "Qué contar en la consulta",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Decilo antes de empezar, o ahora si ya lo tomás y no lo hablaste",
+          "items": [
+            "Tenés alergia a alguna benzodiacepina, apnea del sueño u otro problema para respirar, miastenia gravis o una enfermedad grave del hígado: con eso no se debe empezar.[^aemps] Si ya lo tomás, no lo cortes de golpe: llamá hoy a tu médico. Si se te hincha la cara o te cuesta respirar, llamá al 105.[^medline][^inau]",
+            "Tenés glaucoma, una enfermedad del riñón o de los pulmones, o tuviste convulsiones alguna vez.[^medline]",
+            "Tenés o tuviste depresión, o pensamientos de suicidio.[^aemps][^medline]",
+            "Tomás o tomabas mucho alcohol, o usás drogas.[^aemps][^medline]",
+            "Estás embarazada, buscás un embarazo o das el pecho. Puede dañar al feto, y no se recomienda amamantar mientras se toma.[^medline] Tampoco lo cortes de golpe por eso: llamá a tu médico.",
+            "Tomás antidepresivos, antibióticos, anticonceptivos orales, o medicamentos para la epilepsia, la presión, el corazón o el VIH. Algunos cambian el efecto del alprazolam.[^aemps] No dejes ninguno por tu cuenta."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Mayores de 65 años.** Puede no ser recomendable: puede haber opciones más seguras.[^medline] Las benzodiacepinas aumentan el riesgo de caídas.[^msp-ansiedad][^rumi] Si ya lo tomás, no lo cortes: preguntá en la consulta.",
+            "**Menores de 18 años.** No está recomendado, porque no se sabe si es seguro ni si funciona. Sólo un médico puede indicarlo, si es estrictamente necesario.[^aemps] Si ya lo toma, no se lo cortes: llamá a su médico."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efectos",
+      "title": "Efectos que puede tener",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Muy frecuentes:** sueño, mareo, dolor de cabeza, cansancio, irritabilidad, boca seca, estreñimiento, problemas de memoria y de coordinación, y depresión.[^aemps]",
+            "**Frecuentes:** dificultad para concentrarse, visión borrosa, náuseas, y cambios en el peso o en el deseo sexual.[^aemps]",
+            "**Manejar:** no manejes ni uses máquinas hasta saber cómo te cae.[^medline]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Cuándo avisar enseguida",
+          "text": [
+            "Si hay confusión, llamá al 105 o a tu emergencia móvil.[^inau] Si cuesta hablar o mantenerse en pie, llamá al médico enseguida o andá a una emergencia.[^medline]",
+            "Si aparecen agitación, agresividad, ataques de ira o alucinaciones, llamá a tu médico enseguida: tiene que decidir si se suspende y cómo.[^aemps] Si no lo ubicás, andá a una emergencia.",
+            "Si aparecen pensamientos de hacerte daño, no esperes a la consulta: llamá al 0800 0767 o al *0767.[^msp] Si estás en peligro, al 911 o al 105.[^inau]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dejarlo",
+      "title": "Cómo se deja",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Cortarlo de golpe puede dar ansiedad, insomnio, temblor, calambres, alucinaciones y convulsiones,[^aemps] y puede poner en peligro la vida.[^msp-ansiedad]"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pedí una consulta para esto",
+              "text": "Contá desde cuándo lo tomás, cada cuánto y qué más tomás. Hasta ese día seguí como te lo indicaron. Si lo tomás sin receta o más de lo indicado, contalo también y pedí que te vean cuanto antes. Tampoco en ese caso lo cortes de golpe."
+            },
+            {
+              "title": "Acordá un plan de a poco",
+              "text": "El médico va bajando de forma gradual.[^medline] Pedí el plan por escrito. Es mejor ir más lento que demasiado rápido.[^rumi]"
+            },
+            {
+              "title": "Avisá si aparecen síntomas",
+              "text": "Que vuelva la ansiedad unos días no quiere decir que no puedas vivir sin la pastilla: puede ser un efecto de la bajada, y suele ser pasajero.[^aemps][^rumi] Pero si aparecen temblores, o ves u oís cosas que no están, llamá a tu médico enseguida o andá a una emergencia.[^aemps][^medline] Con ideas de hacerte daño, llamá al 0800 0767 o al *0767, a toda hora.[^msp] Con convulsiones o confusión, al 105.[^inau]"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Si te quedaste sin pastillas,** llamá hoy a tu médico o a tu prestador. Si no te atienden hoy, andá a una emergencia. No tomes las de otra persona ni le des las tuyas a nadie.[^aemps] Más pasos en [dejar los tranquilizantes](/adicciones/tranquilizantes)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "Receta en Uruguay",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Benzodiacepinas, como el alprazolam: qué dicen las normas que leímos",
+          "columns": [
+            {
+              "label": "Pregunta",
+              "text": true
+            },
+            {
+              "label": "Respuesta",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["¿Se vende sin receta?", "No"],
+            ["¿Cuánto cubre una receta?", "Hasta 90 días. Tu médico puede indicar menos"],
+            ["¿Cómo la entrega la farmacia?", "Por mes, 30 días completos cada vez"]
+          ],
+          "source": "decreto-receta"
+        },
+        {
+          "type": "text",
+          "text": [
+            "La receta tiene que decir cuánto dura el tratamiento. Si falta ese dato, la farmacia puede entregarte sólo lo de un tratamiento corto.[^msp-receta] Miralo antes de salir de la consulta: quedarte sin pastillas de golpe es un riesgo."
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Cuánto cuesta comprarlo sin pasar por tu prestador. No encontramos una lista oficial de precios.",
+    "Cuántas personas lo toman en Uruguay. Encontramos cuánto se consume hasta 2018, no cuántas personas son.[^rmu]",
+    "Un prospecto oficial uruguayo que se pueda leer en internet. Por eso citamos el de España."
+  ],
+  "sources": [
+    {
+      "id": "aemps",
+      "name": "Prospecto de Trankimazin",
+      "url": "https://cima.aemps.es/cima/dochtml/p/56025/P_56025.html",
+      "by": "Agencia Española de Medicamentos y Productos Sanitarios",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "Trankimazin contiene el principio activo alprazolam. Pertenece a un grupo de medicamentos llamados benzodiazepinas",
+        "se utiliza en adultos para el tratamiento de los síntomas de ansiedad que son graves, incapacitantes o que causan gran angustia al paciente. Este medicamento es solo para uso a corto plazo.",
+        "La duración máxima del tratamiento no debe ser superior a 2-4 semanas",
+        "Si su médico considera que en su caso es necesario prolongar el tratamiento, lo hará durante períodos limitados y le hará un seguimiento frecuente de su situación.",
+        "Durante el tratamiento evite las bebidas alcohólicas.",
+        "analgésicos potentes, medicamentos para terapia de sustitución",
+        "algunos medicamentos para la tos) aumenta el riesgo de somnolencia, dificultad para respirar (depresión respiratoria), coma y puede ser potencialmente mortal",
+        "infecciones por hongos como ketoconazol, itraconazol, posaconazol o voriconazol. No se recomienda tomarlos al mismo tiempo que Trankimazin.",
+        "si padece dificultades respiratorias relacionadas o no con el sueño (apnea del sueño)",
+        "si padece una enfermedad llamada miastenia gravis que se caracteriza por debilidad muscular",
+        "si padece alteraciones graves del hígado",
+        "Si se ha sentido o se siente tan deprimido que ha tenido pensamientos o ideas de suicidio.",
+        "Es muy importante que informe a su médico si tiene antecedentes de consumo de drogas y alcohol.",
+        "Anticonceptivos orales.",
+        "Inductores del sueño (hipnóticos).",
+        "Antihistamínicos (medicamentos para tratar alergias) sedantes.",
+        "si es alérgico a alprazolam, a las benzodiazepinas",
+        "a no ser que sea estrictamente necesario y sea prescrito por el médico",
+        "En caso de que esto ocurriera, deberá consultar inmediatamente a su médico.",
+        "Medicamentos utilizados para el tratamiento del SIDA como ritonavir",
+        "Alprazolam no está recomendado en niños y adolescentes menores de 18 años.",
+        "No se ha establecido la eficacia y seguridad de alprazolam en menores de 18 años.",
+        "alteración de la memoria, dificultad para articular palabras (disartria), mareo, dolor de cabeza.",
+        "Sensación de confusión, desorientación, alteración del deseo sexual (libido)",
+        "agitación, irritabilidad, agresividad, delirios, ataques de ira, pesadillas, alucinaciones, psicosis, comportamiento inadecuado",
+        "Nunca debe interrumpir el tratamiento de forma brusca.",
+        "Al cesar el tratamiento con alprazolam pueden aparecer síntomas parecidos a los que le llevaron a comenzar el tratamiento con Trankimazin (efecto rebote).",
+        "vómitos, sudoración, temblor, despersonalización, alucinaciones y convulsiones",
+        "Este medicamento se le ha recetado solamente a usted y no debe dárselo a otras personas"
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Alprazolam",
+      "url": "https://medlineplus.gov/spanish/druginfo/meds/a684001-es.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "Alprazolam se utiliza para tratar los trastornos de ansiedad y el trastorno de pánico",
+        "El alprazolam puede ser adictivo.",
+        "No deje de tomar este medicamento ni tome dosis más pequeñas sin hablar antes con su médico. Su médico posiblemente disminuirá su dosis de alprazolam gradualmente.",
+        "mareos inusuales, aturdimiento, somnolencia extrema, respiración difícil o lenta o si pierde la capacidad de respuesta",
+        "informe a su médico si tiene glaucoma",
+        "hierba de San Juan",
+        "problemas de coordinación o equilibrio",
+        "ver u oír cosas que otros no ven ni oyen, pensamientos de hacerse daño",
+        "convulsiones, problemas pulmonares o respiratorios, o enfermedad renal o hepática",
+        "si alguna vez ha bebido grandes cantidades de alcohol, si usa o alguna vez ha usado drogas ilícitas",
+        "El Alprazolam puede dañar al feto.",
+        "No debe amamantar mientras esté tomando alprazolam.",
+        "este medicamento puede no ser recomendado para personas de 65 años o más. Puede haber otras opciones de tratamiento que sean más seguras",
+        "No conduzca un vehículo ni opere maquinaria hasta que sepa cómo le afecta este medicamento.",
+        "hinchazón de los ojos, cara, labios, lengua o garganta"
+      ]
+    },
+    {
+      "id": "nice",
+      "name": "Generalised anxiety disorder and panic disorder in adults, guía CG113",
+      "url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations",
+      "by": "NICE, el instituto que hace las guías de salud del Reino Unido",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "Do not offer a benzodiazepine for the treatment of GAD in primary or secondary care except as a short-term measure during crises.",
+        "Benzodiazepines are associated with a less good outcome in the long term and should not be prescribed for the treatment of individuals with panic disorder."
+      ]
+    },
+    {
+      "id": "msp-ansiedad",
+      "name": "Guía para el abordaje de los trastornos de ansiedad en el primer nivel de atención",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/MSP_ANSIEDAD_PRIMER_NIVEL_ATENCION_.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "estos fármacos ofrecen un alivio sintomático rápido",
+        "Las intervenciones conductuales son la primera línea de tratamiento en una crisis de pánico. Solo después de implementar y agotar estas estrategias se puede considerar el tratamiento farmacológico, que siempre debe estar bajo la supervisión de un profesional de la salud.",
+        "Se recomienda usarlas no más de 12 semanas (incluyendo el período de retirada)",
+        "conducir al desarrollo de dependencia, estimándose que ocurre en el 10 a 30% de las personas",
+        "No se recomienda la prescripción de más de una BDZ",
+        "no se recomienda el uso de BDZ en monoterapia",
+        "La combinación de BDZ con opioides, alcohol u otros fármacos sedantes puede aumentar el riesgo de depresión respiratoria severa, sedación profunda, coma y muerte.",
+        "El uso de BZD duplica el riesgo de caídas en personas mayores de 65 años.",
+        "puede provocar reacciones de abstinencia, incluidas convulsiones, que pueden poner en peligro la vida"
+      ]
+    },
+    {
+      "id": "rumi",
+      "name": "Uso racional de benzodiacepinas: hacia una mejor prescripción",
+      "url": "https://www.scielo.edu.uy/j/rumi/a/YvCxf8nSwkK3hxJcDM4393s/?lang=es",
+      "by": "Revista Uruguaya de Medicina Interna",
+      "kind": "cientifica",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "Diversos estudios señalan el aumento del riesgo de caídas en ancianos tratados con BZD.",
+        "En nuestro medio se estima que la mitad de los consumidores de BZD lo hacen en forma crónica",
+        "Consiste en la reaparición de los síntomas por los que se inició el tratamiento, con una mayor intensidad y, generalmente, de carácter transitorio.",
+        "Siempre es preferible retirar más lentamente que demasiado rápido.",
+        "Acepto 16 Nov 2016"
+      ]
+    },
+    {
+      "id": "ftm",
+      "name": "Formulario Terapéutico de Medicamentos, noviembre de 2012",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Formulario%20Terap%C3%A9utico%20de%20Medicamentos%20del%202012.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["Tratamiento de síntomas y trastornos de ansiedad. Tratamiento del trastorno de pánico", "noviembre de 2012"]
+    },
+    {
+      "id": "rmu",
+      "name": "Segundo estudio sobre el uso de benzodiacepinas en una población uruguaya (2014-2018)",
+      "url": "https://revista.rmu.org.uy/index.php/rmu/article/download/882/863/1915",
+      "by": "Revista Médica del Uruguay",
+      "kind": "cientifica",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "La BZD ansiolítica más consumida fue clonazepam seguida por alprazolam.",
+        "el consumo de BZD a nivel nacional entre 2014 y 2018 persiste elevado"
+      ]
+    },
+    {
+      "id": "decreto-receta",
+      "name": "Decreto 454/976, recetas de psicofármacos, con los cambios del Decreto 66/026",
+      "url": "https://www.impo.com.uy/bases/decretos/454-1976",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "se realizará únicamente previa presentación de receta profesional",
+        "Noventa (90) días de tratamiento para benzodiacepinas",
+        "exclusivamente podrán realizar dispensaciones mensuales, debiendo cada una de ellas asegurar 30 días completos de tratamiento por cada entrega"
+      ]
+    },
+    {
+      "id": "msp-receta",
+      "name": "Adecuación de la prescripción de psicofármacos, Decreto 66/026",
+      "url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/comunicados/adecuacion-prescripcion-psicofarmacos-decreto-66026",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": [
+        "La omisión de datos esenciales, en particular la duración del tratamiento impedirá la correcta interpretación de la prescripción, debiendo la dispensación ajustarse a criterios de tratamiento agudo"
+      ]
+    },
+    {
+      "id": "ciat",
+      "name": "Más info, menos riesgos: claves para comprender y abordar los usos de drogas, 2026",
+      "url": "https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/documentos/publicaciones/INFO_RIESGOS_GUIA_digital_2026.pdf",
+      "by": "Junta Nacional de Drogas",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["al teléfono 1722. Allí lo atenderá un médico especialista en toxicología"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-30",
+      "quotes": ["Prevención de Suicidio 0800 0767 / *0767", "Gratuitas, atención las 24 horas, todos los días."]
+    }
+  ]
+}
