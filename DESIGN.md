@@ -41,6 +41,7 @@ A status always has a shape and words too.
 | It is                                    | Piece                                       | Looks                                         |
 | ---------------------------------------- | ------------------------------------------- | --------------------------------------------- |
 | an entry with a page of its own          | `Entries` > `Entry` > `TitleLink` / `Cover` | a white sheet with a blue title and an arrow  |
+| what a reader may need, on the home page | `Needs`                                     | a small sheet: a drawing, a name, four words  |
 | an entry that is chosen by how it looks  | `Entry` with `entry-photo` (`CentreCard`)   | the same sheet, under a picture of 3:2        |
 | a link on a line of its own              | `Inside alone`, and `strong` for the main   | a button with an arrow: across, down, out     |
 | a row in a menu of links                 | `Inside way`                                | a full row with an arrow                      |
@@ -68,6 +69,20 @@ A sheet holds one link. If it needs more things to press, it is a `Card`, which 
 
 A window that takes the whole screen (`MapWindow`) says at its foot how it is used, with the gestures of what the reader
 has in the hand, fingers or mouse. "Cerrar", Esc and the back button leave it, and never the page.
+
+## The home page
+
+For somebody who never saw the site, on a phone and maybe worried (owner, 2026-12-29: "que si mi tía entra pueda entender").
+One question, "¿Qué necesitás?", answered by eight drawings with the words people use, never those of the institutions. Before
+it, what the site is in one sentence, the number to call and the buttons to hear the page or enlarge its letters; after it, the
+search and the assistant, then the last news with their title and date only, the next dates of what was promised, and the
+newsletter. Nothing else goes in: what is not one of those has its place in the menu. What a drawing promises must be true of
+every line behind it: most psychiatrists of the list have no known place of work, and most services publish no price. No picture made for decoration: on a phone it would push
+down the number and the drawings, which are what people come for.
+
+The drawings are from [Lucide](https://lucide.dev), one component each, so only the ones in use are sent. The symbols of the wall
+(`components/symbols.tsx`) stay for the subjects of the news and the share images. On an addiction, never a glass, a syringe or a
+card: for somebody who is quitting, the picture is an invitation.
 
 ## Pictures
 

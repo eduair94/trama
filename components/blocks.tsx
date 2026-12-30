@@ -1,6 +1,8 @@
+import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { TalkList } from '@/content/care-sources';
 import { NATIONAL_LINE, type Step } from '@/content/help';
+import { cx } from './cx';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
 import {
   Box,
@@ -281,6 +283,33 @@ export const Doors = ({
       </Entry>
     ))}
   </Entries>
+);
+
+/** One thing a reader may need: where it is, its drawing, what it is and, in four words or so, what is there. */
+export type Need = readonly [href: string, icon: LucideIcon, name: string, detail: string];
+/**
+ * The same doors to choose with the eyes: a drawing and few words, two in a row on a phone and four on a wide screen. Give
+ * it a multiple of four. The first one is for whoever cannot wait, and has the colour of help.
+ */
+export const Needs = ({ needs }: { needs: readonly Need[] }) => (
+  <ul className="needs">
+    {needs.map(([href, Icon, name, detail], at) => (
+      <Entry key={href} className="entry-need">
+        <span
+          className={cx(
+            'flex size-[min(3rem,64px)] items-center justify-center rounded-control',
+            at ? 'bg-blue text-cream' : 'bg-yellow text-night',
+          )}
+        >
+          <Icon aria-hidden="true" className="size-[62%]" strokeWidth={2} />
+        </span>
+        <TitleLink href={href} level={3}>
+          {name}
+        </TitleLink>
+        <Small muted>{detail}</Small>
+      </Entry>
+    ))}
+  </ul>
 );
 
 /** Opens the contact form with the page it is about already written. */

@@ -115,8 +115,23 @@ export const Heading = ({
  * The side column goes along with the reading (`side`): a page is much longer than what stands beside it. It moves inside a
  * box of its own, because what sticks in a grid can climb over the row above it.
  */
-export const Columns = ({ children, first, aside }: { children: ReactNode; first?: ReactNode; aside?: ReactNode }) => (
-  <Body className="grid grid-cols-1 gap-4 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:grid-rows-[auto_1fr] beside:gap-x-14">
+export const Columns = ({
+  children,
+  first,
+  aside,
+  className,
+}: {
+  children: ReactNode;
+  first?: ReactNode;
+  aside?: ReactNode;
+  className?: string;
+}) => (
+  <Body
+    className={cx(
+      'grid grid-cols-1 gap-4 beside:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] beside:grid-rows-[auto_1fr] beside:gap-x-14',
+      className,
+    )}
+  >
     {/* `gap`, not `space-y`: that one also counts what is hidden on a phone. */}
     {first && (
       <div className={cx('flex min-w-0 flex-col beside:col-start-2', !aside && 'beside:row-span-2')}>

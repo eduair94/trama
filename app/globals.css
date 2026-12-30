@@ -316,7 +316,8 @@
   --color-alert: currentColor;
   --color-line: currentColor;
   --color-hair: color-mix(in srgb, currentColor 35%, transparent);
-  --color-tint: color-mix(in srgb, currentColor 14%, transparent);
+  /* At 14 %, a button on red under the pointer was at 4.48:1 in the dark theme. */
+  --color-tint: color-mix(in srgb, currentColor 12%, transparent);
 }
 /* The marks of the gouge on a block of wood, in the colour of the text: one seamless tile, made once (app/cuts.svg). */
 @utility cuts {
@@ -480,6 +481,30 @@
           text-decoration: underline;
         }
       }
+    }
+  }
+  /*
+   * What a reader may need, to choose with the eyes: two in a row on a phone and four on a wide screen, eight in all, so that
+   * every row is full. Never more: 34 % does not fit three times, nor 22 % five. With big letters, as many as fit.
+   */
+  .needs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(max(8rem, 34%), 100%), 1fr));
+    gap: --spacing(3);
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(auto-fill, minmax(min(max(8rem, 22%), 100%), 1fr));
+      gap: --spacing(4);
+    }
+  }
+  /* One of `.needs`: the arrow is beside the drawing, so its words take all the width. */
+  .entry-need {
+    padding: --spacing(4);
+    &::before {
+      top: --spacing(4);
+      right: --spacing(4);
+    }
+    & .cover {
+      padding-right: 0;
     }
   }
   /* The same sheet with a picture on top, from edge to edge: it leads, and the arrow stays with the words. */

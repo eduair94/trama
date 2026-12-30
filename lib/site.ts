@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Trama',
   url: (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
-  description: 'Noticias de salud mental en Uruguay y seguimiento de lo que se prometió: quién, qué y para cuándo.',
+  description: 'Dónde atenderse, a quién llamar y qué se puede pedir por salud mental en Uruguay. Y las noticias, con sus fuentes.',
   responsible: 'Eduardo Airaudo',
   /** Read by a person. Where it arrives is in deploy/box13/README.md, "Mail". */
   mail: 'contacto@tramasalud.uy',

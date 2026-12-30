@@ -11,10 +11,7 @@ export default function Addictions() {
   return (
     <>
       <Heading path="/adicciones" title="Adicciones: dónde pedir ayuda" symbol="barco">
-        <p>
-          Con o sin sustancias: alcohol, drogas, apuestas, videojuegos, pantallas. Elegí un tema y vas a ver por dónde empezar, quién
-          atiende y qué grupos hay.
-        </p>
+        <p>Alcohol, drogas, apuestas, videojuegos o pantallas. Elegí un tema y te decimos por dónde empezar y quién atiende.</p>
       </Heading>
       <Columns
         first={<HelpBox />}

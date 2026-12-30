@@ -21,7 +21,7 @@ import { PostForm } from './post-form';
 import { Band, Button, Details, Inside, Outside, Page, Phone, Small } from './ui';
 
 /** The list of the footer: where the menus of the header lead when there is no JavaScript to open them. */
-const ALL_PAGES = 'paginas';
+const ALL_PAGES = 'todo-el-sitio';
 /** In the menu of a phone, only for whoever opens the panels. `/admin` leads to all of them. */
 const ADMIN = { href: '/admin', label: 'Administración' };
 const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
@@ -29,7 +29,7 @@ const ACCOUNT = { href: '/cuenta', label: 'Mi cuenta' };
 const HelpLink = () => (
   <Link
     href="/ayuda"
-    className="press lifts my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night not-folded:mr-5 max-[24rem]:mr-0 max-[24rem]:rounded-r-none max-[24rem]:px-3 max-[24rem]:active:before:right-0 sm:px-5"
+    className="press lifts my-1.5 mr-2 flex min-h-11 items-center rounded-control bg-yellow px-3.5 font-display font-bold text-night not-folded:mr-5 max-[22rem]:mr-0 max-[22rem]:rounded-r-none max-[22rem]:px-3 max-[22rem]:active:before:right-0 sm:px-5"
   >
     Pedir ayuda
   </Link>

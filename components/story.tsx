@@ -26,8 +26,20 @@ export const NotAdvice = ({ className, children }: { className?: string; childre
   </Box>
 );
 
-export function StoryList({ stories, level = 2, ...rest }: { stories: Story[]; level?: 2 | 3; two?: boolean; three?: boolean }) {
-  const sources = sourcesOf(stories.map((story) => story.id));
+/** `brief`: only what happened and when, for a page where the news are not what most people come for. */
+export function StoryList({
+  stories,
+  level = 2,
+  brief,
+  ...rest
+}: {
+  stories: Story[];
+  level?: 2 | 3;
+  brief?: boolean;
+  two?: boolean;
+  three?: boolean;
+}) {
+  const sources = sourcesOf(brief ? [] : stories.map((story) => story.id));
   return (
     <Entries {...rest}>
       {stories.map((story) => (
@@ -43,9 +55,10 @@ export function StoryList({ stories, level = 2, ...rest }: { stories: Story[]; l
               </TitleLink>
             </div>
             <div className="stack col-span-full @min-[30rem]:col-start-2">
-              <p className="max-w-text">{story.summary}</p>
+              {!brief && <p className="max-w-text">{story.summary}</p>}
               <Small muted>
-                {kindOf(story)}. <Day day={story.happened_on} />. {names(sources.get(story.id) ?? [])}
+                {kindOf(story)}. <Day day={story.happened_on} />
+                {!brief && <>. {names(sources.get(story.id) ?? [])}</>}
               </Small>
             </div>
           </article>

@@ -179,6 +179,11 @@ const overflowing = () => {
         .filter((node) => node.getBoundingClientRect().right > width + 1)
         .map((node) => node.outerHTML.slice(0, 120));
 };
+/** An address with `#` leads to the first of two, and so does what a label or a heading names. */
+const repeatedIds = () => {
+  const ids = [...document.querySelectorAll('[id]')].map(({ id }) => id);
+  return [...new Set(ids.filter((id, at) => ids.indexOf(id) !== at))];
+};
 /** Titles that sit closer to their text than that text to the next one: the reader cannot tell what belongs together. */
 const crampedTitles = () =>
   [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5)')]
@@ -219,6 +224,7 @@ for (const view of VIEWS)
             .toEqual([]);
           expect.soft(await page.evaluate(overflowing)).toEqual([]);
           expect.soft(await page.evaluate(crampedTitles)).toEqual([]);
+          expect.soft(await page.evaluate(repeatedIds)).toEqual([]);
           expect.soft(errors).toEqual([]);
           // The strip of the four sites is everywhere but beside the phone numbers.
           await expect.soft(page.getByRole('navigation', { name: 'Uruguay a la vista' })).toHaveCount(path === '/ayuda' ? 0 : 1);

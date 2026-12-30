@@ -311,6 +311,15 @@ test.describe('the header', () => {
     expect((await page.getByRole('banner').boundingBox())!.height).toBe(59);
   });
 
+  test('keeps the help button off the edge of a common phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/noticias');
+    const header = page.getByRole('banner');
+    const help = (await header.getByRole('link', { name: 'Pedir ayuda' }).boundingBox())!;
+    expect(help.x + help.width).toBe(352);
+    expect((await header.boundingBox())!.height).toBe(59);
+  });
+
   test('goes up with the page when the window is too short for it', async ({ page }) => {
     // 1280x900 at 400 %, and a phone lying down with the keyboard open.
     for (const [width, height] of [

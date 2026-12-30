@@ -21,8 +21,8 @@ export const MeasurementQuestion = ({ tools }: { tools: Tools }) => (
       <Page className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2.5">
         <p className="max-w-text">
           ¿Nos ayudás a mejorar Trama? Si aceptás, le contamos a {companies(tools)} qué noticias y secciones leés
-          {tools.clarityId && ' y cómo te movés por ellas'}. Nunca lo que buscás, ni si entrás a Ayuda, Adicciones, Trastornos, Beneficios,
-          Psiquiatras o Tratamientos. <Inside href="/privacidad">Más detalles</Inside>
+          {tools.clarityId && ' y cómo te movés por ellas'}. Nunca lo que buscás ni las páginas de ayuda, trastornos o tratamientos.{' '}
+          <Inside href="/privacidad#medicion">Qué medimos y qué no</Inside>
         </p>
         <MeasurementForm />
       </Page>
