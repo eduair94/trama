@@ -106,6 +106,13 @@ thread runs through them. What it cannot say has its own title, never small prin
 
 What the page explains of its words is a list of two columns near its end (`Terms`), the same meaning on every page.
 
+A chart (`WorkChart`) is there only when its bars say something faster than the text. Its title is what it shows, the line
+under it says who was counted, where and when, and each bar carries its figure. What can be concluded comes after the results
+and before what the study cannot say.
+
+What several works say together has a page for each conclusion: what each one found with its link, what we conclude, why it may
+be wrong and what it is good for. The conclusion is marked as ours, because nobody of them says it.
+
 ## What can be done with the research
 
 One white sheet for each action (`ActionCard`): what to do, how firm it is, the steps beside what to be careful with, and the

@@ -29,7 +29,8 @@ import { addressOf as servicesAt, FILTER_PAGES, KINDS, sentenceOf, titleOf, word
 import { guidePath } from './situations';
 import { nearest, oneAway, sameSound } from './spelling';
 import { findStories } from './stories';
-import { plain } from './text';
+import { synthesisPath } from './syntheses';
+import { clip, plain } from './text';
 import { whoSeesThem } from './violence';
 import {
   alsoCalled,
@@ -107,12 +108,20 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/tratamientos': MEANINGS,
   '/recursos': SITES,
   '/accesibilidad': TOOLS,
-  '/investigacion/que-se-sabe': SYNTHESES.map(({ title, so }) => [title, so]),
   '/trabajo': [PROFESSIONS, JOB_KINDS, 'empleo laburo llamado concurso vacante suplencia cargo puesto oferta laboral bolsa de trabajo'],
   '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista'],
 };
 
 const build = (): Entry[] => [
+  ...SYNTHESES.map((synthesis) =>
+    entry(
+      'paginas',
+      synthesisPath(synthesis),
+      synthesis.title,
+      clip(synthesis.so.join(' '), 165),
+      [...synthesis.shows.map(({ text }) => text), ...synthesis.so, synthesis.use].join(' '),
+    ),
+  ),
   ...placeKeys.map((place) =>
     entry(
       'paginas',

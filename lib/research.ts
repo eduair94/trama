@@ -71,6 +71,21 @@ export interface Digest {
   adds: { kind: ContributionKey; text: string; audience: AudienceKey[] }[];
   /** What the authors say that their work does not show. */
   limits: string[];
+  /** What closes the page, written after it (`pipeline/sums.ts`). Not there: nobody has written it yet. */
+  sums?: Sums;
+}
+/** Figures of a work side by side, each one checked against the words of its authors. */
+export interface Chart {
+  /** What it shows, as a conclusion. */
+  title: string;
+  /** What was counted, of whom, where and when. */
+  measure: string;
+  percent?: true;
+  rows: { label: string; value: number }[];
+}
+export interface Sums {
+  conclusion?: string;
+  chart?: Chart;
 }
 export interface Catalog {
   checkedOn: string;

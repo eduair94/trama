@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { EXCEPTIONS, NOT_LINKED } from '@/content/research-exceptions';
+import { EXCEPTIONS, NOT_LINKED, NOT_TOLD, WRONG_SUMS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
 import { departments, themeKeys } from '@/content/research-vocabulary';
 import { languageOf } from '@/lib/text';
@@ -45,6 +45,7 @@ import {
   politely,
   readingsOf,
   refresh,
+  rightPartOf,
   orAsBefore,
   safeAbout,
   standIn,
@@ -832,6 +833,18 @@ test('the document that Colibrí has is offered by its name, also when the work 
   expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file })).toEqual(['Bajarlo de Colibrí', 'Su ficha en ResearchGate']);
   expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file: undefined })).toEqual(['Su ficha en ResearchGate']);
 });
+test('a work about a method shows its record alone', () => {
+  for (const id of NOT_TOLD) expect(WORKS.find((work) => work.id === id)?.digest, id).toBeNull();
+});
+test('what somebody found wrong at the end of a page is not there', () => {
+  for (const [id, parts] of Object.entries(WRONG_SUMS)) {
+    const work = WORKS.find((one) => one.id === id);
+    expect(work?.digest, id).toBeTruthy();
+    for (const part of parts) expect(work!.digest!.sums?.[part], id).toBeUndefined();
+    const chart = { title: 'a', measure: 'b', rows: [] };
+    expect(Object.keys(rightPartOf(id, { conclusion: 'a', chart })), id).toHaveLength(2 - parts.length);
+  }
+});
 test('a document that tells methods of suicide is not linked, only the page of its journal', () => {
   const works = WORKS.filter(({ id }) => NOT_LINKED.has(id));
   expect(works).toHaveLength(NOT_LINKED.size);
@@ -840,4 +853,24 @@ test('a document that tells methods of suicide is not linked, only the page of i
     expect(work.url, work.id).not.toMatch(/\.pdf\b|\/download\/|\/bitstream/i);
     expect(placesOf(work), work.id).toEqual([{ href: work.url, label: 'Leer el trabajo original' }]);
   }
+});
+test('no page tells how serious an overdose was, or that it was on purpose', () => {
+  const told = WORKS.flatMap(({ id, digest }) =>
+    digest
+      ? [
+          digest.answer,
+          digest.did,
+          ...digest.found.map(({ text }) => text),
+          ...digest.adds.map(({ text }) => text),
+          ...digest.limits,
+          digest.sums?.conclusion ?? '',
+        ]
+          .filter(
+            (text) =>
+              /\b(?:intoxicaci|sobredosis)/i.test(text) && /\b(?:grave|sever|letal|fatal|mortal|intencional|voluntari|suicid)/i.test(text),
+          )
+          .map((text) => `${id}: ${text}`)
+      : [],
+  );
+  expect(told).toEqual([]);
 });

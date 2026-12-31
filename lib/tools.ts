@@ -238,13 +238,16 @@ const workText = (work: Work) => {
             'Qué encontró',
             digest.found.map(({ text, quote }) => `${text} (Sus autores: «${quote}»)`),
           ),
+          part('Qué se puede concluir', digest.sums?.conclusion ? [digest.sums.conclusion] : []),
           part(
             'Qué aporta a la salud mental',
             digest.adds.map(({ kind, text }) => `${CONTRIBUTIONS[kind].label}: ${text}`),
           ),
           part('Qué hicieron', [digest.did]),
         ]
-      : ['No encontramos un resumen ni un documento abierto que alcancen para contar qué encontró.']),
+      : [
+          'No encontramos un resumen ni un documento abierto que alcancen para contar qué encontró, o lo que salió no pasó nuestros controles.',
+        ]),
     part('Hasta dónde llega', limitsOf(work)),
     part(
       'Dónde leerlo',

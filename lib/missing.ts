@@ -11,6 +11,7 @@ import { isTheme, workBySlug } from './research';
 import { serviceBySlug } from './services';
 import { situationBySlug } from './situations';
 import { movedTo, storyBySlug } from './stories';
+import { synthesisById } from './syntheses';
 
 /** What each list of pages has, by the last part of the address and what follows its "?". */
 export const HAS: Record<string, (slug: string, search: URLSearchParams) => unknown> = {
@@ -30,6 +31,7 @@ export const HAS: Record<string, (slug: string, search: URLSearchParams) => unkn
   '/trabajo': jobBySlug,
   '/investigacion/temas': isTheme,
   '/investigacion/en-la-practica': isPlace,
+  '/investigacion/que-se-sabe': synthesisById,
   '/investigacion/trabajos': workBySlug,
 };
 /** Steps of a form that live inside a list. */

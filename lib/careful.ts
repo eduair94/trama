@@ -33,7 +33,7 @@ const HARMFUL: [RegExp, string][] = [
     /ahorc|estrangul|sobredosis|intoxicacion (?:voluntaria|medicamentosa)|envenen|asfixi|degoll|arma de fuego|disparo|se arroj|se tiro|se lanzo|salto al vacio|precipit(?:o|acion) (?:de|desde)/,
     'menciona un método',
   ],
-  [/carta de despedida|nota suicida|dejo una (?:carta|nota)/, 'menciona una nota'],
+  [/carta de despedida|nota suicida|dejo una (?:carta|nota)|(?:cartas?|notas?) (?:que )?(?:dejo|dejaron|dejadas?)/, 'menciona una nota'],
   [
     /se suicid(?:o|aron)\b|comet(?:io|er|ieron) suicidio|suicidios? (?:exitoso|consumado|frustrado|fallido)|intentos? (?:fallido|exitoso)|quitarse la vida|epidemias? de suicid|olas? de suicid/,
     'usa una expresión desaconsejada',

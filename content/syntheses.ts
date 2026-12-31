@@ -2,8 +2,9 @@ import type { ThemeKey } from './research-vocabulary';
 
 /*
  * What several works made in Uruguay say when they are read together, written after reading the page of each one on
- * `SYNTHESES_CHECKED_ON`, with its whole document when it is open and its abstract when it is not. `shows` is what they found, each sentence with the works that say it: a figure there
- * must be in one of them (`tests/syntheses.test.ts`). `so` is ours: what nobody of them says alone. It is never a cause,
+ * `SYNTHESES_CHECKED_ON` or `checkedOn`, with its
+ * whole document when it is open and its abstract when it is not. `shows` is what they found, each sentence with the works
+ * that say it: a figure there must be in one of them (`tests/syntheses.test.ts`). `so` is ours: what nobody of them says alone. It is never a cause,
  * never a treatment to follow, and `limits` says why it may be wrong. "We did not find", never "there is none".
  */
 export const SYNTHESES_CHECKED_ON = '2026-12-29';
@@ -20,6 +21,8 @@ export interface Synthesis {
   use: string;
   /** An entry of `research-gaps.ts` that would settle it. */
   gap?: string;
+  /** The day its works were read, when it is not `SYNTHESES_CHECKED_ON`. */
+  checkedOn?: string;
 }
 
 /** The ones that say something of how people are seen or attended first, the ones about the past at the end. */
@@ -64,7 +67,7 @@ export const SYNTHESES: Synthesis[] = [
       'Son grupos chicos de servicios concretos. Quienes cuidan sin contacto con un servicio pueden estar mejor o peor.',
       'En el programa a domicilio, las parejas que no llegaron al final pueden haber estado peor. Y sin comparar no se sabe qué parte de la mejora se debe al programa.',
     ],
-    use: 'A los servicios que atienden a un niño, a una persona mayor o a alguien con una enfermedad larga, para preguntarle también a quien cuida cómo está. Y a quien cuida, para saber que lo que le pasa les pasa a muchos.',
+    use: 'A los servicios que atienden a un niño, a una persona mayor o a alguien con una enfermedad larga. Conviene preguntarle también a quien cuida cómo está. Y a quien cuida, para saber que lo que le pasa les pasa a muchos.',
   },
   {
     id: 'demora-diagnostico',
@@ -80,7 +83,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['pubmed:36602228'],
       },
       {
-        text: 'En 55 familias de Uruguay, los padres notaron las primeras señales de autismo a los 19 meses, en promedio, y el diagnóstico llegó a los 39.',
+        text: 'En 55 familias de Uruguay, los padres notaron las primeras señales de autismo a los 19 meses, en promedio. El diagnóstico llegó a los 39.',
         works: ['UY_e9c00e9befb447cf9f85aea772c9387b'],
       },
       {
@@ -88,7 +91,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['pubmed:40528284'],
       },
       {
-        text: 'En una encuesta a 2.942 cuidadores de niños con autismo de seis países, con Uruguay entre ellos, la traba más nombrada para atenderse fue la lista de espera, con 50,2 %.',
+        text: 'Una encuesta preguntó a 2.942 cuidadores de niños con autismo de seis países, con Uruguay entre ellos. La traba más nombrada para atenderse fue la lista de espera, con 50,2 %.',
         works: ['pubmed:32715766'],
       },
       {
@@ -208,7 +211,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['spu:2022-bienestar-y-burnout-en-psiquiatras-de-uruguay-estudio'],
       },
       {
-        text: 'Una carta sobre otro estudio, en un hospital público de Montevideo, ya advertía que el porcentaje de personas con burnout depende del punto de corte que se elija.',
+        text: 'Una carta sobre otro estudio, en un hospital público de Montevideo, ya lo advertía. El porcentaje de personas con burnout depende del punto de corte que se elija.',
         works: ['UY_71720add6011bbafe9b98cabda3d6328'],
       },
     ],
@@ -229,7 +232,7 @@ export const SYNTHESES: Synthesis[] = [
     themes: ['suicidio'],
     shows: [
       {
-        text: 'En el primer año del registro nacional de intentos, 71,6 % de los casos fue de mujeres y casi la mitad, de personas de 15 a 29 años.',
+        text: 'En el primer año del registro nacional de intentos, 71,6 % de los casos fue de mujeres. Casi la mitad fue de personas de 15 a 29 años.',
         works: ['openalex:W4408343797'],
       },
       {
@@ -342,7 +345,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['spu:2020-analisis-de-la-poblacion-ingresada-con-internacion'],
       },
       {
-        text: 'En las internaciones de 45 días o más que se notificaron por formulario, los motivos más anotados fueron la enfermedad y la demora del alta judicial.',
+        text: 'Un trabajo miró las internaciones de 45 días o más que se notificaron por formulario. Los motivos más anotados fueron la enfermedad y la demora del alta judicial.',
         works: ['openalex:W7152991294'],
       },
       {
@@ -413,12 +416,16 @@ export const SYNTHESES: Synthesis[] = [
         works: ['spu:2021-estudio-de-utilizacion-de-psicofarmacos-en-usuarios-de-la'],
       },
       {
-        text: 'Entre abril y setiembre de 2022, más de ocho de cada diez de las 518 personas que salieron de una internación en ese hospital tenían indicada una benzodiacepina.',
+        text: 'Entre abril y setiembre de 2022, 518 personas salieron de una internación en ese hospital. Más de ocho de cada diez tenían indicada una benzodiacepina.',
         works: ['spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante'],
       },
       {
-        text: 'Fuera del hospital también aparecen. En 2019, entre los psicofármacos que pueden ser inapropiados para personas de 65 años o más, fueron los más entregados en dos prestadores privados de Montevideo. En la red de ASSE del área metropolitana, el alprazolam fue el que retiraron más personas. Por dosis, el primero fue el clonazepam, contado como se usa acá. Los dos son benzodiacepinas.',
-        works: ['UY_c72488982752cf3bcc50adcc9aa02dda', 'openalex:W4390353479'],
+        text: 'Fuera del hospital también aparecen. Un trabajo miró en 2019 los psicofármacos que pueden ser inapropiados para personas de 65 años o más. En dos prestadores privados de Montevideo, los más entregados fueron las benzodiacepinas.',
+        works: ['UY_c72488982752cf3bcc50adcc9aa02dda'],
+      },
+      {
+        text: 'Ese año, en la red de ASSE del área metropolitana, el alprazolam fue el que retiraron más personas mayores. Por dosis, el primero fue el clonazepam, contado como se usa acá. Los dos son benzodiacepinas.',
+        works: ['openalex:W4390353479'],
       },
       {
         text: 'Un estudio comparó a personas mayores internadas con y sin fractura de cadera. De las 60 sin fractura, 13 tomaban una benzodiacepina, todas desde hacía más de seis semanas.',
@@ -448,7 +455,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_6c934651a068b46d00e4b924b31bca7f'],
       },
       {
-        text: 'Entre los niños internados en el Pereira Rossell que usaban psicofármacos, tomaban más de uno 21 de los 43 con ese dato en 2014 y 47 % en 2023. Los autores del segundo trabajo concluyen que esa combinación aumentó, y que el control no es el correcto.',
+        text: 'Dos trabajos miraron a los niños internados en el Pereira Rossell que usaban psicofármacos. Tomaban más de uno 21 de los 43 con ese dato en 2014, y 47 % en 2023. Los autores del segundo trabajo concluyen que esa combinación aumentó, y que el control no es el correcto.',
         works: ['UY_88e3d91a8406567a4c2be5d81793c44b', 'openalex:W4411724354'],
       },
       {
@@ -461,13 +468,13 @@ export const SYNTHESES: Synthesis[] = [
       },
     ],
     so: [
-      'El aumento se vio en las farmacias, y los problemas de control, en la internación. Leídos juntos, sugieren que los controles del peso y de la sangre importan cada vez más, y que donde se miró no siempre se hacían bien.',
+      'El aumento se vio en las farmacias, y los problemas de control, en la internación. Leídos juntos, sugieren que los controles del peso y de la sangre importan cada vez más. Donde se miró, no siempre se hacían bien.',
       'También sugieren que el lugar pesa. Los antipsicóticos se usan más en los prestadores de nivel más bajo, y en los centros de protección casi la mitad tenía recetado algún psicofármaco. No encontramos un trabajo que siga a estos niños para saber cómo les va con los años.',
     ],
     limits: [
       'El aumento se midió en dosis entregadas y no en personas: puede haber más niños que toman, o dosis más altas.',
       'Más uso no quiere decir mal uso: puede haber más niños que llegan a tratarse.',
-      'Con los datos del Pereira Rossell no se ve el aumento que concluyen sus autores. Tomaba algún psicofármaco 7,6 % de los internados en 2014 y cerca de 5,62 % en 2023, y la parte que tomaba más de uno es casi igual. Son pocos niños, en salas distintas.',
+      'Con los datos del Pereira Rossell no se ve el aumento que concluyen sus autores. Tomaba algún psicofármaco 7,6 % de los internados en 2014 y cerca de 5,62 % en 2023. La parte que tomaba más de uno es casi igual. Son pocos niños, en salas distintas.',
       'Los análisis de sangre pudieron pedirse más a quien ya preocupaba: esos 12 de 21 no valen para todos los internados.',
       'Los niños internados y los que viven en un centro de protección suelen tener situaciones más difíciles. No valen para todos los que toman medicación.',
       'Que un niño tome más de un medicamento puede ser lo indicado para él.',
@@ -545,6 +552,245 @@ export const SYNTHESES: Synthesis[] = [
     use: 'A quien discute la ley, a favor o en contra, para no decir más de lo que estos trabajos muestran. Y para pedir una evaluación con datos posteriores a 2018 y con más de un país para comparar.',
   },
   {
+    id: 'encuestas-en-liceos',
+    title: 'Tres encuestas de salud mental en liceos pueden haber dejado afuera a adolescentes con discapacidad o enfermedad grave',
+    themes: ['bienestar'],
+    shows: [
+      {
+        text: 'Una encuesta midió síntomas psicológicos en 483 estudiantes de 12 a 18 años. Sus autores advierten que no pudieron incluir a adolescentes que no estudian.',
+        works: ['openalex:W4366082420'],
+      },
+      {
+        text: 'Otra midió bienestar, autolesiones e ideas de suicidio en 282 adolescentes de 14 a 17 años, entre 2020 y 2021. Eran de zonas urbanas y de liceos privados.',
+        works: ['openalex:W4412007885'],
+      },
+      {
+        text: 'Una tercera midió bienestar, síntomas psicológicos y consumo de alcohol y marihuana en 325 estudiantes de un solo colegio privado, en 2016.',
+        works: ['UY_329c1fa856751eaed47eb441e9cadbe3'],
+      },
+      {
+        text: 'Una tesis estudió a 126 niños y adolescentes con discapacidad, de 2 a 18 años, de un centro de rehabilitación física. De ellos, 45 no iban a un centro educativo. Cuando la discapacidad era severa, contestó sólo quien los cuidaba.',
+        works: ['UY_39b2f7080ec5646a61e5652da94b6a88'],
+      },
+      {
+        text: 'Una tesis de 2019 estudió a niños y adolescentes internados con cuidados paliativos. Son cuidados para enfermedades que amenazan o limitan la vida, no sólo para el final. De los 24 que tenían 5 años o más, un 33,3 % no estudiaba y un 54 % no pudo contestar el cuestionario.',
+        works: ['UY_aafde1182340e60e27f634ef3e38e5f7'],
+      },
+    ],
+    so: [
+      'Los autores de la primera encuesta ya piden incluir a quienes no estudian y a quienes viven en instituciones clínicas. Los de la tercera piden estudiar a adolescentes con problemas de salud previos. Lo que sumamos son datos uruguayos de dos lugares donde buscarlos: un centro de rehabilitación y un hospital.',
+      'Leídos juntos, sugieren dos filtros. Uno es el lugar donde se encuesta. El otro puede ser la forma de preguntar: quien no puede contestar un cuestionario podría quedar afuera también en el liceo. Encuestar más liceos, por sí solo, no llegaría a quienes no estudian ni cambiaría la forma de preguntar.',
+    ],
+    limits: [
+      'Es una deducción nuestra. Las encuestas de liceos no informan cuántos participantes tenían una discapacidad o una enfermedad grave, y puede haber algunos.',
+      'Los otros datos vienen de un solo centro de rehabilitación y de un solo hospital. No representan a todas las discapacidades ni a todas las enfermedades graves. Los del centro de rehabilitación son de 2012.',
+      'De los 126 en rehabilitación, 56 tenían entre 2 y 4 años. No sabemos cuántos de los 45 que no iban a un centro educativo eran adolescentes. Los 24 del hospital también incluyen niños.',
+      'Entre los adolescentes de 13 a 18 años en rehabilitación, la mayoría sí pudo contestar: 18 de 22.',
+      'Los trabajos de rehabilitación y del hospital miden calidad de vida. En los niños y adolescentes incluyen preguntas sobre el ánimo, pero no evalúan trastornos de salud mental.',
+      'En las encuestas también faltan quienes no tenían permiso, no estaban ese día o no completaron las respuestas.',
+      'Miramos tres encuestas y ninguna representa a todos los liceos del país. No revisamos la Encuesta Nacional de Adolescencia y Juventud, que podría llegar a algunos de estos adolescentes.',
+    ],
+    use: 'A quien diseña una encuesta para adolescentes, para sumar centros de rehabilitación y hospitales, y para prever otra forma de preguntar. Hace falta el acuerdo del adolescente y de su familia, y apoyo psicológico disponible. Conviene mostrar aparte lo que contesta quien cuida, porque no es igual a lo que contesta el adolescente. A quien lee esas cifras, para recordar que no aparecer en ellas no quiere decir estar bien.',
+    checkedOn: '2026-12-31',
+  },
+  {
+    id: 'desigualdad-segun-quien-responde',
+    title:
+      'En Montevideo, entre 2006 y 2008, la brecha de salud mental según la situación económica era clara. Estudios más nuevos, con adolescentes de Uruguay, la muestran menos clara',
+    themes: ['bienestar'],
+    shows: [
+      {
+        text: 'En 2006, padres o tutores contestaron sobre 513 niños de 6 a 11 años de Montevideo. En las escuelas de contexto desfavorable, 56,1 % tenía puntajes que no indican un problema. En las de contexto favorable, 87,5 %.',
+        works: ['spu:2008-caracteristicas-epidemiologicas-de-la-salud-mental-de-los'],
+      },
+      {
+        text: 'Entre 2007 y 2008 se encuestó a mujeres de Montevideo y sus alrededores. Sus hijos de 4 a 16 años tenían puntajes de riesgo mucho más seguido en los hogares más pobres que en los más ricos.',
+        works: ['UY_babd2c98ce5104da4f74fddee137e239'],
+      },
+      {
+        text: 'Otro estudio, publicado en 2021, preguntó a 483 estudiantes de 12 a 18 años de Montevideo y otros departamentos sobre sí mismos. Informa que no encontró una relación clara entre el nivel económico y tener puntajes altos, de los que piden atención. En los promedios sí hubo diferencias: en 9 medidas, los de nivel bajo tendieron a puntajes más altos. Sus autores concluyen que un nivel más bajo se asoció con más síntomas.',
+        works: ['openalex:W4366082420'],
+      },
+      {
+        text: 'Un estudio midió dos veces a los mismos jóvenes de Uruguay: a los 12 a 15 años, en 2018, y a los 16 a 19, en 2022. Las diferencias de salud mental según el ingreso fueron casi nulas.',
+        works: ['openalex:W7214917284'],
+      },
+      {
+        text: 'Otro trabajo miró a estudiantes uruguayos de tercero de educación media, en 2018 y en 2021. Los de mejor situación social y económica mostraron una regulación emocional apenas mayor. Es la capacidad de manejar lo que se siente.',
+        works: ['UY_ffcf083342338933d86949ca24c754e3'],
+      },
+    ],
+    so: [
+      'Los resultados parecen contradecirse, pero no miran lo mismo. Cambian los años, las preguntas y, en parte, la edad y el lugar. También cambia quién contesta. El estudio de los 483 estudiantes ya advierte que padres y adolescentes suelen contestar distinto.',
+      'Por eso, una diferencia chica entre adolescentes no alcanza para decir que la situación económica no importa. Tampoco sabemos cuánto pesan quienes ya no están en el aula, como advierte el estudio de los 483 estudiantes.',
+    ],
+    limits: [
+      'El estudio de los 483 estudiantes no representa al país. Casi dos de cada tres iban a centros privados y sólo 76 eran de nivel alto, así que pudo no ver diferencias que existen.',
+      'En ese estudio, la tabla que compara los puntajes altos repite por error en el nivel alto las cifras del nivel bajo. Dedujimos las correctas de otras tablas, y coinciden con lo que informan los autores.',
+      'También en ese estudio, las diferencias aparecieron en 12 de 49 medidas. En dos, una de ellas sobre alcohol, los puntajes más altos fueron los del nivel alto.',
+      'En 2006 contestaron unas tres de cada cuatro familias, y faltaron más las de escuelas de contexto muy desfavorable.',
+      'En lo que leímos, ningún trabajo le preguntó lo mismo al adulto y al adolescente. No sabemos cuánto pesa quién contesta y cuánto pesa la edad.',
+      'La encuesta de 2007 y 2008 da resultados por edad y por riqueza, pero en lo que leímos no los cruza. La brecha podría ser distinta a los 5 y a los 15 años.',
+      'De los dos últimos leímos sólo el resumen, que no aclara del todo quién contestó. El último mide una capacidad y no síntomas. En el que midió dos veces, algunos jóvenes no siguieron hasta 2022.',
+      'Cada uno midió la situación económica a su manera. El dato de 2006 compara escuelas según su contexto, no el ingreso de cada familia. Todos muestran cosas que aparecen juntas, y no causas. Los tres primeros usan cuestionarios, que no son un diagnóstico.',
+    ],
+    use: 'A quien reparte recursos para la adolescencia, para no leer una brecha chica como una brecha cerrada. A quien investiga, para preguntarles a la vez al adulto y al adolescente, y buscar a quienes dejaron el liceo. El estudio de los 483 estudiantes ya lo recomienda.',
+    checkedOn: '2026-12-31',
+  },
+  {
+    id: 'depresion-y-enfermedad-fisica',
+    title:
+      'En cuatro grupos de pacientes de hospitales de Montevideo, algunos datos médicos no mostraron una relación clara con los síntomas de depresión',
+    themes: ['depresion-ansiedad'],
+    shows: [
+      {
+        text: 'El primer grupo son 151 pacientes con insuficiencia cardíaca del Hospital de Clínicas. La proporción de sangre que el corazón expulsa en cada latido era parecida en quienes tenían síntomas de depresión más intensos y en el resto.',
+        works: ['openalex:W1491861257'],
+      },
+      {
+        text: 'El segundo son 142 personas con diabetes del Hospital Pasteur, encuestadas en 2020. No se encontró una relación clara entre los síntomas de depresión y el control del azúcar en sangre.',
+        works: ['openalex:W4361290655'],
+      },
+      {
+        text: 'El tercero son 143 adultos internados en el Hospital de Clínicas en 2024. No se encontró una relación clara entre los días de internación y los síntomas de ansiedad o de depresión.',
+        works: ['openalex:W7161994678'],
+      },
+      {
+        text: 'El cuarto son 99 pacientes de las policlínicas de medicina interna del Hospital de Clínicas, encuestados en 2009. Tampoco se encontró una relación clara entre los síntomas de depresión y el tiempo que llevaban enfermos.',
+        works: ['spu:2014-frecuencia-de-depresion-en-los-pacientes-que-consultan-en'],
+      },
+    ],
+    so: [
+      'En cada grupo hubo al menos un dato médico en el que no se encontró una relación clara con la depresión. Cada trabajo lo cuenta para sus pacientes. Puestos uno al lado del otro, sugieren que mirar esos datos no reemplaza preguntar por el ánimo.',
+      'En dos de los cuatro grupos, otros datos médicos sí se asociaron: el de diabetes y el de internados. Casi ningún dato se midió en todos. El tiempo de enfermedad se midió en dos, con resultados distintos: se asoció en el de diabetes y no en el de medicina interna.',
+    ],
+    limits: [
+      'Son grupos chicos de dos hospitales y no representan a todos los pacientes. Cada trabajo usó otro cuestionario, u otro puntaje para decidir quién tiene síntomas importantes. Sus resultados no se pueden comparar directamente. No encontrar una relación no prueba que no exista.',
+      'En diabetes, el tiempo de enfermedad sí se asoció. Tuvo síntomas 24 % de quienes llevaban menos de 5 años y más de 40 % del resto. En la diabetes tipo 1, mirada aparte, no se confirmó.',
+      'También en diabetes, tuvo síntomas 48,9 % de quienes tenían complicaciones crónicas y 30,5 % de quienes no. La diferencia no se confirmó al mirar cada tipo de diabetes por separado.',
+      'Según los autores del trabajo de diabetes, la mayoría de los estudios publicados sí encuentra relación con el control del azúcar.',
+      'En los internados, los autores informan una asociación entre la depresión y una enfermedad pulmonar crónica, la EPOC. El texto y la tabla del trabajo no coinciden: en la tabla aparecen otras enfermedades asociadas, y no la EPOC. También citan estudios previos del hospital que vincularon la depresión con internaciones largas.',
+      'En medicina interna, los síntomas fueron más frecuentes cuanto más grave creía cada persona que era su enfermedad: de 0 % a 43,8 %. Los autores aclaran que esa diferencia puede deberse al azar.',
+      'En el grupo del corazón, todos tenían el corazón débil al entrar al programa de seguimiento. No se comparó con personas de corazón sano. Los autores citan estudios donde la depresión se asocia a más internaciones y muertes en estos pacientes.',
+      'Los cuestionarios miden síntomas y no confirman un diagnóstico.',
+    ],
+    use: 'A quien tiene una enfermedad larga, para contar en la consulta cómo está de ánimo, sin esperar a que se lo pregunten. A un equipo, para preguntarles a todos y tener previsto a quién derivar. Tres de los trabajos ya recomiendan evaluar el ánimo de estos pacientes.',
+    checkedOn: '2026-12-31',
+  },
+  {
+    id: 'horas-y-descanso',
+    title:
+      'Cinco trabajos asociaron el malestar con distintas partes del horario: las horas, el descanso al año, la noche y los días que cambian',
+    themes: ['trabajo'],
+    shows: [
+      {
+        text: 'Entre residentes de anestesia de Uruguay, en 2013, descansar menos de 15 días al año se asoció con más burnout. Es el desgaste por el trabajo. Las horas semanales no mostraron una relación clara. Contestaron 58 de 89.',
+        works: ['UY_a14038c57f41cf8d58b6820540329697'],
+      },
+      {
+        text: 'Un cuestionario preguntó a 141 conductores de ómnibus y camiones de Uruguay cómo perciben su salud mental. Manejar de noche y tener horarios irregulares se asociaron con peores resultados. Las horas por día y los kilómetros no mostraron una relación clara.',
+        works: ['openalex:W4414946378'],
+      },
+      {
+        text: 'En 12 centros de cuidados intensivos de Uruguay, los enfermeros que trabajaban en días fijos tenían menos burnout.',
+        works: ['openalex:W2042943409'],
+      },
+      {
+        text: 'Se encuestó a 1.292 psiquiatras de América Latina entre 2005 y 2006. Más semanas de vacaciones se asociaron con menos insatisfacción con la tarea. Las jornadas más largas se asociaron con más insatisfacción.',
+        works: ['pubmed:19267266'],
+      },
+      {
+        text: 'En una encuesta de 2023 a médicos del Uruguay, trabajar más horas por semana se asoció con más burnout.',
+        works: ['UY_ea4fe55ceed2483854de69591ad4b480'],
+      },
+    ],
+    so: [
+      'En las dos encuestas más grandes, trabajar más horas se asoció con más burnout en una y con más insatisfacción en la otra. En la de psiquiatras también contaron las vacaciones. En trabajos más chicos aparece el descanso al año, en residentes, y los días fijos, en enfermería. En conductores aparecen la noche y los horarios irregulares.',
+      'Que importa cómo se reparten las horas no es una idea nueva. El trabajo de conductores ya lo señala para el transporte, y el de 2023 lo recomienda para los médicos. El de residentes ya destaca el descanso al año. Lo que hacemos es poner juntos cinco trabajos que miraron partes distintas del horario. No prueban una misma idea.',
+    ],
+    limits: [
+      'Los trabajos midieron cosas distintas: burnout, salud mental percibida e insatisfacción con la tarea. No se pueden sumar como si fueran una sola.',
+      'De lo que pudimos leer, sólo el trabajo de psiquiatras analizó juntas las horas y las vacaciones. En los demás no sabemos si el descanso, la noche o los días fijos pesan aparte de las horas: quien descansa menos puede ser quien trabaja más.',
+      'En los dos grupos donde las horas no mostraron una relación clara contestó poca gente. También es impreciso el dato del descanso en residentes: sólo 10 tenían burnout. Además, casi todos los residentes trabajaban más de 48 horas por semana, así que no se pudo comparar con jornadas más cortas.',
+      'La encuesta de 2023 también preguntó por los días libres por semana. Lo que pudimos leer no dice si se asociaron con el burnout. En residentes, el descanso semanal no mostró una relación clara con el burnout completo. Sí se asoció con más agotamiento emocional, que es una de sus partes.',
+      'Lo de la noche sale sólo de los conductores, casi todos hombres. Entre los residentes, las guardias de 24 horas no mostraron una relación clara con el burnout, pero 53 de los 58 las hacían.',
+      'A la encuesta de 2023 contestó, por voluntad propia, el 7,4 % de los afiliados al Colegio Médico. Puede no representar al resto. En la de psiquiatras contestó cerca de la mitad de la muestra, tomada de sociedades nacionales. En Brasil, México y Argentina contestó menos de un tercio.',
+      'De los trabajos de conductores y de cuidados intensivos leímos sólo el resumen. Todos son de un solo momento: no prueban qué causa qué. Tampoco sabemos si pasa igual en otros empleos.',
+    ],
+    use: 'A quien arma los turnos, para mirar también las noches, los días fijos y las vacaciones, además del tope de horas. A quien trabaja por turnos, para poner en palabras qué parte del horario le pesa.',
+    checkedOn: '2026-12-31',
+  },
+  {
+    id: 'violencia-entre-medicos',
+    title:
+      'En Uruguay, médicos en formación y de cuidados intensivos señalaron muchas veces a superiores, docentes o colegas como origen de la violencia en el trabajo',
+    themes: ['trabajo', 'trauma'],
+    shows: [
+      {
+        text: 'En 2024 contestaron una encuesta 454 médicos que se formaban como especialistas. Según el trabajo, la mayoría percibía que la violencia venía de su superior y docente.',
+        works: ['UY_9b2a5c053074d8197395fd512bd73c8d'],
+      },
+      {
+        text: 'En talleres de 2023, 127 médicos residentes de hospitales públicos de Montevideo hablaron de su trabajo. Trabajan ahí mientras se forman. Contaron tratos denigrantes de docentes hacia residentes.',
+        works: ['openalex:W4417424765'],
+      },
+      {
+        text: 'De 113 médicos de cuidados intensivos de Uruguay que contestaron en 2023, 70,7 % dijo haber sufrido violencia en el trabajo, sobre todo psíquica. El origen que más señalaron fueron los colegas, con 39,9 %.',
+        works: ['openalex:W4411374257'],
+      },
+      {
+        text: 'El Colegio Médico del Uruguay lanzó en 2018 un programa gratuito y confidencial, sobre todo para problemas de salud mental de los médicos. Quienes lo describen reflexionan sobre un riesgo: el Colegio también regula la profesión, y el programa podría percibirse como una amenaza.',
+        works: ['pubmed:33858666'],
+      },
+    ],
+    so: [
+      'Leídos juntos, dejan una pregunta: a quién avisar cuando la persona señalada es un superior, un docente o un colega. No encontramos que estos trabajos la estudien. El de cuidados intensivos nombra dos ámbitos para aplicar mejoras: los servicios de salud en el trabajo y las comisiones de trabajadores y empleadores.',
+      'En los talleres se pidió a jefes de residentes y docentes que salieran de la sala, para que se pudiera hablar con libertad. Los dirigieron otros docentes de la Facultad de Medicina. El trabajo no midió si eso cambió lo que se contó.',
+    ],
+    limits: [
+      'También hay violencia de afuera. Entre los médicos de cuidados intensivos, 33,6 % señaló a familiares de pacientes, lo mismo que a superiores. Se podía marcar más de un origen.',
+      'Sobre de dónde viene la violencia, la encuesta a médicos en formación coincide con estudios de la región, pero no con otros de Uruguay. En esos, la violencia venía sobre todo de pacientes, familiares y compañeros.',
+      'Las encuestas eran voluntarias y no representan a todos los médicos. En la de cuidados intensivos contestaron 113 de 253, y no se preguntó en qué período ocurrió la violencia. Los talleres no miden cuántos la sufrieron, y antes de hablar se mostró parte de un documental sobre residentes.',
+      'Los tres trabajos que hablan de violencia estudian las condiciones de trabajo en general y comparten autores. Lo que leímos de la encuesta a médicos en formación no dice cuántos la sufrieron. No son tres miradas del todo independientes.',
+      'El trabajo sobre el programa del Colegio no lo presenta como un lugar para denunciar violencia, ni muestra todavía si funciona. Dice que sólo se avisa a las autoridades del Colegio si hay riesgo para la seguridad de los pacientes y del médico.',
+    ],
+    use: 'A un hospital o una facultad, para pensar en prevenir la violencia y dar apoyo psicológico, como recomienda uno de los trabajos. Un lugar independiente donde avisar es una propuesta nuestra, que estos trabajos no evaluaron. A los médicos que viven violencia en el trabajo, para saber que otros también la contaron y que pueden buscar apoyo.',
+    checkedOn: '2026-12-31',
+  },
+  {
+    id: 'apoyo-al-personal-de-salud',
+    title:
+      'En la pandemia, muchas instituciones privadas de salud dijeron que ofrecieron algún apoyo en salud mental, y muchos trabajadores dijeron que les faltó',
+    themes: ['trabajo', 'pandemia'],
+    shows: [
+      {
+        text: 'En 2020, 74 % de las instituciones de salud privadas relevadas en Uruguay informó que había ofrecido algún apoyo en salud mental a sus trabajadores.',
+        works: ['spu:2020-atencion-en-salud-mental-y-covid-19-algunas-respuestas'],
+      },
+      {
+        text: 'En Uruguay, 566 trabajadores de la salud contestaron una pregunta abierta sobre su experiencia en la pandemia. Según los autores, muchos dijeron que necesitaban apoyo psicológico y que no lo tuvieron a su alcance.',
+        works: ['UY_56c067c3ec9e5d13190295f66601a07c'],
+      },
+      {
+        text: 'Otra parte del mismo estudio, llamado HEROES, encuestó al personal de salud de once países de América, con Uruguay entre ellos. Recibió atención psicológica entre 11 % y 25 % de quienes dijeron necesitarla.',
+        works: ['researchgate:357791623'],
+      },
+    ],
+    so: [
+      'Que faltó atención ya lo dicen dos de los trabajos. Lo que sumamos es ponerlo al lado de lo que las instituciones informaron.',
+      'Que una institución diga que ofreció apoyo no muestra cuántas personas lo usaron. En lo que pudimos leer, ninguno siguió el camino completo: cuántas supieron que existía, cuántas lo pidieron y cuántas lo tuvieron. El trabajo de 2020 ya pedía datos de resultados para la atención en salud mental en general.',
+    ],
+    limits: [
+      'El 74 % sale de 31 de las 43 instituciones privadas y no incluye a las públicas. El trabajo dice que también hubo apoyo en instituciones públicas, pero no da una cifra. «Algún apoyo» va desde una consulta hasta repartir material escrito.',
+      'Los trabajos no permiten saber si hablan de las mismas instituciones. Las personas a las que les faltó apoyo pueden trabajar en lugares donde nadie lo ofreció. Además, más de un tercio de quienes contestaron la pregunta abierta no trabajaba sobre todo en el sector privado.',
+      'El 74 % es de los primeros meses de la pandemia. Las respuestas del personal parecen posteriores, y el trabajo no dice de qué fecha son.',
+      'La pregunta abierta era opcional y pedía contar algo que el formulario no hubiera preguntado. La contestaron 566 de 2.519 encuestados, que pueden no representar a todo el personal. No sabemos cuántas personas nombraron la falta de apoyo.',
+      'Los dos trabajos con la voz del personal son del mismo estudio y pueden compartir participantes. Del de once países leímos sólo el resumen. No explica qué muestra el rango de 11 % a 25 %, y no tenemos la cifra de Uruguay.',
+    ],
+    use: 'A quien dirige una institución de salud, para hacer una encuesta anónima y voluntaria sobre ese apoyo. Puede preguntar cuántas personas lo conocían, lo necesitaron, lo pidieron y lo tuvieron, y decir dónde pedir ayuda. Conviene no publicar cifras de equipos chicos, porque un número puede mostrar quién es. A quien trabaja en salud, para preguntar qué apoyo hay, cómo se pide y quién sabría que lo pidió.',
+    checkedOn: '2026-12-31',
+  },
+  {
     id: 'locura-y-pobreza',
     title: 'En la historia uruguaya, la internación por locura también fue una respuesta a la pobreza',
     themes: ['historia', 'servicios'],
@@ -554,7 +800,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['pubmed:27010442'],
       },
       {
-        text: 'Muchas personas entraron a la Colonia Etchepare, abierta en 1912, por falta de recursos, por ser consideradas vagabundas o porque la familia decía no poder cuidarlas.',
+        text: 'La Colonia Etchepare abrió en 1912. Muchas personas entraron por falta de recursos, por ser consideradas vagabundas o porque la familia decía no poder cuidarlas.',
         works: ['spu:2013-cien-anos-de-la-colonia-etchepare'],
       },
       {

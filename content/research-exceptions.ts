@@ -121,3 +121,20 @@ export const NOT_LINKED: ReadonlySet<string> = new Set([
   'openalex:W2205351008',
   'openalex:W4408343797',
 ]);
+
+/**
+ * Works whose subject is a method of suicide: whatever a page told of them would tell it. Theirs shows the record alone. The
+ * job takes out what it wrote.
+ */
+export const NOT_TOLD: ReadonlySet<string> = new Set(['openalex:W2205351008', 'UY_09f24c512d8323f48da5709a0242cc09']);
+
+/**
+ * What closes the page of a work and says something its document does not, found by comparing them after both checks of the
+ * job let it through. The job writes the page without it. Read the document before adding one.
+ */
+export const WRONG_SUMS: Record<string, ('conclusion' | 'chart')[]> = {
+  // It counts calls to the team, and its author says that nobody could tell how many of them were a crisis.
+  'spu:2004-servicio-de-emergencia-del-hospital-vilardebo': ['conclusion'],
+  // Its title gives as a cause what the survey asked as what happened while drinking.
+  'pubmed:21395893': ['chart'],
+};

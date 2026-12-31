@@ -64,7 +64,7 @@ interface Around {
 }
 
 /** Each bar carries its figure: it needs no table. */
-export const BarsChart = ({ block, ...around }: { block: BlockOf<'bars'> } & Around) => (
+export const BarsChart = ({ block, ...around }: { block: Pick<BlockOf<'bars'>, 'caption' | 'rows' | 'unit' | 'digits'> } & Around) => (
   <Chart caption={block.caption} {...around}>
     <Bars rows={block.rows} wide format={(value) => written(value, block)} />
   </Chart>

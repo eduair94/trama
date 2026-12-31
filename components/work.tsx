@@ -2,10 +2,11 @@ import { Fragment } from 'react';
 import type { Term } from '@/content/terms';
 import { AUDIENCES, CANNOT_SAY, CONTRIBUTIONS, METHODS, type ContributionKey } from '@/content/research-vocabulary';
 import { pageOf } from '@/lib/authors';
-import { worksAddress, type Digest, type Work } from '@/lib/research';
+import { worksAddress, type Chart, type Digest, type Work } from '@/lib/research';
 import { languageOf } from '@/lib/text';
+import { BarsChart } from './articles/charts';
 import { Drawing, type SymbolName } from './symbols';
-import { Bullets, Details, Inside, Row } from './ui';
+import { Bullets, Details, Inside, Outside, Row } from './ui';
 
 const DRAWINGS: Record<ContributionKey, SymbolName> = {
   medir: 'barras',
@@ -89,6 +90,15 @@ export const Contributions = ({ adds }: { adds: Digest['adds'] }) => (
       </li>
     ))}
   </ol>
+);
+
+/** The figures of a work side by side. Each bar carries its own, so nothing depends on comparing lengths. */
+export const WorkChart = ({ chart: { title, measure, percent, rows }, work }: { chart: Chart; work: Work }) => (
+  <BarsChart
+    block={{ caption: title, rows, ...(percent && { unit: ' %' }) }}
+    note={`${measure}.`}
+    source={<Outside href={work.file ?? work.url}>el trabajo original</Outside>}
+  />
 );
 
 /** Who signs, `most` of them. The ones of the directory of psychiatrists lead to their page there, and are always named. */

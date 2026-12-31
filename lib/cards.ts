@@ -17,6 +17,7 @@ import { isDelicateTheme, isTheme, workBySlug } from './research';
 import { TOPICS } from './site';
 import { situationBySlug } from './situations';
 import { movedTo, storyBySlug } from './stories';
+import { needsHelpFirst, synthesisById } from './syntheses';
 import { clip } from './text';
 
 /** What the share image of a page says. */
@@ -81,6 +82,20 @@ const place = (key: string): Card | undefined =>
   isPlace(key)
     ? { kicker: 'Investigación en Uruguay', title: PLACES[key].title, tone: 'black', symbol: PLACES[key].symbol, sensitive: true }
     : undefined;
+
+const synthesis = (id: string): Card | undefined => {
+  const found = synthesisById(id);
+  return (
+    found && {
+      kicker: 'Investigación en Uruguay',
+      title: found.title,
+      note: 'Lo que dicen juntos varios trabajos, con sus límites',
+      tone: 'black',
+      symbol: 'libro',
+      sensitive: needsHelpFirst(found),
+    }
+  );
+};
 
 const work = (slug: string): Card | undefined => {
   const found = workBySlug(slug);
@@ -200,6 +215,7 @@ function wordsOf(path: string): Card | undefined {
   const [, section, slug = '', edition = ''] = path.split('/');
   if (section === 'investigacion' && slug === 'temas') return theme(edition);
   if (section === 'investigacion' && slug === 'en-la-practica') return place(edition);
+  if (section === 'investigacion' && slug === 'que-se-sabe') return synthesis(edition);
   if (section === 'investigacion' && slug === 'trabajos') return work(edition);
   if (section === 'noticias' && !edition) return story(slug);
   if (section === 'seguimiento' && !edition) return commitment(slug);

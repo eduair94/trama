@@ -130,7 +130,7 @@ Cómo corregir:
 - En los límites, decí el límite sin "los autores señalan".
 - No recomiendes un tratamiento. No cuentes la historia de una persona. Si trata de suicidio, no nombres métodos, lugares ni notas.`;
 
-const bare = (text: string) =>
+export const bare = (text: string) =>
   plain(text)
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
@@ -157,15 +157,19 @@ export const isAcceptance = (text: string, about = '') => {
 };
 
 /** Our way of writing figures, whatever its authors use. */
-const clean = (text: string) =>
+export const clean = (text: string) =>
   text
     .replace(/\s+/g, ' ')
     .replace(/(\d)\.(\d{1,2})(?!\d)/g, '$1,$2')
     .replace(/(\d) ?%/g, '$1\u00a0%')
     .trim();
 
+/** How serious an overdose is, that it was on purpose or that it was about suicide, tells a method although no other rule sees it. */
+const tellsOfOverdose = (text: string) =>
+  /\b(?:intoxicacion|sobredosis|envenenamiento)/.test(plain(text)) &&
+  /\b(?:grav|sever|leve|mortal|letal|fatal|intencional|voluntari|suicid|autoelimin|autoles)/.test(plain(text));
 /** What is wrong with a sentence about a work, or nothing. */
-function faultsIn(work: Readable, longest = LONGEST) {
+export function faultsIn(work: Readable, longest = LONGEST) {
   const known = knownFigures(`${work.title} ${work.text} ${work.year}`);
   return (text: string) => {
     const invented = figures(text).filter((figure) => !known.has(figure));
@@ -173,6 +177,7 @@ function faultsIn(work: Readable, longest = LONGEST) {
     if (MARKS.test(text)) return 'tiene punto y coma, guion largo o signo de exclamación';
     if (text.length > longest) return `tiene ${text.length} letras y no puede pasar de ${longest}`;
     if (work.isHarmful(text)) return 'nombra lo que un texto sobre suicidio no debe nombrar';
+    if (tellsOfOverdose(text)) return 'cuenta qué tan grave es una intoxicación, o la une con el suicidio';
     if (isAcceptance(text, work.title)) return 'cuenta que alguien acepta el suicidio';
     return text.length > 10 ? '' : 'está vacía';
   };
@@ -334,8 +339,10 @@ function partsOf(text: string, digest: Digest) {
 export function withSentences(digest: Digest, said: Map<string, string>): Digest {
   const texts = <T extends { text: string }>(list: T[], letter: string) =>
     list.map((one, index) => ({ ...one, text: said.get(`${letter}${index + 1}`) ?? one.text }));
+  // Its conclusion was written from the sentences that change here: the job writes it again.
+  const { sums: _, ...rest } = digest;
   return {
-    ...digest,
+    ...rest,
     answer: said.get('r') ?? digest.answer,
     did: said.get('h') ?? digest.did,
     found: texts(digest.found, 'f'),
@@ -368,7 +375,7 @@ const NOT_BROUGHT = [
   // The name of a person: the page tells what was found, not who works there.
   /\b(?:docente|profesora?|doctora?|dra?\.|licenciad[oa]|psicólog[oa]|psiquiatra|directora?) \p{Lu}\p{Ll}{1,20} \p{Lu}/u,
   // A long quote after having said it.
-  /«[^»]{60,}»/,
+  /«[^«»]{60,}»/,
 ];
 const brings = (text: string, old: string) => NOT_BROUGHT.some((one) => one.test(text) && !one.test(old));
 /** The same page with those sentences written again. Each one that does not pass stays as it was. */

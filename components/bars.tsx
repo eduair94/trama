@@ -24,6 +24,11 @@ export function Bars({
       : { ...row, strong: row.strong ?? false },
   );
   const max = Math.max(...bars.map((bar) => bar.value));
+  // Room for the longest figure after the longest bar, so that it stays inside the page: half a rem for each of its letters.
+  // One of many words goes in several lines instead.
+  const longest = Math.max(...bars.map((bar) => format(bar.value).length));
+  const isShort = longest < 12;
+  const room = isShort ? Math.max(3, 1 + longest / 2) : 3;
   return (
     <ul className={cx('text-small', wide ? 'space-y-3 sm:space-y-1.5' : 'space-y-1.5', className)}>
       {bars.map((bar) => (
@@ -31,11 +36,13 @@ export function Bars({
           key={bar.label}
           className={cx(
             'grid items-center',
-            wide ? 'gap-x-4 gap-y-0.5 sm:grid-cols-[13rem_minmax(0,1fr)]' : 'grid-cols-[2.75rem_minmax(0,1fr)] gap-2',
+            wide
+              ? 'grid-cols-[minmax(0,1fr)] gap-x-4 gap-y-0.5 sm:grid-cols-[13rem_minmax(0,1fr)]'
+              : 'grid-cols-[2.75rem_minmax(0,1fr)] gap-2',
           )}
         >
           <span>{bar.label}</span>
-          <span className="flex items-center gap-2 pr-[3rem]">
+          <span className="flex items-center gap-2" style={{ paddingRight: `${room}rem` }}>
             <span
               aria-hidden="true"
               className={cx(
@@ -44,7 +51,7 @@ export function Bars({
               )}
               style={{ width: `${(bar.value / max) * 100}%` }}
             />
-            <span className={cx(bar.strong && 'font-bold')}>{format(bar.value)}</span>
+            <span className={cx(isShort && 'whitespace-nowrap', bar.strong && 'font-bold')}>{format(bar.value)}</span>
           </span>
         </li>
       ))}

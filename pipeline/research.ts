@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { load } from 'cheerio';
 import { z } from 'zod';
-import { EXCEPTIONS, NOT_LINKED } from '@/content/research-exceptions';
+import { EXCEPTIONS, NOT_LINKED, NOT_TOLD, WRONG_SUMS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
 import {
   ageKeys,
@@ -19,7 +19,7 @@ import {
 } from '@/content/research-vocabulary';
 import { toLookUp } from '@/lib/authors';
 import { today } from '@/lib/dates';
-import { markOf, type Catalog, type Work } from '@/lib/research';
+import { markOf, type Catalog, type Sums, type Work } from '@/lib/research';
 import { languageOf, plain, slugify, surnames, titleKey } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
@@ -29,6 +29,7 @@ import { pdfText } from './pdf';
 import { toSort, usesFor } from './practice';
 import { NCBI } from './readers';
 import { API } from './papers';
+import { sumsOf } from './sums';
 import { essence, isAbout, papersTroubles, wholeOf, type Document } from './whole';
 
 /*
@@ -766,7 +767,7 @@ export function toWrite<T extends Pick<Work, 'id' | 'digest' | 'isLate'>>(works:
     .slice(0, LATE_PER_RUN);
   const chosen = new Set(isReread ? works.filter(({ digest }) => !digest?.isWhole) : late);
   return works
-    .filter((work) => work.digest === undefined || chosen.has(work))
+    .filter((work) => (work.digest === undefined || chosen.has(work)) && !NOT_TOLD.has(work.id))
     .sort((a, b) => Number(a.digest !== undefined) - Number(b.digest !== undefined) || a.id.localeCompare(b.id));
 }
 const isHarmfulIn = (work: Work, found: Found) => (said: string) => isHarmful(said, found, work.themes.includes('suicidio') || undefined);
@@ -843,6 +844,37 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
     // Also the ones whose document did not come today.
     unread: [...works.values()].filter(({ waits }) => waits?.includes('reader')).length,
   };
+}
+/** What closes a page without the part that a person found wrong. */
+export function rightPartOf(id: string, { conclusion, chart }: Sums): Sums {
+  const wrong = WRONG_SUMS[id] ?? [];
+  return {
+    ...(conclusion && !wrong.includes('conclusion') && { conclusion }),
+    ...(chart && !wrong.includes('chart') && { chart }),
+  };
+}
+/** Takes out of the pages already written what a person decided not to tell, without asking the model again. */
+export function leaveOut(works: Map<string, Work>) {
+  for (const id of NOT_TOLD) {
+    const work = works.get(id);
+    if (work) works.set(id, { ...work, digest: null });
+  }
+  for (const id of Object.keys(WRONG_SUMS)) {
+    const work = works.get(id);
+    if (work?.digest?.sums) works.set(id, { ...work, digest: { ...work.digest, sums: rightPartOf(id, work.digest.sums) } });
+  }
+}
+/** Writes the conclusion and the chart of the pages that have none yet. A page that is written again begins without them. */
+async function closePages(works: Map<string, Work>, byId: Map<string, Found>) {
+  leaveOut(works);
+  const pending = [...works.values()].filter(({ digest, methods }) => digest && !digest.sums && !methods.includes('caso'));
+  const pages = (await mapLimit(pending, 12, (work) => readAgain(work, byId.get(work.id)!))).filter((page) => page !== undefined);
+  const sums = await sumsOf(pages);
+  for (const [id, one] of sums) {
+    const work = works.get(id)!;
+    works.set(id, { ...work, digest: { ...work.digest!, sums: rightPartOf(id, one) } });
+  }
+  return pending.length - sums.size;
 }
 /** Says what can be done with each work whose page is new, or with all of them with `SORT_AGAIN`, for when the list of actions changed. */
 async function sortForPractice(works: Map<string, Work>) {
@@ -1322,6 +1354,7 @@ export async function research() {
   const linked = silent ? 0 : await linkResearchGate(works).catch((error: Error) => void (unlinked = error.message));
   const { written, waiting, cleared, unclear, unread } = await writeDigests(works, state.byId);
   const unsorted = await sortForPractice(works);
+  const open = await closePages(works, state.byId);
   const late = [...works.values()].filter(({ isLate }) => isLate).length;
   const catalog = catalogOf(state);
   save(sizes, catalog);
@@ -1331,6 +1364,9 @@ export async function research() {
     `${written} páginas de trabajos escritas ahora y ${cleared} aclaradas de ${unclear} que un lector no entendió; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
     `${linked ?? 0} trabajos enlazados ahora a su página de ResearchGate; ${catalog.works.filter(({ researchgate }) => researchgate).length} la tienen`,
     ...(unsorted ? [`AVISO ${unsorted} trabajos sin decir qué se puede hacer con ellos: se leen en la próxima lectura`] : []),
+    ...(open
+      ? [`AVISO ${open} páginas sin conclusión ni gráfico porque nadie contestó o falta su texto: se piden en la próxima lectura`]
+      : []),
     ...(unread ? [`AVISO ${unread} páginas que nadie pudo leer para ver si se entienden: se leen en la próxima lectura`] : []),
     ...(waiting ? [`AVISO quedan ${waiting} trabajos sin página: se escriben en la próxima lectura`] : []),
     ...papersTroubles().map((trouble) => `AVISO ${trouble}`),
