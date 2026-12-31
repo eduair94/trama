@@ -1,10 +1,15 @@
 import {
+  CLEVELAND_NEUROPSYCHOLOGY,
   ETHICS_LAW,
   MEDLINE_ANAPHYLAXIS,
   MEDLINE_ANTIDEPRESSANTS,
+  MEDLINE_COGNITIVE,
+  MEDLINE_CONFUSION,
   MEDLINE_EVALUATION,
+  MEDLINE_MEMORY,
   MEDLINE_TALK,
   MEDLINE_VISIT,
+  NAVARRA_ANAMNESIS,
   NIMH_BIPOLAR,
   NIMH_MEDICATION,
   NIMH_TALK,
@@ -99,13 +104,14 @@ export const TELL: TalkList[] = [
     title: 'Lo que te pasa',
     items: [
       'Lo que más te molesta y desde cuándo.',
+      'Cuándo empezó cada síntoma y cómo fue cambiando.',
       'Cuánto afecta tu trabajo, tu estudio, tu casa y tus vínculos.',
       'Cómo dormís, comés y te concentrás, y cuánta energía tenés.',
       'Épocas en que tenías mucha energía y casi no necesitabas dormir.',
       'Si ves, oís o creés cosas que los demás no.',
       'Cambios o situaciones difíciles de los últimos meses.',
     ],
-    sources: [NIMH_TALK, MEDLINE_EVALUATION, NIMH_BIPOLAR],
+    sources: [NIMH_TALK, MEDLINE_VISIT, MEDLINE_EVALUATION, NIMH_BIPOLAR],
   },
   {
     title: 'Tu salud y tus tratamientos',
@@ -173,6 +179,63 @@ export const ASK: TalkList[] = [
   },
 ];
 
+/** For whoever has the report of a study, such as a neuropsychological evaluation, and does not know what to make of it. */
+export const REPORT: Step[] = [
+  {
+    title: 'Si la confusión empezó de golpe, no esperes la consulta',
+    detail:
+      'Llamá al 911 o a la emergencia de tu prestador. Confusión es, por ejemplo, no saber qué día es o dónde estás. Llamá también si es la primera vez y no sabés por qué, o si empezó después de un golpe en la cabeza. Lo mismo si hay fiebre, dolor de cabeza, mareo o desmayo.',
+    source: MEDLINE_CONFUSION,
+  },
+  {
+    title: 'Una evaluación neuropsicológica sola no es un diagnóstico',
+    detail:
+      'Usa pruebas para ver cómo funcionan tu atención, tu memoria y tu forma de pensar. Le da información a quien te atiende, que la usa para buscar el diagnóstico.',
+    source: CLEVELAND_NEUROPSYCHOLOGY,
+  },
+  {
+    title: 'Un resultado bajo puede tener muchas causas',
+    detail:
+      'Puede deberse a depresión, ansiedad, estrés, un problema de sueño o de tiroides, falta de vitaminas, o al efecto de un medicamento. También puede deberse a una enfermedad del cerebro. Algunas causas tienen tratamiento, y entonces el problema puede mejorar. Otras no tienen cura y pueden empeorar. Por eso importa buscar la causa.',
+    source: MEDLINE_COGNITIVE,
+  },
+  {
+    title: 'Preguntá qué quiere decir cada palabra',
+    detail:
+      'Algunas asustan. Por ejemplo, «síndrome amnésico» es un nombre de la pérdida de memoria. La pérdida de memoria puede tener muchas causas: preguntá cuál puede ser la tuya.',
+    source: MEDLINE_MEMORY,
+  },
+  {
+    title: 'Podés pedir una copia de tu historia clínica',
+    detail:
+      'Es tu derecho. La copia la pagás vos. Si estás en situación de indigencia, es gratis. Así podés llevar tus estudios a otra consulta.',
+    source: PATIENTS_LAW,
+  },
+];
+
+export const ASK_REPORT: TalkList[] = [
+  {
+    title: 'Qué pedirle',
+    items: [
+      'Que repase tu historia completa: tus antecedentes, cuándo empezó cada síntoma y cómo cambió. Esa entrevista se llama anamnesis.',
+      'Que lea el informe y te lo explique con palabras simples.',
+      'Que te deje plantear tus dudas. Si no alcanza el tiempo, pedí otra consulta para seguir.',
+      'Que te diga a quién llamar si empeorás o aparece un síntoma nuevo. En ese caso no esperes la próxima fecha.',
+    ],
+    sources: [NAVARRA_ANAMNESIS, MEDLINE_MEMORY, MEDLINE_VISIT, MEDLINE_TALK],
+  },
+  {
+    title: 'Qué preguntarle',
+    items: [
+      '¿Qué puede estar causando esto en mi caso?',
+      '¿Puede influir cómo duermo, mi ánimo, la ansiedad o algo que tomo?',
+      '¿Hace falta otro estudio? ¿Para qué sirve y qué riesgos tiene?',
+      '¿Me tiene que ver un neurólogo, el médico del cerebro y los nervios? ¿Por qué?',
+    ],
+    sources: [MEDLINE_COGNITIVE, MEDLINE_VISIT],
+  },
+];
+
 export const AFTER: Step[] = [
   {
     title: 'Anotá lo que cambia',
@@ -227,6 +290,7 @@ export const SHEET = [
   'Tomo (nombre y dosis):',
   'Me cayó mal o me da alergia:',
   'En mi familia hubo:',
+  'Estudios e informes que llevo:',
   'Mis tres preguntas:',
   'Lo que acordamos y la próxima fecha:',
 ];

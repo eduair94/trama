@@ -164,7 +164,7 @@ export const PAGES = {
   '/consulta': {
     title: 'Qué decir y preguntar en la consulta con el psiquiatra',
     description:
-      'Qué esperar de la consulta con el psiquiatra, qué contarle, qué preguntarle sobre el diagnóstico y el tratamiento, y qué hacer después.',
+      'Qué esperar de la consulta con el psiquiatra, qué contarle, qué preguntarle sobre el diagnóstico, un estudio o el tratamiento, y qué hacer después.',
     headline: 'Tu consulta con el psiquiatra: qué contar y qué preguntar',
     tone: 'blue',
     symbol: 'persona',
