@@ -53,7 +53,8 @@ test('an RSS item without a date or an address is left out', () => {
 test('gub.uy dates come in digits or in words', () => {
   expect(spanishDate('21/12/2026')).toBe('2026-12-21T12:00:00.000Z');
   expect(spanishDate('24 de Septiembre, 2026')).toBe('2026-09-24T12:00:00.000Z');
-  expect(spanishDate('pronto')).toBeUndefined();
+  expect(spanishDate('1.º de enero de 2027')).toBe('2027-01-01T12:00:00.000Z');
+  for (const none of ['pronto', '45/13/2026', '31 de febrero de 2026', '3 de nada de 2026']) expect(spanishDate(none)).toBeUndefined();
 });
 test('a gub.uy list gives title, day and first lines', () => {
   const html = `<article about="/n"><h3><a href="/ministerio/noticias/plan">Plan  nuevo</a></h3><div class="Box-info">21/12/2026</div><div class="Media-body">Primeras líneas</div></article>`;
@@ -123,6 +124,59 @@ test('WordPress brings the whole text, Instagram skips empty captions', () => {
   ]);
   expect(post).toMatchObject({ title: 'A – B', published: '2026-12-23T10:00:00.000Z' });
   expect(parseInstagram([{ code: 'x', caption: null, takenAt: 1 }])).toEqual([]);
+});
+describe('one broken item does not cost the rest of its list', () => {
+  const rss = (link: string) => `<item><title>Una nota</title><link>${link}</link><pubDate>Wed, 30 Dec 2026 10:00:00 GMT</pubDate></item>`;
+  const gub = (link: string) => `<article about="x"><h3><a href="${link}">Una nota</a></h3><p class="Box-info">30/12/2026</p></article>`;
+  const norm = (link: string) => `<li class="Media"><h3><a href="${link}">Ordenanza</a></h3><p class="Box-info">30/12/2026</p></li>`;
+  const card = (link: string) => `<article><a href="${link}"><p>Salud</p><p>Una nota</p><p>Por OSS • 1º de enero de 2027</p></a></article>`;
+  const post = (takenAt: number) => ({ code: 'x', caption: 'Una publicación con el largo que hace falta.', takenAt });
+  const wordpress = (link: string) => ({ link, title: { rendered: 'T' }, content: { rendered: 'x' }, date_gmt: '2026-12-30T10:00:00' });
+  const asse = (link: string) => `<a href="${link}">Una nota con título largo</a>`;
+  const lists: Record<string, [good: () => unknown[], mixed: () => unknown[], broken: () => unknown[]]> = {
+    rss: [() => parseRss(rss('https://a.uy/1')), () => parseRss(rss('http://') + rss('https://a.uy/1')), () => parseRss(rss('http://'))],
+    gub: [
+      () => parseGub(gub('/1'), 'https://a.uy'),
+      () => parseGub(gub('http://') + gub('/1'), 'https://a.uy'),
+      () => parseGub(gub('http://'), 'https://a.uy'),
+    ],
+    norms: [
+      () => parseNorms(norm('/1'), 'https://a.uy'),
+      () => parseNorms(norm('http://') + norm('/1'), 'https://a.uy'),
+      () => parseNorms(norm('http://'), 'https://a.uy'),
+    ],
+    observatorio: [
+      () => parseObservatorio(card('/articulo/1'), 'https://a.uy'),
+      () => parseObservatorio(card('/articulo/1') + card('/articulo/2'), 'https://a.uy').slice(1),
+      () => parseObservatorio(card('/articulo/1'), 'a.uy'),
+    ],
+    instagram: [() => parseInstagram([post(1)]), () => parseInstagram([post(NaN), post(1)]), () => parseInstagram([post(NaN)])],
+    asse: [
+      () => parseAsse(asse('/contenido/una-nota-16000')),
+      () => parseAsse(asse('http://[/contenido/') + asse('/contenido/una-nota-16000')),
+      () => parseAsse(asse('http://[/contenido/')),
+    ],
+    wordpress: [
+      () => parseWordPress([wordpress('https://a.uy/1')]),
+      () => parseWordPress([wordpress(''), wordpress('https://a.uy/1')]),
+      () => parseWordPress([wordpress('')]),
+    ],
+  };
+  test.each(Object.keys(lists))('%s', (name) => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const [good, mixed, broken] = lists[name]!;
+    expect(good()).toHaveLength(1);
+    expect(mixed()).toHaveLength(1);
+    // Nothing could be read: that is a source that fails, and must say so.
+    expect(broken).toThrow();
+  });
+});
+test('the styled letters of Instagram become plain ones: a figure in them is a figure', () => {
+  const caption = 'En 2025 hubo 𝟐𝟏.𝟗𝟓𝟎 consultas, 𝟗𝟕𝟗 de adolescentes. 𝗔𝘁𝗲𝗻𝗰𝗶𝗼́𝗻 en todo el país, ½ hora, 1.º de enero, 𝐴𝑦𝑒𝑟 ℎ𝑜𝑦 💛';
+  const [post] = parseInstagram([{ code: 'x', caption, takenAt: 1 }]);
+  expect(post!.body).toBe(
+    'En 2025 hubo 21.950 consultas, 979 de adolescentes. Atención en todo el país, ½ hora, 1.º de enero, Ayer hoy 💛',
+  );
 });
 test('the text of an article prefers its structured data', () => {
   const body = 'Oración de la nota. '.repeat(30).trim();

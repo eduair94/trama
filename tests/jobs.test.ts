@@ -123,6 +123,12 @@ Instituto de Psicología Clínica. Cierre: 02/03/27<br></div>
 <div class="cfecha">Publicado en el Diario Oficial el día 29/12/2026, ver el aviso
 <a href="http://www.impo.com.uy/bases/avisos/33522-2026" >33522/026</a> completo.</div>
 <!-- TERMINA UN LLAMADO --><!-- COMIENZA UN LLAMADO --><p>Sin datos</p><!-- TERMINA UN LLAMADO -->`;
+    const warned = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const broken = page.replace(/href="[^"]*"/g, 'href="http://"');
+    expect(parseImpo(broken + page)).toEqual(parseImpo(page));
+    expect(() => parseImpo(broken)).toThrow();
+    expect(parseImpo(page.replace(/\d{2}\/\d{2}\/\d{4}/g, '45/13/2026'))).toEqual([]);
+    warned.mockRestore();
     const [call, ...rest] = parseImpo(page);
     expect(rest).toEqual([]);
     expect(call).toMatchObject({ url: 'https://www.impo.com.uy/bases/avisos/33522-2026', published_on: '2026-12-29', whole: true });
@@ -154,13 +160,17 @@ Instituto de Psicología Clínica. Cierre: 02/03/27<br></div>
     expect(call!.url).toBe('https://www.fmed.edu.uy/concursos/a');
     expect(call!.body).toContain('Inscripción: del 20/12/2026 al 19/01/2027');
   });
-  test('INAU: neither the calls for its staff nor those for organisations', () => {
-    const row = (name: string, section: string) =>
-      `<tr><td class="views-field-title"><a href="/llamados/${name}">${name}</a></td><td class="views-field-field-seccion">${section}</td></tr>`;
-    const page = `<main><table><tbody>${row('psicologia', 'Llamados a Ciudadanía')}${row('ascenso', 'Llamados Internos')}${row('centro', 'Llamados OSC')}</tbody></table></main>`;
+  test('INAU: neither the calls for its staff, nor those for organisations, nor those already over', () => {
+    const card = (name: string, ...labels: string[]) =>
+      `<article class="fila-resultado"><p class="meta">${labels.map((label) => `<span class="etiqueta">${label}</span>`).join(' ')}</p>
+       <h3 class="px-llamado-titulo"><a href="/llamados/${name}">${name}</a></h3>
+       <p class="px-llamado-resumen">Llamado a concurso para ${name}</p></article>`;
+    const page = `<main>${card('psicologia', 'En Proceso', 'Concursos de ingreso')}${card('ascenso', 'En Proceso', 'Internos, encargaturas y ascensos')}
+      ${card('centro', 'OSC · gestión de centros')}${card('viejo', 'Finalizado', 'Concursos de ingreso')}</main>`;
     const read = parseInau(page, 'https://www.inau.gub.uy/llamados');
-    expect(read.listed).toBe(3);
+    expect(read.listed).toBe(4);
     expect(read.notices.map(({ url }) => url)).toEqual(['https://www.inau.gub.uy/llamados/psicologia']);
+    expect(read.notices[0]!.body).toBe('INAU\npsicologia\nEn Proceso\nConcursos de ingreso\nLlamado a concurso para psicologia');
   });
   test('the short lines of a page stay: the closing day is one', () => {
     const text = pageText('<header>Menú</header><main><h1>Llamado</h1><div>Fecha final: <b>19/01/2027</b></div><script>x</script></main>');
@@ -223,6 +233,10 @@ describe('the portals, through the API', () => {
       found({ id: 'a2', title: 'Operario de depósito' }),
       found({ id: 'a3', published_at: `${addDays(today(), -80)}T12:00:00Z` }),
     ];
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(parsePortal(portal, [{ ...list[0]!, id: 'x', url: '' }, ...list])).toEqual(parsePortal(portal, list));
+    const driver = { ...list[0]!, id: 'y', title: 'Chofer', published_at: 'ayer' };
+    expect(parsePortal(portal, [driver])).toEqual([]);
     const [notice, ...rest] = parsePortal(portal, list);
     expect(rest).toEqual([]);
     expect(notice).toMatchObject({ url: 'https://portal.example/oferta-a1', ref: 'a1', whole: false, published_on: addDays(today(), -2) });

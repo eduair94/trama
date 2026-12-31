@@ -1,5 +1,5 @@
 import * as cheerio from 'cheerio';
-import { addDays, today } from '@/lib/dates';
+import { addDays, isDay, today } from '@/lib/dates';
 import { oldestDay, type SourceConfig } from '@/lib/sources';
 import { clip } from '@/lib/text';
 import { fetchBytes, fetchJson, fetchText } from './http';
@@ -23,6 +23,22 @@ const moment = (value: string) => {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 };
+/** One item with a broken address or date must not cost the rest of its list. With nothing to show and a failure, the source failed. */
+export function eachOf<Item, Read>(items: Item[], read: (item: Item) => Read[]): Read[] {
+  const failures: unknown[] = [];
+  const found = items.flatMap((item) => {
+    try {
+      return read(item);
+    } catch (error) {
+      failures.push(error);
+      return [];
+    }
+  });
+  if (failures.length)
+    console.warn(`[fuentes] ${failures.length} of ${items.length} items could not be read:`, String(failures[0]).slice(0, 200));
+  if (failures.length && !found.length) throw failures[0];
+  return found;
+}
 /** Feeds add tracking parameters; the same note must keep the same address. */
 export function cleanUrl(raw: string, base?: string) {
   const url = new URL(raw, base);
@@ -33,49 +49,47 @@ export function cleanUrl(raw: string, base?: string) {
 
 export function parseRss(xml: string): Found[] {
   const $ = cheerio.load(xml, { xml: true });
-  return $('item')
-    .toArray()
-    .flatMap((node) => {
-      const item = $(node);
-      const url = item.children('link').text().trim() || item.children('guid').text().trim();
-      const published = moment(item.children('pubDate').text().trim());
-      const title = text(item.children('title').text());
-      if (!/^https?:/.test(url) || !published || !title) return [];
-      return [{ url: cleanUrl(url), title, excerpt: clip(text(item.children('description').text()), 700), published }];
-    });
+  return eachOf($('item').toArray(), (node) => {
+    const item = $(node);
+    const url = item.children('link').text().trim() || item.children('guid').text().trim();
+    const published = moment(item.children('pubDate').text().trim());
+    const title = text(item.children('title').text());
+    if (!/^https?:/.test(url) || !published || !title) return [];
+    return [{ url: cleanUrl(url), title, excerpt: clip(text(item.children('description').text()), 700), published }];
+  });
 }
 
 const MONTHS = 'enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre'.split(' ');
-/** "21/12/2026" and "24 de Diciembre, 2026" as an ISO moment at noon. */
+/** "21/12/2026", "24 de Diciembre, 2026" and "1º de enero de 2027" as an ISO moment at noon. */
 export function spanishDate(text: string) {
   const digits = /(\d{2})\/(\d{2})\/(\d{4})/.exec(text);
-  if (digits) return `${digits[3]}-${digits[2]}-${digits[1]}T12:00:00.000Z`;
-  const words = /(\d{1,2}) de ([a-z]+),? (?:de )?(\d{4})/i.exec(text);
+  const words = /(\d{1,2})(?:\.?[º°])? de ([a-z]+),? (?:de )?(\d{4})/i.exec(text);
   const month = MONTHS.indexOf((words?.[2] ?? '').toLowerCase().replace('septiembre', 'setiembre')) + 1;
-  return words && month ? `${words[3]}-${String(month).padStart(2, '0')}-${words[1]!.padStart(2, '0')}T12:00:00.000Z` : undefined;
+  const day = digits
+    ? `${digits[3]}-${digits[2]}-${digits[1]}`
+    : words && `${words[3]}-${String(month).padStart(2, '0')}-${words[1]!.padStart(2, '0')}`;
+  return day && isDay(day) ? `${day}T12:00:00.000Z` : undefined;
 }
 
 /** News and publication lists of gub.uy: a title, a day and the first lines, with a different markup per ministry. */
 export function parseGub(html: string, base: string): Found[] {
   const $ = cheerio.load(html);
-  return $('article[about]')
-    .toArray()
-    .flatMap((node) => {
-      const article = $(node);
-      const link = article.find('h3 a').first();
-      const href = link.attr('href');
-      const published = spanishDate(article.find('.Box-info').text() || article.text());
-      if (!href || !published) return [];
-      article.find('.Box-info').remove();
-      return [
-        {
-          url: cleanUrl(href, base),
-          title: link.text().replace(/\s+/g, ' ').trim(),
-          excerpt: article.find('.Media-body').text().replace(/\s+/g, ' ').trim(),
-          published,
-        },
-      ];
-    });
+  return eachOf($('article[about]').toArray(), (node) => {
+    const article = $(node);
+    const link = article.find('h3 a').first();
+    const href = link.attr('href');
+    const published = spanishDate(article.find('.Box-info').text() || article.text());
+    if (!href || !published) return [];
+    article.find('.Box-info').remove();
+    return [
+      {
+        url: cleanUrl(href, base),
+        title: link.text().replace(/\s+/g, ' ').trim(),
+        excerpt: article.find('.Media-body').text().replace(/\s+/g, ' ').trim(),
+        published,
+      },
+    ];
+  });
 }
 
 /**
@@ -92,17 +106,15 @@ function readableNorm(title: string, href: string) {
 /** The ministry's list of laws, decrees and ordinances. Scans without a readable twin are left out. */
 export function parseNorms(html: string, base: string): Found[] {
   const $ = cheerio.load(html);
-  return $('li.Media')
-    .toArray()
-    .flatMap((node) => {
-      const norm = $(node);
-      const link = norm.find('h3 a').first();
-      const title = link.text().replace(/\s+/g, ' ').trim();
-      const published = spanishDate(norm.find('.Box-info').text());
-      const url = readableNorm(title, link.attr('href') ?? '');
-      if (!title || !published || !url) return [];
-      return [{ url: cleanUrl(url, base), title, excerpt: norm.find('p').text().replace(/\s+/g, ' ').trim(), published }];
-    });
+  return eachOf($('li.Media').toArray(), (node) => {
+    const norm = $(node);
+    const link = norm.find('h3 a').first();
+    const title = link.text().replace(/\s+/g, ' ').trim();
+    const published = spanishDate(norm.find('.Box-info').text());
+    const url = readableNorm(title, link.attr('href') ?? '');
+    if (!title || !published || !url) return [];
+    return [{ url: cleanUrl(url, base), title, excerpt: norm.find('p').text().replace(/\s+/g, ' ').trim(), published }];
+  });
 }
 
 const NORM_PAGES = 12;
@@ -149,28 +161,33 @@ interface WordPressPost {
   content: { rendered: string };
 }
 export const parseWordPress = (posts: WordPressPost[]): Found[] =>
-  posts.map((post) => {
+  eachOf(posts, (post) => {
     const body = text(post.content.rendered);
-    return {
-      url: cleanUrl(post.link),
-      title: text(post.title.rendered),
-      excerpt: clip(text(post.excerpt?.rendered ?? '') || body, 700),
-      body,
-      published: `${post.date_gmt}.000Z`,
-    };
+    const published = moment(`${post.date_gmt}Z`);
+    if (!published) throw new Error(`no date: ${post.link}`);
+    return [
+      {
+        url: cleanUrl(post.link),
+        title: text(post.title.rendered),
+        excerpt: clip(text(post.excerpt?.rendered ?? '') || body, 700),
+        body,
+        published,
+      },
+    ];
   });
 
 /** ASSE's front page lists its last notes without a date: the day they are first seen stands in for it. */
 export function parseAsse(html: string, seen = new Date().toISOString()): Found[] {
   const $ = cheerio.load(html);
   const found = new Map<string, Found>();
-  $('a[href*="/contenido/"]').each((_, node) => {
+  eachOf($('a[href*="/contenido/"]').toArray(), (node) => {
     const link = $(node);
     const url = cleanUrl(link.attr('href')!, 'https://www.asse.com.uy/');
     const title = link.text().replace(/\s+/g, ' ').trim();
     // Notes carry an id over 15,000; lower ones are the permanent pages of the menu.
-    if (Number(/-(\d+)$/.exec(url)?.[1] ?? 0) < 15_000 || title.length < 12) return;
+    if (Number(/-(\d+)$/.exec(url)?.[1] ?? 0) < 15_000 || title.length < 12) return [];
     if ((found.get(url)?.title.length ?? 0) < title.length) found.set(url, { url, title, excerpt: '', published: seen });
+    return [url];
   });
   return [...found.values()];
 }
@@ -181,16 +198,14 @@ const OBSERVATORIO_CARD = 'article a[href^="/articulo/"]';
 /** The Observatorio has no feed: each card of its search gives a section, a title and "Por OSS • 24 de diciembre de 2026". */
 export function parseObservatorio(html: string, base: string): Found[] {
   const $ = cheerio.load(html);
-  return $(OBSERVATORIO_CARD)
-    .toArray()
-    .flatMap((node) => {
-      const [section, title, byline = ''] = $(node)
-        .find('p')
-        .toArray()
-        .map((line) => $(line).text().replace(/\s+/g, ' ').trim());
-      const published = spanishDate(byline);
-      return title && published ? [{ url: cleanUrl($(node).attr('href')!, base), title, excerpt: `Sección: ${section}`, published }] : [];
-    });
+  return eachOf($(OBSERVATORIO_CARD).toArray(), (node) => {
+    const [section, title, byline = ''] = $(node)
+      .find('p')
+      .toArray()
+      .map((line) => $(line).text().replace(/\s+/g, ' ').trim());
+    const published = spanishDate(byline);
+    return title && published ? [{ url: cleanUrl($(node).attr('href')!, base), title, excerpt: `Sección: ${section}`, published }] : [];
+  });
 }
 
 function observatorioText(html: string) {
@@ -201,35 +216,33 @@ function observatorioText(html: string) {
 
 export function parsePubmed(xml: string): Found[] {
   const $ = cheerio.load(xml, { xml: true });
-  return $('PubmedArticle')
-    .toArray()
-    .flatMap((node) => {
-      const article = $(node);
-      const id = article.find('MedlineCitation > PMID').first().text();
-      const title = article.find('ArticleTitle').first().text().replace(/\s+/g, ' ').trim();
-      const abstract = article
-        .find('Abstract AbstractText')
-        .toArray()
-        .map((part) => $(part).text().trim())
-        .join(' ');
-      const entered = article.find('PubMedPubDate[PubStatus="entrez"], PubMedPubDate[PubStatus="pubmed"]').first();
-      const [year, month, day] = ['Year', 'Month', 'Day'].map((name) => entered.children(name).text().padStart(2, '0'));
-      if (!id || !title || !abstract || !year) return [];
-      const journal = article.find('Journal > Title').first().text().trim();
-      const kinds = article
-        .find('PublicationType')
-        .toArray()
-        .map((kind) => $(kind).text());
-      return [
-        {
-          url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
-          title,
-          excerpt: clip(abstract, 700),
-          body: `Revista: ${journal}. Tipo: ${kinds.join(', ')}. ${title} ${abstract}`,
-          published: `${year}-${month}-${day}T12:00:00.000Z`,
-        },
-      ];
-    });
+  return eachOf($('PubmedArticle').toArray(), (node) => {
+    const article = $(node);
+    const id = article.find('MedlineCitation > PMID').first().text();
+    const title = article.find('ArticleTitle').first().text().replace(/\s+/g, ' ').trim();
+    const abstract = article
+      .find('Abstract AbstractText')
+      .toArray()
+      .map((part) => $(part).text().trim())
+      .join(' ');
+    const entered = article.find('PubMedPubDate[PubStatus="entrez"], PubMedPubDate[PubStatus="pubmed"]').first();
+    const [year, month, day] = ['Year', 'Month', 'Day'].map((name) => entered.children(name).text().padStart(2, '0'));
+    if (!id || !title || !abstract || !year) return [];
+    const journal = article.find('Journal > Title').first().text().trim();
+    const kinds = article
+      .find('PublicationType')
+      .toArray()
+      .map((kind) => $(kind).text());
+    return [
+      {
+        url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
+        title,
+        excerpt: clip(abstract, 700),
+        body: `Revista: ${journal}. Tipo: ${kinds.join(', ')}. ${title} ${abstract}`,
+        published: `${year}-${month}-${day}T12:00:00.000Z`,
+      },
+    ];
+  });
 }
 
 const PUBMED_TERM =
@@ -259,9 +272,15 @@ interface InstagramPost {
   /** Seconds. */
   takenAt: number;
 }
+/** Bold and italic on Instagram are other characters (𝟗𝟕𝟗, 𝗦𝗮𝗹𝘂𝗱): the checks would find no figure in the source. The italic h lives apart. */
+const plainLetters = (text: string) =>
+  text.replace(/[\u210E\u{1D400}-\u{1D7FF}\uFF01-\uFF5E]/gu, (letter) => letter.normalize('NFKC')).normalize('NFC');
+
 export const parseInstagram = (posts: InstagramPost[]): Found[] =>
-  posts.flatMap((post) => {
-    const caption = (post.caption ?? '').replace(/\s+/g, ' ').trim();
+  eachOf(posts, (post) => {
+    const caption = plainLetters(post.caption ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
     if (caption.length < 40) return [];
     const published = new Date(post.takenAt * 1000).toISOString();
     return [

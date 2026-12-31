@@ -22,7 +22,7 @@ import { clip, plain } from '@/lib/text';
 import { ask, NoAnswer, Refused } from './ai';
 import { EMPTY_LIST, isDue, noting } from './collect';
 import { fetchJson, fetchText, HttpError, mapLimit } from './http';
-import { cleanUrl, parseWordPress } from './readers';
+import { cleanUrl, eachOf, parseWordPress } from './readers';
 
 /* From the notices of the sources to the offers of /trabajo. */
 
@@ -59,27 +59,24 @@ export function pageText(html: string) {
 
 /** The calls of the official gazette, each one between two marks of its page. */
 export function parseImpo(html: string): Notice[] {
-  return html
-    .split('<!-- COMIENZA UN LLAMADO -->')
-    .slice(1)
-    .flatMap((piece) => {
-      const $ = cheerio.load(piece.split('<!-- TERMINA UN LLAMADO -->')[0]!);
-      $('br').after('\n');
-      const employer = oneLine($('.cinstitucion').text());
-      const body = tidy($('.cinfo').text());
-      const href = $('.cfecha a').attr('href');
-      const [, day, month, year] = /(\d{2})\/(\d{2})\/(\d{4})/.exec($('.cfecha').text()) ?? [];
-      if (!employer || !body || !href || !year) return [];
-      return [
-        {
-          url: cleanUrl(href.replace(/^http:/, 'https:')),
-          title: clip(`${employer}: ${oneLine(body)}`, 160),
-          body: `${employer}\n${body}`,
-          whole: true,
-          published_on: `${year}-${month}-${day}`,
-        },
-      ];
-    });
+  return eachOf(html.split('<!-- COMIENZA UN LLAMADO -->').slice(1), (piece) => {
+    const $ = cheerio.load(piece.split('<!-- TERMINA UN LLAMADO -->')[0]!);
+    $('br').after('\n');
+    const employer = oneLine($('.cinstitucion').text());
+    const body = tidy($('.cinfo').text());
+    const href = $('.cfecha a').attr('href');
+    const [, day, month, year] = /(\d{2})\/(\d{2})\/(\d{4})/.exec($('.cfecha').text()) ?? [];
+    if (!employer || !body || !href || !isDay(`${year}-${month}-${day}`)) return [];
+    return [
+      {
+        url: cleanUrl(href.replace(/^http:/, 'https:')),
+        title: clip(`${employer}: ${oneLine(body)}`, 160),
+        body: `${employer}\n${body}`,
+        whole: true,
+        published_on: `${year}-${month}-${day}`,
+      },
+    ];
+  });
 }
 
 /**
@@ -89,7 +86,7 @@ export function parseImpo(html: string): Notice[] {
 export function parseCalls(html: string, base: string, day = today()) {
   const $ = cheerio.load(html);
   const calls = $('article[about]').toArray();
-  const notices = calls.flatMap((node): Notice[] => {
+  const notices = eachOf(calls, (node): Notice[] => {
     const call = $(node);
     const link = call.find('h3 a').first();
     const href = link.attr('href');
@@ -104,48 +101,54 @@ export function parseCalls(html: string, base: string, day = today()) {
 /** The Faculty of Medicine: the list has the title and the days to sign up. */
 export function parseFmed(html: string, base: string, day = today()): Notice[] {
   const $ = cheerio.load(html);
-  return $('article[about]')
-    .toArray()
-    .flatMap((node) => {
-      const call = $(node);
-      const link = call.find('h2 a').first();
-      const href = link.attr('href');
-      if (!href) return [];
-      const title = oneLine(link.text());
-      const days = call
-        .find('.field--name-field-plazo-de-inscripcion time[datetime]')
-        .toArray()
-        .map((time) => dayOf($(time).attr('datetime')!));
-      const [first, last] = days.length === 2 ? days : [];
-      const written = (day: string) => day.split('-').reverse().join('/');
-      const term = first && last ? `Inscripción: del ${written(first)} al ${written(last)}` : '';
-      return [
-        {
-          url: cleanUrl(href, base),
-          title,
-          body: ['Facultad de Medicina, Universidad de la República', title, term].filter(Boolean).join('\n'),
-          whole: false,
-          published_on: day,
-          ...(last && { closes_on: last }),
-        },
-      ];
-    });
+  return eachOf($('article[about]').toArray(), (node) => {
+    const call = $(node);
+    const link = call.find('h2 a').first();
+    const href = link.attr('href');
+    if (!href) return [];
+    const title = oneLine(link.text());
+    const days = call
+      .find('.field--name-field-plazo-de-inscripcion time[datetime]')
+      .toArray()
+      .map((time) => dayOf($(time).attr('datetime')!));
+    const [first, last] = days.length === 2 ? days : [];
+    const written = (day: string) => day.split('-').reverse().join('/');
+    const term = first && last ? `Inscripción: del ${written(first)} al ${written(last)}` : '';
+    return [
+      {
+        url: cleanUrl(href, base),
+        title,
+        body: ['Facultad de Medicina, Universidad de la República', title, term].filter(Boolean).join('\n'),
+        whole: false,
+        published_on: day,
+        ...(last && { closes_on: last }),
+      },
+    ];
+  });
 }
 
-/** INAU: a table. Calls for its own staff and for organisations that would run a centre are not offers for a reader. */
+/**
+ * INAU: cards, each with labels for its state and its kind (a table until December 2026). Calls for its own staff, for
+ * organisations that would run a centre and those already over are not offers for a reader.
+ */
 export function parseInau(html: string, base: string, day = today()) {
   const $ = cheerio.load(html);
-  const rows = $('main tbody tr').toArray();
-  const notices = rows.flatMap((node): Notice[] => {
-    const row = $(node);
-    const link = row.find('td.views-field-title a').first();
+  const cards = $('main article.fila-resultado').toArray();
+  const notices = eachOf(cards, (node): Notice[] => {
+    const card = $(node);
+    const link = card.find('h3 a').first();
     const href = link.attr('href');
-    const section = oneLine(row.find('td.views-field-field-seccion').text());
-    if (!href || /intern|ascenso|OSC/i.test(section)) return [];
+    const labels = card
+      .find('.etiqueta')
+      .toArray()
+      .map((label) => oneLine($(label).text()));
+    if (!href || labels.some((label) => /intern|ascenso|encargatura|OSC|gesti[oó]n de centro|cerrado|finalizado/i.test(label))) return [];
     const title = oneLine(link.text());
-    return [{ url: cleanUrl(href, base), title, body: `INAU\n${title}\n${section}`, whole: false, published_on: day }];
+    const summary = oneLine(card.find('.px-llamado-resumen').text());
+    const body = ['INAU', title, ...labels, summary].filter(Boolean).join('\n');
+    return [{ url: cleanUrl(href, base), title, body, whole: false, published_on: day }];
   });
-  return { notices, listed: rows.length };
+  return { notices, listed: cards.length };
 }
 
 /** An offer as the API of the portals gives it: the list has no text, and says null of what the portal does not. */
@@ -189,11 +192,12 @@ const dayFrom = (value: string) => (/^\d{4}-\d\d-\d\d$/.test(value) ? value : da
  */
 export function parsePortal(source: JobSource, found: PortalJob[], day = today()): Notice[] {
   const unique = [...new Map(found.map((job) => [job.id, job])).values()];
-  return unique.flatMap((job) => {
+  return eachOf(unique, (job) => {
+    if (!isOfTheField(job.title)) return [];
     const published_on = job.published_at ? dayFrom(job.published_at) : day;
     // Only the public calls say a last day of their own: the one of a private portal is when the advertisement runs out.
     const closes_on = source.keepsOld && job.deadline ? dayFrom(job.deadline) : null;
-    if (!isOfTheField(job.title) || lastDay({ closes_on, published_on }) < day) return [];
+    if (lastDay({ closes_on, published_on }) < day) return [];
     const title = oneLine(job.title);
     const says = [
       title,
