@@ -115,6 +115,12 @@ export function repeats(conclusion: string, answer: string) {
   const [said, known] = [wordsIn(conclusion), wordsIn(answer)];
   return [...said].filter((word) => known.has(word)).length / Math.max(1, said.size) > 0.7;
 }
+/** 1745 as we write it, 1.745. A year stays as it is. */
+const pointed = (text: string) =>
+  text.replace(/(?<![\d.,])\d{4,6}(?![\d.,]*\d)/g, (figure) =>
+    Number(figure) >= 1800 && Number(figure) <= 2100 ? figure : figure.replace(/(\d)(?=(?:\d{3})+$)/g, '$1.'),
+  );
+const tidied = (text: string) => pointed(clean(text));
 /** What is wrong with a conclusion, or nothing. Its figures have to be in the page, or in the document it was compared with. */
 export function faultOfConclusion(text: string, page: Page, source = pageText(page)) {
   const fault = faultsIn({ ...page.work, text: source }, 480)(text);
@@ -156,7 +162,7 @@ async function concluded(batch: Page[]) {
     batch.map((page, index) => card(page, index)).join('\n\n'),
   );
   const written = batch.flatMap((page, index) => {
-    const text = clean(works.find(({ n }) => n === index + 1)?.conclusion ?? '').replace(/^En conjunto, (\p{L})/u, (_, first: string) =>
+    const text = tidied(works.find(({ n }) => n === index + 1)?.conclusion ?? '').replace(/^En conjunto, (\p{L})/u, (_, first: string) =>
       first.toUpperCase(),
     );
     return text && !faultOfConclusion(text, page) ? [{ page, text }] : [];
@@ -181,7 +187,7 @@ async function compared({ work, digest }: Page, text: string) {
     `Título: ${work.title}\nAño: ${work.year}\nConclusión: ${text}\nDocumento: ${work.text}`,
   );
   if (answer.verdict === 'bien') return text;
-  const again = clean(answer.conclusion);
+  const again = tidied(answer.conclusion);
   const page = { work, digest };
   return answer.verdict === 'corregir' && again && !faultOfConclusion(again, page, `${pageText(page)} ${work.text}`) ? again : undefined;
 }

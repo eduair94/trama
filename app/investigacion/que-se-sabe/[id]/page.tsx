@@ -8,8 +8,8 @@ import { GAPS } from '@/content/research-gaps';
 import { THEMES } from '@/content/research-vocabulary';
 import { SYNTHESES, SYNTHESES_CHECKED_ON } from '@/content/syntheses';
 import { pageMetadata } from '@/lib/metadata';
-import { isDelicateTheme, themeAddress } from '@/lib/research';
-import { KNOWN, synthesisById, synthesisPath, worksOf, yearsOf } from '@/lib/syntheses';
+import { themeAddress } from '@/lib/research';
+import { needsHelpFirst, KNOWN, synthesisById, synthesisPath, worksOf, yearsOf } from '@/lib/syntheses';
 import { clip } from '@/lib/text';
 
 type Props = { params: Promise<{ id: string }> };
@@ -37,7 +37,7 @@ export default async function SynthesisPage({ params }: Props) {
         </p>
       </Heading>
       <Columns
-        first={themes.some(isDelicateTheme) ? <HelpBox /> : undefined}
+        first={needsHelpFirst(synthesis) ? <HelpBox /> : undefined}
         aside={
           <>
             <Box title="Qué valor tiene" tone="wash">

@@ -19,7 +19,7 @@ import {
 } from '@/content/research-vocabulary';
 import { toLookUp } from '@/lib/authors';
 import { today } from '@/lib/dates';
-import { markOf, type Catalog, type Work } from '@/lib/research';
+import { markOf, type Catalog, type Sums, type Work } from '@/lib/research';
 import { languageOf, plain, slugify, surnames, titleKey } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
@@ -845,20 +845,27 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
     unread: [...works.values()].filter(({ waits }) => waits?.includes('reader')).length,
   };
 }
+/** What closes a page without the part that a person found wrong. */
+export function rightPartOf(id: string, { conclusion, chart }: Sums): Sums {
+  const wrong = WRONG_SUMS[id] ?? [];
+  return {
+    ...(conclusion && !wrong.includes('conclusion') && { conclusion }),
+    ...(chart && !wrong.includes('chart') && { chart }),
+  };
+}
 /** Writes the conclusion and the chart of the pages that have none yet. A page that is written again begins without them. */
 async function closePages(works: Map<string, Work>, byId: Map<string, Found>) {
+  // One that was found wrong after it was written goes out too, without asking again.
+  for (const id of Object.keys(WRONG_SUMS)) {
+    const work = works.get(id);
+    if (work?.digest?.sums) works.set(id, { ...work, digest: { ...work.digest, sums: rightPartOf(id, work.digest.sums) } });
+  }
   const pending = [...works.values()].filter(({ digest, methods }) => digest && !digest.sums && !methods.includes('caso'));
   const pages = (await mapLimit(pending, 12, (work) => readAgain(work, byId.get(work.id)!))).filter((page) => page !== undefined);
   const sums = await sumsOf(pages);
   for (const [id, one] of sums) {
     const work = works.get(id)!;
-    const { conclusion, chart } = one;
-    const isWrong = (part: 'conclusion' | 'chart') => WRONG_SUMS[id] === part;
-    const kept = {
-      ...(conclusion && !isWrong('conclusion') && { conclusion }),
-      ...(chart && !isWrong('chart') && { chart }),
-    };
-    works.set(id, { ...work, digest: { ...work.digest!, sums: kept } });
+    works.set(id, { ...work, digest: { ...work.digest!, sums: rightPartOf(id, one) } });
   }
   return pending.length - sums.size;
 }

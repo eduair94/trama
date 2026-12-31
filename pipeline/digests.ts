@@ -164,6 +164,10 @@ export const clean = (text: string) =>
     .replace(/(\d) ?%/g, '$1\u00a0%')
     .trim();
 
+/** How serious an overdose is, or that it was on purpose, tells a method although the text never says suicide. */
+const tellsOfOverdose = (text: string) =>
+  /\b(?:intoxicacion|sobredosis|envenenamiento)/.test(plain(text)) &&
+  /\b(?:grav|sever|leve|mortal|letal|fatal|intencional|voluntari)/.test(plain(text));
 /** What is wrong with a sentence about a work, or nothing. */
 export function faultsIn(work: Readable, longest = LONGEST) {
   const known = knownFigures(`${work.title} ${work.text} ${work.year}`);
@@ -173,6 +177,7 @@ export function faultsIn(work: Readable, longest = LONGEST) {
     if (MARKS.test(text)) return 'tiene punto y coma, guion largo o signo de exclamación';
     if (text.length > longest) return `tiene ${text.length} letras y no puede pasar de ${longest}`;
     if (work.isHarmful(text)) return 'nombra lo que un texto sobre suicidio no debe nombrar';
+    if (tellsOfOverdose(text)) return 'cuenta qué tan grave es una intoxicación, o que fue a propósito';
     if (isAcceptance(text, work.title)) return 'cuenta que alguien acepta el suicidio';
     return text.length > 10 ? '' : 'está vacía';
   };
@@ -334,8 +339,10 @@ function partsOf(text: string, digest: Digest) {
 export function withSentences(digest: Digest, said: Map<string, string>): Digest {
   const texts = <T extends { text: string }>(list: T[], letter: string) =>
     list.map((one, index) => ({ ...one, text: said.get(`${letter}${index + 1}`) ?? one.text }));
+  // Its conclusion was written from the sentences that change here: the job writes it again.
+  const { sums: _, ...rest } = digest;
   return {
-    ...digest,
+    ...rest,
     answer: said.get('r') ?? digest.answer,
     did: said.get('h') ?? digest.did,
     found: texts(digest.found, 'f'),

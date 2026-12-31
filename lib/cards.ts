@@ -17,7 +17,7 @@ import { isDelicateTheme, isTheme, workBySlug } from './research';
 import { TOPICS } from './site';
 import { situationBySlug } from './situations';
 import { movedTo, storyBySlug } from './stories';
-import { synthesisById } from './syntheses';
+import { needsHelpFirst, synthesisById } from './syntheses';
 import { clip } from './text';
 
 /** What the share image of a page says. */
@@ -92,7 +92,7 @@ const synthesis = (id: string): Card | undefined => {
       note: 'Lo que dicen juntos varios trabajos, con sus límites',
       tone: 'black',
       symbol: 'libro',
-      sensitive: found.themes.some(isDelicateTheme),
+      sensitive: needsHelpFirst(found),
     }
   );
 };

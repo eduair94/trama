@@ -24,6 +24,8 @@ export function Bars({
       : { ...row, strong: row.strong ?? false },
   );
   const max = Math.max(...bars.map((bar) => bar.value));
+  // Room for the longest figure after the longest bar, so that it stays inside the page: half a rem for each of its letters.
+  const room = Math.max(3, 1 + Math.max(...bars.map((bar) => format(bar.value).length)) / 2);
   return (
     <ul className={cx('text-small', wide ? 'space-y-3 sm:space-y-1.5' : 'space-y-1.5', className)}>
       {bars.map((bar) => (
@@ -35,7 +37,7 @@ export function Bars({
           )}
         >
           <span>{bar.label}</span>
-          <span className="flex items-center gap-2 pr-[3rem]">
+          <span className="flex items-center gap-2" style={{ paddingRight: `${room}rem` }}>
             <span
               aria-hidden="true"
               className={cx(
@@ -44,7 +46,7 @@ export function Bars({
               )}
               style={{ width: `${(bar.value / max) * 100}%` }}
             />
-            <span className={cx(bar.strong && 'font-bold')}>{format(bar.value)}</span>
+            <span className={cx('whitespace-nowrap', bar.strong && 'font-bold')}>{format(bar.value)}</span>
           </span>
         </li>
       ))}

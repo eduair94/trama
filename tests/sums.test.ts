@@ -64,6 +64,9 @@ describe('the conclusion of a work', () => {
     expect(faultOfConclusion('El 9,5 % fue a una comunidad terapéutica.', page)).toContain('9.5');
     expect(faultOfConclusion(digest.answer, page)).toBe('repite el comienzo');
   });
+  test('does not say how serious an overdose is, although nobody names suicide', () => {
+    expect(faultOfConclusion('Las intoxicaciones de esa sala casi nunca fueron graves en esos meses.', page)).toContain('intoxicación');
+  });
 });
 
 describe('the job that closes the pages', () => {
