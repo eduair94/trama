@@ -1,4 +1,4 @@
-import { figures, harmIn, knownFigures } from '@/lib/careful';
+import { figures, harmInStory, knownFigures } from '@/lib/careful';
 import { plain } from '@/lib/text';
 
 export { figures, isAboutSuicide } from '@/lib/careful';
@@ -36,7 +36,7 @@ export const unprovedClaims = (draft: Draft, evidence: Evidence[]) =>
     return !source || quote.length < 12 || !plain(`${source.title}\n${source.body}`).includes(quote);
   });
 
-export const harmfulWords = (draft: Draft) => harmIn(published(draft));
+export const harmfulWords = (draft: Draft) => harmInStory(published(draft));
 
 /** Everything code can tell is wrong, as sentences the writer can act on. A figure may come from `facts`; a quote may not. */
 export function problemsOf(draft: Draft, evidence: Evidence[], facts: Evidence[] = []) {

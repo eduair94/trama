@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import { z } from 'zod';
-import { figures, harmIn, knownFigures } from '@/lib/careful';
+import { figures, harmInStory, knownFigures } from '@/lib/careful';
 import { addDays, dayOf, isDay, today } from '@/lib/dates';
 import { all, now, run } from '@/lib/db';
 import {
@@ -445,7 +445,7 @@ export function problemsOf(summary: Summary, notice: Pick<Kept, 'title' | 'body'
     ...(quote.length < 12 || !plain(text).includes(quote) ? ['La cita no aparece textual en el aviso.'] : []),
     ...invented.map((figure) => `La cifra «${figure}» no está en el aviso.`),
     ...(/@|https?:|www\.|\d{3,4} ?\d{4}/.test(said) ? ['El texto lleva un correo, un enlace o un teléfono.'] : []),
-    ...harmIn(said).map((why) => `El texto ${why}.`),
+    ...harmInStory(said).map((why) => `El texto ${why}.`),
     ...(day && (!isDay(day) || !isWritten(day, text))
       ? [`La fecha de cierre «${day}» no está escrita en el aviso: si no la dice, dejala vacía.`]
       : []),

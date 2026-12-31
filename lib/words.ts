@@ -4,6 +4,8 @@ import { plain } from './text';
 
 /** The same brands must lead to the article in a question and to urgent help after an overdose. */
 const ALPRAZOLAM_BRANDS = 'xanax alplax tranquinal trankimazin';
+const PREGABALIN_BRANDS = 'lyrica prebictal';
+const PREGABALIN_PATTERN = PREGABALIN_BRANDS.split(' ').join('|');
 const ALPRAZOLAM_PATTERN = ALPRAZOLAM_BRANDS.split(' ').join('|');
 const DRUGS = 'cocaina heroina marihuana cannabis pasta base crack drogadiccion drogadicto';
 const DISORDERS = 'esquizofrenia psicosis psicotico bipolar bipolaridad';
@@ -44,6 +46,7 @@ const ALSO = new Map<string, string[]>(
       ['seroquel', ['quetiapina']],
       ['zoloft', ['sertralina']],
       [ALPRAZOLAM_BRANDS, ['alprazolam']],
+      [PREGABALIN_BRANDS, ['pregabalina']],
       ['ritalina', ['metilfenidato']],
     ] as const
   ).flatMap(([typed, used]) => typed.split(' ').map((word): [string, string[]] => [word, [...used]])),
@@ -74,7 +77,7 @@ const THINGS =
 const THEIRS =
   '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
 /** Medicines by name or by brand, also misspelled: whoever took them writes that and not "pastillas". */
-const NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse)\\w*\\b`;
+const NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|${PREGABALIN_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse)\\w*\\b`;
 const PILLS = '(pastill?as?|comprimidos?|capsulas?|remedios?|tranquilizantes?|somniferos?)\\b';
 const MEDICINE = `(${NAMED}|${PILLS}|medica(cion|mentos?)\\b)`;
 const SOMEBODY = `(${THEIRS}|novi[oa]|companer[oa]|vecin[oa]|prim[oa]|nen[ea]|nin[oa]|bebe|amig[oa])`;

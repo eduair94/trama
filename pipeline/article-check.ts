@@ -1,5 +1,5 @@
 import { SERVICES } from '@/content/services';
-import { figures, harmIn, knownFigures } from '@/lib/careful';
+import { figures, harmInStory, knownFigures } from '@/lib/careful';
 import { articleShape, type Article, type Block } from '@/lib/articles';
 import { DEPARTMENTS_MAP } from '@/content/departments';
 import { addDays, today } from '@/lib/dates';
@@ -192,7 +192,7 @@ export function problemsOfArticle(article: Article, { slugs, images, others }: A
   if (related.some((href) => !href.startsWith('/'))) say('En «related» van sólo páginas del sitio.');
 
   // Words.
-  for (const why of harmIn(text)) say(`El texto ${why}.`);
+  for (const why of harmInStory(text)) say(`El texto ${why}.`);
   const plainText = plain(text);
   if (/suicid|autoelimin|autoles/.test(plainText) && !article.sensitive)
     say('Habla de suicidio o autolesiones: falta «sensitive», que pone la línea de ayuda antes que todo y en la imagen para compartir.');

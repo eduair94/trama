@@ -523,6 +523,8 @@ describe('with the pages of /temas in the database', () => {
     'me tomé un blister de prozac',
     'tomé todo el trankimazin',
     'me tomé un blister de Trankimazin',
+    'tomé toda la pregabalina',
+    'me tomé una caja de lyrica',
   ];
   const medicines = () => findArticles({ category: 'medicacion', size: 100 }).articles.map(({ slug }) => articlePath(slug));
   beforeAll(async () => {
@@ -536,6 +538,8 @@ describe('with the pages of /temas in the database', () => {
     ['tranquinal', '/temas/alprazolam-para-que-sirve'],
     ['trankimazin', '/temas/alprazolam-para-que-sirve'],
     ['xanax', '/temas/alprazolam-para-que-sirve'],
+    ['lyrica', '/temas/pregabalina-para-que-sirve'],
+    ['pregabalina', '/temas/pregabalina-para-que-sirve'],
   ])('a medicine is found by its name and by its brand: %s', (q, href) => {
     expect(first(q)).toBe(href);
     expect(medicines().length).toBeGreaterThan(2);
