@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { APA_MODEL, APPS, CHECKED_ON, GAPS } from '@/content/apps';
 import * as families from '@/content/families';
 import type { TalkList } from '@/content/care-sources';
-import { CHECKED_ON as GUIDES_CHECKED_ON } from '@/content/care-sources';
+import { CHECKED_ON as GUIDES_CHECKED_ON, REPORT_CHECKED_ON } from '@/content/care-sources';
 import * as visit from '@/content/visit';
 import { addressOf, evidenceKeys, filtersFrom, findApps, needKeys, storesOf, withEvidence, type App } from '@/lib/apps';
 import { harmfulWords } from '@/pipeline/check';
@@ -85,6 +85,7 @@ describe('care guides', () => {
   const steps = [
     visit.BEFORE,
     visit.DURING,
+    visit.REPORT,
     visit.AFTER,
     families.START,
     families.TALKING,
@@ -92,9 +93,9 @@ describe('care guides', () => {
     families.CRISIS,
     families.YOURSELF,
   ];
-  const lists: TalkList[][] = [visit.TELL, visit.ASK, [families.TELL, ...families.ASK]];
+  const lists: TalkList[][] = [visit.TELL, visit.ASK, visit.ASK_REPORT, [families.TELL, ...families.ASK]];
   test('every step and every list names where it comes from', () => {
-    expect(GUIDES_CHECKED_ON).toMatch(/^\d{4}-\d\d-\d\d$/);
+    for (const day of [GUIDES_CHECKED_ON, REPORT_CHECKED_ON]) expect(day).toMatch(/^\d{4}-\d\d-\d\d$/);
     for (const step of steps.flat()) expect(isLink(step.source.url), step.title).toBe(true);
     for (const list of lists.flat()) {
       expect(list.sources.length, list.title).toBeGreaterThan(0);

@@ -4,6 +4,8 @@ import type { Source } from '@/lib/processes';
 
 /** The day every page below, and the laws of `content/guide.ts` the two guides quote, was read. */
 export const CHECKED_ON = '2026-12-25';
+/** The day the pages behind `REPORT` and `ASK_REPORT` of `content/visit.ts` were read. */
+export const REPORT_CHECKED_ON = '2026-12-31';
 
 export const ETHICS_LAW: Source = {
   name: 'IMPO, Ley 19.286, Código de Ética Médica',
@@ -44,6 +46,26 @@ export const MEDLINE_VISIT: Source = {
 export const MEDLINE_EVALUATION: Source = {
   name: 'MedlinePlus (Estados Unidos), evaluación de salud mental',
   url: 'https://medlineplus.gov/spanish/pruebas-de-laboratorio/evaluacion-de-salud-mental/',
+};
+export const MEDLINE_COGNITIVE: Source = {
+  name: 'MedlinePlus (Estados Unidos), pruebas cognitivas',
+  url: 'https://medlineplus.gov/spanish/pruebas-de-laboratorio/pruebas-cognitivas/',
+};
+export const MEDLINE_MEMORY: Source = {
+  name: 'MedlinePlus (Estados Unidos), pérdida de memoria',
+  url: 'https://medlineplus.gov/spanish/ency/article/003257.htm',
+};
+export const MEDLINE_CONFUSION: Source = {
+  name: 'MedlinePlus (Estados Unidos), confusión',
+  url: 'https://medlineplus.gov/spanish/ency/article/003205.htm',
+};
+export const CLEVELAND_NEUROPSYCHOLOGY: Source = {
+  name: 'Cleveland Clinic (Estados Unidos), evaluación neuropsicológica (en inglés)',
+  url: 'https://my.clevelandclinic.org/health/diagnostics/4893-neuropsychological-testing-and-assessment',
+};
+export const NAVARRA_ANAMNESIS: Source = {
+  name: 'Clínica Universidad de Navarra (España), anamnesis',
+  url: 'https://www.cun.es/diccionario-medico/terminos/anamnesis',
 };
 export const MEDLINE_ANTIDEPRESSANTS: Source = {
   name: 'MedlinePlus (Estados Unidos), antidepresivos',

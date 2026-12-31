@@ -1,8 +1,8 @@
 import { HelpBox, PageIndex, Report, StepList, TalkLists, Ways } from '@/components/blocks';
 import { Box, Bullets, Columns, Day, Heading, Phone, Section } from '@/components/ui';
-import { CHECKED_ON } from '@/content/care-sources';
+import { CHECKED_ON, REPORT_CHECKED_ON } from '@/content/care-sources';
 import { NATIONAL_LINE } from '@/content/help';
-import { AFTER, ASK, BEFORE, DURING, SHEET, TELL } from '@/content/visit';
+import { AFTER, ASK, ASK_REPORT, BEFORE, DURING, REPORT, SHEET, TELL } from '@/content/visit';
 import { staticMetadata } from '@/lib/metadata';
 
 export const metadata = staticMetadata('/consulta');
@@ -12,6 +12,7 @@ const SECTIONS = {
   durante: 'Qué esperar de la consulta',
   contar: 'Qué contarle',
   preguntar: 'Qué preguntarle',
+  informe: 'Si tenés un estudio o un informe',
   despues: 'Después de la consulta',
   hoja: 'Una hoja para llevar',
 };
@@ -37,7 +38,9 @@ export default function Visit() {
             <Box title="Qué es esta guía" tone="wash">
               <p>
                 Resume leyes uruguayas y guías de organismos de salud de Estados Unidos y el Reino Unido, leídas el{' '}
-                <Day day={CHECKED_ON} long />. No la revisó un profesional de la salud y no reemplaza lo que te diga quien te atiende.
+                <Day day={CHECKED_ON} long />. Las fuentes sobre estudios e informes, de Estados Unidos, España y Uruguay, se leyeron el{' '}
+                <Day day={REPORT_CHECKED_ON} long />. No la revisó un profesional de la salud y no reemplaza lo que te diga quien te
+                atiende.
               </p>
               <p>
                 <Report about="/consulta" alone>
@@ -77,6 +80,13 @@ export default function Visit() {
             figuran en cada una.
           </p>
           <TalkLists lists={ASK} />
+        </Section>
+        <Section id="informe" title={SECTIONS.informe}>
+          <p className="max-w-text">
+            Por ejemplo, una evaluación neuropsicológica. Llevá el informe entero a la consulta, también si lo pidió otro profesional.
+          </p>
+          <StepList steps={REPORT} />
+          <TalkLists lists={ASK_REPORT} />
         </Section>
         <Section id="despues" title={SECTIONS.despues}>
           <StepList steps={AFTER} />
