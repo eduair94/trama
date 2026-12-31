@@ -16,8 +16,8 @@ export default function Known() {
         symbol="libro"
       >
         <p>
-          Leímos juntos trabajos que se publicaron por separado. Salieron {SYNTHESES.length} conclusiones que ninguno dice solo. Cada una
-          tiene su ficha, con lo que encontró cada trabajo y por qué puede estar mal.
+          Leímos juntos trabajos que se publicaron por separado. Salieron {SYNTHESES.length} conclusiones nuestras. Cada una tiene su ficha,
+          con lo que encontró cada trabajo y por qué puede estar mal.
         </p>
       </Heading>
       <Columns

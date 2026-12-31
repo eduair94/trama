@@ -62,8 +62,8 @@ export default function Research() {
         </Section>
         <Section title="Qué se sabe">
           <p className="max-w-text">
-            Leímos juntos trabajos que se publicaron por separado. Salieron {SYNTHESES.length} conclusiones que ninguno dice solo, cada una
-            con sus fuentes y sus límites. Por ejemplo:
+            Leímos juntos trabajos que se publicaron por separado. Salieron {SYNTHESES.length} conclusiones nuestras, cada una con sus
+            fuentes y sus límites. Por ejemplo:
           </p>
           <WayList ways={SYNTHESES.slice(0, 4).map((synthesis) => [synthesisPath(synthesis), synthesis.title])} />
           <Inside href="/investigacion/que-se-sabe" alone strong>

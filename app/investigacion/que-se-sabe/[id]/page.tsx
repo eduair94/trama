@@ -33,7 +33,7 @@ export default async function SynthesisPage({ params }: Props) {
     <>
       <Heading title={title} trail={{ section: KNOWN, label: 'Qué se sabe', path }} tone="black">
         <p>
-          Sale de leer juntos {works.length} trabajos, de {yearsOf(works)}. Ninguno lo dice solo.
+          Sale de leer juntos {works.length} trabajos, de {yearsOf(works)}. La conclusión es nuestra.
         </p>
       </Heading>
       <Columns

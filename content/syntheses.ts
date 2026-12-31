@@ -596,7 +596,7 @@ export const SYNTHESES: Synthesis[] = [
   {
     id: 'desigualdad-segun-quien-responde',
     title:
-      'En Montevideo, entre 2006 y 2008, la brecha de salud mental según la pobreza era clara en niños y adolescentes. Estudios más nuevos, sólo con adolescentes, la muestran menos clara',
+      'En Montevideo, entre 2006 y 2008, la brecha de salud mental según la situación económica era clara. Estudios más nuevos, con adolescentes de Uruguay, la muestran menos clara',
     themes: ['bienestar'],
     shows: [
       {
@@ -622,7 +622,7 @@ export const SYNTHESES: Synthesis[] = [
     ],
     so: [
       'Los resultados parecen contradecirse, pero no miran lo mismo. Cambian los años, las preguntas y, en parte, la edad y el lugar. También cambia quién contesta. El estudio de los 483 estudiantes ya advierte que padres y adolescentes suelen contestar distinto.',
-      'Por eso, una diferencia chica entre adolescentes no alcanza para decir que la pobreza dejó de importar. Tampoco sabemos cuánto pesan quienes ya no están en el aula, como advierte el estudio de los 483 estudiantes.',
+      'Por eso, una diferencia chica entre adolescentes no alcanza para decir que la situación económica no importa. Tampoco sabemos cuánto pesan quienes ya no están en el aula, como advierte el estudio de los 483 estudiantes.',
     ],
     limits: [
       'El estudio de los 483 estudiantes no representa al país. Casi dos de cada tres iban a centros privados y sólo 76 eran de nivel alto, así que pudo no ver diferencias que existen.',
@@ -632,7 +632,7 @@ export const SYNTHESES: Synthesis[] = [
       'En lo que leímos, ningún trabajo le preguntó lo mismo al adulto y al adolescente. No sabemos cuánto pesa quién contesta y cuánto pesa la edad.',
       'La encuesta de 2007 y 2008 da resultados por edad y por riqueza, pero en lo que leímos no los cruza. La brecha podría ser distinta a los 5 y a los 15 años.',
       'De los dos últimos leímos sólo el resumen, que no aclara del todo quién contestó. El último mide una capacidad y no síntomas. En el que midió dos veces, algunos jóvenes no siguieron hasta 2022.',
-      'Cada uno midió la situación económica a su manera. El dato de 2006 compara escuelas según su contexto, no el ingreso de cada familia. Los tres primeros usan cuestionarios, que no son un diagnóstico.',
+      'Cada uno midió la situación económica a su manera. El dato de 2006 compara escuelas según su contexto, no el ingreso de cada familia. Todos muestran cosas que aparecen juntas, y no causas. Los tres primeros usan cuestionarios, que no son un diagnóstico.',
     ],
     use: 'A quien reparte recursos para la adolescencia, para no leer una brecha chica como una brecha cerrada. A quien investiga, para preguntarles a la vez al adulto y al adolescente, y buscar a quienes dejaron el liceo. El estudio de los 483 estudiantes ya lo recomienda.',
     checkedOn: '2026-12-31',
@@ -670,6 +670,7 @@ export const SYNTHESES: Synthesis[] = [
       'También en diabetes, tuvo síntomas 48,9 % de quienes tenían complicaciones crónicas y 30,5 % de quienes no. La diferencia no se confirmó al mirar cada tipo de diabetes por separado.',
       'Según los autores del trabajo de diabetes, la mayoría de los estudios publicados sí encuentra relación con el control del azúcar.',
       'En los internados, los autores informan una asociación entre la depresión y una enfermedad pulmonar crónica, la EPOC. El texto y la tabla del trabajo no coinciden: en la tabla aparecen otras enfermedades asociadas, y no la EPOC. También citan estudios previos del hospital que vincularon la depresión con internaciones largas.',
+      'En medicina interna, los síntomas fueron más frecuentes cuanto más grave creía cada persona que era su enfermedad: de 0 % a 43,8 %. Los autores aclaran que esa diferencia puede deberse al azar.',
       'En el grupo del corazón, todos tenían el corazón débil al entrar al programa de seguimiento. No se comparó con personas de corazón sano. Los autores citan estudios donde la depresión se asocia a más internaciones y muertes en estos pacientes.',
       'Los cuestionarios miden síntomas y no confirman un diagnóstico.',
     ],
@@ -679,7 +680,7 @@ export const SYNTHESES: Synthesis[] = [
   {
     id: 'horas-y-descanso',
     title:
-      'El malestar en el trabajo se asoció con distintas partes del horario según el grupo: las horas, el descanso al año, la noche o los días que cambian',
+      'Cinco trabajos asociaron el malestar con distintas partes del horario: las horas, el descanso al año, la noche y los días que cambian',
     themes: ['trabajo'],
     shows: [
       {
@@ -711,7 +712,7 @@ export const SYNTHESES: Synthesis[] = [
       'Los trabajos midieron cosas distintas: burnout, salud mental percibida e insatisfacción con la tarea. No se pueden sumar como si fueran una sola.',
       'De lo que pudimos leer, sólo el trabajo de psiquiatras analizó juntas las horas y las vacaciones. En los demás no sabemos si el descanso, la noche o los días fijos pesan aparte de las horas: quien descansa menos puede ser quien trabaja más.',
       'En los dos grupos donde las horas no mostraron una relación clara contestó poca gente. También es impreciso el dato del descanso en residentes: sólo 10 tenían burnout. Además, casi todos los residentes trabajaban más de 48 horas por semana, así que no se pudo comparar con jornadas más cortas.',
-      'La encuesta de 2023 también preguntó por los días libres por semana. Lo que pudimos leer no dice si se asociaron con el burnout. En residentes, el descanso semanal no mostró una relación clara.',
+      'La encuesta de 2023 también preguntó por los días libres por semana. Lo que pudimos leer no dice si se asociaron con el burnout. En residentes, el descanso semanal no mostró una relación clara con el burnout completo. Sí se asoció con más agotamiento emocional, que es una de sus partes.',
       'Lo de la noche sale sólo de los conductores, casi todos hombres. Entre los residentes, las guardias de 24 horas no mostraron una relación clara con el burnout, pero 53 de los 58 las hacían.',
       'A la encuesta de 2023 contestó, por voluntad propia, el 7,4 % de los afiliados al Colegio Médico. Puede no representar al resto. En la de psiquiatras contestó cerca de la mitad de la muestra, tomada de sociedades nacionales. En Brasil, México y Argentina contestó menos de un tercio.',
       'De los trabajos de conductores y de cuidados intensivos leímos sólo el resumen. Todos son de un solo momento: no prueban qué causa qué. Tampoco sabemos si pasa igual en otros empleos.',
@@ -748,10 +749,10 @@ export const SYNTHESES: Synthesis[] = [
     ],
     limits: [
       'También hay violencia de afuera. Entre los médicos de cuidados intensivos, 33,6 % señaló a familiares de pacientes, lo mismo que a superiores. Se podía marcar más de un origen.',
-      'La encuesta a médicos en formación coincide con estudios de la región, pero no con otros de Uruguay. En esos, la violencia venía sobre todo de pacientes, familiares y compañeros.',
+      'Sobre de dónde viene la violencia, la encuesta a médicos en formación coincide con estudios de la región, pero no con otros de Uruguay. En esos, la violencia venía sobre todo de pacientes, familiares y compañeros.',
       'Las encuestas eran voluntarias y no representan a todos los médicos. En la de cuidados intensivos contestaron 113 de 253, y no se preguntó en qué período ocurrió la violencia. Los talleres no miden cuántos la sufrieron, y antes de hablar se mostró parte de un documental sobre residentes.',
       'Los tres trabajos que hablan de violencia estudian las condiciones de trabajo en general y comparten autores. Lo que leímos de la encuesta a médicos en formación no dice cuántos la sufrieron. No son tres miradas del todo independientes.',
-      'El trabajo sobre el programa del Colegio no lo presenta como un lugar para denunciar violencia. Dice que sólo se avisa a las autoridades del Colegio si hay riesgo para la seguridad de los pacientes y del médico.',
+      'El trabajo sobre el programa del Colegio no lo presenta como un lugar para denunciar violencia, ni muestra todavía si funciona. Dice que sólo se avisa a las autoridades del Colegio si hay riesgo para la seguridad de los pacientes y del médico.',
     ],
     use: 'A un hospital o una facultad, para pensar en prevenir la violencia y dar apoyo psicológico, como recomienda uno de los trabajos. Un lugar independiente donde avisar es una propuesta nuestra, que estos trabajos no evaluaron. A los médicos que viven violencia en el trabajo, para saber que otros también la contaron y que pueden buscar apoyo.',
     checkedOn: '2026-12-31',
@@ -781,7 +782,7 @@ export const SYNTHESES: Synthesis[] = [
     ],
     limits: [
       'El 74 % sale de 31 de las 43 instituciones privadas y no incluye a las públicas. El trabajo dice que también hubo apoyo en instituciones públicas, pero no da una cifra. «Algún apoyo» va desde una consulta hasta repartir material escrito.',
-      'Los trabajos no permiten saber si hablan de las mismas instituciones. A quienes les faltó apoyo pueden trabajar donde nadie lo ofreció. Además, más de un tercio de quienes contestaron la pregunta abierta no trabajaba sobre todo en el sector privado.',
+      'Los trabajos no permiten saber si hablan de las mismas instituciones. Las personas a las que les faltó apoyo pueden trabajar en lugares donde nadie lo ofreció. Además, más de un tercio de quienes contestaron la pregunta abierta no trabajaba sobre todo en el sector privado.',
       'El 74 % es de los primeros meses de la pandemia. Las respuestas del personal parecen posteriores, y el trabajo no dice de qué fecha son.',
       'La pregunta abierta era opcional y pedía contar algo que el formulario no hubiera preguntado. La contestaron 566 de 2.519 encuestados, que pueden no representar a todo el personal. No sabemos cuántas personas nombraron la falta de apoyo.',
       'Los dos trabajos con la voz del personal son del mismo estudio y pueden compartir participantes. Del de once países leímos sólo el resumen. No explica qué muestra el rango de 11 % a 25 %, y no tenemos la cifra de Uruguay.',
