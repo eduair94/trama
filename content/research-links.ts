@@ -1,9 +1,11 @@
 /**
  * Works whose address in the catalogs no longer opens, by the id the catalog gives them, and the page where the journal
- * has them today. Each one was opened and shows the title of its work. SciELO Uruguay dropped the addresses of its old PDF
- * files, and the Revista Médica del Uruguay moved without telling whoever resolves its DOIs.
+ * or the book has them today. Each one was opened and shows the title of its work. SciELO Uruguay dropped the addresses
+ * of its old PDF files, and the Revista Médica del Uruguay moved without telling whoever resolves its DOIs.
  */
 export const MOVED: Record<string, string> = {
+  // A chapter that ResearchGate alone lists: the page of its book in Colibrí. Its file is not linked (`NOT_LINKED`).
+  'researchgate:346057495': 'https://hdl.handle.net/20.500.12008/24204',
   // Revista Médica del Uruguay
   'openalex:W4293175805': 'https://revista.rmu.org.uy/index.php/rmu/article/view/886',
   'openalex:W4205584550': 'https://revista.rmu.org.uy/index.php/rmu/article/view/842',

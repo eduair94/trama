@@ -128,10 +128,10 @@ export default function Method() {
       <h2 id="investigacion">Catálogo de investigación</h2>
       <p>
         En <Inside href="/investigacion">Investigación</Inside> juntamos tesis, artículos, libros, informes y pósters de congresos sobre
-        salud mental en Uruguay desde 2000. Un programa los busca en LA Referencia, que reúne los repositorios de las universidades del
-        país, en PubMed, en OpenAlex, en el archivo de la Revista de Psiquiatría del Uruguay y en ResearchGate, donde los autores suben sus
-        trabajos y no todo pasó por la revisión de una revista. En la última lectura, del <Day day={RESEARCH.checkedOn} long />, separó{' '}
-        {thousands(RESEARCH.read.candidates)} trabajos que podían corresponder.
+        salud mental en Uruguay desde 2000. Un programa los busca en LA Referencia, que reúne los repositorios de las universidades del país
+        y de otros países, en PubMed, en OpenAlex, en los archivos de la Revista de Psiquiatría del Uruguay y de la Revista Médica del
+        Uruguay, y en ResearchGate, donde los autores suben sus trabajos y no todo pasó por la revisión de una revista. En la última
+        lectura, del <Day day={RESEARCH.checkedOn} long />, separó {thousands(RESEARCH.read.candidates)} trabajos que podían corresponder.
       </p>
       <p>
         La inteligencia artificial leyó el título y el resumen de cada uno, descartó los que no tratan de salud mental o no estudian a

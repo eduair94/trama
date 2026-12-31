@@ -68,7 +68,7 @@ export interface Digest {
 export interface Catalog {
   checkedOn: string;
   /** What the job read and why it left things out, for the page that explains the count. */
-  read: { repositories: number; pubmed: number; openalex: number; journal: number; researchgate: number; candidates: number };
+  read: Record<'repositories' | 'abroad' | 'pubmed' | 'openalex' | 'journal' | 'medical' | 'researchgate' | 'candidates', number>;
   /** Works whose title names a method of suicide: counted here and never listed. */
   withheld: number;
   works: Work[];
