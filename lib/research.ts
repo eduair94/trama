@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { NOT_LINKED } from '@/content/research-exceptions';
 import catalog from '@/content/research.json';
 import {
   AGES,
@@ -179,7 +180,8 @@ export const markOf = (id: string) => createHash('sha256').update(id).digest('he
 export const workSlug = ({ id, title }: Work) => `${slugify(title, 60)}-${markOf(id)}`;
 export const workPath = (work: Work) => `/investigacion/trabajos/${workSlug(work)}`;
 /** Its page in ResearchGate, where whoever has an account can also ask its authors for the document. */
-export const inResearchGate = ({ researchgate }: Work) => researchgate && `https://www.researchgate.net/publication/${researchgate.id}`;
+export const inResearchGate = ({ id, researchgate }: Work) =>
+  researchgate && !NOT_LINKED.has(id) ? `https://www.researchgate.net/publication/${researchgate.id}` : undefined;
 /** Where a work can be read, the place that names it first. `isFile`: the document itself, open to anybody. */
 export function placesOf(work: Work): { href: string; label: string; isFile?: true }[] {
   const { url, file, researchgate } = work;

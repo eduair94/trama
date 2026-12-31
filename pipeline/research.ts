@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { load } from 'cheerio';
 import { z } from 'zod';
-import { EXCEPTIONS } from '@/content/research-exceptions';
+import { EXCEPTIONS, NOT_LINKED } from '@/content/research-exceptions';
 import { MOVED } from '@/content/research-links';
 import {
   ageKeys,
@@ -719,7 +719,7 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
     const digest = text.length >= ENOUGH ? digests.get(id) : null;
     if (digest === undefined && work.digest === undefined) waiting++;
     else if (digest === undefined) works.set(id, { ...work, isLate: true });
-    else works.set(id, { ...work, isLate, ...(file && { file }), digest: digest ?? work.digest ?? null });
+    else works.set(id, { ...work, isLate, ...(file && !NOT_LINKED.has(id) && { file }), digest: digest ?? work.digest ?? null });
   }
   const unanswered = pending.filter(({ id, digest }, index) => !texts[index] && digest === undefined && works.has(id)).length;
   return { written: [...digests.values()].filter(Boolean).length, waiting: waiting + unanswered };

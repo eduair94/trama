@@ -70,3 +70,9 @@ export const EXCEPTIONS: Record<string, Exception> = {
   // A talk on institutions and sexual violence that says nothing about Uruguay but where it was given.
   'researchgate:335475257': 'other-subject',
 };
+
+/**
+ * Works whose page links only to the page of their journal: their document tells methods of suicide, or copies notes. Neither
+ * its file nor its page in ResearchGate, which offers the same file, is linked.
+ */
+export const NOT_LINKED: ReadonlySet<string> = new Set(['openalex:W3014432920', 'openalex:W3132168443']);
