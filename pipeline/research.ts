@@ -3,7 +3,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { load } from 'cheerio';
 import { z } from 'zod';
 import { EXCEPTIONS, NOT_LINKED } from '@/content/research-exceptions';
-import { MOVED } from '@/content/research-links';
+import { DROPPED, MOVED } from '@/content/research-links';
 import {
   ageKeys,
   AGES,
@@ -34,8 +34,8 @@ import { essence, isAbout, papersTroubles, wholeOf, type Document } from './whol
  * time. It writes `content/research.json`, and somebody reads what changed before it is published.
  *
  * It reads three open catalogs, LA Referencia (the network of national repositories: theses and articles of the
- * universities of Uruguay), PubMed and OpenAlex; the archive of the Revista de Psiquiatría del Uruguay, which none of
- * them has whole; and ResearchGate, where authors put what no catalog has, through the owner's own API. The works of
+ * universities of Uruguay, and what those of other countries keep about Uruguay), PubMed and OpenAlex; the archives of the
+ * Revista de Psiquiatría del Uruguay and of the Revista Médica del Uruguay, which none of them has whole; and ResearchGate, where authors put what no catalog has, through the owner's own API. The works of
  * Colibrí come from the network it shares them with, and their files through that same API. Code decides what may be about mental
  * health, the model says what each one studied with a closed list of words, and code checks what it can of the answer.
  */
@@ -87,6 +87,10 @@ const NETWORK_FORMATS: Record<string, FormatKey> = {
   report: 'informe',
   dataset: 'datos',
 };
+/** Some repositories of Argentina write where each author works at the end of the abstract: "Fil: Prueba, Ana. Universidad de la República; Uruguay". */
+const AFFILIATIONS = /\bFil: .*$/s;
+/** The ids of Spain, "ES_" and 32 letters, have the shape of a key of hCaptcha: GitHub refuses a push that carries one. */
+const idOf = (id: string) => id.replace(/^ES_/, 'es-');
 interface NetworkRecord {
   id: string;
   title: string;
@@ -98,29 +102,38 @@ interface NetworkRecord {
 export function fromNetwork(record: NetworkRecord): Found[] {
   const format = NETWORK_FORMATS[record.formats?.[0] ?? ''];
   const urls = (record.urls ?? []).map(({ url }) => url).filter((url) => /^https?:/.test(url));
-  const url = urls.find((candidate) => /hdl\.handle\.net/.test(candidate)) ?? urls[0];
+  // Some records give first the list of issues of the journal.
+  const url = urls.find((one) => /hdl\.handle\.net/.test(one)) ?? urls.find((one) => !/\/issue\/(?:archive|current)/.test(one)) ?? urls[0];
   if (!format || !url || !record.title) return [];
   const { description = '', author_facet = [], topic = [], publishDate = [], instname_str = '' } = record.rawData;
   return [
     {
-      id: record.id,
+      id: idOf(record.id),
       doi: doiOf(urls.find((candidate) => /doi\.org/.test(candidate))),
       title: tidy(record.title),
-      authors: author_facet.map((name) => name.split(', ').reverse().join(' ')),
+      authors: author_facet.map((name) => name.split(/,\s*/).reverse().join(' ').trim()),
       year: Number(publishDate[0]?.slice(0, 4)),
       format,
       where: instname_str,
-      url: url.replace(/^http:/, 'https:'),
+      // A server on a port of its own seldom answers on https.
+      url: url.replace(/^http:(?=\/\/[^/:]+(?:\/|$))/, 'https:'),
       lang: record.languages?.[0]?.slice(0, 2) === 'en' ? 'en' : record.languages?.[0]?.slice(0, 2) === 'po' ? 'pt' : 'es',
-      abstract: tidy(description),
+      abstract: tidy(description.replace(AFFILIATIONS, '')),
       keywords: topic,
     },
   ];
 }
-async function readNetwork() {
+/** Uruguaiana is a city of Brazil. */
+const COUNTRY = /urugua(?!iana)|montevide|vilardebo/;
+/** A repository of another country finds the name in any field, its own address included: it counts when the work says it. */
+export const isAboutUruguay = ({ title, abstract, keywords }: Pick<Found, 'title' | 'abstract' | 'keywords'>) =>
+  COUNTRY.test(plain(`${title} ${abstract} ${keywords.join('. ')}`));
+/** `abroad`: what the repositories of the other countries keep about Uruguay, instead of all that ours keep. */
+async function readNetwork(abroad = false) {
   const pageOf = (term: string, page: number) => {
-    const query = new URLSearchParams({ lookfor: term, type: 'AllFields', limit: '100', page: String(page) });
-    query.append('filter[]', 'network_acronym_str:"UY"');
+    const lookfor = abroad ? `(${term}) AND (uruguay* OR montevideo)` : term;
+    const query = new URLSearchParams({ lookfor, type: 'AllFields', limit: '100', page: String(page) });
+    if (!abroad) query.append('filter[]', 'network_acronym_str:"UY"');
     for (const field of ['id', 'title', 'formats', 'languages', 'urls', 'rawData']) query.append('field[]', field);
     return patiently(() => fetchJson<{ resultCount: number; records?: NetworkRecord[] }>(`${NETWORK}?${query}`, undefined, 90_000));
   };
@@ -131,7 +144,8 @@ async function readNetwork() {
     for (let page = 2; page <= Math.ceil(first.resultCount / 100); page++) pages.push(await pageOf(term, page));
     for (const record of pages.flatMap((page) => page.records ?? [])) records.set(record.id, record);
   });
-  return [...records.values()].flatMap(fromNetwork);
+  const works = [...records.values()].flatMap(fromNetwork);
+  return abroad ? works.filter((work) => !isOfOurs(work) && isAboutUruguay(work)) : works;
 }
 
 // PubMed
@@ -314,7 +328,7 @@ interface ResearchGateRecord {
 }
 /** Its search answers with whatever has one of the words, so a work stays only when its own text names the country. */
 const namesUruguay = ({ title, abstract, journal }: ResearchGateRecord) =>
-  /urugua|montevide|vilardebo/.test(plain(`${title} ${abstract ?? ''} ${journal ?? ''}`));
+  COUNTRY.test(plain(`${title} ${abstract ?? ''} ${journal ?? ''}`));
 /** Many titles come in two languages, the second in brackets or after a bar: the one in Spanish stays, which is the one others list. */
 function ofTwoTitles(title: string) {
   const halves = (/^(.{20,}?)\s*[([](.{20,})[)\]]\.?$/.exec(title) ?? /^(.{20,}?) \/ (.{20,})$/.exec(title))?.slice(1) ?? [];
@@ -642,6 +656,67 @@ const readJournal = async () =>
     )
   ).flat();
 
+// Revista Médica del Uruguay: the other catalogs have its articles since they carry a DOI, and few of the ones before
+
+const MEDICAL = 'https://revista.rmu.org.uy/index.php/rmu';
+/** Parts of the journal that are not studies. */
+const NOT_STUDIES = /^(?:editorial|cartas? al editor|comentarios sobre publicaciones|informes del consejo editorial)$/i;
+export function fromMedical(xml: string): Found[] {
+  const $ = load(xml, { xml: true });
+  return $('record')
+    .toArray()
+    .flatMap((node) => {
+      const all = (name: string) =>
+        $(node)
+          .find(`dc\\:${name}`)
+          .toArray()
+          .map((field) => ({ text: tidy($(field).text()), lang: $(field).attr('xml:lang')?.slice(0, 2) }));
+      /** Most fields come in Spanish and in English. */
+      const inSpanish = (name: string) => all(name).filter(({ lang }) => lang === 'es');
+      const title = (inSpanish('title')[0] ?? all('title')[0])?.text;
+      const addresses = all('identifier').map(({ text }) => text);
+      const url = addresses.find((address) => address.startsWith(MEDICAL));
+      const year = Number(/\((\d{4})\)/.exec(all('source')[0]?.text ?? '')?.[1] ?? all('date')[0]?.text.slice(0, 4));
+      if (!title || !url || !year || inSpanish('type').some(({ text }) => NOT_STUDIES.test(text))) return [];
+      const doi = addresses.map(doiOf).find(Boolean);
+      // Its files come in the order of their formats.
+      const file = all('relation')[all('format').findIndex(({ text }) => text === 'application/pdf')]?.text;
+      return [
+        {
+          id: `rmu:${url.split('/').at(-1)}`,
+          doi,
+          title,
+          authors: all('creator').map(({ text }) => text.split(', ').reverse().join(' ')),
+          year,
+          format: 'articulo' as const,
+          where: 'Revista Médica del Uruguay',
+          // Its DOIs of 2018 to 2022 lead to an address that no longer opens.
+          url,
+          lang: 'es',
+          abstract: (inSpanish('description')[0] ?? all('description')[0])?.text ?? '',
+          keywords: all('subject').map(({ text }) => text),
+          ...(file && { copies: [file.replace('/article/view/', '/article/download/')] }),
+        },
+      ];
+    });
+}
+async function readMedical() {
+  const works: Found[] = [];
+  let left = 0;
+  let next: string | undefined = 'metadataPrefix=oai_dc';
+  while (next) {
+    const xml: string = await patiently(() => fetchText(`${MEDICAL}/oai?verb=ListRecords&${next}`, undefined, 60_000));
+    works.push(...fromMedical(xml));
+    const $ = load(xml, { xml: true });
+    const token = $('resumptionToken');
+    // The first page says how many records there are in all.
+    left = (left || Number(token.attr('completeListSize') ?? 0)) - $('record').length;
+    next = token.text().trim() && `resumptionToken=${encodeURIComponent(token.text().trim())}`;
+  }
+  if (left > 0) throw new Error(`faltan ${left} registros`);
+  return works;
+}
+
 /** The index gives no abstract: it is at the start of each file, read only for the works nobody sorted yet. */
 async function withAbstract(work: Found) {
   if (work.abstract || !work.id.startsWith('spu:') || !work.url.endsWith('.pdf')) return;
@@ -727,9 +802,14 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
 
 // One list out of all
 
-const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3, researchgate: 4 };
-const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? 3;
+/** Any other start is the country of a repository abroad. */
+const ABROAD = 5;
+const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3, rmu: 4, researchgate: 6 };
+const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? ABROAD;
 
+const isOfOurs = ({ id }: { id: string }) => id.startsWith('UY');
+const isFromAbroad = ({ id }: { id: string }) => rankOf(id) === ABROAD;
+const isOfMedical = ({ id }: { id: string }) => id.startsWith('rmu:');
 const isOfResearchGate = ({ id }: { id: string }) => id.startsWith('researchgate:');
 
 const THESES = new Set<FormatKey>(['doctorado', 'maestria', 'tesis']);
@@ -768,10 +848,13 @@ function sameWords() {
 /** A repository dates some works by the day it received them, so years apart the same title needs an author in common. */
 const isSame = (a: Found, b: Found) => Math.abs(a.year - b.year) <= 2 || !surnames(a.authors).isDisjointFrom(surnames(b.authors));
 
-/** An author may paste the subtitle in English or the keywords after the title that the journal gives. */
+/** The page of an article in the Revista Médica: some catalogs give it instead of the DOI, with the title in other words. */
+const pageOf = ({ id, url }: Found) => (isOfMedical({ id }) ? `rmu/article/view/${id.slice(4)}` : /rmu\/article\/view\/\d+/.exec(url)?.[0]);
+
+/** An author may paste the subtitle in English or the keywords after the title that the journal gives, and others leave the subtitle out. */
 const LONG_TITLE = 40;
 
-/** The same work comes from up to five catalogs, and under its DOI or only its title. The first catalog names it; the rest fill what it lacks. */
+/** The same work comes from several catalogs, and under its DOI or only its title. The first catalog names it; the rest fill what it lacks. */
 export function merge(found: Found[]): Found[] {
   const byKey = new Map<string, Found>();
   const works = new Set<Found>();
@@ -785,11 +868,11 @@ export function merge(found: Found[]): Found[] {
     }
   };
   for (const record of found.toSorted((a, b) => rankOf(a.id) - rankOf(b.id) || a.id.localeCompare(b.id))) {
-    const keys = [record.doi, titleKey(record.title)].filter((key): key is string => Boolean(key && key.length > 7));
+    const keys = [record.doi, pageOf(record), titleKey(record.title)].filter((key): key is string => Boolean(key && key.length > 7));
     const known =
       keys.map((key) => byKey.get(key)).find((work) => work && isSame(work, record)) ??
       alike.find(record) ??
-      (isOfResearchGate(record) ? startOf(record) : undefined);
+      (isOfResearchGate(record) || isOfMedical(record) ? startOf(record) : undefined);
     if (known) {
       known.also = [...(known.also ?? []), record.id];
       if (!record.isStandIn && record.abstract.length > (known.isStandIn ? 0 : known.abstract.length)) {
@@ -802,10 +885,16 @@ export function merge(found: Found[]): Found[] {
       if (record.copies) known.copies = [...new Set([...(known.copies ?? []), ...record.copies])];
       // Of two records there, the one with the document.
       if (record.researchgate && !known.researchgate?.file) known.researchgate = record.researchgate;
-      if (Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
+      // The journal knows where its article is today.
+      if (isOfMedical(record) && DROPPED.test(known.url)) known.url = record.url;
+      // Only between repositories: the one of an author may date the article by its draft, and the journal knows.
+      const isDated = isFromAbroad(record) && [known.id, ...known.also].some((id) => rankOf(id) > RANK.UY! && rankOf(id) < ABROAD);
+      if (!isDated && Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
       // A thesis keeps its university; an article reads better with its journal.
       // In ResearchGate the author writes the journal by hand: it counts when no catalog said it.
-      const isBetter = known.format === 'articulo' && known.id.startsWith('UY') && !(isOfResearchGate(record) && withJournal.has(known));
+      // A repository abroad says its own name, not the one of the journal.
+      const isBetter =
+        known.format === 'articulo' && isOfOurs(known) && !isFromAbroad(record) && !(isOfResearchGate(record) && withJournal.has(known));
       if (record.where && (isBetter || !known.where)) {
         known.where = record.where;
         withJournal.add(known);
@@ -891,7 +980,7 @@ export const card = (work: Found, index: number) =>
 
 /** A method, a note, what "triggered" it as if it were a cause, or suicide called an epidemic. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
 const METHOD =
-  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemia|desencaden|detonante|\btrigger/;
+  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|agroquimic|agrotoxic|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemi[ac]s?\b|desencaden|detonante|\btrigger/;
 /** Whether a text of ours or a title says what a text about suicide must not say. */
 export const isHarmful = (text: string, work: Found, isAbout = isAboutSuicide(textOf(work))) =>
   isAbout &&
@@ -941,7 +1030,10 @@ export function candidatesOf(found: Found[]) {
   const dois = new Set(hidden.map(({ doi }) => doi).filter(Boolean));
   const titles = new Set(hidden.map(({ title }) => titleKey(title)));
   const isOut = ({ id, doi, title }: Found) => Object.hasOwn(EXCEPTIONS, id) || dois.has(doi) || titles.has(titleKey(title));
-  return merge(found.filter((record) => !isOut(record))).filter(mayBelong);
+  // The catalogs give the language of the document, and what a page marks is its title.
+  return merge(found.filter((record) => !isOut(record)))
+    .filter(mayBelong)
+    .map((work) => ({ ...work, lang: languageOf(work.title, work.lang) }));
 }
 
 /** What the model says of each work. It may skip one: those are asked again, once a run, and not answered from what is stored. */
@@ -976,27 +1068,31 @@ export const orAsBefore = (reading: { works: Found[]; unanswered: number }, list
 /** Everything the catalogs have that may belong here, each work once. */
 async function readCatalogs(known: Known, accepted: string[]) {
   const listed = known.works.filter((work) => isOfResearchGate(work) && !Object.hasOwn(EXCEPTIONS, work.id));
-  const [repositories, pubmed, openalex, journal, researchgate] = await Promise.all([
+  const [repositories, abroad, pubmed, openalex, journal, medical, researchgate] = await Promise.all([
     readingOf('el buscador de repositorios', readNetwork()),
+    readingOf('el buscador de repositorios de otros países', readNetwork(true)),
     readingOf('PubMed', readPubmed()),
     readingOf('OpenAlex', readOpenAlex()),
     readingOf('la Revista de Psiquiatría', readJournal()),
-    // It hangs from one account that may stop working any day: the other four do not wait for it.
+    readingOf('la Revista Médica del Uruguay', readMedical()),
+    // It hangs from one account that may stop working any day: the others do not wait for it.
     readResearchGate(listed).then(
       (reading) => orAsBefore(reading, listed, accepted.includes('researchgate') ? 0 : known.read?.researchgate),
       (error: Error) => asBefore(listed, error.message),
     ),
   ]);
-  const candidates = candidatesOf([...repositories, ...pubmed, ...openalex, ...journal, ...researchgate.works]);
+  const candidates = candidatesOf([...repositories, ...abroad, ...pubmed, ...openalex, ...journal, ...medical, ...researchgate.works]);
   return {
     candidates,
     silent: researchgate.silent,
     unanswered: researchgate.unanswered,
     read: {
       repositories: repositories.length,
+      abroad: abroad.length,
       pubmed: pubmed.length,
       openalex: openalex.length,
       journal: journal.length,
+      medical: medical.length,
       researchgate: researchgate.silent ? (known.read?.researchgate ?? 0) : researchgate.works.length,
       candidates: candidates.length,
     },
@@ -1076,6 +1172,7 @@ export function refresh(known: Known, candidates: Found[]) {
       ...factsOf(source),
       id: source.id,
       url,
+      lang: source.lang === 'es' ? undefined : source.lang,
       about: isBad ? '' : work.about,
       ...(was.length && { was }),
       ...(researchgate && { researchgate }),
@@ -1162,7 +1259,7 @@ export async function research() {
   const catalog = catalogOf(state);
   save(sizes, catalog);
   return [
-    `${sizes.repositories} de repositorios, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex, ${sizes.journal} de la Revista de Psiquiatría y ${sizes.researchgate} de ResearchGate; ${sizes.candidates} candidatos sin repetir`,
+    `${sizes.repositories} de repositorios, ${sizes.abroad} de repositorios de otros países, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex, ${sizes.journal} de la Revista de Psiquiatría, ${sizes.medical} de la Revista Médica y ${sizes.researchgate} de ResearchGate; ${sizes.candidates} candidatos sin repetir`,
     `${read} leídos ahora de ${pending.length} pendientes; ${catalog.works.length} trabajos en el catálogo, ${catalog.withheld} sin listar por su título, ${gone} que ya no están con ese nombre`,
     `${written} páginas de trabajos escritas ahora; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
     `${linked ?? 0} trabajos enlazados ahora a su página de ResearchGate; ${catalog.works.filter(({ researchgate }) => researchgate).length} la tienen`,

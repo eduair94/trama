@@ -1,10 +1,14 @@
 /**
  * Works whose address in the catalogs no longer opens, by the id the catalog gives them, and the page where the journal
- * has them today. Each one was opened and shows the title of its work. SciELO Uruguay dropped the addresses of its old PDF
- * files, and the Revista Médica del Uruguay moved without telling whoever resolves its DOIs.
+ * or the book has them today. Each one was opened and shows the title of its work. SciELO Uruguay dropped the addresses
+ * of its old PDF files, and the Revista Médica del Uruguay moved without telling whoever resolves its DOIs.
  */
 export const MOVED: Record<string, string> = {
+  // A chapter that ResearchGate alone lists: the page of its book in Colibrí. Its file is not linked (`NOT_LINKED`).
+  'researchgate:346057495': 'https://hdl.handle.net/20.500.12008/24204',
   // Revista Médica del Uruguay
+  // The catalog gives its file, which is not linked (`NOT_LINKED`).
+  'openalex:W2112060735': 'https://revista.rmu.org.uy/index.php/rmu/article/view/598',
   'openalex:W4293175805': 'https://revista.rmu.org.uy/index.php/rmu/article/view/886',
   'openalex:W4205584550': 'https://revista.rmu.org.uy/index.php/rmu/article/view/842',
   'openalex:W4293175816': 'https://revista.rmu.org.uy/index.php/rmu/article/view/882',
@@ -41,6 +45,8 @@ export const MOVED: Record<string, string> = {
   'openalex:W2341394586': 'https://www.scielo.edu.uy/j/ode/a/gXfdzKDNvsCjzSrVLyFhZhv/?lang=es',
   'openalex:W1485712387': 'https://www.scielo.edu.uy/j/ruc/a/q45LcRPvPhCjc9Gs63vrsNj/?lang=es',
   'openalex:W2530443533': 'https://www.scielo.edu.uy/j/rumi/a/9KggvPsFJHJmJQ4JcYM3JdK/?lang=es',
+  // Its repository only answers on a port without https: its record in the national library of theses of Brazil.
+  BR_40ffedad96d6d0417d33e470458ba874: 'https://bdtd.ibict.br/vufind/Record/UCPe_40ffedad96d6d0417d33e470458ba874',
   // Its DOI was printed and never registered.
   'openalex:W7239435717': 'https://ojs.kaunokolegija.lt/index.php/HESDIA/article/view/807',
 };

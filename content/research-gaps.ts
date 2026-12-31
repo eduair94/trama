@@ -440,18 +440,20 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre alcohol y otras drogas', filters: { tema: 'consumo' }, atMost: 295 },
-      { label: 'con grupo de comparación', filters: { tema: 'consumo', metodo: 'ensayo-clinico' }, atMost: 4 },
-      { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 6 },
+      { label: 'sobre alcohol y otras drogas', filters: { tema: 'consumo' }, atMost: 310 },
+      { label: 'con grupo de comparación', filters: { tema: 'consumo', metodo: 'ensayo-clinico' }, atMost: 5 },
+      { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 7 },
     ],
     found:
-      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, tres prueban programas para prevenir en escuelas y liceos, y uno, un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que empezó con 22 participantes por varias sustancias y volvió a ver a 18 al año, y dos para dejar de fumar. En el Vilardebó, veintidós de cuarenta personas internadas por consumo de alcohol, solo o con otras sustancias, estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
+      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los trabajos con grupo de comparación, cuatro tratan de prevenir en escuelas y liceos. Tres de esos cuatro evalúan el mismo programa y pueden contar los mismos estudios. Otro prueba un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que empezó con 22 participantes por varias sustancias y volvió a ver a 18 al año, y tres para dejar de fumar. En el Vilardebó, veintidós de cuarenta personas internadas por consumo de alcohol, solo o con otras sustancias, estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
     works: [
       'UY_d2af9661ea68448741cf80c4b90a4acb',
       'spu:2022-abordar-a-la-persona-entre-trayectorias-alcoholicas-y',
       'openalex:W7124470093',
       'UY_2b8ecd7209c7633a06c91a08257e18f7',
       'pubmed:41284177',
+      'es-9b0e465939c7189c26032d9764465fba',
+      'rmu:632',
     ],
     missing: 'Cuántas personas con dependencia del alcohol reciben tratamiento, qué medicación se usa, y cuántas siguen bien al año.',
     question: '¿Cuántas personas atendidas por alcohol siguen en tratamiento a los tres meses y cómo están al año?',
@@ -581,13 +583,13 @@ export const GAPS: Gap[] = [
       },
     ],
     counts: [
-      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 10 },
+      { label: 'sobre personas LGBTIQ+', filters: { grupo: 'diversidad-sexual' }, atMost: 12 },
       { label: 'sobre personas afrodescendientes', filters: { grupo: 'afrodescendientes' }, atMost: 3 },
       { label: 'sobre migrantes', filters: { grupo: 'migrantes' }, atMost: 7 },
       { label: 'sobre población rural', filters: { grupo: 'rural' }, atMost: 8 },
     ],
     found:
-      'De personas LGBTIQ+, la mayoría trata del acoso y la exclusión en los centros de enseñanza. Una encuesta de 2018 en 18 países, con Uruguay entre ellos, preguntó a hombres que tienen sexo con hombres por el consumo de drogas y por síntomas de ansiedad y depresión. De los demás grupos hay aspectos puntuales: leyes, embarazo, retorno al país. Dos cuentan el sufrimiento de niños y adolescentes migrantes a partir de casos que atendieron psicoanalistas. No encontramos cuántas personas de estos grupos tienen un trastorno ni cómo las atienden los servicios de salud mental.',
+      'De personas LGBTIQ+, la mayoría trata del acoso y la exclusión en los centros de enseñanza. Una encuesta de 2018 abarcó 18 países, con Uruguay entre ellos. Preguntó a hombres que tienen sexo con hombres por el consumo de drogas y por síntomas de ansiedad y depresión. Una tesis de 2025 propone cómo trabajar las desigualdades de género en dos alojamientos para personas con discapacidad psicosocial, y todavía no la probó. De los demás grupos hay aspectos puntuales: leyes, embarazo, retorno al país. Dos cuentan el sufrimiento de niños y adolescentes migrantes a partir de casos que atendieron psicoanalistas. No encontramos cuántas personas de estos grupos tienen un trastorno ni cómo las atienden los servicios de salud mental.',
     works: [
       'openalex:W4403104550',
       'researchgate:387244776',
@@ -595,6 +597,7 @@ export const GAPS: Gap[] = [
       'pubmed:38570200',
       'openalex:W4413323149',
       'UY_d4ecab9c9ccf997157e3e4dbb87879f0',
+      'EC_2d5965a3912db6a5878429957c8deba3',
     ],
     missing: 'Si tienen más problemas de salud mental que el resto, si consultan menos y qué encuentran cuando consultan.',
     question:

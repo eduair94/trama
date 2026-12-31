@@ -29,12 +29,14 @@ import {
   changesOf,
   cutShort,
   fromJournal,
+  fromMedical,
   fromNetwork,
   fromOpenAlex,
   fromPubmed,
   everyPage,
   fromResearchGate,
   GaveUp,
+  isAboutUruguay,
   isHarmful,
   mayBelong,
   merge,
@@ -77,7 +79,7 @@ describe('reading the catalogs', () => {
       languages: ['spa'],
       urls: [{ url: 'http://hdl.handle.net/20.500.12008/9' }, { url: 'https://doi.org/10.1234/ABC.5' }],
       rawData: {
-        description: 'Un resumen.',
+        description: 'Un resumen. Fil: Prueba, Ana. Universidad de la República; Uruguay',
         author_facet: ['Prueba, Ana'],
         topic: ['LEYES'],
         publishDate: ['2019'],
@@ -90,8 +92,50 @@ describe('reading the catalogs', () => {
       year: 2019,
       url: 'https://hdl.handle.net/20.500.12008/9',
       doi: '10.1234/abc.5',
+      abstract: 'Un resumen.',
     });
+    const abroad = { title: 'Uno', formats: ['article'], urls: [{ url: 'https://ejemplo.es/1' }], rawData: {} };
+    expect(['ES_abc', 'AR_abc'].map((id) => fromNetwork({ ...abroad, id })[0]!.id)).toEqual(['es-abc', 'AR_abc']);
     expect(fromNetwork({ id: 'UY_x', title: 'Sin enlace', formats: ['article'], rawData: {} })).toEqual([]);
+    const urlOf = (...urls: string[]) => fromNetwork({ ...abroad, id: 'AR_1', urls: urls.map((url) => ({ url })) })[0]!.url;
+    expect(urlOf('http://revista.ar/index.php/ICS/issue/archive', 'http://repositorio.ar/handle/1')).toBe(
+      'https://repositorio.ar/handle/1',
+    );
+    expect(urlOf('http://tede.br:8080/jspui/handle/914')).toBe('http://tede.br:8080/jspui/handle/914');
+    expect(fromNetwork({ ...abroad, id: 'CL_1', rawData: { author_facet: ['Prueba,Ana,'] } })[0]!.authors).toEqual(['Ana Prueba']);
+  });
+  test('a work of a repository abroad counts when it names the country, and a city of Brazil is not it', () => {
+    const said = (abstract: string) => isAboutUruguay({ title: 'Suicidio y territorio', abstract, keywords: [] });
+    expect(said('Registros de Montevideo.')).toBe(true);
+    expect(said('Comparação entre Brasil e Uruguai.')).toBe(true);
+    expect(said('Estudo com moradores de Uruguaiana.')).toBe(false);
+    expect(isAboutUruguay({ title: 'Suicidio', abstract: '', keywords: ['URUGUAY'] })).toBe(true);
+  });
+  const inMedical = (kind: string, identifiers = '') =>
+    `<OAI-PMH><ListRecords><record><metadata><oai_dc:dc xmlns:oai_dc="o" xmlns:dc="d"><dc:title xml:lang="en-US">Bullying in a school</dc:title><dc:title xml:lang="es-ES">Agresión entre pares (Bullying) en un centro educativo de Montevideo: Estudio de las frecuencias</dc:title><dc:creator>Prueba, Ana</dc:creator><dc:subject xml:lang="es-ES">AGRESIÓN</dc:subject><dc:description xml:lang="en-US">Summary.</dc:description><dc:description xml:lang="es-ES">Un resumen.</dc:description><dc:date>2019-05-07</dc:date><dc:type xml:lang="es-ES">${kind}</dc:type><dc:format>application/xml</dc:format><dc:format>application/pdf</dc:format><dc:identifier>https://revista.rmu.org.uy/index.php/rmu/article/view/774</dc:identifier>${identifiers}<dc:source xml:lang="en-US">Revista Médica del Uruguay; Vol. 22 No. 2 (2006)</dc:source><dc:relation>https://revista.rmu.org.uy/index.php/rmu/article/view/774/1</dc:relation><dc:relation>https://revista.rmu.org.uy/index.php/rmu/article/view/774/2</dc:relation></oai_dc:dc></metadata></record></ListRecords></OAI-PMH>`;
+  test('an article of the Revista Médica in Spanish, with the year of its issue and its file, and never an editorial', () => {
+    const kind = 'Artículos Originales evaluados por pares';
+    expect(fromMedical(inMedical(kind))).toEqual([
+      {
+        id: 'rmu:774',
+        doi: undefined,
+        title: 'Agresión entre pares (Bullying) en un centro educativo de Montevideo: Estudio de las frecuencias',
+        authors: ['Ana Prueba'],
+        year: 2006,
+        format: 'articulo',
+        where: 'Revista Médica del Uruguay',
+        url: 'https://revista.rmu.org.uy/index.php/rmu/article/view/774',
+        lang: 'es',
+        abstract: 'Un resumen.',
+        keywords: ['AGRESIÓN'],
+        copies: ['https://revista.rmu.org.uy/index.php/rmu/article/download/774/2'],
+      },
+    ]);
+    expect(fromMedical(inMedical(kind, '<dc:identifier>10.29193/RMU.38.2.1</dc:identifier>'))[0]).toMatchObject({
+      doi: '10.29193/rmu.38.2.1',
+      url: 'https://revista.rmu.org.uy/index.php/rmu/article/view/774',
+    });
+    expect(fromMedical(inMedical('Editorial'))).toEqual([]);
   });
   test('an article of PubMed, and never a correction', () => {
     const article = (type: string) =>
@@ -190,6 +234,7 @@ describe('reading the catalogs', () => {
       ...WORKS[0]!,
       id: 'researchgate:7',
       title: 'Perfil de egreso de usuarios en sala',
+      lang: undefined,
       about: 'Estudia cuánto duran las internaciones.',
       url: 'https://doi.org/10.13140/rg.2.2.1',
       themes: ['servicios'],
@@ -351,6 +396,9 @@ describe('reading the catalogs', () => {
     expect(languageOf('Perfil de egreso de usuarios en sala')).toBe('es');
     expect(languageOf('The use of clozapine in Uruguay')).toBe('en');
     expect(languageOf('O sofrimento psíquico dos trabalhadores da saúde')).toBe('pt');
+    expect(languageOf('Manual de aplicación, corrección e interpretación')).toBe('es');
+    expect(languageOf('Cannabis policy', 'en')).toBe('en');
+    expect(languageOf('Primero, no nos aportó un solo centésimo')).toBe('es');
   });
   test('the archive of the psychiatry journal: studies with their issue, and not its editorials', () => {
     const works = fromJournal(
@@ -399,6 +447,46 @@ describe('one list out of four', () => {
     expect(works).toHaveLength(1);
     expect(works[0]).toMatchObject({ id: 'UY_1', keywords: ['liceo'] });
     expect(works[0]!.abstract).toHaveLength(200);
+  });
+  test('an article of the Revista Médica is the one that another catalog has under its page or without its subtitle', () => {
+    const article = found({
+      id: 'rmu:886',
+      title: 'Normas para el uso de las benzodiacepinas en América Latina',
+      copies: ['https://rmu/1'],
+    });
+    const samePage = found({
+      id: 'openalex:W1',
+      title: 'Uso de benzodiazepinas',
+      url: 'https://revista.rmu.org.uy/index.php/rmu/article/view/886',
+    });
+    expect(merge([article, samePage])).toMatchObject([{ id: 'openalex:W1', copies: ['https://rmu/1'] }]);
+    const lost = found({
+      id: 'openalex:W1',
+      doi: '10.29193/rmu.38.2.1',
+      title: 'Uso de benzodiazepinas',
+      url: 'https://doi.org/10.29193/rmu.38.2.1',
+    });
+    expect(merge([{ ...article, doi: lost.doi, url: samePage.url }, lost])).toMatchObject([{ id: 'openalex:W1', url: samePage.url }]);
+    const longer = { ...samePage, url: `${samePage.url}1` };
+    expect(merge([article, longer])).toHaveLength(2);
+    const short = found({ id: 'pubmed:1', title: 'Agresión entre pares (Bullying) en un centro educativo de Montevideo' });
+    expect(
+      merge([{ ...article, title: `${short.title}: Estudio de las frecuencias de los estudiantes de mayor riesgo` }, short]),
+    ).toMatchObject([{ id: 'pubmed:1' }]);
+  });
+  test('the record of a repository abroad joins what the catalogs had, under the id they gave', () => {
+    const abroad = found({ id: 'AR_1', where: 'CONICET' });
+    expect(merge([abroad, found({ id: 'openalex:W2', where: 'Una revista' })])).toMatchObject([
+      { id: 'openalex:W2', where: 'Una revista' },
+    ]);
+    expect(merge([abroad, found({ id: 'researchgate:3' })])).toMatchObject([{ id: 'AR_1', also: ['researchgate:3'] }]);
+    const journal = found({ id: 'openalex:W2', where: 'Una revista' });
+    expect(merge([found({}), journal, abroad])).toMatchObject([{ id: 'UY_1', where: 'Una revista' }]);
+    // The repository of an author gave 2020 to an article of 2023.
+    expect(merge([found({ id: 'pubmed:1', year: 2023 }), { ...abroad, year: 2020 }])).toMatchObject([{ id: 'pubmed:1', year: 2023 }]);
+    expect(merge([found({ year: 2023 }), { ...abroad, year: 2020 }])).toMatchObject([{ id: 'UY_1', year: 2020 }]);
+    const dated = [found({ year: 2023 }), found({ id: 'pubmed:1', year: 2023 }), { ...abroad, year: 2020 }];
+    expect(merge(dated)).toMatchObject([{ id: 'UY_1', year: 2023 }]);
   });
   test('a letter or a city of difference is the same work, and another part is not', () => {
     const title = 'Prescripción de psicofármacos al egreso hospitalario durante el período de abril a setiembre de 2022';
@@ -471,7 +559,10 @@ describe('a second run', () => {
 describe('what somebody reads before a new reading is published', () => {
   const listed = (rest: Partial<Work>) => ({ ...WORKS[0]!, ...rest });
   test('a catalog cut short is told, and one that grew or lost a few is not', () => {
-    const before = { repositories: 800, pubmed: 900, openalex: 2000, journal: 200, researchgate: 500, candidates: 2700 };
+    const before = {
+      ...{ repositories: 800, abroad: 300, pubmed: 900, openalex: 2000 },
+      ...{ journal: 200, medical: 700, researchgate: 500, candidates: 2700 },
+    };
     expect(cutShort(before, { ...before, pubmed: 950, journal: 190 })).toEqual([]);
     expect(cutShort(before, { ...before, openalex: 200, journal: 0 })).toEqual(['openalex', 'journal']);
   });
@@ -563,12 +654,15 @@ describe('our sentence about a work', () => {
     expect(isHarmful('Death by firearm', suicide)).toBe(true);
     expect(safeAbout('Estudia muertes por sobredosis.', suicide)).toBe('');
     expect(isHarmful('Análisis de notas suicidas', suicide)).toBe(true);
+    expect(isHarmful('Suicide epidemic: ways of meaning', suicide)).toBe(true);
+    expect(isHarmful('Epidemiología del suicidio', suicide)).toBe(false);
     expect(isHarmful('Quemaduras en un centro nacional', found({ title: 'x' }), true)).toBe(true);
     for (const title of [
       'Suicide by gun',
       'Drowning suicide',
       'Suicidio por ahogamiento',
       'Suicidio con armas',
+      'Suicidio con agroquímicos',
       'Estudio de suicidios consumados',
       'Intentos fallidos',
       'El desencadenante más frecuente fueron las discusiones',
@@ -743,6 +837,7 @@ test('a document that tells methods of suicide is not linked, only the page of i
   expect(works).toHaveLength(NOT_LINKED.size);
   for (const work of works) {
     expect(work.file, work.id).toBeUndefined();
+    expect(work.url, work.id).not.toMatch(/\.pdf\b|\/download\/|\/bitstream/i);
     expect(placesOf(work), work.id).toEqual([{ href: work.url, label: 'Leer el trabajo original' }]);
   }
 });

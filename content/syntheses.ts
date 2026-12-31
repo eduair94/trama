@@ -422,7 +422,7 @@ export const SYNTHESES: Synthesis[] = [
       },
       {
         text: 'Un estudio comparó a personas mayores internadas con y sin fractura de cadera. De las 60 sin fractura, 13 tomaban una benzodiacepina, todas desde hacía más de seis semanas.',
-        works: ['researchgate:317447470'],
+        works: ['rmu:214'],
       },
     ],
     so: [
