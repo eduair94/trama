@@ -857,9 +857,17 @@ test('a document that tells methods of suicide is not linked, only the page of i
 test('no page tells how serious an overdose was, or that it was on purpose', () => {
   const told = WORKS.flatMap(({ id, digest }) =>
     digest
-      ? [digest.answer, digest.did, ...digest.found.map(({ text }) => text), ...digest.limits, digest.sums?.conclusion ?? '']
+      ? [
+          digest.answer,
+          digest.did,
+          ...digest.found.map(({ text }) => text),
+          ...digest.adds.map(({ text }) => text),
+          ...digest.limits,
+          digest.sums?.conclusion ?? '',
+        ]
           .filter(
-            (text) => /\b(?:intoxicaci|sobredosis)/i.test(text) && /\b(?:graves?|severos?|letal|fatal|intencional|suicid\w+)/i.test(text),
+            (text) =>
+              /\b(?:intoxicaci|sobredosis)/i.test(text) && /\b(?:grave|sever|letal|fatal|mortal|intencional|voluntari|suicid)/i.test(text),
           )
           .map((text) => `${id}: ${text}`)
       : [],

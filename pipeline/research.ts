@@ -767,7 +767,7 @@ export function toWrite<T extends Pick<Work, 'id' | 'digest' | 'isLate'>>(works:
     .slice(0, LATE_PER_RUN);
   const chosen = new Set(isReread ? works.filter(({ digest }) => !digest?.isWhole) : late);
   return works
-    .filter((work) => work.digest === undefined || chosen.has(work))
+    .filter((work) => (work.digest === undefined || chosen.has(work)) && !NOT_TOLD.has(work.id))
     .sort((a, b) => Number(a.digest !== undefined) - Number(b.digest !== undefined) || a.id.localeCompare(b.id));
 }
 const isHarmfulIn = (work: Work, found: Found) => (said: string) => isHarmful(said, found, work.themes.includes('suicidio') || undefined);

@@ -71716,61 +71716,7 @@
         "id": "317447845",
         "file": true
       },
-      "digest": {
-        "isWhole": true,
-        "answer": "Las benzodiazepinas, medicamentos para la ansiedad o el sueño, estuvieron en 28,83 % de las consultas por presunta intoxicación. Las más frecuentes fueron clonazepam, diazepam y alprazolam.",
-        "did": "Revisaron las consultas registradas en 2010 y 2011 por el Centro de Información y Asesoramiento Toxicológico (CIAT) de Uruguay. Analizaron las 6.186 que involucraban benzodiazepinas.",
-        "found": [
-          {
-            "text": "La mayoría de las consultas por intoxicación con benzodiazepinas correspondió a mujeres.",
-            "quote": "La mayoría de los pacientes eran de sexo femenino (4.600; 74,36%).",
-            "share": {
-              "percent": 74.36,
-              "of": "de las consultas por intoxicación con benzodiazepinas correspondió a mujeres"
-            }
-          },
-          {
-            "text": "Alrededor de una de cada cuatro consultas por benzodiazepinas fue por una persona de 18 años o menos.",
-            "quote": "Una cuarta parte de las intoxicaciones ocurrieron en menores de 18 años."
-          },
-          {
-            "text": "Entre los medicamentos de uso humano involucrados en intoxicaciones, más de un tercio fueron benzodiazepinas.",
-            "quote": "Las BZD representaron el 22,8% (7.123) de los agentes tóxicos y el 36,53% (6.769) de los medicamentos de uso humano",
-            "share": {
-              "percent": 36.53,
-              "of": "de los medicamentos de uso humano involucrados en intoxicaciones fueron benzodiazepinas"
-            }
-          },
-          {
-            "text": "Los autores consideran probable que recetas poco justificadas y una baja percepción del riesgo contribuyan a la alta exposición a estos medicamentos.",
-            "quote": "Es probable que prácticas de uso irracional por parte de los prescriptores y la percepción inadecuada del riesgo farmacológico"
-          },
-          {
-            "text": "Los autores concluyen que el problema debe mirarse desde cuánto y cómo se usan estos medicamentos.",
-            "quote": "Esto debe hacer centrar el problema desde el consumo y el tipo de uso como factores determinantes de la alta exposición"
-          }
-        ],
-        "adds": [
-          {
-            "kind": "medir",
-            "text": "Muestra cuánto pesaban las benzodiazepinas en las consultas por intoxicación al CIAT en 2010 y 2011, y en quiénes.",
-            "audience": ["decisiones", "investigacion"]
-          },
-          {
-            "kind": "prevenir",
-            "text": "Señala que conviene revisar quién accede a las benzodiazepinas y si su uso está justificado en cada caso.",
-            "audience": ["equipos", "decisiones"]
-          }
-        ],
-        "limits": [
-          "Como revisaron registros ya hechos, no pudieron obtener datos sobre otras características de las intoxicaciones ni sobre su evolución. La evolución refiere a cómo siguió cada caso, no a cambios en la cantidad de intoxicaciones.",
-          "Analizaron pocos años. Para evaluar una tendencia habría que incluir más.",
-          "En algunas intoxicaciones hubo dos o más benzodiazepinas. En esos casos, no se conoce en qué condiciones se usaban estos medicamentos antes de la intoxicación."
-        ],
-        "sums": {
-          "conclusion": "Las benzodiazepinas tienen un peso importante en las intoxicaciones consultadas, y los autores ponen la atención en cuánto y cómo se usan. Esto vale para las consultas al CIAT en 2010 y 2011, y no alcanza para hablar de una tendencia."
-        }
-      },
+      "digest": null,
       "uses": ["mirar-los-psicofarmacos"]
     },
     {

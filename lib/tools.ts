@@ -245,7 +245,9 @@ const workText = (work: Work) => {
           ),
           part('Qué hicieron', [digest.did]),
         ]
-      : ['No encontramos un resumen ni un documento abierto que alcancen para contar qué encontró.']),
+      : [
+          'No encontramos un resumen ni un documento abierto que alcancen para contar qué encontró, o lo que salió no pasó nuestros controles.',
+        ]),
     part('Hasta dónde llega', limitsOf(work)),
     part(
       'Dónde leerlo',
