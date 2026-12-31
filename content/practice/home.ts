@@ -18,11 +18,11 @@ export const HOME: Action[] = [
         works: ['researchgate:346057495'],
       },
       {
-        text: 'Otro estudio reconstruyó las 38 muertes por suicidio de personas de hasta 19 años en Uruguay en 2002. En 18 casos hubo avisos.',
+        text: 'Un estudio reconstruyó las 38 muertes por suicidio de personas de hasta 19 años en Uruguay en 2002. En 18 casos hubo avisos.',
         works: ['openalex:W1948952269'],
       },
       {
-        text: 'De esas 38 personas, 30 no recibían tratamiento psiquiátrico ni psicológico cuando murieron.',
+        text: 'De las 38 personas de hasta 19 años que murieron por suicidio en Uruguay en 2002, 30 no recibían tratamiento psiquiátrico ni psicológico.',
         works: ['openalex:W1948952269'],
       },
       {
@@ -54,7 +54,7 @@ export const HOME: Action[] = [
         works: ['openalex:W4410420818', 'openalex:W7125668291'],
       },
       {
-        text: 'Otra encuesta estudió a 107 adolescentes de un centro de salud público de Uruguay. Sentirse valioso y hacer actividades recreativas se asociaron con menor riesgo de intento de suicidio.',
+        text: 'Una encuesta estudió a 107 adolescentes de un centro de salud público de Uruguay. Sentirse valioso y hacer actividades recreativas se asociaron con menor riesgo de intento de suicidio.',
         works: ['openalex:W7115935083'],
       },
       {
@@ -62,7 +62,7 @@ export const HOME: Action[] = [
         works: ['UY_f4fb6fd00af633642b438f0ab47e4872'],
       },
       {
-        text: 'Otro trabajo entrevistó a 16 adolescentes mujeres que terminaron su psicoterapia tras un intento de suicidio. Todas tenían un adulto de referencia que las apoyaba.',
+        text: 'Un trabajo entrevistó a 16 adolescentes mujeres que terminaron su psicoterapia tras un intento de suicidio. Todas tenían un adulto de referencia que las apoyaba.',
         works: ['openalex:W3169756580'],
       },
     ],
@@ -90,7 +90,7 @@ export const HOME: Action[] = [
         works: ['researchgate:385884283'],
       },
       {
-        text: 'Esa encuesta también miró el consumo de los adultos a cargo. El consumo del joven se asoció con que un adulto consuma o haya consumido lo mismo.',
+        text: 'Una encuesta de 2021 sobre jóvenes de 15 a 21 años miró también el consumo de los adultos a cargo. El consumo del joven se asoció con que un adulto consuma o haya consumido lo mismo.',
         works: ['researchgate:385884283'],
       },
       {
@@ -198,15 +198,15 @@ export const HOME: Action[] = [
         works: ['openalex:W7252802039'],
       },
       {
-        text: 'En esas entrevistas, las personas con frecuencia callaban o suavizaban lo que pasó ante el juicio de otros.',
+        text: 'Quienes perdieron a alguien por suicidio con frecuencia callaban o suavizaban lo que pasó ante el juicio de otros.',
         works: ['openalex:W7252802039'],
       },
       {
-        text: 'Otro estudio entrevistó en Uruguay a treinta personas en duelo. Encontraban refugio en la compañía de otros, por lo general amigos que no son familiares.',
+        text: 'Un estudio entrevistó en Uruguay a treinta personas en duelo. Encontraban refugio en la compañía de otros, por lo general amigos que no son familiares.',
         works: ['UY_63edbbc1a82a2c6c3ed7ccffcf6ce6a2'],
       },
       {
-        text: 'Esas personas necesitaban hablar de la muerte y valoraban los rituales. El lazo con quien murió podría seguir sin ser un obstáculo para la vida.',
+        text: 'Las personas en duelo entrevistadas necesitaban hablar de la muerte y valoraban los rituales. El lazo con quien murió podría seguir sin ser un obstáculo para la vida.',
         works: ['UY_63edbbc1a82a2c6c3ed7ccffcf6ce6a2'],
       },
     ],
@@ -234,7 +234,7 @@ export const HOME: Action[] = [
         works: ['researchgate:269875483'],
       },
       {
-        text: 'En ese estudio, una de las principales demoras ocurrió al reconocer los primeros síntomas y actuar.',
+        text: 'Una de las principales demoras en el diagnóstico de demencia ocurrió al reconocer los primeros síntomas y actuar.',
         works: ['researchgate:269875483'],
       },
       {
@@ -270,7 +270,7 @@ export const HOME: Action[] = [
         works: ['researchgate:370197604'],
       },
       {
-        text: 'En otra encuesta a 440 adultos de Uruguay, las personas con más participación social tendieron a tener menos síntomas de depresión.',
+        text: 'En una encuesta a 440 adultos de Uruguay, las personas con más participación social tendieron a tener menos síntomas de depresión.',
         works: ['openalex:W4283794548'],
       },
       {
@@ -341,7 +341,7 @@ export const HOME: Action[] = [
         works: ['openalex:W7112865355'],
       },
       {
-        text: 'Otro trabajo revisó 50 páginas web y 23 perfiles de redes de profesionales de la psicología. Encontró propuestas que van desde trauma hasta astrología.',
+        text: 'Un trabajo revisó 50 páginas web y 23 perfiles de redes de profesionales de la psicología. Encontró propuestas que van desde trauma hasta astrología.',
         works: ['openalex:W7136061146'],
       },
       {

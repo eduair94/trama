@@ -18,7 +18,7 @@ export const SERVICES: Action[] = [
         works: ['openalex:W3196308149'],
       },
       {
-        text: 'En otro estudio con menores de 15 años internados, 81,2 % de los dados de alta en 2024 accedió a psiquiatra infantil. Sólo 43,7 % accedió a pediatra o médico de familia.',
+        text: 'En un estudio con menores de 15 años internados, 81,2 % de los dados de alta en 2024 accedió a psiquiatra infantil. Sólo 43,7 % accedió a pediatra o médico de familia.',
         works: ['openalex:W7223294521'],
       },
       {
@@ -88,7 +88,7 @@ export const SERVICES: Action[] = [
         works: ['UY_af85ca46719ebefc08307a8ee40c15b0'],
       },
       {
-        text: 'Otro estudio entrevistó a diecinueve familiares y allegados en duelo. Encontró que la culpa puede circular en la familia y dañar la confianza, la comunicación y el apoyo.',
+        text: 'Un estudio entrevistó a diecinueve familiares y allegados en duelo. Encontró que la culpa puede circular en la familia y dañar la confianza, la comunicación y el apoyo.',
         works: ['openalex:W7252802039'],
       },
       {
@@ -123,7 +123,7 @@ export const SERVICES: Action[] = [
         works: ['spu:2026-uso-ambulatorio-de-psicofarmacos-potencialmente-inadecuados'],
       },
       {
-        text: 'En esa red, el 22,4 % de las mujeres de 65 a 74 años retiró alprazolam en 2019. En los hombres fue el 9,8 %.',
+        text: 'En la red pública metropolitana, el 22,4 % de las mujeres de 65 a 74 años retiró alprazolam en 2019. En los hombres fue el 9,8 %.',
         works: ['openalex:W4390353479'],
       },
       {
@@ -158,7 +158,7 @@ export const SERVICES: Action[] = [
         works: ['researchgate:381468359'],
       },
       {
-        text: 'En el mismo hospital, el 46 % de 98 pacientes con clozapina tenía síndrome metabólico. Este síndrome reúne cintura grande y otras alteraciones, como de presión o azúcar.',
+        text: 'En el Hospital Vilardebó, el 46 % de 98 pacientes con clozapina tenía síndrome metabólico. Este síndrome reúne cintura grande y otras alteraciones, como de presión o azúcar.',
         works: ['UY_fa7e69faf7e8c63710733645fd5e9b08', 'spu:2017-correlacion-de-las-concentraciones-plasmaticas-de-clozapina'],
       },
       {
@@ -192,9 +192,12 @@ export const SERVICES: Action[] = [
         text: 'En 2023 se estudió a 94 menores de 15 años internados con psicofármacos (medicamentos que actúan sobre la mente). El 64 % no tuvo pedidos de análisis ni electrocardiograma.',
         works: ['openalex:W4411724354'],
       },
-      { text: 'En ese mismo grupo, el 47 % no había recibido ninguna psicoterapia.', works: ['openalex:W4411724354'] },
       {
-        text: 'Otro estudio midió a 47 niños y adolescentes internados que usaban antipsicóticos, un tipo de psicofármaco. De ellos, 18 tenían sobrepeso u obesidad.',
+        text: 'De 94 menores de 15 años internados con psicofármacos, el 47 % no había recibido ninguna psicoterapia.',
+        works: ['openalex:W4411724354'],
+      },
+      {
+        text: 'Un estudio midió a 47 niños y adolescentes internados que usaban antipsicóticos, un tipo de psicofármaco. De ellos, 18 tenían sobrepeso u obesidad.',
         works: ['openalex:W4416142350'],
       },
       {
@@ -225,7 +228,7 @@ export const SERVICES: Action[] = [
         works: ['spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante'],
       },
       {
-        text: 'En ese hospital, la proporción con tres o más al alta era 19 % en 2012. La proporción con dos subió y llegó a 40,4 % en 2022.',
+        text: 'En el Hospital Vilardebó, la proporción con tres antipsicóticos o más al alta era 19 % en 2012. La proporción con dos subió y llegó a 40,4 % en 2022.',
         works: ['spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante'],
       },
       {
@@ -614,11 +617,11 @@ export const SERVICES: Action[] = [
         works: ['openalex:W2996686540'],
       },
       {
-        text: 'En ese programa, el 50 % de los niños de hogares con violencia tenía retraso del lenguaje. Sin violencia, lo tenía el 6,9 %.',
+        text: 'En un programa de Canelones, el 50 % de los niños de hogares con violencia tenía retraso del lenguaje. Sin violencia, lo tenía el 6,9 %.',
         works: ['openalex:W2996686540'],
       },
       {
-        text: 'Otro trabajo analizó datos de 326 niños uruguayos de contexto socioeconómico crítico. Sólo el 25 % de los niños con violencia familiar había consultado a salud mental en el último año.',
+        text: 'Un trabajo analizó datos de 326 niños uruguayos de contexto socioeconómico crítico. Sólo el 25 % de los niños con violencia familiar había consultado a salud mental en el último año.',
         works: ['spu:2010-repercusion-de-la-violencia-domestica-en-la-salud-mental'],
       },
     ],
@@ -782,7 +785,7 @@ export const SERVICES: Action[] = [
         works: ['UY_be6f250de8dfb199d12874f106742d8c'],
       },
       {
-        text: 'Allí, quienes llegaron a la psicoterapia habían esperado en promedio 6 meses. Quienes no llegaron habían esperado 11 meses.',
+        text: 'En el Hospital de Clínicas, quienes llegaron a la psicoterapia habían esperado en promedio 6 meses. Quienes no llegaron habían esperado 11 meses.',
         works: ['UY_be6f250de8dfb199d12874f106742d8c'],
       },
       {
@@ -922,7 +925,7 @@ export const SERVICES: Action[] = [
         works: ['spu:2017-estudio-descriptivo-de-pacientes-con-reingreso-multiple'],
       },
       {
-        text: 'Otro estudio revisó historias de 91 menores de 15 años hospitalizados por agitación. El 82,4 % ya había tenido un episodio antes.',
+        text: 'Un estudio revisó historias de 91 menores de 15 años hospitalizados por agitación. El 82,4 % ya había tenido un episodio antes.',
         works: ['openalex:W7154065824'],
       },
       {

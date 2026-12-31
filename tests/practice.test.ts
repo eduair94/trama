@@ -51,6 +51,13 @@ describe('what can be done with what was investigated', () => {
         ).toEqual([]);
       }
     });
+    // The page of a work shows only the sentences about it: there is no other one before.
+    test('each sentence about a work is understood alone', () => {
+      for (const { text } of why)
+        expect(text).not.toMatch(
+          /^(?:(?:En |De |Con |Entre )?(?:otr[oa]s?|es[eao]s?|est[eao]s?|el mismo|la misma|ell[oa]s?)|También|Allí|Ahí|Además|Tampoco|En cambio)(?![\p{L}])/iu,
+        );
+    });
     test('has steps and limits, and says them as we write', () => {
       expect(steps.length).toBeGreaterThanOrEqual(2);
       expect(limits.length).toBeGreaterThan(0);
@@ -90,18 +97,20 @@ describe('every work of the catalog', () => {
       for (const work of namedIn(action)) expect(saidBy(action, work), `${action.id} ${work.id}`).not.toEqual([]);
     }
   });
-  test('a work that leads to none shows the ones of its themes, three at most', () => {
+  test('a work that leads to none shows actions about the same, not about one broad theme', () => {
     const alone = WORKS.filter((work) => reasonOf(work));
-    const shown = alone.map((work) => nearTo(work));
-    expect(shown.filter((near) => near.length > 3)).toEqual([]);
-    expect(shown.filter((near) => near.length).length / alone.length).toBeGreaterThan(0.7);
-    alone.forEach((work, index) => {
-      for (const action of shown[index]!)
-        expect(
-          worksOf(action).some(({ themes }) => themes.some((theme) => work.themes.includes(theme))),
-          `${work.id} ${action.id}`,
-        ).toBe(true);
-    });
+    for (const work of alone)
+      for (const action of nearTo(work)) {
+        const own = new Set<string>([...work.themes, ...work.ages, ...work.groups]);
+        const common = worksOf(action).filter(
+          ({ themes, ages, groups }) => [...themes, ...ages, ...groups].filter((one) => own.has(one)).length > 1,
+        );
+        expect(common.length, `${work.id} ${action.id}`).toBeGreaterThan(0);
+      }
+    expect(alone.map((work) => nearTo(work).length).filter((count) => count > 3)).toEqual([]);
+    expect(alone.some((work) => nearTo(work).length)).toBe(true);
+    // Nobody's action when all that they share is a theme.
+    expect(nearTo({ ...alone[0]!, themes: ['bienestar'], ages: [], groups: [] })).toEqual([]);
   });
 });
 
@@ -110,7 +119,10 @@ describe('the job that says what each work leads to', () => {
   const works = ['a', 'b', 'c'].map((id) => ({ id, title: id, about: 'algo', year: 2020, methods: [] }) as unknown as Work);
   const answers = (said: object[], doubts: object[] = []) =>
     vi.mocked(ask).mockImplementation(async (purpose) => (purpose === 'practice' ? { works: said } : { doubts }) as never);
-  beforeEach(() => vi.mocked(ask).mockReset());
+  // What a hook gives back is called at the end: the mock itself would be.
+  beforeEach(() => {
+    vi.mocked(ask).mockReset();
+  });
 
   test('keeps ids of the list only, and takes out the ones that the second reading doubts', async () => {
     const said = [

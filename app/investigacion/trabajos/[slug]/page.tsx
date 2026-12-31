@@ -169,7 +169,7 @@ export default async function WorkPage({ params }: Props) {
                 </p>
                 {near.length > 0 && (
                   <>
-                    <p className="max-w-text">Estas acciones tratan de lo mismo, y salen de otros trabajos:</p>
+                    <p className="max-w-text">Estas acciones salen de otros trabajos sobre los mismos temas:</p>
                     <WayList ways={near.map((action) => [actionPath(action), action.title])} />
                   </>
                 )}

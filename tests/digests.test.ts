@@ -109,7 +109,9 @@ describe('a reader who has only the page', () => {
     vi.mocked(ask).mockImplementation(async (purpose) => said[purpose] as never);
   };
   const next = async () => (await clearer([{ work, digest }])).done.get(work.id);
-  beforeEach(() => vi.mocked(ask).mockReset());
+  beforeEach(() => {
+    vi.mocked(ask).mockReset();
+  });
 
   test('asks for nothing when everything is understood', async () => {
     answers([], []);

@@ -123,7 +123,7 @@ export const WORK: Action[] = [
         works: ['UY_e90d64ba45be6cb91deb22d62f52afb3'],
       },
       {
-        text: 'En ese grupo, el 48 % de quienes usaban benzodiacepinas, calmantes o para dormir, las obtuvo con receta dada en una consulta.',
+        text: 'Entre trabajadores de la salud, el 48 % de quienes usaban benzodiacepinas, calmantes o para dormir, las obtuvo con receta dada en una consulta.',
         works: ['UY_e90d64ba45be6cb91deb22d62f52afb3'],
       },
       {

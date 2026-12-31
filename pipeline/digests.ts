@@ -307,7 +307,7 @@ export async function unclear(pages: { id: string; title: string; digest: Digest
           .join(', ') || 'ninguna'
       }\n${listed(own, index + 1)}`;
     try {
-      const { doubts } = await ask('digest-clear', 'sonnet', Doubts, READER, batch.map(card).join('\n\n'));
+      const { doubts } = await ask('digest-clear', 'sonnet', Doubts, READER, batch.map((page, index) => card(page, index)).join('\n\n'));
       for (const { n, why } of doubts) {
         const [number, code] = n.trim().split('.');
         const page = batch[Number(number) - 1];
@@ -348,8 +348,11 @@ export const tidy = (digest: Digest): Digest => ({
   ...digest,
   found: digest.found.map((one) => {
     const text = one.text
-      .replace(/\s*«([^«»]{12,})»\s*$/, (tail, said: string) => (bare(one.quote).startsWith(bare(said).slice(0, 40)) ? '' : tail))
-      .replace(/\s*\(\d[\d,.]*\s?% [^()]*\)\s*$/, one.share ? '' : '$&');
+      .trim()
+      .replace(/«([^«»]{12,})»$/, (tail, said: string) => (bare(one.quote).startsWith(bare(said).slice(0, 40)) ? '' : tail))
+      .trimEnd()
+      .replace(/\(\d[\d,.]*\s?% [^()]*\)$/, one.share ? '' : '$&')
+      .trimEnd();
     return text.length > 10 ? { ...one, text } : one;
   }),
 });
@@ -363,7 +366,7 @@ const NOT_BROUGHT = [
   // Figures that only who knows statistics can read.
   /\b(?:RMSEA|CFI|TLI|SRMR|AIC|BIC)\b|\bp ?[=<>] ?0/,
   // The name of a person: the page tells what was found, not who works there.
-  /\b(?:docente|profesora?|doctora?|dra?\.|licenciad[oa]|psicólog[oa]|psiquiatra|directora?) \p{Lu}\p{Ll}+ \p{Lu}/u,
+  /\b(?:docente|profesora?|doctora?|dra?\.|licenciad[oa]|psicólog[oa]|psiquiatra|directora?) \p{Lu}\p{Ll}{1,20} \p{Lu}/u,
   // A long quote after having said it.
   /«[^»]{60,}»/,
 ];

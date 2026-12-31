@@ -18,7 +18,7 @@ export const TEACHING: Action[] = [
         works: ['pubmed:41284177'],
       },
       {
-        text: "Otro ensayo probó keepin' it REAL en 316 estudiantes de 7.º grado de Montevideo. La frecuencia de consumo de alcohol y marihuana subió relativamente menos o bajó.",
+        text: "Un ensayo probó keepin' it REAL en 316 estudiantes de 7.º grado de Montevideo. La frecuencia de consumo de alcohol y marihuana subió relativamente menos o bajó.",
         works: ['openalex:W2755608902'],
       },
       {
@@ -53,7 +53,7 @@ export const TEACHING: Action[] = [
         works: ['openalex:W7160135754'],
       },
       {
-        text: 'Esa participación también se asoció con más habilidades emocionales para vincularse y manejar el estrés.',
+        text: 'Participar en “Ni Silencio Ni Tabú” también se asoció con más habilidades emocionales para vincularse y manejar el estrés.',
         works: ['openalex:W7160135754'],
       },
       {
@@ -261,7 +261,7 @@ export const TEACHING: Action[] = [
         works: ['UY_1ee8d1588a288823f66be83686bdc974'],
       },
       {
-        text: 'En esa pasantía, los estudiantes que consultarían con un psiquiatra si lo necesitaran pasaron de 81 % a 94,4 %.',
+        text: 'En una pasantía en psiquiatría, los estudiantes de Medicina que consultarían con un psiquiatra si lo necesitaran pasaron de 81 % a 94,4 %.',
         works: ['UY_1ee8d1588a288823f66be83686bdc974'],
       },
       {
@@ -296,7 +296,7 @@ export const TEACHING: Action[] = [
         works: ['UY_9e8245e31828485a194c39474090cd73'],
       },
       {
-        text: 'En ese estudio, las maestras de los dos grupos informaron menos estrés y más bienestar al terminar.',
+        text: 'Unas maestras practicaron autocompasión y otras, yoga. Las de los dos grupos informaron menos estrés y más bienestar al terminar.',
         works: ['UY_9e8245e31828485a194c39474090cd73'],
       },
       {

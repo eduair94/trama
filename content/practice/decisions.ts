@@ -189,11 +189,11 @@ export const DECISIONS: Action[] = [
     ],
     why: [
       {
-        text: 'Un estudio comparó los siniestros de Uruguay con los de zonas de Chile. A los 12 meses de la ley, estimó 20,9 % menos siniestros mortales.',
+        text: 'Un estudio comparó los siniestros de Uruguay con los de zonas de Chile. A los 12 meses de la ley de alcohol cero al volante, estimó 20,9 % menos siniestros mortales.',
         works: ['pubmed:32830394'],
       },
       {
-        text: 'Otro estudio comparó datos de Uruguay de antes y después de la ley. La tasa de muertes de motociclistas bajó 20 % en el Interior y más de 37 % en Montevideo.',
+        text: 'Un estudio comparó datos de Uruguay de antes y después de la ley de alcohol cero al volante. La tasa de muertes de motociclistas bajó 20 % en el Interior y más de 37 % en Montevideo.',
         works: ['openalex:W4205584550'],
       },
       {
@@ -263,7 +263,7 @@ export const DECISIONS: Action[] = [
         works: ['pubmed:35491741'],
       },
       {
-        text: 'En ese estudio, el consumo frecuente subió de forma pasajera en 2014 entre estudiantes de 18 a 21 años.',
+        text: 'Tras la ley, el consumo frecuente de cannabis subió de forma pasajera en 2014 entre estudiantes uruguayos de 18 a 21 años.',
         works: ['pubmed:35491741'],
       },
       {
@@ -368,7 +368,7 @@ export const DECISIONS: Action[] = [
         works: ['openalex:W2625783144'],
       },
       {
-        text: 'Otro estudio observó a mujeres que consumían pasta base y parieron en un hospital público de Montevideo. Tras el parto, el Estado les exigía requisitos muy difíciles de cumplir.',
+        text: 'Un estudio observó a mujeres que consumían pasta base y parieron en un hospital público de Montevideo. Tras el parto, el Estado les exigía requisitos muy difíciles de cumplir.',
         works: ['openalex:W2890178293'],
       },
       {
@@ -508,7 +508,7 @@ export const DECISIONS: Action[] = [
         works: ['UY_e5d25be36d74dd0e4a9a6b350e3c2c83'],
       },
       {
-        text: 'En esa encuesta, el 74 % sintió incomodidad o inseguridad en estas consultas. Sólo el 6 % mantenía contactos regulares con los Equipos de Salud Mental.',
+        text: 'Entre 125 médicos de familia de ASSE, el 74 % sintió incomodidad o inseguridad en las consultas de salud mental. Sólo el 6 % mantenía contactos regulares con los Equipos de Salud Mental.',
         works: ['UY_e5d25be36d74dd0e4a9a6b350e3c2c83'],
       },
       {
@@ -687,11 +687,11 @@ export const DECISIONS: Action[] = [
         works: ['UY_d40e71c26ffac4295220c4767f62171d'],
       },
       {
-        text: 'Otro estudio consultó a técnicos y usuarios entre 2017 y 2019. Los usuarios organizados dijeron que los espacios oficiales no los escuchan y que inciden poco.',
+        text: 'Un estudio consultó a técnicos y usuarios entre 2017 y 2019. Los usuarios organizados dijeron que los espacios oficiales no los escuchan y que inciden poco.',
         works: ['openalex:W3158541712'],
       },
       {
-        text: 'Otro trabajo analizó documentos del debate de la ley. Según la autora, las personas usuarias sólo participaron directamente en los aportes dentro de una comisión de organizaciones.',
+        text: 'Un trabajo analizó documentos del debate de la ley de salud mental. Según la autora, las personas usuarias sólo participaron directamente en los aportes dentro de una comisión de organizaciones.',
         works: ['openalex:W3200539023'],
       },
     ],

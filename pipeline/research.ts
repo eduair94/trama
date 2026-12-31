@@ -840,7 +840,8 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
     waiting: waiting + unanswered,
     cleared: done.size,
     unclear: faults.size,
-    unread: unread.size,
+    // Also the ones whose document did not come today.
+    unread: [...works.values()].filter(({ waits }) => waits?.includes('reader')).length,
   };
 }
 /** Says what can be done with each work whose page is new, or with all of them with `SORT_AGAIN`, for when the list of actions changed. */

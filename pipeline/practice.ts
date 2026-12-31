@@ -82,7 +82,8 @@ async function sorted(works: Work[], note = '') {
     );
     left.forEach((work, index) => {
       const answer = said.find(({ n }) => n === index + 1);
-      if (answer) answers.set(work, answer);
+      // With neither an action of the list nor a reason, it said nothing.
+      if (answer && (answer.none || answer.actions.some((id) => KNOWN.has(id)))) answers.set(work, answer);
     });
   }
   return answers;

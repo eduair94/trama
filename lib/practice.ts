@@ -26,29 +26,22 @@ export const listOf = ({ id }: Action) => worksAddress({ accion: id });
 /** What an action says that this work found. */
 export const saidBy = ({ why }: Action, { id }: Work) => why.filter(({ works }) => works.includes(id)).map(({ text }) => text);
 
-/** The part of the works of each action that is about each theme. */
-const SHARES = ALL_ACTIONS.map((action) => {
+const traitsOf = ({ themes, ages, groups }: Work) => [...themes, ...ages, ...groups];
+/** What most works of an action have in common: its themes, whose age and which people. */
+const TRAITS = ALL_ACTIONS.map((action) => {
   const works = worksOf(action);
-  const about = new Map<string, number>();
-  for (const { themes } of works) for (const theme of themes) about.set(theme, (about.get(theme) ?? 0) + 1 / works.length);
-  return { action, about };
+  const counts = new Map<string, number>();
+  for (const trait of works.flatMap(traitsOf)) counts.set(trait, (counts.get(trait) ?? 0) + 1);
+  return { action, traits: [...counts].filter(([, count]) => count > works.length / 2).map(([trait]) => trait) };
 });
-const COMMON = new Map<string, number>();
-for (const { themes } of WORKS) for (const theme of themes) COMMON.set(theme, (COMMON.get(theme) ?? 0) + 1);
-/** Actions about the themes of a work that leads to none. They share the theme and nothing else, and whoever shows them says so. */
-export const nearTo = (work: Work, most = 3) =>
-  SHARES.map(({ action, about }) => {
-    const shares = work.themes.map((theme) => ({ share: about.get(theme) ?? 0, worth: Math.log(WORKS.length / COMMON.get(theme)!) }));
-    // Half of its works at least: with less, the theme is only passing by.
-    return {
-      action,
-      worth: shares.some(({ share }) => share >= 0.5) ? shares.reduce((sum, { share, worth }) => sum + share * worth, 0) : 0,
-    };
-  })
-    .filter(({ worth }) => worth > 0)
-    .sort((a, b) => b.worth - a.worth)
+/** Actions of other works that are about the same as this one, which leads to none. One theme in common is not enough: all that defines the action has to be in the work, two things at least. */
+export const nearTo = (work: Work, most = 3) => {
+  const own = new Set<string>(traitsOf(work));
+  return TRAITS.filter(({ traits }) => traits.length > 1 && traits.every((trait) => own.has(trait)))
+    .sort((a, b) => b.traits.length - a.traits.length)
     .slice(0, most)
     .map(({ action }) => action);
+};
 
 export const LEADING = WORKS.filter((work) => usesOf(work).length).length;
 /** Why the rest lead to none, the most common reason first. */

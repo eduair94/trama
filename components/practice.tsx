@@ -30,6 +30,8 @@ export const FirmMark = ({ firm }: { firm: Firmness }) => {
   );
 };
 
+/** How many works an action names before it leads to the catalog, where they all are. */
+const MOST_WORKS = 8;
 /** One thing that can be done: how, with what care, and what the works that lead to it found. */
 const ActionCard = ({ action }: { action: Placed }) => {
   const { id, title, firm, steps, why, limits, read = [] } = action;
@@ -42,7 +44,7 @@ const ActionCard = ({ action }: { action: Placed }) => {
       <p>
         <FirmMark firm={firm} />
       </p>
-      <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
         <div className="stack">
           <h4 className="font-bold">Cómo</h4>
           <ol className="list-decimal space-y-1.5 pl-5">
@@ -67,9 +69,9 @@ const ActionCard = ({ action }: { action: Placed }) => {
           ))}
         </ul>
       </Details>
-      <Details summary={plural(works.length, 'tesis o estudio lleva a esto', 'tesis y estudios llevan a esto')}>
+      <Details summary={plural(works.length, 'tesis o estudio trata de esto', 'tesis y estudios tratan de esto')}>
         <ul>
-          {works.map((work) => (
+          {works.slice(0, MOST_WORKS).map((work) => (
             <Row key={work.id} compact>
               <Inside href={workPath(work)} prefetch={false} lang={work.lang}>
                 {work.title}
@@ -80,9 +82,11 @@ const ActionCard = ({ action }: { action: Placed }) => {
             </Row>
           ))}
         </ul>
-        <Inside href={listOf(action)} prefetch={false} alone>
-          Verlos en el catálogo, con sus resúmenes
-        </Inside>
+        <p className="mt-3">
+          <Inside href={listOf(action)} prefetch={false} alone>
+            {works.length > MOST_WORKS ? `Ver los ${works.length} en el catálogo` : 'Verlos en el catálogo, con sus resúmenes'}
+          </Inside>
+        </p>
       </Details>
     </Card>
   );

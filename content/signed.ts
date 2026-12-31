@@ -56,7 +56,6 @@ export const SIGNED: Record<string, Record<string, [name: string, says: string]>
     'spu:2016-embarazo-en-pacientes-con-esquizofrenia': ['Karina Caraballo', 'Karina Caraballo Médica psiquiatra'],
   },
   'ana-laura-araujo-chagas': {
-    'spu:2009-discusion-acerca-del-proyecto-terapeutico-en-patologia-dual': ['Ana Laura Araújo', ''],
     'spu:2012-implicancias-de-la-medicion-del-intervalo-qtc-como-estudio': ['Ana Araújo', 'Ana Araújo Médico Psiquiatra'],
   },
   'ana-maria-cocco-rodriguez': {

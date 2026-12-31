@@ -99,7 +99,7 @@ export const Signers = ({ work, most }: { work: Work; most: number }) => {
       {shown.map((name, index) => {
         const page = pageOf(work, name);
         return (
-          <Fragment key={name}>
+          <Fragment key={`${index} ${name}`}>
             {index > 0 && ', '}
             {page ? (
               <Inside href={page} prefetch={false}>

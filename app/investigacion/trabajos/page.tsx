@@ -30,7 +30,6 @@ const QUESTIONS = [
   question('tema', 'Tema', 'Todos los temas', choicesOf(labels(THEMES))),
   question('aporte', 'Aporte', 'Cualquiera', choicesOf(labels(CONTRIBUTIONS))),
   question('sirve', 'A quién le sirve', 'A cualquiera', choicesOf(AUDIENCES)),
-  PRACTICE_QUESTION,
   question('formato', 'Tipo', 'Todos los tipos', choicesOf(FORMATS)),
   question('edad', 'Edad', 'Cualquier edad', choicesOf(AGES)),
   question('grupo', 'Grupo', 'Cualquier grupo', choicesOf(GROUPS)),
@@ -61,7 +60,8 @@ export default async function Works({ searchParams }: { searchParams: Search }) 
           filters={filters}
           addressOf={worksAddress}
           search={{ label: 'Título, autor o revista', example: 'Esquizofrenia, liceos, Vilardebó…' }}
-          questions={QUESTIONS}
+          // Only for who comes from an action: all of them are too many to choose here, and on a phone the list would start too low.
+          questions={filters.accion ? [PRACTICE_QUESTION, ...QUESTIONS] : QUESTIONS}
         />
         <Small muted role="status" className="my-4 border-t border-hair pt-4">
           {plural(works.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.
