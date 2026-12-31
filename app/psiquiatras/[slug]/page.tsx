@@ -21,7 +21,10 @@ import {
   type Practice,
   type Psychiatrist,
 } from '@/lib/psychiatrists';
+import { FORMATS } from '@/content/research-vocabulary';
+import { signedWorks } from '@/lib/authors';
 import { pageMetadata } from '@/lib/metadata';
+import { workPath } from '@/lib/research';
 import type { Source } from '@/lib/processes';
 import { absolute } from '@/lib/site';
 import { decimal, thousands } from '@/lib/text';
@@ -173,6 +176,7 @@ export default async function PsychiatristPage({ params }: Props) {
   const teaching = person.practices.filter((practice) => practice.role);
   const care = person.practices.filter((practice) => !practice.role);
   const about = person.own.flatMap((own) => own.about);
+  const works = signedWorks(person);
   return (
     <>
       <JsonLd
@@ -256,6 +260,26 @@ export default async function PsychiatristPage({ params }: Props) {
             <p>Es lo que dice su página. No lo comprobamos.</p>
             <Bullets items={about} />
             <Sources sources={person.own.map((own) => own.source)} />
+          </Section>
+        )}
+        {works.length > 0 && (
+          <Section id="investigaciones" title="Investigaciones que firmó">
+            <ul>
+              {works.map((work) => (
+                <Row key={work.id} compact>
+                  <Inside href={workPath(work)} prefetch={false} lang={work.lang}>
+                    {work.title}
+                  </Inside>
+                  <Small muted>
+                    {FORMATS[work.format]}, {work.year}. {work.where && `${work.where}.`}
+                  </Small>
+                </Row>
+              ))}
+            </ul>
+            <Small muted>
+              Son las de nuestro <Inside href="/investigacion/trabajos">catálogo</Inside> que pudimos comprobar: puede haber más.{' '}
+              <Inside href="/como-trabajamos#firmas">Cómo sabemos quién firma</Inside>.
+            </Small>
           </Section>
         )}
         <Section id="titulo" title="Título">

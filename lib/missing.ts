@@ -5,6 +5,7 @@ import { CONCERNS } from '@/content/concerns';
 import { jobBySlug } from './jobs';
 import { isEdition, issueOf } from './newsletter';
 import { pageInfo } from './pages';
+import { isPlace } from './practice';
 import { PSYCHIATRISTS } from './psychiatrists';
 import { isTheme, workBySlug } from './research';
 import { serviceBySlug } from './services';
@@ -28,6 +29,7 @@ export const HAS: Record<string, (slug: string, search: URLSearchParams) => unkn
   },
   '/trabajo': jobBySlug,
   '/investigacion/temas': isTheme,
+  '/investigacion/en-la-practica': isPlace,
   '/investigacion/trabajos': workBySlug,
 };
 /** Steps of a form that live inside a list. */

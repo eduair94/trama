@@ -17,14 +17,16 @@ import {
   THEMES,
   type FormatKey,
 } from '@/content/research-vocabulary';
+import { toLookUp } from '@/lib/authors';
 import { today } from '@/lib/dates';
 import { markOf, type Catalog, type Work } from '@/lib/research';
 import { languageOf, plain, slugify, surnames, titleKey } from '@/lib/text';
 import { ask, NoAnswer } from './ai';
 import { figures, harmfulWords, isAboutSuicide } from './check';
-import { digestsOf, ENOUGH, type Readable } from './digests';
+import { clearer, digestsOf, ENOUGH, type Readable } from './digests';
 import { HttpError, fetchBytes, fetchJson, fetchText, mapLimit, patiently } from './http';
 import { pdfText } from './pdf';
+import { toSort, usesFor } from './practice';
 import { NCBI } from './readers';
 import { API } from './papers';
 import { essence, isAbout, papersTroubles, wholeOf, type Document } from './whole';
@@ -767,6 +769,28 @@ export function toWrite<T extends Pick<Work, 'id' | 'digest' | 'isLate'>>(works:
     .filter((work) => work.digest === undefined || chosen.has(work))
     .sort((a, b) => Number(a.digest !== undefined) - Number(b.digest !== undefined) || a.id.localeCompare(b.id));
 }
+const isHarmfulIn = (work: Work, found: Found) => (said: string) => isHarmful(said, found, work.themes.includes('suicidio') || undefined);
+/** A page that is there with the text it came from, to write better what is not understood. */
+async function readAgain(work: Work, found: Found) {
+  const digest = work.digest!;
+  // The text that was kept, or the document asked for again where nothing is kept, as in GitHub.
+  const text = digest.isWhole
+    ? await wholeOf({ ...found, researchgate: work.researchgate }).then((whole) => whole && essence(whole.text))
+    : found.abstract.slice(0, 7200);
+  if (!text || (found.isStandIn && !digest.isWhole)) return;
+  const { id, title, year } = work;
+  return {
+    work: { id, title, year, text, ...(digest.isWhole && { isWhole: true as const }), isHarmful: isHarmfulIn(work, found) },
+    digest,
+  };
+}
+/** The same work when that no longer waits. */
+const without = ({ waits = [], ...work }: Work, done: 'reader' | 'practice'): Work => {
+  const left = waits.filter((one) => one !== done);
+  return left.length ? { ...work, waits: left } : work;
+};
+/** `CLEAR`: 1 reads every page again; a file with what a person did not understand, by the id of the work, only those. */
+const askedIn = (clear?: string) => (clear?.endsWith('.json') ? (JSON.parse(readFileSync(clear, 'utf8')) as Record<string, string[]>) : {});
 /**
  * Writes those pages, and says how many works are still without one because nobody answered. `REREAD`: see `toWrite`. The
  * page that is there stays when the new one does not pass.
@@ -782,8 +806,7 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
     }
     // Until its page is written from the document it stays late: the model may not answer today.
     if (!written.isWhole) works.set(work.id, { ...work, isLate: written.isLate });
-    const isOnSuicide = work.themes.includes('suicidio') || undefined;
-    return { id: work.id, title: work.title, year: work.year, ...written, isHarmful: (said) => isHarmful(said, found, isOnSuicide) };
+    return { id: work.id, title: work.title, year: work.year, ...written, isHarmful: isHarmfulIn(work, found) };
   });
   const readable = texts.filter((text) => text !== undefined).filter(({ id, isWhole }) => isWhole || works.get(id)!.digest === undefined);
   const long = readable.filter(({ text }) => text.length >= ENOUGH);
@@ -795,9 +818,44 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
     if (digest === undefined && work.digest === undefined) waiting++;
     else if (digest === undefined) works.set(id, { ...work, isLate: true });
     else works.set(id, { ...work, isLate, ...(file && !NOT_LINKED.has(id) && { file }), digest: digest ?? work.digest ?? null });
+    // What it led to stays until somebody reads the new page.
+    if (digest) works.set(id, { ...works.get(id)!, waits: ['reader', 'practice'] });
   }
+  const { CLEAR } = process.env;
+  const asked = askedIn(CLEAR);
+  const isRead = ({ id, waits }: Work) => (CLEAR && !Object.keys(asked).length) || Object.hasOwn(asked, id) || waits?.includes('reader');
+  const isOld = (work: Work) => Boolean(work.digest && isRead(work)) && !digests.get(work.id);
+  const old = await mapLimit([...works.values()].filter(isOld), 12, (work) => readAgain(work, byId.get(work.id)!));
+  const isNew = readable.flatMap((work) => (digests.get(work.id) ? [{ work, digest: digests.get(work.id)! }] : []));
+  const pages = [...isNew, ...old.filter((page) => page !== undefined)];
+  const { done, faults, unread } = await clearer(pages, asked);
+  for (const { work } of pages) {
+    const left = without(works.get(work.id)!, 'reader');
+    works.set(work.id, unread.has(work.id) ? { ...left, waits: ['reader', ...(left.waits ?? [])] } : left);
+  }
+  for (const [id, digest] of done) works.set(id, { ...works.get(id)!, digest });
   const unanswered = pending.filter(({ id, digest }, index) => !texts[index] && digest === undefined && works.has(id)).length;
-  return { written: [...digests.values()].filter(Boolean).length, waiting: waiting + unanswered };
+  return {
+    written: [...digests.values()].filter(Boolean).length,
+    waiting: waiting + unanswered,
+    cleared: done.size,
+    unclear: faults.size,
+    // Also the ones whose document did not come today.
+    unread: [...works.values()].filter(({ waits }) => waits?.includes('reader')).length,
+  };
+}
+/** Says what can be done with each work whose page is new, or with all of them with `SORT_AGAIN`, for when the list of actions changed. */
+async function sortForPractice(works: Map<string, Work>) {
+  const pending = toSort(
+    [...works.values()].filter(({ digest }) => digest !== undefined),
+    Boolean(process.env.SORT_AGAIN),
+  );
+  const found = await usesFor(pending);
+  for (const [id, { uses, noUse }] of found) {
+    const { uses: _, noUse: __, ...work } = works.get(id)!;
+    works.set(id, without({ ...work, ...(uses && { uses }), ...(noUse && { noUse }) }, 'practice'));
+  }
+  return pending.length - found.size;
 }
 
 // One list out of all
@@ -1107,6 +1165,14 @@ export const cutShort = (before: Sizes, now: Sizes) =>
 /** A title is text of others: in an issue it must not become a link, a mark or a call to somebody. */
 const inMarkdown = (text: string) => text.replace(/[\\`*_[\]<>|~]/g, '\\$&').replaceAll('@', '@\u200b');
 /** What a run changed in the list, a line for each work: what came in, what left, and what names a work in another way. */
+/** New works that a psychiatrist of the directory may have signed: somebody reads the document before `content/signed.ts` says so. */
+export const toLookUpIn = (before: Work[], now: Work[]) => {
+  const known = new Set(before.map(({ id }) => id));
+  return now.flatMap((work) => {
+    const names = known.has(work.id) ? [] : toLookUp(work);
+    return names.length ? [`FIRMA ${inMarkdown(names.join(', '))}: [${inMarkdown(work.title)}](<${work.url}>), \`${work.id}\``] : [];
+  });
+};
 export function changesOf(before: Work[], now: Work[]) {
   const line = ({ title, url, year, themes, about }: Work) =>
     `[${inMarkdown(title)}](<${url}>) (${year}; ${themes.join(', ')}). ${inMarkdown(about) || 'Sin oración nuestra.'}`;
@@ -1254,15 +1320,18 @@ export async function research() {
   // First the links: they say which files can be asked for. A link less is no reason to lose what was read: it is told, and the run goes on.
   let unlinked = '';
   const linked = silent ? 0 : await linkResearchGate(works).catch((error: Error) => void (unlinked = error.message));
-  const { written, waiting } = await writeDigests(works, state.byId);
+  const { written, waiting, cleared, unclear, unread } = await writeDigests(works, state.byId);
+  const unsorted = await sortForPractice(works);
   const late = [...works.values()].filter(({ isLate }) => isLate).length;
   const catalog = catalogOf(state);
   save(sizes, catalog);
   return [
     `${sizes.repositories} de repositorios, ${sizes.abroad} de repositorios de otros países, ${sizes.pubmed} de PubMed, ${sizes.openalex} de OpenAlex, ${sizes.journal} de la Revista de Psiquiatría, ${sizes.medical} de la Revista Médica y ${sizes.researchgate} de ResearchGate; ${sizes.candidates} candidatos sin repetir`,
     `${read} leídos ahora de ${pending.length} pendientes; ${catalog.works.length} trabajos en el catálogo, ${catalog.withheld} sin listar por su título, ${gone} que ya no están con ese nombre`,
-    `${written} páginas de trabajos escritas ahora; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
+    `${written} páginas de trabajos escritas ahora y ${cleared} aclaradas de ${unclear} que un lector no entendió; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
     `${linked ?? 0} trabajos enlazados ahora a su página de ResearchGate; ${catalog.works.filter(({ researchgate }) => researchgate).length} la tienen`,
+    ...(unsorted ? [`AVISO ${unsorted} trabajos sin decir qué se puede hacer con ellos: se leen en la próxima lectura`] : []),
+    ...(unread ? [`AVISO ${unread} páginas que nadie pudo leer para ver si se entienden: se leen en la próxima lectura`] : []),
     ...(waiting ? [`AVISO quedan ${waiting} trabajos sin página: se escriben en la próxima lectura`] : []),
     ...papersTroubles().map((trouble) => `AVISO ${trouble}`),
     ...(late ? [`AVISO ${late} trabajos esperan su documento entero: se piden de nuevo en la próxima lectura`] : []),
@@ -1270,6 +1339,7 @@ export async function research() {
     ...(unanswered ? [`AVISO pedidos que ResearchGate no contestó: ${unanswered}; puede faltar algún trabajo nuevo`] : []),
     ...(unlinked ? [`AVISO ResearchGate dejó de contestar (${unlinked}): quedan enlaces para la próxima lectura`] : []),
     ...[...new Set(problems)].map((problem) => `REVISAR quedó algo sin leer: ${problem}`),
+    ...toLookUpIn(known.works, catalog.works),
     ...changesOf(known.works, catalog.works),
   ];
 }

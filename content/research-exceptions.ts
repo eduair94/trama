@@ -119,4 +119,5 @@ export const NOT_LINKED: ReadonlySet<string> = new Set([
   'openalex:W1948952269',
   'openalex:W2112060735',
   'openalex:W2205351008',
+  'openalex:W4408343797',
 ]);

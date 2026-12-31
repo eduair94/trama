@@ -268,6 +268,10 @@ export default async function Privacy() {
         ficha dice que no confirmamos que sea la misma persona.
       </p>
       <p>
+        Si firmaste un trabajo de nuestro catálogo de investigaciones, tu ficha y la página del trabajo pueden estar enlazadas. Sólo lo
+        hacemos cuando <Inside href="/como-trabajamos#firmas">el documento muestra que sos vos</Inside>.
+      </p>
+      <p>
         Así leemos la ley 18.331, sin que sea un dictamen: el consentimiento previo no es necesario cuando los datos vienen de fuentes
         públicas (<Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/9">artículo 9, literal A</Outside>), el{' '}
         <Outside href="https://www.impo.com.uy/bases/leyes/18331-2008/9_BIS">artículo 9 bis</Outside> dice cuáles son, y en esos casos

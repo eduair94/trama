@@ -1,9 +1,11 @@
 import { AGES, CONTRIBUTIONS, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
-import { inResearchGate, kindsOf, workPath, WORKS } from '@/lib/research';
+import { NO_ACTION } from '@/content/practice';
+import { actionsOf } from '@/lib/practice';
+import { inResearchGate, kindsOf, reasonOf, workPath, WORKS } from '@/lib/research';
 import { absolute } from '@/lib/site';
 
 const HEAD =
-  'anio,tipo,titulo,autores,publicado_en,enlace,que_estudia,temas,edades,grupos,metodos,departamentos,varios_paises,pagina,que_encontro,que_aporta,documento_abierto,researchgate';
+  'anio,tipo,titulo,autores,publicado_en,enlace,que_estudia,temas,edades,grupos,metodos,departamentos,varios_paises,pagina,que_encontro,que_aporta,documento_abierto,researchgate,que_se_puede_hacer,por_que_ninguna';
 /** A cell that starts like a formula would run as one in a spreadsheet. */
 const cell = (value: string | number) => {
   const text = String(value).replace(/^[=+@-]/, "'$&");
@@ -33,6 +35,10 @@ export function GET() {
         .join('; '),
       work.file ?? '',
       inResearchGate(work) ?? '',
+      actionsOf(work)
+        .map(({ title }) => title)
+        .join('; '),
+      NO_ACTION[reasonOf(work)!]?.label ?? '',
     ]
       .map(cell)
       .join(','),

@@ -234,6 +234,15 @@ export const PAGES = {
     symbol: 'libro',
     sensitive: true,
   },
+  '/investigacion/en-la-practica': {
+    title: 'Qué hacer con lo investigado en salud mental',
+    description:
+      'Acciones concretas que salen de leer juntos los trabajos de salud mental hechos en Uruguay, para la casa, la enseñanza, el trabajo y los servicios.',
+    headline: 'Qué se puede hacer con lo que se investigó en Uruguay',
+    tone: 'black',
+    symbol: 'llave',
+    sensitive: true,
+  },
   '/investigacion/conclusiones': {
     title: 'Hipótesis y temas de tesis en salud mental de Uruguay',
     description:

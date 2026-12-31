@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { BENEFITS } from '@/content/benefits';
 import { CONCERNS } from '@/content/concerns';
+import { placeKeys } from '@/content/practice';
 import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
 import { SITUATIONS } from '@/content/situations';
@@ -11,6 +12,7 @@ import { pathOf } from '@/lib/concerns';
 import { jobPath, openJobs } from '@/lib/jobs';
 import { issuePath, type Edition } from '@/lib/newsletter';
 import { PAGES } from '@/lib/pages';
+import { placePath } from '@/lib/practice';
 import { addressOf, DEPARTMENT_PAGES, hasWork, PSYCHIATRISTS, TOWN_PAGES } from '@/lib/psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES } from '@/lib/services';
 import { RESEARCH, tellsResults, THEME_COUNTS, themeAddress, workPath, WORKS } from '@/lib/research';
@@ -35,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(PAGES).map((path) => page(path)),
     ...topics.map(({ topic, updated_at }) => page(`/noticias?tema=${topic}`, updated_at)),
     ...PROCESSES.map((process) => page(`/seguimiento/${process.slug}`, process.checkedOn)),
+    ...placeKeys.map((place) => page(placePath(place), RESEARCH.checkedOn)),
     ...THEME_COUNTS.map(({ theme }) => page(themeAddress(theme), RESEARCH.checkedOn)),
     // Without a date: a month's reading of the catalog changes few of them, and each one is told when it comes in.
     ...WORKS.filter(tellsResults).map((work) => page(workPath(work))),

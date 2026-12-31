@@ -4,6 +4,16 @@ import { Inside } from './ui';
 
 /** "Ana Pérez y otros, 2021", for a link in the middle of a text. */
 const cited = (work: Work) => `${signedBy(work, 1)}, ${work.year}`;
+/** The works that say a sentence, each one with the way to its page. */
+export const Citations = ({ works }: { works: string[] }) => (
+  <p className="flex flex-wrap gap-x-4 text-small">
+    {worksWith(works).map((work) => (
+      <Inside key={work.id} href={workPath(work)} prefetch={false} className="inline-block py-2.5">
+        {cited(work)}
+      </Inside>
+    ))}
+  </p>
+);
 
 /** What each work found, on threads of their own, and what they say when they are tied together. */
 export const Together = ({ shows, so }: Pick<Synthesis, 'shows' | 'so'>) => (
@@ -12,13 +22,7 @@ export const Together = ({ shows, so }: Pick<Synthesis, 'shows' | 'so'>) => (
       {shows.map(({ text, works }) => (
         <li key={text} className="stack knot">
           <p>{text}</p>
-          <p className="flex flex-wrap gap-x-4 text-small">
-            {worksWith(works).map((work) => (
-              <Inside key={work.id} href={workPath(work)} prefetch={false} className="inline-block py-2.5">
-                {cited(work)}
-              </Inside>
-            ))}
-          </p>
+          <Citations works={works} />
         </li>
       ))}
     </ul>

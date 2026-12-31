@@ -1,15 +1,19 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { HelpBox, Report, WayList, Ways } from '@/components/blocks';
+import { ActionsOf } from '@/components/practice';
 import { GapLinks, WorkList } from '@/components/research';
-import { Box, Columns, Heading, JsonLd, Outside, Section, Small } from '@/components/ui';
-import { Contributions, Findings, Reach } from '@/components/work';
+import { Box, Columns, Heading, Inside, JsonLd, Outside, Section, Small } from '@/components/ui';
+import { Contributions, Findings, Reach, Signers, Terms } from '@/components/work';
 import { AGES, FORMATS, GROUPS, THEMES } from '@/content/research-vocabulary';
+import { NO_ACTION } from '@/content/practice';
 import { GAPS } from '@/content/research-gaps';
 import { pageMetadata } from '@/lib/metadata';
+import { actionPath, actionsOf, nearTo, PRACTICE } from '@/lib/practice';
 import {
   isDelicateTheme,
   placesOf,
+  reasonOf,
   relatedTo,
   signedBy,
   tellsResults,
@@ -20,6 +24,7 @@ import {
 } from '@/lib/research';
 import { workData } from '@/lib/structured';
 import { synthesesWith, synthesisPath } from '@/lib/syntheses';
+import { termsOf } from '@/lib/terms';
 import { clip } from '@/lib/text';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -49,6 +54,10 @@ export default async function WorkPage({ params }: Props) {
   const [first, ...rest] = placesOf(work);
   const related = relatedTo(work);
   const together = synthesesWith(work);
+  const actions = actionsOf(work);
+  const reason = reasonOf(work);
+  const near = reason ? nearTo(work) : [];
+  const terms = digest ? termsOf(digest) : [];
   const gaps = GAPS.filter((gap) => gap.works.includes(work.id));
   const who = [...work.ages.map((key) => AGES[key]), ...work.groups.map((key) => GROUPS[key]), ...work.departments];
   return (
@@ -62,7 +71,7 @@ export default async function WorkPage({ params }: Props) {
       >
         {(digest || work.about) && <p>{digest?.answer ?? work.about}</p>}
         <Small>
-          {recordOf(work)} {signedBy(work, 12)}
+          {recordOf(work)} <Signers work={work} most={12} />
         </Small>
         <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <Outside href={first!.href} className="outside action action-cream text-body">
@@ -144,6 +153,33 @@ export default async function WorkPage({ params }: Props) {
         {(work.methods.length > 0 || digest) && (
           <Section title="Hasta dónde llega">
             <Reach work={work} />
+          </Section>
+        )}
+        {(actions.length > 0 || reason) && (
+          <Section title="Qué se puede hacer con esto">
+            {actions.length > 0 ? (
+              <>
+                <p className="max-w-text">Junto con otros trabajos, lleva a estas acciones:</p>
+                <ActionsOf actions={actions} work={work} />
+              </>
+            ) : (
+              <>
+                <p className="max-w-text">
+                  {NO_ACTION[reason!].means} Por eso no lo sumamos a <Inside href={PRACTICE}>las acciones que salen del catálogo</Inside>.
+                </p>
+                {near.length > 0 && (
+                  <>
+                    <p className="max-w-text">Estas acciones salen de otros trabajos sobre los mismos temas:</p>
+                    <WayList ways={near.map((action) => [actionPath(action), action.title])} />
+                  </>
+                )}
+              </>
+            )}
+          </Section>
+        )}
+        {terms.length > 0 && (
+          <Section title="Qué quieren decir estas palabras">
+            <Terms terms={terms} />
           </Section>
         )}
         {together.length > 0 && (
