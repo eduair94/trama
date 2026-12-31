@@ -273,7 +273,7 @@ interface InstagramPost {
   takenAt: number;
 }
 /** Bold and italic on Instagram are other characters (𝟗𝟕𝟗, 𝗦𝗮𝗹𝘂𝗱): the checks would find no figure in the source. The italic h lives apart. */
-const plainLetters = (text: string) =>
+export const plainLetters = (text: string) =>
   text.replace(/[\u210E\u{1D400}-\u{1D7FF}\uFF01-\uFF5E]/gu, (letter) => letter.normalize('NFKC')).normalize('NFC');
 
 export const parseInstagram = (posts: InstagramPost[]): Found[] =>

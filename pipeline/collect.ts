@@ -1,8 +1,8 @@
 import { addDays, today } from '@/lib/dates';
-import { all, get, now, run } from '@/lib/db';
+import { all, get, now, run, transaction } from '@/lib/db';
 import { oldestDay, sourceOf, SOURCES, type SourceConfig } from '@/lib/sources';
 import { mapLimit } from './http';
-import { readBody, readSource, type Found } from './readers';
+import { plainLetters, readBody, readSource, type Found } from './readers';
 import { mentionsSubject } from './subject';
 
 export function keep(source: SourceConfig, found: Found[], day = today()) {
@@ -104,6 +104,25 @@ export const readObservatorioAgain = () =>
     NO_TEXT,
   );
 
+const INSTAGRAM = SOURCES.filter((source) => source.reader === 'instagram').map((source) => source.id);
+/**
+ * Posts stored before their styled letters were read as plain ones (December 2026) get plain ones, once. A story that
+ * was stopped with such a text is written again: its checks took true figures for invented ones. Exported for its test.
+ */
+export const plainStoredPosts = () =>
+  transaction(() => {
+    const posts = all<{ id: number; story_id: number | null; title: string; excerpt: string; body: string }>(
+      `SELECT id, story_id, title, excerpt, body FROM items WHERE source IN (${INSTAGRAM.map(() => '?').join(', ')})`,
+      ...INSTAGRAM,
+    );
+    for (const { id, story_id, ...texts } of posts) {
+      const [title, excerpt, body] = [texts.title, texts.excerpt, texts.body].map(plainLetters) as [string, string, string];
+      if (title === texts.title && excerpt === texts.excerpt && body === texts.body) continue;
+      run('UPDATE items SET title = ?, excerpt = ?, body = ? WHERE id = ?', title, excerpt, body, id);
+      run("UPDATE stories SET status = 'draft', written_from = 0, attempts = 0 WHERE id = ? AND status = 'held'", story_id);
+    }
+  });
+
 /** Whether to ask again for a text that did not come: on every run the first day, then in one hour of each day. */
 export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Date()) =>
   at.getTime() - Date.parse(item.seen_at) < 86_400_000 || at.getUTCHours() === item.id % 24;
@@ -112,6 +131,7 @@ export const isTimeToRead = (item: { id: number; seen_at: string }, at = new Dat
 export async function collect() {
   readPicturesOfOldAnswers();
   readObservatorioAgain();
+  plainStoredPosts();
   const lines = await mapLimit(
     SOURCES.filter((source) => isReadable(source) && isDue(source.id, source.every)),
     5,

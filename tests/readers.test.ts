@@ -4,6 +4,7 @@ import {
   giveUpOnText,
   isTimeToRead,
   keep,
+  plainStoredPosts,
   readObservatorioAgain,
   readPicturesOfOldAnswers,
   saveItem,
@@ -177,6 +178,47 @@ test('the styled letters of Instagram become plain ones: a figure in them is a f
   expect(post!.body).toBe(
     'En 2025 hubo 21.950 consultas, 979 de adolescentes. Atención en todo el país, ½ hora, 1.º de enero, Ayer hoy 💛',
   );
+});
+test('a post stored with styled letters gets plain ones, and only the story they stopped is written again', () => {
+  const add = (slug: string, status: string, body: string) => {
+    const story = Number(
+      run(
+        "INSERT INTO stories (slug, title, topic, status, hold_reason, happened_on, written_from, attempts, created_at, updated_at) VALUES (?, ?, 'normas', ?, 'x', '2026-12-29', 1, 1, '', '')",
+        slug,
+        slug,
+        status,
+      ).lastInsertRowid,
+    );
+    saveItem('ig-msp', { url: `https://a.uy/${slug}`, title: body, excerpt: body, body, published: '2026-12-29T12:00:00Z' });
+    run("UPDATE items SET state = 'used', story_id = ? WHERE url = ?", story, `https://a.uy/${slug}`);
+  };
+  add('frenada', 'held', '𝟐𝟏.𝟗𝟓𝟎 💬Adolescentes');
+  add('publicada', 'published', '𝐂𝐞𝐧𝐭𝐫𝐨');
+  add('frenada por otra cosa', 'held', '979 adolescentes');
+  plainStoredPosts();
+  expect(
+    all<{ title: string; excerpt: string; body: string }>('SELECT title, excerpt, body FROM items ORDER BY id').map((row) => ({ ...row })),
+  ).toEqual(['21.950 💬Adolescentes', 'Centro', '979 adolescentes'].map((text) => ({ title: text, excerpt: text, body: text })));
+  const stories = () =>
+    all<{ status: string; written_from: number }>('SELECT status, written_from FROM stories ORDER BY id').map((row) => [
+      row.status,
+      row.written_from,
+    ]);
+  expect(stories()).toEqual([
+    ['draft', 0],
+    ['published', 1],
+    ['held', 1],
+  ]);
+  // What is stopped again, for another reason, waits for a person.
+  run("UPDATE stories SET status = 'held', written_from = 1");
+  plainStoredPosts();
+  expect(stories()).toEqual([
+    ['held', 1],
+    ['held', 1],
+    ['held', 1],
+  ]);
+  run('DELETE FROM items');
+  run('DELETE FROM stories');
 });
 test('the text of an article prefers its structured data', () => {
   const body = 'Oración de la nota. '.repeat(30).trim();
