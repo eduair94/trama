@@ -123,6 +123,12 @@ export const NOT_LINKED: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * Works whose subject is a method of suicide: whatever a page told of them would tell it. Theirs shows the record alone. The
+ * job takes out what it wrote.
+ */
+export const NOT_TOLD: ReadonlySet<string> = new Set(['openalex:W2205351008']);
+
+/**
  * What closes the page of a work and says something its document does not, found by comparing them after both checks of the
  * job let it through. The job writes the page without it. Read the document before adding one.
  */

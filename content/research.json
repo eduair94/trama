@@ -27588,7 +27588,7 @@
         ],
         "limits": ["Los autores señalan que falta estudiar el impacto de la capacitación."],
         "sums": {
-          "conclusion": "Entre setiembre de 2022 y diciembre de 2023 hubo ocho cursos de 75 cupos para 2800 interesados vinculados a centros del INAU. Los autores, que cobraron por dar la capacitación, ven necesario que sigan cooperando la Facultad de Medicina y el INAU. La satisfacción fue de muy buena a excelente, pero falta estudiar el impacto de la capacitación."
+          "conclusion": "Entre setiembre de 2022 y diciembre de 2023 hubo ocho cursos de 75 cupos para 2.800 interesados vinculados a centros del INAU. Los autores, que cobraron por dar la capacitación, ven necesario que sigan cooperando la Facultad de Medicina y el INAU. La satisfacción fue de muy buena a excelente, pero falta estudiar el impacto de la capacitación."
         }
       },
       "file": "https://www.spu.org.uy/_files/ugd/e4175e_fdc7824e7dc04724b7e059acb90cefb9.pdf",
@@ -37407,7 +37407,7 @@
           "La encuesta fue por internet, así que podría haber diferencias entre quienes participaron y quienes no."
         ],
         "sums": {
-          "conclusion": "En Uruguay, los síntomas de depresión y ansiedad bajaron entre junio y octubre de 2020, y al comienzo los más jóvenes eran los más afectados. Respondieron por internet adultos no elegidos al azar, y de 1051 al comienzo quedaron 232 al final. Circular más se asoció con menos síntomas de depresión, pero eso no prueba que una cosa cause la otra."
+          "conclusion": "En Uruguay, los síntomas de depresión y ansiedad bajaron entre junio y octubre de 2020, y al comienzo los más jóvenes eran los más afectados. Respondieron por internet adultos no elegidos al azar, y de 1.051 al comienzo quedaron 232 al final. Circular más se asoció con menos síntomas de depresión, pero eso no prueba que una cosa cause la otra."
         }
       },
       "file": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9302952/",
@@ -59932,57 +59932,11 @@
       "groups": [],
       "methods": ["registros"],
       "departments": [],
-      "digest": {
-        "answer": "Los antidepresivos fueron el agente tóxico en 2.523 de 32.565 consultas por intoxicación, un 7,7 %. La mayoría de esas intoxicaciones fueron intencionales y ocurrieron en mujeres.",
-        "did": "Revisaron las consultas por intoxicación con antidepresivos registradas entre 2010 y 2012 en el Centro de Información y Asesoramiento Toxicológico (CIAT) de Uruguay.",
-        "found": [
-          {
-            "text": "Nueve de cada diez intoxicaciones con antidepresivos fueron intencionales.",
-            "quote": "adultos (79,3%) y fueron de causa intencional (90%)",
-            "share": {
-              "percent": 90,
-              "of": "de las intoxicaciones con antidepresivos fueron intencionales"
-            }
-          },
-          {
-            "text": "El 75,4 % de las intoxicaciones ocurrió en mujeres.",
-            "quote": "La mayoría de las intoxicaciones ocurrieron en pacientes de sexo femenino (75,4%)",
-            "share": {
-              "percent": 75.4,
-              "of": "de las intoxicaciones con antidepresivos ocurrió en mujeres"
-            }
-          },
-          {
-            "text": "Hubo 54 intoxicaciones graves, un 2,1 % del total con antidepresivos, y se registró un solo caso fatal.",
-            "quote": "La totalidad de las intoxicaciones severas (54; 2,1%) implicaron más de un fármaco. Se registró un solo caso fatal.",
-            "share": {
-              "percent": 2.1,
-              "of": "de las intoxicaciones con antidepresivos fueron graves"
-            }
-          },
-          {
-            "text": "Hubo pocos casos en menores de 18 años, sobre todo en menores de 5, pero los autores los destacan.",
-            "quote": "Si bien en número escaso, se destaca la exposición a estos medicamentos en menores de 18 años, sobre todo menores de 5 años"
-          }
-        ],
-        "adds": [
-          {
-            "kind": "medir",
-            "text": "Muestra cuánto pesaron los antidepresivos en las consultas por intoxicación que recibió el CIAT en tres años.",
-            "audience": ["decisiones", "equipos"]
-          }
-        ],
-        "limits": [
-          "Falta estudiar más los casos de menores de 18 años en contacto con antidepresivos, sobre todo los de menores de 5. Son casos que aparecen entre las consultas por intoxicación registradas en el CIAT."
-        ],
-        "sums": {
-          "conclusion": "Las intoxicaciones con antidepresivos que llegaron al CIAT fueron en su gran mayoría intencionales, aunque pocas resultaron graves. Esto describe las consultas registradas entre 2010 y 2012, y no permite saber cuántas intoxicaciones hubo en todo el país."
-        }
-      },
       "researchgate": {
         "id": "329555701",
         "file": true
       },
+      "digest": null,
       "noUse": "propia"
     },
     {
@@ -60047,7 +60001,7 @@
           "Los usuarios respondieron el cuestionario por internet menos de lo esperado."
         ],
         "sums": {
-          "conclusion": "Muchos usuarios y profesionales consultados ven más acceso, pero hay trabas: poco conocimiento de las prestaciones, esperas, costos y servicios desbordados. Son resultados preliminares de Montevideo y el interior, con trabajo de campo iniciado en 2017. Los usuarios respondieron la encuesta por internet menos de lo esperado y los gestores privados colaboraron poco."
+          "conclusion": "El acceso más amplio que muchos ven convive con trabas como esperas largas, costos, poca información sobre las prestaciones y falta de profesionales. Son miradas de usuarios y profesionales de Montevideo y el interior, con resultados preliminares de un estudio que seguía en curso."
         }
       },
       "researchgate": {
@@ -60099,9 +60053,7 @@
           }
         ],
         "limits": ["Los autores dicen que el trabajo es exploratorio y una primera aproximación a estas prácticas de enseñanza."],
-        "sums": {
-          "conclusion": "En estos liceos, enseñar a estudiantes con síndrome de Down y parálisis cerebral fue una tarea colectiva, ligada a las características de cada centro. Es una primera aproximación en dos liceos públicos de Montevideo y Canelones en 2017. La página no informa cuánto aprendieron esos estudiantes con estas prácticas."
-        }
+        "sums": {}
       },
       "isLate": true,
       "uses": ["inclusion-en-el-aula"]
@@ -60151,7 +60103,7 @@
         ],
         "limits": ["La tesis presenta las observaciones y entrevistas como una primera aproximación a las prácticas en el aula."],
         "sums": {
-          "conclusion": "La inclusión había empezado a llegar a las aulas, pero todavía no estaba asegurada: según la tesis, necesita volverse parte de la vida escolar diaria. Es una primera aproximación en escuelas primarias públicas de Carmelo, con foco en primer año."
+          "conclusion": "Que la inclusión haya empezado a aplicarse no asegura que se sostenga, y los docentes reclamaban apoyos para llevarla adelante. Esto vale para escuelas primarias públicas de Carmelo, con foco en primer año, y es una primera aproximación a las aulas."
         }
       },
       "isLate": true,
@@ -60287,7 +60239,7 @@
         ],
         "limits": [],
         "sums": {
-          "conclusion": "El 68,8 % de 135 personas de 15 a 35 años que empezaban internación en el Portal Amarillo tenía algún síntoma mandibular o dolor de cabeza. Un relevamiento aparte de población general halló 61,3 %, pero los signos al examen fueron menos frecuentes en estos jóvenes: 29,7 % contra 37,3 %. El texto dice que estrés, mate y alcohol iban con más síntomas, pero su tabla muestra lo contrario.",
+          "conclusion": "La comparación con la población general no es clara: los autores ven más síntomas, pero los signos del examen fueron menos que en un relevamiento anterior. Esto refiere a personas de 15 a 35 años que empezaban una internación por consumo de drogas en el Portal Amarillo. Tampoco queda claro si el estrés, el mate o el alcohol acompañan más o menos síntomas.",
           "chart": {
             "title": "El dolor de cabeza fue el síntoma más frecuente",
             "measure": "Personas con cada síntoma actual, entre 135 que empezaban tratamiento por drogas, Uruguay",
@@ -60374,7 +60326,7 @@
         ],
         "limits": [],
         "sums": {
-          "conclusion": "Esta revisión encontró burnout en enfermería de cuidados intensivos, pero no permite saber qué tan frecuente es en Uruguay. Sólo uno de los 10 artículos era uruguayo y el resumen no informa cuántas personas estaban afectadas."
+          "conclusion": "La revisión señala que el burnout está presente en enfermería de cuidados intensivos, pero el resumen no permite saber qué tan frecuente es. Los 10 artículos eran en su mayoría de España y sólo uno de Uruguay, así que informan poco sobre la situación uruguaya."
         }
       },
       "noUse": "propia"
@@ -60442,7 +60394,7 @@
           "La muestra y su tamaño también limitan otros análisis sobre qué más puede influir en el éxito del tratamiento."
         ],
         "sums": {
-          "conclusion": "En este estudio, quienes tenían poca o ninguna alteración en el funcionamiento de la personalidad lograron más dejar de fumar que quienes tenían alteraciones. Esto no prueba que una cosa cause la otra. La muestra era de la Unidad de Tabaquismo del Hospital de Clínicas, pequeña, no elegida al azar y sin pacientes con alteraciones graves."
+          "conclusion": "En la Unidad de Tabaquismo del Hospital de Clínicas, dejaron más de fumar los pacientes con poca o ninguna alteración del funcionamiento de la personalidad. No se encontró una relación clara entre tener menor dependencia a la nicotina y lograrlo. La muestra fue pequeña, no elegida al azar y sin personas con alteraciones graves de la personalidad."
         }
       },
       "uses": ["dejar-de-fumar"]
@@ -60508,32 +60460,7 @@
           }
         ],
         "limits": [],
-        "sums": {
-          "conclusion": "A estos pacientes les costó más cumplir con el ejercicio y la alimentación saludable que con los medicamentos o dejar de fumar. El apego a esos dos hábitos se relacionó además con cómo se sentían y con rasgos de su personalidad. Al medir todo en un único momento, el estudio de 203 pacientes en programas de prevención no permite saber qué causa qué.",
-          "chart": {
-            "title": "La adherencia fue menor en ejercicio y alimentación que en medicamentos",
-            "measure": "Pacientes con buena adherencia tras revascularización del corazón, según indicación (203 estudiados)",
-            "percent": true,
-            "rows": [
-              {
-                "label": "Tomar los medicamentos",
-                "value": 97
-              },
-              {
-                "label": "Dejar de fumar",
-                "value": 88.7
-              },
-              {
-                "label": "Alimentación saludable",
-                "value": 51.2
-              },
-              {
-                "label": "Ejercicio físico",
-                "value": 42.9
-              }
-            ]
-          }
-        }
+        "sums": {}
       },
       "uses": ["depresion-y-enfermedad"]
     },
@@ -62250,7 +62177,7 @@
           "conclusion": "La depresión medida no se repartía por igual: cambiaba según la ciudad y se asociaba con rasgos personales, sociales y de salud. Esto vale para personas de 35 a 74 años de esas cuatro ciudades entre 2010 y 2011, y extenderlo a cada país requiere cautela.",
           "chart": {
             "title": "La depresión varió mucho entre las cuatro ciudades estudiadas",
-            "measure": "Personas de 35 a 74 años con episodio depresivo mayor según cuestionario, 2010-2011",
+            "measure": "Porcentaje con episodio depresivo mayor, personas de 35 a 74 años, 2010-2011",
             "percent": true,
             "rows": [
               {
@@ -64709,26 +64636,7 @@
         ],
         "limits": [],
         "sums": {
-          "conclusion": "Varios problemas de salud y sociales, sobre todo el consumo problemático, ya estaban presentes cuando muchos de estos hombres ingresaron al sistema penitenciario. Los datos describen a quienes ingresaron entre enero y junio de 2016 en Uruguay, y no muestran cómo sigue su salud después.",
-          "chart": {
-            "title": "Al ingresar a la cárcel, la sífilis fue la infección más frecuente",
-            "measure": "Porcentaje con cada infección entre hombres que ingresaron al sistema penitenciario uruguayo, enero a junio de 2016",
-            "percent": true,
-            "rows": [
-              {
-                "label": "Sífilis",
-                "value": 1.53
-              },
-              {
-                "label": "Virus de inmunodeficiencia humana",
-                "value": 1.32
-              },
-              {
-                "label": "Tuberculosis",
-                "value": 0.66
-              }
-            ]
-          }
+          "conclusion": "Varios problemas de salud y sociales, sobre todo el consumo problemático, ya estaban presentes cuando muchos de estos hombres ingresaron al sistema penitenciario. Los datos describen a quienes ingresaron entre enero y junio de 2016 en Uruguay, y no muestran cómo sigue su salud después."
         }
       },
       "uses": ["infecciones"]
@@ -65864,8 +65772,8 @@
         ],
         "sums": {
           "chart": {
-            "title": "Cuba tuvo la mayor parte de demencia atribuible a tres factores",
-            "measure": "Porcentaje estimado de casos de demencia atribuibles a diabetes, inactividad física y tabaquismo en tres países",
+            "title": "De tres países, Cuba tuvo más demencia atribuible a tres factores",
+            "measure": "Porcentaje estimado de casos de demencia atribuibles a diabetes, inactividad física y tabaquismo",
             "percent": true,
             "rows": [
               {
@@ -71500,7 +71408,7 @@
           "La autora plantea investigar las acciones de las instituciones que protegen la salud de las mujeres y sus hijos y fortalecen sus capacidades como madres."
         ],
         "sums": {
-          "conclusion": "La maternidad de estas mujeres estaba muy ligada a cómo las trataban, controlaban y apoyaban quienes las rodeaban. Esto surge de mujeres en tratamiento en Montevideo, así que no necesariamente describe a todas las que consumen pasta base. Queda por investigar cómo viven el embarazo y la maternidad quienes reciben acompañamiento de equipos con un abordaje integral."
+          "conclusion": "Para mujeres que consumen pasta base, tener un hijo puede ser una oportunidad de cambio. El apoyo familiar o institucional ayuda, pero la vigilancia sanitaria y judicial puede aumentar el estigma. Esto surge de un estudio con entrevistas a madres en tratamiento en Montevideo."
         }
       },
       "uses": ["salud-antes-que-castigo", "consumo-en-el-embarazo"]
@@ -71555,7 +71463,7 @@
         ],
         "limits": ["Los autores no pudieron sacar conclusiones definitivas sobre los problemas de efectividad con flunitrazepam."],
         "sums": {
-          "conclusion": "En el laboratorio, una de tres marcas de flunitrazepam liberó el fármaco más lento que la referencia en dos niveles de acidez. Las dos marcas de lamotrigina difirieron solo a pH 6,8, y los autores creen probable que igual actúen parecido. Estas pruebas solo orientan y no permitieron conclusiones definitivas sobre los problemas de efectividad referidos con flunitrazepam."
+          "conclusion": "En el laboratorio, una de tres marcas de flunitrazepam se disolvió más lento que la de referencia. Esto no prueba que actúe distinto en personas, ni aclara los problemas de efectividad que refirieron algunos profesionales. Las dos marcas de lamotrigina se disolvieron de forma similar en las condiciones que los autores consideran relevantes."
         }
       },
       "file": "https://www.spu.org.uy/_files/ugd/6910d8_b5d01a7efaea4df8a8e137cd8539a6cc.pdf",
@@ -71627,7 +71535,7 @@
           "La forma de presentar los resultados incluye la mirada del investigador y sus referencias teóricas."
         ],
         "sums": {
-          "conclusion": "El plan acercó más psicólogos a las mutualistas, pero según este estudio sumar prestaciones no alcanzó para cambiar la forma de atender. Esto vale para las mutualistas de Montevideo estudiadas, con entrevistas que no son representativas y una lectura que incluye la mirada del investigador."
+          "conclusion": "Sumar prestaciones y psicólogos no habría bastado para cambiar la forma de atender la salud mental en las mutualistas estudiadas. Esta lectura surge de entrevistas en Montevideo a una muestra no representativa, e incluye la mirada del investigador."
         }
       },
       "uses": ["psicoterapia-al-alcance", "espacios-de-equipo"]
@@ -71691,7 +71599,7 @@
         ],
         "limits": [],
         "sums": {
-          "conclusion": "Las críticas del libro no se quedan en los medicamentos: también alcanzan a las escuelas, los diagnósticos y la forma de usar algunas pruebas. Son aportes desde la reflexión y la experiencia de varias profesiones en Uruguay, que no permiten saber cuántos niños viven cada situación."
+          "conclusion": "La crítica del libro va más allá de los medicamentos: también alcanza a diagnósticos y pruebas que pueden marcar cómo se ve a un niño. Es la mirada de sus autores sobre Uruguay, a partir de reflexiones teóricas y experiencias de trabajo."
         }
       },
       "researchgate": {
@@ -71772,7 +71680,7 @@
           "La escala Bayley III no tiene valores de referencia para niños uruguayos. Por eso usaron los puntajes directos."
         ],
         "sums": {
-          "conclusion": "No haber encontrado una asociación no demuestra que la exposición a estos metales sea inofensiva para el desarrollo de los niños. El estudio incluyó pocos niños de Montevideo, de 13 a 42 meses, y sus grupos de exposición pueden cambiar en otras poblaciones. Para aclarar si hay una asociación hacen falta muestras más grandes."
+          "conclusion": "No haber encontrado una asociación no permite afirmar que la exposición a estos metales sea inofensiva para el desarrollo infantil. El estudio incluyó pocos niños de Montevideo, de 13 a 42 meses. Para saber si existe esa asociación hacen falta muestras más grandes."
         }
       },
       "file": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4324918/",
@@ -71804,60 +71712,64 @@
       "groups": [],
       "methods": ["registros"],
       "departments": [],
+      "researchgate": {
+        "id": "317447845",
+        "file": true
+      },
       "digest": {
         "isWhole": true,
-        "answer": "Las benzodiazepinas estuvieron implicadas en el 28,83 % de las consultas por presunta intoxicación al centro toxicológico en 2010 y 2011. Son medicamentos que calman la ansiedad, sedan o inducen el sueño.",
-        "did": "Revisaron las consultas registradas en el Centro de Información y Asesoramiento Toxicológico (CIAT) de Uruguay entre enero de 2010 y diciembre de 2011. De 21.452 consultas por presunta intoxicación, 6.186 involucraron benzodiazepinas.",
+        "answer": "Las benzodiazepinas, medicamentos para la ansiedad o el sueño, estuvieron en 28,83 % de las consultas por presunta intoxicación. Las más frecuentes fueron clonazepam, diazepam y alprazolam.",
+        "did": "Revisaron las consultas registradas en 2010 y 2011 por el Centro de Información y Asesoramiento Toxicológico (CIAT) de Uruguay. Analizaron las 6.186 que involucraban benzodiazepinas.",
         "found": [
           {
-            "text": "La mayoría de las intoxicaciones con benzodiazepinas fueron intencionales, una categoría que en este trabajo incluye los intentos de suicidio.",
-            "quote": "La ingesta intencional de BZD fue la circunstancia de intoxicación más frecuente (89,54%)",
-            "share": {
-              "percent": 89.54,
-              "of": "de las intoxicaciones con benzodiazepinas fueron intencionales"
-            }
-          },
-          {
-            "text": "Los casos severos fueron pocos (1,09 %), todos combinaron las benzodiazepinas con otras sustancias y cinco terminaron en muerte.",
-            "quote": "La totalidad de los casos severos (68; 1,09%) correspondieron a intoxicaciones mixtas, de los cuales cinco fueron fatales."
-          },
-          {
-            "text": "Las mujeres fueron la mayoría de las personas intoxicadas con benzodiazepinas.",
+            "text": "La mayoría de las consultas por intoxicación con benzodiazepinas correspondió a mujeres.",
             "quote": "La mayoría de los pacientes eran de sexo femenino (4.600; 74,36%).",
             "share": {
               "percent": 74.36,
-              "of": "de las intoxicaciones con benzodiazepinas fueron en mujeres"
+              "of": "de las consultas por intoxicación con benzodiazepinas correspondió a mujeres"
             }
           },
           {
-            "text": "Una cuarta parte de los casos fueron en menores de 18 años, y los autores plantean que puede reflejar una exposición innecesaria o involuntaria.",
-            "quote": "Este dato puede ser reflejo de una exposición involuntaria, innecesaria y/o irracional de este grupo de individuos."
+            "text": "Alrededor de una de cada cuatro consultas por benzodiazepinas fue por una persona de 18 años o menos.",
+            "quote": "Una cuarta parte de las intoxicaciones ocurrieron en menores de 18 años."
+          },
+          {
+            "text": "Entre los medicamentos de uso humano involucrados en intoxicaciones, más de un tercio fueron benzodiazepinas.",
+            "quote": "Las BZD representaron el 22,8% (7.123) de los agentes tóxicos y el 36,53% (6.769) de los medicamentos de uso humano",
+            "share": {
+              "percent": 36.53,
+              "of": "de los medicamentos de uso humano involucrados en intoxicaciones fueron benzodiazepinas"
+            }
+          },
+          {
+            "text": "Los autores consideran probable que recetas poco justificadas y una baja percepción del riesgo contribuyan a la alta exposición a estos medicamentos.",
+            "quote": "Es probable que prácticas de uso irracional por parte de los prescriptores y la percepción inadecuada del riesgo farmacológico"
+          },
+          {
+            "text": "Los autores concluyen que el problema debe mirarse desde cuánto y cómo se usan estos medicamentos.",
+            "quote": "Esto debe hacer centrar el problema desde el consumo y el tipo de uso como factores determinantes de la alta exposición"
           }
         ],
         "adds": [
           {
             "kind": "medir",
-            "text": "Pone cifras al peso de las benzodiazepinas en las consultas por intoxicación en Uruguay, según edad, sexo, intención y gravedad.",
+            "text": "Muestra cuánto pesaban las benzodiazepinas en las consultas por intoxicación al CIAT en 2010 y 2011, y en quiénes.",
             "audience": ["decisiones", "investigacion"]
           },
           {
             "kind": "prevenir",
-            "text": "Señala que, para prevenir, conviene revisar quiénes acceden a las benzodiazepinas, cómo las usan y si su uso está justificado.",
+            "text": "Señala que conviene revisar quién accede a las benzodiazepinas y si su uso está justificado en cada caso.",
             "audience": ["equipos", "decisiones"]
           }
         ],
         "limits": [
-          "Como miraron registros ya hechos, no pudieron obtener datos sobre otras características ni sobre la evolución de las intoxicaciones.",
+          "Como revisaron registros ya hechos, no pudieron obtener datos sobre otras características de las intoxicaciones ni sobre su evolución. La evolución refiere a cómo siguió cada caso, no a cambios en la cantidad de intoxicaciones.",
           "Analizaron pocos años. Para evaluar una tendencia habría que incluir más.",
-          "En algunos casos, la intoxicación involucró dos o más benzodiazepinas distintas. En esos casos, no se sabe cómo se usaban esos medicamentos antes de la intoxicación."
+          "En algunas intoxicaciones hubo dos o más benzodiazepinas. En esos casos, no se conoce en qué condiciones se usaban estos medicamentos antes de la intoxicación."
         ],
         "sums": {
-          "conclusion": "Aunque los casos severos fueron pocos, las benzodiazepinas tenían un peso importante en las consultas por intoxicación, que también involucraban a menores. Esto vale para las consultas registradas por el CIAT en 2010 y 2011, y no permite hablar de una tendencia."
+          "conclusion": "Las benzodiazepinas tienen un peso importante en las intoxicaciones consultadas, y los autores ponen la atención en cuánto y cómo se usan. Esto vale para las consultas al CIAT en 2010 y 2011, y no alcanza para hablar de una tendencia."
         }
-      },
-      "researchgate": {
-        "id": "317447845",
-        "file": true
       },
       "uses": ["mirar-los-psicofarmacos"]
     },
@@ -71930,7 +71842,7 @@
           "El estudio no consideró la gravedad de la enfermedad, su tiempo de evolución ni otros problemas de salud presentes a la vez."
         ],
         "sums": {
-          "conclusion": "Egresar con más de un antipsicótico era casi tan común como egresar con uno solo, algo que los autores consideran elevado. Vale para el Hospital Vilardebó en 2012, y el estudio no consideró la gravedad de la enfermedad ni otros problemas de salud. En 2014 el hospital empezó a pedir que se justificara usar más de dos, pero el trabajo no mide qué cambió.",
+          "conclusion": "Salir del hospital con varios antipsicóticos a la vez era frecuente, pero este estudio no permite establecer por qué. Vale para los egresos del Hospital Vilardebó entre abril y setiembre de 2012, antes de que se pidiera justificar más de dos. Tampoco se consideró la gravedad de la enfermedad ni otros problemas de salud, que quedan sin analizar.",
           "chart": {
             "title": "La quetiapina fue el antipsicótico más recetado al egresar",
             "measure": "Porcentaje de pacientes que recibió cada antipsicótico, solo o combinado, al egresar del Hospital Vilardebó, abril-setiembre de 2012",
@@ -72031,7 +71943,9 @@
           }
         ],
         "limits": [],
-        "sums": {}
+        "sums": {
+          "conclusion": "El desgaste por el trabajo afectaba a una parte de estas maestras, y el agotamiento era un aspecto a destacar. Esto vale para las maestras evaluadas en cuatro colegios de Montevideo, que no se eligieron al azar. Por eso no muestra qué tan frecuente es el síndrome entre las maestras en general."
+        }
       },
       "lang": "en",
       "uses": ["cuidar-a-docentes"]
@@ -72471,7 +72385,7 @@
         "sums": {
           "conclusion": "El desgaste no se vio igual en todos sus aspectos: sentir pocos logros fue mayoritario, mientras muchas personas mostraban poco trato distante. Es un primer acercamiento en cuidados intensivos de un hospital público de Montevideo, con personas que no se sortearon.",
           "chart": {
-            "title": "El agotamiento emocional alto, medio y bajo tuvo porcentajes parecidos",
+            "title": "El agotamiento emocional se repartió en partes parecidas entre tres niveles",
             "measure": "Personal de enfermería de cuidados intensivos según nivel de agotamiento emocional, hospital público de Montevideo",
             "percent": true,
             "rows": [
@@ -75847,7 +75761,7 @@
           "El autor usó el hecho de vivir solo como señal indirecta de vínculos débiles con la familia y las amistades."
         ],
         "sums": {
-          "conclusion": "La tesis analizó 1745 registros policiales de suicidios en Montevideo, de 2002 a 2010. Los relaciona con la economía, la salud y los vínculos, pero sin comparar con otras personas, así que no prueba causas. Según el autor, la recuperación económica del país no revirtió ni detuvo el crecimiento de la tasa.",
+          "conclusion": "La tesis analizó 1.745 registros policiales de suicidios en Montevideo, de 2002 a 2010. Los relaciona con la economía, la salud y los vínculos, pero sin comparar con otras personas, así que no prueba causas. Según el autor, la recuperación económica del país no revirtió ni detuvo el crecimiento de la tasa.",
           "chart": {
             "title": "Entre los hombres mayores, el sector bajo tuvo la tasa más alta",
             "measure": "Muertes por suicidio cada 100.000 hombres de 60 años y más, según sector socioeconómico, Montevideo, promedio 2002-2010",
@@ -84199,12 +84113,12 @@
         "sums": {
           "conclusion": "El desgaste por el trabajo se asoció tanto con aspectos personales como laborales, y su frecuencia cambió según la profesión y el área médica. Vale para los profesionales que respondieron por internet entre 2006 y 2007, y la cifra de Uruguay no queda clara.",
           "chart": {
-            "title": "Entre médicos, hubo más burnout en urgencias y medicina interna",
-            "measure": "Médicos con burnout según especialidad (las más y menos afectadas), 2006-2007",
+            "title": "Entre los médicos, el burnout fue más frecuente en emergencia y medicina interna",
+            "measure": "Porcentaje de médicos con burnout en las especialidades más y menos afectadas, España e Hispanoamérica, 2006-2007",
             "percent": true,
             "rows": [
               {
-                "label": "Urgencias",
+                "label": "Emergencia",
                 "value": 17
               },
               {
@@ -86897,26 +86811,7 @@
         ],
         "limits": [],
         "sums": {
-          "conclusion": "Fumar y tomar alcohol a diario en la vejez pueden variar mucho de una ciudad latinoamericana o caribeña a otra. Las cifras son del año 2000 y de personas de ciudades, y el resumen no permite saber cómo estaba Montevideo.",
-          "chart": {
-            "title": "Buenos Aires superó ampliamente a La Habana y México en consumo diario",
-            "measure": "Personas de 60 años o más que tomaban alcohol a diario, tres ciudades, 2000",
-            "percent": true,
-            "rows": [
-              {
-                "label": "Buenos Aires",
-                "value": 19
-              },
-              {
-                "label": "La Habana",
-                "value": 2.3
-              },
-              {
-                "label": "Ciudad de México",
-                "value": 1.5
-              }
-            ]
-          }
+          "conclusion": "Fumar y tomar alcohol a diario en la vejez pueden variar mucho de una ciudad latinoamericana o caribeña a otra. Las cifras son del año 2000 y de personas de ciudades, y el resumen no permite saber cómo estaba Montevideo."
         }
       },
       "researchgate": {
@@ -89809,11 +89704,11 @@
         "limits": ["Quedaban vacíos de información.", "Muchas veces las pruebas que sostenían las estimaciones eran débiles."],
         "sums": {
           "chart": {
-            "title": "Tres regiones sumaban millones de personas que se inyectaban drogas",
-            "measure": "Millones de personas que se inyectaban drogas, en tres regiones en desarrollo o transición, estimaciones 1998-2003",
+            "title": "Entre tres regiones, Asia meridional y sudoriental tenía la cifra mayor",
+            "measure": "Millones de personas que se inyectaban drogas en tres regiones, estimaciones del período 1998-2003",
             "rows": [
               {
-                "label": "Sur y sudeste de Asia",
+                "label": "Asia del Sur y Sudeste Asiático",
                 "value": 3.3
               },
               {
@@ -89821,7 +89716,7 @@
                 "value": 3.1
               },
               {
-                "label": "Este de Asia y Pacífico",
+                "label": "Asia Oriental y el Pacífico",
                 "value": 2.3
               }
             ]

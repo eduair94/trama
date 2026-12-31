@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { load } from 'cheerio';
 import { z } from 'zod';
-import { EXCEPTIONS, NOT_LINKED, WRONG_SUMS } from '@/content/research-exceptions';
+import { EXCEPTIONS, NOT_LINKED, NOT_TOLD, WRONG_SUMS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
 import {
   ageKeys,
@@ -853,13 +853,20 @@ export function rightPartOf(id: string, { conclusion, chart }: Sums): Sums {
     ...(chart && !wrong.includes('chart') && { chart }),
   };
 }
-/** Writes the conclusion and the chart of the pages that have none yet. A page that is written again begins without them. */
-async function closePages(works: Map<string, Work>, byId: Map<string, Found>) {
-  // One that was found wrong after it was written goes out too, without asking again.
+/** Takes out of the pages already written what a person decided not to tell, without asking the model again. */
+export function leaveOut(works: Map<string, Work>) {
+  for (const id of NOT_TOLD) {
+    const work = works.get(id);
+    if (work) works.set(id, { ...work, digest: null });
+  }
   for (const id of Object.keys(WRONG_SUMS)) {
     const work = works.get(id);
     if (work?.digest?.sums) works.set(id, { ...work, digest: { ...work.digest, sums: rightPartOf(id, work.digest.sums) } });
   }
+}
+/** Writes the conclusion and the chart of the pages that have none yet. A page that is written again begins without them. */
+async function closePages(works: Map<string, Work>, byId: Map<string, Found>) {
+  leaveOut(works);
   const pending = [...works.values()].filter(({ digest, methods }) => digest && !digest.sums && !methods.includes('caso'));
   const pages = (await mapLimit(pending, 12, (work) => readAgain(work, byId.get(work.id)!))).filter((page) => page !== undefined);
   const sums = await sumsOf(pages);

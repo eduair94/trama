@@ -164,10 +164,10 @@ export const clean = (text: string) =>
     .replace(/(\d) ?%/g, '$1\u00a0%')
     .trim();
 
-/** How serious an overdose is, or that it was on purpose, tells a method although the text never says suicide. */
+/** How serious an overdose is, that it was on purpose or that it was about suicide, tells a method although no other rule sees it. */
 const tellsOfOverdose = (text: string) =>
   /\b(?:intoxicacion|sobredosis|envenenamiento)/.test(plain(text)) &&
-  /\b(?:grav|sever|leve|mortal|letal|fatal|intencional|voluntari)/.test(plain(text));
+  /\b(?:grav|sever|leve|mortal|letal|fatal|intencional|voluntari|suicid|autoelimin|autoles)/.test(plain(text));
 /** What is wrong with a sentence about a work, or nothing. */
 export function faultsIn(work: Readable, longest = LONGEST) {
   const known = knownFigures(`${work.title} ${work.text} ${work.year}`);
@@ -177,7 +177,7 @@ export function faultsIn(work: Readable, longest = LONGEST) {
     if (MARKS.test(text)) return 'tiene punto y coma, guion largo o signo de exclamación';
     if (text.length > longest) return `tiene ${text.length} letras y no puede pasar de ${longest}`;
     if (work.isHarmful(text)) return 'nombra lo que un texto sobre suicidio no debe nombrar';
-    if (tellsOfOverdose(text)) return 'cuenta qué tan grave es una intoxicación, o que fue a propósito';
+    if (tellsOfOverdose(text)) return 'cuenta qué tan grave es una intoxicación, o la une con el suicidio';
     if (isAcceptance(text, work.title)) return 'cuenta que alguien acepta el suicidio';
     return text.length > 10 ? '' : 'está vacía';
   };
