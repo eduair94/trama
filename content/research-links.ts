@@ -45,6 +45,8 @@ export const MOVED: Record<string, string> = {
   'openalex:W2341394586': 'https://www.scielo.edu.uy/j/ode/a/gXfdzKDNvsCjzSrVLyFhZhv/?lang=es',
   'openalex:W1485712387': 'https://www.scielo.edu.uy/j/ruc/a/q45LcRPvPhCjc9Gs63vrsNj/?lang=es',
   'openalex:W2530443533': 'https://www.scielo.edu.uy/j/rumi/a/9KggvPsFJHJmJQ4JcYM3JdK/?lang=es',
+  // Its repository only answers on a port without https: its record in the national library of theses of Brazil.
+  BR_40ffedad96d6d0417d33e470458ba874: 'https://bdtd.ibict.br/vufind/Record/UCPe_40ffedad96d6d0417d33e470458ba874',
   // Its DOI was printed and never registered.
   'openalex:W7239435717': 'https://ojs.kaunokolegija.lt/index.php/HESDIA/article/view/807',
 };

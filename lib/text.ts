@@ -46,7 +46,7 @@ export function languageOf(text: string, said = 'es') {
   const [es, en, pt] = [
     count(/^(?:el|la|los|las|del|en|y|una|un|con|para|por|al|su)$/),
     count(/^(?:the|of|and|in|for|with|an|on|from|to|by|among)$/),
-    count(/^(?:o|os|da|das|dos|na|no|nas|nos|em|e|uma|um|com|sem|ao)$/),
+    count(/^(?:o|os|da|das|dos|na|no|nas|em|e|uma|um|com|sem|ao)$/),
   ];
   if (!es && !en && !pt) return said;
   return en > es && en > pt ? 'en' : pt > es ? 'pt' : 'es';

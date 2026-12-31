@@ -888,7 +888,7 @@ export function merge(found: Found[]): Found[] {
       // The journal knows where its article is today.
       if (isOfMedical(record) && DROPPED.test(known.url)) known.url = record.url;
       // Only between repositories: the one of an author may date the article by its draft, and the journal knows.
-      const isDated = isFromAbroad(record) && !isOfOurs(known) && !isFromAbroad(known);
+      const isDated = isFromAbroad(record) && [known.id, ...known.also].some((id) => rankOf(id) > RANK.UY! && rankOf(id) < ABROAD);
       if (!isDated && Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
       // A thesis keeps its university; an article reads better with its journal.
       // In ResearchGate the author writes the journal by hand: it counts when no catalog said it.

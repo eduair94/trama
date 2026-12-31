@@ -234,6 +234,7 @@ describe('reading the catalogs', () => {
       ...WORKS[0]!,
       id: 'researchgate:7',
       title: 'Perfil de egreso de usuarios en sala',
+      lang: undefined,
       about: 'Estudia cuánto duran las internaciones.',
       url: 'https://doi.org/10.13140/rg.2.2.1',
       themes: ['servicios'],
@@ -397,6 +398,7 @@ describe('reading the catalogs', () => {
     expect(languageOf('O sofrimento psíquico dos trabalhadores da saúde')).toBe('pt');
     expect(languageOf('Manual de aplicación, corrección e interpretación')).toBe('es');
     expect(languageOf('Cannabis policy', 'en')).toBe('en');
+    expect(languageOf('Primero, no nos aportó un solo centésimo')).toBe('es');
   });
   test('the archive of the psychiatry journal: studies with their issue, and not its editorials', () => {
     const works = fromJournal(
@@ -483,6 +485,8 @@ describe('one list out of four', () => {
     // The repository of an author gave 2020 to an article of 2023.
     expect(merge([found({ id: 'pubmed:1', year: 2023 }), { ...abroad, year: 2020 }])).toMatchObject([{ id: 'pubmed:1', year: 2023 }]);
     expect(merge([found({ year: 2023 }), { ...abroad, year: 2020 }])).toMatchObject([{ id: 'UY_1', year: 2020 }]);
+    const dated = [found({ year: 2023 }), found({ id: 'pubmed:1', year: 2023 }), { ...abroad, year: 2020 }];
+    expect(merge(dated)).toMatchObject([{ id: 'UY_1', year: 2023 }]);
   });
   test('a letter or a city of difference is the same work, and another part is not', () => {
     const title = 'Prescripción de psicofármacos al egreso hospitalario durante el período de abril a setiembre de 2022';
