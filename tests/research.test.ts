@@ -97,6 +97,12 @@ describe('reading the catalogs', () => {
     const abroad = { title: 'Uno', formats: ['article'], urls: [{ url: 'https://ejemplo.es/1' }], rawData: {} };
     expect(['ES_abc', 'AR_abc'].map((id) => fromNetwork({ ...abroad, id })[0]!.id)).toEqual(['es-abc', 'AR_abc']);
     expect(fromNetwork({ id: 'UY_x', title: 'Sin enlace', formats: ['article'], rawData: {} })).toEqual([]);
+    const urlOf = (...urls: string[]) => fromNetwork({ ...abroad, id: 'AR_1', urls: urls.map((url) => ({ url })) })[0]!.url;
+    expect(urlOf('http://revista.ar/index.php/ICS/issue/archive', 'http://repositorio.ar/handle/1')).toBe(
+      'https://repositorio.ar/handle/1',
+    );
+    expect(urlOf('http://tede.br:8080/jspui/handle/914')).toBe('http://tede.br:8080/jspui/handle/914');
+    expect(fromNetwork({ ...abroad, id: 'CL_1', rawData: { author_facet: ['Prueba,Ana,'] } })[0]!.authors).toEqual(['Ana Prueba']);
   });
   test('a work of a repository abroad counts when it names the country, and a city of Brazil is not it', () => {
     const said = (abstract: string) => isAboutUruguay({ title: 'Suicidio y territorio', abstract, keywords: [] });
@@ -389,6 +395,8 @@ describe('reading the catalogs', () => {
     expect(languageOf('Perfil de egreso de usuarios en sala')).toBe('es');
     expect(languageOf('The use of clozapine in Uruguay')).toBe('en');
     expect(languageOf('O sofrimento psíquico dos trabalhadores da saúde')).toBe('pt');
+    expect(languageOf('Manual de aplicación, corrección e interpretación')).toBe('es');
+    expect(languageOf('Cannabis policy', 'en')).toBe('en');
   });
   test('the archive of the psychiatry journal: studies with their issue, and not its editorials', () => {
     const works = fromJournal(
@@ -470,6 +478,11 @@ describe('one list out of four', () => {
       { id: 'openalex:W2', where: 'Una revista' },
     ]);
     expect(merge([abroad, found({ id: 'researchgate:3' })])).toMatchObject([{ id: 'AR_1', also: ['researchgate:3'] }]);
+    const journal = found({ id: 'openalex:W2', where: 'Una revista' });
+    expect(merge([found({}), journal, abroad])).toMatchObject([{ id: 'UY_1', where: 'Una revista' }]);
+    // The repository of an author gave 2020 to an article of 2023.
+    expect(merge([found({ id: 'pubmed:1', year: 2023 }), { ...abroad, year: 2020 }])).toMatchObject([{ id: 'pubmed:1', year: 2023 }]);
+    expect(merge([found({ year: 2023 }), { ...abroad, year: 2020 }])).toMatchObject([{ id: 'UY_1', year: 2020 }]);
   });
   test('a letter or a city of difference is the same work, and another part is not', () => {
     const title = 'Prescripción de psicofármacos al egreso hospitalario durante el período de abril a setiembre de 2022';
@@ -645,6 +658,7 @@ describe('our sentence about a work', () => {
       'Drowning suicide',
       'Suicidio por ahogamiento',
       'Suicidio con armas',
+      'Suicidio con agroquímicos',
       'Estudio de suicidios consumados',
       'Intentos fallidos',
       'El desencadenante más frecuente fueron las discusiones',
@@ -819,6 +833,7 @@ test('a document that tells methods of suicide is not linked, only the page of i
   expect(works).toHaveLength(NOT_LINKED.size);
   for (const work of works) {
     expect(work.file, work.id).toBeUndefined();
+    expect(work.url, work.id).not.toMatch(/\.pdf\b|\/download\/|\/bitstream/i);
     expect(placesOf(work), work.id).toEqual([{ href: work.url, label: 'Leer el trabajo original' }]);
   }
 });

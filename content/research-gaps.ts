@@ -445,7 +445,7 @@ export const GAPS: Gap[] = [
       { label: 'que siguen a las personas en el tiempo', filters: { tema: 'consumo', metodo: 'seguimiento' }, atMost: 7 },
     ],
     found:
-      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los que tienen grupo de comparación, cuatro tratan de prevenir en escuelas y liceos, tres de ellos con el mismo programa, y uno prueba un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que empezó con 22 participantes por varias sustancias y volvió a ver a 18 al año, y tres para dejar de fumar. En el Vilardebó, veintidós de cuarenta personas internadas por consumo de alcohol, solo o con otras sustancias, estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
+      'El consumo es de lo más estudiado, sobre todo cuánta gente consume y qué cambió con la regulación del cannabis. De los trabajos con grupo de comparación, cuatro tratan de prevenir en escuelas y liceos. Tres de esos cuatro evalúan el mismo programa y pueden contar los mismos estudios. Otro prueba un taller de teatro con adolescentes privados de libertad. De los tratamientos hay descripciones y muy pocos resultados: encontramos uno ambulatorio que empezó con 22 participantes por varias sustancias y volvió a ver a 18 al año, y tres para dejar de fumar. En el Vilardebó, veintidós de cuarenta personas internadas por consumo de alcohol, solo o con otras sustancias, estaban disconformes con la atención, y dieciséis pedían que las escucharan más.',
     works: [
       'UY_d2af9661ea68448741cf80c4b90a4acb',
       'spu:2022-abordar-a-la-persona-entre-trayectorias-alcoholicas-y',

@@ -102,7 +102,8 @@ interface NetworkRecord {
 export function fromNetwork(record: NetworkRecord): Found[] {
   const format = NETWORK_FORMATS[record.formats?.[0] ?? ''];
   const urls = (record.urls ?? []).map(({ url }) => url).filter((url) => /^https?:/.test(url));
-  const url = urls.find((candidate) => /hdl\.handle\.net/.test(candidate)) ?? urls[0];
+  // Some records give first the list of issues of the journal.
+  const url = urls.find((one) => /hdl\.handle\.net/.test(one)) ?? urls.find((one) => !/\/issue\/(?:archive|current)/.test(one)) ?? urls[0];
   if (!format || !url || !record.title) return [];
   const { description = '', author_facet = [], topic = [], publishDate = [], instname_str = '' } = record.rawData;
   return [
@@ -110,11 +111,12 @@ export function fromNetwork(record: NetworkRecord): Found[] {
       id: idOf(record.id),
       doi: doiOf(urls.find((candidate) => /doi\.org/.test(candidate))),
       title: tidy(record.title),
-      authors: author_facet.map((name) => name.split(', ').reverse().join(' ')),
+      authors: author_facet.map((name) => name.split(/,\s*/).reverse().join(' ').trim()),
       year: Number(publishDate[0]?.slice(0, 4)),
       format,
       where: instname_str,
-      url: url.replace(/^http:/, 'https:'),
+      // A server on a port of its own seldom answers on https.
+      url: url.replace(/^http:(?=\/\/[^/:]+(?:\/|$))/, 'https:'),
       lang: record.languages?.[0]?.slice(0, 2) === 'en' ? 'en' : record.languages?.[0]?.slice(0, 2) === 'po' ? 'pt' : 'es',
       abstract: tidy(description.replace(AFFILIATIONS, '')),
       keywords: topic,
@@ -700,13 +702,18 @@ export function fromMedical(xml: string): Found[] {
 }
 async function readMedical() {
   const works: Found[] = [];
+  let left = 0;
   let next: string | undefined = 'metadataPrefix=oai_dc';
   while (next) {
     const xml: string = await patiently(() => fetchText(`${MEDICAL}/oai?verb=ListRecords&${next}`, undefined, 60_000));
     works.push(...fromMedical(xml));
-    const token = load(xml, { xml: true })('resumptionToken').text().trim();
-    next = token && `resumptionToken=${encodeURIComponent(token)}`;
+    const $ = load(xml, { xml: true });
+    const token = $('resumptionToken');
+    // The first page says how many records there are in all.
+    left = (left || Number(token.attr('completeListSize') ?? 0)) - $('record').length;
+    next = token.text().trim() && `resumptionToken=${encodeURIComponent(token.text().trim())}`;
   }
+  if (left > 0) throw new Error(`faltan ${left} registros`);
   return works;
 }
 
@@ -796,10 +803,12 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
 // One list out of all
 
 /** Any other start is the country of a repository abroad. */
+const ABROAD = 5;
 const RANK: Record<string, number> = { UY: 0, spu: 1, pubmed: 2, openalex: 3, rmu: 4, researchgate: 6 };
-const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? 5;
+const rankOf = (id: string) => RANK[/^[A-Za-z]+/.exec(id)?.[0] ?? ''] ?? ABROAD;
 
 const isOfOurs = ({ id }: { id: string }) => id.startsWith('UY');
+const isFromAbroad = ({ id }: { id: string }) => rankOf(id) === ABROAD;
 const isOfMedical = ({ id }: { id: string }) => id.startsWith('rmu:');
 const isOfResearchGate = ({ id }: { id: string }) => id.startsWith('researchgate:');
 
@@ -878,10 +887,14 @@ export function merge(found: Found[]): Found[] {
       if (record.researchgate && !known.researchgate?.file) known.researchgate = record.researchgate;
       // The journal knows where its article is today.
       if (isOfMedical(record) && DROPPED.test(known.url)) known.url = record.url;
-      if (Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
+      // Only between repositories: the one of an author may date the article by its draft, and the journal knows.
+      const isDated = isFromAbroad(record) && !isOfOurs(known) && !isFromAbroad(known);
+      if (!isDated && Math.abs(known.year - record.year) > 2) known.year = Math.min(known.year, record.year);
       // A thesis keeps its university; an article reads better with its journal.
       // In ResearchGate the author writes the journal by hand: it counts when no catalog said it.
-      const isBetter = known.format === 'articulo' && isOfOurs(known) && !(isOfResearchGate(record) && withJournal.has(known));
+      // A repository abroad says its own name, not the one of the journal.
+      const isBetter =
+        known.format === 'articulo' && isOfOurs(known) && !isFromAbroad(record) && !(isOfResearchGate(record) && withJournal.has(known));
       if (record.where && (isBetter || !known.where)) {
         known.where = record.where;
         withJournal.add(known);
@@ -967,7 +980,7 @@ export const card = (work: Found, index: number) =>
 
 /** A method, a note, what "triggered" it as if it were a cause, or suicide called an epidemic. The net of `check.ts` reads Spanish prose; these are titles, and also come in English. */
 const METHOD =
-  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemi[ac]s?\b|desencaden|detonante|\btrigger/;
+  /notas? (?:de despedida|suicidas?)|suicide notes?|\bhanging\b|firearm|\bguns?\b|gunshot|suicid\w*(?: \w+){0,3} armas?\b|drown|ahogamiento|ahogad[ao]s?\b|charcoal|immolat|inmolac|poison|overdose|intoxicaci|envenena|cianuro|cyanide|paracetamol|acetaminophen|pesticid|plaguicid|agroquimic|agrotoxic|jump(?:ing|ed)? from|quemadura|\bburns?\b|hara.?kiri|epidemi[ac]s?\b|desencaden|detonante|\btrigger/;
 /** Whether a text of ours or a title says what a text about suicide must not say. */
 export const isHarmful = (text: string, work: Found, isAbout = isAboutSuicide(textOf(work))) =>
   isAbout &&
@@ -1017,7 +1030,10 @@ export function candidatesOf(found: Found[]) {
   const dois = new Set(hidden.map(({ doi }) => doi).filter(Boolean));
   const titles = new Set(hidden.map(({ title }) => titleKey(title)));
   const isOut = ({ id, doi, title }: Found) => Object.hasOwn(EXCEPTIONS, id) || dois.has(doi) || titles.has(titleKey(title));
-  return merge(found.filter((record) => !isOut(record))).filter(mayBelong);
+  // The catalogs give the language of the document, and what a page marks is its title.
+  return merge(found.filter((record) => !isOut(record)))
+    .filter(mayBelong)
+    .map((work) => ({ ...work, lang: languageOf(work.title, work.lang) }));
 }
 
 /** What the model says of each work. It may skip one: those are asked again, once a run, and not answered from what is stored. */
@@ -1156,6 +1172,7 @@ export function refresh(known: Known, candidates: Found[]) {
       ...factsOf(source),
       id: source.id,
       url,
+      lang: source.lang === 'es' ? undefined : source.lang,
       about: isBad ? '' : work.about,
       ...(was.length && { was }),
       ...(researchgate && { researchgate }),

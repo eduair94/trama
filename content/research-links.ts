@@ -7,6 +7,8 @@ export const MOVED: Record<string, string> = {
   // A chapter that ResearchGate alone lists: the page of its book in Colibrí. Its file is not linked (`NOT_LINKED`).
   'researchgate:346057495': 'https://hdl.handle.net/20.500.12008/24204',
   // Revista Médica del Uruguay
+  // The catalog gives its file, which is not linked (`NOT_LINKED`).
+  'openalex:W2112060735': 'https://revista.rmu.org.uy/index.php/rmu/article/view/598',
   'openalex:W4293175805': 'https://revista.rmu.org.uy/index.php/rmu/article/view/886',
   'openalex:W4205584550': 'https://revista.rmu.org.uy/index.php/rmu/article/view/842',
   'openalex:W4293175816': 'https://revista.rmu.org.uy/index.php/rmu/article/view/882',

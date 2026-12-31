@@ -84,6 +84,11 @@ export const EXCEPTIONS: Record<string, Exception> = {
   'researchgate:361795779': 'same-work',
   // The same study with its title in Spanish: the record that our pages cite stays.
   'researchgate:283491176': 'same-work',
+  // Records of repositories abroad with the title in another language: the same address, DOI or people studied.
+  BR_7ba32b63c3be04b363f9892617512c85: 'same-work',
+  BR_7c6a63245244c120171c66214948e832: 'same-work',
+  BR_987caf5bb23f2a5bc07bd62eae0dfd44: 'same-work',
+  AR_99035a22699b2c328c3b7ba84d4f4087: 'same-work',
   // A survey of carers of a town of Spain, that a journal of Uruguay published. Only the whole document says where.
   'openalex:W2972990266': 'other-country',
   UY_321669e3d5ca58e57fee176cb1e1f22e: 'other-country',

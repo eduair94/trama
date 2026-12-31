@@ -83,8 +83,9 @@ export const ThemeCounts = ({ rows }: { rows: { theme: ThemeKey; all: number; re
 export const CatalogBox = ({ children, className }: { children?: ReactNode; className?: string }) => (
   <Box title="Qué cuenta este catálogo" tone="wash" className={cx(className)}>
     <p>
-      {thousands(WORKS.length)} trabajos sobre Uruguay publicados desde 2000. Salen de los repositorios de las universidades, PubMed,
-      OpenAlex, la Revista de Psiquiatría del Uruguay y ResearchGate, leídos el <Day day={RESEARCH.checkedOn} long />.
+      {thousands(WORKS.length)} trabajos sobre Uruguay publicados desde 2000. Salen de los repositorios de las universidades, del país y de
+      otros, PubMed, OpenAlex, la Revista de Psiquiatría del Uruguay, la Revista Médica del Uruguay y ResearchGate, leídos el{' '}
+      <Day day={RESEARCH.checkedOn} long />.
     </p>
     <p>
       <strong>Que no figure no prueba que no exista.</strong> No entran los trabajos finales de grado, lo que no está en esos catálogos ni

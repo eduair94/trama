@@ -8,9 +8,9 @@
     "journal": 198,
     "medical": 787,
     "researchgate": 4771,
-    "candidates": 4169
+    "candidates": 4165
   },
-  "withheld": 19,
+  "withheld": 20,
   "works": [
     {
       "id": "pubmed:42862103",
@@ -1511,7 +1511,6 @@
       "format": "articulo",
       "where": "Motricidade",
       "url": "https://doi.org/10.6063/motricidade.44525",
-      "lang": "pt",
       "shared": true,
       "themes": ["trabajo"],
       "ages": [],
@@ -1702,7 +1701,8 @@
         ],
         "limits": []
       },
-      "file": "https://suhm.uy/revista/index.php/suhm/article/download/103/261"
+      "file": "https://suhm.uy/revista/index.php/suhm/article/download/103/261",
+      "lang": "pt"
     },
     {
       "id": "openalex:W7252802039",
@@ -2005,7 +2005,8 @@
         ],
         "limits": []
       },
-      "file": "https://ojs.fhce.edu.uy/index.php/revantroetno/article/download/2572/3915"
+      "file": "https://ojs.fhce.edu.uy/index.php/revantroetno/article/download/2572/3915",
+      "lang": "pt"
     },
     {
       "id": "researchgate:400376232",
@@ -2274,7 +2275,6 @@
       "format": "articulo",
       "where": "Revista de Derechos Humanos",
       "url": "https://doi.org/10.59709/ddhh.2026.8.1",
-      "lang": "en",
       "themes": ["servicios"],
       "ages": [],
       "groups": ["internacion"],
@@ -5107,7 +5107,6 @@
       "format": "articulo",
       "where": "Apex Program University of the Republic",
       "url": "https://doi.org/10.70523/13.13.1",
-      "lang": "en",
       "themes": ["suicidio"],
       "ages": [],
       "groups": ["familiares"],
@@ -5437,7 +5436,8 @@
         ],
         "limits": []
       },
-      "file": "https://odon.edu.uy/ojs/index.php/ode/article/download/858/1440"
+      "file": "https://odon.edu.uy/ojs/index.php/ode/article/download/858/1440",
+      "lang": "en"
     },
     {
       "id": "openalex:W7136061146",
@@ -6775,7 +6775,6 @@
       "format": "articulo",
       "where": "Psicologia e Saber Social",
       "url": "https://www.e-publicacoes.uerj.br/psi-sabersocial/article/view/100203",
-      "lang": "pt",
       "themes": ["trabajo"],
       "ages": [],
       "groups": ["personal-de-salud"],
@@ -6875,7 +6874,6 @@
       "format": "articulo",
       "where": "Anales de la Facultad de Medicina",
       "url": "https://doaj.org/article/7a8f9bd519e54f6ea76764271bcc1837",
-      "lang": "pt",
       "themes": ["depresion-ansiedad", "suicidio", "bienestar"],
       "ages": [],
       "groups": [],
@@ -9620,7 +9618,6 @@
       "format": "articulo",
       "where": "Retos",
       "url": "https://doi.org/10.47197/retos.v73.117409",
-      "lang": "en",
       "themes": ["trabajo", "depresion-ansiedad"],
       "ages": ["adolescencia", "jovenes", "adultos"],
       "groups": [],
@@ -10088,7 +10085,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W4412182993",
@@ -10099,7 +10097,6 @@
       "format": "articulo",
       "where": "Ciencias Psicológicas",
       "url": "https://doi.org/10.22235/cp.v19i2.4401",
-      "lang": "en",
       "themes": ["bienestar"],
       "ages": ["adolescencia"],
       "groups": ["estudiantes"],
@@ -11388,7 +11385,8 @@
           "El autor afirma que no hay estadísticas específicas sobre el consumo de alcohol en adultos mayores."
         ]
       },
-      "file": "https://www.cnps.cl/index.php/cnps/article/download/600/694"
+      "file": "https://www.cnps.cl/index.php/cnps/article/download/600/694",
+      "lang": "pt"
     },
     {
       "id": "pubmed:40238570",
@@ -12646,7 +12644,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "pubmed:40393091",
@@ -13853,7 +13852,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W4414394354",
@@ -15041,7 +15041,6 @@
       "format": "articulo",
       "where": "Revista de Derechos Humanos",
       "url": "https://doi.org/10.59709/ddhh.2025.7.2",
-      "lang": "en",
       "themes": ["suicidio", "servicios"],
       "ages": [],
       "groups": [],
@@ -15944,7 +15943,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W4414946378",
@@ -16130,7 +16130,8 @@
         "limits": [
           "Los autores plantean que faltan estudios que revisen las formas de trabajo y actualicen la clasificación de los trastornos psicomotores."
         ]
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W4417424765",
@@ -18150,7 +18151,7 @@
       "format": "tesis",
       "where": "",
       "url": "https://www.nusl.cz/ntk/nusl-541465",
-      "lang": "cs",
+      "lang": "en",
       "shared": true,
       "themes": ["consumo"],
       "ages": ["adolescencia"],
@@ -20733,7 +20734,7 @@
       "id": "CL_f11324be87a6ecea8347c2d418f62a08",
       "about": "Estudia el estrés y el malestar del personal de un hospital público de Montevideo de referencia para covid, y la intervención de apoyo realizada.",
       "title": "Intervención institucional en hospital referente Covid-19, análisis mixto de niveles de estrés y sintomatología psicopatológica",
-      "authors": ["Vales,Lisandro", "Bazterrica,Amparo", "Falero,Sandra", "Romero,Gisella"],
+      "authors": ["Lisandro Vales", "Amparo Bazterrica", "Sandra Falero", "Gisella Romero"],
       "year": 2024,
       "format": "articulo",
       "where": "Agencia Nacional de Investigación y Desarrollo",
@@ -21265,7 +21266,8 @@
           "Muchas participantes abandonaron, en parte por la pandemia.",
           "La muestra no representa a todas las maestras: participaron voluntarias y quedaron fuera, entre otras, quienes tenían trastornos psicológicos."
         ]
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W4400536537",
@@ -24380,52 +24382,6 @@
       "file": "https://sleep.biomedcentral.com/counter/pdf/10.1186/s41606-023-00093-1"
     },
     {
-      "id": "AR_99035a22699b2c328c3b7ba84d4f4087",
-      "about": "Estudia cómo el distanciamiento social durante la pandemia influyó en la actividad física y el bienestar mental de personas en Uruguay.",
-      "title": "Atividade Física e bem-estar mental durante o distanciamento social da pandemia de COVID-19",
-      "authors": ["Marcela Alves Sanseverino", "Victor Matheus Lopes Martinez", "Luis Eduardo Wearick-Silva", "Renata L. Bona"],
-      "year": 2023,
-      "format": "articulo",
-      "where": "Universidad Nacional de La Plata",
-      "url": "https://sedici.unlp.edu.ar/handle/10915/159620",
-      "themes": ["pandemia", "bienestar"],
-      "ages": ["jovenes"],
-      "groups": [],
-      "methods": ["encuesta"],
-      "departments": [],
-      "digest": {
-        "answer": "Durante el distanciamiento por la pandemia de COVID-19 aumentó la inactividad física en las personas encuestadas. El estudio encontró un impacto negativo en el bienestar mental de quienes se volvieron inactivas en ese período.",
-        "did": "Durante el distanciamiento, 511 personas de los 19 departamentos de Uruguay respondieron un cuestionario por internet. El 69,1 % eran mujeres y el 43,4 % tenía entre 18 y 24 años.",
-        "found": [
-          {
-            "text": "La inactividad física aumentó, y quienes dejaron de estar activas vieron afectado su bienestar mental.",
-            "quote": "Los resultados mostraron un aumento de la inactividad física y un impacto negativo en el bienestar mental de quienes se volvieron inactivos durante el período de distanciamiento."
-          },
-          {
-            "text": "Los autores concluyen que las medidas de distanciamiento dañaron la salud física y mental de la población.",
-            "quote": "las medidas de distanciamiento causaron daños a la salud física y mental de la población"
-          },
-          {
-            "text": "Los autores plantean que hacen falta medidas que incentiven la actividad física.",
-            "quote": "siendo necesaria la implementación de medidas que incentiven la práctica de AF"
-          }
-        ],
-        "adds": [
-          {
-            "kind": "entender",
-            "text": "Relaciona el abandono de la actividad física durante el distanciamiento con un peor bienestar mental en las personas encuestadas.",
-            "audience": ["personas", "equipos"]
-          },
-          {
-            "kind": "prevenir",
-            "text": "Señala que, ante medidas de distanciamiento, conviene prestar atención a las personas que dejan de hacer actividad física.",
-            "audience": ["decisiones", "equipos"]
-          }
-        ],
-        "limits": []
-      }
-    },
-    {
       "id": "openalex:W4322495897",
       "title": "Ayahuasca in Uruguay",
       "about": "Describe la presencia de la ayahuasca en Uruguay y los debates legales, mediáticos y de salud pública en torno a algunos casos.",
@@ -24742,6 +24698,93 @@
       }
     },
     {
+      "id": "pubmed:36697127",
+      "title": "Burden of disease due to amphetamines, cannabis, cocaine, and opioid use disorders in South America, 1990-2019: a systematic analysis of the Global Burden of Disease Study 2019",
+      "about": "Estima la carga de enfermedad por trastornos por consumo de drogas en los países de América del Sur.",
+      "authors": [
+        "João M Castaldelli-Maia",
+        "Yuan-Pang Wang",
+        "Andre R Brunoni",
+        "Andre Faro",
+        "Rafael A Guimarães",
+        "Giancarlo Lucchetti",
+        "Miquel Martorell",
+        "Rafael S Moreira",
+        "Kevin Pacheco-Barrios",
+        "Jefferson A B Rodriguez",
+        "Leonardo Roever",
+        "Diego A S Silva",
+        "Marcos R Tovani-Palone",
+        "Pascual R Valdez",
+        "Ivan R Zimmermann",
+        "Garland T Culbreth",
+        "Simon I Hay",
+        "Christopher J L Murray",
+        "Isabela M Bensenor"
+      ],
+      "year": 2023,
+      "format": "articulo",
+      "where": "The lancet. Psychiatry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36697127/",
+      "lang": "en",
+      "shared": true,
+      "themes": ["consumo"],
+      "ages": [],
+      "groups": [],
+      "methods": ["registros"],
+      "departments": [],
+      "digest": {
+        "isWhole": true,
+        "answer": "En Sudamérica, el trastorno por consumo de opioides (como la heroína y algunos analgésicos) causó en 2019 la mayor carga entre las drogas estudiadas. Uruguay quedó tercero en la región en carga por anfetaminas (un tipo de estimulantes) y por cocaína.",
+        "did": "Analizaron estimaciones del estudio Carga Mundial de Enfermedad 2019 para 12 países de Sudamérica, de 1990 a 2019, sobre anfetaminas, cannabis, cocaína y opioides. Midieron la carga: los años de vida sana perdidos por muerte temprana o por vivir con discapacidad.",
+        "found": [
+          {
+            "text": "Los autores no encontraron un aumento de la carga por cannabis en Uruguay, el país de la región que más lo despenalizó.",
+            "quote": "We did not find an increase in CAD burden in Uruguay, the country with the highest degree of cannabis decriminalisation in the region."
+          },
+          {
+            "text": "Chile y Uruguay tuvieron las tasas más altas de años perdidos por muerte temprana asociada al trastorno por consumo de opioides.",
+            "quote": "Between 1999 and 2019, Chile and Uruguay showed higher YLL rates for OUD than other countries in the region"
+          },
+          {
+            "text": "En general, los varones tuvieron más carga que las mujeres, sobre todo por cocaína y cannabis. En opioides no hubo diferencia.",
+            "quote": "The overall burden of substance use disorders was higher in males than in females, mainly because of cocaine use disorder and CAD"
+          },
+          {
+            "text": "La carga por cocaína se estabilizó y luego bajó en la región. Los autores creen que probablemente refleja el éxito de programas nacionales de tratamiento.",
+            "quote": "The decrease in the burden of cocaine use disorder probably reflects the success of national standardised treatment programmes."
+          }
+        ],
+        "adds": [
+          {
+            "kind": "medir",
+            "text": "Permite comparar la carga de Uruguay por cuatro tipos de drogas con la de otros 11 países sudamericanos a lo largo de 30 años.",
+            "audience": ["decisiones", "investigacion"]
+          },
+          {
+            "kind": "derechos",
+            "text": "Aporta datos al debate sobre la regulación del cannabis: sus estimaciones no apoyan un vínculo entre despenalizar y que suba la carga.",
+            "audience": ["decisiones"]
+          },
+          {
+            "kind": "prevenir",
+            "text": "Señala que en Uruguay conviene vigilar las muertes asociadas a opioides y la carga por anfetaminas y cocaína.",
+            "audience": ["equipos", "decisiones"]
+          }
+        ],
+        "limits": [
+          "Los resultados son estimaciones de modelos y dependen de los datos disponibles en cada país.",
+          "Las estimaciones podrían no recoger cambios recientes, porque los países demoran en informar sus datos de salud.",
+          "Los registros de muertes no suelen incluir análisis de varias drogas. Las encuestas nacionales se hacen sólo cada 3 a 5 años."
+        ]
+      },
+      "file": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870787/",
+      "researchgate": {
+        "id": "367453505",
+        "file": true
+      }
+    },
+    {
       "id": "openalex:W4366703707",
       "title": "Cambiar para que todo siga igual: mujeres y psicofármacos en Uruguay",
       "about": "Revisa investigaciones sobre la prescripción y el consumo de psicofármacos en mujeres de Montevideo y su vínculo con los roles de género.",
@@ -25046,44 +25089,6 @@
       },
       "digest": null,
       "isLate": true
-    },
-    {
-      "id": "BR_7ba32b63c3be04b363f9892617512c85",
-      "about": "Analiza por qué persiste la prescripción y el consumo de psicofármacos en mujeres de Montevideo, a partir de investigaciones cualitativas.",
-      "title": "Changing to keep everything the same: women and psychotropic drugs in Uruguay",
-      "authors": ["Andrea Bielli", "María Pilar Bacci Mañaricua", "Gabriela Bruno Cámares", "Nancy Calisto Slobodjan"],
-      "year": 2023,
-      "format": "articulo",
-      "where": "Universidade Federal de Santa Catarina (UFSC)",
-      "url": "https://periodicos.ufsc.br/index.php/ref/article/view/93197",
-      "themes": ["medicacion"],
-      "ages": [],
-      "groups": ["mujeres"],
-      "methods": ["cualitativo"],
-      "departments": ["Montevideo"],
-      "digest": {
-        "answer": "En Uruguay, sigue visto como algo normal que las mujeres tomen psicofármacos (medicamentos que actúan sobre la mente). Las autoras o los autores lo vinculan con los roles y expectativas de género y con situaciones económicas y sociales adversas.",
-        "did": "Revisaron tres investigaciones cualitativas (basadas en relatos y significados, no en cifras) hechas en Uruguay entre 2013 y 2019. Trataban sobre la receta y el consumo de benzodiazepinas (calmantes) y antidepresivos en Montevideo.",
-        "found": [
-          {
-            "text": "Que el problema se conozca más no terminó con la idea de que es normal que las mujeres tomen estos medicamentos.",
-            "quote": "a pesar de la visibilización de esta problemática"
-          }
-        ],
-        "adds": [
-          {
-            "kind": "entender",
-            "text": "Ayuda a ver el consumo de calmantes y antidepresivos en mujeres en relación con el género y las condiciones de vida.",
-            "audience": ["personas", "equipos"]
-          },
-          {
-            "kind": "atender",
-            "text": "Pone en discusión por qué los servicios de salud identifican a las mujeres como las pacientes típicas de estos tratamientos.",
-            "audience": ["equipos", "decisiones"]
-          }
-        ],
-        "limits": []
-      }
     },
     {
       "id": "pubmed:36935590",
@@ -27476,62 +27481,6 @@
       }
     },
     {
-      "id": "BR_7c6a63245244c120171c66214948e832",
-      "about": "Estudia las violencias institucionales que viven personas que consumen pasta base en Montevideo.",
-      "title": "Institutional violence against users of cocaine base paste in Uruguay",
-      "authors": ["Marcelo Rossal"],
-      "year": 2023,
-      "format": "articulo",
-      "where": "Universidade de Brasília (UnB)",
-      "url": "https://periodicos.unb.br/index.php/abya/article/view/46978",
-      "lang": "pt",
-      "themes": ["consumo"],
-      "ages": [],
-      "groups": [],
-      "methods": ["cualitativo"],
-      "departments": ["Montevideo"],
-      "digest": {
-        "answer": "Las personas que usan pasta base de cocaína en Montevideo sufren distintas violencias. El trabajo señala castigos cotidianos de la Policía, un sistema penal de actuación casi sumaria y un fuerte estigma.",
-        "did": "Describieron las violencias hacia personas que usan pasta base en Montevideo. Las relacionaron con las leyes uruguayas y con el papel del Estado.",
-        "found": [
-          {
-            "text": "La Policía castiga a diario a estas personas con base en la Ley de Faltas, que sanciona infracciones.",
-            "quote": "la Policía los castiga cotidianamente en base a la Ley de Faltas."
-          },
-          {
-            "text": "El sistema penal les aplica una justicia casi sumaria, es decir, muy abreviada.",
-            "quote": "el sistema penal uruguayo imparte “justicia” en formas casi sumarias"
-          },
-          {
-            "text": "El estigma, una marca social negativa, hace que se las trate como culpables más allá de lo que hagan.",
-            "quote": "Sumidos en un estigma que los hace, más allá de sus acciones, actores culpables"
-          },
-          {
-            "text": "Según el trabajo, la Ley de Faltas no contradice la ley que regula el cannabis, sino que es su otra cara.",
-            "quote": "Ésta no es contradictoria con la Ley de Regulación de Cannabis"
-          }
-        ],
-        "adds": [
-          {
-            "kind": "derechos",
-            "text": "Muestra cómo las leyes y su aplicación afectan de forma desigual a las personas que usan pasta base en Montevideo.",
-            "audience": ["decisiones", "personas"]
-          },
-          {
-            "kind": "entender",
-            "text": "Ayuda a entender que estas personas viven entre el sistema penal, la violencia del mercado ilegal y los bordes de la protección social.",
-            "audience": ["equipos", "investigacion"]
-          },
-          {
-            "kind": "memoria",
-            "text": "Vincula el trato actual con una forma de actuar del Estado uruguayo que ubica desde comienzos del siglo XX.",
-            "audience": ["investigacion"]
-          }
-        ],
-        "limits": []
-      }
-    },
-    {
       "id": "pubmed:36067636",
       "title": "Internalizing symptoms, rumination, and problematic social networking site use: A cross national examination among young adults in seven countries",
       "about": "Estudia la relación entre síntomas de depresión y ansiedad, rumiación y uso problemático de redes sociales en universitarios de siete países.",
@@ -28022,7 +27971,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "researchgate:376704985",
@@ -29258,7 +29208,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "spu:2023-revision-narrativa-de-escalas-para-cribado-de-trastorno",
@@ -29961,7 +29912,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "pubmed:37651839",
@@ -37862,47 +37814,51 @@
     },
     {
       "id": "BR_40ffedad96d6d0417d33e470458ba874",
-      "about": "Estudia la atención a personas que consumen alcohol y otras drogas en Chuí y Chuy, a partir de entrevistas a profesionales.",
+      "about": "Estudia las dificultades y posibilidades de atender a personas que consumen alcohol y otras drogas en la frontera entre Chuí y Chuy.",
       "title": "A política pública de atenção aos usuários de álcool e outras drogas em Chui/BR e Chuy/UY: desafios e perspectivas",
       "authors": ["Elisa Fernandes NEVES"],
       "year": 2021,
       "format": "doctorado",
       "where": "Universidade Católica de Pelotas (UCPEL)",
-      "url": "https://tede.ucpel.edu.br:8080/jspui/handle/jspui/914",
+      "url": "http://tede.ucpel.edu.br:8080/jspui/handle/jspui/914",
       "lang": "pt",
       "shared": true,
-      "themes": ["servicios", "consumo"],
+      "themes": ["consumo", "servicios"],
       "ages": [],
       "groups": [],
-      "methods": ["cualitativo"],
+      "methods": ["cualitativo", "documental"],
       "departments": [],
       "digest": {
-        "answer": "En la frontera entre Chuí (Brasil) y Chuy (Uruguay), hay trabas para una red de protección integral a quienes consumen alcohol y otras drogas. También hay posibilidades, como servicios a los que esas personas ya acuden.",
-        "did": "Entrevistaron a profesionales de salud mental de Brasil y Uruguay. También repasaron la historia de las políticas sobre alcohol y otras drogas en ambos países.",
+        "answer": "En la frontera Chuí/Chuy, el estudio encontró trabas para una red de protección integral a las personas que usan alcohol y otras drogas. Entre ellas están la falta de información y la falta de una red.",
+        "did": "Entrevistaron a profesionales de salud mental de Brasil y Uruguay que trabajan en esa zona. Fue un estudio cualitativo, es decir, analizó relatos y no midió cantidades.",
         "found": [
           {
-            "text": "Entre las trabas está la falta de información sobre leyes, acuerdos y programas, y el desconocimiento de la propia política en que se trabaja.",
-            "quote": "ausência/falta de informação sobre leis, acordos, programas; desconhecimento sobre a própria política em que atua"
+            "text": "Una de las trabas es la falta de información sobre leyes, acuerdos y programas.",
+            "quote": "ausência/falta de informação sobre leis, acordos, programas"
           },
           {
-            "text": "También son trabas la falta de una red y de apoyo especializado entre equipos, y lo relativo al compromiso de los gestores con la política.",
+            "text": "También hay desconocimiento sobre la propia política en la que se trabaja.",
+            "quote": "desconhecimento sobre a própria política em que atua"
+          },
+          {
+            "text": "Faltan una red y el apoyo especializado entre equipos, y el compromiso de los gestores para aplicar la política aparece entre las trabas.",
             "quote": "ausência de rede e de matriciamento; compromisso dos gestores na efetivação da política de álcool e outras drogas"
           },
           {
-            "text": "Las personas que consumen acuden a varios servicios de Chuí y Chuy, como centros de atención psicosocial, de asistencia social y de salud.",
+            "text": "Las personas acuden a varios servicios de Chuí y Chuy, y el estudio los incluye al hablar de las posibilidades.",
             "quote": "o usuário busca diversos serviços como CREAS, CAPS, Atenção Básica do Chuí e Departamento de Saúde do Chuy"
           }
         ],
         "adds": [
           {
             "kind": "atender",
-            "text": "Señala qué falta en Chuí y Chuy para que los servicios funcionen como una red ante el consumo de alcohol y otras drogas.",
+            "text": "Muestra qué trabas y qué servicios existen para atender el uso de alcohol y otras drogas en la frontera Chuí/Chuy.",
             "audience": ["decisiones", "equipos"]
           },
           {
-            "kind": "memoria",
-            "text": "Repasa la historia de las políticas de Brasil y Uruguay sobre alcohol y otras drogas, para entender las trabas y posibilidades actuales.",
-            "audience": ["investigacion", "ensenanza"]
+            "kind": "derechos",
+            "text": "Señala que informar sobre leyes, acuerdos y políticas es un punto a atender para aplicarlos en la frontera.",
+            "audience": ["decisiones", "equipos"]
           }
         ],
         "limits": []
@@ -37973,7 +37929,6 @@
       "format": "maestria",
       "where": "Fundação Oswaldo Cruz (FIOCRUZ)",
       "url": "https://arca.fiocruz.br/handle/icict/47595",
-      "lang": "pt",
       "themes": ["suicidio"],
       "ages": [],
       "groups": [],
@@ -38609,7 +38564,8 @@
         "id": "356934774",
         "file": true
       },
-      "file": "https://rayo.xoc.uam.mx/index.php/Rayo/article/download/461/369"
+      "file": "https://rayo.xoc.uam.mx/index.php/Rayo/article/download/461/369",
+      "lang": "en"
     },
     {
       "id": "openalex:W4205556961",
@@ -39181,7 +39137,6 @@
       "format": "maestria",
       "where": "Fundação Oswaldo Cruz (FIOCRUZ)",
       "url": "https://arca.fiocruz.br/handle/icict/55269",
-      "lang": "pt",
       "themes": ["perinatal", "depresion-ansiedad", "neurodesarrollo"],
       "ages": ["infancia"],
       "groups": ["mujeres", "embarazo-posparto"],
@@ -39347,7 +39302,6 @@
       "format": "articulo",
       "where": "",
       "url": "https://revistas.ucr.ac.cr/index.php/gerontologia/article/view/46180",
-      "lang": "en",
       "themes": ["trabajo"],
       "ages": ["adultos"],
       "groups": ["personal-de-salud"],
@@ -40529,7 +40483,8 @@
           }
         ],
         "limits": ["Los autores dicen que falta investigar los efectos a largo plazo de las políticas de control del tabaco."]
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W3161831364",
@@ -41314,7 +41269,8 @@
         ],
         "limits": []
       },
-      "isLate": true
+      "isLate": true,
+      "lang": "pt"
     },
     {
       "id": "openalex:W3184503819",
@@ -42203,7 +42159,6 @@
       "format": "articulo",
       "where": "Estilos da Clinica",
       "url": "https://doi.org/10.11606/issn.1981-1624.v26i2p265-282",
-      "lang": "pt",
       "themes": ["neurodesarrollo", "pandemia", "psicoterapia"],
       "ages": ["infancia"],
       "groups": [],
@@ -43143,93 +43098,6 @@
         "file": true
       },
       "isLate": true
-    },
-    {
-      "id": "pubmed:36697127",
-      "title": "Burden of disease due to amphetamines, cannabis, cocaine, and opioid use disorders in South America, 1990-2019: a systematic analysis of the Global Burden of Disease Study 2019",
-      "about": "Estima la carga de enfermedad por trastornos por consumo de drogas en los países de América del Sur.",
-      "authors": [
-        "João M Castaldelli-Maia",
-        "Yuan-Pang Wang",
-        "Andre R Brunoni",
-        "Andre Faro",
-        "Rafael A Guimarães",
-        "Giancarlo Lucchetti",
-        "Miquel Martorell",
-        "Rafael S Moreira",
-        "Kevin Pacheco-Barrios",
-        "Jefferson A B Rodriguez",
-        "Leonardo Roever",
-        "Diego A S Silva",
-        "Marcos R Tovani-Palone",
-        "Pascual R Valdez",
-        "Ivan R Zimmermann",
-        "Garland T Culbreth",
-        "Simon I Hay",
-        "Christopher J L Murray",
-        "Isabela M Bensenor"
-      ],
-      "year": 2020,
-      "format": "articulo",
-      "where": "The lancet. Psychiatry",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/36697127/",
-      "lang": "en",
-      "shared": true,
-      "themes": ["consumo"],
-      "ages": [],
-      "groups": [],
-      "methods": ["registros"],
-      "departments": [],
-      "digest": {
-        "isWhole": true,
-        "answer": "En Sudamérica, el trastorno por consumo de opioides (como la heroína y algunos analgésicos) causó en 2019 la mayor carga entre las drogas estudiadas. Uruguay quedó tercero en la región en carga por anfetaminas (un tipo de estimulantes) y por cocaína.",
-        "did": "Analizaron estimaciones del estudio Carga Mundial de Enfermedad 2019 para 12 países de Sudamérica, de 1990 a 2019, sobre anfetaminas, cannabis, cocaína y opioides. Midieron la carga: los años de vida sana perdidos por muerte temprana o por vivir con discapacidad.",
-        "found": [
-          {
-            "text": "Los autores no encontraron un aumento de la carga por cannabis en Uruguay, el país de la región que más lo despenalizó.",
-            "quote": "We did not find an increase in CAD burden in Uruguay, the country with the highest degree of cannabis decriminalisation in the region."
-          },
-          {
-            "text": "Chile y Uruguay tuvieron las tasas más altas de años perdidos por muerte temprana asociada al trastorno por consumo de opioides.",
-            "quote": "Between 1999 and 2019, Chile and Uruguay showed higher YLL rates for OUD than other countries in the region"
-          },
-          {
-            "text": "En general, los varones tuvieron más carga que las mujeres, sobre todo por cocaína y cannabis. En opioides no hubo diferencia.",
-            "quote": "The overall burden of substance use disorders was higher in males than in females, mainly because of cocaine use disorder and CAD"
-          },
-          {
-            "text": "La carga por cocaína se estabilizó y luego bajó en la región. Los autores creen que probablemente refleja el éxito de programas nacionales de tratamiento.",
-            "quote": "The decrease in the burden of cocaine use disorder probably reflects the success of national standardised treatment programmes."
-          }
-        ],
-        "adds": [
-          {
-            "kind": "medir",
-            "text": "Permite comparar la carga de Uruguay por cuatro tipos de drogas con la de otros 11 países sudamericanos a lo largo de 30 años.",
-            "audience": ["decisiones", "investigacion"]
-          },
-          {
-            "kind": "derechos",
-            "text": "Aporta datos al debate sobre la regulación del cannabis: sus estimaciones no apoyan un vínculo entre despenalizar y que suba la carga.",
-            "audience": ["decisiones"]
-          },
-          {
-            "kind": "prevenir",
-            "text": "Señala que en Uruguay conviene vigilar las muertes asociadas a opioides y la carga por anfetaminas y cocaína.",
-            "audience": ["equipos", "decisiones"]
-          }
-        ],
-        "limits": [
-          "Los resultados son estimaciones de modelos y dependen de los datos disponibles en cada país.",
-          "Las estimaciones podrían no recoger cambios recientes, porque los países demoran en informar sus datos de salud.",
-          "Los registros de muertes no suelen incluir análisis de varias drogas. Las encuestas nacionales se hacen sólo cada 3 a 5 años."
-        ]
-      },
-      "file": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870787/",
-      "researchgate": {
-        "id": "367453505",
-        "file": true
-      }
     },
     {
       "id": "openalex:W3090557765",
@@ -45732,7 +45600,8 @@
           }
         ],
         "limits": ["Los autores recomiendan estudiar más el efecto de este tipo de intervenciones en centros educativos."]
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W3084523257",
@@ -49014,56 +48883,6 @@
       }
     },
     {
-      "id": "BR_987caf5bb23f2a5bc07bd62eae0dfd44",
-      "about": "Estudia cómo perciben la salud de sus encías los integrantes de clubes cannábicos de Montevideo.",
-      "title": "Estado de saúde gengivo-periodontal autoinformada em membros de clubes canábicos em Montevideo Uruguai : estudo exploratório descritivo",
-      "authors": ["Sebastian Daniel Perez Rivoir"],
-      "year": 2019,
-      "format": "maestria",
-      "where": "Universidade Federal do Rio Grande do Sul (UFRGS)",
-      "url": "https://hdl.handle.net/10183/249872",
-      "lang": "pt",
-      "themes": ["consumo"],
-      "ages": ["jovenes", "adultos"],
-      "groups": [],
-      "methods": ["encuesta"],
-      "departments": ["Montevideo"],
-      "digest": {
-        "answer": "El 18 % de 50 integrantes de clubes de cannabis de Montevideo informó tener enfermedad periodontal. Es una enfermedad de las encías y de los tejidos que sostienen los dientes.",
-        "did": "Encuestaron a 50 integrantes de clubes de cannabis de Montevideo, de 20 a 35 años. Preguntaron por consumo de cannabis, alcohol y otras drogas, hábitos de higiene bucal y salud de las encías.",
-        "found": [
-          {
-            "text": "La cifra fue parecida a la de otros estudios uruguayos en personas de 35 a 44 años.",
-            "quote": "semelhante aos dados obtidos em outros estudos realizados no país, mas em uma amostra de maior faixa etária"
-          },
-          {
-            "text": "Los autores concluyen que el uso de cannabis podría dañar la salud de la boca.",
-            "quote": "O uso de maconha tem um efeito potencialmente prejudicial às condições de saúde bucal"
-          },
-          {
-            "text": "En este grupo observaron una tendencia a más consumo de alcohol, menos uso de tabaco y una asociación con otras drogas ilegales.",
-            "quote": "Observamos uma tendência de maior exposição e frequência do consumo de álcool, menor frequência de uso de tabaco"
-          }
-        ],
-        "adds": [
-          {
-            "kind": "medir",
-            "text": "Aporta una cifra inicial sobre problemas de encías informados por integrantes jóvenes de clubes de cannabis de Montevideo.",
-            "audience": ["equipos", "investigacion"]
-          },
-          {
-            "kind": "prevenir",
-            "text": "Sugiere que conviene tener presente la salud de las encías al hablar con personas jóvenes que usan cannabis.",
-            "audience": ["equipos", "personas"]
-          }
-        ],
-        "limits": [
-          "La muestra fue por conveniencia: participaron 50 personas que no se eligieron al azar.",
-          "La salud de las encías es la que informaron las propias personas encuestadas."
-        ]
-      }
-    },
-    {
       "id": "UY_bfb783cc74af9f230428592dadfcb1ff",
       "title": "Estilo personal del terapeuta, en terapeutas que desempeñan la profesión en Uruguay, con distintos grados de experiencia y que adscriben a dos orientaciones teórico-técnicas: psicoanalítica-cognitiva",
       "about": "Compara el estilo personal de trabajo de terapeutas uruguayos según su experiencia y su orientación, psicoanalítica o cognitiva.",
@@ -51205,7 +51024,8 @@
           }
         ],
         "limits": ["Los autores dicen que es necesario seguir analizando la escala en pacientes con los diagnósticos que explora."]
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "spu:2019-revision-del-diagnostico-de-esquizofrenia-en-un-paciente-con",
@@ -51496,7 +51316,7 @@
       "format": "tesis",
       "where": "Lume (Universidade Federal do Rio Grande do Sul)",
       "url": "https://hdl.handle.net/10183/249872",
-      "lang": "pt",
+      "lang": "en",
       "themes": ["consumo"],
       "ages": ["jovenes", "adultos"],
       "groups": [],
@@ -52059,7 +51879,7 @@
       "format": "articulo",
       "where": "Fórum Linguístico",
       "url": "https://doi.org/10.5007/1984-8412.2019v16n3p3926",
-      "lang": "pt",
+      "lang": "en",
       "themes": ["historia"],
       "ages": [],
       "groups": [],
@@ -52583,7 +52403,7 @@
       "format": "articulo",
       "where": "Revista panamericana de salud publica = Pan American journal of public health",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31093077/",
-      "lang": "en",
+      "lang": "pt",
       "shared": true,
       "themes": ["consumo"],
       "ages": [],
@@ -58331,7 +58151,8 @@
           "Los resultados son escasos para plantear que la ansiedad sea un rasgo de estas personas."
         ]
       },
-      "file": "https://rue.fenf.edu.uy/index.php/rue/article/download/217/211"
+      "file": "https://rue.fenf.edu.uy/index.php/rue/article/download/217/211",
+      "lang": "pt"
     },
     {
       "id": "openalex:W2694618850",
@@ -58342,7 +58163,7 @@
       "format": "articulo",
       "where": "Revista Uruguaya de Enfermería",
       "url": "https://rue.fenf.edu.uy/index.php/rue/article/download/217/211",
-      "lang": "pt",
+      "lang": "en",
       "themes": ["bienestar"],
       "ages": [],
       "groups": ["internacion"],
@@ -59344,7 +59165,8 @@
         ],
         "limits": []
       },
-      "file": "https://rue.fenf.edu.uy/index.php/rue/article/download/235/233"
+      "file": "https://rue.fenf.edu.uy/index.php/rue/article/download/235/233",
+      "lang": "pt"
     },
     {
       "id": "openalex:W7217927123",
@@ -62211,7 +62033,8 @@
           "Los autores relacionan esta limitación con la dificultad para acceder a más personas y con haber estudiado solo un Centro Diurno."
         ]
       },
-      "file": "https://rue.fenf.edu.uy/index.php/rue/article/download/192/187"
+      "file": "https://rue.fenf.edu.uy/index.php/rue/article/download/192/187",
+      "lang": "pt"
     },
     {
       "id": "openalex:W2601706044",
@@ -62389,7 +62212,8 @@
       "researchgate": {
         "id": "332353672",
         "file": true
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "pubmed:27384969",
@@ -62510,7 +62334,8 @@
         "id": "301578038",
         "file": true
       },
-      "isLate": true
+      "isLate": true,
+      "lang": "en"
     },
     {
       "id": "openalex:W3033620544",
@@ -63137,7 +62962,6 @@
       "format": "articulo",
       "where": "Enfermería Cuidados Humanizados",
       "url": "https://doi.org/10.22235/ech.v3i2.594",
-      "lang": "en",
       "themes": ["demencias", "otros-tratamientos"],
       "ages": ["mayores"],
       "groups": [],
@@ -63296,7 +63120,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "UY_b45e56c720891a6eef010db3f2aea31b",
@@ -63351,7 +63176,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "UY_babd2c98ce5104da4f74fddee137e239",
@@ -64753,7 +64579,7 @@
       "id": "UY_eeae974c07e716bbc2c4225ed4e103ce",
       "title": "Evaluación de la satisfacción con la atención psicológica en el primer nivel de atención : basado en el autoreporte de los usuarios",
       "about": "Evalúa la satisfacción y el bienestar de usuarios que reciben atención psicológica en el primer nivel de salud pública.",
-      "authors": ["Déborah Rydel Niski", "Juan J. Dapueto", "Paola, Premuda", "Denisse Dogmanas"],
+      "authors": ["Déborah Rydel Niski", "Juan J. Dapueto", "Paola Premuda", "Denisse Dogmanas"],
       "year": 2015,
       "format": "maestria",
       "where": "Universidad de la República",
@@ -64976,7 +64802,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "researchgate:339209148",
@@ -66258,7 +66085,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W2943532737",
@@ -66438,7 +66266,8 @@
           "Los autores presentan el estudio como preliminar.",
           "Dejan para el futuro un análisis factorial confirmatorio, que pone a prueba cómo se agrupan las preguntas."
         ]
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "UY_ede232a9d2b8a26f13feca7d1512fbed",
@@ -66588,7 +66417,6 @@
       "format": "articulo",
       "where": "Enfermería Cuidados Humanizados",
       "url": "https://doi.org/10.22235/ech.v3i1.628",
-      "lang": "en",
       "themes": ["trabajo"],
       "ages": [],
       "groups": ["personal-de-salud"],
@@ -69459,7 +69287,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "pubmed:24520870",
@@ -69948,7 +69777,8 @@
         "id": "317473691",
         "file": true
       },
-      "isLate": true
+      "isLate": true,
+      "lang": "en"
     },
     {
       "id": "researchgate:322957518",
@@ -70262,7 +70092,8 @@
         "id": "317448167",
         "file": true
       },
-      "isLate": true
+      "isLate": true,
+      "lang": "en"
     },
     {
       "id": "UY_f6808da4302a6ef84d200291ee674f4c",
@@ -72916,7 +72747,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "spu:2012-relevancia-del-adulterante-activo-cafeina-en-la-accion",
@@ -73254,7 +73086,8 @@
           "La validez del método que usa los días de comidas con los padres es difícil de probar.",
           "Los datos salen sólo de lo que respondieron los propios adolescentes."
         ]
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "pubmed:21395893",
@@ -77430,7 +77263,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W2499927222",
@@ -77623,32 +77457,27 @@
     },
     {
       "id": "AR_17f8457d7d74dd61cf358604dd3ee9bd",
-      "about": "Describe conceptos de una actividad de biblioterapia que se realiza en un centro de atención e información sobre drogas de Montevideo.",
+      "about": "Presenta conceptos básicos de una actividad de biblioterapia que se realiza en un centro de atención en drogas de Montevideo.",
       "title": "Una biblioterapia posible, o 'Juana, la del billete de mil'",
       "authors": ["Cristina Deberti Martins"],
       "year": 2009,
       "format": "articulo",
       "where": "Universidad de Buenos Aires. Facultad de Filosofía y Letras",
-      "url": "https://revistascientificas.filo.uba.ar/index.php/ICS/issue/archive",
+      "url": "https://repositorio.filo.uba.ar/handle/filodigital/11064",
       "themes": ["consumo", "otros-tratamientos"],
       "ages": [],
       "groups": [],
       "methods": ["teorico"],
       "departments": ["Montevideo"],
       "digest": {
-        "answer": "El artículo explica conceptos básicos de la biblioterapia, una actividad terapéutica con la lectura, que se realiza en el Portal Amarillo de Montevideo.",
-        "did": "La autora describe la actividad en el Portal Amarillo, el Centro Nacional de Información y Referencia en Drogas. Trata el trabajo entre disciplinas, el perfil del biblioterapeuta y la simbolización.",
+        "answer": "El artículo explica conceptos básicos de la biblioterapia (una actividad terapéutica con libros) que sus autores realizan en el Portal Amarillo, en Montevideo.",
+        "did": "Los autores describen su actividad en el Portal Amarillo, Centro Nacional de Información y Referencia en Drogas. Tratan temas como el trabajo entre varias disciplinas, el perfil del biblioterapeuta y la simbolización.",
         "found": [],
         "adds": [
           {
             "kind": "herramienta",
-            "text": "Presenta conceptos básicos de biblioterapia que pueden orientar a quienes quieran conocer esta actividad en un centro de atención en drogas.",
+            "text": "Presenta conceptos de una actividad de biblioterapia en un centro sobre drogas, que otros equipos pueden consultar.",
             "audience": ["equipos"]
-          },
-          {
-            "kind": "atender",
-            "text": "Deja registro de que el Portal Amarillo, un centro sobre drogas en Montevideo, incluía una actividad de biblioterapia.",
-            "audience": ["equipos", "personas"]
           }
         ],
         "limits": []
@@ -78353,7 +78182,8 @@
           }
         ],
         "limits": []
-      }
+      },
+      "lang": "en"
     },
     {
       "id": "openalex:W98615485",
@@ -79241,7 +79071,7 @@
       "year": 2007,
       "format": "articulo",
       "where": "Revista Médica del Uruguay",
-      "url": "https://www.medicinalegal.edu.uy/bibliografia/archivos/psicoactivas.pdf",
+      "url": "https://revista.rmu.org.uy/index.php/rmu/article/view/598",
       "themes": ["suicidio", "consumo"],
       "ages": ["jovenes", "adultos"],
       "groups": [],
