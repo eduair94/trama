@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { deadlines, lastDayOf, processStatus, statusOf, timeline, type Milestone, type Process } from '@/lib/processes';
+import { deadlines, deadlinesToTell, lastDayOf, processStatus, statusOf, timeline, type Milestone, type Process } from '@/lib/processes';
 
 const source = { name: 'Fuente', url: 'https://example.org/' };
 const promise = (date?: string, more: Partial<Milestone> = {}): Milestone => ({
@@ -65,4 +65,14 @@ test('the timeline puts today between what passed and what comes', () => {
   expect(past.map((m) => m.date)).toEqual(['2025', '2026-12-21']);
   expect(next.map((m) => m.date)).toEqual(['2029']);
   expect(undated).toHaveLength(1);
+});
+
+test('a letter tells first what is due soon, then one of each process that is over', () => {
+  const plan = { ...process(['2024', '2025', '2026', '2027'].map((year) => promise(year))), slug: 'plan' };
+  const other = { ...process([promise('2026-06'), promise('2027-01-07'), promise('2027-04-20')]), slug: 'other' };
+  const told = (room: number) =>
+    deadlinesToTell([plan, other], '2027-01-01', 45, room).map((entry) => `${entry.process.slug} ${entry.milestone.date}`);
+  expect(told(5)).toEqual(['other 2027-01-07', 'plan 2026', 'other 2026-06', 'plan 2025', 'plan 2024']);
+  expect(told(2)).toEqual(['other 2027-01-07', 'plan 2026']);
+  expect(deadlinesToTell([], '2027-01-01', 45, 5)).toEqual([]);
 });

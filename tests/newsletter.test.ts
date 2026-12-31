@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { PROCESSES } from '@/content/processes';
 import { GET as health } from '@/app/api/health/route';
 import { POST as askFor } from '@/app/api/suscripcion/route';
 import { forgetOldTurns } from '@/lib/daily';
 import { all, get, run } from '@/lib/db';
 import { closeIssues, composeIssue, issueOf } from '@/lib/newsletter';
+import { deadlines, lastDayOf } from '@/lib/processes';
 import {
   confirmSubscription,
   deleteSubscriber,
@@ -75,6 +77,22 @@ describe('an issue', () => {
     ]);
     const pro = composeIssue('profesional', DAY)!;
     expect(pro.content.sections.map((section) => section.title)).toEqual(['Atención y normas', 'Investigación']);
+  });
+  test('names the deadline that comes next, however many are over', () => {
+    // The first Friday of 2027: everything promised "for 2026" is over, and ASSE's plan is due in six days.
+    add('Nota', 'normas', 1, '2026-12-31');
+    const told = composeIssue('general', '2027-01-01')!.content.deadlines;
+    const near = deadlines(PROCESSES, '2027-01-01').filter(
+      ({ status, milestone }) => status !== 'late' && lastDayOf(milestone.date) <= '2027-02-15',
+    );
+    expect(told.map(({ title }) => title).slice(0, near.length)).toEqual(near.map(({ milestone }) => milestone.title));
+    expect(told.length).toBeLessThanOrEqual(5);
+    // A date that Trama worked out is never told as one that somebody published, in either half of the mail.
+    closeIssues('2027-01-01');
+    const issue = issueOf('2027-01-01', 'general')!;
+    issue.content.deadlines = [{ ...told[0]!, date: '2027-01-07', estimated: true }];
+    const mail = renderIssue(issue, 'abc');
+    for (const half of [mail.html, mail.text]) expect(half).toContain('7 ene 2027 (estimada)');
   });
   test('is closed once, and a week without notes has none', () => {
     expect(closeIssues(DAY).every((line) => line.includes('sin notas'))).toBe(true);

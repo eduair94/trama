@@ -1,7 +1,7 @@
 import { PROCESSES } from '@/content/processes';
 import { addDays, today, weekday } from './dates';
 import { all, get, now, run } from './db';
-import { deadlines, type Status } from './processes';
+import { deadlinesToTell, type Status } from './processes';
 import { TOPICS, type Topic } from './site';
 import { findStories, type Story } from './stories';
 
@@ -29,6 +29,7 @@ const byWeight = (a: Story, b: Story) => b.weight - a.weight || b.happened_on.lo
 
 const GENERAL: Topic[] = ['atencion', 'normas', 'prevencion', 'comunidad', 'trabajo'];
 const LOOK_AHEAD_DAYS = 45;
+const DEADLINES = 5;
 
 /** Only text that was already published and checked goes into an issue: composing it asks the model nothing. */
 export function composeIssue(edition: Edition, day: string): { subject: string; content: IssueContent } | undefined {
@@ -53,17 +54,14 @@ export function composeIssue(edition: Edition, day: string): { subject: string; 
     .map((section) => ({ ...section, stories: section.stories.map(brief) }));
   const first = filled[0]?.stories[0];
   if (!first) return undefined;
-  const soon = deadlines(PROCESSES, day)
-    .filter((entry) => entry.status === 'late' || entry.milestone.date <= addDays(day, LOOK_AHEAD_DAYS))
-    .slice(0, 5)
-    .map(({ process, milestone, status }) => ({
-      process: process.slug,
-      processTitle: process.title,
-      title: milestone.title,
-      date: milestone.date,
-      estimated: Boolean(milestone.estimated),
-      status,
-    }));
+  const soon = deadlinesToTell(PROCESSES, day, LOOK_AHEAD_DAYS, DEADLINES).map(({ process, milestone, status }) => ({
+    process: process.slug,
+    processTitle: process.title,
+    title: milestone.title,
+    date: milestone.date,
+    estimated: Boolean(milestone.estimated),
+    status,
+  }));
   return { subject: first.title, content: { sections: filled, deadlines: soon } };
 }
 

@@ -77,6 +77,24 @@ export const deadlines = (processes: Process[], day: string): Deadline[] =>
     )
     .sort((a, b) => lastDayOf(a.milestone.date).localeCompare(lastDayOf(b.milestone.date)));
 
+/**
+ * The few deadlines a letter has room for: first those that come within `ahead` days, then those already over, one of each
+ * process before a second of any. By date alone, the old ones of one plan would hide what is due this week.
+ */
+export function deadlinesToTell(processes: Process[], day: string, ahead: number, room: number): Deadline[] {
+  const all = deadlines(processes, day);
+  const coming = all.filter(({ status, milestone }) => status !== 'late' && lastDayOf(milestone.date) <= addDays(day, ahead));
+  const over = processes.map((process) =>
+    all
+      .filter((entry) => entry.status === 'late' && entry.process === process)
+      .sort((a, b) => lastDayOf(b.milestone.date).localeCompare(lastDayOf(a.milestone.date))),
+  );
+  const turns = Array.from({ length: Math.max(0, ...over.map((late) => late.length)) }, (_, turn) =>
+    over.flatMap((late) => late[turn] ?? []),
+  );
+  return [...coming, ...turns.flat()].slice(0, room);
+}
+
 /** The status that sums a process up: the most urgent of its promises. */
 export function processStatus(process: Process, day: string): Status {
   const found = new Set(process.milestones.map((milestone) => statusOf(milestone, day)));

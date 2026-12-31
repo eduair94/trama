@@ -59,7 +59,13 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
       ...section.stories.flatMap((story) => ['', story.title, story.summary, absolute(`/noticias/${story.slug}`)]),
     ]),
     ...(deadlines.length
-      ? ['', 'PLAZOS QUE MIRAMOS', ...deadlines.map((entry) => `${shortDate(entry.date)}: ${entry.title}. ${STATUSES[entry.status]}.`)]
+      ? [
+          '',
+          'PLAZOS QUE MIRAMOS',
+          ...deadlines.map(
+            (entry) => `${shortDate(entry.date)}${entry.estimated ? ' (estimada)' : ''}: ${entry.title}. ${STATUSES[entry.status]}.`,
+          ),
+        ]
       : []),
     '',
     `Si necesitás hablar: ${NATIONAL_LINE.number}, o ${NATIONAL_LINE.mobile} desde el celular. ${NATIONAL_LINE.terms}`,
