@@ -1,7 +1,7 @@
+import { Fragment } from 'react';
 import { FIRMNESS, firmnessKeys, PLACES, type Firmness } from '@/content/practice';
-import { FORMATS } from '@/content/research-vocabulary';
-import { actionPath, listOf, saidBy, worksOf, type Placed } from '@/lib/practice';
-import { signedBy, workPath, type Work } from '@/lib/research';
+import { actionPath, listOf, namedIn, saidBy, worksOf, type Placed } from '@/lib/practice';
+import { workPath, type Work } from '@/lib/research';
 import { plural } from '@/lib/text';
 import { WayList } from './blocks';
 import { Citations } from './synthesis';
@@ -30,12 +30,13 @@ export const FirmMark = ({ firm }: { firm: Firmness }) => {
   );
 };
 
-/** How many works an action names before it leads to the catalog, where they all are. */
-const MOST_WORKS = 8;
+/** The works an action does not name, before it leads to the catalog, where they all are. */
+const MOST_OTHERS = 4;
 /** One thing that can be done: how, with what care, and what the works that lead to it found. */
 const ActionCard = ({ action }: { action: Placed }) => {
   const { id, title, firm, steps, why, limits, read = [] } = action;
   const works = worksOf(action);
+  const others = works.slice(namedIn(action).length);
   return (
     <Card id={id} aria-labelledby={`${id}-titulo`}>
       <h3 id={`${id}-titulo`} className="text-h3">
@@ -59,7 +60,7 @@ const ActionCard = ({ action }: { action: Placed }) => {
         </div>
       </div>
       {read.length > 0 && <WayList ways={read} />}
-      <Details summary="Qué encontraron los trabajos">
+      <Details summary={`En qué se basa: ${plural(works.length, 'tesis o estudio', 'tesis y estudios')}`}>
         <ul>
           {why.map(({ text, works }) => (
             <Row key={text} compact>
@@ -67,24 +68,25 @@ const ActionCard = ({ action }: { action: Placed }) => {
               <Citations works={works} />
             </Row>
           ))}
-        </ul>
-      </Details>
-      <Details summary={plural(works.length, 'tesis o estudio trata de esto', 'tesis y estudios tratan de esto')}>
-        <ul>
-          {works.slice(0, MOST_WORKS).map((work) => (
-            <Row key={work.id} compact>
-              <Inside href={workPath(work)} prefetch={false} lang={work.lang}>
-                {work.title}
-              </Inside>
-              <Small muted>
-                {FORMATS[work.format]}, {work.year}. {signedBy(work, 2)}
-              </Small>
+          {others.length > 0 && (
+            <Row compact>
+              <p>También tratan de esto:</p>
+              <Bullets
+                items={others.slice(0, MOST_OTHERS).map((work) => (
+                  <Fragment key={work.id}>
+                    <Inside href={workPath(work)} prefetch={false} lang={work.lang}>
+                      {work.title}
+                    </Inside>{' '}
+                    ({work.year})
+                  </Fragment>
+                ))}
+              />
             </Row>
-          ))}
+          )}
         </ul>
         <p className="mt-3">
           <Inside href={listOf(action)} prefetch={false} alone>
-            {works.length > MOST_WORKS ? `Ver los ${works.length} en el catálogo` : 'Verlos en el catálogo, con sus resúmenes'}
+            {works.length > 1 ? `Ver los ${works.length} en el catálogo` : 'Verlo en el catálogo'}
           </Inside>
         </p>
       </Details>
