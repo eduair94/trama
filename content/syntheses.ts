@@ -72,7 +72,11 @@ export const SYNTHESES: Synthesis[] = [
     themes: ['neurodesarrollo', 'demencias', 'servicios'],
     shows: [
       {
-        text: 'En seis países de América Latina y el Caribe, quienes cuidaban a un niño autista se preocuparon, en promedio, a los 22 meses. El diagnóstico llegó 24 meses después.',
+        text: 'En seis países de América Latina y el Caribe, quienes cuidaban a un niño autista se preocuparon, en promedio, a los 22 meses. El diagnóstico llegó cerca de los 46.',
+        works: ['pubmed:36602228'],
+      },
+      {
+        text: 'En los 321 casos de Uruguay de esa encuesta, el diagnóstico llegó, en promedio, a los 43,1 meses.',
         works: ['pubmed:36602228'],
       },
       {
@@ -102,7 +106,8 @@ export const SYNTHESES: Synthesis[] = [
     ],
     limits: [
       'Las demoras se cuentan desde momentos distintos: la preocupación de quien cuida en un caso, los primeros síntomas en el otro.',
-      'Los 24 meses y la lista de espera son de seis países juntos, y no encontramos el dato de Uruguay por separado.',
+      'Los 22 y los 46 meses, y la lista de espera, son de seis países juntos. De la lista de espera no encontramos el dato de Uruguay por separado.',
+      'La encuesta de los seis países fue por internet. Sus autores creen que, en la población general, el diagnóstico podría llegar más tarde.',
       'El dato de demencia es de 2014 y pudo cambiar.',
       'El trabajo de Canelones trata de varios diagnósticos de la infancia y no sólo de autismo. Son 15 entrevistas en una sola escuela especial.',
     ],
@@ -195,7 +200,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['UY_982c2bafc26a9ad4de2a80c8c4cf3a51'],
       },
       {
-        text: 'Entre docentes de secundaria, 4,2 % tenía niveles altos de burnout y 42 %, valores altos en al menos una de sus partes.',
+        text: 'Entre docentes de secundaria, 4,2 % tenía niveles altos de burnout y 42 %, valores altos en al menos una de sus partes. Casi 30 % indicó agotamiento emocional.',
         works: ['openalex:W2175103558'],
       },
       {
@@ -208,13 +213,13 @@ export const SYNTHESES: Synthesis[] = [
       },
     ],
     so: [
-      'En los tres primeros grupos, por cada persona con el síndrome completo hay varias con un cansancio emocional alto. En secundaria y entre psiquiatras pasa algo parecido con otras de sus partes. La cifra que se publica depende sobre todo de cuál de las dos cosas se cuenta.',
+      'En los tres primeros grupos, por cada persona con el síndrome completo hay varias con un cansancio emocional alto. En secundaria se ve la misma distancia. Entre psiquiatras pasa algo parecido con la despersonalización. La cifra que se publica depende sobre todo de cuál de las dos cosas se cuenta.',
       'Por eso no sirve ordenar oficios por su porcentaje de burnout si cada estudio usó un criterio distinto. Y un porcentaje bajo no alcanza para decir que un equipo está bien.',
     ],
     limits: [
       'Una definición que pide tres condiciones siempre da menos casos que una que pide una. Lo que informa es el tamaño de la diferencia.',
       'Contestó quien quiso: en el primer grupo, 145 de 820 docentes, y entre psiquiatras, 121 de 445 personas.',
-      'Los puntos de corte pueden cambiar de un estudio a otro. En secundaria, la cifra amplia cuenta cualquiera de las partes y no sólo el agotamiento.',
+      'Los puntos de corte pueden cambiar de un estudio a otro. En secundaria, el 42 % cuenta cualquiera de las partes, y la encuesta dejó afuera a docentes con licencia médica.',
     ],
     use: 'A quien cuida la salud de un equipo, para mirar el agotamiento por separado y actuar antes. A quien lee una noticia sobre burnout, para preguntar qué se contó.',
   },
@@ -232,7 +237,7 @@ export const SYNTHESES: Synthesis[] = [
         works: ['pubmed:40239422'],
       },
       {
-        text: 'Otra comparación, con ocho países y datos de 2005 a 2015, también encontró en Uruguay y en Cuba los niveles más altos en hombres mayores.',
+        text: 'Otra comparación tomó sólo hombres de ocho países, de 2005 a 2015. Entre los mayores, los niveles más altos también estuvieron en Uruguay y en Cuba.',
         works: ['openalex:W3132168443'],
       },
       {
@@ -245,7 +250,7 @@ export const SYNTHESES: Synthesis[] = [
       'La dificultad para hablar en la vejez agrega una pregunta que ninguno responde: si en ese grupo se detecta menos de lo que pasa.',
     ],
     limits: [
-      'Que haya más intentos en mujeres y más muertes en hombres pasa en muchos países. Lo propio de Uruguay en estos datos es que en los mayores no bajó.',
+      'Que haya más intentos en mujeres y más muertes en hombres pasa en muchos países. Que no baje entre los mayores tampoco es sólo de Uruguay: en Cuba aumentó entre los hombres de 60 a 74 años.',
       'Los años no coinciden: las muertes llegan a 2019 y el registro empezó en 2022.',
       'El trabajo con personas mayores tiene cuatro entrevistas de una sola institución y no mide cuántos casos quedan sin detectar.',
     ],
@@ -299,8 +304,12 @@ export const SYNTHESES: Synthesis[] = [
         works: ['openalex:W7124470093'],
       },
       {
-        text: 'De la Casa Comunitaria del barrio Colón y de una policlínica de Barros Blancos hay relatos de sus equipos sobre cómo trabajan y qué aprendieron.',
-        works: ['openalex:W4414220620', 'openalex:W4390555523'],
+        text: 'De la Casa Comunitaria del barrio Colón hay un relato de su equipo sobre cómo trabaja y qué aprendió.',
+        works: ['openalex:W4414220620'],
+      },
+      {
+        text: 'Un estudio de una unidad de salud de Barros Blancos entrevistó a 4 profesionales y propuso un modelo de atención. No lo probó en otros lugares.',
+        works: ['openalex:W4390555523'],
       },
       {
         text: 'Medir se puede: un centro de día evaluó a 108 personas que pasaron por él en un período de 10 años. Los síntomas y el funcionamiento mejoraron poco, y la calidad de vida no cambió.',

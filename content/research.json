@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-30",
+  "checkedOn": "2026-12-31",
   "read": {
     "repositories": 973,
     "pubmed": 1203,
@@ -422,8 +422,7 @@
           }
         ],
         "limits": []
-      },
-      "isLate": true
+      }
     },
     {
       "id": "researchgate:415306333",
@@ -7760,41 +7759,55 @@
       "methods": ["registros"],
       "departments": ["Montevideo"],
       "digest": {
-        "answer": "En Montevideo, el riesgo de suicidio fue mayor en las periferias norte y oeste y en el área central. Las zonas con mejor nivel socioeconómico tendieron a tener menos suicidios.",
-        "did": "Estudiaron a la población de 10 años o más que residía en Montevideo entre 2013 y 2017. Compararon zonas censales según su nivel educativo y su fragmentación social, es decir, la debilidad de los lazos sociales.",
+        "isWhole": true,
+        "answer": "En Montevideo, entre 2013 y 2017, el riesgo de suicidio fue mayor en zonas de la periferia y del área central. Las zonas de mejor nivel socioeconómico tendieron a tener menos suicidios.",
+        "did": "Analizaron 934 muertes por suicidio de personas de 10 años o más en la ciudad de Montevideo, de 2013 a 2017. Las compararon entre pequeñas zonas del censo, con datos del Ministerio del Interior y del censo de 2011.",
         "found": [
           {
-            "text": "El riesgo de suicidio se asoció con una mayor proporción de hogares de una sola persona y de población migrante en la zona.",
+            "text": "Las zonas con más hogares de una sola persona y con más población que cinco años antes vivía en otro lugar mostraron mayor riesgo.",
             "quote": "Dos variables utilizadas para la construcción del índice de fragmentación social mostraron asociación positiva con el riesgo de suicidio: el porcentaje de hogares unipersonales y el porcentaje de población migrante."
           },
           {
-            "text": "Los autores plantean que los resultados estarían reflejando una relación entre lazos sociales débiles y riesgo de suicidio dentro de la ciudad.",
-            "quote": "Estos hallazgos estarían reflejando la asociación entre lazos sociales débiles y riesgo de suicidio a nivel intra-urbano"
+            "text": "El índice de fragmentación social, que resume señales de lazos sociales débiles, se asoció con más riesgo, pero esa asociación quedó en duda.",
+            "quote": "El índice de fragmentación social mostró una asociación positiva con el riesgo de suicidio (Tabla 2), aunque el límite inferior del intervalo de credibilidad no fue superior a 1"
           },
           {
-            "text": "Los autores señalan que es necesario dirigir políticas de prevención a la periferia de Montevideo.",
-            "quote": "como también la necesidad de focalización de políticas de prevención en la periferia de Montevideo."
+            "text": "Las tasas de suicidio aumentaron con la edad y fueron mayores en los varones que en las mujeres.",
+            "quote": "las tasas de suicidio aumentaron con la edad y fueron mayores en hombres con respecto a las mujeres"
+          },
+          {
+            "text": "Algunas zonas de la periferia mantuvieron un riesgo alto al considerar estos factores, lo que indicaría que influyen otros no medidos.",
+            "quote": "indicando la concentración geográfica de otros fenómenos asociados al suicidio y no tenidos en cuenta en nuestros modelos de regresión"
           }
         ],
         "adds": [
           {
             "kind": "prevenir",
-            "text": "Señala zonas de Montevideo donde los autores ven necesario focalizar la prevención del suicidio.",
-            "audience": ["decisiones", "equipos"]
+            "text": "Puede orientar hacia qué zonas de Montevideo dirigir primero las políticas sociales y económicas de prevención del suicidio.",
+            "audience": ["decisiones"]
           },
           {
             "kind": "entender",
-            "text": "Muestra que el riesgo de suicidio en la ciudad se relaciona con características sociales de las zonas, además de su ubicación.",
-            "audience": ["investigacion", "decisiones"]
+            "text": "Sugiere que, además del nivel socioeconómico de cada zona, los lazos sociales débiles se relacionan con el riesgo de suicidio dentro de la ciudad.",
+            "audience": ["equipos", "investigacion"]
+          },
+          {
+            "kind": "medir",
+            "text": "Muestra con datos de zonas pequeñas cómo se distribuye el riesgo de suicidio dentro de Montevideo.",
+            "audience": ["decisiones", "investigacion"]
           }
         ],
-        "limits": []
+        "limits": [
+          "No analizaron por separado el riesgo según sexo y edad en cada zona.",
+          "No tenían datos sobre cuántas personas con trastornos mentales vivían en cada zona.",
+          "Usaron la población del censo de 2011. Los datos del censo de 2023 todavía no estaban disponibles para zonas tan pequeñas."
+        ]
       },
       "researchgate": {
         "id": "402856801",
         "file": true
       },
-      "isLate": true
+      "file": "https://revistasaludpublica.uchile.cl/index.php/RCSP/article/download/79036/81822"
     },
     {
       "id": "pubmed:42580307",
@@ -10989,12 +11002,80 @@
       "groups": ["personal-de-salud"],
       "methods": ["encuesta"],
       "departments": [],
-      "digest": null,
+      "digest": {
+        "isWhole": true,
+        "answer": "El 14,2 % de 113 médicos de terapia intensiva tenía síndrome de burnout, un desgaste ligado al estrés en el trabajo. El 50,4 % llegó al puntaje que define un caso en un cuestionario de salud general.",
+        "did": "En 2023 enviaron una encuesta anónima por internet a los socios de la Sociedad de Medicina Intensiva del Uruguay. Contestaron 113 de 253, de Montevideo y del interior.",
+        "found": [
+          {
+            "text": "La mayoría dijo haber sufrido violencia en el trabajo, sobre todo psíquica.",
+            "quote": "80 (70,7%) de los participantes declara haber sufrido la misma siendo la psíquica la forma más frecuente",
+            "share": {
+              "percent": 70.7,
+              "of": "de los médicos encuestados dijo haber sufrido violencia en el trabajo"
+            }
+          },
+          {
+            "text": "El origen de violencia que más señalaron fueron los colegas.",
+            "quote": "45 (39,9%) de los encuestados refieren que proviene de parte de colegas",
+            "share": {
+              "percent": 39.9,
+              "of": "de los médicos encuestados señaló violencia de parte de colegas"
+            }
+          },
+          {
+            "text": "Al preguntarles por problemas de salud ligados al trabajo, la mayoría señaló problemas de salud mental, como ansiedad, depresión o trastornos del sueño.",
+            "quote": "Respecto a las patologías asociadas al trabajo 98 (86,7%), respondieron que son de la esfera psíquica.",
+            "share": {
+              "percent": 86.7,
+              "of": "de los médicos encuestados percibió problemas de salud mental ligados a su trabajo"
+            }
+          },
+          {
+            "text": "La mayoría dijo estar expuesta a riesgos psicosociales, como la carga mental y emocional o la violencia.",
+            "quote": "104 (92%) de los encuestados manifiestan estar expuestos a los psicosociales.",
+            "share": {
+              "percent": 92,
+              "of": "de los médicos encuestados dijo estar expuesto a riesgos psicosociales en el trabajo"
+            }
+          },
+          {
+            "text": "La mitad de los médicos encuestados tenía tres empleos o más.",
+            "quote": "La mitad de los encuestados tiene 3 o más empleos siendo esto un hallazgo mayor"
+          },
+          {
+            "text": "Un tercio tenía un solo fin de semana libre al mes, y más de la mitad trabajaba de noche y más de 54 horas semanales.",
+            "quote": "un tercio de los médicos tiene un solo fin de semana libre al mes, más de la mitad tiene trabajo nocturno"
+          }
+        ],
+        "adds": [
+          {
+            "kind": "medir",
+            "text": "Da cifras sobre burnout, violencia y cantidad de empleos en médicos de terapia intensiva de Uruguay que contestaron la encuesta.",
+            "audience": ["decisiones", "investigacion"]
+          },
+          {
+            "kind": "prevenir",
+            "text": "Señala qué conviene revisar en los CTI: horarios y descanso, violencia entre colegas, lugares de bienestar y apoyo emocional.",
+            "audience": ["equipos", "decisiones"]
+          },
+          {
+            "kind": "entender",
+            "text": "Los autores plantean que las condiciones de trabajo probablemente estén en la base de los problemas de salud mental observados.",
+            "audience": ["personas", "equipos"]
+          }
+        ],
+        "limits": [
+          "Contestaron quienes quisieron, y los autores advierten que este tipo de muestra puede traer sesgos.",
+          "Los autores creen probable que quienes sufren burnout hayan tenido poco interés en participar.",
+          "Comparar con otros estudios es difícil, porque no todos definen el síndrome de burnout de la misma forma."
+        ]
+      },
       "researchgate": {
         "id": "392777202",
         "file": true
       },
-      "isLate": true
+      "file": "https://api.index-360.com/media/article/pdf_1/22711/rmu-v41-n3-e301.pdf"
     },
     {
       "id": "UY_9b2a5c053074d8197395fd512bd73c8d",
@@ -12868,58 +12949,67 @@
       "groups": [],
       "methods": ["encuesta"],
       "departments": [],
+      "researchgate": {
+        "id": "393398313",
+        "file": true
+      },
+      "file": "https://sumapsicologica.konradlorenz.edu.co/uploads/pdf/ff6d951d-8ebd-4133-b447-5590fbd770c5.pdf",
       "digest": {
-        "answer": "Durante la pandemia de COVID-19, los adolescentes encuestados mostraron más síntomas de malestar psíquico y menos bienestar que lo reportado para antes. Las mujeres estuvieron peor que los varones.",
-        "did": "Aplicaron la encuesta internacional COH-FIT a 282 adolescentes uruguayos de 14 a 17 años, elegidos por conveniencia (sin sorteo). Compararon por género y según tuvieran o no un diagnóstico previo de salud mental.",
+        "isWhole": true,
+        "answer": "Los adolescentes informaron menos bienestar y más síntomas de ansiedad, depresión, estrés tras un trauma (postraumático) y problemas de sueño durante la pandemia que antes. El 38,6 % informó pensamientos de suicidio en las dos semanas previas a la encuesta.",
+        "did": "Encuestaron por internet a 282 adolescentes uruguayos de 14 a 17 años, de siete centros educativos, entre mayo de 2020 y setiembre de 2021. Los adolescentes contaron cómo estaban en ese momento y cómo recordaban estar antes de la pandemia.",
         "found": [
           {
-            "text": "Una parte de los adolescentes dijo haber tenido pensamientos de suicidio.",
-            "quote": "Un número importante de adolescentes reportó autolesiones no suicidas (25.9 %), ideación suicida (38.6 %)",
-            "share": {
-              "percent": 38.6,
-              "of": "de los adolescentes encuestados reportó pensamientos de suicidio"
-            }
-          },
-          {
-            "text": "Otra parte informó algún intento de suicidio.",
-            "quote": "ideación suicida (38.6 %) e intentos de autoeliminación (6.7 %)",
-            "share": {
-              "percent": 6.7,
-              "of": "de los adolescentes encuestados reportó intentos de suicidio"
-            }
-          },
-          {
-            "text": "También hubo quienes dijeron haberse lastimado a sí mismos sin intención de morir.",
-            "quote": "Un número importante de adolescentes reportó autolesiones no suicidas (25.9 %)",
+            "text": "El 25,9 % informó que se había autolesionado sin intención de suicidio en las dos semanas previas.",
+            "quote": "25.9 % del total de participantes reportó autolesiones no suicidas",
             "share": {
               "percent": 25.9,
-              "of": "de los adolescentes encuestados reportó autolesiones sin intención suicida"
+              "of": "de quienes respondieron informó autolesiones sin intención de suicidio"
             }
           },
           {
-            "text": "Quienes tenían un diagnóstico previo mostraron menos bienestar, más síntomas, y más autolesiones y pensamientos de suicidio.",
+            "text": "El 6,7 % informó al menos un intento de suicidio en las dos semanas previas.",
+            "quote": "y 6.7 % al menos un intento de autoeliminación",
+            "share": {
+              "percent": 6.7,
+              "of": "de quienes respondieron informó al menos un intento de suicidio"
+            }
+          },
+          {
+            "text": "El bienestar, la ansiedad y la depresión empeoraron más en las adolescentes mujeres que en los varones.",
+            "quote": "las mujeres experimentaron una mayor disminución en bienestar y un mayor aumento en ansiedad y depresión, en comparación con los varones"
+          },
+          {
+            "text": "Las mujeres informaron más pensamientos de suicidio que los varones: 49,3 % y 23,5 %.",
+            "quote": "Además, reportaron más autolesiones e ideación suicida que los varones."
+          },
+          {
+            "text": "Quienes ya tenían un diagnóstico de salud mental informaron más pensamientos de suicidio que el resto: 75 % y 32,7 %.",
             "quote": "Los adolescentes con diagnóstico previo de salud mental presentaron menores niveles de bienestar y mayor sintomatología y presencia de autolesiones e ideación suicida."
+          },
+          {
+            "text": "El empeoramiento durante la pandemia no mostró diferencias entre adolescentes con y sin diagnóstico previo.",
+            "quote": "No se encontraron diferencias en el empeoramiento entre las personas con y sin diagnóstico previo para ninguna de las variables en estudio."
           }
         ],
         "adds": [
           {
             "kind": "medir",
-            "text": "Pone números a los pensamientos de suicidio, los intentos y las autolesiones en un grupo de adolescentes uruguayos durante la pandemia.",
+            "text": "Pone cifras al malestar, las autolesiones, los pensamientos de suicidio y los intentos en un grupo de adolescentes uruguayos durante la pandemia.",
             "audience": ["decisiones", "investigacion"]
           },
           {
             "kind": "prevenir",
-            "text": "Señala a quiénes conviene prestar atención en una crisis como esta: las adolescentes y quienes ya tenían un diagnóstico de salud mental.",
+            "text": "Señala que conviene prestar atención a las adolescentes mujeres y a quienes ya tienen un diagnóstico de salud mental.",
             "audience": ["equipos", "ensenanza"]
           }
         ],
-        "limits": []
-      },
-      "researchgate": {
-        "id": "393398313",
-        "file": true
-      },
-      "isLate": true
+        "limits": [
+          "La muestra no representa a todos los adolescentes: no se eligió al azar.",
+          "Los autores dicen que los participantes eran de zonas urbanas, iban a liceos privados y tenían permiso de un adulto responsable.",
+          "Quizás participaron más quienes estaban más afectados o preocupados por su salud mental."
+        ]
+      }
     },
     {
       "id": "UY_537538d43e78f50a57022bc6c7f1b3ed",
@@ -16132,19 +16222,50 @@
       "methods": ["evaluacion"],
       "departments": [],
       "digest": {
-        "answer": "Según los autores, el psicoanálisis enriqueció el trabajo de un equipo de varias disciplinas con adolescentes con conducta suicida. Eso permitió respuestas más completas.",
-        "did": "Describen un programa de intervención para esos adolescentes, fuera del consultorio tradicional. Se desarrolló durante 2023 en un centro público de primer nivel de atención en Uruguay.",
+        "isWhole": true,
+        "answer": "Un equipo de salud armó un seguimiento para adolescentes con conducta suicida, como ideas de muerte o intentos de suicidio. El autor concluye que el psicoanálisis ayudó al equipo a pensar y a responder fuera del consultorio tradicional.",
+        "did": "El autor cuenta su experiencia como residente de psicología en 2023, en una policlínica pública de Montevideo. El equipo atendía adolescentes de doce a diecinueve años y siguió a quienes mostraban conducta suicida mediante encuentros y llamadas.",
         "found": [
           {
-            "text": "Los autores destacan que es importante intervenir fuera del consultorio tradicional, en contacto directo con la comunidad.",
-            "quote": "highlighting the importance of developing interventions outside the traditional consulting space, in direct contact with the community."
+            "text": "En los primeros meses de 2023, fue llamativa la frecuencia con que los adolescentes presentaban señales de conducta suicida.",
+            "quote": "fue llamativa la alta frecuencia con que presentaban manifestaciones vinculadas a la conducta suicida"
+          },
+          {
+            "text": "En muchos de esos casos, el sistema de salud no había detectado antes esos episodios.",
+            "quote": "En muchos de estos casos, tales episodios no habían sido detectados previamente por el sistema de salud"
+          },
+          {
+            "text": "Entre quienes tenían ideas de muerte o intentos de suicidio se repetían fracasos escolares, desesperanza, pérdidas, abuso sexual o acoso, entre otras experiencias.",
+            "quote": "sentimientos de desesperanza e inseguridad, pérdidas significativas, situaciones de abuso sexual o acoso, eran condiciones recurrentes en los adolescentes"
+          },
+          {
+            "text": "El equipo ofreció psicoterapia, pero muchos adolescentes no la aceptaron.",
+            "quote": "al ofrecimiento de espacios psicoterapéuticos. Sin embargo, muchos no aceptaban dicha propuesta."
+          },
+          {
+            "text": "El seguimiento tuvo dificultades: faltas frecuentes a las citas, cambios de teléfono e interrupciones.",
+            "quote": "se presentaron diversas dificultades con los adolescentes: inasistencias frecuentes a las citas, números de teléfono inhabilitados o cambios de contacto"
+          },
+          {
+            "text": "Según el autor, escuchar a los adolescentes sin forzarlos a mantener la continuidad permitió crear espacios de apoyo ante el malestar.",
+            "quote": "sin imponerles ni forzarlos a sostener una continuidad, permitieron constituir espacios de sostén ante el malestar"
           }
         ],
         "adds": [
           {
             "kind": "atender",
-            "text": "Muestra una forma de sumar el psicoanálisis a un equipo que atiende adolescentes con conducta suicida en un centro público.",
+            "text": "Muestra cómo una policlínica organizó contactos periódicos, puertas abiertas sin agenda y reuniones semanales del equipo para seguir a adolescentes con conducta suicida.",
             "audience": ["equipos", "decisiones"]
+          },
+          {
+            "kind": "prevenir",
+            "text": "Señala que las consultas de salud adolescente pueden ser una ocasión para detectar conducta suicida que no estaba registrada.",
+            "audience": ["equipos", "decisiones"]
+          },
+          {
+            "kind": "entender",
+            "text": "Propone entender las faltas y los cortes de contacto también como posibles señales de dudas o desconfianza, además de problemas prácticos.",
+            "audience": ["equipos", "personas"]
           }
         ],
         "limits": []
@@ -16746,46 +16867,62 @@
       "methods": ["encuesta"],
       "departments": [],
       "digest": {
-        "answer": "Los cuidadores se preocuparon por el desarrollo del niño, en promedio, a los 22 meses. El diagnóstico de autismo llegó 24 meses después.",
-        "did": "Preguntaron a 2.520 cuidadores de niños autistas de seis países de América Latina y el Caribe. Buscaron qué factores se asocian con la edad del diagnóstico.",
+        "isWhole": true,
+        "answer": "En seis países, los cuidadores notaron las primeras señales cerca de los 22 meses, pero el diagnóstico de autismo llegó cerca de los 46. En Uruguay, el diagnóstico llegó en promedio a los 43,1 meses.",
+        "did": "Analizaron una encuesta en internet a 2520 cuidadores (madres, padres u otros responsables de la crianza) de niños y adolescentes con autismo, entre 2015 y 2016. Eran de Argentina, Brasil, Chile, República Dominicana, Uruguay (321) y Venezuela.",
         "found": [
           {
-            "text": "El diagnóstico llegó en promedio a los 46 meses, cerca del comienzo de la escolarización formal.",
-            "quote": "caregivers were concerned about their child’s development by 22 months of age; however, the diagnosis was received when the child was 46 months of age"
+            "text": "El diagnóstico coincidió con el comienzo de la escuela, aunque los cuidadores habían notado señales mucho antes.",
+            "quote": "The age of diagnosis of autistic individuals in LACC corresponded to the start of formal schooling despite a much earlier age of first noticed developmental concern"
           },
           {
-            "text": "Tener mejor lenguaje, cobertura de salud pública y más edad al momento del estudio se asoció con un diagnóstico más tardío.",
-            "quote": "Current age of autistic individuals, better language abilities, and having public health coverage increased the age of diagnosis."
+            "text": "Tener cobertura de salud pública, frente a la privada, se asoció con un diagnóstico más tarde.",
+            "quote": "type of health coverage predicted age of diagnosis with public health coverage delaying diagnosis by several months."
           },
           {
-            "text": "Tener otros problemas médicos o mayor severidad se asoció con un diagnóstico más temprano. El tipo de diagnóstico también se relacionó con la edad.",
-            "quote": "the presence of medical comorbidities, severity level, and type of diagnosis decreased the age of diagnosis"
+            "text": "Los niños con otros problemas médicos o con conductas más graves recibieron el diagnóstico antes.",
+            "quote": "children with other medical problems and more severe behaviors received an earlier diagnosis."
+          },
+          {
+            "text": "Los niños con mejor lenguaje recibieron el diagnóstico más tarde.",
+            "quote": "those children exhibiting better language abilities being diagnosed later."
+          },
+          {
+            "text": "Los niños menores habían recibido el diagnóstico antes que los mayores, y los autores entienden que la edad de diagnóstico viene bajando.",
+            "quote": "Older individuals had a later diagnosis than younger ones. These results indicate that in Latin America and Caribbean, age of diagnosis has been decreasing throughout the years."
+          },
+          {
+            "text": "El sexo del niño y el nivel educativo de los cuidadores no sirvieron para predecir la edad de diagnóstico.",
+            "quote": "predisposing factors such as sex of the autistic individual and caregivers’ level of education were not predictors of age of diagnosis"
           }
         ],
         "adds": [
           {
             "kind": "medir",
-            "text": "Pone un número a la demora entre la primera preocupación de la familia y el diagnóstico de autismo en la región.",
-            "audience": ["personas", "decisiones"]
+            "text": "Pone un número a la espera entre las primeras señales que notan los cuidadores y el diagnóstico de autismo: unos dos años.",
+            "audience": ["decisiones", "personas"]
           },
           {
             "kind": "prevenir",
-            "text": "Señala que un niño con mejor lenguaje puede recibir el diagnóstico más tarde, algo a cuidar al detectar señales tempranas.",
-            "audience": ["equipos", "ensenanza"]
+            "text": "Indica que conviene prestar atención temprana a las preocupaciones de los cuidadores, también cuando el niño habla y tiene señales menos notorias.",
+            "audience": ["equipos", "personas"]
           },
           {
             "kind": "atender",
-            "text": "Muestra que el tipo de cobertura de salud se relaciona con la edad en que llega el diagnóstico.",
+            "text": "Muestra una diferencia según la cobertura de salud, que sirve para revisar el acceso al diagnóstico de autismo en el sector público.",
             "audience": ["decisiones"]
           }
         ],
-        "limits": []
+        "limits": [
+          "La muestra tiende a familias con más estudios, internet y más recursos. La edad de diagnóstico en la población general podría ser mayor.",
+          "Los cuidadores respondieron de memoria sobre hechos pasados, y eso podría generar errores de recuerdo."
+        ]
       },
       "researchgate": {
         "id": "366898705",
         "file": true
       },
-      "isLate": true
+      "file": "https://scholarworks.utrgv.edu/cgi/viewcontent.cgi?article=1173&context=psy_fac"
     },
     {
       "id": "openalex:W4408053192",
@@ -27805,32 +27942,50 @@
       "methods": ["cualitativo", "documental"],
       "departments": ["Canelones"],
       "digest": {
-        "answer": "El trabajo propone un modelo de atención comunitaria en salud mental para el primer nivel de atención, la puerta de entrada al sistema de salud. En el caso estudiado identificó una práctica integral.",
-        "did": "Estudiaron un caso, la Unidad Docente Asistencial Canelones al Este, en la policlínica Salvador Allende de Barros Blancos, entre 2018 y 2020. Hicieron entrevistas y buscaron documentos.",
+        "isWhole": true,
+        "answer": "El autor diseñó un modelo de atención comunitaria en salud mental con cuatro partes: asistencia, trabajo social y comunitario, docencia e investigación. Plantea que otros equipos pueden replicarlo.",
+        "did": "Estudió el caso de una unidad universitaria de Barros Blancos, que enseña y atiende, entre 2018 y 2020. Entrevistó a 4 profesionales y revisó programas de formación, 86 producciones académicas de la unidad, una ley y el plan nacional.",
         "found": [
           {
-            "text": "La práctica se apoya en la medicina familiar y comunitaria, la psicología de la salud, la promoción de la salud mental, los derechos humanos y la comunidad.",
-            "quote": "desde la medicina familiar y comunitaria, la psicología de la salud, la promoción de la salud mental, los derechos humanos y la comunidad."
+            "text": "La unidad combina una atención individual de acceso rápido, con profesionales de distintas disciplinas, y un espacio grupal de intervención en salud mental.",
+            "quote": "además de contar con un fuerte dispositivo clínico individual, interprofesional, de rápido acceso, la UDA ha implementado un dispositivo grupal de intervención en salud mental."
           },
           {
-            "text": "Los resultados recogen lo que los profesionales aprendieron, sus criterios para intervenir, sus dificultades y el sentido que dan a sus experiencias.",
-            "quote": "Los resultados reconocen competencias formativas teórico/técnicas, criterios de intervención, dificultades, posicionamiento epistémico y, significaciones y sentidos de las experiencias"
+            "text": "Según los entrevistados, esta forma de trabajo permite que las personas sigan en el sistema de salud, mejora la atención e incorpora un enfoque de derechos.",
+            "quote": "una práctica que habilita: continuidad del usuario/a en el sistema sanitario, mejora en la calidad de atención, enfoque de derechos, salud mental integral y, trabajo en equipo."
           },
           {
-            "text": "Los autores plantean que el modelo sirve como insumo para otras unidades similares y para aplicar el Plan Nacional de Salud Mental.",
-            "quote": "El modelo propuesto aplica como insumo para otras Unidades Docentes Asistenciales del Primer Nivel de Atención, así como para la implementación del Plan Nacional de Salud Mental"
+            "text": "La unidad diseña, realiza y evalúa sus intervenciones comunitarias junto con los actores de la comunidad.",
+            "quote": "Las intervenciones son co-diseñadas, ejecutadas y evaluadas con los actores comunitarios."
+          },
+          {
+            "text": "Entre los programas universitarios analizados, la especialidad en Medicina Familiar y Comunitaria fue la más relacionada con la atención comunitaria en salud mental.",
+            "quote": "la especialidad en “Medicina Familiar y Comunitaria” es la que mayor relación tiene con la atención comunitaria en salud mental."
+          },
+          {
+            "text": "En psicología, la formación en salud mental comunitaria está dispersa, sobre todo la referida al primer nivel de atención, que incluye servicios como las policlínicas.",
+            "quote": "la formación en salud mental comunitaria y en especial dentro del PNA se encuentra desperdigada"
+          },
+          {
+            "text": "El estudio identificó dificultades en la atención integral, el trabajo en equipo y la colaboración entre disciplinas, entre otras capacidades necesarias.",
+            "quote": "se identifican en el estudio las dificultades en el abordaje integral, el trabajo en equipo, la interdisciplina entre otras competencias necesarias."
           }
         ],
         "adds": [
           {
             "kind": "atender",
-            "text": "Muestra cómo un equipo del primer nivel de atención en Barros Blancos trabaja la salud mental junto con la formación de profesionales.",
-            "audience": ["equipos", "ensenanza"]
+            "text": "Muestra cómo una unidad de Barros Blancos organiza la atención en salud mental cerca de donde viven las personas.",
+            "audience": ["equipos", "decisiones"]
           },
           {
             "kind": "herramienta",
-            "text": "Deja una propuesta de modelo comunitario que otras Unidades Docentes Asistenciales pueden tomar como insumo.",
+            "text": "Deja un modelo de cuatro partes que otros equipos del primer nivel pueden tomar como base. El estudio no lo probó en otros lugares.",
             "audience": ["equipos", "decisiones"]
+          },
+          {
+            "kind": "entender",
+            "text": "Señala qué formación universitaria se relaciona más con la salud mental comunitaria y dónde esa formación aparece dispersa.",
+            "audience": ["ensenanza"]
           }
         ],
         "limits": []
@@ -27839,7 +27994,7 @@
         "id": "377141758",
         "file": true
       },
-      "isLate": true
+      "file": "https://www.mlsjournals.com/Psychology-Research-Journal/article/download/956/899"
     },
     {
       "id": "UY_d3c63cb4621d40b9f71d02abf5cf8160",
@@ -32963,39 +33118,57 @@
       "methods": ["evaluacion"],
       "departments": ["Rivera"],
       "digest": {
-        "answer": "Los autores informan que diez estudiantes de bachillerato mejoraron sus habilidades socioemocionales durante sesiones de Somatic Experiencing, un método que trabaja con las sensaciones del cuerpo. También mejoraron su disposición a aprender y sus resultados académicos.",
-        "did": "Hicieron un estudio exploratorio con diez estudiantes de bachillerato de un centro educativo de Rivera, Uruguay, con desempeño académico insuficiente. Cada estudiante tuvo diez sesiones individuales, una por semana, y los investigadores registraron sus respuestas físicas.",
+        "isWhole": true,
+        "answer": "En un liceo de Rivera, aprobaron el año 6 de 10 estudiantes con sesiones de Experiencia Somática y 4 de 10 sin sesiones. Eran 20 estudiantes en total, muy pocos para un análisis estadístico.",
+        "did": "En 2016 sortearon a 20 estudiantes de primer año de bachillerato, de 16 a 21 años, en dos grupos de 10. Un grupo tuvo sesiones individuales semanales de Experiencia Somática, un abordaje del estrés y el trauma que atiende las sensaciones del cuerpo.",
         "found": [
           {
-            "text": "Mejoró sobre todo la resiliencia, es decir, la capacidad de reponerse, ante hechos que los estudiantes percibían como amenazas.",
-            "quote": "los estudiantes mejoraron sus habilidades socio-emocionales, en especial su capacidad de resiliencia ante eventos percibidos como amenazantes"
+            "text": "Los 6 estudiantes que completaron las 10 sesiones aprobaron el año con un promedio de 7,5 puntos sobre 12.",
+            "quote": "Los seis estudiantes que cumplieron las diez sesiones individuales del proceso promovieron el año con un promedio de 7.5 puntos (sobre un máximo de 12)."
           },
           {
-            "text": "En el aula, los estudiantes redujeron su estado de activación, de falta de voluntad o de desorientación.",
-            "quote": "redujeron su estado de activación, abulia y/o desorientación en el aula"
+            "text": "Los 4 estudiantes del grupo con sesiones que no completaron el proceso no alcanzaron un desempeño suficiente.",
+            "quote": "mientras que los cuatro que no culminaron el proceso no alcanzaron un desempeño suficiente."
           },
           {
-            "text": "Toleraron más la ansiedad y el miedo ante los desafíos escolares.",
-            "quote": "incrementaron su tolerancia a la ansiedad y al miedo producidos ante desafíos escolares"
+            "text": "Según los autores, los 6 que completaron las sesiones mejoraron en distintos grados sus habilidades para manejar emociones y relacionarse.",
+            "quote": "Los seis estudiantes que culminaron el proceso de trabajo mejoraron, aunque en distintos grados, sus habilidades socio-emocionales"
           },
           {
-            "text": "Los estudiantes aumentaron el contacto con sus sensaciones y emociones.",
-            "quote": "aumentaron el contacto con sus sensaciones y emociones"
+            "text": "Tres estudiantes lograron conocerse más y aprovechar en su vida diaria lo trabajado en las sesiones.",
+            "quote": "Fueron tres las estudiantes que desarrollaron una mayor auto-conciencia, lo cual les permitió capitalizar provechosamente el trabajo con ES en su vida cotidiana"
+          },
+          {
+            "text": "Las sensaciones más frecuentes en los estudiantes fueron desamparo, distancia afectiva, aislamiento y falta de confianza en los adultos.",
+            "quote": "las sensaciones más frecuentes eran de desamparo, distancia afectiva, aislamiento y falta de confianza en los adultos."
+          },
+          {
+            "text": "Los autores observaron que los adultos del liceo no tenían un espacio para trabajar lo que sienten al trabajar con adolescentes en situación vulnerable.",
+            "quote": "los adultos no cuentan con ningún espacio en el que puedan compartir o trabajar de forma consciente lo que sienten al hacer su tarea con adolescentes"
           }
         ],
         "adds": [
           {
             "kind": "tratar",
-            "text": "Aporta una primera exploración, con diez estudiantes, de Somatic Experiencing como apoyo al bienestar en bachillerato.",
-            "audience": ["ensenanza", "investigacion"]
+            "text": "Ofrece un primer ensayo de Experiencia Somática con estudiantes de liceo, que sirve de base para probarla con grupos más grandes.",
+            "audience": ["investigacion", "ensenanza"]
           },
           {
-            "kind": "herramienta",
-            "text": "Describe una forma de observar en sesión las respuestas del cuerpo vinculadas al bienestar estudiantil, con 36 indicadores fisiológicos.",
-            "audience": ["equipos", "investigacion"]
+            "kind": "entender",
+            "text": "Ayuda a mirar la apatía o las conductas que interrumpen la clase también como posibles respuestas del cuerpo al estrés.",
+            "audience": ["ensenanza", "personas"]
+          },
+          {
+            "kind": "atender",
+            "text": "Señala la falta de espacios para que los adultos del liceo trabajen sus emociones y acompañen las de sus estudiantes.",
+            "audience": ["ensenanza", "decisiones"]
           }
         ],
-        "limits": []
+        "limits": [
+          "La muestra fue muy pequeña, por la falta de recursos, y los resultados no se pueden analizar con estadística.",
+          "Los autores dicen que no corresponde generalizar los resultados. Presentan el trabajo como un estudio exploratorio o piloto.",
+          "No contaron con un conjunto de instrumentos ya probados para lo que observaron en las sesiones, salvo algunos para medir ansiedad."
+        ]
       },
       "file": "https://dehesa.unex.es/bitstreams/daa20cda-7187-4d11-8934-568a2ea8b3b2/download",
       "researchgate": {
@@ -35449,12 +35622,52 @@
       "groups": [],
       "methods": ["registros"],
       "departments": [],
-      "digest": null,
+      "digest": {
+        "isWhole": true,
+        "answer": "El consumo de benzodiazepinas, medicamentos usados para la ansiedad y el insomnio, subió 7 % entre 2014 y 2018 en la población estudiada. Los autores concluyen que sigue alto y entre los mayores al compararlo con otros países.",
+        "did": "Sumaron las benzodiazepinas por vía oral que entregaron las farmacias de siete instituciones de salud uruguayas entre 2014 y 2018. Eran seis mutualistas y ASSE, el prestador público, con cerca del 65 % de la población del país.",
+        "found": [
+          {
+            "text": "El aumento del período se debió al clonazepam: sin contarlo, el consumo total casi no cambió.",
+            "quote": "Si no se incluyera clonazepam en el consumo global esta variación hubiese sido casi nula (0,43%)."
+          },
+          {
+            "text": "El consumo de 2018 fue casi 17 % mayor que el de 2010, año inicial de un estudio anterior.",
+            "quote": "Si se compara el primer año del estudio previo (2010) con el último de este estudio (2018) se evidencia un aumento de casi 17%"
+          },
+          {
+            "text": "El flunitrazepam fue la benzodiazepina para dormir más consumida y la tercera más consumida entre todas.",
+            "quote": "La BZD hipnótica más consumida fue flunitrazepam, y ocupó el tercer lugar en el global de BZD para todos los años del período."
+          }
+        ],
+        "adds": [
+          {
+            "kind": "medir",
+            "text": "Pone cifras al consumo de cada benzodiazepina año por año, y permite ver cuáles subieron y cuáles bajaron.",
+            "audience": ["decisiones", "investigacion"]
+          },
+          {
+            "kind": "atender",
+            "text": "Muestra que el clonazepam pesa mucho en lo que entregan las farmacias de estas instituciones, un dato para revisar cómo se receta.",
+            "audience": ["equipos", "decisiones"]
+          },
+          {
+            "kind": "herramienta",
+            "text": "Muestra una forma de seguir el consumo con datos de farmacias, que los autores proponen convertir en un monitoreo nacional de psicofármacos.",
+            "audience": ["decisiones", "investigacion"]
+          }
+        ],
+        "limits": [
+          "No incluye las ventas en farmacias comunitarias, por lo que el consumo real podría ser mayor.",
+          "El cálculo cuenta como usuarios a los menores de 18 años, que generalmente no reciben estos medicamentos. Esto también podría bajar las cifras.",
+          "No todas las instituciones dieron datos de clonazepam para todos los años."
+        ]
+      },
       "researchgate": {
         "id": "372687538",
         "file": true
       },
-      "isLate": true
+      "file": "https://revista.rmu.org.uy/index.php/rmu/article/download/882/863"
     },
     {
       "id": "openalex:W4313210629",
@@ -37554,8 +37767,7 @@
       },
       "researchgate": {
         "id": "353689487"
-      },
-      "isLate": true
+      }
     },
     {
       "id": "openalex:W4200584924",
@@ -40081,37 +40293,57 @@
       "methods": ["registros"],
       "departments": [],
       "digest": {
-        "answer": "En hombres adultos mayores, Uruguay tiene junto con Cuba los niveles más altos de suicidio entre ocho países de Latinoamérica y el Caribe. El período analizado fue de 2005 a 2015.",
-        "did": "Estimaron las tasas anuales de muerte por suicidio en hombres de ocho países, entre 2005 y 2015. Separaron cinco grupos de edad según la etapa de la vida.",
+        "isWhole": true,
+        "answer": "Entre 2005 y 2015, Uruguay mostró los niveles más altos de suicidio en hombres entre ocho países de Latinoamérica y el Caribe. En los hombres mayores compartió ese lugar con Cuba.",
+        "did": "Calcularon tasas anuales (muertes por suicidio cada 100.000 hombres) por grupo de edad, desde los 20 años, entre 2005 y 2015. Usaron datos de Argentina, Brasil, Chile, Colombia, Cuba, Ecuador, México y Uruguay, tomados de la Organización Mundial de la Salud y de Naciones Unidas.",
         "found": [
           {
-            "text": "Los países difieren en cómo se reparte el suicidio según la edad y en cómo cambió con los años.",
-            "quote": "Los resultados muestran diferencias por países entre los patrones de edad y la trayectoria de esta causa de mortalidad."
+            "text": "En 2015, la tasa de Uruguay en hombres de 20 a 29 años fue casi cuatro veces la de Brasil, y esa distancia creció en la década.",
+            "quote": "La única discrepancia que aumenta durante la década es la de Uruguay, cuya mortalidad por suicidio en la población joven representa casi cuatro veces la identificada en Brasil"
           },
           {
-            "text": "Los autores plantean que estas tendencias podrían servir de referencia para valorar el impacto de la pandemia de COVID-19 en el suicidio.",
-            "quote": "podrían servir de punto de referencia para valorar el impacto de la pandemia de SARS-CoV-2 para esta problemática de la salud mental."
+            "text": "En 2015, la tasa de Uruguay en hombres de 30 a 44 años fue 3,6 veces la de Colombia.",
+            "quote": "Uruguay presenta el cambio más preocupante con un incremento de la mortalidad por suicidio en hombres de 30 a 44 años que representa 3.6 veces la intensidad registrada para Colombia"
+          },
+          {
+            "text": "En hombres de 45 a 59 años, las tasas de Uruguay y Cuba subieron claramente entre 2005 y 2015.",
+            "quote": "para Cuba y Uruguay con francos incrementos de las tasas de mortalidad entre 2005 y 2015."
+          },
+          {
+            "text": "En Uruguay, en hombres de 60 a 74 años, la tasa varió durante la década, pero fue de 50 cada 100.000 tanto en 2005 como en 2015.",
+            "quote": "la tasa de mortalidad en 2005 y 2015 fue la misma: 50 defunciones masculinas por suicidio por 100,000 adultos mayores de 60 a 74 años."
+          },
+          {
+            "text": "En 2015, en hombres de 75 años o más, la tasa de Uruguay superó seis veces la de México, y la de Cuba la superó siete veces.",
+            "quote": "las cifras de sus tasas exceden en más de seis veces las de México para el caso de Uruguay y en más de siete veces las de Cuba."
+          },
+          {
+            "text": "La autora interpreta que la estabilidad de las tasas en los países estudiados refleja falta de acciones específicas, o que las existentes no funcionan.",
+            "quote": "la estabilidad de las trayectorias de la mortalidad durante los once años estudiados traduce la ausencia de acciones específicas encaminadas a reducir su ocurrencia o bien la ineficacia de las existentes."
           }
         ],
         "adds": [
           {
             "kind": "medir",
-            "text": "Permite comparar la muerte por suicidio en hombres de Uruguay con la de otros países de la región, según la edad.",
+            "text": "Da un punto de comparación por edad para seguir el suicidio en hombres y estudiar qué pudo cambiar después de la pandemia de COVID-19.",
             "audience": ["decisiones", "investigacion"]
           },
           {
             "kind": "prevenir",
-            "text": "Señala a los hombres adultos mayores de Uruguay como un grupo a tener en cuenta en la prevención del suicidio.",
-            "audience": ["equipos", "decisiones"]
+            "text": "Señala que en Uruguay la prevención del suicidio necesita mirar a los hombres jóvenes, adultos y también a los mayores.",
+            "audience": ["decisiones", "equipos"]
           }
         ],
-        "limits": []
+        "limits": [
+          "La principal limitación es que algunas muertes por suicidio podrían no estar registradas como tales. Ese faltante puede ser distinto según el país o la edad.",
+          "Los países demoran en informar sus datos de muertes, y eso limita cuán actual y amplia puede ser la comparación.",
+          "No hay datos de Uruguay para 2011."
+        ]
       },
       "researchgate": {
         "id": "353228084",
         "file": true
-      },
-      "isLate": true
+      }
     },
     {
       "id": "UY_ad627845605e9b8b12797c24c83f9b3f",
@@ -43408,8 +43640,7 @@
       },
       "researchgate": {
         "id": "341315251"
-      },
-      "isLate": true
+      }
     },
     {
       "id": "openalex:W3109458863",
@@ -44880,37 +45111,58 @@
       "methods": ["registros", "cualitativo"],
       "departments": ["Rocha"],
       "digest": {
-        "answer": "En el departamento de Rocha, las zonas que concentraron más suicidios coinciden con las mayores desigualdades territoriales del país.",
-        "did": "Estudiaron el caso de Rocha, un departamento con tasas de suicidio históricamente altas. Combinaron estadísticas de 1963 a 2014 con etnografía, que es observar y conversar en el lugar.",
+        "isWhole": true,
+        "answer": "En Uruguay, las zonas con más suicidios coinciden con las de mayor desigualdad, según los autores. Ellos señalan que el carácter rural de esos territorios parece tener un papel central.",
+        "did": "Analizaron cifras de muertes por suicidio de 1963 a 2014. En 2014 y 2017 hicieron trabajo de campo y entrevistas en un departamento con tasas históricamente altas.",
         "found": [
           {
-            "text": "Según los autores, las medidas neoliberales de los años noventa agravaron la situación y produjeron fuertes quiebres sociales.",
-            "quote": "situación que se agravó con las medidas neoliberales de la década delos años noventa, que produjeron profundos resquebrajamientos sociales"
+            "text": "Los autores destacan que lo rural parece tener un papel central en los territorios con más suicidios.",
+            "quote": "Un elemento destacable que parece cumplir un papel central es el carácter rural de los territorios con mayor incidencia del suicidio"
           },
           {
-            "text": "Los autores vinculan esas medidas y sus quiebres sociales con un aumento de las tasas de suicidio regionales y nacionales.",
-            "quote": "produjeron profundos resquebrajamientos sociales e incremento de las tasas de suicidios regionales y nacionales"
+            "text": "Los autores vinculan la desigualdad entre territorios, agravada por las medidas económicas neoliberales de los años noventa, con el aumento de las tasas de suicidio.",
+            "quote": "situación que se agravó con las medidas neoliberales de la década de los años noventa, que produjeron profundos resquebrajamientos sociales e incremento de las tasas de suicidios"
+          },
+          {
+            "text": "Los autores concluyen que las regiones históricamente menos desarrolladas son más vulnerables al suicidio.",
+            "quote": "Los datos constatan la hipótesis de Robertt (1999) sobre la mayor vulnerabilidad ante el suicidio de las regiones históricamente menos desarrolladas."
+          },
+          {
+            "text": "Los autores aclaran que no todas las zonas rurales tienen tasas altas de suicidio.",
+            "quote": "no existe una ecuación directa de altas tasas de suicidio en todas las zonas rurales de Uruguay ni del mundo, se trata de ciertos territorios"
+          },
+          {
+            "text": "Según los autores, perder sostenes como el trabajo, la economía o los afectos trae sufrimiento social, un malestar ligado a la historia y la sociedad.",
+            "quote": "Cuando se ven afectados estos pilares de vida, aparece el sufrimiento social, que puede convertirse, según las respectivas singularidades, en condiciones límites de la existencia"
           }
         ],
         "adds": [
           {
-            "kind": "entender",
-            "text": "Ayuda a mirar el suicidio en Rocha también desde el territorio y sus desigualdades, además de lo personal.",
-            "audience": ["personas", "investigacion"]
+            "kind": "medir",
+            "text": "Muestra cómo cambiaron las tasas de suicidio entre los departamentos de Uruguay a lo largo de cinco décadas.",
+            "audience": ["decisiones", "investigacion"]
           },
           {
             "kind": "prevenir",
-            "text": "Señala que la prevención puede tener en cuenta las zonas con más desigualdad y más muertes por suicidio.",
+            "text": "Señala que la prevención podría necesitar mirar cada territorio, en especial las zonas rurales y con más desigualdad.",
             "audience": ["decisiones", "equipos"]
+          },
+          {
+            "kind": "entender",
+            "text": "Ayuda a pensar el suicidio junto con los cambios en el trabajo, la tierra y la vida de las comunidades rurales.",
+            "audience": ["equipos", "investigacion"]
           }
         ],
-        "limits": []
+        "limits": [
+          "Los autores definen el trabajo como descriptivo y exploratorio: describe y abre preguntas.",
+          "Señalan que falta construir un modelo estadístico que analice cómo se relacionan los datos.",
+          "Plantean que falta profundizar el caso con comparaciones locales y mundiales."
+        ]
       },
       "researchgate": {
         "id": "345769845",
         "file": true
-      },
-      "isLate": true
+      }
     },
     {
       "id": "openalex:W3046381697",
@@ -45105,8 +45357,7 @@
       },
       "researchgate": {
         "id": "341319177"
-      },
-      "isLate": true
+      }
     },
     {
       "id": "pubmed:32388170",
@@ -46335,28 +46586,57 @@
       "methods": ["cualitativo"],
       "departments": [],
       "digest": {
-        "answer": "El trabajo estudió qué información necesitan y cómo la buscan familiares de personas con trastorno del espectro autista (TEA), o autismo. El resumen no cuenta los resultados.",
-        "did": "Entrevistaron a 12 madres y padres de personas con TEA vinculados a la organización Aletea. Antes entrevistaron a informantes calificados de Aletea y a un profesional de la salud.",
-        "found": [],
+        "isWhole": true,
+        "answer": "Las familias de personas con trastorno del espectro autista (TEA) necesitan información desde el diagnóstico para decidir cómo actuar. Prefieren fuentes uruguayas y consultan a otros padres, especialistas y organizaciones.",
+        "did": "Entrevistaron a 12 madres y padres vinculados a Aletea, una organización de Montevideo sobre TEA (una condición del desarrollo que afecta la comunicación y la interacción social). Antes entrevistaron a referentes de Aletea y a una profesional de la salud.",
+        "found": [
+          {
+            "text": "Las familias buscan información muy variada: diagnóstico, terapias, vida futura y asuntos diarios como dónde vacunar, ir al dentista o encontrar escuela.",
+            "quote": "las necesidades son de lo más variadas y comprenden desde información general sobre el diagnóstico, terapias, vida futura, entre otros hasta cuestiones más cotidianas"
+          },
+          {
+            "text": "Internet ayuda a resolver dudas, pero su información sin control de veracidad puede ser peligrosa para las familias que recién empiezan.",
+            "quote": "la información al no estar avalada ni comprobada su veracidad en el total de fuentes de información que ahí se reúnen puede resultar peligrosa"
+          },
+          {
+            "text": "Varias familias señalaron que la información más accesible apunta a la primera infancia y que cuesta más encontrarla cuando los hijos crecen.",
+            "quote": "varias familias expresaron su malestar y preocupación en cuanto a que la información más accesible está pensada para la primera infancia"
+          },
+          {
+            "text": "Las familias buscan más información al inicio del diagnóstico, y con el tiempo ganan confianza para buscar y elegir fuentes.",
+            "quote": "al inicio del diagnóstico es donde más surgen dudas, miedos y preocupaciones, también es la etapa donde más información se busca y se consume"
+          },
+          {
+            "text": "En el último año, el tema que más buscaron fue educación, con 8 menciones. Seguridad social e información médica tuvieron 4 cada una.",
+            "quote": "Educación es el tipo de información más buscada (8 menciones), seguida de seguridad social y médica (4 menciones cada una)"
+          },
+          {
+            "text": "La gran mayoría de las familias no conocía el TEA antes del diagnóstico, lo que en muchos casos puede retrasar la atención temprana.",
+            "quote": "el desconocimiento sobre TEA de la gran mayoría de familias previo al diagnóstico, lo cual puede en muchos casos retrasar el acceso a la atenciòn temprana"
+          }
+        ],
         "adds": [
           {
             "kind": "entender",
-            "text": "Pone la mirada en cómo las familias de personas con TEA buscan y usan información en su vida diaria para decidir sobre su bienestar.",
+            "text": "Muestra que las dudas y la forma de buscar información de estas familias cambian a medida que pasa el tiempo desde el diagnóstico.",
             "audience": ["personas", "equipos"]
           },
           {
-            "kind": "memoria",
-            "text": "Los autores esperan que su trabajo dé lugar a nuevas investigaciones sobre estas familias y los obstáculos que enfrentan, un tema que consideran poco estudiado.",
-            "audience": ["investigacion"]
+            "kind": "atender",
+            "text": "Señala que las familias necesitan información confiable y uruguaya, también sobre la adolescencia y la vida adulta de sus hijos.",
+            "audience": ["equipos", "decisiones"]
           }
         ],
-        "limits": []
+        "limits": [
+          "La autora define el trabajo como exploratorio y plantea que haría falta una investigación mayor, con más personas y resultados más concretos.",
+          "El trabajo estudió a familiares y no a las propias personas con TEA."
+        ]
       },
       "researchgate": {
         "id": "337796404",
         "file": true
       },
-      "isLate": true
+      "file": "http://eprints.rclis.org/39302/1/Raquel%20Ch%C3%A1vez-%20Proyecto%20Final%20de%20Grado%20Version%20Final.pdf"
     },
     {
       "id": "UY_747f4619459cf7640b9526578d5ff88c",
@@ -48830,7 +49110,8 @@
           "El autor dice que no hay evidencia clara de que la legalización salve vidas en ese momento de la historia de Colorado.",
           "Faltan más datos y pruebas más precisas para sacar conclusiones."
         ]
-      }
+      },
+      "isLate": true
     },
     {
       "id": "UY_a9fdd45f435168020a3161674505bebd",
@@ -53171,32 +53452,37 @@
       "methods": ["documental"],
       "departments": [],
       "digest": {
-        "answer": "Las leyes de salud mental de América Latina que se analizaron reflejan en sus directivas la equidad, la promoción y la prevención. Aparte, en Uruguay, lo étnico-racial tomó más peso en el Estado en 2005 y eso cambió principios de las políticas públicas.",
-        "did": "Analizaron documentos para presentar cómo las leyes de salud mental latinoamericanas incorporan el enfoque étnico-racial, es decir, la atención al origen étnico y la raza.",
+        "isWhole": true,
+        "answer": "La Ley de Salud Mental de Uruguay de 2017 no detalla cómo atender la etnia o la raza. En América Latina, las autoras tampoco vieron orientaciones claras, con Brasil como excepción.",
+        "did": "Las autoras revisaron leyes y planes sobre salud mental de 13 países de América Latina, incluido Uruguay. Se centraron en el período de 2000 a 2017.",
         "found": [
           {
-            "text": "El Estado uruguayo dio más peso a lo étnico-racial, en parte, por condiciones de salud desfavorables y desigualdades sociales de larga data.",
-            "quote": "lo étnico-racial toma mayor protagonismo dentro del Estado uruguayo, debido, en parte, a condiciones de salud desfavorables y a inequidades sociales de larga data"
+            "text": "Algunas normas nombran la raza o la etnia y rechazan la discriminación, pero no dan indicaciones específicas de salud para esos grupos.",
+            "quote": "Si bien se incorporaron ítems como raza o etnia en las legislaciones y se hace alusión a la no discriminación por estos motivos, entre otros, no hay indicaciones específicas"
           },
           {
-            "text": "Se reconoce que es importante no discriminar a las personas por tener un trastorno mental ni por el color de piel.",
-            "quote": "También se reconoce la importancia de no ser discriminados ni por tener un trastorno mental ni por el color de piel."
+            "text": "El Estatuto de la igualdad racial de Brasil expresa con más claridad la igualdad de oportunidades para las personas afrobrasileñas, también en salud.",
+            "quote": "A excepción del Estatuto de la igualdad racial de Brasil, que específica en forma más clara la igualdad de oportunidades de los afrobrasileños"
           },
           {
-            "text": "Los autores consideran que falta mucho para fortalecer y mejorar las políticas que buscan más igualdad.",
-            "quote": "consideramos que falta aún mucho camino por recorrer para fortalecer y mejorar aquellas políticas que buscan ser más igualitarias."
+            "text": "En Uruguay, la ley reconoce el derecho a no ser discriminado, sin más detalles sobre la etnia o la raza.",
+            "quote": "a nivel étnico-racial no se especifica más que el derecho a no ser discriminado"
+          },
+          {
+            "text": "Las autoras entienden que Uruguay debería fijar orientaciones más específicas sobre la etnia y la raza en salud mental.",
+            "quote": "sería conveniente establecer lineamientos más singulares en lo que respecta al enfoque étnico-racial"
           }
         ],
         "adds": [
           {
             "kind": "derechos",
-            "text": "Pone juntas la discriminación por trastorno mental y por color de piel al mirar las leyes de salud mental.",
-            "audience": ["decisiones", "personas"]
+            "text": "Permite comparar cómo las normas de salud mental de Uruguay y otros países de América Latina tratan la discriminación por raza o etnia.",
+            "audience": ["decisiones", "investigacion"]
           },
           {
-            "kind": "entender",
-            "text": "Ayuda a ver la relación entre lo étnico-racial, las desigualdades de larga data y los cambios en las políticas públicas uruguayas.",
-            "audience": ["ensenanza", "investigacion"]
+            "kind": "prevenir",
+            "text": "Plantea tener en cuenta la etnia para prevenir y reparar problemas de salud mental ligados a la discriminación racial.",
+            "audience": ["decisiones", "equipos"]
           }
         ],
         "limits": []
@@ -53205,7 +53491,7 @@
         "id": "336447617",
         "file": true
       },
-      "isLate": true
+      "file": "https://revistas.marilia.unesp.br/index.php/orgdemo/article/download/8304/5586"
     },
     {
       "id": "openalex:W2935710354",
@@ -55185,40 +55471,65 @@
       "methods": ["encuesta", "registros"],
       "departments": [],
       "digest": {
-        "answer": "En las emergencias públicas estudiadas, aproximadamente 1 de cada 100 adolescentes y jóvenes que consultaron presentó una conducta suicida. La poca capacitación y las creencias del personal llevan a subestimar posibles casos.",
-        "did": "Revisaron 211.389 fichas de emergencias públicas y completaron 73 formularios. Miraron cómo se registran los intentos de suicidio entre los 14 y los 24 años.",
+        "isWhole": true,
+        "answer": "En las emergencias públicas estudiadas, cerca de 1 de cada 100 adolescentes y jóvenes que consultaron tuvo algún diagnóstico de intento de suicidio. La cifra suma los diagnósticos que registró el médico y los que dedujo el equipo de investigación al revisar las fichas.",
+        "did": "Revisaron 211.389 consultas de 2012 en emergencias de 4 hospitales y 2 centros de salud públicos de Uruguay, con foco en las edades de 14 a 24 años. Además, 73 trabajadores de emergencia completaron un cuestionario.",
         "found": [
           {
-            "text": "La poca capacitación y las creencias del personal dificultan el manejo y el registro de la conducta suicida.",
+            "text": "En 118 de las 380 consultas clasificadas como intento de suicidio, el médico no lo había diagnosticado así: lo dedujo el equipo de investigación.",
+            "quote": "118 (0,2 %) incluyen lesiones autoinfligidas consideradas como «presumibles iae» por el equipo de investigación a partir de los datos registrados en la ficha"
+          },
+          {
+            "text": "Sólo cerca del 10 % de los trabajadores encuestados había hecho algún curso sobre suicidio o intentos de suicidio.",
+            "quote": "solo cerca del 10 % manifestó haber realizado algún curso sobre esta problemática",
+            "share": {
+              "percent": 10,
+              "of": "de los trabajadores de emergencia encuestados había hecho algún curso sobre el tema"
+            }
+          },
+          {
+            "text": "Los autores concluyen que la poca capacitación y las creencias del personal dificultan el registro y llevan a subestimar posibles casos.",
             "quote": "La escasa capacitación en la temática y las creencias del personal obstaculizan la gestión y registro, y conducen a subestimar posibles casos de conducta suicida."
           },
           {
-            "text": "Las formas de anotar el motivo de consulta, el diagnóstico y la resolución varían tanto que no permiten tener información de calidad para prevenir.",
-            "quote": "La gran heterogeneidad de formas de con- signar tanto el motivo de consulta como los diagnósticos y resolución de los casos, im- posibilita contar con información de calidad"
+            "text": "El 63 % de quienes tenían diagnóstico de intento de suicidio consultó dos o más veces en el año, por cualquier motivo, no siempre por un intento.",
+            "quote": "alcanzan el 63 % los que han acudido a 2 o más consultas en el plazo de un año",
+            "share": {
+              "percent": 63,
+              "of": "de quienes tenían diagnóstico de intento de suicidio consultó dos o más veces en el año, por cualquier motivo"
+            }
           },
           {
-            "text": "Los autores describen la emergencia como una puerta giratoria: esta población vuelve muchas veces, no siempre por una lesión que se causó.",
-            "quote": "la emergencia es una puerta giratoria por la que esta población entra y sale múltiples veces, aunque no siempre sea por una lesión autoinfligida"
+            "text": "Los registros eran muy desparejos: las consultas por accidente de tránsito, por ejemplo, aparecían anotadas de 18 formas distintas.",
+            "quote": "una misma consulta realizada por «accidente de tránsito» presenta 18 tipos de registro diferentes en la base de datos de asse"
+          },
+          {
+            "text": "En esas emergencias, mujeres y hombres de 14 a 24 años tuvieron una frecuencia similar de consultas por intento de suicidio: cerca de 10 cada 1.000 consultas.",
+            "quote": "en este estudio se observó una paridad en la frecuencia de consultas por este motivo"
           }
         ],
         "adds": [
           {
             "kind": "medir",
-            "text": "Estima cuántas consultas de adolescentes y jóvenes en emergencias públicas involucran conducta suicida, con la advertencia de que puede haber casos sin detectar.",
+            "text": "Da una cifra de cuántos adolescentes y jóvenes atendidos en esas emergencias públicas tenían registrado o presumible un intento de suicidio.",
             "audience": ["decisiones", "investigacion"]
           },
           {
-            "kind": "prevenir",
-            "text": "Señala que capacitar al personal de emergencia y facilitar el acceso a la historia clínica podría ayudar a detectar antes el riesgo.",
+            "kind": "atender",
+            "text": "Muestra dos puntos para revisar en las emergencias: la capacitación del personal y una forma común de registrar las consultas.",
             "audience": ["equipos", "decisiones"]
           },
           {
-            "kind": "atender",
-            "text": "Muestra obstáculos del personal y de los registros para atender la conducta suicida en emergencias, y plantea unificar la forma de registrar.",
+            "kind": "prevenir",
+            "text": "Señala que la consulta en emergencia es una oportunidad para detectar el riesgo de suicidio en adolescentes y jóvenes.",
             "audience": ["equipos", "decisiones"]
           }
         ],
-        "limits": ["El artículo presenta sólo resultados parciales de una investigación más amplia, hecha entre 2013 y 2015."]
+        "limits": [
+          "Los trabajadores encuestados no representan a todo el personal de esas emergencias. Respondieron quienes pudieron y aceptaron cuando el equipo estuvo presente.",
+          "Los autores plantean que la similitud entre mujeres y hombres habría que confirmarla en futuros estudios.",
+          "Los registros de las emergencias no eran homogéneos. Para compararlos, el equipo tuvo que usar sólo una parte de los datos."
+        ]
       },
       "researchgate": {
         "id": "320908766",
@@ -61917,54 +62228,63 @@
       "methods": ["encuesta"],
       "departments": ["Montevideo"],
       "digest": {
-        "answer": "El 4,2 % de los docentes de secundaria encuestados en Montevideo tenía niveles altos de burnout, un síndrome de desgaste por el trabajo.",
-        "did": "Encuestaron a 279 docentes de centros públicos de Montevideo. Respondieron cuestionarios sobre burnout, personalidad, hechos de vida, aspectos del trabajo, intención de abandonar y datos personales.",
+        "isWhole": true,
+        "answer": "El 4,2 % de los docentes encuestados tenía un nivel alto de burnout, un desgaste por estrés prolongado en el trabajo. El 42 % tenía afectada al menos una de sus tres dimensiones.",
+        "did": "En 2013 encuestaron a 279 profesores de Ciclo Básico de liceos públicos de Montevideo. Respondieron sobre burnout, personalidad, hechos de vida, condiciones de trabajo, intención de abandonar la profesión y datos personales.",
         "found": [
           {
-            "text": "Muchos más docentes tenían valores altos en al menos una de las partes que componen el burnout.",
-            "quote": "un 42% obtuvieron altos valores en al menos una de sus dimensiones",
-            "share": {
-              "percent": 42,
-              "of": "de los docentes encuestados tenía valores altos en al menos una dimensión del burnout"
-            }
+            "text": "Casi 30 % de los profesores indicó agotamiento emocional, la dimensión del burnout en que la persona se siente consumida y exhausta.",
+            "quote": "Casi un 30% de los profesores encuestados indica encontrarse agotado emocionalmente"
           },
           {
-            "text": "Puntuaron más alto las mujeres y los docentes con muchas horas semanales, poca antigüedad, sin formación docente y que trabajan hasta en dos centros.",
-            "quote": "El género femenino, los docentes con elevada cantidad de horas semanales de trabajo, con poca antigüedad en la profesión, que no poseen formación docente"
+            "text": "Las mujeres y los docentes con más horas de trabajo por semana tendieron a mostrar más agotamiento emocional.",
+            "quote": "El género femenino y docentes con elevada cantidad de horas semanales de trabajo tienden a puntuar más alto en la dimensión agotamiento emocional."
           },
           {
-            "text": "El burnout se relacionó con los hechos de vida estresantes, la intención de abandonar y la personalidad tipo A, un perfil exigente y apurado.",
-            "quote": "la personalidad tipo A, los eventos de vida estresantes y las intenciones de abandono correlacionaron significativamente con el síndrome de burnout"
+            "text": "Sentir que se logra poco en el trabajo se asoció con menos antigüedad, no tener formación docente y trabajar hasta en dos centros.",
+            "quote": "los docentes con poca antigüedad en la profesión, que no tienen formación docente y que trabajan hasta en dos centros educativos son propensos a manifestar una baja realización personal."
           },
           {
-            "text": "También se relacionó con el grado de acuerdo entre los valores de cada docente y distintos aspectos de su vida laboral.",
-            "quote": "La congruencia entre diversas áreas de la vida laboral y los valores de los participantes"
+            "text": "Los docentes cuyas condiciones de trabajo coincidían más con sus expectativas y valores tendían a tener menos burnout.",
+            "quote": "la congruencia en el área laboral (particularmente en cuanto al control de trabajo, la carga laboral, la recompensa, la comunidad, la justicia y los valores) y el SB correlacionan de forma significativa e inversa."
+          },
+          {
+            "text": "El burnout se asoció con más intención de abandonar la profesión, ya sea en parte o del todo.",
+            "quote": "las intenciones de abandono aumentan de forma significativa cuando los docentes padecen el SB."
+          },
+          {
+            "text": "El burnout fue más frecuente entre quienes trabajaban en barrios de contexto socioeconómico crítico.",
+            "quote": "siendo los porcentajes de docentes con SB más altos en los contextos socioeconómicos críticos."
           }
         ],
         "adds": [
           {
             "kind": "medir",
-            "text": "Da una cifra de cuántos docentes de secundaria pública encuestados en Montevideo tenían desgaste alto, completo o en alguna de sus partes.",
-            "audience": ["ensenanza", "decisiones"]
-          },
-          {
-            "kind": "prevenir",
-            "text": "Señala grupos de docentes y condiciones de trabajo que conviene mirar para detectar el desgaste.",
-            "audience": ["ensenanza", "trabajo"]
+            "text": "Da cifras de burnout y de cada una de sus dimensiones en profesores de liceos públicos de Montevideo.",
+            "audience": ["decisiones", "investigacion"]
           },
           {
             "kind": "entender",
-            "text": "Muestra que el desgaste docente se relaciona con aspectos del trabajo y también con la personalidad y los hechos de vida.",
-            "audience": ["ensenanza", "investigacion"]
+            "text": "Muestra que el burnout docente se relaciona con las condiciones de trabajo, la personalidad y los hechos de vida estresantes.",
+            "audience": ["trabajo", "ensenanza"]
+          },
+          {
+            "kind": "prevenir",
+            "text": "Señala grupos de docentes y condiciones de trabajo que las instituciones pueden atender para prevenir el burnout.",
+            "audience": ["ensenanza", "decisiones"]
           }
         ],
-        "limits": []
+        "limits": [
+          "La muestra no necesariamente representa a todo el profesorado.",
+          "Los docentes respondieron sobre sí mismos, y eso no necesariamente refleja lo que viven.",
+          "La encuesta no incluyó a docentes con licencia médica. Por eso las cifras de agotamiento y de burnout podrían ser más bajas que las reales."
+        ]
       },
       "researchgate": {
         "id": "278049012",
         "file": true
       },
-      "isLate": true
+      "file": "https://revistas.ucu.edu.uy/index.php/cienciaspsicologicas/article/download/163/146"
     },
     {
       "id": "openalex:W2304257365",
@@ -67996,28 +68316,50 @@
       "methods": ["documental"],
       "departments": [],
       "digest": {
-        "answer": "La Colonia Etchepare abrió en 1912 porque el manicomio de Montevideo, después llamado Hospital Vilardebó, estaba superpoblado. A mediados del siglo XX, ambos lugares llegaron a albergar juntos unas 5.000 personas.",
-        "did": "Los autores cuentan la historia de la Colonia, que cumplió cien años en diciembre de 2012. Usan cifras de distintas épocas y escritos de médicos de ese tiempo.",
+        "isWhole": true,
+        "answer": "La Colonia Etchepare abrió en 1912 porque el manicomio de Montevideo estaba superpoblado. La cantidad de personas en asilos bajó mucho desde mediados del siglo XX, pero poco en la última década.",
+        "did": "Dos psiquiatras recorrieron los cien años de la Colonia, cerca de Santa Lucía. Usaron documentos, informes y cifras de distintas épocas.",
         "found": [
           {
-            "text": "Muchas personas ingresaron por falta de recursos, por ser consideradas vagabundas o porque sus familias declaraban no poder cuidarlas.",
-            "quote": "con rótulo de «vagabundo» y los adolescentes y jóvenes traídos por sus familias que declaraban no poder «hacerse cargo de sus cuidados» constituían un alto porcentaje."
+            "text": "En 2011 las dos colonias psiquiátricas albergaban 830 personas, en Uruguay 2,5 cada 10.000 habitantes, una sexta parte que a mediados del siglo XX.",
+            "quote": "se ha reducido a una sexta parte; si la comparamos con la población asilar de la época de la apertura democrática (1985), se ha reducido a un tercio."
           },
           {
-            "text": "Las personas eran trasladadas a la Colonia porque faltaba atención psiquiátrica en el interior del país.",
+            "text": "En la última década la población internada bajó sólo 16 %, y los autores piden fortalecer las respuestas en la comunidad.",
+            "quote": "Sin embargo, debemos estar advertidos de que en la última década la reducción ha sido poco significativa (16 %)."
+          },
+          {
+            "text": "No todas las personas enviadas a la Colonia tenían trastornos psiquiátricos: muchas ingresaban, por ejemplo, por falta de recursos económicos y sociales.",
+            "quote": "no todas las personas derivadas a la Colonia padecían trastornos psiquiátricos."
+          },
+          {
+            "text": "Desde todos los departamentos trasladaban personas a la Colonia porque en el interior faltaba asistencia psiquiátrica.",
             "quote": "La carencia de asistencia psiquiátrica en el interior del país era la causa de estos traslados."
+          },
+          {
+            "text": "Los autores creen posible que el descenso se deba a los medicamentos con apoyos psicosociales, a cambios de actitud y a más asistencia en los departamentos.",
+            "quote": "Es posible que haya sido el resultado convergente de la efectividad de los psicofármacos y su benéfica interacción con procesos psicosociales"
+          },
+          {
+            "text": "Para los autores, mejorar la vida en la Colonia y rehabilitar exige desarrollar al mismo tiempo nuevos servicios y espacios en la comunidad.",
+            "quote": "exigen como contrapartida simultánea desarrollar los nuevos escenarios comunitarios."
           }
         ],
         "adds": [
           {
             "kind": "memoria",
-            "text": "Guarda cómo nació y creció en Uruguay un modelo de encierro y custodia de larga duración en la Colonia Etchepare.",
-            "audience": ["ensenanza", "equipos"]
+            "text": "Guarda cómo se formó y cambió durante un siglo el sistema de asilos psiquiátricos de Uruguay, con la Colonia Etchepare como centro del relato.",
+            "audience": ["ensenanza", "investigacion"]
           },
           {
-            "kind": "entender",
-            "text": "Muestra que la internación respondía también a la pobreza, la falta de apoyo y la falta de servicios cerca del hogar.",
+            "kind": "derechos",
+            "text": "Ayuda a discutir la exclusión de personas internadas sin plazo, que muchas veces llegaban también por razones sociales.",
             "audience": ["decisiones", "personas"]
+          },
+          {
+            "kind": "atender",
+            "text": "Señala que dejar atrás el modelo de asilo requiere servicios, viviendas y trabajo en la comunidad, además de mejoras dentro de la Colonia.",
+            "audience": ["decisiones", "equipos"]
           }
         ],
         "limits": []
@@ -71882,27 +72224,50 @@
       "methods": ["teorico", "evaluacion"],
       "departments": [],
       "digest": {
-        "answer": "El trabajo propone la biblioterapia, el uso de la lectura como ayuda, como una herramienta posible para los centros de salud. Cuenta cómo se creó una biblioteca para pacientes en el Portal Amarillo.",
-        "did": "Reflexionaron sobre la lectura en personas hospitalizadas desde el psicoanálisis y la antropología de la lectura. Relataron la experiencia de la biblioteca en el Portal Amarillo, un centro de información y referencia en drogas de Uruguay.",
-        "found": [],
-        "adds": [
+        "isWhole": true,
+        "answer": "El trabajo propone la biblioterapia, que es compartir lecturas con fines de salud, como una herramienta posible en centros de salud. Además, cuenta cómo se creaba una biblioteca para pacientes en el Portal Amarillo, un centro uruguayo de tratamiento de adicciones.",
+        "did": "La autora reflexionó sobre la lectura desde el psicoanálisis y la antropología. Relató la experiencia del Portal Amarillo, en Montevideo, con actividades de biblioterapia desde 2006 y una biblioteca que empezó a implementarse a fines de 2010.",
+        "found": [
           {
-            "kind": "entender",
-            "text": "Ofrece una mirada sobre la lectura como una forma de dar sentido y reconstruirse en situaciones de fragilidad psíquica y física.",
-            "audience": ["equipos", "personas"]
+            "text": "La autora sostiene que la lectura ayuda a poner en palabras vivencias y emociones que la persona no lograba nombrar sola.",
+            "quote": "La lectura permite nombrar, poner palabras a aquellas vivencias, afectos y fantasías que el sujeto por sí mismo no encontraba."
           },
           {
-            "kind": "herramienta",
-            "text": "Describe una experiencia de biblioteca para pacientes que otros centros de salud pueden conocer al pensar propuestas de lectura.",
-            "audience": ["equipos", "decisiones"]
+            "text": "Según la autora, la lectura tiene valor terapéutico y crea vínculos, por ejemplo con otros lectores y con el personal del hospital.",
+            "quote": "La lectura en sí misma tiene un valor terapéutico y es generadora de múltiples vínculos"
+          },
+          {
+            "text": "La autora señala que en Uruguay había esfuerzos individuales, no sistemáticos, para acercar la lectura a estos ámbitos.",
+            "quote": "Sabemos de numerosos esfuerzos individuales en nuestro país, no sistemáticos, de algunas personas que, generosamente, brindan"
+          },
+          {
+            "text": "La autora entiende que las instituciones con hospitales deberían reflexionar sobre la creación de bibliotecas.",
+            "quote": "La creación de bibliotecas en centros hospitalarios debería ser tema para la reflexión en las reuniones de trabajo de estas instituciones."
           }
         ],
-        "limits": []
+        "adds": [
+          {
+            "kind": "atender",
+            "text": "Describe cómo un centro de tratamiento de adicciones organizaba una biblioteca para pacientes, con sala de lectura, préstamos y encuentros culturales.",
+            "audience": ["equipos", "decisiones"]
+          },
+          {
+            "kind": "entender",
+            "text": "Ofrece una mirada sobre cómo la lectura puede acompañar a una persona hospitalizada a dar sentido a lo que vive.",
+            "audience": ["personas", "equipos"]
+          },
+          {
+            "kind": "derechos",
+            "text": "Plantea que leer es un derecho que se mantiene durante una enfermedad, una hospitalización o la privación de libertad.",
+            "audience": ["decisiones", "personas"]
+          }
+        ],
+        "limits": ["La autora aclara que no se sabe qué efectos va a producir un texto en cada persona."]
       },
       "researchgate": {
         "id": "260764082"
       },
-      "isLate": true
+      "file": "http://eprints.rclis.org/17267/1/n25a08.pdf"
     },
     {
       "id": "spu:2011-los-servicios-de-salud-mental-en-america-latina-y-el-caribe",

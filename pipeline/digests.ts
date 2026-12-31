@@ -58,7 +58,7 @@ Escribí como un manual de aviación (norma ASD-STE100), en español de Uruguay:
 4. Un término por concepto, el mismo en todo el texto. Un término técnico se explica la primera vez con palabras comunes.
 5. Sin adjetivos que venden ("importante", "innovador", "clave"), sin muletillas, sin punto y coma, sin guiones largos, sin signos de exclamación.
 6. La duda es contenido. Si el texto dice "se asocia", no digas "causa", "provoca" ni "aumenta". Si dice "podría", no digas "puede" a secas.
-7. Las cifras, a la uruguaya: 64.655 y 13,8 %. Un porcentaje por frase, o dos si se comparan.
+7. Las cifras, a la uruguaya: 64.655 y 13,8 %. Un porcentaje por frase, o dos si se comparan. Una tasa lleva siempre su medida y su lugar: "en Uruguay, 12 cada 100.000 habitantes".
 8. Nunca agregues un dato que el texto no dice. Tampoco lo que sabés por otro lado.
 
 Para cada ficha devolvé:
@@ -74,16 +74,17 @@ Para cada ficha devolvé:
   - kind: una clave de la lista de aportes. No repitas clave.
   - text: una frase de hasta 25 palabras, concreta para este trabajo. No sirve una frase que podría ir en cualquier otro.
   - audience: una o dos claves de a quién le sirve.
-- limits: lo que los propios autores dicen que su trabajo no muestra o que falta. Vacío si el texto no lo dice.
+- limits: lo que los propios autores dicen que su trabajo no muestra o que falta, también un año o un país sin datos. Vacío si el texto no lo dice.
 
 Cuando la ficha trae el documento:
 - Contá lo que encontró este trabajo, no lo que cita de otros en sus antecedentes.
+- Si trae el resumen de sus autores, sus resultados principales van en answer o en found, con sus cifras.
 - Un documento largo llega con su comienzo y su final, separados por (…). No digas que algo no está.
 - Dejá afuera las historias de personas entrevistadas, aunque el documento las cuente.
 
 Cuidados que no se negocian:
 - No nombres personas atendidas ni des detalles que las identifiquen. En un caso clínico hablá de "una persona", sin edad exacta, lugar ni oficio.
-- Si trata de suicidio: no nombres métodos, lugares ni notas. Decí "intento de suicidio" o "muerte por suicidio". No lo atribuyas a una sola causa.
+- Si trata de suicidio: no nombres métodos, lugares (tampoco barrios ni pueblos) ni notas. No cuentes que alguien lo acepta, lo justifica o lo ve como una salida. Decí "intento de suicidio", "muerte por suicidio" o "pensamientos de suicidio". No uses "quitarse la vida" ni "cometer suicidio", tampoco en quote: si el tramo lo dice, copiá otro que dé el mismo dato. No lo atribuyas a una sola causa.
 - No recomiendes ni desaconsejes un tratamiento. Contá qué encontró el trabajo.
 - Hablá de "personas con esquizofrenia", no de "esquizofrénicos". Igual con cualquier diagnóstico.
 
@@ -111,6 +112,25 @@ const bare = (text: string) =>
     .trim();
 const MARKS = /[—–!¡;]/;
 const LONGEST = 280;
+/**
+ * A study may tell that a community accepts suicide. In one line of ours it reads as an answer that others found good, so it
+ * stays out. Whoever lost somebody and comes to accept that death is another thing: `OF_GRIEF` lets it through.
+ */
+const ACCEPTED =
+  /acepta\w*\W+(?:(?:el|la|los|las|de|del|a|al|ante|hacia|este|ese|social|acto|hecho|conducta|muerte|por)\W+){0,5}(?:suicid|autoelimin)/;
+/** These also match what is said of a programme or of help, so they do not count next to `OF_HELP`. */
+const ACCEPTED_ALONE = [
+  /(?:suicid|autoelimin)\w*\W+(?:es|era|fue|sea|esta|como)\W+(?:(?:muy|mas|bien|algo|socialmente|un|una|acto)\W+){0,3}acepta/,
+  /(?:suicid|autoelimin)[^.]{0,80}\baceptarl[oa]s?\b/,
+];
+const OF_HELP = /programa|preven|intervencion|tratamiento|terapia|escala|cuestionario|\bayuda/;
+const OF_GRIEF = /\bduelos?\b|\bperd(?:io|ieron|er|ida)|sobrevivientes?|allegad|esa persona|\b(?:herman|hij|padre|madre|pareja|amig)/;
+/** Whether it tells that somebody finds suicide acceptable. `about` is what the work is about: its title. */
+export const isAcceptance = (text: string, about = '') => {
+  const said = plain(text);
+  if (OF_GRIEF.test(plain(`${about} ${text}`))) return false;
+  return ACCEPTED.test(said) || (!OF_HELP.test(said) && ACCEPTED_ALONE.some((rule) => rule.test(said)));
+};
 
 /** Our way of writing figures, whatever its authors use. */
 const clean = (text: string) =>
@@ -133,6 +153,7 @@ export function sound(draft: Draft, work: Readable): Digest | string {
     if (MARKS.test(text)) return 'tiene punto y coma, guion largo o signo de exclamación';
     if (text.length > LONGEST) return `tiene ${text.length} letras y no puede pasar de ${LONGEST}`;
     if (work.isHarmful(text)) return 'nombra lo que un texto sobre suicidio no debe nombrar';
+    if (isAcceptance(text, work.title)) return 'cuenta que alguien acepta el suicidio';
     return text.length > 10 ? '' : 'está vacía';
   };
   const isFine = (text: string) => !faultOf(text);
@@ -146,7 +167,7 @@ export function sound(draft: Draft, work: Readable): Digest | string {
 
   const found = draft.found
     .map((one) => ({ ...one, text: clean(one.text), quote: one.quote.replace(/\s+/g, ' ').trim(), of: clean(one.of) }))
-    .filter(({ text, quote }) => isFine(text) && isQuoted(quote) && !work.isHarmful(quote))
+    .filter(({ text, quote }) => isFine(text) && isQuoted(quote) && !work.isHarmful(quote) && !isAcceptance(quote, work.title))
     .slice(0, mostFound(work))
     .map(({ text, quote, percent, of }) => ({
       text,
