@@ -1,7 +1,10 @@
-import { describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { WORKS, type Digest } from '@/lib/research';
-import { isAcceptance, sound, withoutDoubts, type Draft, type Readable } from '@/pipeline/digests';
+import { ask, NoAnswer } from '@/pipeline/ai';
+import { clearer, faultsOfStyle, isAcceptance, sound, tidy, withoutDoubts, type Draft, type Readable } from '@/pipeline/digests';
 import { isHarmful } from '@/pipeline/research';
+
+vi.mock('@/pipeline/ai', async (original) => ({ ...(await original<typeof import('@/pipeline/ai')>()), ask: vi.fn() }));
 
 const work: Readable = {
   id: 'UY_1',
@@ -95,6 +98,73 @@ describe('the second reading', () => {
   });
   test('leaves nothing without its answer, what they did or what it adds', () => {
     for (const code of ['1.r', '1.h', '1.a1']) expect(withoutDoubts(digest, 1, new Set([code])), code).toBeUndefined();
+  });
+});
+
+describe('a reader who has only the page', () => {
+  const digest = passed();
+  /** What the reader, the editor and the second reading answer. */
+  const answers = (doubts: object[], sentences: object[], checked: object[] = []) => {
+    const said: Record<string, object> = { 'digest-clear': { doubts }, 'digest-edit': { sentences }, 'digest-check': { doubts: checked } };
+    vi.mocked(ask).mockImplementation(async (purpose) => said[purpose] as never);
+  };
+  const next = async () => (await clearer([{ work, digest }])).done.get(work.id);
+  beforeEach(() => vi.mocked(ask).mockReset());
+
+  test('asks for nothing when everything is understood', async () => {
+    answers([], []);
+    expect(await next()).toBeUndefined();
+    expect(vi.mocked(ask).mock.calls.map(([purpose]) => purpose)).toEqual(['digest-clear']);
+  });
+  test('only the sentence that is not understood changes, and its quote stays', async () => {
+    answers([{ n: '1.f1', why: '¿qué es mal?' }], [{ n: '1.f1', text: 'La mayoría contó que duerme mal. No dijo cuántas horas.' }]);
+    expect(await next()).toEqual({
+      ...digest,
+      found: [{ ...digest.found[0], text: 'La mayoría contó que duerme mal. No dijo cuántas horas.' }],
+    });
+  });
+  test('an editor that copies the quote or the share at the end of a sentence does not leave them there', async () => {
+    const { text, quote } = digest.found[0]!;
+    answers([{ n: '1.f1', why: '¿?' }], [{ n: '1.f1', text: `La mayoría contó que duerme mal. (66,2 % de los liceales) «${quote}»` }]);
+    expect((await next())!.found[0]!.text).toBe('La mayoría contó que duerme mal.');
+    expect(tidy(digest).found[0]!.text).toBe(text);
+  });
+  test('a page that nobody answered for is told apart, for the next run', async () => {
+    vi.mocked(ask).mockRejectedValue(new NoAnswer('tope'));
+    expect([...(await clearer([{ work, digest }])).unread]).toEqual([work.id]);
+    answers([{ n: '1.h', why: '¿?' }], []);
+    expect((await clearer([{ work, digest }])).unread.size).toBe(0);
+  });
+  test('a sentence that fails stays as it was, and the others change', async () => {
+    const good = 'Preguntaron a 400 liceales de Rocha en 2020.';
+    answers(
+      [{ n: '1.r', why: '¿?' }],
+      [
+        { n: '1.h', text: good },
+        { n: '1.r', text: 'Dormir mal aparece en 9 de cada 13 liceales.' },
+        { n: '1.a1', text: 'Prueba que dormir mejor cura el malestar.' },
+      ],
+      [{ n: '1.a1', why: 'promete' }],
+    );
+    expect(await next()).toEqual({ ...digest, did: good });
+  });
+  test.each([
+    ['only that there is no answer', 'Encuestaron a 400 liceales en 2020. El resumen no precisa cómo.'],
+    ['the same in other words', 'Encuestaron a 400 liceales en 2020. El trabajo no lo dice.'],
+    ['an index of statistics', 'Encuestaron a 400 liceales en 2020 y el modelo ajustó bien (CFI).'],
+    ['the name of who worked there', 'Encuestaron a 400 liceales en 2020, con la docente Ana Pérez.'],
+    [
+      'a long quote after having said it',
+      'Encuestaron a 400 liceales. «Se encuestó a 400 estudiantes de liceos públicos durante el año 2020.»',
+    ],
+  ])('a sentence does not come in when it brings %s', async (_, text) => {
+    answers([{ n: '1.h', why: '¿?' }], [{ n: '1.h', text }]);
+    expect(await next()).toBeUndefined();
+  });
+  test('a sentence of more than 25 words has to be cut, and so does an empty verb', () => {
+    expect(faultsOfStyle(Array.from({ length: 26 }, () => 'palabra').join(' ') + '.')).toHaveLength(1);
+    expect(faultsOfStyle(Array.from({ length: 25 }, () => 'palabra').join(' ') + '. Otra frase.')).toEqual([]);
+    expect(faultsOfStyle('El equipo realizó una medición en 2020.')[0]).toMatch(/realizó una medición/);
   });
 });
 

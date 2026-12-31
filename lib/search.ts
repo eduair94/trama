@@ -8,6 +8,7 @@ import { GUIDE } from '@/content/guide';
 import * as help from '@/content/help';
 import { ADMISSION, CENTRES } from '@/content/inpatient';
 import { LAW_PARTS } from '@/content/law';
+import { ACTIONS, PLACES, placeKeys } from '@/content/practice';
 import { PROCESSES } from '@/content/processes';
 import { SERVICES } from '@/content/services';
 import { SITES } from '@/content/sites';
@@ -22,6 +23,7 @@ import { pathOf } from './concerns';
 import { lone, withFilters } from './filters';
 import { JOB_KINDS, PROFESSIONS } from './jobs';
 import { PAGES, type PagePath } from './pages';
+import { placePath } from './practice';
 import { addressOf as psychiatristsAt, DEPARTMENTS, PSYCHIATRISTS, TOWNS } from './psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, sentenceOf, titleOf, wordsIn } from './services';
 import { guidePath } from './situations';
@@ -111,6 +113,15 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
 };
 
 const build = (): Entry[] => [
+  ...placeKeys.map((place) =>
+    entry(
+      'paginas',
+      placePath(place),
+      PLACES[place].title,
+      PLACES[place].search.description,
+      ACTIONS[place].flatMap(({ title, steps }) => [title, ...steps]).join(' '),
+    ),
+  ),
   ...SITUATIONS.map((situation) =>
     entry(
       'temas',

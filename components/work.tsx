@@ -1,4 +1,7 @@
+import { Fragment } from 'react';
+import type { Term } from '@/content/terms';
 import { AUDIENCES, CANNOT_SAY, CONTRIBUTIONS, METHODS, type ContributionKey } from '@/content/research-vocabulary';
+import { pageOf } from '@/lib/authors';
 import { worksAddress, type Digest, type Work } from '@/lib/research';
 import { languageOf } from '@/lib/text';
 import { Drawing, type SymbolName } from './symbols';
@@ -88,17 +91,71 @@ export const Contributions = ({ adds }: { adds: Digest['adds'] }) => (
   </ol>
 );
 
-const Point = ({ from, text }: { from: string; text: string }) => (
+/** Who signs, `most` of them. The ones of the directory of psychiatrists lead to their page there, and are always named. */
+export const Signers = ({ work, most }: { work: Work; most: number }) => {
+  const shown = work.authors.filter((name, index) => index < most || pageOf(work, name));
+  return (
+    <>
+      {shown.map((name, index) => {
+        const page = pageOf(work, name);
+        return (
+          <Fragment key={name}>
+            {index > 0 && ', '}
+            {page ? (
+              <Inside href={page} prefetch={false}>
+                {name}
+              </Inside>
+            ) : (
+              name
+            )}
+          </Fragment>
+        );
+      })}
+      {shown.length < work.authors.length && ' y otros'}
+    </>
+  );
+};
+
+/** How far it goes: what its authors warn, once under their name, and what no work made in that way can tell. */
+export const Reach = ({ work }: { work: Work }) => (
   <>
-    <strong>{from}.</strong> {text}
+    {Boolean(work.digest?.limits.length) && (
+      <div className="stack">
+        <h3 className="font-bold">Qué advierten sus autores</h3>
+        <Bullets items={work.digest!.limits} />
+      </div>
+    )}
+    {work.methods.length > 0 && (
+      <div className="stack">
+        <h3 className="font-bold">Qué no puede decir un trabajo hecho así</h3>
+        <Bullets
+          items={work.methods.map((method) => (
+            <Fragment key={method}>
+              <strong>{METHODS[method]}.</strong> {CANNOT_SAY[method]}
+            </Fragment>
+          ))}
+        />
+      </div>
+    )}
   </>
 );
-/** How far it goes: what its authors say, and what no work made in that way can tell. */
-export const Reach = ({ work }: { work: Work }) => (
-  <Bullets
-    items={[
-      ...(work.digest?.limits ?? []).map((limit) => <Point key={limit} from="Lo dicen sus autores" text={limit} />),
-      ...work.methods.map((method) => <Point key={method} from={METHODS[method]} text={CANNOT_SAY[method]} />),
-    ]}
-  />
+
+/** The words of the page that many do not know, with the meaning they have on every page. */
+export const Terms = ({ terms }: { terms: Term[] }) => (
+  <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+    {terms.map(({ word, means, page }) => (
+      <div key={word}>
+        <dt className="font-bold">{word}</dt>
+        <dd>
+          {means}
+          {page && (
+            <>
+              {' '}
+              <Inside href={page}>Leer más</Inside>.
+            </>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
 );

@@ -102,6 +102,12 @@ export default function Method() {
         persona. No hay puntajes, opiniones ni denuncias, y nadie paga por figurar. Quien no quiera estar puede pedirlo desde{' '}
         <Inside href="/contacto">Contacto</Inside>.
       </p>
+      <p id="firmas">
+        Algunas fichas muestran investigaciones que la persona firmó. Unimos una firma con una ficha sólo si se cumplen dos cosas. Una: el
+        documento dice que quien firma es psiquiatra, o que trabaja en un servicio de psiquiatría de Uruguay. Otra: en el registro hay una
+        sola persona con ese nombre. Si otro trabajo lo prueba, alcanza con la misma firma de tres nombres o más. Un nombre parecido queda
+        afuera.
+      </p>
       <h2>Servicios y guía de trámites</h2>
       <p>
         Las fichas de <Inside href="/servicios">Servicios</Inside> y la guía de <Inside href="/guia">Derechos y trámites</Inside> las

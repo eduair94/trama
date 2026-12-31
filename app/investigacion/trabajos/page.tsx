@@ -6,6 +6,7 @@ import { Columns, Heading, Pager, Small } from '@/components/ui';
 import { AGES, AUDIENCES, CONTRIBUTIONS, FORMATS, GROUPS, METHODS, THEMES } from '@/content/research-vocabulary';
 import { choicesOf, namesOf, type Choice, type Question } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
+import { PRACTICE_QUESTION } from '@/lib/practice';
 import { pageOf, type Search } from '@/lib/requests';
 import { DEPARTMENTS, findWorks, workFilters, worksAddress, type WorkFilters } from '@/lib/research';
 import { plural } from '@/lib/text';
@@ -29,6 +30,7 @@ const QUESTIONS = [
   question('tema', 'Tema', 'Todos los temas', choicesOf(labels(THEMES))),
   question('aporte', 'Aporte', 'Cualquiera', choicesOf(labels(CONTRIBUTIONS))),
   question('sirve', 'A quién le sirve', 'A cualquiera', choicesOf(AUDIENCES)),
+  PRACTICE_QUESTION,
   question('formato', 'Tipo', 'Todos los tipos', choicesOf(FORMATS)),
   question('edad', 'Edad', 'Cualquier edad', choicesOf(AGES)),
   question('grupo', 'Grupo', 'Cualquier grupo', choicesOf(GROUPS)),

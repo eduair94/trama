@@ -3,10 +3,12 @@ import { CatalogBox, GapLinks, ThemeCounts, WorkList } from '@/components/resear
 import { Filters } from '@/components/filters';
 import { Box, Columns, Heading, Inside, JsonLd, Section } from '@/components/ui';
 import { CONCLUSIONS } from '@/content/conclusions';
+import { PLACES, placeKeys } from '@/content/practice';
 import { GAPS } from '@/content/research-gaps';
 import { SYNTHESES } from '@/content/syntheses';
 import { staticMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
+import { ALL_ACTIONS, placePath, PRACTICE } from '@/lib/practice';
 import { RESEARCH, RECENT_FROM, recent, THEME_COUNTS, WORKS, worksAddress } from '@/lib/research';
 import { catalogueData } from '@/lib/structured';
 import { synthesisPath } from '@/lib/syntheses';
@@ -49,6 +51,15 @@ export default function Research() {
           </>
         }
       >
+        <Section title="Qué se puede hacer">
+          <p className="max-w-text">
+            Buscamos qué permite hacer cada trabajo y los juntamos en {ALL_ACTIONS.length} acciones concretas. Elegí dónde:
+          </p>
+          <WayList ways={placeKeys.map((place) => [placePath(place), PLACES[place].label])} />
+          <Inside href={PRACTICE} alone strong>
+            Ver qué se puede hacer con lo que se investigó
+          </Inside>
+        </Section>
         <Section title="Qué se sabe">
           <p className="max-w-text">
             Leímos juntos trabajos que se publicaron por separado. Salieron {SYNTHESES.length} conclusiones que ninguno dice solo, cada una

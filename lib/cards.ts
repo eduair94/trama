@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { SymbolName } from '@/components/symbols';
+import { PLACES } from '@/content/practice';
 import { PROCESSES } from '@/content/processes';
 import { FORMATS, THEMES } from '@/content/research-vocabulary';
 import { longDate, shortDate, today } from './dates';
@@ -9,6 +10,7 @@ import { articleBySlug, labelOf } from './articles';
 import { AREAS, benefitBySlug, whereOf as whereGiven } from './benefits';
 import { concernAt, SECTIONS, type SectionKey } from './concerns';
 import { jobBySlug, placeOf } from './jobs';
+import { isPlace } from './practice';
 import { deadlines } from './processes';
 import { KINDS, serviceBySlug, whereOf } from './services';
 import { isDelicateTheme, isTheme, workBySlug } from './research';
@@ -73,6 +75,11 @@ const theme = (key: string): Card | undefined =>
         symbol: 'libro',
         sensitive: isDelicateTheme(key),
       }
+    : undefined;
+
+const place = (key: string): Card | undefined =>
+  isPlace(key)
+    ? { kicker: 'Investigación en Uruguay', title: PLACES[key].title, tone: 'black', symbol: PLACES[key].symbol, sensitive: true }
     : undefined;
 
 const work = (slug: string): Card | undefined => {
@@ -192,6 +199,7 @@ function wordsOf(path: string): Card | undefined {
   if (page) return { title: page.headline, tone: page.tone, symbol: page.symbol, sensitive: page.sensitive };
   const [, section, slug = '', edition = ''] = path.split('/');
   if (section === 'investigacion' && slug === 'temas') return theme(edition);
+  if (section === 'investigacion' && slug === 'en-la-practica') return place(edition);
   if (section === 'investigacion' && slug === 'trabajos') return work(edition);
   if (section === 'noticias' && !edition) return story(slug);
   if (section === 'seguimiento' && !edition) return commitment(slug);

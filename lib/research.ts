@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { ACTIONS, NO_ACTION, type NoActionKey } from '@/content/practice';
 import { NOT_LINKED } from '@/content/research-exceptions';
 import catalog from '@/content/research.json';
 import {
@@ -48,8 +49,14 @@ export interface Work {
   file?: string;
   /** Somebody has its document open and did not answer: its page comes from the abstract, and the next reading asks again. */
   isLate?: true;
+  /** What nobody could do yet with its new page: a reader who says what is not clear, or what it leads to. The next run tries again. */
+  waits?: ('reader' | 'practice')[];
   /** Its page, written from its document or its abstract. `null`: there was neither, or what came out did not pass the checks. */
   digest?: Digest | null;
+  /** What can be done with it: ids of `content/practice`, as the job read its page. */
+  uses?: string[];
+  /** Why it leads to none of them. */
+  noUse?: NoActionKey;
 }
 /** What a work found and what it adds, each sentence checked against the text that `pipeline/digests.ts` read. */
 export interface Digest {
@@ -97,6 +104,7 @@ export interface WorkFilters {
   depto?: Several;
   aporte?: Several<ContributionKey>;
   sirve?: Several<AudienceKey>;
+  accion?: Several;
   q?: string;
 }
 const OPTIONS = {
@@ -108,6 +116,7 @@ const OPTIONS = {
   aporte: CONTRIBUTIONS,
   sirve: AUDIENCES,
 } as const;
+const ALL_USES = [...Object.values(ACTIONS).flatMap((actions) => actions.map(({ id }) => id)), ...Object.keys(NO_ACTION)];
 export const DEPARTMENTS = [...new Set(WORKS.flatMap((work) => work.departments))].sort((a, b) => a.localeCompare(b, 'es'));
 
 /** Reads the address of the page; a value that does not exist counts as no filter. */
@@ -116,6 +125,7 @@ export function workFilters(search: Record<string, Word>): WorkFilters {
   return given({
     ...(Object.fromEntries(known) as WorkFilters),
     depto: chosenFrom(search.depto, DEPARTMENTS),
+    accion: chosenFrom(search.accion, ALL_USES),
     q: wordsFrom(search.q),
   });
 }
@@ -143,7 +153,7 @@ export const areOfAuthor = (works: Work[], words: string) => {
   return signed.length > works.length / 2;
 };
 
-export function findWorks({ tema, edad, grupo, metodo, formato, depto, aporte, sirve, q }: WorkFilters, from = WORKS) {
+export function findWorks({ tema, edad, grupo, metodo, formato, depto, aporte, sirve, accion, q }: WorkFilters, from = WORKS) {
   const words = plain(q ?? '')
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
@@ -156,7 +166,8 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, aporte, s
       fits(formato, [work.format]) &&
       fits(depto, work.departments) &&
       fits(aporte, kindsOf(work)) &&
-      fits(sirve, audienceOf(work)),
+      fits(sirve, audienceOf(work)) &&
+      fits(accion, [...usesOf(work), reasonOf(work) ?? '']),
   );
   if (!q) return chosen;
   if (!words.length) return [];
@@ -171,6 +182,14 @@ export function findWorks({ tema, edad, grupo, metodo, formato, depto, aporte, s
   });
   return ofOnePerson.length ? ofOnePerson : matches;
 }
+/** The actions that name each work, by its id. */
+const NAMED = new Map<string, Set<string>>();
+for (const { id, why } of Object.values(ACTIONS).flat())
+  for (const work of why.flatMap(({ works }) => works)) NAMED.set(work, (NAMED.get(work) ?? new Set()).add(id));
+/** What can be done with a work: the actions that name it and the ones that the job found for it. */
+export const usesOf = ({ id, uses = [] }: Work) => [...new Set([...(NAMED.get(id) ?? []), ...uses])];
+/** Why a work leads to no action, when it leads to none. */
+export const reasonOf = (work: Work) => (usesOf(work).length ? undefined : work.noUse);
 /** What a work adds and who can use it, as its page says. */
 export const kindsOf = ({ digest }: Work) => (digest?.adds ?? []).map(({ kind }) => kind);
 export const audienceOf = ({ digest }: Work) => [...new Set((digest?.adds ?? []).flatMap(({ audience }) => audience))];

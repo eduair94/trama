@@ -104,6 +104,14 @@ The answer goes on the band, before anything else. A share is a big figure with 
 only repeat it. What the work adds is on a black sheet, one drawing for each kind of contribution (`Contributions`), and a
 thread runs through them. What it cannot say has its own title, never small print.
 
+What the page explains of its words is a list of two columns near its end (`Terms`), the same meaning on every page.
+
+## What can be done with the research
+
+One white sheet for each action (`ActionCard`): what to do, how firm it is, the steps beside what to be careful with, and the
+works in a fold. Firmness is three steps of a stair, filled from one to three, always with its words: it is not a score, and no
+colour says it. What to be careful with is never folded nor smaller than the steps.
+
 ## What goes first
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide
