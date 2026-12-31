@@ -2,7 +2,7 @@ import { SERVICES } from '@/content/services';
 import type { Source } from './processes';
 import { chosenFrom, fits, given, listOf, lone, withFilters, wordsFrom, type Several } from './filters';
 import { TITLE_ROOM } from './site';
-import { plain } from './text';
+import { clip, plain } from './text';
 import { alsoCalled, isCrisis, stem, wordsOf } from './words';
 
 export { isCrisis };
@@ -123,19 +123,24 @@ export interface Service {
 }
 
 export const ONLINE = 'En línea';
+const DESCRIPTION_ROOM = 170;
 const byName = (a: string, b: string) => a.localeCompare(b, 'es');
 export const departmentsOf = (service: Service) => [...new Set(service.places.map((place) => place.department))].sort(byName);
-/**
- * The name and what most people look for next to it, when the page has it: "Aleros: teléfonos y direcciones". A name that
- * fills a search result, or that already explains itself after a colon, stays alone.
- */
-export function searchTitleOf({ name, searchTitle, phones, places }: Service) {
-  if (searchTitle) return searchTitle;
-  const numbers = new Set(
+/** The numbers its page gives for a call to this service: not those of another team, nor those that only take messages. */
+const numbersOf = ({ phones, places }: Service) =>
+  new Set(
     [...phones, ...places.flatMap((place) => place.phones ?? [])].flatMap(({ number, note, other }) =>
       other || note?.includes('sólo mensajes') ? [] : number,
     ),
   );
+/**
+ * The name and what most people look for next to it, when the page has it: "Aleros: teléfonos y direcciones". A name that
+ * fills a search result, or that already explains itself after a colon, stays alone.
+ */
+export function searchTitleOf(service: Service) {
+  const { name, searchTitle, places } = service;
+  if (searchTitle) return searchTitle;
+  const numbers = numbersOf(service);
   const addresses = places.filter((place) => place.address).length;
   const has = [numbers.size && (numbers.size > 1 ? 'teléfonos' : 'teléfono'), addresses && (addresses > 1 ? 'direcciones' : 'dirección')];
   const title = `${name}: ${has.filter(Boolean).join(' y ')}`;
@@ -245,3 +250,23 @@ export const whereOf = (service: Service) => {
   const places = departments.length > 4 ? `${departments.length} departamentos` : departments.join(', ');
   return [places, service.online && (places ? 'y en línea' : ONLINE)].filter(Boolean).join(' ');
 };
+/** What it is and where, for a list of results. Many have no place on file, and some already say it. */
+export const sentenceOf = (service: Service) => {
+  const departments = departmentsOf(service);
+  const where = [...(departments.length > 4 ? [`${departments.length} departamentos`] : departments), ...(service.online ? [ONLINE] : [])];
+  const said = plain(service.summary);
+  return where.every((place) => said.includes(plain(place))) ? service.summary : `${service.summary} ${whereOf(service)}.`;
+};
+/** For search engines: the same, and what the page has. How to get in is not promised: many pages say that nobody published it. */
+export function descriptionOf(service: Service) {
+  const { places, mail, cost, free } = service;
+  const has = [
+    ...(numbersOf(service).size ? ['teléfono'] : []),
+    ...(places.some((place) => place.address) ? ['dirección'] : []),
+    ...(mail ? ['correo'] : []),
+    ...(free || (cost && !/no publica/i.test(cost)) ? ['costo'] : []),
+  ];
+  const text = sentenceOf(service);
+  const whole = has.length > 1 ? `${text} Acá: ${has.slice(0, -1).join(', ')} y ${has.at(-1)}.` : text;
+  return whole.length <= DESCRIPTION_ROOM ? whole : clip(text, DESCRIPTION_ROOM);
+}

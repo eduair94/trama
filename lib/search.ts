@@ -23,7 +23,7 @@ import { lone, withFilters } from './filters';
 import { JOB_KINDS, PROFESSIONS } from './jobs';
 import { PAGES, type PagePath } from './pages';
 import { addressOf as psychiatristsAt, DEPARTMENTS, PSYCHIATRISTS, TOWNS } from './psychiatrists';
-import { addressOf as servicesAt, FILTER_PAGES, KINDS, titleOf, whereOf, wordsIn } from './services';
+import { addressOf as servicesAt, FILTER_PAGES, KINDS, sentenceOf, titleOf, wordsIn } from './services';
 import { guidePath } from './situations';
 import { nearest, oneAway, sameSound } from './spelling';
 import { findStories } from './stories';
@@ -147,13 +147,7 @@ const build = (): Entry[] => [
     );
   }),
   ...SERVICES.map((service) =>
-    entry(
-      'servicios',
-      `/servicios/${service.slug}`,
-      service.name,
-      [service.summary, whereOf(service)].filter(Boolean).join(' ').replace(/\.?$/, '.'),
-      `${wordsIn(service)} ${KINDS[service.kind].label}`,
-    ),
+    entry('servicios', `/servicios/${service.slug}`, service.name, sentenceOf(service), `${wordsIn(service)} ${KINDS[service.kind].label}`),
   ),
   ...BENEFITS.map((benefit) =>
     entry(

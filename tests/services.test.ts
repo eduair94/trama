@@ -5,6 +5,7 @@ import { WARDS } from '@/content/services/wards';
 import {
   addressOf,
   departmentsOf,
+  descriptionOf,
   FILTER_PAGES,
   filtersFrom,
   findServices,
@@ -13,6 +14,7 @@ import {
   kindKeys,
   ONLINE,
   searchTitleOf,
+  sentenceOf,
   unsureServices,
   whereOf,
   type Service,
@@ -104,6 +106,38 @@ const LIST = [
   service({ slug: 'a', name: 'Ánfora', places: [{ department: 'Salto', city: 'Salto' }] }),
 ];
 const slugs = (filters: Parameters<typeof findServices>[0]) => findServices(filters, LIST).map((found) => found.slug);
+
+describe('the description for search results', () => {
+  test('says where once, and never ends in a full stop with nothing before it', () => {
+    const wrong = SERVICES.map((entry) => [entry.slug, descriptionOf(entry)] as const).filter(
+      ([, text]) => /\s\.|\.\./.test(text) || /(\d+ departamentos)\D+\1/.test(text) || text.length > 170,
+    );
+    expect(wrong).toEqual([]);
+  });
+  test('names what its page has to get in touch, and nothing else', () => {
+    const one = service({ slug: 'a', name: 'Aleros', summary: 'Ayuda.', places: [], phones: [], access: [] });
+    expect(descriptionOf(one)).toBe('Ayuda.');
+    expect(descriptionOf({ ...one, places: [{ department: 'Salto', address: 'Uruguay 1' }], free: true })).toBe(
+      'Ayuda. Salto. Acá: dirección y costo.',
+    );
+    expect(descriptionOf({ ...one, phones: [{ number: '098 000 000', note: 'sólo mensajes' }], mail: 'a@b.uy' })).toBe('Ayuda.');
+    expect(descriptionOf({ ...one, summary: `${'Ayuda '.repeat(27)}hoy.`, phones: [{ number: '1' }], mail: 'a@b.uy' })).not.toContain(
+      'Acá',
+    );
+  });
+  test('does not promise a price, or a way in, that the page says nobody published', () => {
+    const promised = SERVICES.filter((entry) => /costo|empezar/.test(descriptionOf(entry).split('Acá:')[1] ?? ''));
+    expect(promised.length).toBeGreaterThan(20);
+    expect(promised.filter(({ cost, free }) => !free && (!cost || /no publica/i.test(cost)))).toEqual([]);
+    expect(descriptionOf(SERVICES.find(({ slug }) => slug === 'ex-colonias-etchepare-rossi')!)).not.toContain('empezar');
+  });
+  test('a place that the summary names in another order is not said again', () => {
+    const places = [{ department: 'Maldonado' }, { department: 'Montevideo' }];
+    const one = service({ slug: 'a', name: 'Aleros', summary: 'Sedes en Montevideo y Maldonado, y en línea.', places, online: true });
+    expect(sentenceOf(one)).toBe(one.summary);
+    expect(sentenceOf({ ...one, summary: 'Sede en Montevideo.' })).toBe('Sede en Montevideo. Maldonado, Montevideo y en línea.');
+  });
+});
 
 describe('the title for search results', () => {
   const of = (over: Partial<Service>) => searchTitleOf(service({ slug: 'a', name: 'Aleros', places: [], phones: [], ...over }));

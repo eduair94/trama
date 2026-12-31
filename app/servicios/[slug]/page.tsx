@@ -6,9 +6,19 @@ import { Phones } from '@/components/service';
 import { Box, Columns, cx, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { centreBySlug, hasPoints } from '@/lib/inpatient';
 import { pageMetadata } from '@/lib/metadata';
-import { addressOf, findServices, KINDS, PEOPLE, RUN_BY, searchTitleOf, serviceBySlug, whereOf, type Service } from '@/lib/services';
+import {
+  addressOf,
+  descriptionOf,
+  findServices,
+  KINDS,
+  PEOPLE,
+  RUN_BY,
+  searchTitleOf,
+  serviceBySlug,
+  whereOf,
+  type Service,
+} from '@/lib/services';
 import { serviceData } from '@/lib/structured';
-import { clip } from '@/lib/text';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return service
     ? pageMetadata(`/servicios/${service.slug}`, {
         title: searchTitleOf(service),
-        description: clip(`${service.summary} ${whereOf(service)}.`, 170),
+        description: descriptionOf(service),
       })
     : { title: 'No encontramos ese servicio' };
 }
