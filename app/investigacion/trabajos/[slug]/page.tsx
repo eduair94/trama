@@ -4,7 +4,7 @@ import { HelpBox, Report, WayList, Ways } from '@/components/blocks';
 import { ActionsOf } from '@/components/practice';
 import { GapLinks, WorkList } from '@/components/research';
 import { Box, Columns, Heading, Inside, JsonLd, Outside, Section, Small } from '@/components/ui';
-import { Contributions, Findings, Reach, Signers, Terms } from '@/components/work';
+import { Contributions, Findings, Reach, Signers, Terms, WorkChart } from '@/components/work';
 import { AGES, FORMATS, GROUPS, THEMES } from '@/content/research-vocabulary';
 import { NO_ACTION } from '@/content/practice';
 import { GAPS } from '@/content/research-gaps';
@@ -130,6 +130,7 @@ export default async function WorkPage({ params }: Props) {
             {digest.found.length > 0 ? (
               <Section title="Qué encontró">
                 <Findings found={digest.found} />
+                {digest.sums?.chart && <WorkChart chart={digest.sums.chart} work={work} />}
               </Section>
             ) : (
               <Section title="Qué encontró">
@@ -138,6 +139,11 @@ export default async function WorkPage({ params }: Props) {
                     ? 'El documento no cuenta resultados que podamos citar.'
                     : 'El resumen publicado no cuenta sus resultados. Están en el trabajo original.'}
                 </p>
+              </Section>
+            )}
+            {digest.sums?.conclusion && (
+              <Section title="Qué se puede concluir">
+                <p className="max-w-text">{digest.sums.conclusion}</p>
               </Section>
             )}
             <Section title="Qué aporta a la salud mental">

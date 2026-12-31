@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { load } from 'cheerio';
 import { z } from 'zod';
-import { EXCEPTIONS, NOT_LINKED } from '@/content/research-exceptions';
+import { EXCEPTIONS, NOT_LINKED, WRONG_SUMS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
 import {
   ageKeys,
@@ -29,6 +29,7 @@ import { pdfText } from './pdf';
 import { toSort, usesFor } from './practice';
 import { NCBI } from './readers';
 import { API } from './papers';
+import { sumsOf } from './sums';
 import { essence, isAbout, papersTroubles, wholeOf, type Document } from './whole';
 
 /*
@@ -844,6 +845,23 @@ async function writeDigests(works: Map<string, Work>, byId: Map<string, Found>) 
     unread: [...works.values()].filter(({ waits }) => waits?.includes('reader')).length,
   };
 }
+/** Writes the conclusion and the chart of the pages that have none yet. A page that is written again begins without them. */
+async function closePages(works: Map<string, Work>, byId: Map<string, Found>) {
+  const pending = [...works.values()].filter(({ digest, methods }) => digest && !digest.sums && !methods.includes('caso'));
+  const pages = (await mapLimit(pending, 12, (work) => readAgain(work, byId.get(work.id)!))).filter((page) => page !== undefined);
+  const sums = await sumsOf(pages);
+  for (const [id, one] of sums) {
+    const work = works.get(id)!;
+    const { conclusion, chart } = one;
+    const isWrong = (part: 'conclusion' | 'chart') => WRONG_SUMS[id] === part;
+    const kept = {
+      ...(conclusion && !isWrong('conclusion') && { conclusion }),
+      ...(chart && !isWrong('chart') && { chart }),
+    };
+    works.set(id, { ...work, digest: { ...work.digest!, sums: kept } });
+  }
+  return pending.length - sums.size;
+}
 /** Says what can be done with each work whose page is new, or with all of them with `SORT_AGAIN`, for when the list of actions changed. */
 async function sortForPractice(works: Map<string, Work>) {
   const pending = toSort(
@@ -1322,6 +1340,7 @@ export async function research() {
   const linked = silent ? 0 : await linkResearchGate(works).catch((error: Error) => void (unlinked = error.message));
   const { written, waiting, cleared, unclear, unread } = await writeDigests(works, state.byId);
   const unsorted = await sortForPractice(works);
+  const open = await closePages(works, state.byId);
   const late = [...works.values()].filter(({ isLate }) => isLate).length;
   const catalog = catalogOf(state);
   save(sizes, catalog);
@@ -1331,6 +1350,9 @@ export async function research() {
     `${written} páginas de trabajos escritas ahora y ${cleared} aclaradas de ${unclear} que un lector no entendió; ${catalog.works.filter(({ digest }) => !digest).length} trabajos muestran sólo su ficha`,
     `${linked ?? 0} trabajos enlazados ahora a su página de ResearchGate; ${catalog.works.filter(({ researchgate }) => researchgate).length} la tienen`,
     ...(unsorted ? [`AVISO ${unsorted} trabajos sin decir qué se puede hacer con ellos: se leen en la próxima lectura`] : []),
+    ...(open
+      ? [`AVISO ${open} páginas sin conclusión ni gráfico porque nadie contestó o falta su texto: se piden en la próxima lectura`]
+      : []),
     ...(unread ? [`AVISO ${unread} páginas que nadie pudo leer para ver si se entienden: se leen en la próxima lectura`] : []),
     ...(waiting ? [`AVISO quedan ${waiting} trabajos sin página: se escriben en la próxima lectura`] : []),
     ...papersTroubles().map((trouble) => `AVISO ${trouble}`),

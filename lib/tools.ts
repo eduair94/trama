@@ -238,6 +238,7 @@ const workText = (work: Work) => {
             'Qué encontró',
             digest.found.map(({ text, quote }) => `${text} (Sus autores: «${quote}»)`),
           ),
+          part('Qué se puede concluir', digest.sums?.conclusion ? [digest.sums.conclusion] : []),
           part(
             'Qué aporta a la salud mental',
             digest.adds.map(({ kind, text }) => `${CONTRIBUTIONS[kind].label}: ${text}`),

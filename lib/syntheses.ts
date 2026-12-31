@@ -8,7 +8,9 @@ export const synthesesAbout = (theme: ThemeKey) => SYNTHESES.filter(({ themes })
 export const synthesesWith = (work: Work) => SYNTHESES.filter(({ shows }) => shows.some(({ works }) => works.includes(work.id)));
 /** What is known next to a question of `research-gaps.ts` that is still open. */
 export const synthesesFor = (gapId: string) => SYNTHESES.filter(({ gap }) => gap === gapId);
-export const synthesisPath = ({ id }: Synthesis) => `/investigacion/que-se-sabe#${id}`;
+export const KNOWN = '/investigacion/que-se-sabe';
+export const synthesisPath = ({ id }: Synthesis) => `${KNOWN}/${id}`;
+export const synthesisById = (id: string) => SYNTHESES.find((synthesis) => synthesis.id === id);
 /** "2014 a 2023", or the only year. */
 export const yearsOf = (works: Work[]) => {
   const years = works.map(({ year }) => year);

@@ -42,6 +42,7 @@ test('a quote must be in the source it names, whatever its quote marks and accen
 });
 test('method, notes and judging words stop a text about suicide, and only that', () => {
   expect(harmfulWords(draft({ summary: 'Muerte por suicidio: dejó una nota.' }))).toEqual(['menciona una nota']);
+  expect(harmfulWords(draft({ summary: 'Un estudio sobre suicidio leyó las notas que dejaron.' }))).toEqual(['menciona una nota']);
   expect(harmfulWords(draft({ summary: 'Se suicidó con arma de fuego.' }))).toHaveLength(2);
   expect(harmfulWords(draft({ summary: 'Hubo tres suicidios consumados.' }))).toEqual(['usa una expresión desaconsejada']);
   expect(harmfulWords(draft({ summary: 'El hospital recibió disparos.' }))).toEqual([]);

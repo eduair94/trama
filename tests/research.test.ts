@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { EXCEPTIONS, NOT_LINKED } from '@/content/research-exceptions';
+import { EXCEPTIONS, NOT_LINKED, WRONG_SUMS } from '@/content/research-exceptions';
 import { DROPPED, MOVED } from '@/content/research-links';
 import { departments, themeKeys } from '@/content/research-vocabulary';
 import { languageOf } from '@/lib/text';
@@ -831,6 +831,13 @@ test('the document that Colibrí has is offered by its name, also when the work 
   ]);
   expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file })).toEqual(['Bajarlo de Colibrí', 'Su ficha en ResearchGate']);
   expect(labelsOf({ url: 'https://doi.org/10.13140/rg.1', file: undefined })).toEqual(['Su ficha en ResearchGate']);
+});
+test('what somebody found wrong at the end of a page is not there', () => {
+  for (const [id, part] of Object.entries(WRONG_SUMS)) {
+    const work = WORKS.find((one) => one.id === id);
+    expect(work?.digest, id).toBeTruthy();
+    expect(work!.digest!.sums?.[part], id).toBeUndefined();
+  }
 });
 test('a document that tells methods of suicide is not linked, only the page of its journal', () => {
   const works = WORKS.filter(({ id }) => NOT_LINKED.has(id));

@@ -173,9 +173,9 @@ export default function Method() {
       </p>
       <p>
         En <Inside href="/investigacion/que-se-sabe">Qué se sabe</Inside> leemos juntos trabajos que se publicaron por separado. Una
-        inteligencia artificial buscó coincidencias y diferencias entre ellos, y quedaron las que se sostenían al volver a leer cada
-        resumen. Cada frase enlaza a los trabajos que la dicen, y un programa comprueba que sus cifras estén ahí. La conclusión es nuestra:
-        ningún especialista la revisó.
+        inteligencia artificial buscó coincidencias y diferencias entre ellos. Después comparó cada frase con el documento del trabajo,
+        cuando está abierto, y descartó las conclusiones que no se sostenían. Cada frase enlaza a los trabajos que la dicen, y un programa
+        comprueba que sus cifras estén ahí. La conclusión es nuestra: ningún especialista la revisó.
       </p>
       <p>
         <Inside href="/investigacion/conclusiones">Las conclusiones</Inside> salen de poner juntas cifras oficiales y estudios publicados.

@@ -130,7 +130,7 @@ Cómo corregir:
 - En los límites, decí el límite sin "los autores señalan".
 - No recomiendes un tratamiento. No cuentes la historia de una persona. Si trata de suicidio, no nombres métodos, lugares ni notas.`;
 
-const bare = (text: string) =>
+export const bare = (text: string) =>
   plain(text)
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
@@ -157,7 +157,7 @@ export const isAcceptance = (text: string, about = '') => {
 };
 
 /** Our way of writing figures, whatever its authors use. */
-const clean = (text: string) =>
+export const clean = (text: string) =>
   text
     .replace(/\s+/g, ' ')
     .replace(/(\d)\.(\d{1,2})(?!\d)/g, '$1,$2')
@@ -165,7 +165,7 @@ const clean = (text: string) =>
     .trim();
 
 /** What is wrong with a sentence about a work, or nothing. */
-function faultsIn(work: Readable, longest = LONGEST) {
+export function faultsIn(work: Readable, longest = LONGEST) {
   const known = knownFigures(`${work.title} ${work.text} ${work.year}`);
   return (text: string) => {
     const invented = figures(text).filter((figure) => !known.has(figure));
@@ -368,7 +368,7 @@ const NOT_BROUGHT = [
   // The name of a person: the page tells what was found, not who works there.
   /\b(?:docente|profesora?|doctora?|dra?\.|licenciad[oa]|psicólog[oa]|psiquiatra|directora?) \p{Lu}\p{Ll}{1,20} \p{Lu}/u,
   // A long quote after having said it.
-  /«[^»]{60,}»/,
+  /«[^«»]{60,}»/,
 ];
 const brings = (text: string, old: string) => NOT_BROUGHT.some((one) => one.test(text) && !one.test(old));
 /** The same page with those sentences written again. Each one that does not pass stays as it was. */

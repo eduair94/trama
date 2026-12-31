@@ -85,6 +85,7 @@ const PAGES = [
   '/investigacion',
   '/investigacion/que-falta',
   '/investigacion/que-se-sabe',
+  '/investigacion/que-se-sabe/cuidar',
   '/investigacion/en-la-practica',
   '/investigacion/en-la-practica/casa',
   '/investigacion/en-la-practica/servicios',
