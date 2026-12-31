@@ -1,0 +1,500 @@
+{
+  "title": "Terapia EMDR: qué es, para quién y dónde en Uruguay",
+  "description": "Qué es la terapia EMDR, cómo es una sesión, para qué hay pruebas de que funciona, qué hacer si el peligro sigue y cómo encontrar terapeutas en Uruguay.",
+  "heading": "Terapia EMDR: qué es, cómo son las sesiones y cómo encontrarla en Uruguay",
+  "summary": [
+    "EMDR es una terapia para el estrés postraumático. Recordás por ratos cortos algo muy duro que viviste. A la vez, seguís un movimiento o un sonido que va de un lado al otro.[^va] La Organización Mundial de la Salud la nombra entre las dos con más respaldo para ese trastorno.[^oms]",
+    "La hace un psicólogo o un psiquiatra con formación específica.[^curso] En Uruguay hay una asociación que publica una lista de terapeutas por departamento.[^lista] **Si lo que te hace daño sigue pasando, lo primero es estar a salvo.** Si hay peligro ahora, llamá al 911.[^inau]"
+  ],
+  "category": "atencion",
+  "searches": [
+    "emdr",
+    "terapia emdr",
+    "emdr que es",
+    "emdr uruguay",
+    "emdr significado",
+    "terapia emdr montevideo",
+    "estimulacion bilateral"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 590 búsquedas por mes «emdr» y 480 «terapia emdr»; Google sugiere las demás, con «uruguay»",
+  "sensitive": true,
+  "publishedOn": "2026-12-31",
+  "checkedOn": "2026-12-31",
+  "related": [
+    "/trastornos/estres-postraumatico",
+    "/temas/terapia-cognitivo-conductual",
+    "/beneficios/psicoterapia-gratis-o-con-copago",
+    "/temas/primeros-auxilios-psicologicos",
+    "/servicios/cepstra",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "es-para-vos",
+      "title": "¿Es para lo que te pasa?",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Cuál se parece más a tu situación?",
+          "options": [
+            {
+              "when": "Pasó hace unos días o semanas",
+              "answer": "La mayoría de las personas que viven algo muy grave se recupera con el tiempo, sin tener estrés postraumático. Ayuda sentirse apoyado por la familia, los amigos u otras personas.[^oms] **Si fue violencia sexual, andá ya a la emergencia de tu centro de salud.** Es importante que te atiendan en las primeras 6 horas, o antes de las 72. Ahí hacen tratamientos para prevenir infecciones y un embarazo. Si ya pasó más tiempo, andá igual: también te corresponde atención en salud mental.[^msp-mujeres] Si pensás en morir, no esperes: llamá al 0800 0767 o al *0767.[^msp]",
+              "href": "/temas/primeros-auxilios-psicologicos",
+              "label": "Qué hacer en los primeros días"
+            },
+            {
+              "when": "Pasó hace más de un mes y sigue como el primer día",
+              "answer": "Si los recuerdos vuelven solos, evitás todo lo que te lo recuerda y vivís en alerta, pedí una consulta. Un profesional puede ver si es estrés postraumático y qué tratamiento te conviene.[^oms]",
+              "href": "/trastornos/estres-postraumatico",
+              "label": "Señales y a dónde ir"
+            },
+            {
+              "when": "Lo que me hace daño sigue pasando",
+              "answer": "Primero va la seguridad. Si hay peligro ahora, llamá al 911.[^inau] Si sos mujer, mayor de edad, y vivís violencia doméstica, el 0800 4141 y el *4141 orientan gratis a toda hora. También a quienes te acompañan.[^mides] Si le pasa a alguien menor de 18, llamá a la Línea Azul: 0800 5050 o *5050. Es gratis, pero no atiende de noche.[^inau]",
+              "href": "/ayuda",
+              "label": "Todos los teléfonos"
+            },
+            {
+              "when": "Me la ofrecieron para otra cosa",
+              "answer": "Las pruebas que leímos son para el estrés postraumático.[^oms][^cochrane] La asociación uruguaya dice que también se usa para fobias, duelos o dolor crónico.[^asociacion] Para eso, preguntá qué otros tratamientos hay y por qué te proponen este."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sesion",
+      "title": "Cómo es, paso a paso",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Al principio",
+              "title": "Te preparás",
+              "text": "Hablan de cómo reacciona el cuerpo después de un trauma y de si estás listo para trabajar con esos recuerdos. Aprendés recursos para calmarte.[^va]"
+            },
+            {
+              "when": "Después",
+              "title": "Eligen un recuerdo",
+              "text": "También los pensamientos, las emociones y las sensaciones del cuerpo que vienen con él.[^va]"
+            },
+            {
+              "when": "En cada tanda",
+              "title": "Pensás en eso y seguís un estímulo",
+              "text": "Puede ser el dedo del terapeuta que se mueve, una luz o un tono que suena en un oído y después en el otro. Dura unos 30 segundos. Después contás cómo fue.[^va] También se usan golpecitos suaves, por ejemplo si la persona no ve bien.[^nice]"
+            },
+            {
+              "when": "Cuando baja la angustia",
+              "title": "Sumás una idea positiva",
+              "text": "Mantenés el recuerdo en la mente junto con una idea y una sensación que te hacen bien. Al final revisan si queda algo más por trabajar.[^va]"
+            }
+          ]
+        },
+        {
+          "type": "facts",
+          "items": [
+            {
+              "value": "8 a 12 sesiones",
+              "label": "es lo habitual según la guía del Reino Unido. Pueden ser más si hubo varios traumas.",
+              "source": "nice"
+            },
+            {
+              "value": "50 a 90 minutos",
+              "label": "dura cada sesión, una por semana, en el servicio de salud para veteranos de Estados Unidos.",
+              "source": "va"
+            }
+          ]
+        },
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Qué quiere decir EMDR?",
+              "answer": [
+                "Es una sigla en inglés. En español se traduce como desensibilización y reprocesamiento por movimientos oculares.[^oms]"
+              ]
+            },
+            {
+              "question": "¿Tengo que contar en detalle lo que pasó?",
+              "answer": ["En la mayoría de los casos no. Sí tenés que pensar en eso durante la sesión.[^va]"]
+            },
+            {
+              "question": "¿Hay tareas para la casa?",
+              "answer": [
+                "No es necesario hacer tareas entre sesiones.[^va] La guía del Reino Unido pide que te enseñen a calmarte y a manejar los recuerdos que vuelven. Eso se usa también fuera de la consulta.[^nice]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funciona",
+      "title": "Qué se sabe de si funciona",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Cuándo recomienda EMDR la guía del Reino Unido, en personas con estrés postraumático o síntomas importantes",
+          "columns": [
+            {
+              "label": "Quién",
+              "text": true
+            },
+            {
+              "label": "Cuándo consultó",
+              "text": true
+            },
+            {
+              "label": "Qué dice la guía",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Personas adultas", "Más de 3 meses después del hecho", "Ofrecerla"],
+            ["Adultas, un poco antes", "Entre 1 y 3 meses después", "Pensarla, si la persona la prefiere"],
+            [
+              "De 7 a 17 años",
+              "Más de 3 meses después",
+              "Pensarla sólo si la terapia cognitivo conductual centrada en el trauma no funcionó o no la pudo seguir"
+            ]
+          ],
+          "source": "nice"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Para las personas adultas, esa guía habla de traumas que no son de combate.[^nice]",
+            "**A favor.** Una revisión de Cochrane juntó 70 estudios de varias terapias para el estrés postraumático en personas adultas. Seis de esos estudios, con 183 personas, compararon EMDR con la lista de espera o la atención habitual. EMDR redujo más los síntomas. Al terminar, no hubo diferencias claras con la terapia cognitivo conductual centrada en el trauma.[^cochrane]",
+            "**Con cuidado.** La misma revisión, de 2013, dice que la calidad de esas pruebas es muy baja. Tampoco había datos suficientes para saber si estas terapias pueden hacer daño.[^cochrane]",
+            "Por eso no hay una sola opción buena. Si no querés EMDR o no la conseguís, preguntá por la [terapia cognitivo conductual](/temas/terapia-cognitivo-conductual) centrada en el trauma: es la otra que la Organización Mundial de la Salud pone primero.[^oms]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Puede remover, y eso se habla",
+          "text": [
+            "Es posible que te sientas incómodo al volver sobre esos recuerdos. Suele durar poco.[^va] Contáselo a tu terapeuta: pueden ir más despacio.",
+            "Si aparecen ganas de morir o de hacerte daño, no esperes a la próxima sesión. Llamá al 0800 0767 o al *0767, gratis y a toda hora.[^msp] Si hay peligro ahora, al 911 o al 105.[^inau]",
+            "Si tomás medicación, no la dejes para empezar la terapia. Hablalo con quien te la indicó."
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "Cómo encontrarla en Uruguay",
+      "blocks": [
+        {
+          "type": "map",
+          "caption": "Cantidad de fichas en la lista de terapeutas de EMDR Uruguay, por departamento, leída en diciembre",
+          "values": {
+            "Artigas": 2,
+            "Canelones": 15,
+            "Colonia": 2,
+            "Flores": 1,
+            "Lavalleja": 3,
+            "Maldonado": 10,
+            "Montevideo": 87,
+            "Paysandú": 2,
+            "Salto": 2,
+            "San José": 4,
+            "Soriano": 2,
+            "Treinta y Tres": 1
+          },
+          "note": "Donde dice «sin datos», la lista no nombra ese departamento. Una misma persona puede aparecer en más de uno. La lista tiene sólo a quienes están en la asociación.[^lista]",
+          "source": "lista"
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Por tu mutualista o ASSE",
+              "points": [
+                "Podés pedir vos la entrevista con el Comité de Recepción de salud mental. Te tienen que recibir en 15 días. El Comité decide si corresponde un tratamiento y cuál. Si lo indica, empieza en otros 15 días.[^plazos]",
+                "**Hay plazos más cortos.** Con consumo problemático de drogas, cada espera es de 7 días como máximo.[^plazos] Después de un intento de suicidio, el Comité te tiene que recibir antes de las 48 horas. Si indica un tratamiento, empieza sin espera.[^plan] La primera consulta con el equipo de salud mental es en 7 días como máximo.[^plazos]",
+                "Hay grupos gratis si vivís violencia doméstica o si murió alguien de tu familia de forma inesperada.[^msp]",
+                "Hay psicoterapia individual para algunas personas, por ejemplo de 15 a 30 años o después de un intento de suicidio. En las mutualistas tiene un copago. Para niños y adolescentes, la lista incluye situaciones de violencia y la pérdida de un familiar cercano.[^msp]",
+                "Preguntá si alguien del equipo hace EMDR. No encontramos una norma que obligue a ofrecerla."
+              ],
+              "href": "/beneficios/psicoterapia-gratis-o-con-copago",
+              "label": "Quiénes entran y qué se paga"
+            },
+            {
+              "title": "Particular",
+              "points": [
+                "La [lista de EMDR Uruguay](https://emdruruguay.org.uy/listado-terapeutas/) se puede mirar por departamento.[^lista]",
+                "La asociación la ofrece como orientación. El precio, la frecuencia y si es en persona o en línea se arreglan con cada terapeuta.[^lista]",
+                "En el directorio tenemos la ficha de un centro que trabaja con trauma y EMDR."
+              ],
+              "href": "/servicios/cepstra",
+              "label": "Ver la ficha de CEPsTRA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elegir",
+      "title": "Cómo elegir a quien te va a atender",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Primero fijate en el título. Para ejercer como psicólogo hace falta el título universitario, registrado en el Ministerio de Salud Pública.[^ley-psicologos] Podés consultarlo en [Infotítulos](https://www.gub.uy/tramites/infotitulos-consultas-registro-profesionales-salud).[^infotitulos]",
+            "«Terapeuta EMDR» no es un título universitario. Es un reconocimiento que da la asociación, junto con un instituto de Estados Unidos, a psicólogos y psiquiatras que terminan su curso básico.[^curso]"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Para preguntar antes de empezar",
+          "items": [
+            "¿Qué título tenés y dónde hiciste la formación en EMDR?",
+            "¿Tenés supervisión? La guía del Reino Unido la pide.[^nice]",
+            "¿Trabajaste antes con lo que me pasó?",
+            "¿Cómo me preparás antes de tocar el recuerdo? ¿Qué hacemos si me angustio mucho?",
+            "¿Cuántas sesiones calculás, cuánto cuesta cada una y cómo vemos si funciona?",
+            "Si no me sirve, ¿qué otra opción hay?"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Qué mutualistas o centros de ASSE tienen hoy terapeutas de EMDR. No encontramos una lista. Un artículo de 2012 cuenta que el Hospital Vilardebó tenía una policlínica de trauma con EMDR. No sabemos si sigue.[^vilardebo]",
+    "Cuánto cuesta una sesión. La asociación dice que lo fija cada terapeuta.[^lista]",
+    "Un registro oficial de terapeutas de EMDR. La lista que encontramos es de una asociación de profesionales."
+  ],
+  "sources": [
+    {
+      "id": "oms",
+      "name": "Trastorno de estrés postraumático",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/post-traumatic-stress-disorder",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Las intervenciones psicológicas más avaladas por la evidencia para el tratamiento eficaz del TEPT son las que se basan en la terapia cognitivo-conductual centrada en traumas y en la desensibilización y reprocesamiento por movimientos oculares (EMDR).",
+        "La mayoría de las personas expuestas a sucesos potencialmente traumáticos no presentan TEPT.",
+        "con el paso del tiempo se recuperarán de forma natural",
+        "Sentirse apoyado por la familia, las amistades u otras personas tras un suceso potencialmente traumático puede reducir el riesgo de TEPT.",
+        "le hacen revivir el suceso, evita todo aquello que le recuerde el suceso y padece síntomas de hiperactivación"
+      ]
+    },
+    {
+      "id": "va",
+      "name": "Eye Movement Desensitization and Reprocessing (EMDR) for PTSD",
+      "url": "https://www.ptsd.va.gov/understand_tx/emdr.asp",
+      "by": "Centro Nacional para el Estrés Postraumático de Estados Unidos",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "In EMDR, you will pay attention to a back-and-forth movement or sound while you call to mind the upsetting memory and any thoughts or physical feelings that come with it.",
+        "You and your provider will discuss how ready you are to focus on your trauma memories in therapy. To prepare, you will learn some new coping skills.",
+        "like your provider's moving finger, a flashing light, or a tone that beeps in one ear at a time",
+        "This will last for about 30 seconds at a time, and then you will talk about what the exercise was like for you. Eventually, you will focus on a positive belief and feeling while you hold the memory in your mind.",
+        "your provider will reassess your symptoms to see if you need to process other targets",
+        "You may feel uncomfortable when focusing on trauma-related memories or beliefs. These feelings are usually brief",
+        "in most cases you will not be asked to talk about the details of your trauma. But you will be asked to think about your trauma in session.",
+        "EMDR does not require you to complete homework or practice assignments between sessions",
+        "About 3 months of weekly 50- to 90-minute sessions."
+      ]
+    },
+    {
+      "id": "nice",
+      "name": "Post-traumatic stress disorder, guía NG116",
+      "url": "https://www.nice.org.uk/guidance/ng116/chapter/Recommendations",
+      "by": "NICE, el instituto que hace las guías de salud del Reino Unido",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Offer EMDR to adults with a diagnosis of PTSD or clinically important symptoms of PTSD who have presented more than 3 months after a non-combat-related trauma.",
+        "who have presented between 1 and 3 months after a non- combat-related trauma if the person has a preference for EMDR",
+        "for children and young people aged 7 to 17 years with a diagnosis of PTSD or clinically important symptoms of PTSD who have presented more than 3 months after a traumatic event only if they do not respond to or engage with trauma-focused CBT",
+        "typically be provided over 8 to 12 sessions, but more if clinically indicated, for example if they have experienced multiple traumas",
+        "be delivered by trained practitioners with ongoing supervision",
+        "use other methods, including taps and tones, if preferred or more appropriate, such as for people who are visually impaired",
+        "include the teaching of self-calming techniques and techniques for managing flashbacks, for use within and between sessions"
+      ]
+    },
+    {
+      "id": "cochrane",
+      "name": "Terapias psicológicas para el trastorno de estrés postraumático crónico en adultos",
+      "url": "https://www.cochrane.org/es/evidence/CD003388_psychological-therapies-chronic-post-traumatic-stress-disorder-ptsd-adults",
+      "by": "Cochrane, red internacional que revisa estudios de salud",
+      "kind": "cientifica",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Esta revisión reúne evidencia actualizada de 70 estudios",
+        "seis estudios; n = 183",
+        "No hubo diferencias estadísticamente significativas entre la TCCCT individual, la DRMO",
+        "la TCCCT individual y la DRMO fueron mejores que la atención en lista de espera/habitual para la reducción de los síntomas del TEPT",
+        "inmediatamente después del tratamiento la TCCCT individual, la DRMO y la TCCNCT son igualmente efectivas en el tratamiento del TEPT",
+        "La calidad general de los estudios se consideró muy baja, por lo que los resultados de esta revisión se deben interpretar con precaución. No existe evidencia suficiente para mostrar si la terapia psicológica tiene efectos perjudiciales o no.",
+        "Cochrane Database of Systematic Reviews 2013"
+      ]
+    },
+    {
+      "id": "asociacion",
+      "name": "Qué es EMDR",
+      "url": "https://emdruruguay.org.uy/que-es-emdr/",
+      "by": "EMDR Uruguay",
+      "kind": "organizacion",
+      "readOn": "2026-12-31",
+      "quotes": ["en el tratamiento del dolor crónico, trastornos de ansiedad, fobias, pérdidas y duelos"]
+    },
+    {
+      "id": "lista",
+      "name": "Listado de terapeutas EMDR",
+      "url": "https://emdruruguay.org.uy/listado-terapeutas/",
+      "by": "EMDR Uruguay",
+      "kind": "organizacion",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "ofrecemos la lista de los mismos a manera de orientación para quienes la requieran",
+        "la determinación de los honorarios, frecuencia de las consultas, modalidad presencial o virtual",
+        "Artigas (2) Canelones (15) Colonia (2) Flores (1) Lavalleja (3) Maldonado (10) Montevideo (87) Paysandú (2) Salto (2) San José (4) Soriano (2) Treinta y Tres (1)"
+      ]
+    },
+    {
+      "id": "curso",
+      "name": "Entrenamiento básico en terapia EMDR",
+      "url": "https://emdruruguay.org.uy/entrenamiento-basico/",
+      "by": "EMDR Uruguay",
+      "kind": "organizacion",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Está dirigido a Licenciados en Psicología y Doctores en Medicina con especialidad en Psiquiatría",
+        "el título es otorgado por la Asociación Científica EMDR Uruguay y EMDR Institute"
+      ]
+    },
+    {
+      "id": "plazos",
+      "name": "Modalidad de acceso y plazos en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Para los usuarios con consumo problemático de drogas el tiempo de espera para cada una de las instancias no será mayor a 7 días",
+        "luego de una entrevista determinará si corresponde o no el inicio de la prestación",
+        "La modalidad de acceso puede ser por iniciativa del usuario o por derivación de un profesional tratante.",
+        "El plazo para ser recibido por el Comité de Recepción es de 15 días.",
+        "Luego de realizada la indicación la institución tiene 15 días para dar inicio a la prestación.",
+        "Los usuarios con Intento de Autoeliminación (IAE) deben recibir la primera consulta con un integrante del equipo de salud mental en un plazo máximo de 7 días"
+      ]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Usuarios que hayan sufrido la muerte inesperada de un familiar (suicidio, accidente, muerte en la infancia o adolescencia temprana).",
+        "Personas en situación de violencia doméstica.",
+        "Modo 1: intervenciones grupales",
+        "Gratuito Hasta 16 sesiones anuales para cada usuario",
+        "Adolescentes y adultos jóvenes de 15 a 30 años de edad inclusive.",
+        "Usuarios con intentos de autoeliminación (IAE).",
+        "Prestación con un copago preestablecido.",
+        "situaciones de violencia, abandono, pérdida de un familiar cercano o referente afectivo",
+        "Prevención de Suicidio 0800 0767 / *0767",
+        "Gratuitas, atención las 24 horas, todos los días."
+      ]
+    },
+    {
+      "id": "mides",
+      "name": "Orientación telefónica a mujeres en situación de violencia doméstica",
+      "url": "https://www.gub.uy/ministerio-desarrollo-social/tramites-y-servicios/servicios/servicio-orientacion-telefonica-mujeres-situacion-violencia",
+      "by": "Ministerio de Desarrollo Social",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Todas las mujeres mayores de 18 años que habitan el territorio nacional",
+        "Gratuito, confidencial y de alcance nacional que funciona los 365 días del año, las 24 horas del día.",
+        "familiares u otras personas vinculadas (terceras personas) a situaciones de violencia doméstica",
+        "Desde teléfonos fijos: 0800 4141 Desde celulares: *4141"
+      ]
+    },
+    {
+      "id": "ley-psicologos",
+      "name": "Ley 17.154, condiciones para ejercer como psicólogo",
+      "url": "https://www.impo.com.uy/bases/leyes/17154-1999",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Título de licenciado en psicología o equivalente, otorgado por la Universidad de la República u otras universidades o institutos universitarios habilitados por el Estado.",
+        "Todo profesional de la psicología deberá registrar su título o resolución habilitante firme de la Comisión Especial en el Ministerio de Salud Pública."
+      ]
+    },
+    {
+      "id": "infotitulos",
+      "name": "Infotítulos, consultas sobre registro de profesionales de la salud",
+      "url": "https://www.gub.uy/tramites/infotitulos-consultas-registro-profesionales-salud",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": ["es posible consultar información sobre la formación académica de los profesionales de la salud"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Llamá al 911 (Policía) o al 105 (emergencia médica).",
+        "0800 5050 desde celular *5050",
+        "Horario de atención, de lunes a viernes de 8 a 20 horas, sábados y domingos de 9 a 19 horas, feriados laborables de 10 a 16 horas",
+        "Es gratis desde cualquier teléfono del país, fijo o celular."
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Plan de Implementación de Prestaciones en Salud Mental, 2011",
+      "url": "https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "En caso de IAE, deberá ser recibido por el Comité de Recepción antes de las 48 horas. Lo resuelto por este último no considerará el plazo de 30 días, iniciándose la prestación, si correspondiera, sin previo tiempo de espera."
+      ]
+    },
+    {
+      "id": "msp-mujeres",
+      "name": "Las mujeres tenemos derechos, librillo",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/campanas/MSP_LIBRILLO_LAS_MUJERES_TENEMOS_DERECHOS.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Recurrir a la emergencia de su centro de salud para recibir ayuda, en caso de haber vivido una situación de violencia sexual.",
+        "Recibir asistencia en salud mental.",
+        "en las 72 horas posteriores a la situación de violencia. Recordá que es importante recibir la atención en las primeras 6 horas.",
+        "tratamientos preventivos para evitar infecciones de transmisión sexual, así como un embarazo producto de violación"
+      ]
+    },
+    {
+      "id": "vilardebo",
+      "name": "Policlínica para el tratamiento del trauma, resumen de un artículo de 2012",
+      "url": "https://francineshapirolibrary.omeka.net/items/show/21606",
+      "by": "Biblioteca Francine Shapiro, sobre EMDR",
+      "kind": "cientifica",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Se instrumentó una Policlínica para el tratamiento del Trauma con el Modelo EMDR en el Hospital Psiquiátrico Vilardebó de Uruguay",
+        "Garcia, S. Garcia, V., F., Yoo, I. (2012)"
+      ]
+    }
+  ]
+}

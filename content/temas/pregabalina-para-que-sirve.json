@@ -1,0 +1,472 @@
+{
+  "title": "Pregabalina: para qué sirve, efectos y cómo se deja",
+  "description": "Para qué se indica la pregabalina, si engorda o da sueño y con qué no se mezcla. Qué pasa en el embarazo, cómo se deja y qué preguntar en Uruguay.",
+  "heading": "Pregabalina: para qué sirve, qué efectos tiene y cómo se deja",
+  "summary": [
+    "La pregabalina es un medicamento para el dolor de los nervios y para algunos tipos de epilepsia. En España también está autorizada para la ansiedad generalizada en personas adultas.[^aemps] Lyrica es una de sus marcas.[^medline]",
+    "**No la cortes de golpe:** puede causar convulsiones. Se baja de a poco, con tu médico.[^aemps] Con alcohol, calmantes opioides u otros medicamentos que dan sueño puede frenar la respiración.[^mhra-control][^aemps] Si a alguien le cuesta respirar o no se despierta, llamá al 105.[^medline][^inau]"
+  ],
+  "category": "medicacion",
+  "searches": [
+    "pregabalina",
+    "pregabalina para que sirve",
+    "pregabalina efectos secundarios",
+    "pregabalina para dormir",
+    "pregabalina engorda",
+    "pregabalina fibromialgia",
+    "pregabalina uruguay",
+    "lyrica para que sirve"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 3600 búsquedas por mes «pregabalina» y 1300 «pregabalina para que sirve»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2026-12-31",
+  "checkedOn": "2026-12-31",
+  "related": [
+    "/trastornos/ansiedad",
+    "/temas/alprazolam-para-que-sirve",
+    "/temas/sertralina-para-que-sirve",
+    "/trastornos/insomnio",
+    "/consulta",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "usos",
+      "title": "Para qué se usa, según el país",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Usos que figuran en el prospecto de España y en la ficha de Estados Unidos",
+          "columns": [
+            {
+              "label": "Problema",
+              "text": true
+            },
+            {
+              "label": "España",
+              "text": true
+            },
+            {
+              "label": "Estados Unidos",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Dolor por daño en los nervios", "Sí", "Sí, en algunos casos"],
+            ["Epilepsia, junto con otro medicamento", "Sí, en algunos tipos", "Sí, en algunos tipos"],
+            ["Ansiedad generalizada", "Sí, en adultos", "No figura"],
+            ["Fibromialgia", "No figura", "Sí"],
+            ["Insomnio", "No figura", "No figura"]
+          ],
+          "source": "aemps"
+        },
+        {
+          "type": "text",
+          "text": [
+            "La columna de España sale del prospecto de una pregabalina genérica.[^aemps] La de Estados Unidos sale de MedlinePlus.[^medline] No encontramos un prospecto oficial de Uruguay publicado en internet.",
+            "**Dolor de los nervios.** Suele sentirse como quemazón, pinchazos u hormigueo. Puede aparecer con la diabetes o después de un herpes.[^aemps]",
+            "**Ansiedad generalizada.** Es una preocupación excesiva, larga y difícil de controlar. No es el estrés de todos los días.[^aemps] La guía del Reino Unido no la pone primero: la propone cuando la persona no tolera los antidepresivos que se prueban antes.[^nice] Mirá [qué otros tratamientos hay para la ansiedad](/trastornos/ansiedad).",
+            "**No cura la causa.** Ayuda a controlar los síntomas, y puede tardar varias semanas en hacer todo su efecto.[^medline]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "title": "¿Engorda? ¿Da sueño? Lo que más se pregunta",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**¿Engorda?** Puede. El aumento de peso y del apetito figuran entre los efectos frecuentes: les pasa a hasta 1 de cada 10 personas.[^aemps] Si tenés diabetes y aumentás de peso, avisale a tu médico: puede hacer falta cambiar los medicamentos de la diabetes.[^aemps]",
+            "**¿Da sueño?** Sí, es uno de los efectos más comunes, junto con el mareo y el dolor de cabeza.[^aemps] No manejes ni uses máquinas hasta saber cómo te cae.[^medline]",
+            "**¿Sirve para dormir?** El insomnio no figura entre sus usos en las dos fichas que leímos. A algunas personas les causa insomnio.[^aemps][^medline] Si te la indicaron para eso, preguntá por qué y hasta cuándo.",
+            "**¿Afecta la vista?** Puede dar visión borrosa o pérdida de visión. Avisale enseguida a tu médico si te pasa. Avisale también si orinás menos.[^aemps]",
+            "**¿Crea dependencia?** Puede crearla en algunas personas.[^aemps] Más abajo están las señales.",
+            "**¿Afecta el ánimo?** Puede dar euforia, confusión o irritabilidad.[^aemps] En estudios de medicamentos de este tipo, alrededor de 1 de cada 500 personas tuvo pensamientos o conductas suicidas. A algunas les pasó a la semana de empezar. Dejar el problema sin tratar también puede afectar el ánimo. Por eso se decide con tu médico.[^medline]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si aparecen ideas de hacerte daño",
+          "text": [
+            "No esperes a la consulta y no cortes la pregabalina de golpe. Llamá al 0800 0767 o al *0767, gratis y a toda hora.[^msp] Si estás en peligro, llamá al 911 o al 105.[^inau]",
+            "Pedile a alguien de confianza que esté atento a cambios bruscos de ánimo o de conducta, y que llame enseguida a tu médico si los ve.[^medline]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergencia",
+      "title": "Cuándo es una emergencia",
+      "blocks": [
+        {
+          "type": "emergency",
+          "signs": [
+            "Le cuesta respirar, o la piel, los labios o las uñas se le ponen azulados.[^medline]",
+            "Tiene muchísimo sueño, está confundida o no se despierta.[^medline]",
+            "Tiene convulsiones.[^medline]",
+            "Se le hincha la cara, la lengua o la garganta.[^aemps]",
+            "Le salen ampollas, se le descama la piel o tiene llagas en la boca, los ojos o los genitales.[^aemps]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "En esos casos llamá al 105 o a tu emergencia móvil.[^inau] Contá que toma pregabalina y qué más toma. **Hay dos excepciones a la regla de no cortarla:** la hinchazón de la cara, la boca o la garganta, y la reacción grave en la piel. En esos casos no tomes otra dosis y buscá atención médica en el momento.[^aemps-ficha][^aemps]",
+            "**Si alguien tomó más de lo indicado y no tiene esas señales,** llamá enseguida al 1722, el centro de toxicología.[^ciat] Hacelo aunque se sienta bien. Si no te atienden, llamá al 105 o andá a una emergencia con la caja.[^aemps] No debe tomar más hasta hablar con un médico.",
+            "**Si fue porque pensaba en morir,** no la dejes sola. Andá con ella a una emergencia o llamá al 105, aunque se sienta bien.[^aemps][^inau] El 0800 0767 y el *0767 también orientan, gratis y a toda hora.[^msp] **Si fuiste vos, llamá ya al 105,** aunque te sientas bien. Pedile a alguien que se quede con vos.[^inau]"
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "mezclas",
+      "title": "Con qué no se mezcla y quién corre más riesgo",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Lo que puede frenar la respiración",
+              "points": [
+                "**Alcohol:** el consejo es no tomar nada durante el tratamiento.[^aemps][^medline]",
+                "**Calmantes opioides,** como la oxicodona. Juntos pueden llevar a insuficiencia respiratoria, coma y muerte.[^aemps]",
+                "**Tranquilizantes,** como el lorazepam, y otros medicamentos que dan sueño.[^aemps]",
+                "Si te indicaron alguno junto con la pregabalina, no dejes ninguno por tu cuenta. Avisale hoy a tu médico que tomás los dos.",
+                "También puede pasar sin mezclas, aunque es poco frecuente.[^mhra-respirar] Si te cuesta respirar, llamá al 105.[^inau] Si notás que respirás en forma superficial, avisale enseguida a tu médico.[^mhra-respirar]"
+              ]
+            },
+            {
+              "title": "Quién tiene que avisar antes",
+              "points": [
+                "Personas con una enfermedad de los pulmones, de los riñones o del sistema nervioso, y mayores de 65 años. Tienen más riesgo de problemas para respirar.[^mhra-respirar]",
+                "Personas con una enfermedad del corazón: hubo casos de insuficiencia cardíaca, sobre todo en gente mayor.[^aemps]",
+                "Personas que tuvieron dependencia del alcohol, de otras drogas o de medicamentos.[^aemps]",
+                "**Menores de 18 años:** el prospecto de España dice que no debe usarse.[^aemps] En Estados Unidos se indica en niños, sólo para algunos tipos de convulsiones.[^medline] Si tu hijo ya la toma, no se la cortes: hablá con su médico."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embarazo",
+      "title": "Embarazo y lactancia",
+      "blocks": [
+        {
+          "type": "bars",
+          "caption": "Bebés con malformaciones, de cada 100 nacidos, en un estudio de los países nórdicos",
+          "rows": [
+            {
+              "label": "La madre tomó pregabalina en los primeros 3 meses",
+              "value": 6,
+              "strong": true
+            },
+            {
+              "label": "La madre no la tomó",
+              "value": 4
+            }
+          ],
+          "unit": " de cada 100",
+          "note": "La agencia de medicamentos del Reino Unido habla de un aumento leve. Frente a no tomarla, el estudio no pudo descartar el azar. Frente a otros dos medicamentos, el aumento sí se vio. La agencia aconseja evitarla en el embarazo, salvo que sea claramente necesaria.[^mhra-embarazo]",
+          "source": "aemps"
+        },
+        {
+          "type": "text",
+          "text": [
+            "El prospecto dice que no hay que tomarla en el embarazo ni durante la lactancia, salvo que el médico lo indique. Si podés quedar embarazada, el prospecto pide usar un anticonceptivo eficaz.[^aemps]",
+            "**Si ya la tomás y estás embarazada, buscás un embarazo o das de mamar, no la cortes por tu cuenta.** Llamá a tu médico cuanto antes para decidir juntos cómo seguir. Dejarla de golpe puede causar convulsiones.[^aemps]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dejarla",
+      "title": "Señales de dependencia y cómo se deja",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Señales para hablarlo con tu médico",
+          "items": [
+            "La tomás por más tiempo del que te indicaron.[^aemps]",
+            "Sentís que necesitás más cantidad de la indicada.[^aemps]",
+            "La usás para algo distinto de lo que te recetaron.[^aemps]",
+            "Intentaste dejarla o controlarla varias veces y no pudiste.[^aemps]",
+            "Te sentís mal cuando no la tomás y mejor cuando la volvés a tomar.[^aemps]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["En el Reino Unido es un medicamento controlado desde 2019, por los casos de abuso y dependencia.[^mhra-control]"]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pedí una consulta para dejarla",
+              "text": "Hasta ese día seguí como te la indicaron. Si la tomás sin receta o más de lo indicado, contalo también. Tampoco en ese caso la cortes de golpe.[^aemps]"
+            },
+            {
+              "title": "Bajala con un plan",
+              "text": "El prospecto dice que se baja de forma gradual, en una semana como mínimo.[^aemps] Es el piso, no el plazo para todo el mundo: tu médico puede indicarte más tiempo."
+            },
+            {
+              "title": "Sabé qué puede aparecer",
+              "text": "Problemas para dormir, dolor de cabeza, náuseas, ansiedad, diarrea, sudor, mareo o depresión. También pueden aparecer convulsiones o ideas de hacerte daño. Puede pasar aunque la hayas tomado poco tiempo. Es más frecuente o más fuerte si la tomaste mucho.[^aemps] Avisale a tu médico."
+            },
+            {
+              "title": "Pedí ayuda urgente si hace falta",
+              "text": "Con convulsiones, llamá al 105.[^medline][^inau] Con ideas de hacerte daño, llamá al 0800 0767 o al *0767.[^msp]"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Si te olvidaste una toma,** tomala en cuanto te acuerdes. Si ya toca la siguiente, seguí con esa. No tomes el doble.[^aemps] Si son comprimidos de liberación lenta, preguntá en la farmacia. **Si te quedaste sin cápsulas,** llamá hoy a tu médico o a tu prestador. Si no te atienden hoy, andá a una emergencia. No uses las de otra persona ni le des las tuyas a nadie.[^aemps]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "En Uruguay: qué preguntar en tu prestador",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "El Ministerio de Salud Pública tiene una lista obligatoria de medicamentos para todos los prestadores.[^ftm-pagina] En la versión de 2012 no encontramos la pregabalina. Sí está la gabapentina, un medicamento parecido.[^ftm] Tampoco la encontramos en los cambios posteriores que leímos.",
+            "**En cuidados paliativos es distinto.** La pregabalina figura en la lista de medicamentos necesarios que el Ministerio aprobó en 2023.[^paliativos-lista] Esa norma dice que sus medicamentos ya están en la lista obligatoria.[^paliativos] No aclara si eso vale para otros usos. Preguntá en tu prestador."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Para preguntar en la consulta o en la farmacia de tu prestador",
+          "items": [
+            "Si la entregan, para qué diagnósticos y cuánto cuesta el ticket.",
+            "Si no la entregan, qué otra opción cubierta hay para lo que te pasa. No cambies una por otra sin tu médico.",
+            "Qué receta hace falta, por cuánto tiempo sirve y quién la renueva.",
+            "Para qué te la indicaron, cuándo van a ver si funciona y cómo se dejaría."
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Un prospecto oficial uruguayo de la pregabalina. No lo encontramos en las páginas del Ministerio ni de ASSE. No pudimos abrir el buscador de medicamentos del Ministerio.",
+    "Si los prestadores tienen que cubrirla fuera de los cuidados paliativos. Una ordenanza de 2023 la da por incluida en la lista obligatoria. No encontramos el cambio que la agregó.[^paliativos]",
+    "Qué tipo de receta pide en Uruguay. No la encontramos en las listas de sustancias controladas. Eso no quiere decir que se venda sin receta.",
+    "Cuánto cuesta en la farmacia. No encontramos una lista oficial de precios. Algunas farmacias muestran el precio en su página."
+  ],
+  "sources": [
+    {
+      "id": "aemps",
+      "name": "Prospecto de Pregabalina Cinfa",
+      "url": "https://cima.aemps.es/cima/dochtml/p/79274/P_79274.html",
+      "by": "Agencia Española de Medicamentos y Productos Sanitarios",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Pregabalina pertenece a un grupo de medicamentos que se utilizan para el tratamiento de la epilepsia, del dolor neuropático y del trastorno de ansiedad generalizada (TAG) en adultos.",
+        "Hay diversas enfermedades que pueden causar dolor neuropático periférico, como la diabetes o el herpes. La sensación de dolor se podría describir como calor, quemazón, dolor pulsátil",
+        "Este medicamento no se debe administrar solo, sino que siempre debe utilizarse en combinación con otros tratamientos antiepilépticos.",
+        "Los síntomas del TAG son una ansiedad y preocupación excesivas y prolongadas que resultan difíciles de controlar.",
+        "Esto es diferente del estrés y tensiones de la vida cotidiana.",
+        "Muy frecuentes (pueden afectar a más de 1 de cada 10 personas): Mareo, somnolencia, dolor de cabeza.",
+        "Frecuentes (pueden afectar hasta 1 de cada 10 personas): Aumento del apetito. Sensación de euforia, confusión, desorientación, disminución del apetito sexual, irritabilidad.",
+        "sedación, letargo, insomnio, fatiga",
+        "Aumento de peso.",
+        "Aquellos pacientes diabéticos que aumenten de peso mientras toman pregabalina pueden necesitar un cambio en sus medicamentos para la diabetes.",
+        "Algunas personas pueden volverse dependientes de pregabalina (necesidad de seguir tomando el medicamento).",
+        "Necesita tomar el medicamento durante más tiempo del recomendado por su médico.",
+        "Siente que necesita tomar más cantidad de la dosis recomendada.",
+        "Está utilizando el medicamento por razones distintas a las recetadas.",
+        "Ha realizado intentos repetidos y sin éxito para dejar o controlar el uso del medicamento.",
+        "siente malestar y se siente mejor una vez que toma el medicamento de nuevo",
+        "Estos síntomas incluyen hinchazón de la cara, los labios, la lengua y la garganta",
+        "Deje de tomar pregabalina y solicite atención médica inmediatamente si observa alguno de los síntomas relacionados con estas reacciones cutáneas graves",
+        "desescamación de la piel, úlceras en la boca, garganta, nariz, genitales y ojos",
+        "Se han notificado casos de insuficiencia cardiaca en algunos pacientes tratados con este medicamento. La mayoría de ellos eran pacientes de edad avanzada con enfermedades cardiovasculares.",
+        "informe a su médico si alguna vez ha abusado o ha tenido dependencia del alcohol, medicamentos de venta con receta o drogas ilegales",
+        "No se ha establecido la seguridad y eficacia en niños y adolescentes (menores de 18 años) por lo que pregabalina no debe utilizarse en este grupo de edad.",
+        "determinados medicamentos que tienen efecto sedante (incluidos los opioides), pueden potenciarse esos efectos, y puede dar lugar a insuficiencia respiratoria, coma y muerte",
+        "Oxicodona – (utilizado como analgésico) Lorazepam – (utilizado para tratar la ansiedad) Alcohol",
+        "Se aconseja no tomar alcohol durante el tratamiento con este medicamento.",
+        "No debe tomar pregabalina durante el embarazo o el periodo de lactancia, a menos que su médico se lo haya indicado.",
+        "En un estudio que revisó datos de mujeres en los países nórdicos que tomaron pregabalina en los primeros 3 meses de embarazo, 6 bebés de cada 100 presentaban tales anomalías congénitas. Esto contrasta con 4 bebés de cada 100 nacidos de mujeres no tratadas con pregabalina en el estudio.",
+        "Se debe utilizar un método anticonceptivo eficaz en mujeres en edad fértil.",
+        "No tome una dosis doble para compensar las dosis olvidadas.",
+        "No deje de tomar este medicamento repentinamente. Si desea dejar de tomar pregabalina, hable primero con su médico.",
+        "esto debe hacerse de forma gradual durante un mínimo de una semana",
+        "Estos incluyen problemas de sueño, dolor de cabeza, náuseas, sensación de ansiedad, diarrea, síntomas gripales, convulsiones, nerviosismo, depresión, pensamientos de hacerse daño o suicidarse, dolor, sudoración y mareo.",
+        "Estos efectos pueden aparecer con más frecuencia o gravedad si ha estado tomando este medicamento durante un período de tiempo más prolongado.",
+        "no debe dárselo a otras personas aunque tengan los mismos síntomas que usted",
+        "Si experimenta cualquier alteración en su visión, debe informar inmediatamente a su médico.",
+        "nota una disminución de su capacidad para orinar, debe informar a su médico",
+        "Llame a su médico o vaya al servicio de urgencias más cercano inmediatamente. Lleve el estuche o frasco de cápsulas de pregabalina con usted.",
+        "Una vez finalizado un tratamiento a corto o largo plazo con pregabalina, debe saber que puede experimentar ciertos efectos adversos",
+        "tómela tan pronto como se acuerde a menos que sea el momento de la siguiente dosis"
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Pregabalina",
+      "url": "https://medlineplus.gov/spanish/druginfo/meds/a605045-es.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "se usan para aliviar el dolor neuropático (dolor producido por los nervios dañados)",
+        "para tratar la fibromialgia",
+        "se usa con otros medicamentos para tratar determinados tipos de convulsiones en adultos y niños de 1 mes de edad y mayores",
+        "La pregabalina puede ayudar a controlar sus síntomas, pero no curará su afección. Puede tomar varias semanas o más antes que sienta el beneficio completo de la pregabalina.",
+        "No conduzca un vehículo, no opere maquinaria ni realice otras actividades peligrosas hasta que sepa cómo le afecta este medicamento.",
+        "No ingiera alcohol mientras toma pregabalina.",
+        "alrededor de 1 de cada 500 personas",
+        "Algunas de estas personas presentaron pensamientos y comportamientos suicidas inmediatamente después de una semana de empezar a usar el medicamento.",
+        "Asegúrese de que su familia o cuidador conozcan los síntomas que pudieran ser graves",
+        "dificultad para respirar; piel, labios, o uñas de color azulado; confusión; o somnolencia extrema",
+        "ha tenido una convulsión, tiene dificultad para respirar, o no puede despertarse",
+        "Marcas comerciales Lyrica",
+        "deben llamar a su médico inmediatamente",
+        "también puede haber un riesgo de que experimente cambios en su salud mental si no se trata su afección"
+      ]
+    },
+    {
+      "id": "nice",
+      "name": "Generalised anxiety disorder and panic disorder in adults, guía CG113",
+      "url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations",
+      "by": "NICE, el instituto que hace las guías de salud del Reino Unido",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2026-12-31",
+      "quotes": ["If the person cannot tolerate SSRIs or SNRIs, consider offering pregabalin."]
+    },
+    {
+      "id": "mhra-control",
+      "name": "Pregabalin, gabapentin and risk of abuse and dependence",
+      "url": "https://www.gov.uk/drug-safety-update/pregabalin-lyrica-gabapentin-neurontin-and-risk-of-abuse-and-dependence-new-scheduling-requirements-from-1-april",
+      "by": "MHRA, la agencia de medicamentos del Reino Unido",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "As of 1 April 2019, pregabalin and gabapentin are controlled under the Misuse of Drugs Act 1971 as Class C substances",
+        "potentially fatal respiratory depression, particularly if used concomitantly with opioid medicines and alcohol"
+      ]
+    },
+    {
+      "id": "mhra-respirar",
+      "name": "Pregabalin: reports of severe respiratory depression",
+      "url": "https://www.gov.uk/drug-safety-update/pregabalin-lyrica-reports-of-severe-respiratory-depression",
+      "by": "MHRA, la agencia de medicamentos del Reino Unido",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Patients with compromised respiratory function, respiratory or neurological disease, renal impairment; those using concomitant central nervous system (CNS) depressants; and people older than 65 years might be at higher risk",
+        "in some cases without concomitant opioid treatment",
+        "contact your doctor if you notice new or increased trouble breathing or you experience shallow breathing"
+      ]
+    },
+    {
+      "id": "mhra-embarazo",
+      "name": "Pregabalin: findings of safety study on risks during pregnancy",
+      "url": "https://www.gov.uk/drug-safety-update/pregabalin-lyrica-findings-of-safety-study-on-risks-during-pregnancy",
+      "by": "MHRA, la agencia de medicamentos del Reino Unido",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "A new study has suggested pregabalin may slightly increase the risk of major congenital malformations if used in pregnancy.",
+        "the risk of major congenital malformations was slightly higher but not statistically significant",
+        "avoid use in pregnancy unless clearly necessary",
+        "statistically significantly increased risks (less than 2-times) of major congenital malformations in pregnancies exposed to pregabalin compared with pregnancies exposed to lamotrigine or duloxetine"
+      ]
+    },
+    {
+      "id": "ftm-pagina",
+      "name": "Formulario Terapéutico de Medicamentos (FTM)",
+      "url": "https://www.gub.uy/ministerio-salud-publica/formulario-terapeutico-de-medicamentos-FTM",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Se trata de un listado obligatorio establecido por el Ministerio de Salud Pública",
+        "Las siguientes ordenanzas modifican el FTM."
+      ]
+    },
+    {
+      "id": "ftm",
+      "name": "Formulario Terapéutico de Medicamentos, noviembre de 2012",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Formulario%20Terap%C3%A9utico%20de%20Medicamentos%20del%202012.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": ["Tratamiento de crisis parciales. Tratamiento del dolor neuropático", "noviembre de 2012"]
+    },
+    {
+      "id": "ciat",
+      "name": "Más info, menos riesgos: claves para comprender y abordar los usos de drogas, 2026",
+      "url": "https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/documentos/publicaciones/INFO_RIESGOS_GUIA_digital_2026.pdf",
+      "by": "Junta Nacional de Drogas",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": ["al teléfono 1722. Allí lo atenderá un médico especialista en toxicología"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": ["Prevención de Suicidio 0800 0767 / *0767", "Gratuitas, atención las 24 horas, todos los días."]
+    },
+    {
+      "id": "aemps-ficha",
+      "name": "Ficha técnica de Pregabalina Cinfa",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/79274/FT_79274.html",
+      "by": "Agencia Española de Medicamentos y Productos Sanitarios",
+      "kind": "oficial",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "Si aparecen síntomas de angioedema, como son tumefacción facial, perioral o de las vías respiratorias superiores, se debe suspender inmediatamente el tratamiento con pregabalina."
+      ]
+    },
+    {
+      "id": "paliativos",
+      "name": "Ordenanza 2664/2023, medicamentos necesarios en cuidados paliativos",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-11/Ordenanza%20vademecum_2664_2023.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "norma",
+      "readOn": "2026-12-31",
+      "quotes": [
+        "medicamentos incluidos en esta actualización están comprendidos en las prestaciones que otorga el Plan Integral de Atención en Salud (PIAS) en el Formulario Terapéutico de Medicamentos (FTM)",
+        "Ref. N° 001-3-7036-2023"
+      ]
+    },
+    {
+      "id": "paliativos-lista",
+      "name": "Listado de medicamentos para cuidados paliativos, anexo de la Ordenanza 2664/2023",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2023-11/Listado%20de%20farmacos.%20VADEMECUM%20CUIDADOS%20PALIATIVOS.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "norma",
+      "readOn": "2026-12-31",
+      "quotes": ["PREGABALINA Comprimidos"]
+    }
+  ]
+}
