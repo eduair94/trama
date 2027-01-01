@@ -162,11 +162,6 @@
   summary {
     cursor: pointer;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
   @media print {
     :root {
       color-scheme: light;
@@ -437,11 +432,15 @@
     min-height: 2.75rem;
     padding: --spacing(1.5) --spacing(3);
     border-radius: var(--radius-control);
+    background: var(--color-tint);
     color: var(--color-link);
     font-weight: 700;
     line-height: 1.3;
     @variant hover {
-      background: var(--color-tint);
+      background: color-mix(in srgb, currentColor 7%, var(--color-tint));
+      &:not(:focus-visible) {
+        box-shadow: var(--shadow-button);
+      }
     }
   }
   /* An entry with a page of its own: a sheet that is pressed anywhere. Its title is the link and covers it. */
@@ -599,11 +598,8 @@
     & > .fold-in {
       padding: --spacing(3) --spacing(4) --spacing(4);
       /* Links that are a full row bring their own space. */
-      &:has(> ul > li > .tints, > nav .way) {
+      &:has(> ul > li > .tints) {
         padding-block: --spacing(1) --spacing(2);
-        & > nav > ul {
-          margin-bottom: 0 !important;
-        }
       }
       /* The space is of the fold: what it holds adds none of its own at the edges. */
       & > :first-child {
@@ -633,6 +629,11 @@
       &[open]::details-content {
         height: auto;
         opacity: 1;
+      }
+      /* Open again on the way back (components/folds.tsx): at once, or the reader would be at another height. */
+      &[data-still]::details-content,
+      &[data-still] > summary::after {
+        transition: none;
       }
     }
   }

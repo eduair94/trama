@@ -37,7 +37,7 @@ const HelpLink = () => (
 
 /** In the menu of a phone, whose keyboard would cover the box of `Finder`. */
 const FindLink = () => (
-  <Link href="/buscar" prefetch={false} aria-label="Buscar" className={cx(ACCOUNT_BUTTON, 'mr-1 hover:bg-wash')}>
+  <Link href="/buscar" prefetch={false} aria-label="Buscar" className={cx(ACCOUNT_BUTTON, 'mr-2')}>
     <Lens className="size-6" />
   </Link>
 );
@@ -59,7 +59,7 @@ const Account = ({ reader, admin, className }: { reader: boolean; admin: boolean
       </Link>
     </>
   ) : (
-    <Link href="/cuenta" prefetch={false} aria-label="Entrar" className={cx(ACCOUNT_BUTTON, APART, 'hover:bg-wash', className)}>
+    <Link href="/cuenta" prefetch={false} aria-label="Entrar" className={cx(ACCOUNT_BUTTON, APART, className)}>
       <Person />
       <span className="folded:hidden">Entrar</span>
     </Link>

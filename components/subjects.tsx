@@ -4,12 +4,12 @@ import { Inside } from './ui';
 /** The way to each letter of the index. */
 export const Letters = ({ letters }: { letters: string[] }) => (
   <nav aria-label="Letras">
-    <ul className="flex flex-wrap gap-1">
+    <ul className="flex flex-wrap gap-1.5">
       {letters.map((letter) => (
         <li key={letter}>
           <Inside
             href={`#${letterId(letter)}`}
-            className="flex size-11 items-center justify-center rounded-control font-display text-h3 font-bold hover:bg-wash"
+            className="flex size-11 items-center justify-center rounded-control bg-tint font-display text-h3 font-bold hover:bg-wash"
           >
             {letter}
           </Inside>

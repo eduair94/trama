@@ -283,7 +283,7 @@ export const Box = ({
 
 const button = 'inline-flex min-h-11 items-center justify-center rounded-control border-2 px-4 py-2 leading-tight font-bold press lifts';
 const QUIET =
-  'press inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-control px-2.5 text-small leading-tight font-bold text-link hover:bg-tint';
+  'press lifts inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-control bg-tint px-3 text-small leading-tight font-bold text-link';
 const BUTTONS = {
   plain: 'border-line bg-surface text-ink hover:border-link',
   strong: 'border-transparent bg-blue text-cream',

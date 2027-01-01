@@ -76,7 +76,7 @@ export function Chosen({ chosen, all }: { chosen: (Way & { label: string })[]; a
                       scroll={false}
                       prefetch={false}
                       onClick={press(all.onPress)}
-                      className="inline-flex min-h-11 items-center px-2 link"
+                      className="press lifts inline-flex min-h-11 items-center rounded-control bg-tint px-3 text-small font-bold text-link"
                     >
                       Quitar filtros
                     </Link>

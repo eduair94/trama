@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { pressedLink } from '@/lib/pressed';
+import { pageOf, pressedLink } from '@/lib/pressed';
 
 /** Only what `pressedLink` asks of the page. */
 class FakeElement {
@@ -31,4 +31,14 @@ test('a new tab and a file do not leave the page, and an address that is none is
   expect(click({ href: '/ayuda', target: '_blank' })?.leaves).toBe(false);
   expect(click({ href: '/feed.csv', download: '' })?.leaves).toBe(false);
   expect(click({ href: 'https://[mal' })).toBeUndefined();
+});
+
+const HERE = 'https://tramasalud.uy';
+
+test('knows the same page by any of its addresses', () => {
+  const page = pageOf(new URL(`${HERE}/noticias?q=a+b`));
+  expect(pageOf(new URL(`${HERE}/noticias?q=a%20b#lista`))).toBe(page);
+  expect(pageOf(new URL(`${HERE}/noticias?q=a+b&fbclid=x`))).toBe(page);
+  expect(pageOf(new URL(`${HERE}/noticias`))).not.toBe(page);
+  expect(pageOf(new URL(`${HERE}/noticias?fbclid=x`))).toBe(pageOf(new URL(`${HERE}/noticias`)));
 });

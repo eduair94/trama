@@ -41,7 +41,7 @@ export const SheetHead = ({ title, Kit = Drawer, grip = true }: { title: string;
       <Kit.Title className="min-w-0 text-h3 wrap-anywhere">{title}</Kit.Title>
       <Kit.Close
         aria-label="Cerrar"
-        className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-wash"
+        className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-tint hover:bg-wash"
       >
         <Cross className="size-4" />
       </Kit.Close>

@@ -22,12 +22,11 @@ export function LendChat({ chat, ask, onDone }: { chat: Pick<Chat, 'id' | 'turns
   const [news, setNews] = useState('');
   if (lent)
     return (
-      <div className="flex flex-wrap items-center gap-x-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Small muted>Nos dejaste leer una copia de esta conversación.</Small>
         <Button
           type="button"
           quiet
-          className="-ml-2.5"
           onClick={async () => {
             sayNo();
             onDone();

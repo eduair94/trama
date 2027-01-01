@@ -1,3 +1,5 @@
+import { withoutClickIds } from './measurement';
+
 /** `URL.parse` is not in the browsers of a few years ago, and here an error would silence every link. */
 const addressOf = (href: string) => {
   try {
@@ -5,6 +7,15 @@ const addressOf = (href: string) => {
   } catch {
     return undefined;
   }
+};
+
+/**
+ * A page whatever the place in it. A space can be written "+" or "%20", and it is the same page; so it is without the marks
+ * of other sites, which leave the address after it is drawn (`components/measurement.tsx`).
+ */
+export const pageOf = ({ href }: URL | Location) => {
+  const { pathname, search } = new URL(withoutClickIds(href));
+  return `${pathname}?${new URLSearchParams(search)}`;
 };
 
 /** What a click is about to open: also the links of a drawing, whose `href`, `target` and `protocol` are not those of a page link. */

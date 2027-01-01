@@ -89,7 +89,7 @@ export default function Home() {
               {next.map(({ process, milestone }) => (
                 <Row key={`${process.slug}-${milestone.title}`} compact>
                   <Day day={milestone.date} className="block font-bold" />
-                  <Inside href={`/seguimiento/${process.slug}`} way className="-ml-3">
+                  <Inside href={`/seguimiento/${process.slug}`} way>
                     {milestone.title}
                     {milestone.estimated && '. Fecha estimada'}
                   </Inside>

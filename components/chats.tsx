@@ -85,7 +85,7 @@ function Kept({
       <Menu.Root>
         <Menu.Trigger
           aria-label={`Opciones de «${chat.title}»`}
-          className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-wash data-popup-open:bg-wash"
+          className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-tint hover:bg-wash data-popup-open:bg-wash"
         >
           <Icon name="more" />
         </Menu.Trigger>
@@ -160,7 +160,7 @@ function Sure({ children, sure, onYes }: { children: string; sure: string; onYes
   const [asking, setAsking] = useState(false);
   if (!asking)
     return (
-      <Button type="button" quiet className="-ml-2.5 text-left" onClick={() => setAsking(true)}>
+      <Button type="button" quiet className="text-left" onClick={() => setAsking(true)}>
         {children}
       </Button>
     );
@@ -242,7 +242,7 @@ function Where({ talks, enter, onLeave }: { talks: Conversations; enter?: string
             <Button
               type="button"
               quiet
-              className="mt-1 -ml-2.5"
+              className="mt-2"
               onClick={() => {
                 onLeave();
                 talks.remove(chats);
