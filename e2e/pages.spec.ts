@@ -233,6 +233,32 @@ const gluedButtons = () => {
     return gap < 8 && gap > -20 ? [`${gap}px: ${button.textContent}`] : [];
   });
 };
+/** Px from the text to a list of links, from one of its rows to the next, and from the last one to the button under it. */
+const ROWS = { above: 10, between: 8, below: 12 };
+/** Lists of rows that break their rhythm, or whose words are out of line with those of the button under them. */
+const unevenRows = ({ above: before, between, below: after }: typeof ROWS) =>
+  [...document.querySelectorAll<HTMLElement>('main .ways')]
+    .filter((list) => list.checkVisibility())
+    .flatMap((list) => {
+      const gap = (above: Element, below: Element) => Math.round(below.getBoundingClientRect().top - above.getBoundingClientRect().bottom);
+      const wordsOf = (link: Element) => link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft);
+      const rows = [...list.children];
+      const found = rows
+        .slice(1)
+        .map((row, at): [is: number, should: number, where: string] => [gap(rows[at]!, row), between, 'between rows']);
+      const isInStack = list.parentElement!.matches('.stack');
+      const above = list.previousElementSibling;
+      if (isInStack && above) found.push([gap(above, list), above.matches('h2, h3, h4') ? after : before, 'above the list']);
+      const below = list.nextElementSibling;
+      const button = below?.matches('.action') ? below : below?.querySelector(':scope > .action');
+      if (isInStack && button) {
+        found.push([gap(list, button), after, 'from the list to its button']);
+        found.push([Math.round(wordsOf(button)), Math.round(wordsOf(rows[0]!.querySelector('.way')!)), 'left edge of the words']);
+      }
+      return found
+        .filter(([is, should]) => is !== should)
+        .map(([is, should, where]) => `${is}px, not ${should}: ${where}, ${list.textContent!.slice(0, 40)}`);
+    });
 
 for (const view of VIEWS)
   for (const scheme of ['light', 'dark'] as const)
@@ -263,6 +289,7 @@ for (const view of VIEWS)
           expect.soft(await page.evaluate(overflowing)).toEqual([]);
           expect.soft(await page.evaluate(crampedTitles)).toEqual([]);
           expect.soft(await page.evaluate(gluedButtons)).toEqual([]);
+          expect.soft(await page.evaluate(unevenRows, ROWS)).toEqual([]);
           expect.soft(await page.evaluate(repeatedIds)).toEqual([]);
           expect.soft(errors).toEqual([]);
           // The strip of the four sites is everywhere but beside the phone numbers.
