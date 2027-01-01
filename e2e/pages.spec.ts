@@ -274,7 +274,10 @@ for (const view of VIEWS)
           page.on('pageerror', (error) => errors.push(error.message));
           await open(page, path);
           // Those in sight: a filter is a folded line only on a phone. From the last one: each one that opens leaves the list, and the ones before keep their place.
-          for (const closed of (await page.locator('details:not([open]) > summary:visible').all()).reverse()) await closed.click();
+          // Again while there are some: a fold may hold others.
+          const closed = page.locator('details:not([open]) > summary:visible');
+          for (let depth = 0; depth < 3 && (await closed.count()); depth++)
+            for (const fold of (await closed.all()).reverse()) await fold.click();
           await expect(page.locator('details:not([open]):visible')).toHaveCount(0);
           const name = `${view.name}-${scheme}-${path.replace(/[^a-z0-9]+/gi, '_')}`;
           await page.screenshot({ path: `e2e/shots/${name}.png`, fullPage: true });

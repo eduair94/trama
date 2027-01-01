@@ -109,20 +109,28 @@ export const StepText = ({ step }: { step: Step }) => (
   </>
 );
 
-/** Things to do in order, each with its number. */
-export const Numbered = ({ items }: { items: { key: string; body: ReactNode }[] }) => (
-  <ol className="space-y-5">
-    {items.map(({ key, body }, index) => (
-      <li key={key} className="grid grid-cols-[min(2.5rem,48px)_minmax(0,1fr)] gap-3.5">
-        <span
-          aria-hidden="true"
-          className="flex size-[min(2.5rem,48px)] items-center justify-center rounded-full bg-blue font-display text-h3 font-bold text-cream"
-        >
-          {index + 1}
-        </span>
-        <div className="stack self-center">{body}</div>
-      </li>
-    ))}
+const DISC = 'flex shrink-0 items-center justify-center rounded-full bg-blue font-display font-bold text-cream';
+/** Things to do in order, each with its number. `joined`: short ones of one thing, with smaller numbers on a line that ties them. */
+export const Numbered = ({ items, joined }: { items: { key: string; body: ReactNode }[]; joined?: boolean }) => (
+  <ol className={joined ? undefined : 'space-y-5'}>
+    {items.map(({ key, body }, index) =>
+      joined ? (
+        <li key={key} className="group/step grid grid-cols-[min(2rem,40px)_minmax(0,1fr)] gap-3">
+          <span aria-hidden="true" className="flex flex-col items-center">
+            <span className={cx(DISC, 'size-[min(2rem,40px)]')}>{index + 1}</span>
+            <span className="w-0.5 grow bg-line group-last/step:hidden" />
+          </span>
+          <div className="pt-0.5 pb-4 group-last/step:pb-0">{body}</div>
+        </li>
+      ) : (
+        <li key={key} className="grid grid-cols-[min(2.5rem,48px)_minmax(0,1fr)] gap-3.5">
+          <span aria-hidden="true" className={cx(DISC, 'size-[min(2.5rem,48px)] text-h3')}>
+            {index + 1}
+          </span>
+          <div className="stack self-center">{body}</div>
+        </li>
+      ),
+    )}
   </ol>
 );
 

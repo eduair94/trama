@@ -1,11 +1,12 @@
+import { TriangleAlert } from 'lucide-react';
 import { Fragment } from 'react';
 import { FIRMNESS, firmnessKeys, PLACES, type Firmness } from '@/content/practice';
 import { actionPath, listOf, namedIn, saidBy, worksOf, type Placed } from '@/lib/practice';
 import { workPath, type Work } from '@/lib/research';
 import { plural } from '@/lib/text';
-import { WayList } from './blocks';
+import { Numbered, WayList } from './blocks';
 import { Citations } from './synthesis';
-import { Bullets, Card, Details, Inside, Row, Small } from './ui';
+import { Box, Bullets, Details, Inside, Row, Small } from './ui';
 
 /** How much stands behind an action: a shape and words. More steps filled is firmer. */
 export const FirmMark = ({ firm }: { firm: Firmness }) => {
@@ -30,73 +31,98 @@ export const FirmMark = ({ firm }: { firm: Firmness }) => {
   );
 };
 
+/** What each mark means. `actions`: says too how many of them have it. */
+export const FirmLegend = ({ actions }: { actions?: Placed[] }) => (
+  <dl className="space-y-3">
+    {firmnessKeys.map((firm) => (
+      <div key={firm}>
+        <dt>
+          <FirmMark firm={firm} />
+        </dt>
+        <dd>
+          {FIRMNESS[firm].means}
+          {actions && ` Son ${actions.filter((action) => action.firm === firm).length} de ${actions.length}.`}
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
 /** The works an action does not name, before it leads to the catalog, where they all are. */
 const MOST_OTHERS = 4;
-/** One thing that can be done: how, with what care, and what the works that lead to it found. */
-const ActionCard = ({ action }: { action: Placed }) => {
+/**
+ * One thing that can be done. Closed, what it is and how firm; open, how, with what care, and what the works that lead to it
+ * found. The steps and the care open together: nobody reads one without the other.
+ */
+const ActionFold = ({ action }: { action: Placed }) => {
   const { id, title, firm, steps, why, limits, read = [] } = action;
   const works = worksOf(action);
   const others = works.slice(namedIn(action).length);
   return (
-    <Card id={id} aria-labelledby={`${id}-titulo`}>
-      <h3 id={`${id}-titulo`} className="text-h3">
-        {title}
-      </h3>
-      <p>
-        <FirmMark firm={firm} />
-      </p>
-      <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-        <div className="stack">
-          <h4 className="font-bold">Cómo</h4>
-          <ol className="list-decimal space-y-1.5 pl-5">
-            {steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
+    <Details
+      id={id}
+      summary={
+        <span>
+          <h3 className="text-h3">{title}</h3>
+          <span className="mt-1.5 block">
+            <FirmMark firm={firm} />
+          </span>
+        </span>
+      }
+    >
+      <div className="space-y-6">
+        <div>
+          <h4 className="mb-3 font-bold">Cómo hacerlo</h4>
+          <Numbered joined items={steps.map((step) => ({ key: step, body: <p className="max-w-text">{step}</p> }))} />
         </div>
-        <div className="stack">
-          <h4 className="font-bold">Qué tener en cuenta</h4>
+        <Box tone="wash">
+          <h4 className="flex items-center gap-2.5 font-bold">
+            <TriangleAlert aria-hidden="true" className="size-5 shrink-0" />
+            Qué tener en cuenta
+          </h4>
           <Bullets items={limits} />
-        </div>
+        </Box>
+        {read.length > 0 && <WayList ways={read} />}
+        <Details summary={`En qué se basa: ${plural(works.length, 'tesis o estudio', 'tesis y estudios')}`}>
+          <ul>
+            {why.map(({ text, works }) => (
+              <Row key={text} compact>
+                <p className="max-w-text">{text}</p>
+                <Citations works={works} />
+              </Row>
+            ))}
+            {others.length > 0 && (
+              <Row compact>
+                <p>También tratan de esto:</p>
+                <Bullets
+                  items={others.slice(0, MOST_OTHERS).map((work) => (
+                    <Fragment key={work.id}>
+                      <Inside href={workPath(work)} prefetch={false} lang={work.lang}>
+                        {work.title}
+                      </Inside>{' '}
+                      ({work.year})
+                    </Fragment>
+                  ))}
+                />
+              </Row>
+            )}
+          </ul>
+          <p className="mt-3">
+            <Inside href={listOf(action)} prefetch={false} alone>
+              {works.length > 1 ? `Ver los ${works.length} en el catálogo` : 'Verlo en el catálogo'}
+            </Inside>
+          </p>
+        </Details>
       </div>
-      {read.length > 0 && <WayList ways={read} />}
-      <Details summary={`En qué se basa: ${plural(works.length, 'tesis o estudio', 'tesis y estudios')}`}>
-        <ul>
-          {why.map(({ text, works }) => (
-            <Row key={text} compact>
-              <p className="max-w-text">{text}</p>
-              <Citations works={works} />
-            </Row>
-          ))}
-          {others.length > 0 && (
-            <Row compact>
-              <p>También tratan de esto:</p>
-              <Bullets
-                items={others.slice(0, MOST_OTHERS).map((work) => (
-                  <Fragment key={work.id}>
-                    <Inside href={workPath(work)} prefetch={false} lang={work.lang}>
-                      {work.title}
-                    </Inside>{' '}
-                    ({work.year})
-                  </Fragment>
-                ))}
-              />
-            </Row>
-          )}
-        </ul>
-        <p className="mt-3">
-          <Inside href={listOf(action)} prefetch={false} alone>
-            {works.length > 1 ? `Ver los ${works.length} en el catálogo` : 'Verlo en el catálogo'}
-          </Inside>
-        </p>
-      </Details>
-    </Card>
+    </Details>
   );
 };
 export const ActionList = ({ actions }: { actions: Placed[] }) => (
-  <ul className="space-y-4">
+  <ul className="space-y-2">
     {actions.map((action) => (
-      <ActionCard key={action.id} action={action} />
+      <li key={action.id}>
+        <ActionFold action={action} />
+      </li>
     ))}
   </ul>
 );
