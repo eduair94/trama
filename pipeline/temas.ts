@@ -1,9 +1,11 @@
+import { setTimeout as sleep } from 'node:timers/promises';
 import * as cheerio from 'cheerio';
 import type { ArticleSource } from '@/lib/articles';
 import { quotesNotIn } from './article-check';
 import { check, fromFolder, loadArticles } from './articles';
 import { fetchDocument, mapLimit } from './http';
 import { pdfText } from './pdf';
+import { NCBI } from './readers';
 
 /**
  * For whoever writes a page of /temas:
@@ -15,10 +17,26 @@ import { pdfText } from './pdf';
 const PDF_PAGES = 300;
 /** Guides of many pages come slowly, and one that does not answer often does a moment later. */
 const TIMEOUT = 60_000;
+/** PubMed and PMC show their pages to browsers only, and give programs the same record in an address of its own. */
+function recordOf(url: string) {
+  const [, paper, abstract] =
+    /^https:\/\/(?:pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC(\d+)|pubmed\.ncbi\.nlm\.nih\.gov\/(\d+))\/?$/.exec(url) ?? [];
+  if (!paper && !abstract) return undefined;
+  return `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?tool=trama&retmode=xml&db=${paper ? 'pmc' : 'pubmed'}&id=${paper ?? abstract}`;
+}
+/** NCBI answers three times a second to whoever asks without a key. */
+let turn: Promise<unknown> = Promise.resolve();
+const inTurn = () => (turn = turn.then(() => sleep(400)));
 async function textOf(url: string) {
-  const { bytes, text } = await fetchDocument(url, {}, TIMEOUT).catch(() => fetchDocument(url, {}, TIMEOUT));
+  const record = recordOf(url);
+  const read = async () => {
+    if (record) await inTurn();
+    return fetchDocument(record ?? url, record ? NCBI : {}, TIMEOUT);
+  };
+  const { bytes, text } = await read().catch(read);
   // Some addresses answer with a PDF without saying so in their name.
   if (new TextDecoder().decode(bytes.slice(0, 5)) === '%PDF-') return pdfText(bytes, PDF_PAGES);
+  if (record) return cheerio.load(text(), { xml: true }).root().text();
   const $ = cheerio.load(text());
   $('script, style, noscript').remove();
   return $('body').text();

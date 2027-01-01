@@ -47,7 +47,14 @@ test('a table with few rows offers no order, and keeps its headings', async ({ p
 
 test('every value of a card on a phone says what it is', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['/datos', '/investigacion/cruces', '/investigacion/conclusiones', '/psiquiatras/mapa', '/psiquiatras']) {
+  for (const path of [
+    '/datos',
+    '/investigacion/cruces',
+    '/investigacion/conclusiones',
+    '/investigacion/ia/resultado-positivo',
+    '/psiquiatras/mapa',
+    '/psiquiatras',
+  ]) {
     await visit(page, path);
     await page.evaluate(() => document.querySelectorAll('details').forEach((closed) => (closed.open = true)));
     const tables = await page.getByRole('table').all();

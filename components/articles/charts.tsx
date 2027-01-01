@@ -58,6 +58,8 @@ export const cellOf = (cell: string | number | null): Cell => {
   return { show: written(cell), value: cell };
 };
 
+/** What is drawn: the source and the note of an article come apart, already written. */
+type Drawn<Type extends 'lines' | 'share'> = Omit<BlockOf<Type>, 'type' | 'source' | 'note'>;
 interface Around {
   note?: ReactNode;
   source: ReactNode;
@@ -78,7 +80,7 @@ const LINES = [
 /** The drawing has no size of its own: it takes that of the page, and its letters are of the page too. */
 const BOX = 100;
 
-export function LinesChart({ block, ...around }: { block: BlockOf<'lines'> } & Around) {
+export function LinesChart({ block, ...around }: { block: Drawn<'lines'> } & Around) {
   const { caption, series } = block;
   const points = series.flatMap((one) => one.points);
   const xs = [...new Set(points.map(([x]) => x))].sort((a, b) => a - b);
@@ -163,7 +165,7 @@ export function LinesChart({ block, ...around }: { block: BlockOf<'lines'> } & A
 
 /** One whole and its parts, in the order they were written. Neighbours are told apart by their gap, not only by their tone. */
 const PARTS = ['bg-link', 'bg-stone', 'bg-ink', 'bg-scale-1', 'bg-muted'];
-export const ShareChart = ({ block, ...around }: { block: BlockOf<'share'> } & Around) => (
+export const ShareChart = ({ block, ...around }: { block: Drawn<'share'> } & Around) => (
   <Chart caption={block.caption} {...around}>
     <div aria-hidden="true" className="flex h-7 gap-0.5 forced-color-adjust-none">
       {block.parts.map(({ label, value }, index) => (

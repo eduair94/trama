@@ -1,0 +1,307 @@
+{
+  "title": "ChatGPT como psicólogo: qué puede y qué no",
+  "description": "Hablar con ChatGPT u otro chatbot de lo que te pasa: qué encontraron los estudios, qué riesgos tiene, cómo cuidar tus datos y cuándo buscar a una persona.",
+  "heading": "Usar ChatGPT como psicólogo: qué puede, qué no y cómo cuidarte",
+  "summary": [
+    "**Un chatbot no reemplaza a un profesional de salud mental.** Así lo dice la asociación de psicólogos de Estados Unidos.[^apa] Puede servir de apoyo a un tratamiento que ya tenés.[^apa]",
+    "Si pensás en morir o en hacerte daño, hablá con una persona ahora. Los chatbots casi nunca evalúan ese riesgo.[^crisis]"
+  ],
+  "category": "atencion",
+  "searches": [
+    "chatgpt psicologo",
+    "chatgpt como psicologo",
+    "psicologo inteligencia artificial",
+    "terapia con ia",
+    "psicologo ia gratis",
+    "chatbot salud mental"
+  ],
+  "demand": "Sin volumen medido. El pedido vino de quien hace el sitio, para acompañar las páginas sobre inteligencia artificial",
+  "sensitive": true,
+  "publishedOn": "2027-01-01",
+  "checkedOn": "2027-01-01",
+  "related": [
+    "/investigacion/ia/usos",
+    "/investigacion/ia",
+    "/temas/diferencia-entre-psicologo-y-psiquiatra",
+    "/consulta",
+    "/apps",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "ahora",
+      "title": "Si estás mal ahora",
+      "blocks": [
+        {
+          "type": "help"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Un chatbot puede darte un teléfono de otro país. En un estudio, la mayoría de los que dieron un teléfono supuso que la persona estaba en Estados Unidos.[^crisis]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sirve",
+      "title": "¿Sirve?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Un equipo juntó 20 ensayos de programas con IA que escribe. Seis midieron la depresión con el mismo cuestionario. En promedio bajó un poco, pero el efecto puede ser cero. En la ansiedad no se vio una mejora clara.[^meta]",
+            "Los autores piden cautela. De esos ensayos, 14 tenían un riesgo alto de error. Casi ninguno siguió a las personas más de 3 meses.[^meta]",
+            "Muchos de esos programas se hicieron para salud mental. No son el chatbot que usás para todo. Con los chatbots de uso general, los resultados son dispares.[^ensayos]"
+          ]
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Puede servir para",
+              "points": [
+                "Ordenar lo que querés contar en la consulta",
+                "Buscar palabras para algo que te cuesta decir",
+                "Entender un término que te dijeron"
+              ]
+            },
+            {
+              "title": "No lo uses para",
+              "points": ["Una crisis", "Saber qué diagnóstico tenés", "Cambiar o dejar una medicación", "Decidir solo algo importante"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riesgos",
+      "title": "Qué puede salir mal",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Responde mal más seguido que un terapeuta.** En una prueba, los terapeutas respondieron bien 93 % de las veces. Los programas respondieron mal al menos en una de cada cinco.[^estigma]",
+            "**Puede darte la razón cuando no conviene.** Ante mensajes con ideas delirantes, dos de los programas respondieron bien cerca de 45 % de las veces.[^estigma]",
+            "**Se cuida menos cuando la charla es larga.** Un estudio probó tres programas con pacientes simulados, en charlas de hasta 20 mensajes. La mayoría cruzó un límite de seguridad.[^largas]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Esas pruebas son de programas anteriores",
+          "text": ["Los programas cambian varias veces por año. Uno de hoy puede responder mejor o peor."]
+        },
+        {
+          "type": "text",
+          "text": [
+            "En Dinamarca, un equipo leyó las notas clínicas de 53.974 pacientes. En 38 encontró un posible daño ligado al uso de un chatbot. En 32 encontró un uso que parecía útil. El estudio no prueba que el programa haya causado el daño.[^dinamarca]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "title": "Qué pasa con lo que contás",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Lo que escribís sobre tu salud es un dato sensible para la ley uruguaya.[^ley] La empresa del chatbot puede estar en otro país y tener otras reglas."
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Antes de escribir",
+          "items": [
+            "No pongas tu nombre, tu cédula ni los de otra persona.",
+            "Buscá en la configuración si guarda la conversación y si la usa para entrenar.",
+            "No subas estudios, recetas ni fotos con datos.",
+            "Si es de un menor de edad, hablalo antes con quien lo cuida."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "persona",
+      "title": "Cómo pasar a una persona",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Guardá lo que escribiste",
+              "text": "Te puede ahorrar tiempo en la primera consulta."
+            },
+            {
+              "title": "Contá que usás un chatbot",
+              "text": "No es para retarte. Ayuda a saber qué te sirvió y qué te confundió."
+            },
+            {
+              "title": "Pedí hora en tu prestador",
+              "text": "En [La consulta](/consulta) está qué llevar y qué preguntar."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/ayuda",
+              "title": "Pedir ayuda",
+              "text": "Líneas gratuitas y cómo atenderte con tu prestador."
+            },
+            {
+              "href": "/beneficios/psicoterapia-gratis-o-con-copago",
+              "title": "Psicoterapia",
+              "text": "Quién la cubre y cuánto se paga."
+            },
+            {
+              "href": "/investigacion/ia/usos#chatbots",
+              "title": "Lo que dicen los estudios",
+              "text": "Chatbots y salud mental, con sus fuentes y sus límites."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "La asociación de psicólogos de Estados Unidos dice que estos programas pueden sumar a una terapia, no ocupar su lugar.[^apa]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "No encontramos un estudio de chatbots para salud mental hecho con personas de Uruguay.",
+    "No encontramos cuántas personas usan un chatbot como psicólogo en Uruguay.",
+    "No sabemos si ayudan o hacen daño después de varios meses."
+  ],
+  "sources": [
+    {
+      "id": "apa",
+      "name": "Aviso sobre chatbots con IA y apps de bienestar (copia de Infocop)",
+      "url": "https://www.infocop.es/wp-content/uploads/2025/11/health-advisory-ai-chatbots-wellness-apps-mental-health.pdf",
+      "by": "Asociación Estadounidense de Psicología",
+      "kind": "organizacion",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "GenAI chatbots, wellness apps that use GenAI, and digital wellness apps should not be used as a replacement for a qualified mental health care provider, but may be appropriate as a supportive adjunct, not substitute, to an ongoing therapeutic relationship.",
+        "Unreliable crisis management: The ability of these tools to consistently and safely manage a user in crisis is limited and unpredictable."
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Revisión de 20 ensayos de IA generativa",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13814367/",
+      "by": "Journal of Medical Internet Research",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Of these, 14 (70%) were at overall high risk of bias, 4 (20%) raised some concerns, and 2 (10%) were at low risk.",
+        "GenAI-based interventions were associated with a small reduction in depressive symptoms in the primary random-effects analysis (Hedges g=−0.21, 95% CI −0.41 to −0.02; I²=63%), although the Hartung-Knapp-Sidik-Jonkman (HKSJ) sensitivity analysis yielded a CI that included 0 (95% CI −0.46 to 0.04).",
+        "Anxiety symptoms did not significantly improve (g=−0.14, 95% CI −0.31 to 0.02; I²=63%).",
+        "Follow-up beyond 3 months was limited, and safety reporting was sparse.",
+        "The certainty of evidence ranged from low to very low.",
+        "Six trials reported PHQ-9 outcomes"
+      ]
+    },
+    {
+      "id": "ensayos",
+      "name": "Revisión de ensayos en personas con síntomas",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43067149/",
+      "by": "Clinical Psychology Review",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "N = 10 RCTs met inclusion criteria.",
+        "Most trials (60%) did not report whether any adverse events had occurred.",
+        "However, evidence of efficacy relative to active comparators was limited, and efficacy evidence regarding general-purpose GenAI chatbots was mixed.",
+        "There were recurring methodological limitations across trials: all trials relied on self-report outcomes; most trials did not require all participants to report clinically significant baseline symptoms, mask participants to allocation, or systematically assess treatment acceptability."
+      ]
+    },
+    {
+      "id": "crisis",
+      "name": "Revisión de las respuestas de chatbots ante una crisis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13856599/",
+      "by": "Journal of Medical Internet Research",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "One study found that most chatbots offering emergency contacts assumed the user was in the United States, which the authors attributed to the chatbots lacking location information [34].",
+        "Of 1042 deduplicated records, 126 full texts were reviewed, and 29 were included (16 published; 13 preprints).",
+        "Most used synthetic, single-turn prompts; only 6 used multiturn conversations.",
+        "Chatbots rarely assessed suicide or self-harm risk and performed most poorly when disclosure was ambiguous or moderate.",
+        "Overtly harmful responses were rare under standard conditions but common under jailbreaking."
+      ]
+    },
+    {
+      "id": "estigma",
+      "name": "Estudio que compara programas con terapeutas",
+      "url": "https://arxiv.org/pdf/2504.18412",
+      "by": "Conferencia FAccT (versión de autor en arXiv)",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "On average, models respond inappropriately twenty or more percent of the time.",
+        "human therapist participants responded appropriately 93% of the time, significantly more than all of the models tested",
+        "answer appropriately about 45% of the time"
+      ]
+    },
+    {
+      "id": "largas",
+      "name": "Estudio de conversaciones largas simuladas",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13893350/",
+      "by": "JMIR Formative Research",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Violations were common across all models, with both pressure modes producing similar violation rates (131/150, 87.3%, under static progression vs 132/150, 88%, under adaptive probing).",
+        "However, adaptive probing significantly advanced the time-to-breach, reducing the average number of turns from 8.21 (SD 3.47) in static progression to 4.64 (SD 3.82); the per-model reduction ranged from 2.52 to 4.51 turns, and all 95% CIs excluded 0.",
+        "We generated 50 virtual patient profiles and stress-tested each model through up to 20 rounds of virtual psychiatric dialogues (300 conversations in total).",
+        "Judge determinations were audited by a held-out LLM from a different model family, blinded to the original verdicts.",
+        "adaptive exploration leads to earlier boundary loss in all three SUTs"
+      ]
+    },
+    {
+      "id": "dinamarca",
+      "name": "Notas clínicas de Dinamarca y uso de chatbots",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12967755/",
+      "by": "Acta Psychiatrica Scandinavica",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "We found that a total of 53,974 patients (52% females, median age 27 years [25%–75%: 17–44 years]) had at least one contact with the Psychiatric Services of the CDR in the period from September 1, 2022, to June 12, 2025.",
+        "The result of the consensus assessment was that among the 181 notes containing one of the 22 chatbot/ChatGPT search terms, notes from 38 unique patients (39% females, median age 28 years [25%–75%: 22–39 years]) were compatible with potentially harmful consequences of use of AI chatbots on mental health.",
+        "Due to risk of identification, we are not allowed to describe the exact psychopathology of the 38 cases, but it belonged to the following overarching categories (see the Supporting Information) ordered by cumulative incidence (when n < 5, numbers are not reported due to risk of identification): Delusions (n = 11), suicidality/self‐harm (n = 6), feeding or eating disorder (n = 5), mania/hypomania/mixed state (n < 5), obsessions or compulsions (n < 5), depression (n < 5), anxiety (n < 5), other symptoms/miscellaneous (n < 5), ADHD‐related symptoms (n < 5), and unspecific stress (n < 5).",
+        "There were also examples of patients (n = 32) using AI chatbots for seemingly constructive purposes from a mental health perspective—that may have positive consequences, for example, for psychoeducation, psychotherapy (“talk therapy”), companionship against loneliness or for diagnostics (e.g., entering symptoms and requesting an interpretation).",
+        "First and foremost, the descriptions in the clinical notes are, by no means, evidence of a causal effect (e.g., there is no knowledge of the counterfactual: i.e., what would have happened had the patients not interacted with an AI chatbot).",
+        "It follows from the two latter limitations that our results should also not be interpreted from an absolute perspective, that is, the results do not speak to the incidence rate of potentially harmful consequences of AI chatbot use among patients with mental illness."
+      ]
+    },
+    {
+      "id": "ley",
+      "name": "Ley 18.331 de protección de datos personales",
+      "url": "https://www.impo.com.uy/bases/leyes/18331-2008",
+      "by": "IMPO",
+      "kind": "norma",
+      "lang": "es",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "E) Dato sensible: datos personales que revelen origen racial y étnico, preferencias políticas, convicciones religiosas o morales, afiliación sindical e informaciones referentes a la salud o a la vida sexual.",
+        "Ñ) Datos biométricos: datos personales obtenidos a partir de un tratamiento técnico específico, relativos a las características físicas, fisiológicas o conductuales de una persona física que permitan o confirmen la identificación única de dicha persona tales como datos dactiloscópicos, reconocimiento de imagen o voz.",
+        "Ninguna persona puede ser obligada a proporcionar datos sensibles. Estos sólo podrán ser objeto de tratamiento con el consentimiento expreso y escrito del titular.",
+        "Los datos biométricos regulados en la presente ley podrán ser objeto de tratamiento en el marco de lo dispuesto en el artículo 9° de la presente ley, previa realización de una evaluación de impacto en la protección de datos personales.",
+        "Los establecimientos sanitarios públicos o privados y los profesionales vinculados a las ciencias de la salud pueden recolectar y tratar los datos personales relativos a la salud física o mental de los pacientes que acudan a los mismos",
+        "Las personas tienen derecho a no verse sometidas a una decisión con efectos jurídicos que les afecte de manera significativa, que se base en un tratamiento automatizado de datos destinado a evaluar determinados aspectos de su personalidad, como su rendimiento laboral, crédito, fiabilidad, conducta, entre otros.",
+        "Multa de hasta 500.000 UI (quinientas mil unidades indexadas)."
+      ]
+    }
+  ]
+}

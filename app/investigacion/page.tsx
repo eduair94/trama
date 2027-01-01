@@ -100,6 +100,22 @@ export default function Research() {
             </Inside>
           </p>
         </Section>
+        <Section title="Inteligencia artificial en salud mental">
+          <p className="max-w-text">
+            Leímos lo que se publicó en el mundo sobre cámaras, realidad aumentada, chatbots y avisos de riesgo. Dice qué se probó, qué no y
+            cómo hacer una tesis de este tema en Uruguay.
+          </p>
+          <WayList
+            ways={[
+              ['/investigacion/ia/usos', 'Uso por uso, con sus pruebas'],
+              ['/investigacion/ia/mapa', 'El mapa de lo publicado'],
+              ['/investigacion/ia/tesis', 'Bibliografía y pasos para una tesis'],
+            ]}
+          />
+          <Inside href="/investigacion/ia" alone strong>
+            Ver qué puede y qué no puede la IA
+          </Inside>
+        </Section>
         <Section title="Buscar un trabajo">
           <Filters
             action="/investigacion/trabajos"
