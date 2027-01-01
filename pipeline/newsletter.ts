@@ -1,7 +1,7 @@
 import { NATIONAL_LINE } from '@/content/help';
 import { longDate, shortDate, today } from '@/lib/dates';
 import { now, run } from '@/lib/db';
-import { EDITIONS, fridayOf, issueOf, undelivered, type Issue, type Undelivered } from '@/lib/newsletter';
+import { EDITIONS, fridayOf, issueOf, itemPath, undelivered, type Issue, type Undelivered } from '@/lib/newsletter';
 import { STATUSES } from '@/lib/processes';
 import { postalAddress } from '@/lib/settings';
 import { absolute, SITE } from '@/lib/site';
@@ -40,7 +40,7 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
         section.stories
           .map(
             (story) =>
-              `<h3 style="${SANS};font-size:18px;line-height:1.25;margin:16px 0 4px">${link(`/noticias/${story.slug}`, story.title)}</h3><p style="margin:0">${escape(story.summary)}</p>`,
+              `<h3 style="${SANS};font-size:18px;line-height:1.25;margin:16px 0 4px">${link(itemPath(story), story.title)}</h3><p style="margin:0">${escape(story.summary)}</p>`,
           )
           .join(''),
     ),
@@ -56,7 +56,7 @@ export function renderIssue(issue: Issue, token: string): Omit<Mail, 'to'> {
     ...sections.flatMap((section) => [
       '',
       section.title.toUpperCase(),
-      ...section.stories.flatMap((story) => ['', story.title, story.summary, absolute(`/noticias/${story.slug}`)]),
+      ...section.stories.flatMap((story) => ['', story.title, story.summary, absolute(itemPath(story))]),
     ]),
     ...(deadlines.length
       ? [

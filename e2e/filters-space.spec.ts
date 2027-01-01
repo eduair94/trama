@@ -11,11 +11,13 @@ const PAGES = [
   '/investigacion/ia/estudios',
   '/noticias',
   '/profesionales',
+  '/profesionales/novedades',
   '/recursos',
   '/rehabilitacion',
   '/servicios',
   '/trabajo',
   '/tratamientos',
+  '/tratamientos/medicamentos',
 ];
 /** In px: what `.filters` leaves on a phone. */
 const LEAST = 16;

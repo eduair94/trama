@@ -10,6 +10,8 @@ const PAGES = {
   '/noticias': 'Tema',
   '/recursos': 'Para qué',
   '/tratamientos': 'Tipo de decisión',
+  '/tratamientos/medicamentos': 'Grupo',
+  '/profesionales/novedades': 'Tipo',
   '/profesionales': 'Tipo',
   '/investigacion/trabajos': 'Tema',
   '/investigacion/ia/estudios': 'Condición',
@@ -30,7 +32,7 @@ for (const width of [1280, 390, 320])
       const none = await opener.innerText();
       await expect(sheet).toBeHidden();
       // All the questions of the page together leave most of a phone for the list.
-      const taken = await page.locator('main .picker').evaluateAll((all) => {
+      const taken = await page.locator('main .filters .picker').evaluateAll((all) => {
         const boxes = all.map((node) => node.getBoundingClientRect());
         return Math.max(...boxes.map((box) => box.bottom)) - Math.min(...boxes.map((box) => box.top));
       });

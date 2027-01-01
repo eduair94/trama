@@ -46,6 +46,14 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'ley',
   },
+  '/tratamientos/medicamentos': {
+    title: 'Medicamentos psiquiátricos en Uruguay: lista y estado',
+    description:
+      'Qué medicamentos de salud mental figuran en la lista del MSP, cuáles están en el formulario, quién los puede indicar y cuáles se usaban más.',
+    headline: 'Medicamentos para la salud mental: cuáles hay y cuáles se usan más',
+    tone: 'blue',
+    symbol: 'ley',
+  },
   '/seguimiento': {
     title: 'Compromisos y plazos en salud mental en Uruguay',
     description: 'Lo que se prometió sobre salud mental en Uruguay: quién, qué, para cuándo y qué lo prueba.',
@@ -366,6 +374,14 @@ export const PAGES = {
     headline: 'Si trabajás en salud mental, aportá lo que sabés',
     tone: 'blue',
     symbol: 'carta',
+  },
+  '/profesionales/novedades': {
+    title: 'Tratamientos nuevos en salud mental: novedades',
+    description:
+      'Medicamentos, equipos, apps con receta y normas nuevas en salud mental, en Uruguay, Estados Unidos y Europa. Con fecha, límites y la fuente oficial.',
+    headline: 'Tratamientos nuevos: qué se aprobó y cómo está en Uruguay',
+    tone: 'blue',
+    symbol: 'faro',
   },
   '/profesionales/revisar': {
     title: 'Revisar una página de Trama',

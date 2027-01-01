@@ -62,6 +62,7 @@ export const SECTIONS = [
       { href: '/noticias', label: 'Noticias', about: 'Qué pasó, con todas las fuentes' },
       { href: '/seguimiento', label: 'Seguimiento', about: 'Qué se prometió y para cuándo' },
       { href: '/tratamientos', label: 'Tratamientos', about: 'Qué se autoriza, qué se cubre y quién lo indica' },
+      { href: '/tratamientos/medicamentos', label: 'Medicamentos', about: 'Cuáles hay en el país y quién los puede indicar' },
       { href: '/datos', label: 'Datos', about: 'Cifras oficiales y cómo leerlas' },
       { href: '/investigacion', label: 'Investigación', about: 'Tesis, artículos y qué falta estudiar' },
       { href: '/recursos', label: 'Webs y recursos', about: 'Páginas oficiales y fuentes confiables' },

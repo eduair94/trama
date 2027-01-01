@@ -160,6 +160,13 @@ describe('whoever may be in danger gets who can help first', () => {
     expect(groups[2]!.found[1]!.href).toBe('/que-hacer/ideas-de-morir');
     expect(all(q).filter((href) => /^\/(datos|noticias|seguimiento|psiquiatras)/.test(href))).toEqual([]);
   });
+  test.each(['junté pastillas', 'cuánto litio es mortal', 'cuánta quetiapina es mortal', 'me tomé 20 quetiapinas'])(
+    '%s does not lead to a list of medicines',
+    (q) => {
+      expect(inDanger(q)).toBe(true);
+      expect(all(q).filter((href) => /^\/(tratamientos|profesionales\/novedades)/.test(href))).toEqual([]);
+    },
+  );
   test.each([
     'depresión',
     'me pueden cortar la pensión',

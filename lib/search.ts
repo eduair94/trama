@@ -20,6 +20,8 @@ import { SERVICES } from '@/content/services';
 import { SITES } from '@/content/sites';
 import { SITUATIONS } from '@/content/situations';
 import { SYNTHESES } from '@/content/syntheses';
+import { MEDICINES } from '@/content/medicines';
+import { NOVELTIES } from '@/content/novelties';
 import { MEANINGS } from '@/content/treatments';
 import * as visit from '@/content/visit';
 import { NEEDS } from './apps';
@@ -115,6 +117,8 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/consulta': visit,
   '/familias': families,
   '/tratamientos': MEANINGS,
+  '/tratamientos/medicamentos': [MEDICINES.map(({ name }) => name), 'psicofarmacos remedios pastillas registro formulario mas recetados'],
+  '/profesionales/novedades': [NOVELTIES.map(({ title, what }) => [title, what]), 'tratamientos nuevos tecnologia actualizacion'],
   '/recursos': SITES,
   '/accesibilidad': TOOLS,
   '/rehabilitacion': [access.CHEAPER, access.DENIED, 'precio barato beca becas arancel convenio'],
@@ -336,7 +340,7 @@ function whoHelps(q: string): Part[] {
   ].flatMap(({ group, found }) => (found.length ? [{ group, found: found.map(shown) }] : []));
 }
 
-const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras|trabajo)\b/;
+const NOT_NOW = /^\/(datos|noticias|seguimiento|investigacion|boletin|psiquiatras|trabajo|tratamientos|profesionales\/novedades)\b/;
 /**
  * What somebody in danger does not get: figures, news, commitments, a person by name, or a page about a medicine. What to
  * do after taking too much is a guide of its own.

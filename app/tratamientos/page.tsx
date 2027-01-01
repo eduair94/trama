@@ -62,6 +62,12 @@ export default async function Treatments({ searchParams }: { searchParams: Searc
         aside={
           <>
             <NotAdvice />
+            <Section title="Medicamento por medicamento">
+              <p>Cuáles figuran en la lista del MSP, cuáles están en el formulario y cuáles se usaban más.</p>
+              <Inside href="/tratamientos/medicamentos" alone strong>
+                Ver los medicamentos
+              </Inside>
+            </Section>
             <Section title="Qué se investigó acá">
               <p>Trabajos sobre Uruguay: qué se usa, en quiénes y qué falta estudiar.</p>
               <Bullets

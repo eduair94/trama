@@ -16,6 +16,25 @@ import {
   subscribeProved,
 } from '@/lib/subscribers';
 
+/** Made up: what is in the real list changes every week. */
+const entry = vi.hoisted(() => (slug: string, where: string, url = `https://example.org/${slug}`, addedOn = '2027-01-01') => ({
+  slug,
+  where,
+  addedOn,
+  date: '2026-09-25',
+  kind: 'norma',
+  title: `Novedad ${slug}`,
+  what: 'Qué se decidió.',
+  care: 'Su límite.',
+  sources: [{ name: 'Fuente', url }],
+}));
+vi.mock('@/content/novelties', () => ({
+  NOVELTIES: [
+    ...['a', 'b', 'c', 'd'].map((slug) => entry(slug, 'uruguay')),
+    entry('z', 'exterior'),
+    entry('norma', 'uruguay', 'https://example.org/ordenanza', '2027-01-20'),
+  ],
+}));
 const sent = vi.hoisted(() => ({
   mails: [] as { to: string; html: string; text: string; headers?: Record<string, string> }[],
   fail: '',
@@ -53,7 +72,7 @@ const add = (title: string, topic: string, weight = 1, day = '2026-12-22') =>
     day,
   );
 beforeEach(() => {
-  for (const table of ['deliveries', 'subscribers', 'issues', 'stories', 'day_counts']) run(`DELETE FROM ${table}`);
+  for (const table of ['deliveries', 'subscribers', 'issues', 'items', 'stories', 'day_counts']) run(`DELETE FROM ${table}`);
   sent.mails.length = 0;
   sent.fail = '';
   sent.cut = false;
@@ -77,6 +96,52 @@ describe('an issue', () => {
     ]);
     const pro = composeIssue('profesional', DAY)!;
     expect(pro.content.sections.map((section) => section.title)).toEqual(['Atención y normas', 'Investigación']);
+  });
+  test('tells professionals once what was decided about a treatment, with the novelties that came in that week', () => {
+    const titles = (day: string) =>
+      composeIssue('profesional', day)!.content.sections.map((section) => section.stories.map(({ title }) => title));
+    // What comes from the list makes no issue by itself, so a week without stories has nobody waiting for one.
+    expect(composeIssue('profesional', '2027-01-08')).toBeUndefined();
+    add('Nota', 'normas', 3, '2027-01-05');
+    add('Cobertura nueva', 'normas', 2, '2027-01-05');
+    run("UPDATE stories SET treatment = 'cobertura' WHERE slug = 'cobertura-nueva'");
+    const { sections } = composeIssue('profesional', '2027-01-08')!.content;
+    expect(sections.map(({ title }) => title)).toEqual(['Atención y normas', 'Tratamientos y tecnología']);
+    expect(sections[0]!.stories.map(({ title }) => title)).toEqual(['Nota']);
+    const [story, ...novelties] = sections[1]!.stories;
+    expect(story!.title).toBe('Cobertura nueva');
+    expect(novelties.map(({ title }) => title)).toEqual(['Novedad a', 'Novedad b', 'Novedad c', 'Novedad z']);
+    expect(novelties[0]!.summary).toBe('Uruguay, 25 set 2026. Qué se decidió. Su límite.');
+    expect(JSON.stringify(composeIssue('general', '2027-01-08'))).not.toContain('/profesionales/novedades');
+    closeIssues('2027-01-08');
+    const mail = renderIssue(issueOf('2027-01-08', 'profesional')!, 'abc');
+    for (const half of [mail.html, mail.text]) {
+      expect(half).toContain(`/profesionales/novedades#${novelties[0]!.slug}`);
+      expect(half).toContain('/noticias/cobertura-nueva');
+      expect(half).not.toContain(`/noticias/${novelties[0]!.slug}`);
+    }
+    // The next one tells what did not fit, and the one after nothing: an issue that is closed is not told twice.
+    add('Otra', 'normas', 1, '2027-01-14');
+    expect(titles('2027-01-15')).toEqual([['Otra'], ['Novedad d']]);
+    closeIssues('2027-01-15');
+    add('Tercera', 'trabajo', 1, '2027-01-21');
+    expect(titles('2027-01-22')).toEqual([['Novedad norma'], ['Tercera']]);
+    // A story names the issue, also when an entry of the list comes first.
+    expect(composeIssue('profesional', '2027-01-22')!.subject).toBe('Tercera');
+    // The norm that was also read as a story is told once.
+    add('La ordenanza', 'normas', 1, '2027-01-21');
+    run("UPDATE stories SET treatment = 'cobertura' WHERE slug = 'la-ordenanza'");
+    run(
+      `INSERT INTO items (source, url, title, published_at, seen_at, story_id)
+       SELECT 'msp', 'https://example.org/ordenanza', 'Ordenanza', '2027-01-21', '', id FROM stories WHERE slug = 'la-ordenanza'`,
+    );
+    expect(titles('2027-01-22')).toEqual([['La ordenanza'], ['Tercera']]);
+  });
+  test('loses no decision about a treatment in a week with several', () => {
+    for (const n of [1, 2, 3, 4, 5]) add(`Decisión ${n}`, 'normas', 1, '2027-01-05');
+    run("UPDATE stories SET treatment = 'cobertura'");
+    const { sections } = composeIssue('profesional', '2027-01-08')!.content;
+    expect(sections[0]!.stories.filter(({ href }) => !href)).toHaveLength(5);
   });
   test('names the deadline that comes next, however many are over', () => {
     // The first Friday of 2027: everything promised "for 2026" is over, and ASSE's plan is due in six days.
