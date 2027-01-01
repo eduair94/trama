@@ -75,7 +75,7 @@ test.describe('the menu on a phone', () => {
       ).toBe(1);
     }
     await group(page, 'Atención y apoyo').click();
-    await expect(sections).toHaveCount(10);
+    await expect(sections).toHaveCount(GROUPS['Atención y apoyo']);
     for (const target of await drawer(page).locator('a, button').all())
       expect((await target.boundingBox())!.height, await target.innerText()).toBeGreaterThanOrEqual(44);
     await drawer(page).getByRole('link', { name: 'Servicios' }).click();

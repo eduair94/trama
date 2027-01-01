@@ -445,7 +445,7 @@ export const MONEY: Benefit[] = [
     ],
     link: 'https://www.bps.gub.uy/11436/',
     unknowns: [
-      'La lista del BPS no dice a quién atiende cada instituto. Sabemos que Sur Palermo, en Montevideo, trabaja con salud mental de adultos.',
+      'La lista del BPS no dice a quién atiende cada instituto. Sabemos que trabajan con salud mental de adultos Sur Palermo y el Centro Psicosocial Montevideo, en Montevideo, el centro Nélida Giacoya, en Florida, y EPI, en Nueva Helvecia.',
     ],
     caveat: 'No se pueden cobrar juntas la ayuda de instituto y la de transporte, salvo resolución del Directorio.',
     checkedOn: '2026-12-31',

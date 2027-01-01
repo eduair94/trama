@@ -44,6 +44,9 @@ export default async function Rehabilitation({ searchParams }: { searchParams: S
           Centros diurnos, casas de medio camino y viviendas con apoyo para quien tiene un trastorno mental que afecta su vida diaria.
           Cuánto cuesta cada uno y cómo entrar sin pagar.
         </p>
+        <p>
+          Si buscás por drogas, alcohol o juego, mirá <Inside href="/servicios?tipo=drogas">esos centros</Inside>.
+        </p>
       </Heading>
       <Columns
         first={<PageIndex sections={parts} />}

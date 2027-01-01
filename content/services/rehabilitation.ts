@@ -35,6 +35,7 @@ export const REHABILITACION: Service[] = [
       'El profesional que deriva hace el informe social con el modelo que manda el programa. Conviene agregar documentos y recibo del BPS.',
     ],
     places: [],
+    reaches: 'todo el país',
     phones: [
       {
         number: '2400 0302',
@@ -270,8 +271,7 @@ export const REHABILITACION: Service[] = [
     ],
     site: 'https://www.instagram.com/centronelidagiacoya/',
     unknowns: ['Días y horarios', 'Si se paga', 'Si hace falta derivación o ser de ASSE', 'Edades'],
-    caveat:
-      'Figura en la lista del BPS de instituciones donde se puede usar la ayuda extraordinaria. Esa lista no tiene fecha: preguntá si sigue vigente.',
+    caveat: 'En diciembre de 2026 estaba en la lista del BPS de instituciones donde se puede usar la ayuda extraordinaria.',
     checkedOn: '2026-12-24',
     sources: [
       {
@@ -282,10 +282,7 @@ export const REHABILITACION: Service[] = [
         name: 'MIDES, Guía Nacional de Recursos, Centro de Rehabilitación Psicosocial Nélida Giacoya',
         url: 'https://guiaderecursos.mides.gub.uy/126834/trees',
       },
-      {
-        name: 'BPS, instituciones para ayudas extraordinarias',
-        url: 'https://www.bps.gub.uy/bps/file/22435/1/instituciones-discapacidad-ayex-en-rni..pdf',
-      },
+      AYEX_LIST,
     ],
   },
   {
@@ -1453,6 +1450,7 @@ export const REHABILITACION: Service[] = [
       'Vida saludable',
     ],
     access: ['No encontramos publicado cómo se entra. Llamá y preguntá qué papeles piden y si hace falta una derivación.'],
+    saidFree: true,
     cost: 'Los usuarios no pagan, según dijo la comisión en septiembre de 2023. Confirmalo al llamar. No encontramos si la vivienda va a tener costo.',
     places: [
       {
@@ -1552,6 +1550,7 @@ export const REHABILITACION: Service[] = [
         department: 'Montevideo',
       },
     ],
+    reaches: ['Canelones'],
     phones: [
       {
         number: '2400 0302',

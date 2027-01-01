@@ -104,9 +104,13 @@ export interface Service {
   cost?: string;
   /** Its page says it costs nothing. */
   free?: true;
+  /** Somebody of the place said that nobody pays, and no page of its own says it. `cost` tells who and when. */
+  saidFree?: true;
   /** For whoever refers or works with patients. */
   professionals?: string[];
   places: ServicePlace[];
+  /** Where its page says it works, besides the departments of `places`. */
+  reaches?: string[] | 'todo el país';
   phones: ServicePhone[];
   mail?: string;
   site?: string;
@@ -190,6 +194,11 @@ export const wordsIn = (service: Service) => {
 const matches = (text: string, words: string[]) =>
   words.every((word) => [stem(word), ...alsoCalled(word)].some((option) => text.includes(option)));
 
+/** Whoever lives in one of these can ask for it. */
+const reachedBy = (service: Service) => [
+  ...departmentsOf(service),
+  ...(service.reaches === 'todo el país' ? WHERE.filter((where) => where !== ONLINE) : (service.reaches ?? [])),
+];
 export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = SERVICES) => {
   const crisis = isCrisis(q);
   // Whatever says that somebody is in danger looks for the same.
@@ -200,7 +209,7 @@ export const findServices = ({ tipo, donde, para, gratis, q }: Filters, from = S
         // In a crisis no other filter hides who can help. Places to read or complain see nobody, so no age hides them.
         (crisis ||
           (fits(tipo, [service.kind]) &&
-            fits(donde, [...departmentsOf(service), ...(service.online ? [ONLINE] : [])]) &&
+            fits(donde, [...reachedBy(service), ...(service.online ? [ONLINE] : [])]) &&
             (fits(para, service.people) || (service.kind === 'informacion' && listOf(tipo).includes('informacion'))) &&
             (!gratis || service.free))) &&
         (!words.length || matches(wordsIn(service), words)),
@@ -226,10 +235,16 @@ export const unsureServices = ({ para, ...rest }: Filters, from = SERVICES) =>
 export const isOwnPage = (filters: Filters) => {
   const [only, ...more] = Object.keys(filters);
   if (Object.values(filters).some((chosen) => typeof chosen !== 'string')) return false;
-  return !more.length && (only === 'tipo' || only === 'gratis' || (only === 'donde' && findServices(filters).length >= 3));
+  return (
+    !more.length &&
+    (only === 'tipo' || only === 'gratis' || (only === 'donde' && findServices(filters).filter((service) => !service.reaches).length >= 3))
+  );
 };
 /** The kind that has a page of its own, with what each one costs: search engines get that one. */
 export const REHABILITATION = '/rehabilitacion';
+/** The one address of a list, whatever the filters it is opened with. */
+export const canonicalOf = (filters: Filters) =>
+  !isOwnPage(filters) ? '/servicios' : filters.tipo === 'rehabilitacion' ? REHABILITATION : addressOf(filters);
 export const FILTER_PAGES: Filters[] = [
   ...kindKeys.filter((tipo) => tipo !== 'rehabilitacion').map((tipo) => ({ tipo })),
   { gratis: 'si' as const },

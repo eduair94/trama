@@ -17,7 +17,7 @@ import {
   KINDS,
   ONLINE,
   PEOPLE,
-  REHABILITATION,
+  canonicalOf,
   unsureServices,
   WHERE,
   titleOf,
@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   if (!isOwnPage(filters)) return pageMetadata('/servicios', { index: !Object.keys(filters).length });
   const kind = lone(filters.tipo);
   return pageMetadata('/servicios', {
-    canonical: kind === 'rehabilitacion' ? REHABILITATION : addressOf(filters),
+    canonical: canonicalOf(filters),
     title: titleOf(filters),
     description: clip(
       kind
@@ -107,7 +107,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
   );
   return (
     <>
-      <Heading path={isOwnPage(filters) ? addressOf(filters) : '/servicios'} title={titleOf(filters)} symbol="casa">
+      <Heading path={canonicalOf(filters)} title={titleOf(filters)} symbol="casa">
         <p>{kind ? KINDS[kind].about : 'Centros, clínicas, hospitales y grupos de apoyo.'}</p>
         <p>De cada lugar te contamos cómo se entra, dónde queda y cuánto cuesta, si lo publican.</p>
         <Small className="flex flex-wrap gap-3">

@@ -34,7 +34,7 @@ export const SECTIONS = [
     links: [
       { href: '/que-hacer', label: 'Qué hacer', about: 'Paso a paso en una crisis, para vos o tu familia' },
       { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
-      { href: '/rehabilitacion', label: 'Rehabilitación', about: 'Qué centros hay, cuánto cuestan y cómo entrar gratis' },
+      { href: '/rehabilitacion', label: 'Rehabilitación psicosocial', about: 'Centros de salud mental: costo y cómo entrar gratis' },
       { href: '/internacion', label: 'Internación', about: 'Clínicas y hospitales, fotos y convenios' },
       { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },
       { href: '/adicciones', label: 'Adicciones', about: 'Por dónde empezar, teléfonos y grupos' },

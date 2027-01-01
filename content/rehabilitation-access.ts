@@ -37,6 +37,15 @@ export const CHEAPER: Step[] = [
     more: { href: '/servicios/mides-programa-salud-mental', label: 'Qué ofrece y cómo se entra' },
   },
   {
+    title: 'EPI, en Nueva Helvecia, Colonia',
+    detail: 'Da talleres de rehabilitación. La comisión dijo en 2023 que los usuarios no pagan. Confirmalo al llamar: 4554 5456.',
+    source: {
+      name: 'Helvecia, EPI presentó la residencia, septiembre de 2023',
+      url: 'https://helvecia.com.uy/2023/09/20/epi-presento-detalles-de-la-construccion-de-la-residencia-para-sus-usuarios/',
+    },
+    more: { href: '/servicios/epi-nueva-helvecia', label: 'Qué ofrece EPI' },
+  },
+  {
     title: 'Ayuda del BPS para pagar el centro',
     detail:
       'La ayuda extraordinaria aporta $ 8.575,05 por mes para el instituto, valor de enero de 2026. En personas adultas, casi siempre hay que cobrar la pensión por invalidez. El centro tiene que estar en la lista del BPS, y Sur Palermo estaba en la de diciembre de 2026. Puede no cubrir todo el precio: preguntá la diferencia.',
