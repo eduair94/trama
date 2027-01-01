@@ -8,7 +8,8 @@
 #
 #   ping            answers "pong"
 #   status          the live commit, the unit's state and the local health answer
-#   deploy <sha>    build <sha> into a new release and switch the site to it
+#   prepare <sha>   build <sha> into a new release and leave it there: the site does not change
+#   deploy <sha>    switch the site to <sha>, building it first if `prepare` did not
 #
 # <sha> is a full 40-digit lowercase hex commit that is on origin/main and not behind the live one:
 # the key cannot run a commit that never reached main, nor move production backwards (revert on
@@ -19,11 +20,15 @@
 # commit is already live but those settings changed, it restarts the unit so they apply (re-running
 # the deploy job of the live commit is how a new secret value reaches the site).
 #
+# CI asks for `prepare` while its checks run, and for `deploy` once they pass. What is not tested is
+# built, never run. One build at a time: a deploy waits for the one that is running.
+#
 # deploy:
 #   - refuses (exit 3, nothing changed) while another deploy runs, or while the unit is stopped
 #     although a release is live (someone stopped it on purpose)
 #   - git archive of <sha> into /opt/trama/releases/<sha>, npm ci, next build (standalone output)
-#     as the app user, with deploy/box13/production.env + secrets.env in the environment
+#     as the app user, with deploy/box13/production.env + secrets.env in the environment. A release
+#     built whole with the same secrets.env is used as it is
 #   - switches /opt/trama/current to the new release, restarts the unit and waits until
 #     /api/health answers with <sha>; one that does not is rolled back to the previous release
 #     (exit 1); if that one does not come up either the site is down (exit 2)
@@ -50,11 +55,15 @@ ETC=/etc/trama
 CONFIG=$ETC/production.env
 SECRETS=$ETC/secrets.env
 LOCK=/run/lock/trama-deploy.lock
+BUILD_LOCK=/run/lock/trama-build.lock
+FETCH_LOCK=/run/lock/trama-fetch.lock
 LOG=/var/log/trama-deploy.log
 KEEP=3
 SECRET_KEYS='^(CLAUDE_CLI_API_KEY|OPENAI_API_KEY|IGAPI_TOKEN|REVIEW_TOKEN|LEADS_TOKEN|JOBS_API_KEY|SMTP_URL|ALERT_MAIL_TO)$'
 # The box is shared with other apps.
 BUILD_TIMEOUT=900
+# A deploy waits this long for a build that is running: one that hangs is stopped before.
+BUILD_WAIT=$((BUILD_TIMEOUT + 30))
 START_POLLS=60
 SECRETS_CHANGED=0
 
@@ -116,6 +125,32 @@ switch_to() {
   mv -Tf "$CURRENT.new" "$CURRENT"
 }
 
+# Written beside a release once it is whole, so one cut half way is never taken for good. It names the
+# settings it was built with: with others it is built again.
+settings_mark() { sha256sum <"$SECRETS" | cut -c1-64; }
+is_built() {
+  [ -s "$RELEASES/$1.built" ] && [ "$(cat "$RELEASES/$1.built")" = "$(settings_mark)" ] && [ -f "$RELEASES/$1/.next/standalone/server.js" ]
+}
+
+ensure_built() {
+  local sha=$1 mark
+  exec 8>"$BUILD_LOCK"
+  flock -w "$BUILD_WAIT" 8 || { note "another build is still running"; return 1; }
+  if is_built "$sha"; then
+    note "$sha was built already"
+  else
+    note "building $sha"
+    rm -f "$RELEASES/$sha.built"
+    mark=$(settings_mark)
+    if ! build_release "$sha"; then
+      rm -rf "${RELEASES:?}/$sha"
+      return 1
+    fi
+    printf '%s\n' "$mark" >"$RELEASES/$sha.built"
+  fi
+  flock -u 8
+}
+
 build_release() {
   local sha=$1 rel=$RELEASES/$1
   rm -rf "$rel"
@@ -134,7 +169,7 @@ build_release() {
       sleep 15
     done
     npm run build
-  ' _ "$rel/deploy/box13/production.env" "$SECRETS" "$sha" "$rel" >"$rel.build.log" 2>&1 || {
+  ' _ "$rel/deploy/box13/production.env" "$SECRETS" "$sha" "$rel" >"$rel.build.log" 2>&1 8>&- 9>&- || {
     tail -n 40 "$rel.build.log" | while IFS= read -r l; do say "  $l"; done
     return 1
   }
@@ -144,14 +179,42 @@ build_release() {
 
 prune() {
   local live keep=0 dir
+  # Not while the next one is being built: it would be among these.
+  exec 8>"$BUILD_LOCK"
+  flock -n 8 || return 0
   live=$(live_sha)
   for dir in $(ls -1dt "$RELEASES"/*/ 2>/dev/null); do
     dir=${dir%/}
     keep=$((keep + 1))
     [ "$keep" -le "$KEEP" ] && continue
     [ "$(basename "$dir")" = "$live" ] && continue
-    rm -rf "$dir" "$dir.build.log"
+    rm -rf "$dir" "$dir.build.log" "$dir.built"
   done
+}
+
+must_be_on_main() {
+  # Two at once, for a deploy and for the next build, and git refuses the second.
+  (
+    flock -w 60 7
+    as_app git -C "$REPO" fetch --quiet origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+  ) 7>"$FETCH_LOCK"
+  as_app git -C "$REPO" cat-file -e "$1^{commit}" 2>/dev/null || refuse
+  as_app git -C "$REPO" merge-base --is-ancestor "$1" "origin/$BRANCH" || refuse
+}
+
+prepare() {
+  local sha=$1 prev
+  must_be_on_main "$sha"
+  prev=$(live_sha)
+  if [ -n "$prev" ] && as_app git -C "$REPO" merge-base --is-ancestor "$sha" "$prev"; then
+    note "$sha is live or behind the live $prev: nothing to prepare"
+    exit 0
+  fi
+  if ! ensure_built "$sha"; then
+    note "build of $sha failed, the site did not change"
+    exit 1
+  fi
+  note "$sha is ready"
 }
 
 deploy() {
@@ -159,10 +222,7 @@ deploy() {
   exec 9>"$LOCK"
   flock -n 9 || { note "another deploy is running"; exit 3; }
   read_secrets
-
-  as_app git -C "$REPO" fetch --quiet origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
-  as_app git -C "$REPO" cat-file -e "$sha^{commit}" 2>/dev/null || refuse
-  as_app git -C "$REPO" merge-base --is-ancestor "$sha" "origin/$BRANCH" || refuse
+  must_be_on_main "$sha"
 
   prev=$(live_sha)
   if [ -n "$prev" ]; then
@@ -184,10 +244,9 @@ deploy() {
     systemctl is-active --quiet "$UNIT" || { note "unit $UNIT is stopped: start it by hand first, nothing changed"; exit 3; }
   fi
 
-  note "deploy $sha (live: ${prev:-none}): building"
-  if ! build_release "$sha"; then
+  note "deploy $sha (live: ${prev:-none})"
+  if ! ensure_built "$sha"; then
     note "build of $sha failed, ${prev:-nothing} stays live"
-    rm -rf "${RELEASES:?}/$sha"
     exit 1
   fi
 
@@ -202,6 +261,8 @@ deploy() {
     exit 0
   fi
 
+  # Another try builds it again: what failed may be the build.
+  rm -f "$RELEASES/$sha.built"
   note "$sha did not come up: last lines of the unit:"
   journalctl -u "$UNIT" -n 30 --no-pager 2>/dev/null | while IFS= read -r l; do say "  $l"; done
   if [ -z "$prev" ]; then
@@ -226,10 +287,10 @@ case "$request" in
     say "unit: $(systemctl is-active "$UNIT" 2>/dev/null || true)"
     say "health: $(curl -fsS --max-time 5 "$HEALTH_URL" 2>/dev/null || echo none)"
     ;;
-  deploy\ *)
-    sha=${request#deploy }
+  prepare\ * | deploy\ *)
+    sha=${request#* }
     [[ $sha =~ ^[0-9a-f]{40}$ ]] || refuse
-    deploy "$sha"
+    "${request%% *}" "$sha"
     ;;
   *) refuse ;;
 esac
