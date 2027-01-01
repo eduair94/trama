@@ -12,7 +12,7 @@ import {
   SUPPORT,
   SURVEY_2026,
 } from '@/content/health-workers';
-import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, EMERGENCY_APP, LINES, NATIONAL_LINE, YOUTH_CENTRES } from '@/content/help';
+import { CARE_STEPS, COMPANY, COMPLAINTS, COVERAGE, EMERGENCY_APP, LINES, NATIONAL_LINE, THE_CALL, YOUTH_CENTRES } from '@/content/help';
 import { PROCESSES } from '@/content/processes';
 import { LAW_HISTORY, LAW_PARTS, NOT_IN_LAW } from '@/content/law';
 import { GAPS } from '@/content/research-gaps';
@@ -59,7 +59,7 @@ test('the four sites are named alike, and in the same order, in their four repos
 
 test('every help text names its official source and the national line is there', () => {
   for (const step of [...steps, ...LINES]) expect(isLink(step.source.url)).toBe(true);
-  for (const source of EMERGENCY_APP.sources) expect(isLink(source.url)).toBe(true);
+  for (const source of [...EMERGENCY_APP.sources, ...THE_CALL.sources]) expect(isLink(source.url)).toBe(true);
   for (const source of LAW_HISTORY.flatMap((change) => change.sources)) expect(isLink(source.url)).toBe(true);
   expect(LINES[0]!.numbers).toEqual([NATIONAL_LINE.number, NATIONAL_LINE.mobile]);
 });
@@ -94,6 +94,8 @@ test('hand-written texts follow the same rules as the generated ones', () => {
     ...LINES.map((line) => line.detail),
     EMERGENCY_APP.title,
     ...EMERGENCY_APP.steps,
+    THE_CALL.title,
+    ...THE_CALL.steps,
     ...findings.map((finding) => finding.text),
     ...DISCLAIMERS.flatMap(({ title, text }) => [title, text]),
     ...Object.values(MEANINGS).map((meaning) => meaning.means),

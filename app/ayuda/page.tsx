@@ -9,10 +9,12 @@ import {
   EMERGENCY_APP,
   LINES,
   NATIONAL_LINE,
+  THE_CALL,
   YOUTH_CENTRES,
   type Step,
 } from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
+import type { Source } from '@/lib/processes';
 
 export const metadata = staticMetadata('/ayuda');
 
@@ -40,6 +42,18 @@ const Steps = ({ steps }: { steps: Step[] }) => (
   </div>
 );
 
+/** A question about a call, closed until somebody wants the answer: the numbers stay in sight. */
+const Explained = ({ title, steps, sources }: { title: string; steps: string[]; sources: Source[] }) => (
+  <Details summary={title}>
+    <div className="stack">
+      {steps.map((step) => (
+        <p key={step}>{step}</p>
+      ))}
+      <Sources sources={sources} />
+    </div>
+  </Details>
+);
+
 /** A part of the page that the index on the side points to. */
 const Part = ({ id, children }: { id: keyof typeof SECTIONS; children: React.ReactNode }) => (
   <Section id={id} title={SECTIONS[id]}>
@@ -55,16 +69,10 @@ export default function Help() {
         <p>
           <LineTerms>Atienden profesionales y podés llamar por vos o por otra persona.</LineTerms>
         </p>
+        <Explained {...THE_CALL} />
         <Box tone="yellow" className="mt-5 border-2 border-night text-body">
           <InDanger />
-          <Details summary={EMERGENCY_APP.title}>
-            <div className="stack">
-              {EMERGENCY_APP.steps.map((step) => (
-                <p key={step}>{step}</p>
-              ))}
-              <Sources sources={EMERGENCY_APP.sources} />
-            </div>
-          </Details>
+          <Explained {...EMERGENCY_APP} />
         </Box>
       </Heading>
       <Columns
