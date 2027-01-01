@@ -208,6 +208,12 @@ test('back to an action that the reader closed leaves it closed', async ({ page 
   await action.locator('> summary').click();
   await expect(action).not.toHaveAttribute('open');
   await page.waitForTimeout(500);
+  // From another place of the same page, and from another page.
+  await pressPlace(page, '#atender');
+  await page.goBack();
+  await page.waitForURL((url) => url.hash === `#${id}`);
+  await page.waitForTimeout(600);
+  await expect(action).not.toHaveAttribute('open');
   await page
     .locator('footer a[href="/datos"]')
     .first()

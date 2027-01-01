@@ -18,8 +18,10 @@ const turn = (changed: HTMLDetailsElement[]) => {
 const openPlace = () => {
   const fold = document.getElementById(window.location.hash.slice(1));
   if (!(fold instanceof HTMLDetailsElement) || fold.open) return;
+  // Closed, one of the last may not reach the top of the window. Any other is there already, or the reader has moved on.
+  const isAtTheEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   turn([fold]);
-  return fold;
+  if (isAtTheEnd) fold.scrollIntoView({ behavior: 'instant' });
 };
 /** What an entry of the history keeps of its page: the folds that are open, by their place, and how far down the reader was. */
 interface Left {
@@ -32,9 +34,9 @@ const entry = (): Entry => window.history.state;
 const write = (state: Entry) => window.history.replaceState(state, '');
 
 /**
- * A link to a fold opens it, and back is the page as the reader left it. The browser remembers how far down they were, but a page that is drawn again
- * has its folds closed, so at that height there was another text. It is kept in the entry of the history and nowhere
- * else: it goes away with it, and never leaves the browser.
+ * A link to a fold opens it, and back is the page as the reader left it. The browser remembers how far down they were, but
+ * a page that is drawn again has its folds closed, so at that height there was another text. It is kept in the entry of the
+ * history and nowhere else: it goes away with it, and never leaves the browser.
  */
 export function KeepFolds() {
   const place = `${usePathname()}?${useSearchParams()}`;
@@ -47,8 +49,10 @@ export function KeepFolds() {
     // leave that other page on the screen. It is the same page, so it gets what Next wrote for it.
     const adopt = () => {
       if (entry()) return;
-      if (isDrawn()) write(drawn.current!.entry);
-      else window.location.reload();
+      if (!isDrawn()) return window.location.reload();
+      write(drawn.current!.entry);
+      // Only here, where the entry is new: on the way back to it, what the reader closed stays closed.
+      openPlace();
     };
     const keep = () => {
       if (!isDrawn()) return;
@@ -63,7 +67,6 @@ export function KeepFolds() {
     };
     const controller = new AbortController();
     window.addEventListener('popstate', adopt, { signal: controller.signal });
-    window.addEventListener('hashchange', openPlace, { signal: controller.signal });
     window.addEventListener('hashchange', keep, { signal: controller.signal });
     // On their way down: a toggle does not go up to the document.
     for (const event of ['toggle', 'scrollend', 'click'])
@@ -77,11 +80,7 @@ export function KeepFolds() {
     const now = entry();
     drawn.current = { page: pageOf(window.location), entry: now };
     const left = now?.left;
-    if (!left) {
-      // The last ones could not reach the top of the window while they were closed.
-      openPlace()?.scrollIntoView({ behavior: 'instant' });
-      return;
-    }
+    if (!left) return openPlace();
     const changed = folds().filter((fold, index) => fold.open !== left.folds.includes(index));
     // When the browser loads the page, it goes by itself to where the reader was, unless the page has another height.
     if (isFirst && !changed.length) return;
