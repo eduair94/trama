@@ -131,6 +131,17 @@ describe('the description for search results', () => {
     expect(promised.filter(({ cost, free }) => !free && (!cost || /no publica/i.test(cost)))).toEqual([]);
     expect(descriptionOf(SERVICES.find(({ slug }) => slug === 'ex-colonias-etchepare-rossi')!)).not.toContain('empezar');
   });
+  test('a fee to be agreed or an unpublished amount is not a price in search results', () => {
+    const entry = service({ slug: 'a', name: 'Aleros', summary: 'Ayuda.', mail: 'a@b.uy' });
+    const offersCost = (cost: string) =>
+      descriptionOf({ ...entry, cost })
+        .split('Acá:')[1]
+        ?.includes('costo') ?? false;
+    expect(offersCost('Arancel social. El monto no está publicado.')).toBe(false);
+    expect(offersCost('El costo se define en la entrevista. Hay becas de hasta el 50 %.')).toBe(false);
+    expect(offersCost('La guía de 2022 no dice cuánto.')).toBe(false);
+    expect(offersCost('La consulta cuesta $ 1.600.')).toBe(true);
+  });
   test('a place that the summary names in another order is not said again', () => {
     const places = [{ department: 'Maldonado' }, { department: 'Montevideo' }];
     const one = service({ slug: 'a', name: 'Aleros', summary: 'Sedes en Montevideo y Maldonado, y en línea.', places, online: true });

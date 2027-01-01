@@ -264,7 +264,8 @@ export function descriptionOf(service: Service) {
     ...(numbersOf(service).size ? ['teléfono'] : []),
     ...(places.some((place) => place.address) ? ['dirección'] : []),
     ...(mail ? ['correo'] : []),
-    ...(free || (cost && !/no publica/i.test(cost)) ? ['costo'] : []),
+    // A service may describe its fees without a price or cite a public contract as a reference.
+    ...(free || (cost && !/no publica/i.test(cost) && /\$\s*\d/.test(cost)) ? ['costo'] : []),
   ];
   const text = sentenceOf(service);
   const whole = has.length > 1 ? `${text} Acá: ${has.slice(0, -1).join(', ')} y ${has.at(-1)}.` : text;
