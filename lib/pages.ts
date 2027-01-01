@@ -277,6 +277,74 @@ export const PAGES = {
     symbol: 'escalera',
     sensitive: true,
   },
+  '/investigacion/ia': {
+    title: 'IA y realidad aumentada en salud mental: qué sirve',
+    description:
+      'Qué puede y qué no puede hacer la inteligencia artificial en salud mental: cámaras, realidad aumentada, chatbots y avisos de riesgo, con sus pruebas.',
+    headline: 'Inteligencia artificial en salud mental: qué se probó y qué no',
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion/ia/usos': {
+    title: 'Usos de la IA en salud mental, con sus pruebas',
+    description:
+      'Quince usos de la IA y la realidad aumentada en salud mental. Cada uno con qué encontró, cómo se probó, qué no se sabe y qué hacer.',
+    headline: 'Para qué se usa la IA en salud mental y cómo se probó',
+    tone: 'black',
+    symbol: 'libro',
+    sensitive: true,
+  },
+  '/investigacion/ia/antes-de-usar': {
+    title: 'Qué preguntar antes de usar IA con pacientes',
+    description:
+      'Diez preguntas para elegir una herramienta de IA en salud mental, qué respuesta es buena y qué piden las normas de Uruguay.',
+    headline: 'Diez preguntas antes de usar una IA con pacientes',
+    tone: 'black',
+    symbol: 'ley',
+    sensitive: true,
+  },
+  '/investigacion/ia/resultado-positivo': {
+    title: 'Calculadora: qué significa un resultado positivo',
+    description:
+      'Calculá cuántos avisos de una prueba son correctos según cuántas personas tienen el problema. Con ejemplos de pruebas de autismo y depresión.',
+    headline: 'Qué significa que una prueba dé positivo',
+    tone: 'black',
+    symbol: 'escalera',
+  },
+  '/investigacion/ia/mapa': {
+    title: 'Mapa de estudios de IA que mira en salud mental',
+    description: `Qué se publicó en el mundo sobre programas que miran a la persona y realidad aumentada en salud mental: cuánto, cómo se probó y cuánto se retiró.`,
+    headline: 'Lo que se publicó sobre IA que mira y realidad aumentada',
+    tone: 'black',
+    symbol: 'escalera',
+  },
+  '/investigacion/ia/conclusiones': {
+    title: 'IA en salud mental: lo que aparece al cruzar estudios',
+    description:
+      'Ocho hipótesis que salen de leer juntos los estudios de IA en salud mental, qué estaba publicado, por qué pueden estar mal y qué tesis las probaría.',
+    headline: 'Ocho hipótesis sobre la IA en salud mental',
+    tone: 'black',
+    symbol: 'escalera',
+    sensitive: true,
+  },
+  '/investigacion/ia/tesis': {
+    title: 'Tesis sobre IA y salud mental en Uruguay: cómo hacerla',
+    description:
+      'Seis ideas de tesis sobre inteligencia artificial y salud mental, los pasos para hacerla en Uruguay y una bibliografía comentada para Zotero.',
+    headline: 'Cómo hacer una tesis sobre IA y salud mental en Uruguay',
+    tone: 'black',
+    symbol: 'libro',
+    sensitive: true,
+  },
+  '/investigacion/ia/estudios': {
+    title: 'Buscador de estudios de IA en salud mental',
+    description:
+      'Estudios del mundo sobre IA que mira a la persona y realidad aumentada en salud mental, por condición, tipo y forma de prueba.',
+    headline: 'Estudios sobre IA que mira y realidad aumentada',
+    tone: 'black',
+    symbol: 'libro',
+  },
   '/investigacion/trabajos': {
     title: 'Tesis y artículos de salud mental en Uruguay',
     description: 'Buscador de tesis, artículos e informes sobre salud mental en Uruguay por tema, edad, grupo, método y departamento.',

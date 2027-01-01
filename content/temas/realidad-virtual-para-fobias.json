@@ -1,0 +1,232 @@
+{
+  "title": "Realidad virtual para fobias: qué es y si sirve",
+  "description": "Cómo se usa un visor o el teléfono para tratar una fobia. Qué encontraron los ensayos, qué molestias da y qué preguntar antes de empezar.",
+  "heading": "Realidad virtual y aumentada para fobias: qué es, si sirve y qué preguntar",
+  "summary": [
+    "Es una forma de hacer terapia de exposición. Te acercás de a poco a lo que te da miedo, con una imagen y no con la cosa real.",
+    "**En fobias a algo concreto, los ensayos no vieron una diferencia clara con la exposición en vivo.**[^fobias] Sumarle inteligencia artificial todavía está en prueba.[^ia]"
+  ],
+  "category": "atencion",
+  "searches": [
+    "realidad virtual fobias",
+    "terapia realidad virtual",
+    "realidad aumentada fobia",
+    "terapia de exposicion",
+    "fobia a las arañas tratamiento"
+  ],
+  "demand": "Sin volumen medido. El pedido vino de quien hace el sitio, para acompañar las páginas sobre inteligencia artificial",
+  "publishedOn": "2027-01-01",
+  "checkedOn": "2027-01-01",
+  "related": [
+    "/trastornos/ansiedad",
+    "/temas/terapia-cognitivo-conductual",
+    "/investigacion/ia/usos",
+    "/beneficios/psicoterapia-gratis-o-con-copago",
+    "/consulta"
+  ],
+  "sections": [
+    {
+      "id": "que-es",
+      "title": "Virtual y aumentada no son lo mismo",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Realidad virtual",
+              "points": ["Un visor tapa lo que te rodea", "Ves un lugar que no existe", "Sirve para volar, las alturas o hablar en público"]
+            },
+            {
+              "title": "Realidad aumentada",
+              "points": [
+                "Seguís viendo tu cuarto",
+                "El teléfono agrega la imagen, por ejemplo una araña",
+                "Se probó sobre todo con fobia a animales pequeños"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Una revisión encontró trece estudios de realidad aumentada para la ansiedad. De ellos, doce eran de fobias.[^aumentada]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sirve",
+      "title": "Qué encontraron los ensayos",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Animales pequeños.** Un ensayo sorteó a dos grupos: 31 personas con exposición en vivo y 32 con realidad aumentada. Las dos mejoraron. Al terminar fue mejor en vivo, y a los seis meses estaban parecidas.[^animales]",
+            "**Con el teléfono.** Un ensayo con 66 personas probó una app contra el miedo a las arañas. Quienes la usaron tuvieron menos miedo que quienes esperaron.[^telefono]",
+            "**Fobias a algo concreto.** Una revisión no encontró una diferencia clara entre la exposición virtual y la real.[^fobias]",
+            "**Miedo a situaciones sociales.** En esa misma revisión ayudó más la exposición en vivo.[^fobias]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["Son estudios de otros países, con pocas personas. La mejora en un estudio no asegura la tuya.[^aumentada]"]
+        }
+      ]
+    },
+    {
+      "id": "molestias",
+      "title": "Qué molestias puede dar",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Puede dar mareo, náuseas o dolor de cabeza. Una revisión de 73 estudios vio que muchos ni siquiera informan los efectos adversos.[^efectos]"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Preguntá antes de empezar",
+          "items": [
+            "¿Por qué me proponés esto y no la exposición en vivo?",
+            "¿Qué hago si me mareo o si me asusto mucho?",
+            "¿Tengo epilepsia, migraña, embarazo u otra razón para no usar un visor?",
+            "¿Quién me acompaña durante la sesión?",
+            "¿Cuánto cuesta y cuántas sesiones son?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solo",
+      "title": "¿Puedo hacerlo solo en casa?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Hay apps que se probaron sin terapeuta, como la de las arañas.[^telefono] Eso no alcanza para decir que cualquier app sirve.",
+            "Consultá antes si el miedo te impide trabajar, estudiar o salir, o si tuviste psicosis o un trauma."
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/temas/terapia-cognitivo-conductual",
+              "title": "Terapia cognitivo-conductual",
+              "text": "La terapia que usa exposición."
+            },
+            {
+              "href": "/trastornos/ansiedad",
+              "title": "Ansiedad",
+              "text": "Señales, qué ayuda hay y a dónde ir."
+            },
+            {
+              "href": "/investigacion/ia/usos#aumentada-fobias",
+              "title": "Los estudios",
+              "text": "Realidad aumentada para fobias, con sus límites."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "No encontramos una lista de quiénes ofrecen este tratamiento en Uruguay.",
+    "No encontramos un ensayo de realidad aumentada para fobias hecho en Uruguay.",
+    "No sabemos si sumar inteligencia artificial mejora el resultado."
+  ],
+  "sources": [
+    {
+      "id": "aumentada",
+      "name": "Revisión de realidad aumentada en ansiedad",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11847727/",
+      "by": "Internet Interventions",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Systematic searches were carried out in PubMed, PsycINFO, and Embase in January 2025.",
+        "After the screening of 622 references, thirteen studies were included, twelve of which focused on phobic disorders.",
+        "Six of the included studies were RCTs (Botella et al., 2016; Javanbakht et al., 2021; Jurcik et al., 2024; Miegel et al., 2023; Wrzesien et al., 2012; Zimmer et al., 2021), of which two included an in vivo exposure control group (Botella et al., 2016; Wrzesien et al., 2012), two had a waiting list control group (Javanbakht et al., 2021; Zimmer et al., 2021), one included both (i.e., in vivo exposure and waiting list groups) (Jurcik et al., 2024) and the remaining one included a care as usual group as a comparator (Miegel et al., 2023).",
+        "Six studies were single-case, and one was a case-series study.",
+        "AR exposure is perceived, overall, as a less aversive and more accepted than traditional exposure treatments.",
+        "Furthermore, AR achieved high satisfaction rates and was perceived as less aversive than in vivo exposure based on participants' experiences."
+      ]
+    },
+    {
+      "id": "animales",
+      "name": "Ensayo de realidad aumentada y exposición en vivo",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0148237",
+      "by": "PLOS ONE",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "The purpose of the present study was to examine the efficacy and acceptance of two treatment conditions for specific phobias in which the exposure component was applied in different ways: In vivo exposure (N = 31) versus an Augmented Reality system (N = 32) in a randomized controlled trial. \"One-session treatment\" guidelines were followed.",
+        "When the two treatment conditions were compared, some differences were found at post-treatment, favoring the participants who received in vivo exposure.",
+        "However, these differences disappeared at the 3- and 6-month follow-ups.",
+        "Regarding the Diagnostic Status, the ADIS-IV interview at post-treatment revealed a high percentage of participants with SP (cockroaches or spiders) who were diagnosis-free (IVE = 22, 71.0%; ARE = 18, 56.3%). The same thing occurred at the 3-month (IVE = 24, 77.4%; ARE = 22, 68.8%) and 6-month follow-ups (IVE = 20, 64.5%; ARE = 20, 62.5%).",
+        "As for the dropouts, none of the participants dropped out during the treatment, and so there were no differences between the two groups in this sense."
+      ]
+    },
+    {
+      "id": "telefono",
+      "name": "Ensayo de una app contra el miedo a las arañas",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34246153/",
+      "by": "Journal of Anxiety Disorders",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "We developed an augmented reality (AR) application (app) to reduce fear of spiders and performed a randomized controlled trial comparing the effects of our app (six 30-min sessions at home over a two-week period) with no intervention.",
+        "Between Oct 7, 2019, and Dec 6, 2019, 66 individuals were enrolled and randomized.",
+        "The intervention led to significantly lower subjective fear in the BAT compared to the control group (intervention group, baseline: 7.12 [SD 2.03] follow-up: 5.03 [SD 2.19] vs. control group, baseline: 7.06 [SD 2.34], follow-up 6.24 [SD 2.21]; adjusted group difference -1.24, 95 % CI -2.17 to -0.31; Cohen's d = 0.57, p = 0.010)."
+      ]
+    },
+    {
+      "id": "fobias",
+      "name": "Revisión de exposición virtual y en vivo",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31551840/",
+      "by": "Frontiers in Psychology",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Results: Nine studies ( n = 371) were included, four on Specific Phobia, three on Social Phobia, and two on Agoraphobia.",
+        "The comparison of VR to in vivo exposure revealed a small, but non-significant effect size favoring in vivo ( g = -0.20).",
+        "Specifically, effect sizes for Specific Phobia ( g = -0.15) and Agoraphobia ( g = -0.01) were non-significant, only for Social Phobia we found a significant effect size favoring in vivo ( g = - 0.50 )."
+      ]
+    },
+    {
+      "id": "efectos",
+      "name": "Revisión de efectos adversos",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37145841/",
+      "by": "JMIR Mental Health",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Of 73 studies meeting the inclusion criteria, 7 reported worsening clinical symptoms or an increased fall risk.",
+        "Another 21 studies reported \"no adverse effects\" but failed to identify obvious adverse effects, mainly cybersickness, documented in their results.",
+        "More concerningly, 45 of the 73 studies made no mention of adverse effects whatsoever."
+      ]
+    },
+    {
+      "id": "ia",
+      "name": "Revisión de IA en la exposición virtual",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039931/",
+      "by": "Translational Psychiatry",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "After screening 377 records, 23 articles were included for full review.",
+        "In the primary analysis (Low/Medium RoB ML studies), five out of eleven studies involved therapists or patients in goal setting, design, or evaluation (~45%).",
+        "This pattern underscores that higher-quality ML studies more often integrate clinical perspectives, while High RoB studies were entirely “out-of-the-loop.” Primary-analysis studies reported modest gains over clinical baselines for outcome prediction (often ~0.60–0.63 accuracy; variable AUROCs depending on multimodal inputs), with between-site generalizability frequently limited.",
+        "Four areas could be prioritized as future directions for research: (i) the creation of large, multi-site datasets for robust ML models, (ii) the development of theory-driven AI that automates expectancy violation and stimulus variability, (iii) conducting head-to-head trials comparing AI-enabled VRET with traditional VRET and (iv) supporting transdisciplinary collaboration through research that involves clinicians, engineers, ethicists, and patient advocates.",
+        "State classification/biofeedback is feasible across several sensors but requires external validation and diversity to ensure equity. fMRI-based neurofeedback frameworks are promising but resource-intensive.",
+        "Findings are best viewed as technical proofs-of-concept rather than clinically actionable evidence."
+      ]
+    }
+  ]
+}

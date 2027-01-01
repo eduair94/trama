@@ -8,7 +8,16 @@ import { absolute } from '@/lib/site';
  * filters only one at a time; each topic of the news, each kind of /temas and each kind of treatment keeps its pages, which hold other
  * stories.
  */
-const MIXES = ['/investigacion/trabajos?', '/contacto?', '/profesionales/aportar?', '/trabajo?', '/buscar?', '/*?*&'];
+const MIXES = [
+  '/investigacion/trabajos?',
+  '/investigacion/ia/estudios?',
+  '/investigacion/ia/resultado-positivo?',
+  '/contacto?',
+  '/profesionales/aportar?',
+  '/trabajo?',
+  '/buscar?',
+  '/*?*&',
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {

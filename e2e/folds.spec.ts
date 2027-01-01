@@ -21,6 +21,8 @@ const PAGES = [
   '/datos',
   '/psiquiatras/mapa',
   '/investigacion/trabajos',
+  '/investigacion/ia/usos',
+  '/investigacion/ia/tesis',
   '/investigacion/en-la-practica/servicios',
   '/profesionales',
 ];

@@ -1,3 +1,7 @@
+import { CHECKS, RULES } from '@/content/ai-checks';
+import { AI_CONCLUSIONS } from '@/content/ai-conclusions';
+import { PROPOSALS } from '@/content/ai-thesis';
+import { USES } from '@/content/ai-uses';
 import { ALSO_NAMED } from '@/content/also-named';
 import { APPS } from '@/content/apps';
 import { BENEFITS } from '@/content/benefits';
@@ -117,6 +121,19 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/trabajar-con-un-trastorno': [employment, 'empleo laburo portal bolsa de trabajo inclusion laboral discapacidad psicosocial'],
   '/trabajo': [PROFESSIONS, JOB_KINDS, 'empleo laburo llamado concurso vacante suplencia cargo puesto oferta laboral bolsa de trabajo'],
   '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista costo'],
+  '/investigacion/ia': [
+    'inteligencia artificial ia vision por computadora vision aumentada realidad aumentada realidad virtual chatbot camaras',
+  ],
+  '/investigacion/ia/usos': USES.map(({ title, short }) => [title, short]),
+  '/investigacion/ia/antes-de-usar': [CHECKS.map(({ ask }) => ask), RULES.map(({ name }) => name), 'comprar software proveedor evaluacion'],
+  '/investigacion/ia/resultado-positivo': [
+    'sensibilidad especificidad falso positivo falsa alarma valor predictivo tamizaje screening test',
+  ],
+  '/investigacion/ia/tesis': [
+    PROPOSALS.map(({ title }) => title),
+    'bibliografia zotero tesis monografia maestria doctorado metodologia comite de etica',
+  ],
+  '/investigacion/ia/conclusiones': AI_CONCLUSIONS.map(({ title }) => title),
 };
 
 const build = (): Entry[] => [
