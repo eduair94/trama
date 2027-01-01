@@ -31,12 +31,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return pageMetadata(MEDICINES_PATH, { index: !Object.keys(filtersFrom(await searchParams)).length });
 }
 
-const COLUMNS = [
-  { label: 'Medicamento', text: true },
-  { label: 'Registros en la lista' },
-  { label: 'Formulario', text: true },
-  { label: 'Dosis declaradas en 2018' },
-];
+const COLUMNS = [{ label: 'Medicamento', text: true }, { label: 'Registros en la lista' }, { label: 'Formulario', text: true }];
 const inSpanish = (value: number) => value.toLocaleString('es-UY');
 
 /** Its name and what its columns do not say. */
@@ -65,7 +60,6 @@ const rowOf = (medicine: Medicine): Cell[] => [
     show: medicine.formulary ? LEVELS[medicine.formulary] : 'No lo encontramos',
     value: medicine.formulary ? LEVELS[medicine.formulary] : null,
   },
-  { show: medicine.used === undefined ? 'Sin dato' : inSpanish(medicine.used), value: medicine.used ?? null },
 ];
 
 const HowToRead = () => (
@@ -86,12 +80,8 @@ const HowToRead = () => (
         <dt className="font-bold">Formulario</dt>
         <dd>La lista que los prestadores tienen que cubrir. Dice quién puede indicar cada medicamento fuera de una internación.</dd>
       </div>
-      <div>
-        <dt className="font-bold">Dosis declaradas en 2018</dt>
-        <dd>Dosis diarias por cada 1.000 habitantes. Sólo se conoce para 17 medicamentos.</dd>
-      </div>
     </dl>
-    <Sources sources={[LIST, ...FORMULARY, ...MEANINGS.cobertura.sources, USE]} />
+    <Sources sources={[LIST, ...FORMULARY, ...MEANINGS.cobertura.sources]} />
   </Box>
 );
 
@@ -103,18 +93,20 @@ function Use() {
   const used = mostUsed().slice(0, NINE_IN_TEN);
   const studies = worksWith(LOCAL_USE.map(({ id }) => id));
   return (
-    <Section id="uso" title="Cuáles declararon más las farmacias" className="mt-6 md:mt-8">
-      <p className="max-w-text">
-        Estos {NINE_IN_TEN} medicamentos sumaron el 90% de las dosis que las farmacias declararon al MSP entre enero y octubre de 2018. En
-        negro, las benzodiacepinas.
-      </p>
-      <Bars
-        wide
-        rows={used.map(({ name, used: value, slug }) => ({ label: name, value: value!, strong: BENZODIAZEPINES.has(slug) }))}
-        format={inSpanish}
-      />
-      <Small muted>Dosis diarias por cada 1.000 habitantes.</Small>
-      <Sources sources={[USE]} />
+    <>
+      <Section id="uso" title="Cuáles declararon más las farmacias">
+        <p className="max-w-text">
+          Estos {NINE_IN_TEN} medicamentos sumaron el 90% de las dosis que las farmacias declararon al MSP entre enero y octubre de 2018.
+          Resaltamos las benzodiacepinas.
+        </p>
+        <Bars
+          wide
+          rows={used.map(({ name, used: value, slug }) => ({ label: name, value: value!, strong: BENZODIAZEPINES.has(slug) }))}
+          format={inSpanish}
+        />
+        <Small muted>Dosis diarias por cada 1.000 habitantes.</Small>
+        <Sources sources={[USE]} />
+      </Section>
       <Section level={3} title="Estas cifras se quedan cortas, y el orden puede estar mal">
         <p className="max-w-text">
           Informó el 49% de las farmacias. Un estudio contó las benzodiacepinas que entregaron siete instituciones ese mismo año, con el 65%
@@ -143,13 +135,13 @@ function Use() {
             <li key={work.id} className="stack">
               <p>{LOCAL_USE.find(({ id }) => id === work.id)!.adds}</p>
               <Small>
-                <Inside href={workPath(work)}>{work.title}</Inside>, {work.year}
+                <Inside href={workPath(work)}>{work.title.replace(/\.$/, '')}</Inside>, {work.year}
               </Small>
             </li>
           ))}
         </ul>
       </Section>
-    </Section>
+    </>
   );
 }
 
