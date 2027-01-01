@@ -21,6 +21,7 @@ const PAGES = [
   '/datos',
   '/psiquiatras/mapa',
   '/investigacion/trabajos',
+  '/investigacion/en-la-practica/servicios',
   '/profesionales',
 ];
 /** The spaces of `Details`, in px. The same numbers are in app/globals.css, by `.fold`. */

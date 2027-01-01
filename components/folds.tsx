@@ -6,6 +6,21 @@ import { pageOf } from '@/lib/pressed';
 
 /** The lines that open (`Details`) of the page on the screen. */
 const folds = () => [...document.querySelectorAll<HTMLDetailsElement>('main details')];
+/** Opens or closes them without the movement: nobody pressed them. */
+const turn = (changed: HTMLDetailsElement[]) => {
+  for (const fold of changed) {
+    fold.dataset.still = '';
+    fold.open = !fold.open;
+  }
+  return setTimeout(() => changed.forEach((fold) => delete fold.dataset.still), 100);
+};
+/** A link to a line that opens leads to what it holds. Without JavaScript it leads to the line, closed. */
+const openPlace = () => {
+  const fold = document.getElementById(window.location.hash.slice(1));
+  if (!(fold instanceof HTMLDetailsElement) || fold.open) return;
+  turn([fold]);
+  return fold;
+};
 /** What an entry of the history keeps of its page: the folds that are open, by their place, and how far down the reader was. */
 interface Left {
   folds: number[];
@@ -17,7 +32,7 @@ const entry = (): Entry => window.history.state;
 const write = (state: Entry) => window.history.replaceState(state, '');
 
 /**
- * Back is the page as the reader left it. The browser remembers how far down they were, but a page that is drawn again
+ * A link to a fold opens it, and back is the page as the reader left it. The browser remembers how far down they were, but a page that is drawn again
  * has its folds closed, so at that height there was another text. It is kept in the entry of the history and nowhere
  * else: it goes away with it, and never leaves the browser.
  */
@@ -48,6 +63,7 @@ export function KeepFolds() {
     };
     const controller = new AbortController();
     window.addEventListener('popstate', adopt, { signal: controller.signal });
+    window.addEventListener('hashchange', openPlace, { signal: controller.signal });
     window.addEventListener('hashchange', keep, { signal: controller.signal });
     // On their way down: a toggle does not go up to the document.
     for (const event of ['toggle', 'scrollend', 'click'])
@@ -61,19 +77,19 @@ export function KeepFolds() {
     const now = entry();
     drawn.current = { page: pageOf(window.location), entry: now };
     const left = now?.left;
-    if (!left) return;
+    if (!left) {
+      // The last ones could not reach the top of the window while they were closed.
+      openPlace()?.scrollIntoView({ behavior: 'instant' });
+      return;
+    }
     const changed = folds().filter((fold, index) => fold.open !== left.folds.includes(index));
     // When the browser loads the page, it goes by itself to where the reader was, unless the page has another height.
     if (isFirst && !changed.length) return;
-    for (const fold of changed) {
-      fold.dataset.still = '';
-      fold.open = !fold.open;
-    }
+    const timer = turn(changed);
     const goBack = () => window.scrollTo({ top: left.top, behavior: 'instant' });
     goBack();
     // The browser may go by itself to where it thinks the reader was, just after this.
     const frame = requestAnimationFrame(goBack);
-    const timer = setTimeout(() => changed.forEach((fold) => delete fold.dataset.still), 100);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timer);

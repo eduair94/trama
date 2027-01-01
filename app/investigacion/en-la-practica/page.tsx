@@ -1,7 +1,7 @@
 import { Doors, HelpBox, Report, WayList } from '@/components/blocks';
-import { FirmMark } from '@/components/practice';
+import { FirmLegend } from '@/components/practice';
 import { Box, Columns, Day, Footnote, Heading, Inside, Section } from '@/components/ui';
-import { FIRMNESS, firmnessKeys, NO_ACTION, PLACES, placeKeys, PRACTICE_CHECKED_ON } from '@/content/practice';
+import { NO_ACTION, PLACES, placeKeys, PRACTICE_CHECKED_ON } from '@/content/practice';
 import { staticMetadata } from '@/lib/metadata';
 import { actionPath, ALL_ACTIONS, LEADING, placePath, PRACTICE, REASONS } from '@/lib/practice';
 import { WORKS, worksAddress } from '@/lib/research';
@@ -46,18 +46,7 @@ export default function Practice() {
               <p>
                 Que muchos trabajos digan lo mismo no alcanza. Lo que más pesa es que alguien lo haya hecho en Uruguay y lo haya comparado.
               </p>
-              <dl className="space-y-3">
-                {firmnessKeys.map((firm) => (
-                  <div key={firm}>
-                    <dt>
-                      <FirmMark firm={firm} />
-                    </dt>
-                    <dd>
-                      {FIRMNESS[firm].means} Son {ALL_ACTIONS.filter((action) => action.firm === firm).length} de {ALL_ACTIONS.length}.
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <FirmLegend actions={ALL_ACTIONS} />
             </Box>
             <Box title="Seguir leyendo">
               <p>

@@ -166,3 +166,63 @@ for (const [how, away] of [
     await page.goto(path);
     await expect(folds.nth(4)).not.toHaveAttribute('open');
   });
+
+test('a link to an action opens it, and its steps come with what to be careful with', async ({ page }) => {
+  await page.goto(LONG);
+  // Closed, nothing below the last one lets it reach the top of the window.
+  const last = `#${await page.locator('main section li > details').last().getAttribute('id')}`;
+  for (const arrive of [
+    () => page.goto('/datos').then(() => page.goto(LONG + last)),
+    // Without loading the page again, as from the page of a work.
+    async () => {
+      await page.goto('/investigacion/en-la-practica');
+      await page.waitForLoadState('networkidle');
+      const link = page.locator(`main a[href^="${LONG}#"]`).first();
+      await link.click();
+      await page.waitForURL((url) => url.pathname === LONG && url.hash !== '');
+    },
+  ]) {
+    await arrive();
+    await page.waitForTimeout(600);
+    const action = page.locator(new URL(page.url()).hash);
+    await expect(action).toHaveAttribute('open', '');
+    await expect(action.getByRole('heading', { name: 'Cómo hacerlo' })).toBeVisible();
+    await expect(action.getByRole('heading', { name: 'Qué tener en cuenta' })).toBeVisible();
+    const top = await action.evaluate((fold) => fold.getBoundingClientRect().top);
+    expect(top).toBeGreaterThan(40);
+    expect(top).toBeLessThan(160);
+    await expect(page.locator('main section li > details[open]')).toHaveCount(1);
+  }
+});
+
+test('back to an action that the reader closed leaves it closed', async ({ page }) => {
+  await page.goto(LONG);
+  const id = await page.locator('main section li > details').nth(4).getAttribute('id');
+  await page.goto(`${LONG}#${id}`);
+  await page.waitForLoadState('networkidle');
+  const action = page.locator(`#${id}`);
+  await expect(action).toHaveAttribute('open', '');
+  await action.locator('> summary').click();
+  await expect(action).not.toHaveAttribute('open');
+  await page.waitForTimeout(500);
+  await page
+    .locator('footer a[href="/datos"]')
+    .first()
+    .evaluate((link: HTMLElement) => link.click());
+  await page.waitForURL((url) => url.pathname === '/datos');
+  await page.goBack();
+  await page.waitForURL((url) => url.pathname === LONG);
+  await page.waitForTimeout(600);
+  await expect(action).not.toHaveAttribute('open');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('an action opens with a press', async ({ page }) => {
+    await page.goto(LONG);
+    const action = page.locator('main section li > details').first();
+    await expect(action.getByRole('heading', { name: 'Cómo hacerlo' })).toBeHidden();
+    await action.locator('> summary').click();
+    await expect(action.getByRole('heading', { name: 'Cómo hacerlo' })).toBeVisible();
+  });
+});

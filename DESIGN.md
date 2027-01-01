@@ -119,9 +119,15 @@ be wrong and what it is good for. The conclusion is marked as ours, because nobo
 
 ## What can be done with the research
 
-One white sheet for each action (`ActionCard`): what to do, how firm it is, the steps beside what to be careful with, and the
-works in a fold. Firmness is three steps of a stair, filled from one to three, always with its words: it is not a score, and no
-colour says it. What to be careful with is never folded nor smaller than the steps.
+A list that is read by its titles: one line for each action (`ActionFold`), with what to do and how firm it is, by subject
+and the firmest first. Thirty whole actions one under the other were 34,000 px on a phone (2027-01-01), and nobody saw what
+there was. A press opens one in its place: the steps, numbered on one line (`Numbered joined`); then, on a tint, what to be
+careful with; then the works, in a fold of their own. What to be careful with opens with the steps, never in a fold apart nor
+smaller than them. A link to an action opens it (`components/folds.tsx`).
+
+The stepper is a list and not a form: it has no state, no "next" and no script, and all its steps are in sight. Firmness is
+three steps of a stair, filled from one to three, always with its words: it is not a score, and no colour says it. What each
+mark means is a line over the list (`FirmLegend`).
 
 ## What goes first
 

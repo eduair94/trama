@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HelpBox, PageIndex, Report, Ways } from '@/components/blocks';
-import { ActionList } from '@/components/practice';
-import { Box, Columns, Day, Footnote, Heading, Inside, Section } from '@/components/ui';
+import { ActionList, FirmLegend } from '@/components/practice';
+import { Box, Columns, Day, Details, Footnote, Heading, Inside, Section } from '@/components/ui';
 import { firmnessKeys, PLACES, placeKeys, PRACTICE_CHECKED_ON } from '@/content/practice';
 import { pageMetadata } from '@/lib/metadata';
 import { ALL_ACTIONS, isPlace, placePath, PRACTICE } from '@/lib/practice';
@@ -25,18 +25,20 @@ export default async function PlacePage({ params }: Props) {
   const actions = ALL_ACTIONS.filter(({ place }) => place === lugar).sort(
     (a, b) => firmnessKeys.indexOf(a.firm) - firmnessKeys.indexOf(b.firm),
   );
+  const parts = Object.entries(topics).map(([topic, label]) => ({ topic, label, own: actions.filter((action) => action.topic === topic) }));
   return (
     <>
       <Heading title={title} trail={{ section: PRACTICE, label: 'En la práctica', path: placePath(lugar) }} tone="black" symbol={symbol}>
         <p>
-          {detail} {plural(actions.length, 'acción sale', 'acciones salen')} de leer juntos trabajos hechos en Uruguay.
+          {detail} {plural(actions.length, 'acción sale', 'acciones salen')} de leer juntos trabajos hechos en Uruguay. Abrí una para ver
+          cómo se hace, qué tener en cuenta y en qué estudios se basa.
         </p>
       </Heading>
       <Columns
         first={
           <>
             <HelpBox />
-            <PageIndex sections={topics} />
+            <PageIndex sections={Object.fromEntries(parts.map(({ topic, label, own }) => [topic, `${label} (${own.length})`]))} />
           </>
         }
         aside={
@@ -58,9 +60,12 @@ export default async function PlacePage({ params }: Props) {
           </>
         }
       >
-        {Object.entries(topics).map(([topic, label]) => (
+        <Details summary="Qué quiere decir la marca de cada acción">
+          <FirmLegend />
+        </Details>
+        {parts.map(({ topic, label, own }) => (
           <Section key={topic} id={topic} title={label}>
-            <ActionList actions={actions.filter((action) => action.topic === topic)} />
+            <ActionList actions={own} />
           </Section>
         ))}
         <Footnote>
