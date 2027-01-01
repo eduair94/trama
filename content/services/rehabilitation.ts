@@ -133,7 +133,7 @@ export const REHABILITACION: Service[] = [
       'Tiene tres programas: el Hogar Protegido, las Residencias Asistidas y la Casa de Medio Camino Los Olivos. Suman 74 lugares en cinco sedes.',
       'El Hogar Protegido tiene lugar para 36 personas y equipo las 24 horas. Abrió en 2002.',
       'Las tres Residencias Asistidas son para quienes ya hicieron su proceso en el hogar: viven en grupo, con más autonomía y un mínimo de apoyo.',
-      'El MIDES abrió en 2024 una casa de medio camino en el barrio Capurro, con 20 lugares y fondos públicos. La coordinadora de este centro participó de la inauguración. La estadía va de seis meses a dos años.',
+      'Los Olivos abrió en 2024 por un convenio con el MIDES, con fondos públicos. Tiene 20 lugares, para personas en situación de calle con problemas de salud mental. La estadía va de seis meses a dos años.',
       'Lo lleva adelante una congregación religiosa católica.',
     ],
     offers: ['Hogar de medio camino las 24 horas', 'Residencias con apoyo', 'Enfermería y seguimiento profesional', 'Comidas'],
@@ -141,7 +141,7 @@ export const REHABILITACION: Service[] = [
       'Reciben a personas del sistema público y del privado.',
       'A las Residencias Asistidas se llega después de pasar por el Hogar Protegido.',
       'Se empieza por teléfono o por WhatsApp, y ahí coordinan una entrevista. Según su página, no piden requisitos previos.',
-      'A la casa de medio camino del MIDES deriva un equipo del MIDES junto con Trabajo Social del Hospital Vilardebó.',
+      'A Los Olivos no se entra por tu cuenta: deriva un equipo del MIDES junto con Trabajo Social del Hospital Vilardebó.',
     ],
     places: [
       {
@@ -153,6 +153,7 @@ export const REHABILITACION: Service[] = [
         name: 'Casa de Medio Camino Los Olivos',
         address: 'Larrobla 977',
         department: 'Montevideo',
+        note: 'Sólo con una derivación del MIDES y del Hospital Vilardebó.',
       },
     ],
     phones: [
@@ -607,7 +608,7 @@ export const REHABILITACION: Service[] = [
       'Para llegar al equipo de salud mental de ASSE, consultá en tu policlínica. Te deriva el equipo de atención básica o la emergencia.',
       'En Salto, un equipo del centro evalúa después cada pedido. En Melo, un grupo de profesionales evalúa a quienes llegan de otros servicios de salud.',
       'Si te atendés en una mutualista, preguntá antes en el centro. Fray Bentos recibe solo a usuarios de ASSE, según un informe de 2024.',
-      'ASSE informó sobre sus centros de todo el país en 2012 y 2013. El 15 % de los usuarios se atendía en una mutualista.',
+      'ASSE informó sobre sus centros de todo el país en 2012 y 2013. Al 15 % de los usuarios lo había derivado una mutualista, contando los centros de Montevideo.',
     ],
     cost: 'El Caminante, en Colonia, es gratuito para usuarios de ASSE, según una nota de prensa de 2020. De los otros centros no encontramos el costo publicado. Preguntalo al llamar.',
     places: [
@@ -698,7 +699,7 @@ export const REHABILITACION: Service[] = [
             number: '4225 0481',
           },
         ],
-        note: 'Confirmá la dirección por teléfono. La de 25 de Mayo es de 2019 y el registro del MIDES, sin fecha, dice Colonia esquina Simón del Pino. En 2019 tenía teatro, música, huerta y educación física. Un convenio de ese año previó atender ahí a usuarios de AMDM y CRAME. En octubre de 2025 sus usuarios participaron de una jornada.',
+        note: 'Confirmá la dirección por teléfono. La de 25 de Mayo es de 2019 y el registro del MIDES, sin fecha, dice Colonia esquina Simón del Pino. En 2019 tenía teatro, música y educación física. Un convenio de ese año previó atender ahí a usuarios de AMDM y CRAME. En octubre de 2025 sus usuarios participaron de una jornada.',
       },
       {
         name: 'Centro Diurno Psicosocial Mi Casita',
@@ -708,7 +709,7 @@ export const REHABILITACION: Service[] = [
         phones: [
           {
             number: '4562 3512',
-            note: 'es también el teléfono del centro de salud de ASSE',
+            note: 'es también el teléfono del hospital: pedí por Mi Casita',
           },
         ],
         note: 'Según un informe de 2024, recibe solo a usuarios de ASSE, derivados desde el hospital. Tenía 12 horas de taller por semana. Lo gestiona una asociación de familiares y vecinos, con personal de ASSE. Está en el local del centro de salud.',
@@ -733,7 +734,7 @@ export const REHABILITACION: Service[] = [
             number: '4734 2480',
           },
         ],
-        note: 'La prensa local da la dirección como Viera 179. En 2015 tenía trabajos manuales, tejido, educación física, psicoeducación y rehabilitación cognitiva. El psiquiatra tratante pide el lugar. En 2024 tuvo clases de la ANEP.',
+        note: 'La prensa local da la dirección como Viera 179. En 2015 tenía trabajos manuales, trabajo en tela, educación física, psicoeducación y rehabilitación cognitiva. El psiquiatra tratante pide el lugar. En 2024 tuvo clases de la ANEP.',
       },
       {
         name: 'Centro Amanecer',
@@ -763,7 +764,7 @@ export const REHABILITACION: Service[] = [
             other: true,
           },
         ],
-        note: 'No pudimos confirmar la dirección: preguntala al equipo, en Florencio Sánchez 204. El registro del MIDES lo llama Ciudadela y lo ubica en Eusebio Giménez. En esa calle está el Ciudadela de Soriano, que es un servicio de drogas. El hospital publicó en diciembre de 2026 que acompaña procesos de rehabilitación psicosocial.',
+        note: 'No pudimos confirmar la dirección: preguntala al equipo, en Florencio Sánchez 204. Un informe de ASSE de 2013 lo ubica en Sánchez esquina Pedro González. El registro del MIDES lo llama Ciudadela y lo ubica en Eusebio Giménez. En esa calle está el Ciudadela de Soriano, que es un servicio de drogas. El hospital publicó en diciembre de 2026 que acompaña procesos de rehabilitación psicosocial.',
       },
       {
         name: 'Centro de Rehabilitación Tacuarembó',
@@ -780,7 +781,7 @@ export const REHABILITACION: Service[] = [
             other: true,
           },
         ],
-        note: 'Solo lo encontramos en el registro del MIDES, que no tiene fecha. Llamá antes de ir.',
+        note: 'Lo nombran el registro del MIDES, que no tiene fecha, y un informe de ASSE de 2013, que lo ubica en 18 de Julio y Jaime Ross. Llamá antes de ir.',
       },
     ],
     phones: [],
@@ -1320,12 +1321,12 @@ export const REHABILITACION: Service[] = [
       'Si se paga por el trabajo en los espacios laborales y cuánto',
     ],
     caveat:
-      'Su página no abrió en diciembre de 2026. Los requisitos salen de una copia de septiembre de 2025. Ese mismo diciembre estaba en la lista del BPS, con el teléfono 2901 3099. Llamá antes de ir.',
+      'Su página no abrió en diciembre de 2026. Los requisitos salen de una copia de marzo de 2025. Ese mismo diciembre estaba en la lista del BPS, con el teléfono 2901 3099. Llamá antes de ir.',
     checkedOn: '2026-12-31',
     sources: [
       {
-        name: 'Centro Psicosocial Montevideo, copia de su página de septiembre de 2025',
-        url: 'https://web.archive.org/web/20250926010252/https://centromontevideo.uy/',
+        name: 'Centro Psicosocial Montevideo, copia de su página de marzo de 2025',
+        url: 'https://web.archive.org/web/20250323004929/https://centromontevideo.uy/',
       },
       { name: 'MIDES, Guía Nacional de Recursos, Centro Montevideo', url: 'https://guiaderecursos.mides.gub.uy/106948/trees' },
       {
@@ -1463,9 +1464,14 @@ export const REHABILITACION: Service[] = [
     ],
     phones: [
       {
+        number: '4554 5456',
+      },
+      {
         number: '098 955 141',
+        note: 'está en su Instagram, pero el BPS se lo da a otro centro, CEGADU',
       },
     ],
+    mail: 'institutorehabilitacionepi@gmail.com',
     site: 'https://www.instagram.com/epi_nueva_helvecia/',
     hours: 'Talleres los lunes, miércoles y viernes, según una nota de abril de 2025. No encontramos el horario.',
     unknowns: [
@@ -1508,10 +1514,7 @@ export const REHABILITACION: Service[] = [
         name: 'Helvecia, EPI presentó la residencia, septiembre de 2023',
         url: 'https://helvecia.com.uy/2023/09/20/epi-presento-detalles-de-la-construccion-de-la-residencia-para-sus-usuarios/',
       },
-      {
-        name: 'BPS, lista de instituciones para la ayuda extraordinaria',
-        url: 'https://www.bps.gub.uy/bps/file/22435/1/instituciones-discapacidad-ayex-en-rni..pdf',
-      },
+      AYEX_LIST,
     ],
   },
   {
