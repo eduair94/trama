@@ -233,10 +233,10 @@ const gluedButtons = () => {
     return gap < 8 && gap > -20 ? [`${gap}px: ${button.textContent}`] : [];
   });
 };
-/** Px from one row of a list of links to the next, and from that list to the text above it or the button under it. */
-const ROWS = { between: 8, around: 12 };
+/** Px from the text to a list of links, from one of its rows to the next, and from the last one to the button under it. */
+const ROWS = { above: 10, between: 8, below: 12 };
 /** Lists of rows that break their rhythm, or whose words are out of line with those of the button under them. */
-const unevenRows = ({ between, around }: typeof ROWS) =>
+const unevenRows = ({ above: before, between, below: after }: typeof ROWS) =>
   [...document.querySelectorAll<HTMLElement>('main .ways')]
     .filter((list) => list.checkVisibility())
     .flatMap((list) => {
@@ -248,11 +248,11 @@ const unevenRows = ({ between, around }: typeof ROWS) =>
         .map((row, at): [is: number, should: number, where: string] => [gap(rows[at]!, row), between, 'between rows']);
       const isInStack = list.parentElement!.matches('.stack');
       const above = list.previousElementSibling;
-      if (isInStack && above) found.push([gap(above, list), around, 'above the list']);
+      if (isInStack && above) found.push([gap(above, list), above.matches('h2, h3, h4') ? after : before, 'above the list']);
       const below = list.nextElementSibling;
       const button = below?.matches('.action') ? below : below?.querySelector(':scope > .action');
       if (isInStack && button) {
-        found.push([gap(list, button), around, 'from the list to its button']);
+        found.push([gap(list, button), after, 'from the list to its button']);
         found.push([Math.round(wordsOf(button)), Math.round(wordsOf(rows[0]!.querySelector('.way')!)), 'left edge of the words']);
       }
       return found

@@ -1371,10 +1371,14 @@ html:has(.reader-bar) {
     margin-top: --spacing(5);
   }
   /*
-   * What is pressed is not one more line of what is above it: a button, a line of them or a list of rows, always the same
-   * space, which is also the one between two buttons and the one after a title. Only `.filters` brings its own.
+   * What is pressed is not one more line of what is above it: a button, a line of them or a list of rows. After a title, the
+   * space is the one of titles, and `.filters` brings its own.
    */
   .stack > :where(:not(.filters, h1, h2, h3, h4, h5, dt)) + :is(.action, .ways, :has(> .action)) {
+    margin-top: --spacing(2.5);
+  }
+  /* A list may end in the edge of a row, without the air that the last line of a text brings: as between two buttons. */
+  .stack > :is(ul, ol) + :is(.action, :has(> .action)) {
     margin-top: --spacing(3);
   }
   .stack > :is(h1, h2, h3, h4, h5, dt) + * {
