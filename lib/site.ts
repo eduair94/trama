@@ -34,6 +34,7 @@ export const SECTIONS = [
     links: [
       { href: '/que-hacer', label: 'Qué hacer', about: 'Paso a paso en una crisis, para vos o tu familia' },
       { href: '/servicios', label: 'Servicios', about: 'Centros, clínicas, atención pública y grupos' },
+      { href: '/rehabilitacion', label: 'Rehabilitación', about: 'Qué centros hay, cuánto cuestan y cómo entrar gratis' },
       { href: '/internacion', label: 'Internación', about: 'Clínicas y hospitales, fotos y convenios' },
       { href: '/psiquiatras', label: 'Psiquiatras', about: 'Dónde trabajan y cuánto cuesta la consulta' },
       { href: '/adicciones', label: 'Adicciones', about: 'Por dónde empezar, teléfonos y grupos' },
@@ -49,6 +50,7 @@ export const SECTIONS = [
     symbol: 'ley',
     links: [
       { href: '/beneficios', label: 'Beneficios', about: 'Boletos, subsidios, pensiones y cuidados' },
+      { href: '/trabajar-con-un-trastorno', label: 'Trabajar con un trastorno', about: 'Portales, cupos y quién te acompaña' },
       { href: '/guia', label: 'Derechos y trámites', about: 'Internación, historia clínica, licencias y recetas' },
       { href: '/ley-de-salud-mental', label: 'Ley de Salud Mental', about: 'Qué dice, en palabras simples' },
     ],

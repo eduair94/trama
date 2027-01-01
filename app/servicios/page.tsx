@@ -17,6 +17,7 @@ import {
   KINDS,
   ONLINE,
   PEOPLE,
+  REHABILITATION,
   unsureServices,
   WHERE,
   titleOf,
@@ -29,7 +30,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   if (!isOwnPage(filters)) return pageMetadata('/servicios', { index: !Object.keys(filters).length });
   const kind = lone(filters.tipo);
   return pageMetadata('/servicios', {
-    canonical: addressOf(filters),
+    canonical: kind === 'rehabilitacion' ? REHABILITATION : addressOf(filters),
     title: titleOf(filters),
     description: clip(
       kind
@@ -74,6 +75,7 @@ export default async function Services({ searchParams }: { searchParams: Search 
       <WayList
         ways={[
           ['/ayuda#atenderte', 'Cómo pedirla y en cuánto tiempo'],
+          ['/rehabilitacion', 'Rehabilitación: cuánto cuesta cada centro y cómo entrar gratis'],
           ['/internacion', 'Clínicas y hospitales con internación: fotos, opiniones y convenios'],
           ['/psiquiatras', 'Lista de psiquiatras, con título comprobado'],
           ['/recursos', 'Webs oficiales y otras para informarse'],

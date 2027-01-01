@@ -228,8 +228,10 @@ export const isOwnPage = (filters: Filters) => {
   if (Object.values(filters).some((chosen) => typeof chosen !== 'string')) return false;
   return !more.length && (only === 'tipo' || only === 'gratis' || (only === 'donde' && findServices(filters).length >= 3));
 };
+/** The kind that has a page of its own, with what each one costs: search engines get that one. */
+export const REHABILITATION = '/rehabilitacion';
 export const FILTER_PAGES: Filters[] = [
-  ...kindKeys.map((tipo) => ({ tipo })),
+  ...kindKeys.filter((tipo) => tipo !== 'rehabilitacion').map((tipo) => ({ tipo })),
   { gratis: 'si' as const },
   ...WHERE.map((donde) => ({ donde })),
 ].filter(isOwnPage);

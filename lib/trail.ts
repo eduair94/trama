@@ -18,6 +18,7 @@ const KINDS: Partial<Record<PagePath, string>> = {
   '/seguimiento': LIST,
   '/tratamientos': LIST,
   '/servicios': LIST,
+  '/rehabilitacion': LIST,
   '/internacion': LIST,
   '/psiquiatras': LIST,
   '/adicciones': LIST,

@@ -430,7 +430,7 @@ export const MONEY: Benefit[] = [
       'Esperá la evaluación del equipo técnico.',
       'Renová antes de que venza.',
     ],
-    cost: 'Timbre profesional de $ 170 en el formulario y los informes, valor de agosto de 2026. ASSE y el Hospital de Clínicas no lo necesitan.',
+    cost: 'Timbre profesional de $ 180 en el formulario y los informes, valor de 2026. ASSE y el Hospital de Clínicas no lo necesitan.',
     ifDenied:
       'Pedí la resolución por escrito y presentá el recurso de revocación dentro de los 10 días hábiles de la notificación. La guía con el psiquiatra explica cómo.',
     phones: [
@@ -444,9 +444,11 @@ export const MONEY: Benefit[] = [
       },
     ],
     link: 'https://www.bps.gub.uy/11436/',
-    unknowns: ['No verificamos qué institutos de la lista trabajan con salud mental de adultos.'],
+    unknowns: [
+      'La lista del BPS no dice a quién atiende cada instituto. Sabemos que Sur Palermo, en Montevideo, trabaja con salud mental de adultos.',
+    ],
     caveat: 'No se pueden cobrar juntas la ayuda de instituto y la de transporte, salvo resolución del Directorio.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-31',
     sources: [
       {
         name: 'BPS, solicitud de ayuda extraordinaria',

@@ -3,7 +3,8 @@ import { RUN_BY, whereOf, type Service, type ServicePhone } from '@/lib/services
 import { OpenCase } from './centre';
 import { Entries, Entry, Phone, Small, TitleLink } from './ui';
 
-export const ServiceList = ({ services }: { services: Service[] }) => (
+/** `costs`: what each one costs goes in its sheet, or that we did not find it. */
+export const ServiceList = ({ services, costs }: { services: Service[]; costs?: boolean }) => (
   <Entries>
     {services.map((service) => {
       const centre = centreBySlug(service.slug);
@@ -13,6 +14,11 @@ export const ServiceList = ({ services }: { services: Service[] }) => (
             {service.name}
           </TitleLink>
           <p>{service.summary}</p>
+          {costs && (
+            <p>
+              <strong>Costo:</strong> {service.cost ?? 'no lo encontramos publicado.'}
+            </p>
+          )}
           {centre && isOpen(centre) && <OpenCase />}
           <Small muted>{[whereOf(service), RUN_BY[service.runBy], service.free && 'Gratis'].filter(Boolean).join('. ')}.</Small>
         </Entry>
