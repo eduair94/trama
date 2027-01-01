@@ -1,6 +1,6 @@
 # Trama on box13
 
-`push to main` → CI (format, types, tests, build, browser) → `trama-deploy-gate <sha>` over SSH → new release → health check, or rollback.
+`push to main` → CI (format, types, tests, build, browser) → `trama-deploy-gate` over SSH → new release → health check, or rollback. box13 builds the release while the checks run (job `prepare`), so when they pass the site only has to change to it.
 
 | Piece    | Where                                                                                           |
 | -------- | ----------------------------------------------------------------------------------------------- |

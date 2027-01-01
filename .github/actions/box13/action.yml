@@ -1,0 +1,38 @@
+name: Ask the deploy gate
+description: >
+  Sends one request to box13 over the tailnet, its only way in from GitHub. The key runs one thing there,
+  deploy/box13/trama-deploy-gate, which takes a commit that is on main and nothing else. The host key is pinned, not scanned.
+inputs:
+  request: { required: true, description: What the gate is asked }
+  settings:
+    description: KEY=VALUE lines for the gate. They go on stdin, never on a command line
+    default: ''
+  ssh-key: { required: true, description: Key pinned to the gate }
+  known-hosts: { required: true, description: Host key of box13 }
+  oauth-client-id: { required: true, description: Tailscale }
+  oauth-secret: { required: true, description: Tailscale }
+runs:
+  using: composite
+  steps:
+    - uses: tailscale/github-action@v4
+      with:
+        oauth-client-id: ${{ inputs.oauth-client-id }}
+        oauth-secret: ${{ inputs.oauth-secret }}
+        tags: tag:ci
+        ping: 100.84.47.65
+    - shell: bash
+      env:
+        REQUEST: ${{ inputs.request }}
+        SETTINGS: ${{ inputs.settings }}
+        SSH_KEY: ${{ inputs.ssh-key }}
+        KNOWN_HOSTS: ${{ inputs.known-hosts }}
+      run: |
+        umask 077
+        dir=$(mktemp -d)
+        trap 'rm -rf "$dir"' EXIT
+        printf '%s\n' "$SSH_KEY" > "$dir/key"
+        printf '%s\n' "$KNOWN_HOSTS" > "$dir/known_hosts"
+        printf '%s\n' "$SETTINGS" |
+          ssh -i "$dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$dir/known_hosts" -o ConnectTimeout=20 -o ServerAliveInterval=15 \
+            -o ServerAliveCountMax=8 root@100.84.47.65 "$REQUEST"
