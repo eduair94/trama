@@ -9,6 +9,18 @@ vi.stubEnv('TRAMA_DATA', folder);
 vi.stubEnv('SITE_URL', 'https://trama.example');
 vi.stubEnv('OPENAI_API_KEY', 'prueba');
 
+/**
+ * Each question carries the number of its test. When the detector sees danger the answer does not wait for the model, and
+ * a question already on its way could arrive during the next test and take what that one had ready.
+ */
+let turn = 0;
+const send = globalThis.fetch;
+vi.stubGlobal('fetch', (to: string, how: RequestInit = {}) => {
+  const headers = new Headers(how.headers);
+  headers.set('x-turn', String(turn));
+  return send(to, { ...how, headers });
+});
+
 /** Stands for OpenAI: what it was asked, and what it answers to each question in turn. */
 const asked: Record<string, any>[] = [];
 let script: object[] = [];
@@ -43,6 +55,7 @@ beforeAll(async () => {
       const categories = { 'self-harm': flagged, 'self-harm/intent': flagged, 'self-harm/instructions': false };
       return void response.end(JSON.stringify({ id: 'm', model: 'm', results: [{ flagged, categories }] }));
     }
+    if (request.headers['x-turn'] !== String(turn)) return void response.destroy();
     asked.push(JSON.parse(body));
     const next = script.shift();
     if (!next) {
@@ -62,9 +75,11 @@ afterAll(() => {
   server.close();
   db().close();
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
   rmSync(folder, { recursive: true, force: true });
 });
 beforeEach(() => {
+  turn++;
   asked.length = 0;
   flagged = false;
   wait = 0;
