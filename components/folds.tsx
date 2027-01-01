@@ -1,7 +1,8 @@
 'use client';
 
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { pageOf } from '@/lib/pressed';
 
 /** The lines that open (`Details`) of the page on the screen. */
 const folds = () => [...document.querySelectorAll<HTMLDetailsElement>('main details')];
@@ -10,8 +11,10 @@ interface Left {
   folds: number[];
   top: number;
 }
-const leftAt = (): Left | undefined => window.history.state?.left;
-const keep = (left: Left) => window.history.replaceState({ ...window.history.state, left }, '');
+/** `__NA` is how Next knows its own entries: it loads the whole page again for one that has a state without it. */
+type Entry = { __NA?: true; left?: Left } | null;
+const entry = (): Entry => window.history.state;
+const write = (state: Entry) => window.history.replaceState(state, '');
 
 /**
  * Back is the page as the reader left it. The browser remembers how far down they were, but a page that is drawn again
@@ -20,31 +23,48 @@ const keep = (left: Left) => window.history.replaceState({ ...window.history.sta
  */
 export function KeepFolds() {
   const place = `${usePathname()}?${useSearchParams()}`;
+  /** The page on the screen. On the way back the address changes first, and the page before is still there for a while. */
+  const drawn = useRef<{ page: string; entry: Entry }>(undefined);
+
   useEffect(() => {
-    const onToggle = ({ target }: Event) => {
-      const all = folds();
-      if (!all.includes(target as HTMLDetailsElement)) return;
-      keep({ folds: all.flatMap(({ open }, index) => (open ? [index] : [])), top: window.scrollY });
+    const isDrawn = () => pageOf(window.location) === drawn.current?.page;
+    // A link to a place in the page makes an entry that Next does not know: coming back to it from another page, it would
+    // leave that other page on the screen. It is the same page, so it gets what Next wrote for it.
+    const adopt = () => {
+      if (entry()) return;
+      if (isDrawn()) write(drawn.current!.entry);
+      else window.location.reload();
     };
-    // Where they stop, and where they press: not every browser tells the first.
-    const onPlace = () => {
-      const left = leftAt();
-      if (left && left.top !== window.scrollY) keep({ ...left, top: window.scrollY });
+    const keep = () => {
+      if (!isDrawn()) return;
+      adopt();
+      const now = entry();
+      if (!now?.__NA) return;
+      const left: Left = { folds: folds().flatMap(({ open }, index) => (open ? [index] : [])), top: window.scrollY };
+      // A browser may refuse an address that is written too often.
+      if (JSON.stringify(left) === JSON.stringify(now.left)) return;
+      drawn.current!.entry = { ...now, left };
+      write(drawn.current!.entry);
     };
     const controller = new AbortController();
+    window.addEventListener('popstate', adopt, { signal: controller.signal });
+    window.addEventListener('hashchange', keep, { signal: controller.signal });
     // On their way down: a toggle does not go up to the document.
-    const how = { capture: true, signal: controller.signal };
-    document.addEventListener('toggle', onToggle, how);
-    document.addEventListener('scrollend', onPlace, how);
-    document.addEventListener('click', onPlace, how);
+    for (const event of ['toggle', 'scrollend', 'click'])
+      document.addEventListener(event, keep, { capture: true, signal: controller.signal });
     return () => controller.abort();
   }, []);
+
   // Before the page is painted.
   useLayoutEffect(() => {
-    const left = leftAt();
+    const isFirst = !drawn.current;
+    const now = entry();
+    drawn.current = { page: pageOf(window.location), entry: now };
+    const left = now?.left;
     if (!left) return;
     const changed = folds().filter((fold, index) => fold.open !== left.folds.includes(index));
-    if (!changed.length) return;
+    // When the browser loads the page, it goes by itself to where the reader was, unless the page has another height.
+    if (isFirst && !changed.length) return;
     for (const fold of changed) {
       fold.dataset.still = '';
       fold.open = !fold.open;

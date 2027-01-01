@@ -59,12 +59,82 @@ for (const [path, to] of [
   });
 }
 
+/** Opens the list of places of a page and presses one. */
+const pressPlace = async (page: Page, place: string) => {
+  await page
+    .locator('main details')
+    .first()
+    .evaluate((index: HTMLDetailsElement) => void (index.open = true));
+  await page.locator(`main a[href="${place}"]`).filter({ visible: true }).first().click();
+  await page.waitForURL((url) => url.hash === place);
+  await page.waitForTimeout(400);
+};
+const LONG = '/investigacion/en-la-practica/servicios';
+
+test('back to a place of a page that was reached from its list is that page', async ({ page }) => {
+  await page.goto(LONG);
+  await page.waitForLoadState('networkidle');
+  const title = await page.locator('h1').textContent();
+  await pressPlace(page, '#suicidio');
+  const before = await place(page);
+  expect(before).toBeGreaterThan(600);
+  await page
+    .locator('footer a[href="/datos"]')
+    .first()
+    .evaluate((link: HTMLElement) => link.click());
+  await page.waitForURL((url) => url.pathname === '/datos');
+  await expect(page.locator('h1')).not.toHaveText(title!);
+  await page.goBack();
+  await page.waitForURL((url) => url.pathname === LONG && url.hash === '#suicidio');
+  await expect(page.locator('h1')).toHaveText(title!);
+  await page.waitForTimeout(600);
+  expect(Math.abs((await place(page)) - before)).toBeLessThanOrEqual(2);
+});
+
+test('going back between places of a page does not load it again', async ({ page }) => {
+  await page.goto(LONG);
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => void ((window as unknown as { same: true }).same = true));
+  await pressPlace(page, '#suicidio');
+  await page
+    .locator('main details')
+    .nth(3)
+    .evaluate((fold: HTMLDetailsElement) => void (fold.open = true));
+  await page.waitForTimeout(600);
+  await pressPlace(page, '#atender');
+  await page.goBack();
+  await page.waitForURL((url) => url.hash === '#suicidio');
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => 'same' in window)).toBe(true);
+});
+
+test('back to a page that has to be asked for again is where it was', async ({ page }) => {
+  await page.goto(LONG);
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => window.scrollTo({ top: 9_000, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  const before = await place(page);
+  await page
+    .locator('footer a[href="/contacto"]')
+    .first()
+    .evaluate((link: HTMLElement) => link.click());
+  await page.waitForURL((url) => url.pathname === '/contacto');
+  // Nothing of the page before is left in the memory of the router.
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await page.goBack();
+  await page.waitForURL((url) => url.pathname === LONG);
+  await expect(page.locator('main details').nth(10)).toBeAttached();
+  await page.waitForTimeout(1_200);
+  expect(Math.abs((await place(page)) - before)).toBeLessThanOrEqual(2);
+});
+
 for (const [how, away] of [
   ['through a link', async (page: Page, link: Locator) => void (await link.click())],
   ['after the browser loaded another page', async (page: Page) => void (await page.goto('/ayuda'))],
 ] as const)
   test(`back to a page with open folds, ${how}, is the same text at the same height`, async ({ page }) => {
-    const path = '/investigacion/en-la-practica/servicios';
+    const path = LONG;
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const folds = page.locator('main details');

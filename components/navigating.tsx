@@ -2,7 +2,7 @@
 
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { pressedLink, searchAddress } from '@/lib/pressed';
+import { pageOf, pressedLink, searchAddress } from '@/lib/pressed';
 import { Mark } from './symbols';
 
 /** A page that never arrives must not leave its notice on the screen. */
@@ -25,11 +25,9 @@ export function Navigating() {
     return () => clearTimeout(timer);
   }, [waiting]);
   useEffect(() => {
-    // A space can be written "+" or "%20", and it is the same page.
-    const placeOf = ({ pathname, search }: URL | Location) => `${pathname}?${new URLSearchParams(search)}`;
     const goTo = (to: URL) => {
       const here = window.location;
-      setWaiting(to.origin === here.origin && !/^\/api\/|\.\w+$/.test(to.pathname) && placeOf(to) !== placeOf(here));
+      setWaiting(to.origin === here.origin && !/^\/api\/|\.\w+$/.test(to.pathname) && pageOf(to) !== pageOf(here));
     };
     const onClick = (event: MouseEvent) => {
       const link = pressedLink(event);

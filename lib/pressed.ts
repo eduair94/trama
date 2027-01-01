@@ -7,6 +7,9 @@ const addressOf = (href: string) => {
   }
 };
 
+/** A page whatever the place in it. A space can be written "+" or "%20", and it is the same page. */
+export const pageOf = ({ pathname, search }: URL | Location) => `${pathname}?${new URLSearchParams(search)}`;
+
 /** What a click is about to open: also the links of a drawing, whose `href`, `target` and `protocol` are not those of a page link. */
 export function pressedLink(event: Event) {
   const element = event.target instanceof Element ? event.target.closest('a[href]') : null;
