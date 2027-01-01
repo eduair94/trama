@@ -85,7 +85,8 @@ for (const [how, away] of [
     await page.waitForTimeout(600);
     expect(Math.abs((await heightOf()) - before)).toBeLessThanOrEqual(2);
 
-    // Who comes in again through a link finds it as everybody does.
+    // Who comes in again finds it as everybody does. From another page: for the browser, the same address is a reload.
+    await page.goto('/ayuda');
     await page.goto(path);
     await expect(folds.nth(4)).not.toHaveAttribute('open');
   });
