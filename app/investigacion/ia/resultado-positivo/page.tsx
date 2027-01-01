@@ -138,16 +138,20 @@ export default async function PositiveResult({ searchParams }: { searchParams: S
           </p>
           <Table
             caption="Avisos correctos de cada 100, según la frecuencia"
-            columns={[
-              { label: 'Prueba', text: true },
-              { label: 'Sensibilidad' },
-              { label: 'Especificidad' },
-              ...FREQUENCIES.map((value) => ({ label: `Si lo tiene el ${value}\u00a0%` })),
-            ]}
+            columns={[{ label: 'Prueba', text: true }, ...FREQUENCIES.map((value) => ({ label: `Si lo tiene el ${value}\u00a0%` }))]}
             rows={PUBLISHED_TESTS.map(({ name, from, ...test }) => [
-              { show: <Outside href={EVIDENCE[from]!.url}>{name}</Outside>, value: name },
-              { show: show(test.sensitivity), value: test.sensitivity },
-              { show: show(test.specificity), value: test.specificity },
+              // The two words do not fit at the head of a narrow column: they go under the name.
+              {
+                show: (
+                  <>
+                    <Outside href={EVIDENCE[from]!.url}>{name}</Outside>
+                    <span className="block font-normal">
+                      Sensibilidad {show(test.sensitivity)}, especificidad {show(test.specificity)}
+                    </span>
+                  </>
+                ),
+                value: name,
+              },
               ...FREQUENCIES.map((value) => {
                 const right = outcomeOf(test, value).positive!;
                 return { show: String(Math.round(right)), value: right };
