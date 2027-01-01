@@ -23,6 +23,8 @@ export interface Step {
   /** An address to write to, shown as a link. */
   mail?: string;
   source: Source;
+  /** The page that says the rest, when one does not say it all. */
+  also?: Source;
   /** A page of the site that tells it in full. */
   more?: { href: string; label: string };
 }

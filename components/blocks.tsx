@@ -92,6 +92,13 @@ export const StepText = ({ step }: { step: Step }) => (
         {step.source.name}
       </Outside>
     </Small>
+    {step.also && (
+      <Small data-unread>
+        <Outside href={step.also.url} alone>
+          {step.also.name}
+        </Outside>
+      </Small>
+    )}
     {step.more && (
       <p>
         <Inside href={step.more.href} alone>

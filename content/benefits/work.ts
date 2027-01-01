@@ -465,7 +465,8 @@ export const WORK: Benefit[] = [
     papers: ['La constancia que tengas de las anteriores.'],
     steps: [
       'Contale a la empresa que existe este subsidio y pasale la Ley 20.506.',
-      'La empresa lo pide en Integra Empleo, la plataforma del Ministerio de Trabajo.',
+      'Registrate en Integra Empleo, la plataforma del Ministerio de Trabajo, en «Personas».',
+      'La empresa también se registra ahí y pide el subsidio.',
       'Si no estás en el registro, el decreto prevé que te deriven a la valoración.',
     ],
     time: 'En empresas de más de 19 trabajadores, hasta 12 meses. En las más chicas, hasta 18.',

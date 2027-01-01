@@ -1,8 +1,12 @@
 import type { Step } from './help';
 
 /** Day the pages below were read. */
-export const CHECKED_ON = '2026-12-31';
+export const CHECKED_ON = '2027-01-01';
 
+const MIDES_PROGRAMME = {
+  name: 'MIDES, Programa de Salud Mental',
+  url: 'https://guiaderecursos.mides.gub.uy/217965/programa-de-salud-mental',
+};
 const ORDINANCE = {
   name: 'MSP, Ordenanza 1488 de 2019, red de atención en salud mental',
   url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2019-11/ord_1488-2019.pdf',
@@ -21,14 +25,15 @@ export const CHEAPER: Step[] = [
     title: 'Centros de ASSE',
     detail:
       'ASSE tiene centros en Montevideo, en Pando y en otros departamentos. Pedile el pase a tu psiquiatra o a tu equipo de salud mental. Casi ninguno publica si recibe a personas de mutualistas: preguntalo antes.',
-    source: { name: 'MIDES, Guía Nacional de Recursos', url: 'https://guiaderecursos.mides.gub.uy/' },
+    source: { name: 'MIDES, equipos de salud mental de ASSE', url: 'https://guiaderecursos.mides.gub.uy/93007/trees' },
     more: { href: '/servicios/centros-de-rehabilitacion-asse-interior', label: 'Centros de ASSE en el interior' },
   },
   {
     title: 'Viviendas y centros diurnos del MIDES',
-    detail: 'Son para mayores de 18 años muy vulnerables que se atienden en ASSE. Lo podés pedir vos. El lugar depende de los cupos.',
+    detail:
+      'Son para mayores de 18 años muy vulnerables que se atienden en ASSE, en Montevideo y Canelones. Lo podés pedir vos. El lugar depende de los cupos. Teléfono: 2400 0302.',
     mail: 'saludmentaldnps@mides.gub.uy',
-    source: { name: 'MIDES, Programa de Salud Mental', url: 'https://guiaderecursos.mides.gub.uy/217965/programa-de-salud-mental' },
+    source: MIDES_PROGRAMME,
     more: { href: '/servicios/mides-programa-salud-mental', label: 'Qué ofrece y cómo se entra' },
   },
   {
@@ -46,9 +51,9 @@ export const CHEAPER: Step[] = [
     more: { href: '/servicios/centro-psicosocial-sur-palermo', label: 'Sur Palermo: cómo se entra' },
   },
   {
-    title: 'Por tu mutualista: terapia orientada a la rehabilitación',
+    title: 'Por tu prestador: terapia orientada a la rehabilitación',
     detail:
-      'Tu prestador tiene que darla si tenés esquizofrenia o trastorno bipolar. Son hasta 48 sesiones por año y se puede renovar hasta 144. El decreto la llama Modo 3.',
+      'Tu prestador tiene que darla si tenés esquizofrenia o trastorno bipolar. Son hasta 48 sesiones por año y se puede renovar hasta 144. El decreto la llama Modo 3. Tiene un copago, menor que el del Modo 2.',
     source: { name: 'IMPO, Decreto 305/011', url: 'https://www.impo.com.uy/bases/decretos-originales/305-2011' },
   },
   {
@@ -72,7 +77,8 @@ export const DENIED: Step[] = [
   },
   {
     title: 'Si es un derecho de la Ley de Salud Mental',
-    detail: 'Podés denunciar ante la Comisión Nacional de Contralor de la Atención en Salud Mental. Teléfono: 1934, interno 6291.',
+    detail:
+      'Podés denunciar ante la Comisión Nacional de Contralor de la Atención en Salud Mental. La denuncia se hace en línea, con usuario gub.uy, o en persona. Por dudas, llamá al 1934, interno 6291, de 9:15 a 14:30, o escribí.',
     mail: 'comisioncontralorsaludmental@msp.gub.uy',
     source: { name: 'MSP, denuncia por atención en salud mental', url: 'https://www.gub.uy/tramites/denuncia-atencion-salud-mental' },
   },
