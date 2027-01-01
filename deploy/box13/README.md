@@ -50,6 +50,8 @@ Several go with commas between them. To take somebody out, delete theirs and dep
 
 `bootstrap.sh` (idempotent, as root) creates the user, folders, units, timers, the CI key's forced command and the tunnel's token. Run it again after changing a unit, a timer or the gate: a deploy does not touch them.
 
+The gate answers to `prepare <sha>` (build the release and leave it there), `deploy <sha>` (switch the site to it, and build it first when nobody did), `status` and `ping`. `tests/deploy-gate.sh` tries it against a made-up server, on any Linux.
+
 Repository variable `DEPLOY=on` turns deploys on. Secrets: `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET` and the names in the gate's `SECRET_KEYS`.
 
 ## Who finds out

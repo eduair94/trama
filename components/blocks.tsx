@@ -231,7 +231,7 @@ export const TalkLists = ({ lists }: { lists: TalkList[] }) => (
 type WaysTo = readonly (readonly [href: string, name: string])[];
 /** Links one under the other, each one a full row. */
 export const WayList = ({ ways }: { ways: WaysTo }) => (
-  <ul className="space-y-1.5">
+  <ul className="ways">
     {ways.map(([href, name]) => (
       <li key={href}>
         <Inside href={href} way>
