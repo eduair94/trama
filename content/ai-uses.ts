@@ -55,11 +55,11 @@ export const USES: Use[] = [
     short: 'Puede ayudar a decidir quién necesita una evaluación. No reemplaza la evaluación.',
     shows: [
       {
-        text: 'Una app de tableta mira la cara y los movimientos de niños de 17 a 36 meses. En 475 niños detectó 87,8 de cada 100 casos de autismo.',
+        text: 'Una app de tableta mira la cara y los movimientos de niños de 17 a 36 meses. En 475 niños detectó 81,6 de cada 100 casos de autismo.',
         from: ['perochon-2023'],
       },
       {
-        text: 'La misma app acertó menos con niños negros sin autismo: especificidad de 53,6 %, contra 82,7 % en niños blancos.',
+        text: 'La misma app acertó menos con niños negros de desarrollo típico: 53,6 %, contra 82,7 % en niños blancos. Eran sólo 28 niños negros.',
         from: ['perochon-2023'],
       },
       {
@@ -95,7 +95,7 @@ export const USES: Use[] = [
         from: ['plos-retraction-2025'],
       },
       {
-        text: 'Un equipo tapó la cara en esas fotos. El programa todavía acertó 0,776 con sólo el entorno, contra 0,869 con la foto entera.',
+        text: 'Un equipo entrenó otro programa con la cara tapada en esas fotos. Acertó 0,776 con sólo el entorno, contra 0,869 con la foto entera.',
         from: ['molchanova-2026'],
       },
     ],
@@ -111,7 +111,7 @@ export const USES: Use[] = [
     group: 'mira',
     title: 'Detectar depresión con un video de la cara',
     tried: 'laboratorio',
-    short: 'Funciona en grupos de estudio. Baja mucho en la vida diaria y con personas de otro lugar.',
+    short: 'Funciona en grupos de estudio. Baja mucho en la vida diaria.',
     shows: [
       {
         text: 'Seis estudios de video, juntos, dieron una sensibilidad de 0,83 y una especificidad de 0,75.',
@@ -190,10 +190,10 @@ export const USES: Use[] = [
     group: 'mira',
     title: 'Vigilar con cámaras en una sala de internación',
     tried: 'atencion',
-    short: 'La evidencia es débil y casi toda de un producto. El mejor indicio es en caídas de personas con demencia.',
+    short: 'La evidencia es débil. La de cámaras con un programa que mide a la persona es toda de un producto.',
     shows: [
       {
-        text: 'Una revisión reunió 32 estudios de vigilancia. Nueve trataban de cámaras: todos evaluaban el mismo producto y ocho declararon un conflicto de interés.',
+        text: 'Una revisión reunió 32 estudios de vigilancia. Nueve trataban de cámaras con un programa que mide a la persona. Los nueve evaluaban el mismo producto y ocho declararon un conflicto de interés.',
         from: ['griffiths-revision-vigilancia-2024'],
       },
       {
@@ -236,7 +236,7 @@ export const USES: Use[] = [
         from: ['zeka-metaanalisis-trastornos-2025'],
       },
       {
-        text: 'Frente a la terapia cognitivo-conductual sin visor no hubo diferencia: g de 0,083, con un intervalo de -0,13 a 0,30.',
+        text: 'En trastornos de ansiedad, sin contar las fobias a algo concreto, no hubo diferencia con la terapia sin visor. El g fue 0,083, con un intervalo de -0,13 a 0,30.',
         from: ['van-loenen-vr-tcc-2022'],
       },
       {
@@ -275,7 +275,7 @@ export const USES: Use[] = [
         from: ['botella-ar-vs-en-vivo-2016'],
       },
       {
-        text: 'En trastorno obsesivo-compulsivo, 36 pacientes mejoraron parecido con realidad mixta y con ejercicios guiados por ellos mismos.',
+        text: 'En 36 pacientes con miedo a contaminarse, la realidad mixta no fue mejor que ejercicios guiados por ellos mismos. La mejora fue chica en los dos grupos.',
         from: ['miegel-realidad-mixta-toc-2025'],
       },
     ],
@@ -288,14 +288,14 @@ export const USES: Use[] = [
     group: 'muestra',
     title: 'Tratar voces y miedo en la psicosis con un avatar o un visor',
     tried: 'sorteo',
-    short: 'Baja un poco el malestar al terminar. En los seguimientos el efecto se achica.',
+    short: 'Baja un poco el malestar al terminar. En promedio, el efecto se achica en los seguimientos.',
     shows: [
       {
         text: 'En la terapia con avatar, la persona habla con una figura que representa la voz. Ocho ensayos dieron un efecto de g de -0,40 al terminar y de -0,25 después.',
         from: ['opper-avatar-metaanalisis-2026'],
       },
       {
-        text: 'En un ensayo con 346 pacientes, un visor bajó la evitación a las 6 semanas. A las 26 semanas ya no había diferencia.',
+        text: 'En un ensayo con 346 pacientes, un visor bajó la evitación a las 6 semanas. A las 26 semanas ya no había diferencia. Quienes evitaban más mantuvieron la mejora.',
         from: ['freeman-gamechange-2022'],
       },
       {
@@ -345,7 +345,7 @@ export const USES: Use[] = [
     short: 'Algunos bajan un poco los síntomas leves. No son seguros para una crisis.',
     shows: [
       {
-        text: 'En 20 ensayos, la IA que escribe bajó poco la depresión: g de -0,21. En ansiedad no hubo una diferencia clara.',
+        text: 'Una revisión reunió 20 ensayos de IA que escribe. En los seis que midieron depresión con el mismo cuestionario, bajó poco: g de -0,21. Con otro método de cálculo, el efecto puede ser cero. En ansiedad no hubo una diferencia clara.',
         from: ['xiao-genai-meta-2026'],
       },
       {
@@ -361,7 +361,7 @@ export const USES: Use[] = [
         from: ['kelly-respuestas-crisis-2026'],
       },
       {
-        text: 'En un ensayo con 181 estudiantes de Argentina no se vio una diferencia. A la octava semana quedaba 39 % de quienes usaban el chatbot.',
+        text: 'En un ensayo con 181 estudiantes de Argentina no se vio una diferencia. A la octava semana quedaba 39 % de quienes usaban el chatbot y 41 % del otro grupo.',
         from: ['klos-tess-argentina-2021'],
       },
     ],
@@ -401,7 +401,7 @@ export const USES: Use[] = [
         from: ['spittal-suicidio-algoritmos-2025'],
       },
       {
-        text: 'Un programa de Estados Unidos se asoció con más planes de seguridad. No se vio una diferencia en las muertes.',
+        text: 'Un programa de Estados Unidos se asoció con más planes de seguridad, menos internaciones y menos intentos registrados. No se vio una diferencia en las muertes. No hubo sorteo.',
         from: ['mccarthy-reach-vet-2021'],
       },
       {
@@ -412,11 +412,12 @@ export const USES: Use[] = [
         text: 'Uruguay financia un prototipo con el registro nacional de intentos. Su ficha no informa resultados.',
         from: ['anii-proyecto-ia-suicidio-2025'],
       },
+      {
+        text: 'Otros autores critican la base de la guía inglesa. Igual piden no usar estos modelos sin evaluarlos antes.',
+        from: ['seyedsalehi-critica-nice-2026'],
+      },
     ],
-    limits: [
-      'Un puntaje bajo no quiere decir que una persona esté a salvo.',
-      'Otros autores critican la base de la guía inglesa. Igual piden no usar estos modelos sin evaluarlos antes.',
-    ],
+    limits: ['Un puntaje bajo no quiere decir que una persona esté a salvo.'],
     team: 'Evaluá necesidades y armá un plan de seguridad con cada persona. No uses un puntaje para negar una atención.',
     person: 'El suicidio se puede prevenir y no tiene una sola causa. Si te preocupa alguien, preguntale y acompañalo.',
   },
@@ -440,7 +441,10 @@ export const USES: Use[] = [
         from: ['browning-predict-2021'],
       },
     ],
-    limits: ['Las personas sabían qué recibían.', 'No encontramos una prueba con pacientes de Uruguay.'],
+    limits: [
+      'En el ensayo de 540 personas faltan muchos datos y no hubo doble ciego. Sus autores dicen que eso limita el resultado.',
+      'No encontramos una prueba con pacientes de Uruguay.',
+    ],
     team: 'Es la línea que más conviene estudiar acá. Necesita datos locales y una decisión compartida con la persona.',
     person: 'Un cálculo puede ayudar a elegir. La decisión la tomás vos con quien te atiende.',
   },
@@ -474,7 +478,7 @@ export const IN_URUGUAY: Said[] = [
     from: ['anii-proyecto-ia-suicidio-2025'],
   },
   {
-    text: 'Estudiantes de UTEC presentaron tres prototipos para autismo: pictogramas, un chatbot con respuestas ya escritas y, por comenzar, el seguimiento de la mirada. Usan datos inventados.',
+    text: 'Estudiantes de UTEC presentaron tres prototipos para autismo: una historia clínica, un banco de pictogramas y un asistente con respuestas ya escritas. Usan datos inventados. El seguimiento de la mirada está por comenzar.',
     from: ['utec-autismo-prototipos-2026'],
   },
   {
@@ -486,7 +490,7 @@ export const IN_URUGUAY: Said[] = [
     from: ['krishnappa-sensetoknow-hogar-2024'],
   },
   {
-    text: 'En 55 familias uruguayas pasaron 20 meses entre la primera preocupación y el diagnóstico de autismo.',
+    text: 'En 55 familias uruguayas pasaron en promedio 20 meses entre la primera preocupación y el diagnóstico de autismo.',
     from: ['lamberti-2026'],
   },
 ];

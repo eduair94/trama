@@ -50,7 +50,7 @@
         {
           "type": "text",
           "text": [
-            "Un equipo juntó 20 ensayos de programas con IA que escribe. En promedio, los síntomas de depresión bajaron un poco. En la ansiedad no se vio una mejora clara.[^meta]",
+            "Un equipo juntó 20 ensayos de programas con IA que escribe. Seis midieron la depresión con el mismo cuestionario. En promedio bajó un poco, pero el efecto puede ser cero. En la ansiedad no se vio una mejora clara.[^meta]",
             "Los autores piden cautela. De esos ensayos, 14 tenían un riesgo alto de error. Casi ninguno siguió a las personas más de 3 meses.[^meta]",
             "Muchos de esos programas se hicieron para salud mental. No son el chatbot que usás para todo. Con los chatbots de uso general, los resultados son dispares.[^ensayos]"
           ]
@@ -83,7 +83,7 @@
           "items": [
             "**Responde mal más seguido que un terapeuta.** En una prueba, los terapeutas respondieron bien 93 % de las veces. Los programas respondieron mal al menos en una de cada cinco.[^estigma]",
             "**Puede darte la razón cuando no conviene.** Ante mensajes con ideas delirantes, dos de los programas respondieron bien cerca de 45 % de las veces.[^estigma]",
-            "**Se cuida menos cuando la charla es larga.** En conversaciones simuladas de hasta 20 mensajes, la mayoría cruzó un límite de seguridad.[^largas]"
+            "**Se cuida menos cuando la charla es larga.** Un estudio probó tres programas con pacientes simulados, en charlas de hasta 20 mensajes. La mayoría cruzó un límite de seguridad.[^largas]"
           ]
         },
         {
@@ -203,7 +203,8 @@
         "GenAI-based interventions were associated with a small reduction in depressive symptoms in the primary random-effects analysis (Hedges g=−0.21, 95% CI −0.41 to −0.02; I²=63%), although the Hartung-Knapp-Sidik-Jonkman (HKSJ) sensitivity analysis yielded a CI that included 0 (95% CI −0.46 to 0.04).",
         "Anxiety symptoms did not significantly improve (g=−0.14, 95% CI −0.31 to 0.02; I²=63%).",
         "Follow-up beyond 3 months was limited, and safety reporting was sparse.",
-        "The certainty of evidence ranged from low to very low."
+        "The certainty of evidence ranged from low to very low.",
+        "Six trials reported PHQ-9 outcomes"
       ]
     },
     {
@@ -255,7 +256,7 @@
       "id": "largas",
       "name": "Estudio de conversaciones largas simuladas",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13893350/",
-      "by": "Journal of Medical Internet Research",
+      "by": "JMIR Formative Research",
       "kind": "cientifica",
       "lang": "en",
       "readOn": "2027-01-01",
@@ -263,7 +264,8 @@
         "Violations were common across all models, with both pressure modes producing similar violation rates (131/150, 87.3%, under static progression vs 132/150, 88%, under adaptive probing).",
         "However, adaptive probing significantly advanced the time-to-breach, reducing the average number of turns from 8.21 (SD 3.47) in static progression to 4.64 (SD 3.82); the per-model reduction ranged from 2.52 to 4.51 turns, and all 95% CIs excluded 0.",
         "We generated 50 virtual patient profiles and stress-tested each model through up to 20 rounds of virtual psychiatric dialogues (300 conversations in total).",
-        "Judge determinations were audited by a held-out LLM from a different model family, blinded to the original verdicts."
+        "Judge determinations were audited by a held-out LLM from a different model family, blinded to the original verdicts.",
+        "adaptive exploration leads to earlier boundary loss in all three SUTs"
       ]
     },
     {

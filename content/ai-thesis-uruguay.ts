@@ -23,9 +23,15 @@ export const PERMITS: Permit[] = [
     title: 'Registrá el proyecto en el Ministerio de Salud Pública',
     steps: [
       'El trámite no tiene costo. Registrar no es aprobar.',
-      'Preguntale al comité cuándo hacerlo. Medicina de la Udelar lo pide al presentar y la Universidad Católica, después de aprobar.',
+      'El instructivo del Ministerio dice que los comités piden la constancia de registro.',
+      'Preguntale al tuyo cuándo hacerlo. Medicina de la Udelar la pide al presentar. La Universidad Católica registra después de aprobar.',
     ],
-    from: ['msp-tramite-registro-investigacion-2024', 'fmed-udelar-requisitos-comite', 'ucu-comite-etica-2026'],
+    from: [
+      'msp-tramite-registro-investigacion-2024',
+      'msp-instructivo-registro-2020',
+      'fmed-udelar-requisitos-comite',
+      'ucu-comite-etica-2026',
+    ],
   },
   {
     title: 'Preguntá si tu programa necesita una autorización más',
@@ -48,7 +54,7 @@ export const PERMITS: Permit[] = [
     title: 'Si participan menores de edad',
     steps: [
       'Firman sus representantes legales. El protocolo explica por qué hacen falta menores.',
-      'Pedí también el acuerdo del niño o adolescente. Los comités lo piden, con edades distintas.',
+      'Pedí también el acuerdo del niño o adolescente. Los comités lo piden. Medicina de la Udelar lo pide en mayores de 12 años.',
     ],
     from: ['decreto-158-2019-requisitos', 'fmed-udelar-consentimiento-menores', 'ucu-comite-etica-2026'],
   },
@@ -60,6 +66,8 @@ export interface Fund {
   last: string;
   gives: string;
   from: string;
+  /** The page with the dates, when it is not the same one. */
+  call?: string;
 }
 export const FUNDS: Fund[] = [
   {
@@ -68,6 +76,7 @@ export const FUNDS: Fund[] = [
     last: '8 de julio al 10 de agosto de 2026',
     gives: 'Hasta $\u00a050.000',
     from: 'csic-paie-bases-2026',
+    call: 'csic-paie-2026',
   },
   {
     name: 'Becas de posgrado nacional, ANII',
@@ -75,6 +84,7 @@ export const FUNDS: Fund[] = [
     last: '18 de agosto al 30 de setiembre de 2026',
     gives: '$\u00a036.319 o $\u00a059.486 por mes',
     from: 'anii-posgrado-nacional-bases-2026',
+    call: 'anii-posgrado-nacional-2026',
   },
   {
     name: 'Finalización de posgrado, Udelar',

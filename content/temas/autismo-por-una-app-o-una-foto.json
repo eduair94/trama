@@ -4,7 +4,7 @@
   "heading": "¿Una app o una foto puede decir si un niño tiene autismo?",
   "summary": [
     "**No uses una foto ni una app para saber si un niño tiene autismo.** El diagnóstico lo hace un equipo que lo ve y habla con la familia.",
-    "Hay apps en estudio que pueden avisar que conviene consultar. Aun con las mejores, la mayoría de los avisos en la población general sería una falsa alarma.[^app]"
+    "Hay apps en estudio que pueden avisar que conviene consultar. En el estudio de una de ellas, la mayoría de los avisos en la población general sería una falsa alarma.[^app]"
   ],
   "category": "entender",
   "searches": [
@@ -34,7 +34,7 @@
           "type": "text",
           "text": [
             "Muchos trabajos usaron una colección de fotos de niños bajada de internet. Nadie mostró que el diagnóstico de esos niños estuviera comprobado.[^bmc] Una sola editorial anunció el retiro de 38 publicaciones.[^retiros]",
-            "Un equipo hizo una prueba simple. Tapó la cara en las fotos y el programa todavía acertó 0,776 sobre 1. Adivinar da la mitad. El programa miraba otra cosa, no la cara.[^tapada]"
+            "Un equipo hizo una prueba simple. Tapó la cara en las fotos y entrenó un programa con lo que quedaba. Acertó 0,776 sobre 1. Adivinar da la mitad. Entonces el acierto no prueba que la cara muestre el autismo.[^tapada]"
           ]
         },
         {
@@ -51,24 +51,24 @@
         {
           "type": "text",
           "text": [
-            "La más conocida se probó en Estados Unidos con 475 niños de 17 a 36 meses. El niño mira videos en una tableta. La cámara mide hacia dónde mira y cómo se mueve.[^app]"
+            "Una de ellas se probó en Estados Unidos con 475 niños de 17 a 36 meses. El niño mira videos en una tableta. La cámara mide hacia dónde mira y cómo se mueve.[^app]"
           ]
         },
         {
           "type": "facts",
           "items": [
             {
-              "value": "87,8 %",
+              "value": "81,6 %",
               "label": "de los niños con autismo recibió un aviso.",
               "source": "app"
             },
             {
-              "value": "80,8 %",
+              "value": "80,5 %",
               "label": "de los niños sin autismo no recibió un aviso.",
               "source": "app"
             },
             {
-              "value": "8,8 %",
+              "value": "8,2 %",
               "label": "de los avisos sería correcto en la población general, según la misma tabla del estudio.",
               "source": "app"
             }
@@ -106,7 +106,7 @@
         {
           "type": "text",
           "text": [
-            "La espera existe. En un estudio con 55 familias uruguayas pasaron 20 meses entre la primera preocupación y el diagnóstico.[^uruguay]"
+            "La espera existe. En un estudio con 55 familias uruguayas pasaron en promedio 20 meses entre la primera preocupación y el diagnóstico.[^uruguay]"
           ]
         },
         {
@@ -149,7 +149,10 @@
         "specificity was lower for Black children (53.6%) compared to White (82.7%) and other races (86.7%)",
         "A large study conducted in primary care found that the PPV of the M-CHAT/F was 14.6% and was lower for girls and children of color",
         "Limitations of the present study include possible validation bias given that it was not feasible to conduct a comprehensive diagnostic evaluation on participants considered neurotypical.",
-        "an autism screening digital application (app) administered during a pediatric well-child visit to 475 (17-36 months old) children (269 boys and 206 girls), of which 49 were diagnosed with autism"
+        "an autism screening digital application (app) administered during a pediatric well-child visit to 475 (17-36 months old) children (269 boys and 206 girls), of which 49 were diagnosed with autism",
+        "Classification of autism versus nonautism (DD–LD combined with neurotypical) also showed strong accuracy",
+        "sensitivity 81.6% (s.d. = 5.4) and specificity 80.5% (s.d. = 1.8)",
+        "32.5 (8.2) 97.4 (99.5)"
       ]
     },
     {
@@ -162,7 +165,9 @@
       "readOn": "2027-01-01",
       "quotes": [
         "Transformer reaches an Accuracy of 0.869 on raw photographs, 0.785 on the controlled input and 0.776 when the face is occluded and only its surroundings remain; a classifier that sees six global photometric descriptors and no face reaches 0.69.",
-        "This remainder should not be read as evidence of a facial marker of ASD."
+        "This remainder should not be read as evidence of a facial marker of ASD.",
+        "The network that receives only the surroundings of an occluded face reaches 0.776",
+        "to 0.584 on the context-only images"
       ]
     },
     {

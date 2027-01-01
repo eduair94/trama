@@ -26,7 +26,7 @@ const missing = ({ text, from }: Said) => {
 };
 const TABLES: Said[] = [
   ...here.DATASETS.map(({ has, from }) => ({ text: has, from: [from] })),
-  ...here.FUNDS.map(({ gives, from }) => ({ text: gives, from: [from] })),
+  ...here.FUNDS.map(({ gives, from, call }) => ({ text: gives, from: call ? [from, call] : [from] })),
   ...here.TOOLS.map(({ terms, from }) => ({ text: terms, from: [from] })),
   ...here.PERMITS.map(({ steps, from }) => ({ text: steps.join(' '), from })),
 ];

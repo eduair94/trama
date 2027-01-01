@@ -6,7 +6,7 @@ export interface PublishedTest extends Test {
   from: string;
 }
 export const PUBLISHED_TESTS: PublishedTest[] = [
-  { name: 'Autismo: app de tableta en el consultorio', sensitivity: 87.8, specificity: 80.8, from: 'perochon-2023' },
+  { name: 'Autismo: app de tableta en el consultorio', sensitivity: 81.6, specificity: 80.5, from: 'perochon-2023' },
   { name: 'Autismo: la misma app en casa', sensitivity: 83, specificity: 93.3, from: 'krishnappa-babu-2024' },
   { name: 'Autismo: aparato que sigue la mirada', sensitivity: 71, specificity: 80.7, from: 'jones-2023' },
   { name: 'Depresión: video de la cara, seis estudios', sensitivity: 83, specificity: 75, from: 'wang-multimodal-screening-meta-2025' },

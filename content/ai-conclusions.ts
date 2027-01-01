@@ -68,11 +68,12 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
   },
   {
     id: 'valor-de-un-aviso',
-    title: 'La cifra que más se cita no es la que vería un pediatra',
+    title: 'La cifra del resumen no es la que vería un pediatra',
     finding: [
-      'El estudio más conocido de una app para detectar autismo informa en su resumen que 40,6 % de los avisos son correctos.',
+      'Un estudio de una app para detectar autismo informa en su resumen que 40,6 % de los avisos son correctos.',
       'Su propia tabla da otra cifra para la población general, donde tiene autismo 1 de cada 44 niños: 8,8 %.',
-      `Hicimos la cuenta con sus datos. De 1.000 niños, la app avisa en ${Math.round(SCREENED.found + SCREENED.alarmed)}. Tienen autismo ${Math.round(SCREENED.found)} de ellos: ${decimal(SCREENED.positive!, 1)} %. Es un poco más que el 8,8 % de la tabla, y no sabemos por qué.`,
+      `Hicimos la cuenta con sus datos. De 1.000 niños, la app avisa en ${Math.round(SCREENED.found + SCREENED.alarmed)}. Tienen autismo ${Math.round(SCREENED.found)} de ellos: ${decimal(SCREENED.positive!, 1)} %.`,
+      'La tabla da un poco menos. El artículo usa dos frecuencias, 2 % y 1 de cada 44, y eso puede explicar la diferencia.',
       'El artículo compara su 40,6 % con el 14,6 % de un cuestionario medido en consultorios. Son dos frecuencias distintas, así que la comparación favorece a la app.',
     ],
     from: ['perochon-2023'],
@@ -81,6 +82,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
       from: ['perochon-2023'],
     },
     limits: [
+      'Estas cifras comparan con niños de desarrollo típico. Con todos los niños sin autismo, la tabla da 32,5 % y 8,2 %.',
       'La cuenta supone que la app acierta igual en la población general. Puede acertar más o menos.',
       'Un aviso sin autismo no es siempre inútil: el niño puede tener otro retraso que necesita ayuda.',
       'Con el cuestionario y la app juntos, la misma tabla da 19,7 % en la población.',
@@ -125,7 +127,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
       `En ${clinical.works} trabajos hechos con personas diagnosticadas por profesionales, el acierto del medio es ${decimal(clinical.median, 1)} %.`,
       `En ${photos.works} trabajos hechos con fotos de internet, el acierto del medio es ${decimal(photos.median, 1)} %.`,
       `Las revistas retiraron ${photos.retracted} de esos ${photos.works}. Sin los retirados quedan ${standingPhotos.works}, con un acierto del medio de ${decimal(standingPhotos.median)} %.`,
-      'Una explicación posible: el programa aprende de la foto y no de la persona. En las fotos de autismo, un equipo tapó la cara y el programa todavía acertó 0,776.',
+      'Una explicación posible: el programa aprende de la foto y no de la persona. En las fotos de autismo, un programa entrenado con la cara tapada acertó 0,776.',
     ],
     from: ['molchanova-2026'],
     known: {
@@ -156,13 +158,12 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
     ],
     from: ['belov-enigma-depresion-2024', 'yuen-eeg-formato-2026', 'expresso-ai-shortcut-2026'],
     known: {
-      text: 'Cada caso está publicado por separado, y el estudio de ondas cerebrales ya pide revisar el formato de los archivos. No encontramos la misma regla propuesta para imagen, voz y video a la vez.',
-      from: ['yuen-eeg-formato-2026'],
+      text: 'Cada caso está publicado por separado, y el estudio de ondas cerebrales ya pide revisar el formato de los archivos. No encontramos la misma regla propuesta para imagen, voz y video a la vez. Otro estudio, con resonancias de esquizofrenia, mantuvo un acierto alto en una base que no había visto.',
+      from: ['yuen-eeg-formato-2026', 'zhang-esquizofrenia-3d-2023'],
     },
     limits: [
       'Elegimos casos que muestran el error. No sabemos cuántos estudios lo tienen.',
       'El caso del micrófono es una observación de los autores, sin un experimento que lo pruebe.',
-      'Otro estudio, con resonancias de esquizofrenia, mantuvo un acierto alto en una base que no había visto.',
     ],
     study: {
       question: '¿En cuántas bases públicas de salud mental acierta un modelo que no ve a la persona?',
@@ -173,10 +174,10 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
   },
   {
     id: 'el-efecto-se-apaga',
-    title: 'En la psicosis, el efecto de las terapias con visor o avatar se achica en pocos meses',
+    title: 'En la psicosis, parte del efecto de las terapias con visor o avatar se pierde en pocos meses',
     finding: [
       'Visor para la evitación: había diferencia a las 6 semanas y ya no a las 26.',
-      'Terapia con avatar para las voces: había diferencia a las 16 semanas y ya no a las 28.',
+      'Terapia con avatar para las voces: la diferencia en el malestar estaba a las 16 semanas y ya no a las 28.',
       'Visor para la paranoia: la ventaja al terminar no seguía a los 3 meses.',
       'Tres equipos distintos vieron lo mismo. Entonces la próxima pregunta no es si funciona al terminar. Es qué lo mantiene.',
     ],
@@ -186,6 +187,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
       from: ['opper-avatar-metaanalisis-2026', 'nice-htg701-gamechange-2023'],
     },
     limits: [
+      'Algunas mejoras duraron. La versión larga del avatar bajó la frecuencia de las voces también a las 28 semanas. Con el visor, quienes evitaban más mantuvieron la mejora a las 26 semanas.',
       'Que una diferencia deje de ser significativa no prueba que el efecto sea cero.',
       'El otro grupo también puede mejorar con el tiempo y acercarse.',
       'Elegimos tres ensayos entre los que leímos. No hicimos una revisión sistemática.',
@@ -199,10 +201,10 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
   },
   {
     id: 'elegir-o-avisar',
-    title: 'El cálculo parece ayudar más cuando elige un tratamiento que cuando avisa de un riesgo',
+    title: 'El cálculo tiene mejores pruebas cuando elige un tratamiento que cuando avisa de un riesgo',
     finding: [
       'Dos ensayos en que un cálculo ayudó a elegir el tratamiento de la depresión dieron un beneficio en su medida principal.',
-      'Un programa que avisa del riesgo de suicidio se asoció con más planes de seguridad. No se vio una diferencia en las muertes.',
+      'Un programa que avisa del riesgo de suicidio se asoció con menos intentos registrados. No hubo sorteo y no se vio una diferencia en las muertes.',
       'El seguimiento con el teléfono en el trastorno bipolar no bajó las reinternaciones.',
       'Una explicación posible: elegir un tratamiento cambia lo que recibe toda persona. Un aviso sólo sirve si alguien responde.',
     ],
@@ -212,6 +214,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
       from: ['spittal-suicidio-algoritmos-2025'],
     },
     limits: [
+      'El programa de avisos se asoció con menos intentos. Ese dato va en contra de nuestra idea.',
       'Comparamos estudios con preguntas, medidas y tamaños distintos. Es sólo una hipótesis.',
       'Un tercer ensayo que elegía tratamiento no encontró diferencia en su medida principal.',
       'La muerte es un hecho poco frecuente: hacen falta muchísimas personas para ver un cambio.',
@@ -229,7 +232,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
     finding: [
       `De ${READINGS.length} trabajos que prueban un programa, ${withFairness} dicen en el resumen si acierta igual en distintos grupos: el ${decimal(percentOf(withFairness, READINGS.length), 1)} %.`,
       `De ${thousands(STUDIES.length)} trabajos del mapa, ${latinIn(STUDIES)} tienen una firma de América Latina: el ${decimal(percentOf(latinIn(STUDIES), STUDIES.length), 1)} %.`,
-      'En el registro internacional de ensayos no encontramos ninguno en Uruguay de IA que mira, realidad aumentada, realidad virtual o chatbots en salud mental.',
+      'ClinicalTrials.gov es un registro de Estados Unidos con estudios de muchos países. No encontramos ahí ninguno en Uruguay de IA que mira, realidad aumentada, realidad virtual o chatbots en salud mental.',
       'Un programa de afuera llega entonces sin una prueba con personas de acá.',
     ],
     from: [],

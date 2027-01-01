@@ -89,7 +89,7 @@ export const STEPS: Step[] = [
     title: 'Elegí una decisión antes que una tecnología',
     steps: ['Escribí quién va a decidir algo distinto con tu resultado, y cuándo.', 'Si nadie cambiaría nada, buscá otra pregunta.'],
     why: {
-      text: 'De 308 modelos de psiquiatría, uno solo tuvo una evaluación formal de su utilidad en la clínica.',
+      text: 'De 308 modelos de psiquiatría, casi ninguno tuvo una evaluación formal de su utilidad en la clínica.',
       from: ['meehan-modelos-psiquiatria-2022'],
     },
   },
@@ -101,7 +101,7 @@ export const STEPS: Step[] = [
       'Anotá quién paga y quién tiene interés en el resultado.',
     ],
     why: {
-      text: 'De nueve estudios sobre cámaras en salas, ocho declararon un conflicto de interés.',
+      text: 'De nueve estudios sobre cámaras con un programa que mide a la persona, ocho declararon un conflicto de interés.',
       from: ['griffiths-revision-vigilancia-2024'],
     },
   },
@@ -112,7 +112,7 @@ export const STEPS: Step[] = [
       'Guardá un grupo de personas aparte. Abrilo una sola vez, al final.',
     ],
     why: {
-      text: 'Un equipo registró su plan y dejó una prueba cerrada hasta el final, con 1.053 bebés. El AUC fue 0,77.',
+      text: 'Un equipo registró su plan para detectar riesgo de parálisis cerebral en videos. Dejó 186 bebés aparte hasta el final. El AUC en ellos fue 0,77.',
       from: ['segado-2026'],
     },
   },
@@ -184,7 +184,7 @@ export const STEPS: Step[] = [
       'Contá cuántas personas quedaron sin resultado.',
     ],
     why: {
-      text: 'Una app tuvo una especificidad de 53,6 % en niños negros y de 82,7 % en niños blancos.',
+      text: 'Una app tuvo una especificidad de 53,6 % en 28 niños negros y de 82,7 % en niños blancos.',
       from: ['perochon-2023'],
     },
   },

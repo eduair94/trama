@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { AI_TRAIL, AiPages, SaidList } from '@/components/ai';
 import { HelpBox, Numbered, PageIndex, Report, Unknowns } from '@/components/blocks';
 import { Table } from '@/components/table';
@@ -33,7 +34,7 @@ interface Item {
   name: string;
   from: string;
   about: string;
-  facts: Record<string, string>;
+  facts: Record<string, ReactNode>;
 }
 /** Things with a name and a page of their own. In a table of four columns their words had room for two of them in a line. */
 const Items = ({ items }: { items: Item[] }) => (
@@ -220,11 +221,11 @@ export default function Thesis() {
             el último de cada uno.
           </p>
           <Items
-            items={FUNDS.map(({ name, who, last, gives, from }) => ({
+            items={FUNDS.map(({ name, who, last, gives, from, call }) => ({
               name,
               from,
               about: who,
-              facts: { 'Último llamado': last, 'Qué da': gives },
+              facts: { 'Último llamado': call ? <Outside href={EVIDENCE[call]!.url}>{last}</Outside> : last, 'Qué da': gives },
             }))}
           />
           <SaidList said={FUND_NOTES} />

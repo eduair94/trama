@@ -23,7 +23,7 @@ export const CHECKS: Check[] = [
   {
     ask: '¿Cuántos avisos son correctos en un lugar como el mío?',
     why: {
-      text: 'Una app de autismo publica un valor predictivo de 40,6 %. Con la frecuencia de la población, su propia tabla da 8,8 %.',
+      text: 'Una app de autismo publica un valor predictivo de 40,6 % frente a niños de desarrollo típico. Con la frecuencia de la población, su propia tabla da 8,8 %.',
       from: ['perochon-2023'],
     },
     good: 'La cuenta hecha con la frecuencia de tu servicio. Podés hacerla en nuestra calculadora.',
@@ -39,7 +39,7 @@ export const CHECKS: Check[] = [
   {
     ask: '¿Acierta igual con todas las personas?',
     why: {
-      text: 'En Estados Unidos, la especificidad de una app fue 53,6 % en niños negros y 82,7 % en niños blancos.',
+      text: 'En Estados Unidos, la especificidad de una app fue 53,6 % en 28 niños negros y 82,7 % en niños blancos.',
       from: ['perochon-2023'],
     },
     good: 'Resultados por sexo, edad, tono de piel e idioma, con la cantidad de personas de cada grupo.',
@@ -47,7 +47,7 @@ export const CHECKS: Check[] = [
   {
     ask: '¿Quién hizo y quién pagó el estudio?',
     why: {
-      text: 'De nueve estudios sobre cámaras en salas, ocho declararon un conflicto de interés.',
+      text: 'De nueve estudios sobre cámaras con un programa que mide a la persona, ocho declararon un conflicto de interés.',
       from: ['griffiths-revision-vigilancia-2024'],
     },
     good: 'Al menos un estudio hecho y pagado por alguien ajeno a la empresa.',
@@ -63,7 +63,7 @@ export const CHECKS: Check[] = [
   {
     ask: '¿Mejoró a las personas o sólo acertó?',
     why: {
-      text: 'Un programa de alertas se asoció con más planes de seguridad. No se vio una diferencia en las muertes.',
+      text: 'Un programa de alertas se asoció con menos intentos registrados. No hubo sorteo y no se vio una diferencia en las muertes.',
       from: ['mccarthy-reach-vet-2021'],
     },
     good: 'Un ensayo que comparó usar la herramienta con no usarla y midió la salud de las personas.',
@@ -87,7 +87,7 @@ export const CHECKS: Check[] = [
   {
     ask: '¿Qué pasa cuando el programa cambia?',
     why: {
-      text: 'El regulador de Estados Unidos permite a un fabricante volver a entrenar su modelo sin pedir otra autorización.',
+      text: 'El regulador de Estados Unidos aprobó por adelantado un plan de cambios. Con él, un fabricante puede volver a entrenar su modelo sin otra autorización.',
       from: ['fda-k243558-2025'],
     },
     good: 'Un aviso de cada versión nueva y una revisión del acierto con tus propios casos.',
@@ -108,7 +108,7 @@ export const RULES: Rule[] = [
   },
   {
     name: 'Resolución 24/026 de la URCDP',
-    asks: 'Quien usa IA con datos personales tiene que hacer una evaluación de impacto. Lo que el programa deduce de una persona también es un dato personal.',
+    asks: 'Quien usa IA con datos personales tiene que hacer una evaluación de impacto. Lo que el programa deduce de una persona puede ser un dato personal y tiene la misma protección.',
     from: 'uy-urcdp-resolucion-24-2026',
   },
   {
@@ -123,7 +123,7 @@ export const RULES: Rule[] = [
   },
   {
     name: 'Decreto 428/022, de productos médicos',
-    asks: 'Un programa con un fin médico es un producto médico y se registra. El que informa un diagnóstico o un tratamiento es de clase II o más.',
+    asks: 'Un programa con un fin médico es un producto médico y se registra. El que informa un diagnóstico o un tratamiento es de clase II o más. El que se usa sólo en una investigación está exento del registro. No se puede vender ni usar para otra cosa.',
     from: 'uy-decreto-428-2022-mercosur',
   },
   {

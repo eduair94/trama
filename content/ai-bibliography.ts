@@ -51,7 +51,10 @@ export const SHELVES: Shelf[] = [
       { id: 'jones-2023', why: 'Un diseño con varios centros y especialistas que no ven el resultado del aparato.' },
       { id: 'franco-2023', why: 'Un equipo repite su propio estudio y el acierto cae. Modelo de honestidad para una tesis.' },
       { id: 'segado-2026', why: 'Plan registrado antes de empezar, código abierto y una prueba cerrada hasta el final. Copiá ese orden.' },
-      { id: 'molchanova-2026', why: 'Tapa la cara y mide cuánto acierta igual el programa. Es un control barato que podés repetir.' },
+      {
+        id: 'molchanova-2026',
+        why: 'Tapa la cara, entrena otro programa con el resto y mide cuánto acierta. Es un control barato que podés repetir.',
+      },
       { id: 'bekele-2027', why: 'Revisa 171 estudios con datos de la cara. Ayuda a no usar una base que ya se sabe mala.' },
       { id: 'hollis-2018', why: 'Un ensayo que mide si un informe ayuda a decidir antes. Muestra una medida útil distinta del acierto.' },
     ],
@@ -130,7 +133,7 @@ export const SHELVES: Shelf[] = [
       { id: 'cipriani-petrushka-2026', why: 'Un ensayo en que el cálculo ayuda a elegir el antidepresivo.' },
       {
         id: 'delgadillo-atencion-estratificada-2022',
-        why: 'Un ensayo que sortea servicios y no personas. Útil si no podés separar los grupos en una misma sala.',
+        why: 'Un ensayo que sortea profesionales y no pacientes. Útil si un mismo profesional no puede atender de las dos maneras.',
       },
       {
         id: 'rando-registro-intentos-uruguay-2025',
@@ -144,7 +147,7 @@ export const SHELVES: Shelf[] = [
     about: 'El tema pide escuchar a pacientes antes de medir un programa.',
     readings: [
       { id: 'griffiths-revision-vigilancia-2024', why: 'Revisa 32 estudios y anota los conflictos de interés de cada uno.' },
-      { id: 'gooding-australia-2026', why: 'Un estudio con taller y entrevistas. Muestra cómo sumar a usuarios al diseño.' },
+      { id: 'gooding-australia-2026', why: 'Un estudio con un taller. Muestra cómo sumar a usuarios al diseño.' },
       { id: 'bowers-safewards-2015', why: 'Un ensayo de una opción sin cámaras. Es la comparación que falta en casi todos los estudios.' },
       { id: 'inddhh-salas-asse-2024', why: 'Cuenta cómo se usan las cámaras en nueve salas de Uruguay.' },
     ],
