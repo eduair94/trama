@@ -22,6 +22,11 @@ const LAW_20585_TEXT: Source = {
   name: 'Parlamento, Repartido 736 (2026), texto aprobado',
   url: 'https://parlamento.gub.uy/documentosyleyes/documentos/repartido/representantes/50/736/0/PDF',
 };
+/** An annex about the network of services: it says what the ministry takes the word of the law to mean. Read on 2027-01-01. */
+const ORDINANCE: Source = {
+  name: 'MSP, Ordenanza 1488/2019, anexo I (PDF)',
+  url: 'https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/2019-11/ord_1488-2019.pdf',
+};
 /** The official site has one address per article. */
 const article = (number: number): Source => ({ name: `Ley 19.529, artículo ${number}`, url: `${LAW_URL}/${number}` });
 const decree = (number: number): Source => ({ name: `Decreto 226/018, artículo ${number}`, url: `${DECREE.url}/${number}` });
@@ -156,6 +161,12 @@ export const LAW_PARTS = {
   cierre: {
     title: 'Qué manda cerrar, y para cuándo',
     steps: [
+      {
+        title: 'Qué es un hospital monovalente',
+        detail:
+          'Es un establecimiento en el que predomina una sola especialidad, como un hospital sólo psiquiátrico. El Ministerio de Salud Pública agrega que su atención está separada del resto de los servicios de salud. La ley usa la palabra y no la define: el Ministerio lo hizo en una ordenanza de 2019.',
+        source: ORDINANCE,
+      },
       {
         title: 'No se pueden abrir más hospitales sólo psiquiátricos',
         detail:
