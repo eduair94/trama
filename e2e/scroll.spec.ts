@@ -25,7 +25,8 @@ const placesIn = (page: Page, path: string) =>
 async function goDown(page: Page, path: string, to: string) {
   await page.goto(path);
   await page.waitForLoadState('networkidle');
-  const link = page.locator(`main a[href="${to}"]`).last();
+  // Not one inside a fold that is closed.
+  const link = page.locator(`main a[href="${to}"]`).filter({ visible: true }).last();
   await link.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(400);
   return link;
