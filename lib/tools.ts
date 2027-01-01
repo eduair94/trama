@@ -260,7 +260,7 @@ const workText = (work: Work) => {
 };
 
 const FETCH_SIZE = 12_000;
-const LISTS = /^\/(?:psiquiatras|servicios|beneficios|noticias|apps|buscar|investigacion\/trabajos)$/;
+const LISTS = /^\/(?:psiquiatras|servicios|rehabilitacion|internacion|beneficios|noticias|apps|buscar|investigacion\/trabajos)$/;
 /** The address of a page as somebody pastes it: whole, or only its path, with or without the place in it. */
 function pathOf(id: string) {
   const url = URL.parse(id.trim(), SITE.url);

@@ -10,6 +10,7 @@ const PAGES = [
   '/noticias',
   '/profesionales',
   '/recursos',
+  '/rehabilitacion',
   '/servicios',
   '/trabajo',
   '/tratamientos',

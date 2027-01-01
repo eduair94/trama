@@ -13,6 +13,8 @@ export const ALSO_NAMED: Record<string, readonly string[]> = {
     'Chat después de una alerta al 911',
     '911 para personas sordas',
   ],
+  '/rehabilitacion': ['Casa de medio camino', 'Centro diurno', 'Patronato del Psicópata', 'Viviendas con apoyo'],
+  '/trabajar-con-un-trastorno': ['Empleo con apoyo', 'Bolsa de trabajo para personas con discapacidad', 'Cupos de empleo'],
   '/que-hacer/crisis-de-enojo': ['Ataque de ira', 'Crisis clástica', 'Enojo'],
   '/que-hacer/despues-de-un-intento': ['Intento de suicidio'],
   '/que-hacer/oye-voces': ['Delirios', 'Brote psicótico'],
@@ -64,6 +66,8 @@ export const PAGE_NAMES = {
   '/ley-de-salud-mental': 'Ley de Salud Mental',
   '/psiquiatras': 'Psiquiatras',
   '/que-hacer': 'Qué hacer en una crisis',
+  '/rehabilitacion': 'Rehabilitación: centros, costo y cómo entrar',
   '/servicios': 'Servicios de salud mental',
+  '/trabajar-con-un-trastorno': 'Trabajar con un trastorno mental',
   '/tratamientos': 'Tratamientos aprobados',
 } as const;

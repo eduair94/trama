@@ -221,7 +221,7 @@ export const WORK: Benefit[] = [
     papers: ['Constancia del Registro Nacional de Personas con Discapacidad.', 'Los papeles de cada llamado.'],
     steps: [
       'Inscribite en el registro del MIDES.',
-      'Buscá los llamados públicos con cupo.',
+      'Buscá en Uruguay Concursa con el filtro «Personas con discapacidad (Art. 49 Ley N° 18.651)».',
       'Si quedás, pedí las adaptaciones que necesites.',
     ],
     ifDenied:
@@ -414,7 +414,7 @@ export const WORK: Benefit[] = [
     who: ['Mayores de 15 años inscriptos en el Registro Nacional de Personas con Discapacidad.'],
     papers: ['Cédula de identidad.', 'Inscripción en el registro.'],
     steps: [
-      'Completá el formulario en la web.',
+      'Pedí la entrevista por correo a empleodiscapacidad@mides.gub.uy. Hoy es la única forma.',
       'Esperá el llamado: respetan el orden de inscripción.',
       'Contá en la entrevista qué te ayuda a trabajar y qué te lo complica.',
     ],
@@ -424,13 +424,17 @@ export const WORK: Benefit[] = [
     phones: [
       {
         number: '2400 0302',
-        note: 'MIDES, internos 6151, 6152 y 6153',
+        note: 'MIDES, internos 6151, 6152, 6153 y 6154',
+      },
+      {
+        number: '091 512 419',
+        note: 'WhatsApp',
       },
     ],
     mail: 'empleodiscapacidad@mides.gub.uy',
     link: 'https://www.gub.uy/tramites/solicitud-entrevista-orientacion-laboral',
     unknowns: [],
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-31',
     sources: [
       {
         name: 'MIDES, entrevista de orientación laboral',
@@ -451,7 +455,7 @@ export const WORK: Benefit[] = [
       'Desde 2026, el Estado le paga a la empresa hasta el 80 % del sueldo si contrata a una persona con discapacidad sin trabajo. Vos no perdés la pensión por invalidez.',
     mental: 'No nombra la salud mental. Hay que tener la discapacidad reconocida.',
     gives: [
-      'Para la empresa: el 80 % de las retribuciones mensuales, por un tiempo limitado.',
+      'Para la empresa: hasta el 80 % de las retribuciones mensuales, por un tiempo limitado. El tope es de 3,7 BPC por contratación.',
       'Para vos: un contrato con todos los derechos y la pensión por invalidez durante todo el plazo.',
     ],
     who: [
@@ -461,17 +465,27 @@ export const WORK: Benefit[] = [
     papers: ['La constancia que tengas de las anteriores.'],
     steps: [
       'Contale a la empresa que existe este subsidio y pasale la Ley 20.506.',
-      'La empresa lo gestiona ante el Ministerio de Trabajo.',
+      'Registrate en Integra Empleo, la plataforma del Ministerio de Trabajo, en «Personas».',
+      'La empresa también se registra ahí y pide el subsidio.',
       'Si no estás en el registro, el decreto prevé que te deriven a la valoración.',
     ],
     time: 'En empresas de más de 19 trabajadores, hasta 12 meses. En las más chicas, hasta 18.',
     ifDenied: 'La solicitud es de la empresa. Si a vos te suspenden la pensión por ese contrato, llevá la ley al BPS y recurrí.',
-    phones: [],
+    phones: [
+      {
+        number: '1928',
+        note: 'Ministerio de Trabajo, interno 1911',
+      },
+    ],
     link: 'https://www.impo.com.uy/bases/leyes/20506-2026',
-    unknowns: ['No verificamos si las inscripciones ya están abiertas. El decreto es de noviembre de 2026.'],
+    unknowns: [],
     caveat: 'Reemplaza los subsidios de la Ley 19.973, que se derogaron. No se suma con los beneficios de la Ley 19.691.',
-    checkedOn: '2026-12-24',
+    checkedOn: '2026-12-31',
     sources: [
+      {
+        name: 'Integra Empleo, plataforma del Ministerio de Trabajo',
+        url: 'https://www.integraempleo.gub.uy/home',
+      },
       {
         name: 'IMPO, Ley 20.506, promoción del empleo',
         url: 'https://www.impo.com.uy/bases/leyes/20506-2026',

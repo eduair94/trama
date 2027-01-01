@@ -136,6 +136,22 @@ export const PAGES = {
     tone: 'blue',
     symbol: 'casa',
   },
+  '/rehabilitacion': {
+    title: 'Centros de rehabilitación psicosocial: costo y cómo entrar',
+    description:
+      'Centros de rehabilitación en salud mental de Uruguay: centros diurnos, casas de medio camino y viviendas con apoyo, cuánto cuestan y cómo entrar gratis.',
+    headline: 'Rehabilitación psicosocial: qué centros hay, cuánto cuestan y cómo entrar gratis',
+    tone: 'blue',
+    symbol: 'casa',
+  },
+  '/trabajar-con-un-trastorno': {
+    title: 'Trabajo para personas con un trastorno mental en Uruguay',
+    description:
+      'Dónde buscar empleo en Uruguay con un trastorno psiquiátrico: portales, cupos del Estado, programas que acompañan y qué pasa con la pensión.',
+    headline: 'Trabajar con un trastorno mental: portales, cupos y quién te acompaña',
+    tone: 'blue',
+    symbol: 'persona',
+  },
   '/internacion': {
     title: 'Internación psiquiátrica en Uruguay: clínicas y hospitales',
     description:

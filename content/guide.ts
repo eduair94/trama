@@ -166,6 +166,7 @@ export const GUIDE: Record<Audience, Step[]> = {
       detail:
         'No los encontramos en el catálogo de prestaciones obligatorias del Ministerio de Salud Pública. La ley dice que la rehabilitación tiene que ser accesible. Preguntá por escrito a tu prestador qué cubre.',
       source: MENTAL_HEALTH_LAW,
+      more: { href: '/rehabilitacion', label: 'Centros, costos y cómo entrar gratis' },
     },
   ],
   profesional: [

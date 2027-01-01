@@ -3,6 +3,7 @@ import { APPS } from '@/content/apps';
 import { BENEFITS } from '@/content/benefits';
 import { TOOLS } from '@/content/accessibility';
 import { CONCERNS } from '@/content/concerns';
+import * as employment from '@/content/employment';
 import * as families from '@/content/families';
 import { GUIDE } from '@/content/guide';
 import * as help from '@/content/help';
@@ -10,6 +11,7 @@ import { ADMISSION, CENTRES } from '@/content/inpatient';
 import { LAW_PARTS } from '@/content/law';
 import { ACTIONS, PLACES, placeKeys } from '@/content/practice';
 import { PROCESSES } from '@/content/processes';
+import * as access from '@/content/rehabilitation-access';
 import { SERVICES } from '@/content/services';
 import { SITES } from '@/content/sites';
 import { SITUATIONS } from '@/content/situations';
@@ -108,6 +110,8 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/tratamientos': MEANINGS,
   '/recursos': SITES,
   '/accesibilidad': TOOLS,
+  '/rehabilitacion': [access.CHEAPER, access.DENIED, 'precio barato beca becas arancel convenio'],
+  '/trabajar-con-un-trastorno': [employment, 'empleo laburo portal bolsa de trabajo inclusion laboral discapacidad psicosocial'],
   '/trabajo': [PROFESSIONS, JOB_KINDS, 'empleo laburo llamado concurso vacante suplencia cargo puesto oferta laboral bolsa de trabajo'],
   '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista'],
 };

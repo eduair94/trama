@@ -51,6 +51,9 @@ export default async function Jobs({ searchParams }: { searchParams: Search }) {
           juntos en una lista.
         </p>
         <p>
+          ¿Tenés un trastorno mental y buscás empleo de cualquier tipo? Es <Inside href="/trabajar-con-un-trastorno">otra página</Inside>.
+        </p>
+        <p>
           <Inside href="#avisos" alone>
             Avisame de las nuevas
           </Inside>
