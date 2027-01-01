@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { pageOf, pressedLink } from '@/lib/pressed';
 
 /** Only what `pressedLink` asks of the page. */
@@ -35,7 +35,7 @@ test('a new tab and a file do not leave the page, and an address that is none is
 
 const HERE = 'https://tramasalud.uy';
 
-it('knows the same page by any of its addresses', () => {
+test('knows the same page by any of its addresses', () => {
   const page = pageOf(new URL(`${HERE}/noticias?q=a+b`));
   expect(pageOf(new URL(`${HERE}/noticias?q=a%20b#lista`))).toBe(page);
   expect(pageOf(new URL(`${HERE}/noticias?q=a+b&fbclid=x`))).toBe(page);
