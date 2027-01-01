@@ -121,7 +121,7 @@
                 "El estudio de Yale midió cinco reacciones: incredulidad, extrañar, enojo, depresión y aceptación. No midió la negociación.[^yale]",
                 "Con un ajuste estadístico, cada reacción tuvo su punto más alto en el orden esperado.[^yale]",
                 "Sus autores hablan de la persona promedio, después de una muerte por causas naturales.[^yale]",
-                "Otros investigadores cuestionaron cómo se hizo. La revisión de 2017 concluye que la mayoría de las personas no vive el duelo en etapas.[^revision]"
+                "Otros investigadores cuestionaron cómo se hizo. La revisión de 2017 no encontró pruebas sólidas de que el duelo avance en etapas.[^revision]"
               ]
             },
             {
@@ -473,18 +473,16 @@
     {
       "id": "revision",
       "name": "Advertencia a los profesionales de la salud sobre las etapas del duelo (2017)",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5375020/",
-      "by": "Stroebe, Schut y Boerner, en Omega. Texto completo en PubMed Central",
+      "url": "https://dspace.library.uu.nl/handle/1874/361692",
+      "by": "Stroebe, Schut y Boerner, en Omega. Resumen y texto completo en la Universidad de Utrecht",
       "kind": "cientifica",
       "lang": "en",
       "readOn": "2027-01-01",
       "quotes": [
-        "© The Author(s) 2017",
+        "Publication date 2017",
         "Major concerns include the absence of sound empirical evidence, conceptual clarity, or explanatory potential.",
         "the expectation that bereaved persons will, even should, go through stages of grieving can be harmful to those who do not",
-        "stage theory should be discarded by all concerned (including bereaved persons themselves)",
-        "There is no scientific foundation, and decades of research have shown that most people do not grieve in stages.",
-        "raised questions about the design and methodological features of the study"
+        "stage theory should be discarded by all concerned (including bereaved persons themselves)"
       ]
     },
     {
