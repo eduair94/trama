@@ -20,8 +20,10 @@
 # commit is already live but those settings changed, it restarts the unit so they apply (re-running
 # the deploy job of the live commit is how a new secret value reaches the site).
 #
-# CI asks for `prepare` while its checks run, and for `deploy` once they pass. What is not tested is
-# built, never run. One build at a time: a deploy waits for the one that is running.
+# CI asks for `prepare` while its checks run, and for `deploy` once they pass: the site never runs what
+# did not pass. Building it does run code of that commit before its checks end (the scripts of its
+# packages, next build), as the app user and with the settings: only of commits that are on main.
+# One build at a time: a deploy whose release is not ready waits for the one that is running.
 #
 # deploy:
 #   - refuses (exit 3, nothing changed) while another deploy runs, or while the unit is stopped
@@ -32,11 +34,14 @@
 #   - switches /opt/trama/current to the new release, restarts the unit and waits until
 #     /api/health answers with <sha>; one that does not is rolled back to the previous release
 #     (exit 1); if that one does not come up either the site is down (exit 2)
-#   - keeps the last KEEP releases
+#   - keeps the last KEEP releases that were live, and those ahead of the live one
 #
 # The copy that runs is the installed one, never the checkout's: run bootstrap.sh again after
 # changing it.
 set -euo pipefail
+
+# CI may hang up half way. What was begun goes on, above all undoing a release that does not come up.
+trap '' PIPE
 
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
@@ -58,12 +63,15 @@ LOCK=/run/lock/trama-deploy.lock
 BUILD_LOCK=/run/lock/trama-build.lock
 FETCH_LOCK=/run/lock/trama-fetch.lock
 LOG=/var/log/trama-deploy.log
+# What the gate knows of each release, where the app user cannot write: <sha>.built, <sha>.live.
+MARKS=/var/cache/trama-deploy
 KEEP=3
 SECRET_KEYS='^(CLAUDE_CLI_API_KEY|OPENAI_API_KEY|IGAPI_TOKEN|REVIEW_TOKEN|LEADS_TOKEN|JOBS_API_KEY|SMTP_URL|ALERT_MAIL_TO)$'
 # The box is shared with other apps.
 BUILD_TIMEOUT=900
-# A deploy waits this long for a build that is running: one that hangs is stopped before.
-BUILD_WAIT=$((BUILD_TIMEOUT + 30))
+# Waiting for another build and building, together: the job of CI ends at 25 minutes, and what comes
+# after this still has to fit.
+TIME_TO_BUILD=1200
 START_POLLS=60
 SECRETS_CHANGED=0
 
@@ -125,39 +133,51 @@ switch_to() {
   mv -Tf "$CURRENT.new" "$CURRENT"
 }
 
-# Written beside a release once it is whole, so one cut half way is never taken for good. It names the
+# Written once a release is whole, so one cut half way is never taken for good. It names the
 # settings it was built with: with others it is built again.
 settings_mark() { sha256sum <"$SECRETS" | cut -c1-64; }
+time_left() { echo $((SECONDS < TIME_TO_BUILD ? TIME_TO_BUILD - SECONDS : 1)); }
 is_built() {
-  [ -s "$RELEASES/$1.built" ] && [ "$(cat "$RELEASES/$1.built")" = "$(settings_mark)" ] && [ -f "$RELEASES/$1/.next/standalone/server.js" ]
+  [ -s "$MARKS/$1.built" ] && [ "$(cat "$MARKS/$1.built")" = "$(settings_mark)" ] && [ -f "$RELEASES/$1/.next/standalone/server.js" ]
 }
 
 ensure_built() {
   local sha=$1 mark
+  # What is ready does not wait for the build of another commit.
+  if is_built "$sha"; then
+    note "$sha was built already"
+    return 0
+  fi
   exec 8>"$BUILD_LOCK"
-  flock -w "$BUILD_WAIT" 8 || { note "another build is still running"; return 1; }
+  flock -w "$(time_left)" 8 || { note "another build is still running"; return 1; }
   if is_built "$sha"; then
     note "$sha was built already"
   else
     note "building $sha"
-    rm -f "$RELEASES/$sha.built"
+    rm -f "$MARKS/$sha.built"
     mark=$(settings_mark)
     if ! build_release "$sha"; then
       rm -rf "${RELEASES:?}/$sha"
       return 1
     fi
-    printf '%s\n' "$mark" >"$RELEASES/$sha.built"
+    printf '%s\n' "$mark" >"$MARKS/$sha.built"
   fi
   flock -u 8
 }
 
+# Called from an `if`, where set -e does nothing: each step says what happens when it fails.
 build_release() {
-  local sha=$1 rel=$RELEASES/$1
-  rm -rf "$rel"
-  as_app mkdir -p "$rel"
-  as_app bash -c 'git -C "$1" archive "$2" | tar -x -C "$3"' _ "$REPO" "$sha" "$rel"
+  local sha=$1 rel=$RELEASES/$1 limit
+  rm -rf "$rel" || return 1
+  as_app mkdir -p "$rel" || return 1
+  as_app bash -c 'set -o pipefail; git -C "$1" archive "$2" | tar -x -C "$3"' _ "$REPO" "$sha" "$rel" || {
+    note "the files of $sha did not come out whole"
+    return 1
+  }
+  limit=$(time_left)
+  [ "$limit" -lt "$BUILD_TIMEOUT" ] || limit=$BUILD_TIMEOUT
   # shellcheck disable=SC2016
-  timeout "$BUILD_TIMEOUT" runuser -u "$APP_USER" -- env HOME="$APP_HOME" nice -n 10 bash -c '
+  timeout -k 30 "$limit" runuser -u "$APP_USER" -- env HOME="$APP_HOME" nice -n 10 bash -c '
     set -euo pipefail
     set -a; . "$1"; [ -r "$2" ] && . "$2"; set +a
     export GIT_COMMIT="$3" TRAMA_DATA=:memory: NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=3072
@@ -177,26 +197,28 @@ build_release() {
   rm -rf "$rel/node_modules" "$rel/.next/cache"
 }
 
+# Goes: what never was live and the live one left behind, and the live ones of long ago. What is ahead
+# waits for its deploy, or is being built.
 prune() {
-  local live keep=0 dir
-  # Not while the next one is being built: it would be among these.
-  exec 8>"$BUILD_LOCK"
-  flock -n 8 || return 0
-  live=$(live_sha)
-  for dir in $(ls -1dt "$RELEASES"/*/ 2>/dev/null); do
+  local live=$1 last dir sha
+  last=$(ls -1t "$MARKS"/*.live | head -n "$KEEP")
+  for dir in "$RELEASES"/*/; do
     dir=${dir%/}
-    keep=$((keep + 1))
-    [ "$keep" -le "$KEEP" ] && continue
-    [ "$(basename "$dir")" = "$live" ] && continue
-    rm -rf "$dir" "$dir.build.log" "$dir.built"
+    sha=${dir##*/}
+    [[ $last == *"$sha"* ]] && continue
+    as_app git -C "$REPO" merge-base --is-ancestor "$sha" "$live" 2>/dev/null || continue
+    rm -rf "$dir" "$dir.build.log" "$MARKS/$sha.built" "$MARKS/$sha.live"
   done
 }
 
 must_be_on_main() {
   # Two at once, for a deploy and for the next build, and git refuses the second.
   (
-    flock -w 60 7
-    as_app git -C "$REPO" fetch --quiet origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+    flock -w 90 7 || { note "another fetch is still running: nothing changed"; exit 1; }
+    as_app timeout -k 10 80 git -C "$REPO" fetch --quiet origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 7>&- 9>&- || {
+      note "main could not be fetched: nothing changed"
+      exit 1
+    }
   ) 7>"$FETCH_LOCK"
   as_app git -C "$REPO" cat-file -e "$1^{commit}" 2>/dev/null || refuse
   as_app git -C "$REPO" merge-base --is-ancestor "$1" "origin/$BRANCH" || refuse
@@ -257,12 +279,15 @@ deploy() {
 
   if wait_live "$sha"; then
     note "$sha is live"
-    prune
+    # The one before first: it is the last one to go back to, also when this gate never saw it go live.
+    [ -z "$prev" ] || [ -e "$MARKS/$prev.live" ] || touch -d '1 minute ago' "$MARKS/$prev.live"
+    touch "$MARKS/$sha.live"
+    prune "$sha"
     exit 0
   fi
 
   # Another try builds it again: what failed may be the build.
-  rm -f "$RELEASES/$sha.built"
+  rm -f "$MARKS/$sha.built"
   note "$sha did not come up: last lines of the unit:"
   journalctl -u "$UNIT" -n 30 --no-pager 2>/dev/null | while IFS= read -r l; do say "  $l"; done
   if [ -z "$prev" ]; then
@@ -280,6 +305,7 @@ deploy() {
   exit 2
 }
 
+mkdir -p "$MARKS"
 case "$request" in
   ping) say pong ;;
   status)
