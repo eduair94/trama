@@ -70,7 +70,7 @@ const ActionFold = ({ action }: { action: Placed }) => {
         </span>
       }
     >
-      <div className="space-y-5">
+      <div className="space-y-6">
         <div>
           <h4 className="mb-3 font-bold">Cómo hacerlo</h4>
           <Numbered joined items={steps.map((step) => ({ key: step, body: <p className="max-w-text">{step}</p> }))} />
