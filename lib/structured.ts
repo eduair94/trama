@@ -72,7 +72,7 @@ export const datasetData = (set: {
   url: absolute(set.path),
   inLanguage: 'es-UY',
   isAccessibleForFree: true,
-  creator: { '@type': 'GovernmentOrganization', name: set.creator },
+  creator: { '@type': 'Organization', name: set.creator },
   publisher: PUBLISHER,
   isBasedOn: set.source,
   temporalCoverage: `${set.from}/${set.to}`,

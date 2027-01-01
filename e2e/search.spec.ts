@@ -106,6 +106,13 @@ test('a search is not for search engines, and the box alone is', async ({ page }
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /^index/);
 });
 
+test('the dataset identifies the ministry as its creator in Google Search', async ({ page }) => {
+  await page.goto('/datos');
+  const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const dataset = data.map((text) => JSON.parse(text)).find((item) => item['@type'] === 'Dataset');
+  expect(dataset.creator).toMatchObject({ '@type': 'Organization', name: 'Ministerio de Salud Pública de Uruguay' });
+});
+
 test('the way back over the title leads to the list, and search engines read the same', async ({ page }) => {
   await page.goto('/beneficios/pension-por-invalidez');
   const data = await page.locator('script[type="application/ld+json"]').allTextContents();
