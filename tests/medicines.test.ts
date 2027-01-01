@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { CHECKED_ON, FORMULARY, LIST, LOCAL_USE, MEDICINES, NO_COUNT, USE } from '@/content/medicines';
+import { CHECKED_ON, FORMULARY, LIST, LOCAL_USE, MEDICINES, NO_COUNT, TWO_COUNTS, USE } from '@/content/medicines';
 import { addressOf, filtersFrom, findMedicines, mostUsed, situationsOf } from '@/lib/medicines';
 import { worksWith } from '@/lib/research';
 import { harmInStory } from '@/lib/careful';
@@ -21,9 +21,10 @@ describe('medicines', () => {
     }
   });
 
-  test('the page says 17 medicines with a figure of use and seven benzodiazepines that add up to 39', () => {
+  test('the 17 that the report puts in its 90% go first, and seven benzodiazepines add up to the 39 it says', () => {
     const used = mostUsed();
-    expect(used).toHaveLength(17);
+    // From the 18th on the report gives a figure and leaves it out of its 90%.
+    expect(used.slice(0, 17).every(({ used }) => used! >= 1.2) && used[17]!.used! < 1).toBe(true);
     expect(used.slice(0, 3).map(({ name }) => name)).toEqual(['Flunitrazepam', 'Alprazolam', 'Sertralina']);
     const sumOf = (slugs: string[]) => Math.round(slugs.reduce((sum, slug) => sum + named(slug).used!, 0));
     expect(sumOf(['flunitrazepam', 'alprazolam', 'diazepam', 'clonazepam', 'lorazepam', 'bromazepam', 'midazolam'])).toBe(39);
@@ -33,7 +34,7 @@ describe('medicines', () => {
     expect(situationsOf(named('lisdexanfetamina'))).toEqual(['espera']);
     expect(situationsOf(named('sertralina'))).toEqual(['formulario']);
     expect(situationsOf(named('pregabalina'))).toEqual(['registrado']);
-    expect(situationsOf(named('nicotina-en-parches-o-chicles'))).toEqual(['formulario', 'ausente']);
+    expect(situationsOf(named('prometazina'))).toEqual(['formulario', 'ausente']);
     for (const medicine of MEDICINES) expect(situationsOf(medicine).length, medicine.name).toBeGreaterThan(0);
   });
 
@@ -43,6 +44,12 @@ describe('medicines', () => {
     expect(found({ grupo: 'atencion', estado: 'espera' })).toEqual(['Lisdexanfetamina']);
     expect(found({ grupo: 'inventado' })).toHaveLength(MEDICINES.length);
     expect(addressOf(filtersFrom({ q: 'litio', grupo: 'animo', otro: 'x' }))).toBe('/tratamientos/medicamentos?q=litio&grupo=animo');
+  });
+
+  test('the other count says more of each benzodiazepine but one, and puts another one first', () => {
+    const reported = TWO_COUNTS.map(({ slug }) => named(slug).used!);
+    expect(TWO_COUNTS.filter(({ institutions }, n) => institutions < reported[n]!).map(({ slug }) => slug)).toEqual(['midazolam']);
+    expect(reported.indexOf(Math.max(...reported))).not.toBe(0);
   });
 
   test('the studies it tells are in the catalog', () => {

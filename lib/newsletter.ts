@@ -1,10 +1,11 @@
+import { NOVELTIES } from '@/content/novelties';
 import { PROCESSES } from '@/content/processes';
 import { addDays, today, weekday } from './dates';
 import { all, get, now, run } from './db';
 import { deadlinesToTell, type Status } from './processes';
-import { noveltiesOfWeek, noveltyPath } from './novelties';
+import { inShort, noveltiesToTell, noveltyPath } from './novelties';
 import { TOPICS, type Topic } from './site';
-import { findStories, type Story } from './stories';
+import { findStories, storySources, type Story } from './stories';
 
 export type Edition = 'general' | 'profesional';
 export const EDITIONS: Record<Edition, string> = { general: 'Edición general', profesional: 'Edición profesional' };
@@ -40,6 +41,31 @@ const byWeight = (a: Story, b: Story) => b.weight - a.weight || b.happened_on.lo
 const GENERAL: Topic[] = ['atencion', 'normas', 'prevencion', 'comunidad', 'trabajo'];
 const LOOK_AHEAD_DAYS = 45;
 const DEADLINES = 5;
+const SECTION = 5;
+
+/**
+ * The new treatments that no issue has told. A norm is also read as a story: when this issue or one of the month before
+ * had that story, its entry is not told again.
+ */
+function newTreatments(day: string): Item[] {
+  const told = new Set(
+    all<{ content: string }>("SELECT content FROM issues WHERE edition = 'profesional' AND day < ?", day)
+      .flatMap(({ content }) => (JSON.parse(content) as IssueContent).sections)
+      .flatMap(({ stories }) => stories.flatMap(({ href }) => href ?? [])),
+  );
+  const asStory = new Set(
+    findStories({ since: addDays(day, -35), size: 500 })
+      .stories.filter(({ treatment }) => treatment)
+      .flatMap(({ id }) => storySources(id).map(({ url }) => url)),
+  );
+  const unread = NOVELTIES.filter(({ sources }) => !sources.some(({ url }) => asStory.has(url)));
+  return noveltiesToTell(day, told, unread).map((novelty) => ({
+    slug: novelty.slug,
+    title: novelty.title,
+    summary: inShort(novelty),
+    href: noveltyPath(novelty),
+  }));
+}
 
 /** Only text that was already published and checked goes into an issue: composing it asks the model nothing. */
 export function composeIssue(edition: Edition, day: string): { subject: string; content: IssueContent } | undefined {
@@ -55,14 +81,9 @@ export function composeIssue(edition: Edition, day: string): { subject: string; 
   const treatments = (): Item[] => [
     ...week
       .filter((story) => story.treatment)
-      .slice(0, 3)
+      .slice(0, SECTION)
       .map(brief),
-    ...noveltiesOfWeek(day).map((novelty) => ({
-      slug: novelty.slug,
-      title: novelty.title,
-      summary: novelty.what,
-      href: noveltyPath(novelty),
-    })),
+    ...newTreatments(day),
   ];
   const sections =
     edition === 'general'
@@ -71,14 +92,15 @@ export function composeIssue(edition: Edition, day: string): { subject: string; 
           { title: 'También pasó', stories: main.slice(3, 7).map(brief) },
         ]
       : [
-          { title: 'Atención y normas', stories: pick(['atencion', 'normas', 'prevencion'], 5) },
+          { title: 'Atención y normas', stories: pick(['atencion', 'normas', 'prevencion'], SECTION) },
           { title: 'Tratamientos y tecnología', stories: treatments() },
           { title: 'Trabajo y gremios', stories: pick(['trabajo'], 3) },
-          { title: 'Investigación', stories: pick(['investigacion'], 5) },
+          { title: 'Investigación', stories: pick(['investigacion'], SECTION) },
           { title: 'Llamados, cursos y agenda', stories: pick(['llamados', 'agenda'], 6) },
         ];
   const filled = sections.filter((section) => section.stories.length);
-  const first = filled[0]?.stories[0];
+  // A story names the issue and makes it: what comes from a list can wait for the next week.
+  const first = filled.flatMap((section) => section.stories).find(({ href }) => !href);
   if (!first) return undefined;
   const soon = deadlinesToTell(PROCESSES, day, LOOK_AHEAD_DAYS, DEADLINES).map(({ process, milestone, status }) => ({
     process: process.slug,

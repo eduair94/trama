@@ -5,6 +5,7 @@ import { Filters } from '@/components/filters';
 import { NotAdvice } from '@/components/story';
 import { Box, Card, Columns, Day, Footnote, Heading, Inside, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, LOCAL_WORKS, NOVELTIES, SINCE } from '@/content/novelties';
+import { MEANINGS } from '@/content/treatments';
 import { choicesOf } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { addressOf, filtersFrom, findNovelties, inUruguay, NOVELTIES_PATH, NOVELTY_KINDS, WHERE, type Novelty } from '@/lib/novelties';
@@ -40,6 +41,9 @@ const Sheet = ({ novelty }: { novelty: Novelty }) => {
   );
 };
 
+/** How many are shown to whoever chose something that has none. */
+const LAST = 4;
+
 export default async function Novelties({ searchParams }: { searchParams: Search }) {
   const filters = filtersFrom(await searchParams);
   const found = findNovelties(filters);
@@ -64,19 +68,20 @@ export default async function Novelties({ searchParams }: { searchParams: Search
                 hace el MSP.
               </p>
               <p>Lo que se aprueba afuera no se puede vender acá hasta que el MSP lo registre.</p>
+              <Sources sources={MEANINGS.autorizacion.sources} />
               <Inside href="/tratamientos/medicamentos" alone strong>
                 Qué medicamentos hay en Uruguay
               </Inside>
             </Box>
-            <Box title="Lo que se prueba en Uruguay">
+            <Box title="Lo que se estudia en Uruguay">
               <p>
-                En el registro internacional de ensayos no encontramos ninguno de un psicofármaco nuevo con un centro en Uruguay. Estos
-                trabajos estudiaron otras formas de tratar:
+                En ClinicalTrials.gov no encontramos ningún ensayo de un psicofármaco nuevo con un centro en Uruguay. Estos trabajos miran
+                otras formas de tratar:
               </p>
               <ul className="space-y-3">
-                {worksWith(LOCAL_WORKS).map((work) => (
+                {worksWith(LOCAL_WORKS.map(({ id }) => id)).map((work) => (
                   <li key={work.id}>
-                    <Inside href={workPath(work)}>{work.title}</Inside>, {work.year}
+                    {LOCAL_WORKS.find(({ id }) => id === work.id)!.did} <Inside href={workPath(work)}>{work.title}</Inside>, {work.year}
                   </li>
                 ))}
               </ul>
@@ -96,17 +101,16 @@ export default async function Novelties({ searchParams }: { searchParams: Search
         <Small muted role="status" className="my-4">
           {plural(found.length, 'novedad', 'novedades')} de {NOVELTIES.length}. Última revisión: <Day day={CHECKED_ON} />
         </Small>
-        {found.length ? (
-          <ul className="space-y-4">
-            {found.map((novelty) => (
-              <Sheet key={novelty.slug} novelty={novelty} />
-            ))}
-          </ul>
-        ) : (
-          <p>
-            Ninguna con esos filtros. <Inside href={NOVELTIES_PATH}>Mirá la lista completa</Inside>.
+        {!found.length && (
+          <p className="mb-4">
+            Ninguna con esos filtros. Estas son las últimas de <Inside href={NOVELTIES_PATH}>la lista completa</Inside>:
           </p>
         )}
+        <ul className="space-y-4">
+          {(found.length ? found : findNovelties({}).slice(0, LAST)).map((novelty) => (
+            <Sheet key={novelty.slug} novelty={novelty} />
+          ))}
+        </ul>
         <Footnote>
           Elegimos lo que puede cambiar un tratamiento: no es una lista de todo lo aprobado. Nadie paga por estar. Si falta algo,{' '}
           <Report about={NOVELTIES_PATH}>avisanos</Report>.

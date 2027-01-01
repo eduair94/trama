@@ -43,16 +43,30 @@ export const LISDEXAMFETAMINE = answer('2026-139');
 export const LOCAL_USE: { id: string; adds: string }[] = [
   {
     id: 'openalex:W4293175816',
-    adds: 'Entre 2014 y 2018 el uso de benzodiacepinas subió 7%. Creció sobre todo el clonazepam.',
+    adds: 'En siete instituciones, con el 65% de la población, el uso de benzodiacepinas subió 7% entre 2014 y 2018. Creció sobre todo el clonazepam, con datos incompletos.',
   },
   {
     id: 'openalex:W3193452402',
-    adds: 'Entre 2010 y 2014 el uso de antidepresivos subió 23%. La sertralina fue el primero. Bajaron la fluoxetina, la moclobemida y los tricíclicos.',
+    adds: 'En 13 instituciones, con el 69% de la población, el uso de antidepresivos subió 23% entre 2010 y 2014. La sertralina fue el primero. Bajaron la fluoxetina, la moclobemida y los tricíclicos.',
   },
   {
     id: 'spu:2024-prescripcion-de-psicofarmacos-al-egreso-hospitalario-durante',
-    adds: 'En las altas del Vilardebó de 2022 la clozapina se indicó mucho menos de lo esperado. El 8,8% salió con tres antipsicóticos o más. En 2012 era el 19%.',
+    adds: 'En las altas del Vilardebó, de abril a setiembre de 2022, la clozapina se indicó mucho menos de lo esperado. El 8,8% salió con tres antipsicóticos o más. En 2012 era el 19%.',
   },
+];
+
+/**
+ * The same year and the same unit in two counts: the ministry's, where half of the pharmacies answered, and the one of the
+ * seven institutions of the first work above (its table 1). They do not even agree on which one goes first.
+ */
+export const TWO_COUNTS: { slug: string; institutions: number }[] = [
+  { slug: 'clonazepam', institutions: 54.43 },
+  { slug: 'alprazolam', institutions: 28.55 },
+  { slug: 'flunitrazepam', institutions: 19.91 },
+  { slug: 'diazepam', institutions: 11.32 },
+  { slug: 'lorazepam', institutions: 4.62 },
+  { slug: 'bromazepam', institutions: 4.11 },
+  { slug: 'midazolam', institutions: 1.07 },
 ];
 
 interface Rest {
@@ -127,10 +141,10 @@ export const MEDICINES: Medicine[] = [
     ['Brexpiprazol', 3],
     ['Cariprazina', 8],
     ['Clorpromazina', 3, { level: E }],
-    ['Clorprotixeno', 4, { level: E }],
+    ['Clorprotixeno', 4, { level: E, note: { text: 'El formulario sólo nombra el inyectable.', source: FORMULARY[0]! } }],
     ['Clozapina', 3, { level: E }],
     ['Flufenazina', 0],
-    ['Haloperidol', 11, { level: E, used: 3.3, note: { text: 'Incluye el decanoato, un inyectable de acción prolongada.', source: LIST } }],
+    ['Haloperidol', 11, { level: E, used: 3.3, note: { text: 'Incluye el decanoato, un inyectable.', source: LIST } }],
     ['Iloperidona', 0],
     ['Levomepromazina', 2, { level: E }],
     ['Lumateperona', 0],
@@ -140,9 +154,20 @@ export const MEDICINES: Medicine[] = [
     ['Paliperidona', 0],
     ['Periciazina', 0, { level: E }],
     ['Pimavanserina', 1],
-    ['Pipotiazina', 2, { level: E, note: { text: 'Es un inyectable de acción prolongada.', source: LIST } }],
+    ['Pipotiazina', 2, { level: E, note: { text: 'Es un inyectable.', source: LIST } }],
     ['Quetiapina', 33, { level: E, used: 3.6 }],
-    ['Risperidona', 10, { level: E, used: 1.8, note: { text: 'Incluye un inyectable de acción prolongada.', source: LIST } }],
+    [
+      'Risperidona',
+      10,
+      {
+        level: E,
+        used: 1.8,
+        note: {
+          text: 'La lista incluye un inyectable de acción prolongada. El formulario sólo nombra la forma por boca.',
+          source: FORMULARY[0]!,
+        },
+      },
+    ],
     ['Sulpirida', 2, { level: E }],
     ['Tiaprida', 4, { level: G }],
     ['Tioridazina', 0, { level: E }],
@@ -173,7 +198,7 @@ export const MEDICINES: Medicine[] = [
     ['Alprazolam', 21, { level: G, used: 11 }],
     ['Bromazepam', 12, { level: G, used: 2 }],
     ['Buspirona', 0],
-    ['Clobazam', 3],
+    ['Clobazam', 3, { used: 0.16 }],
     ['Clonazepam', 13, { level: E, used: 4 }],
     ['Clordiazepóxido', 1],
     ['Daridorexant', 0],
@@ -190,7 +215,11 @@ export const MEDICINES: Medicine[] = [
     ['Melatonina', 9],
     ['Midazolam', 17, { level: G, used: 1.2, note: { text: 'El nivel es el del inyectable.', source: FORMULARY[0]! } }],
     ['Oxazepam', 1],
-    ['Prometazina', 0, { level: 'internacion' }],
+    [
+      'Prometazina',
+      0,
+      { level: G, note: { text: 'El nivel es el de la forma por boca. El inyectable es para internación.', source: FORMULARY[0]! } },
+    ],
     ['Suvorexant', 0],
     ['Zolpidem', 5, { level: G, used: 3.9 }],
   ]),
@@ -227,13 +256,19 @@ export const MEDICINES: Medicine[] = [
     ['Buprenorfina', 0],
     ['Citisina', 0],
     ['Disulfiram', 0],
-    ['Metadona', 3, { level: E }],
+    ['Metadona', 3, { level: E, used: 0.024 }],
     ['Nalmefeno', 0],
     ['Naltrexona', 1],
     [
       'Nicotina en parches o chicles',
-      0,
-      { level: G, note: { text: 'Entró al formulario en setiembre de 2026, para dejar de fumar.', source: NICOTINE } },
+      1,
+      {
+        level: G,
+        note: {
+          text: 'Entró al formulario en setiembre de 2026, para dejar de fumar. En la lista del MSP sólo figura un chicle.',
+          source: NICOTINE,
+        },
+      },
     ],
     ['Vareniclina', 0],
   ]),

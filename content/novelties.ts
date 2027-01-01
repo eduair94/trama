@@ -27,6 +27,8 @@ const ema = (slug: string): Source => ({
 });
 /** What the leaflets of the antipsychotics say in their box. */
 const ELDERLY = 'El prospecto advierte una mortalidad mayor en personas mayores con psicosis por demencia.';
+/** And those of the medicines for depression. */
+const YOUNG = 'También advierte más ideas de suicidio en niños y jóvenes que toman antidepresivos.';
 const addedOn = '2027-01-01';
 
 export const NOVELTIES: Novelty[] = [
@@ -49,7 +51,7 @@ export const NOVELTIES: Novelty[] = [
     where: 'uruguay',
     title: 'Los parches y chicles de nicotina entraron al formulario',
     what: 'La Ordenanza 1039/026 los incluye para la dependencia del tabaco. Los puede indicar medicina general, y también se usan en internación.',
-    care: 'En la lista del MSP de diciembre de 2025 no figura ningún producto de nicotina.',
+    care: 'En la lista del MSP de diciembre de 2025 figura un chicle de 2 mg. No figura ningún parche.',
     medicine: 'nicotina-en-parches-o-chicles',
     sources: [NICOTINE],
   },
@@ -81,8 +83,8 @@ export const NOVELTIES: Novelty[] = [
     kind: 'investigacion',
     where: 'uruguay',
     title: 'Un ensayo en Uruguay compara dos terapias de grupo en universitarios',
-    what: 'Compara la terapia de aceptación y compromiso en grupo con una terapia de grupo no directiva. El registro dice que busca participantes.',
-    care: 'Todavía no publicó resultados.',
+    what: 'Compara la terapia de aceptación y compromiso en grupo con una terapia de grupo no directiva. Es para estudiantes de 18 a 28 años con síntomas de ansiedad y depresión.',
+    care: 'En marzo de 2026 el registro decía que buscaba participantes. No tiene resultados publicados ahí.',
     sources: [{ name: 'ClinicalTrials.gov, NCT07506148 (en inglés)', url: 'https://clinicaltrials.gov/study/NCT07506148' }],
   },
   {
@@ -104,7 +106,7 @@ export const NOVELTIES: Novelty[] = [
     kind: 'investigacion',
     where: 'exterior',
     title: 'La FDA evalúa la psilocibina para la depresión resistente',
-    what: 'La empresa Compass Pathways dijo que la FDA aceptó su pedido con revisión prioritaria. La fecha prevista para decidir es el 4 de julio de 2027.',
+    what: 'La empresa Compass Pathways dijo que la FDA aceptó su pedido con revisión prioritaria. La fecha límite es el 4 de julio de 2027, y la FDA le dijo que piensa decidir antes.',
     care: 'No está aprobada. La fuente es la propia empresa.',
     sources: [
       {
@@ -120,11 +122,12 @@ export const NOVELTIES: Novelty[] = [
     kind: 'medicamento',
     where: 'exterior',
     title: 'Primer genérico del aerosol nasal de esketamina',
-    what: 'La FDA aprobó un genérico. Desde enero de 2025 el original también se puede usar solo, sin un antidepresivo por boca, en la depresión resistente.',
-    care: 'El prospecto advierte sedación, disociación, depresión respiratoria y abuso.',
+    what: 'La FDA aprobó un genérico para la depresión resistente, junto con un antidepresivo por boca. Desde enero de 2025 el original también se puede usar solo.',
+    care: 'Se usa con un profesional presente. El prospecto advierte sedación, disociación, depresión respiratoria, abuso e ideas de suicidio.',
     here: 'En la lista del MSP de diciembre de 2025 hay un inyectable. El aerosol nasal no figura.',
     medicine: 'esketamina',
     sources: [
+      { name: 'FDA, aviso del primer genérico (en inglés)', url: 'https://content.govdelivery.com/accounts/USFDA/bulletins/4373861' },
       { ...drug(217976), name: 'FDA, ficha del genérico (en inglés)' },
       { ...drug(211243), name: 'FDA, ficha del original (en inglés)' },
     ],
@@ -137,6 +140,7 @@ export const NOVELTIES: Novelty[] = [
     where: 'exterior',
     title: 'Hay atomoxetina en solución para tomar',
     what: 'La FDA aprobó dos soluciones en 2026, una en marzo y otra en diciembre.',
+    care: 'El prospecto advierte ideas de suicidio en niños y adolescentes.',
     here: 'En la lista del MSP de diciembre de 2025 sólo figuran cápsulas.',
     medicine: 'atomoxetina',
     sources: [
@@ -146,12 +150,12 @@ export const NOVELTIES: Novelty[] = [
   },
   {
     slug: 'zuranolona-europa',
-    date: '2026-11-13',
+    date: '2025-09-17',
     addedOn,
     kind: 'medicamento',
     where: 'exterior',
     title: 'Europa autorizó la zuranolona para la depresión posparto',
-    what: 'Es para adultas, por boca. Estados Unidos la aprobó en agosto de 2023, y su prospecto de hoy la indica desde los 15 años.',
+    what: 'Es para adultas, por boca. Estados Unidos la aprobó en agosto de 2023, y desde noviembre de 2026 la indica desde los 15 años.',
     care: 'El prospecto de Estados Unidos advierte que afecta la capacidad de manejar.',
     medicine: 'zuranolona',
     sources: [ema('zurzuvae'), drug(217369)],
@@ -200,9 +204,10 @@ export const NOVELTIES: Novelty[] = [
     kind: 'medicamento',
     where: 'exterior',
     title: 'Europa rechazó la iloperidona',
-    what: 'La EMA le negó la autorización. En Estados Unidos se usa para la esquizofrenia y los episodios maníacos del trastorno bipolar I.',
+    what: 'La Comisión Europea le negó la autorización, como había recomendado la EMA. Estados Unidos la tiene aprobada para la esquizofrenia y los episodios maníacos del trastorno bipolar I.',
+    care: 'El motivo fue un riesgo para el ritmo del corazón que los beneficios no compensan.',
     medicine: 'iloperidona',
-    sources: [ema('iloperidone-vanda-pharmaceuticals')],
+    sources: [ema('iloperidone-vanda-pharmaceuticals'), drug(22192)],
   },
   {
     slug: 'dextrometorfano-bupropion-alzheimer',
@@ -212,7 +217,7 @@ export const NOVELTIES: Novelty[] = [
     where: 'exterior',
     title: 'Dextrometorfano con bupropión para la agitación en el Alzheimer',
     what: 'La FDA sumó este uso. Ya estaba aprobado para la depresión mayor en adultos.',
-    care: 'No es para usar sólo cuando aparece la agitación.',
+    care: `No es para usar sólo cuando aparece la agitación. ${YOUNG}`,
     medicine: 'dextrometorfano-con-bupropion',
     sources: [drug(215430)],
   },
@@ -236,7 +241,7 @@ export const NOVELTIES: Novelty[] = [
     where: 'exterior',
     title: 'Lumateperona sumada a un antidepresivo en la depresión mayor',
     what: 'La FDA agregó este uso en adultos.',
-    care: ELDERLY,
+    care: `${ELDERLY} ${YOUNG}`,
     medicine: 'lumateperona',
     sources: [drug(209500)],
   },
@@ -261,7 +266,7 @@ export const NOVELTIES: Novelty[] = [
     where: 'exterior',
     title: 'Europa autorizó dos anticuerpos para el Alzheimer temprano',
     what: 'Son el lecanemab, en abril de 2025, y el donanemab, en setiembre.',
-    care: 'Quedan afuera las personas con dos copias del gen ApoE ε4.',
+    care: 'Pueden causar hinchazón o sangrado en el cerebro, y piden resonancias de control. Quedan afuera las personas con dos copias del gen ApoE ε4.',
     medicine: 'donanemab',
     sources: [
       { ...ema('kisunla'), name: 'EMA, donanemab (en inglés)' },
@@ -299,6 +304,7 @@ export const NOVELTIES: Novelty[] = [
     where: 'exterior',
     title: 'MeRT, estimulación magnética personalizada para el estrés postraumático',
     what: 'La FDA la autorizó en adultos, sumada a otro tratamiento.',
+    care: 'El estudio no midió si personalizar la frecuencia agrega algo.',
     sources: [device(26, 'K260402')],
   },
   {
@@ -367,9 +373,15 @@ export const NOVELTIES: Novelty[] = [
   },
 ];
 
-/** Works of the catalog about treatments that are being tried in Uruguay, by their id. */
-export const LOCAL_WORKS = [
-  'spu:2024-estimulacion-magnetica-transcraneal-para-tratamiento-de-la',
-  'openalex:W7214958564',
-  'spu:2021-es-posible-desarrollar-investigaciones-clinicas-utilizando',
+/** Works of the catalog about new ways of treating in Uruguay, by their id, with what each one did. */
+export const LOCAL_WORKS: { id: string; did: string }[] = [
+  {
+    id: 'spu:2024-estimulacion-magnetica-transcraneal-para-tratamiento-de-la',
+    did: 'Trató a 39 personas con estimulación magnética, sin un grupo para comparar.',
+  },
+  { id: 'openalex:W7214958564', did: 'Analiza las normas y las experiencias de telepsiquiatría.' },
+  {
+    id: 'spu:2021-es-posible-desarrollar-investigaciones-clinicas-utilizando',
+    did: 'Revisa la historia de la investigación con psicodélicos.',
+  },
 ];

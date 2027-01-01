@@ -1,5 +1,5 @@
 import { NOVELTIES } from '@/content/novelties';
-import { addDays } from './dates';
+import { addDays, shortDate } from './dates';
 import { chosenFrom, fits, given, withFilters, type Several } from './filters';
 import { medicineBySlug } from './medicines';
 import type { Source } from './processes';
@@ -64,11 +64,18 @@ export function inUruguay({ where, kind, here, medicine }: Novelty): string | un
 export const newsOf = (slug: string, from = NOVELTIES) => from.filter(({ medicine }) => medicine === slug).sort(byDate);
 
 const EACH = 3;
+/** What nobody was told in this time waits no longer. */
+const WAITS_DAYS = 90;
 /**
- * What came into the list in the seven days before an issue: what changed here first, because whoever reads it treats
- * people here. An issue closes on Friday, so that Friday belongs to the next one.
+ * What an issue tells: what came into the list before its day and no issue has told (`told`, by address), what changed
+ * here first, because whoever reads it treats people here. What does not fit goes in the next one.
  */
-export function noveltiesOfWeek(day: string, from = NOVELTIES) {
-  const week = from.filter(({ addedOn }) => addedOn >= addDays(day, -7) && addedOn < day).sort(byDate);
-  return whereKeys.flatMap((place) => week.filter(({ where }) => where === place).slice(0, EACH));
+export function noveltiesToTell(day: string, told: ReadonlySet<string>, from = NOVELTIES) {
+  const waiting = from
+    .filter((one) => one.addedOn < day && one.addedOn >= addDays(day, -WAITS_DAYS) && !told.has(noveltyPath(one)))
+    .sort(byDate);
+  return whereKeys.flatMap((place) => waiting.filter(({ where }) => where === place).slice(0, EACH));
 }
+/** A novelty in a mail, where nothing else says when and where it was decided, its limits and how it is here. */
+export const inShort = (novelty: Novelty) =>
+  [`${WHERE[novelty.where]}, ${shortDate(novelty.date)}.`, novelty.what, novelty.care, inUruguay(novelty)].filter(Boolean).join(' ');

@@ -89,12 +89,30 @@ async function medicinesOfFda(): Promise<Seen> {
 
 /** Magnetic stimulation, for depression and for post-traumatic stress, nerve stimulation and apps with a prescription. */
 const DEVICE_KINDS = ['OBP', 'SIG', 'SHX', 'SAP'];
+/** Electrical stimulation for depression at home: those need a full approval, which is another list. */
+const FULL_APPROVAL = 'JXK';
+interface Approved {
+  pma_number: string;
+  trade_name: string;
+  decision_date: string;
+  supplement_number?: string;
+}
+/** Only the first approval of each one: what follows are changes to its parts. */
+export const firstApprovals = (results: Approved[]): Seen =>
+  Object.fromEntries(
+    results.filter((one) => !one.supplement_number).map((one) => [`FDA ${one.pma_number} ${one.trade_name}`, one.decision_date]),
+  );
 async function devicesOfFda(): Promise<Seen> {
   const search = encodeURIComponent(`product_code:(${DEVICE_KINDS.join(' OR ')}) AND decision_date:[20250101 TO 20991231]`);
   const { results } = await ask<{ results: { k_number: string; device_name: string; decision_date: string }[] }>(
     `${FDA}/device/510k.json?search=${search}&limit=${MOST}`,
   );
-  return Object.fromEntries(results.map((one) => [`FDA ${one.k_number} ${one.device_name}`, one.decision_date]));
+  const approved = await ask<{ results: Approved[] }>(`${FDA}/device/pma.json?search=product_code:${FULL_APPROVAL}&limit=${MOST}`);
+  if (Math.max(results.length, approved.results.length) >= MOST) throw new Error('vino cortada');
+  return {
+    ...Object.fromEntries(results.map((one) => [`FDA ${one.k_number} ${one.device_name}`, one.decision_date])),
+    ...firstApprovals(approved.results),
+  };
 }
 
 const MIND =
@@ -102,6 +120,7 @@ const MIND =
 interface European {
   category: string;
   name_of_medicine: string;
+  ema_product_number: string;
   medicine_status: string;
   therapeutic_area_mesh?: string;
   generic?: string;
@@ -110,7 +129,8 @@ export const ofTheMind = (medicines: European[]): Seen =>
   Object.fromEntries(
     medicines
       .filter(({ category, generic, therapeutic_area_mesh: area }) => category === 'Human' && generic !== 'Yes' && MIND.test(area ?? ''))
-      .map((one) => [`EMA ${one.name_of_medicine}`, one.medicine_status]),
+      // With its number: a medicine that was refused and asked for again is there twice with the same name.
+      .map((one) => [`EMA ${one.name_of_medicine} ${one.ema_product_number}`, one.medicine_status]),
   );
 const medicinesOfEma = async () =>
   ofTheMind(

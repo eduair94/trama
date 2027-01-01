@@ -8,7 +8,7 @@ const opener = (page: Page) => page.getByRole('button', { name: 'Menú' });
 const drawer = (page: Page) => page.getByRole('dialog', { name: 'Menú' });
 /** The title of a group, which opens and closes it. */
 const group = (page: Page, name: string) => drawer(page).getByRole('button', { name, exact: true });
-const GROUPS = { 'Atención y apoyo': 11, 'Derechos y beneficios': 4, Actualidad: 9 };
+const GROUPS = { 'Atención y apoyo': 11, 'Derechos y beneficios': 4, Actualidad: 10 };
 const isInside = (page: Page) => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')));
 /** Whether something is on top of what has the focus. */
 const covered = (page: Page) =>
@@ -408,7 +408,7 @@ test.describe('the sections of a wide header', () => {
     await page.keyboard.press('Tab');
     await expect(inPanel(page, /^Noticias/)).toBeFocused();
     // Base UI has hidden stops that pass the focus on: it never stays in one, inside the panel nor on the way out.
-    for (let stop = 0; stop < 9; stop++) {
+    for (let stop = 0; stop < GROUPS.Actualidad; stop++) {
       await page.keyboard.press('Tab');
       await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('[aria-hidden=true], body:focus')))).toBe(false);
     }

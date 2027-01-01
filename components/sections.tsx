@@ -39,7 +39,7 @@ export function Sections({ groups }: { groups: readonly SectionGroup[] }) {
                   )}
                 >
                   {links.map(({ href, label, about }) => {
-                    const current = currentOf(path, href);
+                    const current = currentOf(path, href, links);
                     return (
                       <li key={href}>
                         <NavigationMenu.Link

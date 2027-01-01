@@ -4,9 +4,9 @@ import seen from '@/content/novelties-seen.json';
 import { harmInStory } from '@/lib/careful';
 import { addDays } from '@/lib/dates';
 import { medicineBySlug } from '@/lib/medicines';
-import { filtersFrom, findNovelties, inUruguay, newsOf, noveltiesOfWeek, type Novelty } from '@/lib/novelties';
+import { filtersFrom, findNovelties, inUruguay, newsOf, NOVELTIES_PATH, noveltiesToTell, type Novelty } from '@/lib/novelties';
 import { worksWith } from '@/lib/research';
-import { lastApproval, newIn, ofTheMind } from '@/pipeline/novelties';
+import { firstApprovals, lastApproval, newIn, ofTheMind } from '@/pipeline/novelties';
 
 describe('novelties', () => {
   test.each(NOVELTIES.map((novelty) => [novelty.slug, novelty] as const))('%s', (_, novelty) => {
@@ -24,7 +24,7 @@ describe('novelties', () => {
   });
   test('each one has its own address, and the works it names are in the catalog', () => {
     expect(new Set(NOVELTIES.map(({ slug }) => slug)).size).toBe(NOVELTIES.length);
-    expect(worksWith(LOCAL_WORKS)).toHaveLength(LOCAL_WORKS.length);
+    expect(worksWith(LOCAL_WORKS.map(({ id }) => id))).toHaveLength(LOCAL_WORKS.length);
   });
   test('are listed from the newest and by what was chosen', () => {
     const all = findNovelties({});
@@ -41,7 +41,7 @@ describe('novelties', () => {
     expect(say('recetas-mas-largas')).toBeUndefined();
     expect(newsOf('zuranolona').map(({ slug }) => slug)).toEqual(['zuranolona-europa']);
   });
-  test('an issue takes those of its seven days, what changed here first, and none twice', () => {
+  test('an issue takes what none has told, what changed here first, and leaves for the next what came that Friday', () => {
     const one = (slug: string, addedOn: string, where: Novelty['where']): Novelty => ({
       slug,
       date: '2027-02-01',
@@ -54,14 +54,16 @@ describe('novelties', () => {
     });
     const FRIDAY = '2027-02-12';
     const list = [
-      one('before', addDays(FRIDAY, -8), 'uruguay'),
-      one('first-day', addDays(FRIDAY, -7), 'exterior'),
-      one('last-day', addDays(FRIDAY, -1), 'uruguay'),
+      one('too-old', addDays(FRIDAY, -91), 'uruguay'),
+      one('abroad', addDays(FRIDAY, -9), 'exterior'),
+      one('here', addDays(FRIDAY, -1), 'uruguay'),
       one('friday', FRIDAY, 'uruguay'),
     ];
-    const told = (day: string) => noveltiesOfWeek(day, list).map(({ slug }) => slug);
-    expect(told(FRIDAY)).toEqual(['last-day', 'first-day']);
-    expect(told(addDays(FRIDAY, 7))).toEqual(['friday']);
+    const told = (day: string, ...before: string[]) =>
+      noveltiesToTell(day, new Set(before.map((slug) => `${NOVELTIES_PATH}#${slug}`)), list).map(({ slug }) => slug);
+    expect(told(FRIDAY)).toEqual(['here', 'abroad']);
+    // One that shipped after its issue closed is told in the next.
+    expect(told(addDays(FRIDAY, 7), 'here')).toEqual(['friday', 'abroad']);
   });
 });
 
@@ -91,6 +93,7 @@ describe('the weekly look', () => {
   test('of the European list only what is for people, for the mind, and not a generic', () => {
     const one = (name: string, area: string, more = {}) => ({
       category: 'Human',
+      ema_product_number: 'EMEA/1',
       name_of_medicine: name,
       medicine_status: 'Authorised',
       therapeutic_area_mesh: area,
@@ -103,8 +106,16 @@ describe('the weekly look', () => {
         one('Copia', 'Schizophrenia', { generic: 'Yes' }),
         one('Perro', 'Anxiety, Separation', { category: 'Veterinary' }),
         one('Otro', 'Hypertension'),
+        // The same name, asked for twice.
+        one('Uno', 'Schizophrenia', { ema_product_number: 'EMEA/2', medicine_status: 'Refused' }),
       ]),
-    ).toEqual({ 'EMA Uno': 'Authorised' });
+    ).toEqual({ 'EMA Uno EMEA/1': 'Authorised', 'EMA Uno EMEA/2': 'Refused' });
+  });
+  test('of the devices with a full approval only the first one of each', () => {
+    const one = { pma_number: 'P1', trade_name: 'Algo', decision_date: '2025-12-08' };
+    expect(firstApprovals([one, { ...one, supplement_number: 'S001', decision_date: '2026-02-01' }])).toEqual({
+      'FDA P1 Algo': '2025-12-08',
+    });
   });
   test('a person is told of what is new and of what changed, and of nothing else', () => {
     expect(newIn({ a: '1', b: '1', gone: '1' }, { a: '1', b: '2', c: '1' })).toEqual([
@@ -113,7 +124,7 @@ describe('the weekly look', () => {
     ]);
   });
   test('what the list tells of the FDA was seen by it', () => {
-    const numbers = NOVELTIES.flatMap(({ sources }) => sources.flatMap(({ url }) => /ApplNo=(\d+)/.exec(url)?.[1] ?? []));
+    const numbers = NOVELTIES.flatMap(({ sources }) => sources.flatMap(({ url }) => /(?:ApplNo=|\bid=)(P?\d+)/.exec(url)?.[1] ?? []));
     const names = Object.keys(seen).join('\n');
     // A generic is not watched.
     expect(numbers.filter((number) => number !== '217976' && !names.includes(number))).toEqual([]);

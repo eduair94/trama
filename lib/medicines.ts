@@ -21,7 +21,6 @@ export const groupKeys = Object.keys(GROUPS) as Group[];
 export const LEVELS = {
   general: 'Medicina general',
   especialista: 'Especialista',
-  internacion: 'En internación',
 } as const;
 export type Level = keyof typeof LEVELS;
 
@@ -34,7 +33,7 @@ export interface Medicine {
   registers: number;
   /** The level of the formulary, when we found it there. */
   formulary?: Level;
-  /** Daily doses for each 1,000 inhabitants in 2018. Absent: the ministry's report does not give its figure. */
+  /** Daily doses for each 1,000 inhabitants that the pharmacies reported in 2018. Absent: we did not find its figure in the ministry's report. */
   used?: number;
   /** An official answer says that it is approved and nobody sells it. */
   unlaunched?: true;
@@ -45,7 +44,7 @@ export interface Medicine {
 export const SITUATIONS = {
   formulario: 'En el formulario',
   registrado: 'En la lista del MSP, sin estar en el formulario',
-  espera: 'Aprobado, sin salir a la venta',
+  espera: 'Aprobado, sin salir a la venta en octubre de 2025',
   ausente: 'No figura en la lista del MSP',
 } as const;
 export type Situation = keyof typeof SITUATIONS;
@@ -79,7 +78,7 @@ export const findMedicines = ({ q, grupo, estado }: Filters, from = MEDICINES) =
     )
     .sort(byName);
 
-/** Those with a figure of use, from the most used. */
+/** Those with a figure of use, from the highest. */
 export const mostUsed = (from = MEDICINES) =>
   from.filter((medicine) => medicine.used !== undefined).sort((a, b) => b.used! - a.used! || byName(a, b));
 export const medicineBySlug = (slug: string) => MEDICINES.find((medicine) => medicine.slug === slug);
