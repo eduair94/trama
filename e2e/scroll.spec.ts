@@ -138,7 +138,8 @@ for (const [how, away] of [
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const folds = page.locator('main details');
-    for (const index of [1, 2, 3, 4]) await folds.nth(index).evaluate((fold: HTMLDetailsElement) => void (fold.open = true));
+    // The fifth is inside the fourth: the studies of an action.
+    for (const index of [1, 2, 3, 4, 5]) await folds.nth(index).evaluate((fold: HTMLDetailsElement) => void (fold.open = true));
     // They open in 0.3 s.
     await page.waitForTimeout(600);
     const link = folds.nth(4).locator('a[href^="/"]').last();
@@ -197,6 +198,8 @@ test('a link to an action opens it, and its steps come with what to be careful w
 
 test('back to an action that the reader closed leaves it closed', async ({ page }) => {
   await page.goto(LONG);
+  // While Next starts it writes the address again, without the place.
+  await page.waitForLoadState('networkidle');
   const id = await page.locator('main section li > details').nth(4).getAttribute('id');
   await page.goto(`${LONG}#${id}`);
   await page.waitForLoadState('networkidle');

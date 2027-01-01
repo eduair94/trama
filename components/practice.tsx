@@ -62,7 +62,7 @@ const ActionFold = ({ action }: { action: Placed }) => {
     <Details
       id={id}
       summary={
-        <span className="py-1">
+        <span>
           <h3 className="text-h3">{title}</h3>
           <span className="mt-1.5 block">
             <FirmMark firm={firm} />
