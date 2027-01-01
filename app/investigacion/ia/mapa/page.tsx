@@ -222,7 +222,8 @@ export default function StudyMap() {
           </p>
           <p className="max-w-text">
             Miramos también el tamaño. En los {sizeAndAccuracy.works} trabajos que dicen cuántas personas estudiaron y cuánto acertaron, las
-            dos cifras no suben juntas: la correlación es {decimal(sizeAndAccuracy.correlation)}. Ninguno de ellos usa fotos de internet.
+            dos cifras no suben juntas: la correlación es {decimal(sizeAndAccuracy.correlation)}. Ninguno de ellos dice que usó fotos de
+            internet.
           </p>
         </Section>
         <Section id="aumentada" title={SECTIONS.aumentada}>

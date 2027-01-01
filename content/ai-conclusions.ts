@@ -100,7 +100,8 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
     finding: [
       `Encontramos ${READINGS.length} trabajos que prueban un programa que mira a la persona. El resumen de ${outside} cuenta una prueba en otro lugar, en la atención o con personas nuevas.`,
       `Encontramos ${TRIED.shown.length} pruebas de realidad aumentada con personas. ${shownRandom} tienen grupos sorteados y ${shownAi} usan IA.`,
-      'Ningún trabajo del mapa une las tres cosas: realidad aumentada, IA y sorteo. A mano encontramos uno, con gafas que reconocen gestos y 71 niños con autismo.',
+      'Ningún trabajo del mapa une las tres cosas: realidad aumentada, IA y sorteo.',
+      'A mano encontramos uno que une las tres, con gafas que reconocen gestos y 71 niños con autismo.',
       'La visión aumentada que cura, con una cámara que entiende a la persona y una imagen que se adapta, es todavía una idea por probar.',
     ],
     from: ['voss-2019'],
@@ -126,7 +127,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
     finding: [
       `En ${clinical.works} trabajos hechos con personas diagnosticadas por profesionales, el acierto del medio es ${decimal(clinical.median, 1)} %.`,
       `En ${photos.works} trabajos hechos con fotos de internet, el acierto del medio es ${decimal(photos.median, 1)} %.`,
-      `Las revistas retiraron ${photos.retracted} de esos ${photos.works}. Sin los retirados quedan ${standingPhotos.works}, con un acierto del medio de ${decimal(standingPhotos.median)} %.`,
+      `Las revistas retiraron ${photos.retracted} de esos ${photos.works}. Sin los retirados quedan ${standingPhotos.works}, con un acierto del medio de ${decimal(standingPhotos.median, 1)} %.`,
       'Una explicación posible: el programa aprende de la foto y no de la persona. En las fotos de autismo, un programa entrenado con la cara tapada acertó 0,776.',
     ],
     from: ['molchanova-2026'],
