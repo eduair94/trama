@@ -75,7 +75,13 @@ for (const [how, away] of [
     await link.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(400);
     const heightOf = () => link.evaluate((node) => Math.round(node.getBoundingClientRect().top));
-    const before = await heightOf();
+    let before = await heightOf();
+    // Playwright may move the page to reach the link: where the reader was is where they pressed.
+    await page.exposeFunction('pressedAt', (top: number) => void (before = top));
+    await link.evaluate((node) => {
+      const { pressedAt } = window as unknown as { pressedAt: (top: number) => void };
+      node.addEventListener('click', () => pressedAt(Math.round(node.getBoundingClientRect().top)));
+    });
     await away(page, link);
     await page.waitForURL((url) => url.pathname !== path);
     await page.waitForTimeout(600);
