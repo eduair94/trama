@@ -113,6 +113,8 @@ test('without what moves them, new cards and what is chosen are in sight all the
   await sheet.getByRole('checkbox', { name: /Colonia/ }).tap();
   await sheet.getByRole('button', { name: 'Ver resultados' }).tap();
   await expect(page.getByRole('heading', { name: '12 psiquiatras en Colonia' })).toBeVisible();
+  // Until it is gone, the sheet gives the focus back to what opened it.
+  await expect(sheet).toHaveCount(0);
   expect(blocked).toBeGreaterThan(0);
   const cards = page.locator('#lista ~ ul > li');
   await expect(cards).toHaveCount(12);
