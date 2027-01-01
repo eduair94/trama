@@ -46,3 +46,24 @@ export function harmIn(text: string, known = false) {
   const said = plain(text);
   return known || isAboutSuicide(said) ? HARMFUL.filter(([pattern]) => pattern.test(said)).map(([, why]) => why) : [];
 }
+
+/**
+ * More ways of naming a method or of judging, only for what Trama publishes. The assistant does not use them: "si está con un
+ * arma, llamá al 911" and "ante la ingesta de medicamentos, llamá al CIAT" are what it has to say.
+ */
+const HARMFUL_IN_STORIES: [RegExp, string][] = [
+  [
+    /(?<!llamada |linea |comunicacion )\bse (?:colgo|colgaron)\b(?! (?:la (?:llamada|comunicacion)|carteles)\b)(?! en (?:la|el|su) (?:web|pagina|sitio|portal))|\bcolgarse\b|\bsalt(?:o|aron|ar|ando) (?:de|desde) (?:\w+ ){0,3}(?:puente|edificio|balcon|piso(?! a )|ventana|azotea|altura|techo|terraza|torre)|\bcon (?:un|una|su|el) (?:arma|revolver|pistola|escopeta|cuchillo|soga|cuerda)\b|ingesta (?:medicamentosa|de (?:\w+ ){0,2}(?:medicamento|pastilla|farmaco|psicofarmaco|veneno|pesticida))|\b(?:corto|cortaron|cortarse) las venas|\b(?:se (?:prendio|prendieron)|prenderse) fuego/,
+    'menciona un método',
+  ],
+  [
+    /\bse mat(?:o|aron)\b|\blogr(?:o|aron|ar) suicidarse|(?:intentos?|tentativas?) de (?:suicidio|autoeliminacion) (?:exitos|consumad|frustrad|fallid)/,
+    'usa una expresión desaconsejada',
+  ],
+];
+/** Why a story, an offer or a page about suicide must not go out as it is. */
+export function harmInStory(text: string) {
+  const said = plain(text);
+  const more = isAboutSuicide(said) ? HARMFUL_IN_STORIES.filter(([pattern]) => pattern.test(said)).map(([, why]) => why) : [];
+  return [...new Set([...harmIn(text), ...more])];
+}

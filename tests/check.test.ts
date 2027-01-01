@@ -47,6 +47,41 @@ test('method, notes and judging words stop a text about suicide, and only that',
   expect(harmfulWords(draft({ summary: 'Hubo tres suicidios consumados.' }))).toEqual(['usa una expresión desaconsejada']);
   expect(harmfulWords(draft({ summary: 'El hospital recibió disparos.' }))).toEqual([]);
 });
+test.each([
+  'se colgó',
+  'saltó de un puente',
+  'se tiró desde la ventana de un cuarto piso',
+  'con un arma',
+  'por ingesta de medicamentos',
+  'se cortó las venas',
+  'se prendió fuego',
+  'se mató',
+  'logró suicidarse',
+  'fue un intento de suicidio fallido',
+  'fue un intento de autoeliminación frustrado',
+])('a text about suicide that says «%s» does not go out', (words) => {
+  expect(harmfulWords(draft({ summary: `Investigan un suicidio: ${words}.` }))).not.toEqual([]);
+});
+test.each([
+  'La tasa de suicidio bajó en Salto de un año a otro.',
+  'En Salto de la mano de la intendencia abrió un centro para prevenir el suicidio.',
+  'El plan de prevención del suicidio se colgará en la web.',
+  'El plan de prevención del suicidio se colgó en la web del MSP.',
+  'Si se colgó la llamada a la línea de prevención del suicidio, volvé a llamar.',
+  'Se colgaron carteles con la línea de prevención del suicidio.',
+  'Prevención del suicidio: si la llamada se colgó, volvé a llamar.',
+  'El equipo saltó de un piso a otro para la charla sobre suicidio.',
+  'El asalto de un edificio y la charla sobre suicidio fueron el mismo día.',
+  'Colgaron carteles con la línea de prevención del suicidio en cada piso del hospital.',
+  'Tras un intento de autoeliminación, el prestador llama en 24 horas.',
+  'La línea de prevención del suicidio atiende todo el día. Si tomaste algo, llamá al 105.',
+])('a text about prevention goes out: %s', (summary) => {
+  expect(harmfulWords(draft({ summary }))).toEqual([]);
+});
+test.each(['text', 'quote'])('the public %s of a claim is checked with the rest of the story', (field) => {
+  const claim = { ...draft().claims[0]!, [field]: 'Hubo un intento de suicidio fallido.' };
+  expect(harmfulWords(draft({ claims: [claim] }))).toContain('usa una expresión desaconsejada');
+});
 test('a good draft has no problems and one without claims does', () => {
   expect(problemsOf(draft(), evidence)).toEqual([]);
   const facts = [{ title: '', body: 'El límite para cerrar esos lugares se corrió al año 2077.', published: '' }];
