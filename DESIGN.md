@@ -66,6 +66,11 @@ A status always has a shape and words too.
 out of line (owner, 2026-12-31). So no `-ml-*` to bring its words to the margin. Without one are only the links of a
 sentence, the headings that sort a table and the lines of a list that is all links: the menu, the footer and the index.
 
+**Buttons and rows have the same shape and one rhythm** (`.action`, `.way`): the same padding, so their words start at the same
+edge. 8 px between two rows of a `WayList`; 12 px from a title or a text to what is pressed, from a list to its button and
+between two buttons; 24 px to the next part of the page on a phone, 32 px on a wide screen. `stack` sets them, not the page, and
+`e2e/pages.spec.ts` measures the rows on every page.
+
 A `Picker` takes as many answers as the reader wants. On a phone it opens a sheet from the lower edge, where the thumb is;
 on a wide screen, a panel under its button; with more than eight answers it has a box to look for one. Nothing changes
 until "Ver resultados", and what is chosen stays under the questions, to take off one by one.

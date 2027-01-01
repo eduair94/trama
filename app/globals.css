@@ -388,13 +388,13 @@
   :is(.action, .way, .outside, .entry, .fold > summary) {
     overflow-wrap: anywhere;
   }
-  /* A link on a line of its own is a button. In this layer a colour under the pointer goes in `@variant hover`: after a tap, a phone leaves it on. */
-  .action {
-    display: inline-flex;
+  /*
+   * A link on a line of its own is a button, and so is a row of a list of links: one under the other, their words and their
+   * arrows are in line. In this layer a colour under the pointer goes in `@variant hover`: after a tap, a phone leaves it on.
+   */
+  :is(.action, .way) {
     align-items: center;
-    gap: --spacing(2.5);
     min-height: 2.75rem;
-    max-width: 100%;
     padding: --spacing(2) --spacing(4);
     border-radius: var(--radius-control);
     background: var(--color-tint);
@@ -407,6 +407,11 @@
         box-shadow: var(--shadow-button);
       }
     }
+  }
+  .action {
+    display: inline-flex;
+    gap: --spacing(2.5);
+    max-width: 100%;
   }
   .action-strong {
     background: var(--color-blue);
@@ -426,22 +431,12 @@
   /* One way of a list: a full row, for menus of links. */
   .way {
     display: flex;
-    align-items: center;
     justify-content: space-between;
     gap: --spacing(3);
-    min-height: 2.75rem;
-    padding: --spacing(1.5) --spacing(3);
-    border-radius: var(--radius-control);
-    background: var(--color-tint);
-    color: var(--color-link);
-    font-weight: 700;
-    line-height: 1.3;
-    @variant hover {
-      background: color-mix(in srgb, currentColor 7%, var(--color-tint));
-      &:not(:focus-visible) {
-        box-shadow: var(--shadow-button);
-      }
-    }
+  }
+  /* A list of them. Closer to each other than to anything else: `stack` sets the space around the list. */
+  .ways > li + li {
+    margin-top: --spacing(2);
   }
   /* An entry with a page of its own: a sheet that is pressed anywhere. Its title is the link and covers it. */
   .entry {
@@ -1375,15 +1370,12 @@ html:has(.reader-bar) {
   .stack > * + :is(h3, h4, h5) {
     margin-top: --spacing(5);
   }
-  /* A button is not one more line of the text or the list above it. After a title, the space is the one of titles. */
-  .stack > :where(:not(.filters, h1, h2, h3, h4, h5, dt)) + .action {
-    margin-top: --spacing(2.5);
-  }
-  .stack > :is(ul, ol) + :is(.action, :has(> .action)) {
-    margin-top: --spacing(4);
-  }
-  .stack > p:not(:has(> .action)) + :has(> .action) {
-    margin-top: --spacing(2.5);
+  /*
+   * What is pressed is not one more line of what is above it: a button, a line of them or a list of rows, always the same
+   * space, which is also the one between two buttons and the one after a title. Only `.filters` brings its own.
+   */
+  .stack > :where(:not(.filters, h1, h2, h3, h4, h5, dt)) + :is(.action, .ways, :has(> .action)) {
+    margin-top: --spacing(3);
   }
   .stack > :is(h1, h2, h3, h4, h5, dt) + * {
     margin-top: --spacing(3);
