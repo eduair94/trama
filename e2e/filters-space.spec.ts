@@ -7,6 +7,8 @@ const PAGES = [
   '/internacion',
   '/investigacion',
   '/investigacion/trabajos',
+  '/investigacion/ia',
+  '/investigacion/ia/estudios',
   '/noticias',
   '/profesionales',
   '/profesionales/novedades',

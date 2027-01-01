@@ -1,0 +1,5362 @@
+{
+  "meehan-modelos-psiquiatria-2022": {
+    "title": "Clinical prediction models in psychiatry: a systematic review of two decades of progress and challenges",
+    "authors": [
+      {
+        "family": "Meehan",
+        "given": "Alan J."
+      },
+      {
+        "family": "Lewis",
+        "given": "Stephanie J."
+      },
+      {
+        "family": "Fazel",
+        "given": "Seena"
+      },
+      {
+        "family": "Fusar-Poli",
+        "given": "Paolo"
+      },
+      {
+        "family": "Steyerberg",
+        "given": "Ewout W."
+      },
+      {
+        "family": "Stahl",
+        "given": "Daniel"
+      },
+      {
+        "family": "Danese",
+        "given": "Andrea"
+      }
+    ],
+    "year": 2022,
+    "venue": "Molecular Psychiatry",
+    "volume": "27",
+    "issue": "6",
+    "pages": "2700-2708",
+    "doi": "10.1038/s41380-022-01528-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9156409/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "chekroud-generalizacion-ilusoria-2024": {
+    "title": "Illusory generalizability of clinical prediction models",
+    "authors": [
+      {
+        "family": "Chekroud",
+        "given": "Adam M."
+      },
+      {
+        "family": "Hawrilenko",
+        "given": "Matt"
+      },
+      {
+        "family": "Loho",
+        "given": "Hieronimus"
+      },
+      {
+        "family": "Bondar",
+        "given": "Julia"
+      },
+      {
+        "family": "Gueorguieva",
+        "given": "Ralitza"
+      },
+      {
+        "family": "Hasan",
+        "given": "Alkomiet"
+      },
+      {
+        "family": "Kambeitz",
+        "given": "Joseph"
+      },
+      {
+        "family": "Corlett",
+        "given": "Philip R."
+      },
+      {
+        "family": "Koutsouleris",
+        "given": "Nikolaos"
+      },
+      {
+        "family": "Krumholz",
+        "given": "Harlan M."
+      },
+      {
+        "family": "Krystal",
+        "given": "John H."
+      },
+      {
+        "family": "Paulus",
+        "given": "Martin"
+      }
+    ],
+    "year": 2024,
+    "venue": "Science",
+    "volume": "383",
+    "issue": "6679",
+    "pages": "164-167",
+    "doi": "10.1126/science.adg8538",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38207039/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "barrett-emotional-expressions-2019": {
+    "title": "Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements",
+    "authors": [
+      {
+        "family": "Barrett",
+        "given": "Lisa Feldman"
+      },
+      {
+        "family": "Adolphs",
+        "given": "Ralph"
+      },
+      {
+        "family": "Marsella",
+        "given": "Stacy"
+      },
+      {
+        "family": "Martinez",
+        "given": "Aleix M."
+      },
+      {
+        "family": "Pollak",
+        "given": "Seth D."
+      }
+    ],
+    "year": 2019,
+    "venue": "Psychological Science in the Public Interest",
+    "volume": "20",
+    "issue": "1",
+    "pages": "1-68",
+    "doi": "10.1177/1529100619832930",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6640856/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "guan-facial-critical-review-2026": {
+    "title": "Vision-Based Facial Analysis for Screening and Symptom Estimation of Mental Health Conditions: A Critical Narrative Review",
+    "authors": [
+      {
+        "family": "Guan",
+        "given": "Yaohua"
+      },
+      {
+        "family": "Yin",
+        "given": "Guangqiang"
+      }
+    ],
+    "year": 2026,
+    "venue": "Sensors",
+    "volume": "26",
+    "issue": "20",
+    "pages": "6437",
+    "doi": "10.3390/s26206437",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13709024/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "grimaldos-ar-revision-2025": {
+    "title": "Augmented reality exposure treatments in anxiety and related disorders: A systematic review",
+    "authors": [
+      {
+        "family": "Grimaldos",
+        "given": "Jorge"
+      },
+      {
+        "family": "Fernández-Buendía",
+        "given": "Sara"
+      },
+      {
+        "family": "Bretón-López",
+        "given": "Juana"
+      },
+      {
+        "family": "Miguel",
+        "given": "Clara"
+      },
+      {
+        "family": "Cuijpers",
+        "given": "Pim"
+      },
+      {
+        "family": "Quero",
+        "given": "Soledad"
+      }
+    ],
+    "year": 2025,
+    "venue": "Internet Interventions",
+    "volume": "39",
+    "pages": "100812",
+    "doi": "10.1016/j.invent.2025.100812",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11847727/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "mandal-datasets-clinicos-2025": {
+    "title": "A Comprehensive Review of Datasets for Clinical Mental Health AI Systems",
+    "authors": [
+      {
+        "family": "Mandal",
+        "given": "Aishik"
+      },
+      {
+        "family": "Adhikary",
+        "given": "Prottay Kumar"
+      },
+      {
+        "family": "Arnaout",
+        "given": "Hiba"
+      },
+      {
+        "family": "Gurevych",
+        "given": "Iryna"
+      },
+      {
+        "family": "Chakraborty",
+        "given": "Tanmoy"
+      }
+    ],
+    "year": 2025,
+    "venue": "arXiv",
+    "doi": "10.48550/arXiv.2508.09809",
+    "url": "https://arxiv.org/abs/2508.09809",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "perochon-2023": {
+    "title": "Early detection of autism using digital behavioral phenotyping",
+    "authors": [
+      {
+        "family": "Perochon",
+        "given": "Sam"
+      },
+      {
+        "family": "Di Martino",
+        "given": "J. Matias"
+      },
+      {
+        "family": "Carpenter",
+        "given": "Kimberly L. H."
+      },
+      {
+        "family": "Compton",
+        "given": "Scott"
+      },
+      {
+        "family": "Davis",
+        "given": "Naomi"
+      },
+      {
+        "family": "Eichner",
+        "given": "Brian"
+      },
+      {
+        "family": "Espinosa",
+        "given": "Steven"
+      },
+      {
+        "family": "Franz",
+        "given": "Lauren"
+      },
+      {
+        "family": "Krishnappa Babu",
+        "given": "Pradeep Raj"
+      },
+      {
+        "family": "Sapiro",
+        "given": "Guillermo"
+      },
+      {
+        "family": "Dawson",
+        "given": "Geraldine"
+      }
+    ],
+    "year": 2023,
+    "venue": "Nature Medicine",
+    "volume": "29",
+    "issue": "10",
+    "pages": "2489-2497",
+    "doi": "10.1038/s41591-023-02574-3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579093/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "krishnappa-babu-2024": {
+    "title": "Validation of a Mobile App for Remote Autism Screening in Toddlers",
+    "authors": [
+      {
+        "family": "Krishnappa Babu",
+        "given": "Pradeep Raj"
+      },
+      {
+        "family": "Di Martino",
+        "given": "J. Matias"
+      },
+      {
+        "family": "Aiello",
+        "given": "Rachel"
+      },
+      {
+        "family": "Eichner",
+        "given": "Brian"
+      },
+      {
+        "family": "Espinosa",
+        "given": "Steven"
+      },
+      {
+        "family": "Green",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Howard",
+        "given": "Jill"
+      },
+      {
+        "family": "Perochon",
+        "given": "Sam"
+      },
+      {
+        "family": "Spanos",
+        "given": "Marina"
+      },
+      {
+        "family": "Vermeer",
+        "given": "Saritha"
+      },
+      {
+        "family": "Dawson",
+        "given": "Geraldine"
+      },
+      {
+        "family": "Sapiro",
+        "given": "Guillermo"
+      }
+    ],
+    "year": 2024,
+    "venue": "NEJM AI",
+    "volume": "1",
+    "issue": "10",
+    "doi": "10.1056/aics2400510",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12107789/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "jones-2023": {
+    "title": "Eye-Tracking–Based Measurement of Social Visual Engagement Compared With Expert Clinical Diagnosis of Autism",
+    "authors": [
+      {
+        "family": "Jones",
+        "given": "Warren"
+      },
+      {
+        "family": "Klaiman",
+        "given": "Cheryl"
+      },
+      {
+        "family": "Richardson",
+        "given": "Shana"
+      },
+      {
+        "family": "Aoki",
+        "given": "Christa"
+      },
+      {
+        "family": "Smith",
+        "given": "Christopher"
+      },
+      {
+        "family": "Minjarez",
+        "given": "Mendy"
+      },
+      {
+        "family": "Bernier",
+        "given": "Raphael"
+      },
+      {
+        "family": "Pedapati",
+        "given": "Ernest"
+      },
+      {
+        "family": "Bishop",
+        "given": "Somer"
+      },
+      {
+        "family": "Ence",
+        "given": "Whitney"
+      },
+      {
+        "family": "Wainer",
+        "given": "Allison"
+      },
+      {
+        "family": "Moriuchi",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Tay",
+        "given": "Sew-Wah"
+      },
+      {
+        "family": "Klin",
+        "given": "Ami"
+      }
+    ],
+    "year": 2023,
+    "venue": "JAMA",
+    "volume": "330",
+    "issue": "9",
+    "pages": "854",
+    "doi": "10.1001/jama.2023.13295",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10481242/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "franco-2023": {
+    "title": "Computer-aided autism diagnosis using visual attention models and eye-tracking: replication and improvement proposal",
+    "authors": [
+      {
+        "family": "Franco",
+        "given": "Felipe O."
+      },
+      {
+        "family": "Oliveira",
+        "given": "Jessica S."
+      },
+      {
+        "family": "Portolese",
+        "given": "Joana"
+      },
+      {
+        "family": "Sumiya",
+        "given": "Fernando M."
+      },
+      {
+        "family": "Silva",
+        "given": "Andréia F."
+      },
+      {
+        "family": "Machado-Lima",
+        "given": "Ariane"
+      },
+      {
+        "family": "Nunes",
+        "given": "Fatima L.S."
+      },
+      {
+        "family": "Brentani",
+        "given": "Helena"
+      }
+    ],
+    "year": 2023,
+    "venue": "BMC Medical Informatics and Decision Making",
+    "volume": "23",
+    "issue": "1",
+    "pages": "285",
+    "doi": "10.1186/s12911-023-02389-9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10722824/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "segado-2026": {
+    "title": "A preregistered, open pipeline for early cerebral palsy risk assessment from infant videos",
+    "authors": [
+      {
+        "family": "Segado",
+        "given": "Melanie"
+      },
+      {
+        "family": "Prosser",
+        "given": "Laura A"
+      },
+      {
+        "family": "Duncan",
+        "given": "Andrea F"
+      },
+      {
+        "family": "Johnson",
+        "given": "Michelle J"
+      },
+      {
+        "family": "Kording",
+        "given": "Konrad P"
+      }
+    ],
+    "year": 2026,
+    "venue": "GigaScience",
+    "volume": "15",
+    "pages": "giag003",
+    "doi": "10.1093/gigascience/giag003",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13152017/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "molchanova-2026": {
+    "title": "Confound-Controlled Neural Network Autism Screening from Children's Facial Photographs",
+    "authors": [
+      {
+        "family": "Molchanova",
+        "given": "Maryna"
+      },
+      {
+        "family": "Zalutska",
+        "given": "Olha"
+      },
+      {
+        "family": "Mazurets",
+        "given": "Olexander"
+      },
+      {
+        "family": "Barmak",
+        "given": "Olexander"
+      },
+      {
+        "family": "Krak",
+        "given": "Iurii"
+      }
+    ],
+    "year": 2026,
+    "venue": "CEUR Workshop Proceedings",
+    "url": "https://ceur-ws.org/Vol-4361/paper7.pdf",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo",
+    "volume": "4361",
+    "pages": "91-105"
+  },
+  "bekele-2027": {
+    "title": "Facial data for autism spectrum disorder detection using machine learning, deep learning, and emerging large language and vision-language models: A systematic review",
+    "authors": [
+      {
+        "family": "Bekele",
+        "given": "Munto Wondimagegn"
+      },
+      {
+        "family": "Zhou",
+        "given": "Mengying"
+      },
+      {
+        "family": "Li",
+        "given": "Wei"
+      },
+      {
+        "family": "Lv",
+        "given": "Zhihai"
+      },
+      {
+        "family": "Wei",
+        "given": "Yanjie"
+      },
+      {
+        "family": "Ran",
+        "given": "Ruisheng"
+      },
+      {
+        "family": "Pan",
+        "given": "Yi"
+      },
+      {
+        "family": "Xi",
+        "given": "Wenhui"
+      }
+    ],
+    "year": 2027,
+    "venue": "Artificial Intelligence in Medicine",
+    "volume": "183",
+    "pages": "103546",
+    "doi": "10.1016/j.artmed.2026.103546",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42887144/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "hollis-2018": {
+    "title": "The impact of a computerised test of attention and activity (QbTest) on diagnostic decision‐making in children and young people with suspected attention deficit hyperactivity disorder: single‐blind randomised controlled trial",
+    "authors": [
+      {
+        "family": "Hollis",
+        "given": "Chris"
+      },
+      {
+        "family": "Hall",
+        "given": "Charlotte L."
+      },
+      {
+        "family": "Guo",
+        "given": "Boliang"
+      },
+      {
+        "family": "James",
+        "given": "Marilyn"
+      },
+      {
+        "family": "Boadu",
+        "given": "Janet"
+      },
+      {
+        "family": "Groom",
+        "given": "Madeleine J."
+      },
+      {
+        "family": "Brown",
+        "given": "Nikki"
+      },
+      {
+        "family": "Kaylor‐Hughes",
+        "given": "Catherine"
+      },
+      {
+        "family": "Moldavsky",
+        "given": "Maria"
+      },
+      {
+        "family": "Valentine",
+        "given": "Althea Z."
+      },
+      {
+        "family": "Walker",
+        "given": "Gemma M."
+      },
+      {
+        "family": "Daley",
+        "given": "David"
+      },
+      {
+        "family": "Sayal",
+        "given": "Kapil"
+      },
+      {
+        "family": "Morriss",
+        "given": "Richard"
+      },
+      {
+        "name": "the AQUA Trial Group"
+      }
+    ],
+    "year": 2018,
+    "venue": "Journal of Child Psychology and Psychiatry",
+    "volume": "59",
+    "issue": "12",
+    "pages": "1298-1308",
+    "doi": "10.1111/jcpp.12921",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124643/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "wang-multimodal-screening-meta-2025": {
+    "title": "AI-assisted multi-modal information for the screening of depression: a systematic review and meta-analysis",
+    "authors": [
+      {
+        "family": "Wang",
+        "given": "Luyao"
+      },
+      {
+        "family": "Wang",
+        "given": "Chenhan"
+      },
+      {
+        "family": "Li",
+        "given": "Chenyang"
+      },
+      {
+        "family": "Murai",
+        "given": "Toshiya"
+      },
+      {
+        "family": "Bai",
+        "given": "Yicai"
+      },
+      {
+        "family": "Song",
+        "given": "Ziyan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Shuoyan"
+      },
+      {
+        "family": "Zhang",
+        "given": "Qi"
+      },
+      {
+        "family": "Huang",
+        "given": "Yu"
+      },
+      {
+        "family": "Bi",
+        "given": "Xiaoying"
+      },
+      {
+        "family": "Jiang",
+        "given": "Jiehui"
+      }
+    ],
+    "year": 2025,
+    "venue": "npj Digital Medicine",
+    "volume": "8",
+    "issue": "1",
+    "pages": "523",
+    "doi": "10.1038/s41746-025-01933-3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357865/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "nepal-moodcapture-2024": {
+    "title": "MoodCapture: Depression Detection using In-the-Wild Smartphone Images",
+    "authors": [
+      {
+        "family": "Nepal",
+        "given": "Subigya"
+      },
+      {
+        "family": "Pillai",
+        "given": "Arvind"
+      },
+      {
+        "family": "Wang",
+        "given": "Weichen"
+      },
+      {
+        "family": "Griffin",
+        "given": "Tess"
+      },
+      {
+        "family": "Collins",
+        "given": "Amanda C"
+      },
+      {
+        "family": "Heinz",
+        "given": "Michael"
+      },
+      {
+        "family": "Lekkas",
+        "given": "Damien"
+      },
+      {
+        "family": "Mirjafari",
+        "given": "Shayan"
+      },
+      {
+        "family": "Nemesure",
+        "given": "Matthew"
+      },
+      {
+        "family": "Price",
+        "given": "George"
+      },
+      {
+        "family": "Jacobson",
+        "given": "Nicholas"
+      },
+      {
+        "family": "Campbell",
+        "given": "Andrew"
+      }
+    ],
+    "year": 2024,
+    "venue": "Proceedings of the CHI Conference on Human Factors in Computing Systems",
+    "pages": "1-18",
+    "doi": "10.1145/3613904.3642680",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11296678/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "ambrosen-first-episode-2025": {
+    "title": "Using computer vision of facial expressions to assess symptom domains and treatment response in antipsychotic‐naïve patients with first‐episode psychosis",
+    "authors": [
+      {
+        "family": "Ambrosen",
+        "given": "Karen S."
+      },
+      {
+        "family": "Lemvigh",
+        "given": "Cecilie K."
+      },
+      {
+        "family": "Nielsen",
+        "given": "Mette Ø."
+      },
+      {
+        "family": "Glenthøj",
+        "given": "Birte Y."
+      },
+      {
+        "family": "Syeda",
+        "given": "Warda T."
+      },
+      {
+        "family": "Ebdrup",
+        "given": "Bjørn H."
+      }
+    ],
+    "year": 2025,
+    "venue": "Acta Psychiatrica Scandinavica",
+    "volume": "151",
+    "issue": "3",
+    "pages": "270-279",
+    "doi": "10.1111/acps.13743",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11787927/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "trosch-tdtect-external-2026": {
+    "title": "Cross-Dataset Evaluation of an Automated Video-Based Model for Detecting Tardive Dyskinesia Using the Clinician’s Tardive Inventory: Validation Study",
+    "authors": [
+      {
+        "family": "Trosch",
+        "given": "Richard"
+      },
+      {
+        "family": "Sterns",
+        "given": "Anthony"
+      },
+      {
+        "family": "Grimm",
+        "given": "Bradley"
+      },
+      {
+        "family": "Larsen",
+        "given": "Loren"
+      },
+      {
+        "family": "Talbot",
+        "given": "Bretton"
+      },
+      {
+        "family": "Ma",
+        "given": "Fred"
+      },
+      {
+        "family": "Ranjan",
+        "given": "Rakesh"
+      },
+      {
+        "family": "MacMillan",
+        "given": "Carlene"
+      },
+      {
+        "family": "Hughes",
+        "given": "Joel"
+      },
+      {
+        "family": "Friedman",
+        "given": "Joseph"
+      },
+      {
+        "family": "Muir",
+        "given": "Owen"
+      }
+    ],
+    "year": 2026,
+    "venue": "JMIR Mental Health",
+    "volume": "13",
+    "pages": "e92197",
+    "doi": "10.2196/92197",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13219985/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "jiang-unfairness-2024": {
+    "title": "Evaluating and mitigating unfairness in multimodal remote mental health assessments",
+    "authors": [
+      {
+        "family": "Jiang",
+        "given": "Zifan"
+      },
+      {
+        "family": "Seyedi",
+        "given": "Salman"
+      },
+      {
+        "family": "Griner",
+        "given": "Emily"
+      },
+      {
+        "family": "Abbasi",
+        "given": "Ahmed"
+      },
+      {
+        "family": "Rad",
+        "given": "Ali Bahrami"
+      },
+      {
+        "family": "Kwon",
+        "given": "Hyeokhyen"
+      },
+      {
+        "family": "Cotes",
+        "given": "Robert O."
+      },
+      {
+        "family": "Clifford",
+        "given": "Gari D."
+      }
+    ],
+    "year": 2024,
+    "venue": "PLOS Digital Health",
+    "volume": "3",
+    "issue": "7",
+    "pages": "e0000413",
+    "doi": "10.1371/journal.pdig.0000413",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11268595/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "bondarenko-rppg-bias-2025": {
+    "title": "Demographic bias in public remote photoplethysmography datasets",
+    "authors": [
+      {
+        "family": "Bondarenko",
+        "given": "Maksym"
+      },
+      {
+        "family": "Menon",
+        "given": "Carlo"
+      },
+      {
+        "family": "Elgendi",
+        "given": "Mohamed"
+      }
+    ],
+    "year": 2025,
+    "venue": "npj Digital Medicine",
+    "volume": "8",
+    "issue": "1",
+    "pages": "593",
+    "doi": "10.1038/s41746-025-01973-9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12491395/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "keller-fleni-voz-cara-2026": {
+    "title": "Speech, Language, and Facial Neuromotor Markers of Mild Cognitive Impairment in a Latin American Cohort",
+    "authors": [
+      {
+        "family": "Keller",
+        "given": "Greta"
+      },
+      {
+        "family": "Belloli",
+        "given": "Laouen M."
+      },
+      {
+        "family": "Gauder",
+        "given": "Lara"
+      },
+      {
+        "family": "Carello",
+        "given": "Agostina"
+      },
+      {
+        "family": "Ferrer",
+        "given": "Luciana"
+      },
+      {
+        "family": "Slezak",
+        "given": "Diego"
+      },
+      {
+        "family": "Crivelli",
+        "given": "Lucia"
+      }
+    ],
+    "year": 2026,
+    "venue": "Alzheimer's & Dementia",
+    "volume": "22",
+    "issue": "S3",
+    "pages": "e006567",
+    "doi": "10.1002/alz71967_006567",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13880485/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "botella-ar-vs-en-vivo-2016": {
+    "title": "In Vivo versus Augmented Reality Exposure in the Treatment of Small Animal Phobia: A Randomized Controlled Trial",
+    "authors": [
+      {
+        "family": "Botella",
+        "given": "Cristina"
+      },
+      {
+        "family": "Pérez-Ara",
+        "given": "M. Ángeles"
+      },
+      {
+        "family": "Bretón-López",
+        "given": "Juana"
+      },
+      {
+        "family": "Quero",
+        "given": "Soledad"
+      },
+      {
+        "family": "García-Palacios",
+        "given": "Azucena"
+      },
+      {
+        "family": "Baños",
+        "given": "Rosa María"
+      }
+    ],
+    "year": 2016,
+    "venue": "PLOS ONE",
+    "volume": "11",
+    "issue": "2",
+    "pages": "e0148237",
+    "doi": "10.1371/journal.pone.0148237",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0148237",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "zimmer-phobys-telefono-2021": {
+    "title": "Effectiveness of a smartphone-based, augmented reality exposure app to reduce fear of spiders in real-life: A randomized controlled trial",
+    "authors": [
+      {
+        "family": "Zimmer",
+        "given": "Anja"
+      },
+      {
+        "family": "Wang",
+        "given": "Nan"
+      },
+      {
+        "family": "Ibach",
+        "given": "Merle K."
+      },
+      {
+        "family": "Fehlmann",
+        "given": "Bernhard"
+      },
+      {
+        "family": "Schicktanz",
+        "given": "Nathalie S."
+      },
+      {
+        "family": "Bentz",
+        "given": "Dorothée"
+      },
+      {
+        "family": "Michael",
+        "given": "Tanja"
+      },
+      {
+        "family": "Papassotiropoulos",
+        "given": "Andreas"
+      },
+      {
+        "family": "de Quervain",
+        "given": "Dominique J.F."
+      }
+    ],
+    "year": 2021,
+    "venue": "Journal of Anxiety Disorders",
+    "volume": "82",
+    "pages": "102442",
+    "doi": "10.1016/j.janxdis.2021.102442",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34246153/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "voss-2019": {
+    "title": "Effect of Wearable Digital Intervention for Improving Socialization in Children With Autism Spectrum Disorder",
+    "authors": [
+      {
+        "family": "Voss",
+        "given": "Catalin"
+      },
+      {
+        "family": "Schwartz",
+        "given": "Jessey"
+      },
+      {
+        "family": "Daniels",
+        "given": "Jena"
+      },
+      {
+        "family": "Kline",
+        "given": "Aaron"
+      },
+      {
+        "family": "Haber",
+        "given": "Nick"
+      },
+      {
+        "family": "Washington",
+        "given": "Peter"
+      },
+      {
+        "family": "Tariq",
+        "given": "Qandeel"
+      },
+      {
+        "family": "Robinson",
+        "given": "Thomas N."
+      },
+      {
+        "family": "Desai",
+        "given": "Manisha"
+      },
+      {
+        "family": "Phillips",
+        "given": "Jennifer M."
+      },
+      {
+        "family": "Feinstein",
+        "given": "Carl"
+      },
+      {
+        "family": "Winograd",
+        "given": "Terry"
+      },
+      {
+        "family": "Wall",
+        "given": "Dennis P."
+      }
+    ],
+    "year": 2019,
+    "venue": "JAMA Pediatrics",
+    "volume": "173",
+    "issue": "5",
+    "pages": "446",
+    "doi": "10.1001/jamapediatrics.2019.0285",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503634/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "freeman-gamechange-2022": {
+    "title": "Automated virtual reality therapy to treat agoraphobic avoidance and distress in patients with psychosis (gameChange): a multicentre, parallel-group, single-blind, randomised, controlled trial in England with mediation and moderation analyses",
+    "authors": [
+      {
+        "family": "Freeman",
+        "given": "Daniel"
+      },
+      {
+        "family": "Lambe",
+        "given": "Sinéad"
+      },
+      {
+        "family": "Kabir",
+        "given": "Thomas"
+      },
+      {
+        "family": "Petit",
+        "given": "Ariane"
+      },
+      {
+        "family": "Rosebrock",
+        "given": "Laina"
+      },
+      {
+        "family": "Yu",
+        "given": "Ly-Mee"
+      },
+      {
+        "family": "Dudley",
+        "given": "Robert"
+      },
+      {
+        "family": "Chapman",
+        "given": "Kate"
+      },
+      {
+        "family": "Morrison",
+        "given": "Anthony"
+      },
+      {
+        "family": "O'Regan",
+        "given": "Eileen"
+      },
+      {
+        "family": "Aynsworth",
+        "given": "Charlotte"
+      },
+      {
+        "family": "Jones",
+        "given": "Julia"
+      },
+      {
+        "family": "Murphy",
+        "given": "Elizabeth"
+      },
+      {
+        "family": "Powling",
+        "given": "Rosie"
+      },
+      {
+        "family": "Galal",
+        "given": "Ushma"
+      },
+      {
+        "family": "Grabey",
+        "given": "Jenna"
+      },
+      {
+        "family": "Rovira",
+        "given": "Aitor"
+      },
+      {
+        "family": "Martin",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Hollis",
+        "given": "Chris"
+      },
+      {
+        "family": "Clark",
+        "given": "David M"
+      },
+      {
+        "family": "Waite",
+        "given": "Felicity"
+      },
+      {
+        "family": "Altunkaya",
+        "given": "James"
+      },
+      {
+        "family": "Andleeb",
+        "given": "Humma"
+      },
+      {
+        "family": "Bergin",
+        "given": "Aislinn"
+      },
+      {
+        "family": "Bold",
+        "given": "Emily"
+      },
+      {
+        "family": "Bond",
+        "given": "Jessica"
+      },
+      {
+        "family": "Bransby-Adams",
+        "given": "Kate"
+      },
+      {
+        "family": "Brown",
+        "given": "Susan"
+      },
+      {
+        "family": "Chan",
+        "given": "Cindy"
+      },
+      {
+        "family": "Chauhan",
+        "given": "Nisha"
+      },
+      {
+        "family": "Craven",
+        "given": "Michael"
+      },
+      {
+        "family": "Freeman",
+        "given": "Jason"
+      },
+      {
+        "family": "Geddes",
+        "given": "John"
+      },
+      {
+        "family": "Goodsell",
+        "given": "Andrew"
+      },
+      {
+        "family": "Jenner",
+        "given": "Lucy"
+      },
+      {
+        "family": "Kenny",
+        "given": "Alex"
+      },
+      {
+        "family": "Leal",
+        "given": "José"
+      },
+      {
+        "family": "Mitchell",
+        "given": "Joanna"
+      },
+      {
+        "family": "Peel",
+        "given": "Heather"
+      },
+      {
+        "family": "Pervez",
+        "given": "Maryam"
+      },
+      {
+        "family": "Prouten",
+        "given": "Eloise"
+      },
+      {
+        "family": "Roberts",
+        "given": "Eva"
+      },
+      {
+        "family": "Robotham",
+        "given": "Dan"
+      },
+      {
+        "family": "Walker",
+        "given": "Harry"
+      },
+      {
+        "family": "West",
+        "given": "Jonathan"
+      }
+    ],
+    "year": 2022,
+    "venue": "The Lancet Psychiatry",
+    "volume": "9",
+    "issue": "5",
+    "pages": "375-388",
+    "doi": "10.1016/s2215-0366(22)00060-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9010306/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "garety-avatar2-2024": {
+    "title": "Digital AVATAR therapy for distressing voices in psychosis: the phase 2/3 AVATAR2 trial",
+    "authors": [
+      {
+        "family": "Garety",
+        "given": "Philippa A."
+      },
+      {
+        "family": "Edwards",
+        "given": "Clementine J."
+      },
+      {
+        "family": "Jafari",
+        "given": "Hassan"
+      },
+      {
+        "family": "Emsley",
+        "given": "Richard"
+      },
+      {
+        "family": "Huckvale",
+        "given": "Mark"
+      },
+      {
+        "family": "Rus-Calafell",
+        "given": "Mar"
+      },
+      {
+        "family": "Fornells-Ambrojo",
+        "given": "Miriam"
+      },
+      {
+        "family": "Gumley",
+        "given": "Andrew"
+      },
+      {
+        "family": "Haddock",
+        "given": "Gillian"
+      },
+      {
+        "family": "Bucci",
+        "given": "Sandra"
+      },
+      {
+        "family": "McLeod",
+        "given": "Hamish J."
+      },
+      {
+        "family": "McDonnell",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Clancy",
+        "given": "Moya"
+      },
+      {
+        "family": "Fitzsimmons",
+        "given": "Michael"
+      },
+      {
+        "family": "Ball",
+        "given": "Hannah"
+      },
+      {
+        "family": "Montague",
+        "given": "Alice"
+      },
+      {
+        "family": "Xanidis",
+        "given": "Nikos"
+      },
+      {
+        "family": "Hardy",
+        "given": "Amy"
+      },
+      {
+        "family": "Craig",
+        "given": "Thomas K. J."
+      },
+      {
+        "family": "Ward",
+        "given": "Thomas"
+      }
+    ],
+    "year": 2024,
+    "venue": "Nature Medicine",
+    "volume": "30",
+    "issue": "12",
+    "pages": "3658-3668",
+    "doi": "10.1038/s41591-024-03252-8",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39468363/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "zeka-metaanalisis-trastornos-2025": {
+    "title": "The Effectiveness of Immersive Virtual Reality‐Based Treatment for Mental Disorders: A Systematic Review With Meta‐Analysis",
+    "authors": [
+      {
+        "family": "Zeka",
+        "given": "Fatime"
+      },
+      {
+        "family": "Clemmensen",
+        "given": "Lars"
+      },
+      {
+        "family": "Valmaggia",
+        "given": "Lucia"
+      },
+      {
+        "family": "Veling",
+        "given": "Wim"
+      },
+      {
+        "family": "Hjorthøj",
+        "given": "Carsten"
+      },
+      {
+        "family": "Glenthøj",
+        "given": "Louise Birkedal"
+      }
+    ],
+    "year": 2025,
+    "venue": "Acta Psychiatrica Scandinavica",
+    "volume": "151",
+    "issue": "3",
+    "pages": "210-230",
+    "doi": "10.1111/acps.13777",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39709995/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "lundin-efectos-adversos-2023": {
+    "title": "Adverse Effects of Virtual and Augmented Reality Interventions in Psychiatry: Systematic Review",
+    "authors": [
+      {
+        "family": "Lundin",
+        "given": "Robert M"
+      },
+      {
+        "family": "Yeap",
+        "given": "Yuhern"
+      },
+      {
+        "family": "Menkes",
+        "given": "David B"
+      }
+    ],
+    "year": 2023,
+    "venue": "JMIR Mental Health",
+    "volume": "10",
+    "pages": "e43240",
+    "doi": "10.2196/43240",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37145841/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "bergsnev-ia-exposicion-vr-2026": {
+    "title": "Artificial intelligence (AI) for virtual reality exposure therapy (VRET): A systematic review",
+    "authors": [
+      {
+        "family": "Bergsnev",
+        "given": "Kamilla"
+      },
+      {
+        "family": "Sánchez Laws",
+        "given": "Ana Luisa"
+      }
+    ],
+    "year": 2026,
+    "venue": "Translational Psychiatry",
+    "volume": "16",
+    "issue": "1",
+    "pages": "208",
+    "doi": "10.1038/s41398-026-03936-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039931/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "rodriguez-rivas-vr-estigma-2023": {
+    "title": "Reducing Stigma Toward People with Serious Mental Illness Through a Virtual Reality Intervention: A Randomized Controlled Trial",
+    "authors": [
+      {
+        "family": "Rodríguez-Rivas",
+        "given": "Matías E."
+      },
+      {
+        "family": "Cangas",
+        "given": "Adolfo J."
+      },
+      {
+        "family": "Martin",
+        "given": "Andrés"
+      },
+      {
+        "family": "Romo",
+        "given": "Javiera"
+      },
+      {
+        "family": "Pérez",
+        "given": "J. Carola"
+      },
+      {
+        "family": "Valdebenito",
+        "given": "Sara"
+      },
+      {
+        "family": "Cariola",
+        "given": "Laura"
+      },
+      {
+        "family": "Onetto",
+        "given": "Josefina"
+      },
+      {
+        "family": "Hernández",
+        "given": "Bárbara"
+      },
+      {
+        "family": "Ceric",
+        "given": "Francisco"
+      },
+      {
+        "family": "Cea",
+        "given": "Pablo"
+      },
+      {
+        "family": "Corrigan",
+        "given": "Patrick"
+      }
+    ],
+    "year": 2024,
+    "venue": "Games for Health Journal",
+    "volume": "13",
+    "issue": "1",
+    "pages": "57-64",
+    "doi": "10.1089/g4h.2023.0118",
+    "url": "https://doi.org/10.1089/g4h.2023.0118",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "xiao-genai-meta-2026": {
+    "title": "Effectiveness of Generative AI–Based Interventions in Behavioral Medicine: Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "authors": [
+      {
+        "family": "Xiao",
+        "given": "Yexuan"
+      },
+      {
+        "family": "Zhu",
+        "given": "Mengya"
+      },
+      {
+        "family": "Liu",
+        "given": "Tiansu"
+      },
+      {
+        "family": "He",
+        "given": "Yilin"
+      },
+      {
+        "family": "Ye",
+        "given": "Yuchen"
+      },
+      {
+        "family": "Zhang",
+        "given": "Yuhe"
+      },
+      {
+        "family": "Zhu",
+        "given": "Yingchao"
+      },
+      {
+        "family": "Xu",
+        "given": "Dong Roman"
+      },
+      {
+        "family": "Lou",
+        "given": "Vivian W Q"
+      },
+      {
+        "family": "Yip",
+        "given": "Wan Fen"
+      },
+      {
+        "family": "Sheng",
+        "given": "Bin"
+      },
+      {
+        "family": "Torous",
+        "given": "John"
+      },
+      {
+        "family": "Wong",
+        "given": "Tien Yin"
+      },
+      {
+        "family": "Tham",
+        "given": "Yih Chung"
+      },
+      {
+        "family": "Jiang",
+        "given": "Nan"
+      }
+    ],
+    "year": 2026,
+    "venue": "Journal of Medical Internet Research",
+    "volume": "28",
+    "pages": "e108789",
+    "doi": "10.2196/108789",
+    "url": "https://doi.org/10.2196/108789",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "jaroszewski-genai-rct-review-2026": {
+    "title": "Randomized controlled trials evaluating generative artificial intelligence-enabled mental health interventions among samples with clinically significant baseline symptoms: a systematic review and narrative synthesis",
+    "authors": [
+      {
+        "family": "Jaroszewski",
+        "given": "Adam C."
+      },
+      {
+        "family": "Jonathan",
+        "given": "Geneva K."
+      },
+      {
+        "family": "Jones",
+        "given": "Grant M."
+      },
+      {
+        "family": "Patel",
+        "given": "Anushka"
+      },
+      {
+        "family": "Jacoby",
+        "given": "Ryan J."
+      },
+      {
+        "family": "Wilhelm",
+        "given": "Sabine"
+      }
+    ],
+    "year": 2026,
+    "venue": "Clinical Psychology Review",
+    "volume": "130",
+    "pages": "102814",
+    "doi": "10.1016/j.cpr.2026.102814",
+    "url": "https://doi.org/10.1016/j.cpr.2026.102814",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "kelly-respuestas-crisis-2026": {
+    "title": "Generative AI Chatbot Responses to Suicide and Self-Harm: Systematic Review",
+    "authors": [
+      {
+        "family": "Kelly",
+        "given": "Deirdra Ashleigh"
+      },
+      {
+        "family": "Franz",
+        "given": "Peter J"
+      },
+      {
+        "family": "Guttman",
+        "given": "Ayelet"
+      },
+      {
+        "family": "Sleiman",
+        "given": "Mirabel"
+      },
+      {
+        "family": "Dorsky",
+        "given": "Jessica"
+      },
+      {
+        "family": "Singh",
+        "given": "Harsheen"
+      },
+      {
+        "family": "Appel",
+        "given": "Wesley"
+      },
+      {
+        "family": "Wyatt",
+        "given": "Sydney Morgan"
+      },
+      {
+        "family": "Low",
+        "given": "Daniel M"
+      },
+      {
+        "family": "Stirman",
+        "given": "Shannon Wiltsey"
+      },
+      {
+        "family": "Khazanov",
+        "given": "Gabriela Kattan"
+      }
+    ],
+    "year": 2026,
+    "venue": "Journal of Medical Internet Research",
+    "volume": "28",
+    "pages": "e103517",
+    "doi": "10.2196/103517",
+    "url": "https://doi.org/10.2196/103517",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "moore-estigma-2025": {
+    "title": "Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers",
+    "authors": [
+      {
+        "family": "Moore",
+        "given": "Jared"
+      },
+      {
+        "family": "Grabb",
+        "given": "Declan"
+      },
+      {
+        "family": "Agnew",
+        "given": "William"
+      },
+      {
+        "family": "Klyman",
+        "given": "Kevin"
+      },
+      {
+        "family": "Chancellor",
+        "given": "Stevie"
+      },
+      {
+        "family": "Ong",
+        "given": "Desmond C."
+      },
+      {
+        "family": "Haber",
+        "given": "Nick"
+      }
+    ],
+    "year": 2025,
+    "venue": "arXiv",
+    "doi": "10.48550/arXiv.2504.18412",
+    "url": "https://arxiv.org/abs/2504.18412",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "klos-tess-argentina-2021": {
+    "title": "Artificial Intelligence–Based Chatbot for Anxiety and Depression in University Students: Pilot Randomized Controlled Trial",
+    "authors": [
+      {
+        "family": "Klos",
+        "given": "Maria Carolina"
+      },
+      {
+        "family": "Escoredo",
+        "given": "Milagros"
+      },
+      {
+        "family": "Joerin",
+        "given": "Angela"
+      },
+      {
+        "family": "Lemos",
+        "given": "Viviana Noemí"
+      },
+      {
+        "family": "Rauws",
+        "given": "Michiel"
+      },
+      {
+        "family": "Bunge",
+        "given": "Eduardo L"
+      }
+    ],
+    "year": 2021,
+    "venue": "JMIR Formative Research",
+    "volume": "5",
+    "issue": "8",
+    "pages": "e20678",
+    "doi": "10.2196/20678",
+    "url": "https://doi.org/10.2196/20678",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "maran-voz-depresion-2025": {
+    "title": "Performance of Automatic Speech Analysis in Detecting Depression: Systematic Review and Meta-Analysis",
+    "authors": [
+      {
+        "family": "Maran",
+        "given": "Patricia Laura"
+      },
+      {
+        "family": "Braquehais",
+        "given": "María Dolores"
+      },
+      {
+        "family": "Vlaic",
+        "given": "Alexandra"
+      },
+      {
+        "family": "Alonzo-Castillo",
+        "given": "María Teresa"
+      },
+      {
+        "family": "Vendrell-Serres",
+        "given": "Júlia"
+      },
+      {
+        "family": "Ramos-Quiroga",
+        "given": "Josep Antoni"
+      },
+      {
+        "family": "Rodríguez-Urrutia",
+        "given": "Amanda"
+      }
+    ],
+    "year": 2025,
+    "venue": "JMIR Mental Health",
+    "volume": "12",
+    "pages": "e67802",
+    "doi": "10.2196/67802",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12590051/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "bonino-pensar-en-voz-alta-2026": {
+    "title": "Thinking Aloud: A Study of Thought Dynamics in Depression and Anxiety",
+    "authors": [
+      {
+        "family": "Bonino",
+        "given": "Francisco"
+      },
+      {
+        "family": "Cabana",
+        "given": "Álvaro"
+      },
+      {
+        "family": "Dauría",
+        "given": "Favio"
+      },
+      {
+        "family": "Gradin",
+        "given": "Victoria B."
+      }
+    ],
+    "year": 2026,
+    "venue": "Cognitive Science Society 2026",
+    "doi": "10.48448/vcp0-5170",
+    "url": "https://doi.org/10.48448/vcp0-5170",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "figueroa-psicosis-chile-2022": {
+    "title": "Automatic language analysis identifies and predicts schizophrenia in first-episode of psychosis",
+    "authors": [
+      {
+        "family": "Figueroa-Barra",
+        "given": "Alicia"
+      },
+      {
+        "family": "Del Aguila",
+        "given": "Daniel"
+      },
+      {
+        "family": "Cerda",
+        "given": "Mauricio"
+      },
+      {
+        "family": "Gaspar",
+        "given": "Pablo A."
+      },
+      {
+        "family": "Terissi",
+        "given": "Lucas D."
+      },
+      {
+        "family": "Durán",
+        "given": "Manuel"
+      },
+      {
+        "family": "Valderrama",
+        "given": "Camila"
+      }
+    ],
+    "year": 2022,
+    "venue": "Schizophrenia",
+    "volume": "8",
+    "issue": "1",
+    "pages": "53",
+    "doi": "10.1038/s41537-022-00259-3",
+    "url": "https://doi.org/10.1038/s41537-022-00259-3",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "he-panss-habla-2026": {
+    "title": "Predicting PANSS symptoms in schizophrenia spectrum disorders using speech only: an international, multi-centre, computational secondary analysis across multiple languages",
+    "authors": [
+      {
+        "family": "He",
+        "given": "Rui"
+      },
+      {
+        "family": "Kirdun",
+        "given": "Maryia"
+      },
+      {
+        "family": "Palominos",
+        "given": "Claudio"
+      },
+      {
+        "family": "Orejudo",
+        "given": "Lara Navarrete"
+      },
+      {
+        "family": "Barthelemy",
+        "given": "Sophie"
+      },
+      {
+        "family": "Bhola",
+        "given": "Simran"
+      },
+      {
+        "family": "Ciampelli",
+        "given": "Silvia"
+      },
+      {
+        "family": "Decker",
+        "given": "Amandine"
+      },
+      {
+        "family": "Demirlek",
+        "given": "Cemal"
+      },
+      {
+        "family": "Fusaroli",
+        "given": "Riccardo"
+      },
+      {
+        "family": "García-Molina",
+        "given": "José Tomás"
+      },
+      {
+        "family": "Gimenez",
+        "given": "Guy"
+      },
+      {
+        "family": "Hüppi",
+        "given": "Roya"
+      },
+      {
+        "family": "Koelkebeck",
+        "given": "Katja"
+      },
+      {
+        "family": "Lecomte",
+        "given": "Amandine"
+      },
+      {
+        "family": "Qiu",
+        "given": "Renxiang"
+      },
+      {
+        "family": "Simonsen",
+        "given": "Arndis"
+      },
+      {
+        "family": "Tourneur",
+        "given": "Vincent"
+      },
+      {
+        "family": "Verim",
+        "given": "Burcu"
+      },
+      {
+        "family": "Wang",
+        "given": "Huiling"
+      },
+      {
+        "family": "Yalincetin",
+        "given": "Berna"
+      },
+      {
+        "family": "Yin",
+        "given": "Sandy"
+      },
+      {
+        "family": "Zhou",
+        "given": "Yuan"
+      },
+      {
+        "family": "Amblard",
+        "given": "Maxime"
+      },
+      {
+        "family": "Arriola",
+        "given": "Rosa Ayesa"
+      },
+      {
+        "family": "Bora",
+        "given": "Emre"
+      },
+      {
+        "family": "de Boer",
+        "given": "Janna"
+      },
+      {
+        "family": "Figueroa-Barra",
+        "given": "Alicia I."
+      },
+      {
+        "family": "Koops",
+        "given": "Sanne"
+      },
+      {
+        "family": "Musiol",
+        "given": "Michel"
+      },
+      {
+        "family": "Palaniyappan",
+        "given": "Lena"
+      },
+      {
+        "family": "Parola",
+        "given": "Alberto"
+      },
+      {
+        "family": "Spaniel",
+        "given": "Filip"
+      },
+      {
+        "family": "Tang",
+        "given": "Sunny X."
+      },
+      {
+        "family": "Sommer",
+        "given": "Iris E."
+      },
+      {
+        "family": "Homan",
+        "given": "Philipp"
+      },
+      {
+        "family": "Hinzen",
+        "given": "Wolfram"
+      }
+    ],
+    "year": 2026,
+    "venue": "eClinicalMedicine",
+    "volume": "101",
+    "pages": "104265",
+    "doi": "10.1016/j.eclinm.2026.104265",
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104265",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "spittal-suicidio-algoritmos-2025": {
+    "title": "Machine learning algorithms and their predictive accuracy for suicide and self-harm: Systematic review and meta-analysis",
+    "authors": [
+      {
+        "family": "Spittal",
+        "given": "Matthew J."
+      },
+      {
+        "family": "Guo",
+        "given": "Xianglin Aneta"
+      },
+      {
+        "family": "Kang",
+        "given": "Laurant"
+      },
+      {
+        "family": "Kirtley",
+        "given": "Olivia J."
+      },
+      {
+        "family": "Clapperton",
+        "given": "Angela"
+      },
+      {
+        "family": "Hawton",
+        "given": "Keith"
+      },
+      {
+        "family": "Kapur",
+        "given": "Nav"
+      },
+      {
+        "family": "Pirkis",
+        "given": "Jane"
+      },
+      {
+        "family": "Carter",
+        "given": "Greg"
+      }
+    ],
+    "year": 2025,
+    "venue": "PLOS Medicine",
+    "volume": "22",
+    "issue": "9",
+    "pages": "e1004581",
+    "doi": "10.1371/journal.pmed.1004581",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12425223/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "mccarthy-reach-vet-2021": {
+    "title": "Evaluation of the Recovery Engagement and Coordination for Health–Veterans Enhanced Treatment Suicide Risk Modeling Clinical Program in the Veterans Health Administration",
+    "authors": [
+      {
+        "family": "McCarthy",
+        "given": "John F."
+      },
+      {
+        "family": "Cooper",
+        "given": "Samantha A."
+      },
+      {
+        "family": "Dent",
+        "given": "Kallisse R."
+      },
+      {
+        "family": "Eagan",
+        "given": "Aaron E."
+      },
+      {
+        "family": "Matarazzo",
+        "given": "Bridget B."
+      },
+      {
+        "family": "Hannemann",
+        "given": "Claire M."
+      },
+      {
+        "family": "Reger",
+        "given": "Mark A."
+      },
+      {
+        "family": "Landes",
+        "given": "Sara J."
+      },
+      {
+        "family": "Trafton",
+        "given": "Jodie A."
+      },
+      {
+        "family": "Schoenbaum",
+        "given": "Michael"
+      },
+      {
+        "family": "Katz",
+        "given": "Ira R."
+      }
+    ],
+    "year": 2021,
+    "venue": "JAMA Network Open",
+    "volume": "4",
+    "issue": "10",
+    "pages": "e2129900",
+    "doi": "10.1001/jamanetworkopen.2021.29900",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8524305/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "cipriani-petrushka-2026": {
+    "title": "A Decision-Support System to Personalize Antidepressant Treatment in Major Depressive Disorder",
+    "authors": [
+      {
+        "family": "Cipriani",
+        "given": "Andrea"
+      },
+      {
+        "family": "Fernandes",
+        "given": "Karen Barros Parron"
+      },
+      {
+        "family": "Mulsant",
+        "given": "Benoit H."
+      },
+      {
+        "family": "Efthimiou",
+        "given": "Orestis"
+      },
+      {
+        "family": "Williams",
+        "given": "Nicola"
+      },
+      {
+        "family": "Mort",
+        "given": "Sam"
+      },
+      {
+        "family": "Elgarf",
+        "given": "Rania"
+      },
+      {
+        "family": "Liu",
+        "given": "Qiang"
+      },
+      {
+        "family": "Haque",
+        "given": "Nyla"
+      },
+      {
+        "family": "Potts",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Ede",
+        "given": "Roger"
+      },
+      {
+        "family": "Fox",
+        "given": "Robin"
+      },
+      {
+        "family": "Liboni",
+        "given": "Marcos"
+      },
+      {
+        "family": "Nesi Cavicchioli",
+        "given": "Diego A."
+      },
+      {
+        "family": "Simon",
+        "given": "Judit"
+      },
+      {
+        "family": "Smith",
+        "given": "Katharine A."
+      },
+      {
+        "family": "Zangani",
+        "given": "Caroline"
+      },
+      {
+        "family": "Li",
+        "given": "Zhenpeng"
+      },
+      {
+        "family": "Taylor",
+        "given": "Ursula"
+      },
+      {
+        "family": "Husain",
+        "given": "M. Ishrat"
+      },
+      {
+        "family": "Cipriani",
+        "given": "Maddalena"
+      },
+      {
+        "family": "Carpaneze Dalaqua",
+        "given": "Paulo V."
+      },
+      {
+        "family": "Leite",
+        "given": "Eduardo Fernandes"
+      },
+      {
+        "family": "Aliano Gâmbaro",
+        "given": "Gustavo"
+      },
+      {
+        "family": "Nabhan Silveira",
+        "given": "Diogo"
+      },
+      {
+        "family": "Manfredin Vila",
+        "given": "Luísa"
+      },
+      {
+        "family": "Liboni Cavicchioli",
+        "given": "Fernanda"
+      },
+      {
+        "family": "Furukawa",
+        "given": "Toshi A."
+      },
+      {
+        "family": "Naci",
+        "given": "Huseyin"
+      },
+      {
+        "family": "Ostinelli",
+        "given": "Edoardo G."
+      },
+      {
+        "name": "PETRUSHKA Team"
+      },
+      {
+        "family": "Adinda",
+        "given": "Arradea Triesty"
+      },
+      {
+        "family": "Ahmed",
+        "given": "Nadeem"
+      },
+      {
+        "family": "Aronica",
+        "given": "Rosario"
+      },
+      {
+        "family": "Batista",
+        "given": "Eduarda"
+      },
+      {
+        "family": "Benjamin",
+        "given": "Jithen"
+      },
+      {
+        "family": "Binnian",
+        "given": "Ian"
+      },
+      {
+        "family": "Carson",
+        "given": "Ruth"
+      },
+      {
+        "family": "Collins",
+        "given": "Helen"
+      },
+      {
+        "family": "Cook",
+        "given": "Johanna"
+      },
+      {
+        "family": "Delahay",
+        "given": "Rachel"
+      },
+      {
+        "family": "De Crescenzo",
+        "given": "Franco"
+      },
+      {
+        "family": "Engonidou",
+        "given": "Lazarina"
+      },
+      {
+        "family": "Gilbody",
+        "given": "Simon"
+      },
+      {
+        "family": "Hong",
+        "given": "James"
+      },
+      {
+        "family": "Hughes",
+        "given": "Owen"
+      },
+      {
+        "family": "Jaquiery",
+        "given": "Matt"
+      },
+      {
+        "family": "Johnston",
+        "given": "Benjamin"
+      },
+      {
+        "family": "Lewis",
+        "given": "Gemma"
+      },
+      {
+        "family": "Paggi",
+        "given": "Andrea"
+      },
+      {
+        "family": "Rizzopesci",
+        "given": "Nicola"
+      },
+      {
+        "family": "Sealy",
+        "given": "Pippa"
+      },
+      {
+        "family": "Shah",
+        "given": "Neetul"
+      },
+      {
+        "family": "Shaw",
+        "given": "Rachel"
+      },
+      {
+        "family": "Singh",
+        "given": "Ilina"
+      },
+      {
+        "family": "Stevens",
+        "given": "Katherine"
+      },
+      {
+        "family": "Tanna",
+        "given": "Jaimini"
+      },
+      {
+        "family": "Tomlinson",
+        "given": "Anneka"
+      },
+      {
+        "family": "Wainwright",
+        "given": "Laurence"
+      },
+      {
+        "family": "Wooding",
+        "given": "Nick"
+      },
+      {
+        "family": "Yu",
+        "given": "Ly-Mee"
+      },
+      {
+        "family": "Kloiber",
+        "given": "Stefan"
+      },
+      {
+        "family": "Mueller",
+        "given": "Daniel"
+      },
+      {
+        "family": "Kim",
+        "given": "Helena K."
+      },
+      {
+        "family": "Jones",
+        "given": "Brett D.M."
+      },
+      {
+        "family": "Ortiz",
+        "given": "Abigail"
+      },
+      {
+        "family": "Blumberger",
+        "given": "Daniel"
+      },
+      {
+        "family": "Salanti",
+        "given": "Georgia"
+      },
+      {
+        "family": "Araújo",
+        "given": "Stéphanie P."
+      },
+      {
+        "family": "Bignardi",
+        "given": "Paulo R."
+      },
+      {
+        "family": "Camargo",
+        "given": "Bruna G."
+      },
+      {
+        "family": "Colado Simões",
+        "given": "Andréa N."
+      },
+      {
+        "family": "de Vasconcelos",
+        "given": "João Pedro"
+      },
+      {
+        "family": "Fernandes",
+        "given": "Bianca B. P."
+      },
+      {
+        "family": "Gobbi",
+        "given": "Isadora L."
+      },
+      {
+        "family": "Haber",
+        "given": "Rafael S. A."
+      },
+      {
+        "family": "Jacovetti",
+        "given": "Renato C."
+      },
+      {
+        "family": "Liboni",
+        "given": "Augusto B."
+      },
+      {
+        "family": "Martins",
+        "given": "Caio C. S."
+      },
+      {
+        "family": "Oliveira",
+        "given": "Amanda P."
+      },
+      {
+        "family": "Ramos",
+        "given": "Giulia G. A."
+      },
+      {
+        "family": "Rodrigues",
+        "given": "Carolina B. N."
+      },
+      {
+        "family": "Santos",
+        "given": "Raul H. M."
+      },
+      {
+        "family": "Silva",
+        "given": "Letícia F. R."
+      },
+      {
+        "family": "Tassi",
+        "given": "Gabriela G."
+      },
+      {
+        "family": "Tomazini",
+        "given": "Vitor F."
+      }
+    ],
+    "year": 2026,
+    "venue": "JAMA",
+    "volume": "335",
+    "issue": "14",
+    "pages": "1219",
+    "doi": "10.1001/jama.2026.1327",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12961600/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "delgadillo-atencion-estratificada-2022": {
+    "title": "Stratified Care vs Stepped Care for Depression",
+    "authors": [
+      {
+        "family": "Delgadillo",
+        "given": "Jaime"
+      },
+      {
+        "family": "Ali",
+        "given": "Shehzad"
+      },
+      {
+        "family": "Fleck",
+        "given": "Kieran"
+      },
+      {
+        "family": "Agnew",
+        "given": "Charlotte"
+      },
+      {
+        "family": "Southgate",
+        "given": "Amy"
+      },
+      {
+        "family": "Parkhouse",
+        "given": "Laura"
+      },
+      {
+        "family": "Cohen",
+        "given": "Zachary D."
+      },
+      {
+        "family": "DeRubeis",
+        "given": "Robert J."
+      },
+      {
+        "family": "Barkham",
+        "given": "Michael"
+      }
+    ],
+    "year": 2022,
+    "venue": "JAMA Psychiatry",
+    "volume": "79",
+    "issue": "2",
+    "pages": "101",
+    "doi": "10.1001/jamapsychiatry.2021.3539",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8655665/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "rando-registro-intentos-uruguay-2025": {
+    "title": "National Real-Time Surveillance System for Suicide Attempts in Uruguay: Results from the First Year of Implementation",
+    "authors": [
+      {
+        "family": "Rando",
+        "given": "Karina"
+      },
+      {
+        "family": "de Álava",
+        "given": "Laura"
+      },
+      {
+        "family": "Dogmanas",
+        "given": "Denisse"
+      },
+      {
+        "family": "Rodríguez",
+        "given": "Matías"
+      },
+      {
+        "family": "Alegretti",
+        "given": "Miguel"
+      },
+      {
+        "family": "Satdjian",
+        "given": "Jose Luis"
+      },
+      {
+        "family": "Moreira",
+        "given": "Alejandra"
+      }
+    ],
+    "year": 2025,
+    "venue": "Psychiatry International",
+    "volume": "6",
+    "issue": "1",
+    "pages": "33",
+    "doi": "10.3390/psychiatryint6010033",
+    "url": "https://doi.org/10.3390/psychiatryint6010033",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "griffiths-revision-vigilancia-2024": {
+    "title": "The use and impact of surveillance-based technology initiatives in inpatient and acute mental health settings: a systematic review",
+    "authors": [
+      {
+        "family": "Griffiths",
+        "given": "Jessica L."
+      },
+      {
+        "family": "Saunders",
+        "given": "Katherine R. K."
+      },
+      {
+        "family": "Foye",
+        "given": "Una"
+      },
+      {
+        "family": "Greenburgh",
+        "given": "Anna"
+      },
+      {
+        "family": "Regan",
+        "given": "Ciara"
+      },
+      {
+        "family": "Cooper",
+        "given": "Ruth E."
+      },
+      {
+        "family": "Powell",
+        "given": "Rose"
+      },
+      {
+        "family": "Thomas",
+        "given": "Ellen"
+      },
+      {
+        "family": "Brennan",
+        "given": "Geoff"
+      },
+      {
+        "family": "Rojas-García",
+        "given": "Antonio"
+      },
+      {
+        "family": "Lloyd-Evans",
+        "given": "Brynmor"
+      },
+      {
+        "family": "Johnson",
+        "given": "Sonia"
+      },
+      {
+        "family": "Simpson",
+        "given": "Alan"
+      }
+    ],
+    "year": 2024,
+    "venue": "BMC Medicine",
+    "volume": "22",
+    "issue": "1",
+    "pages": "564",
+    "doi": "10.1186/s12916-024-03673-9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11605989",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "gooding-australia-2026": {
+    "title": "Video-Algorithmic Patient Monitoring in Mental Health Inpatient Settings: Qualitative Study of Patient or Consumer, Clinician, and Vendor Perspectives",
+    "authors": [
+      {
+        "family": "Gooding",
+        "given": "Piers"
+      },
+      {
+        "family": "Kennedy",
+        "given": "Hamilton"
+      },
+      {
+        "family": "D'Alfonso",
+        "given": "Simon"
+      },
+      {
+        "family": "Kariotis",
+        "given": "Timothy"
+      },
+      {
+        "family": "Daniel",
+        "given": "Catherine"
+      },
+      {
+        "family": "Hamilton",
+        "given": "Bridget"
+      }
+    ],
+    "year": 2026,
+    "venue": "JMIR Human Factors",
+    "volume": "13",
+    "pages": "e85518",
+    "doi": "10.2196/85518",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13384473",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  },
+  "bowers-safewards-2015": {
+    "title": "Reducing conflict and containment rates on acute psychiatric wards: The Safewards cluster randomised controlled trial",
+    "authors": [
+      {
+        "family": "Bowers",
+        "given": "Len"
+      },
+      {
+        "family": "James",
+        "given": "Karen"
+      },
+      {
+        "family": "Quirk",
+        "given": "Alan"
+      },
+      {
+        "family": "Simpson",
+        "given": "Alan"
+      },
+      {
+        "family": "Stewart",
+        "given": "Duncan"
+      },
+      {
+        "family": "Hodsoll",
+        "given": "John"
+      }
+    ],
+    "year": 2015,
+    "venue": "International Journal of Nursing Studies",
+    "volume": "52",
+    "issue": "9",
+    "pages": "1412-1422",
+    "doi": "10.1016/j.ijnurstu.2015.05.001",
+    "url": "https://doi.org/10.1016/j.ijnurstu.2015.05.001",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "inddhh-salas-asse-2024": {
+    "title": "Informe Nº 143: Monitoreo de las salas de salud mental en hospitales generales de ASSE",
+    "authors": [
+      {
+        "name": "Mecanismo Nacional de Prevención de la Tortura"
+      }
+    ],
+    "year": 2024,
+    "venue": "Institución Nacional de Derechos Humanos y Defensoría del Pueblo",
+    "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/143.%20Informe%20_IP_Salas%20SM_2024-02-07.pdf",
+    "kind": "informe",
+    "lang": "es",
+    "read": "completo"
+  },
+  "varoquaux-validacion-cruzada-2018": {
+    "title": "Cross-validation failure: Small sample sizes lead to large error bars",
+    "authors": [
+      {
+        "family": "Varoquaux",
+        "given": "Gaël"
+      }
+    ],
+    "year": 2018,
+    "venue": "NeuroImage",
+    "volume": "180",
+    "pages": "68-77",
+    "doi": "10.1016/j.neuroimage.2017.06.061",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28655633/",
+    "kind": "informe",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "vabalas-muestra-limitada-2019": {
+    "title": "Machine learning algorithm validation with a limited sample size",
+    "authors": [
+      {
+        "family": "Vabalas",
+        "given": "Andrius"
+      },
+      {
+        "family": "Gowen",
+        "given": "Emma"
+      },
+      {
+        "family": "Poliakoff",
+        "given": "Ellen"
+      },
+      {
+        "family": "Casson",
+        "given": "Alexander J."
+      }
+    ],
+    "year": 2019,
+    "venue": "PLOS ONE",
+    "volume": "14",
+    "issue": "11",
+    "pages": "e0224365",
+    "doi": "10.1371/journal.pone.0224365",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6837442/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "flint-tamano-muestra-2021": {
+    "title": "Systematic misestimation of machine learning performance in neuroimaging studies of depression",
+    "authors": [
+      {
+        "family": "Flint",
+        "given": "Claas"
+      },
+      {
+        "family": "Cearns",
+        "given": "Micah"
+      },
+      {
+        "family": "Opel",
+        "given": "Nils"
+      },
+      {
+        "family": "Redlich",
+        "given": "Ronny"
+      },
+      {
+        "family": "Mehler",
+        "given": "David M. A."
+      },
+      {
+        "family": "Emden",
+        "given": "Daniel"
+      },
+      {
+        "family": "Winter",
+        "given": "Nils R."
+      },
+      {
+        "family": "Leenings",
+        "given": "Ramona"
+      },
+      {
+        "family": "Eickhoff",
+        "given": "Simon B."
+      },
+      {
+        "family": "Kircher",
+        "given": "Tilo"
+      },
+      {
+        "family": "Krug",
+        "given": "Axel"
+      },
+      {
+        "family": "Nenadic",
+        "given": "Igor"
+      },
+      {
+        "family": "Arolt",
+        "given": "Volker"
+      },
+      {
+        "family": "Clark",
+        "given": "Scott"
+      },
+      {
+        "family": "Baune",
+        "given": "Bernhard T."
+      },
+      {
+        "family": "Jiang",
+        "given": "Xiaoyi"
+      },
+      {
+        "family": "Dannlowski",
+        "given": "Udo"
+      },
+      {
+        "family": "Hahn",
+        "given": "Tim"
+      }
+    ],
+    "year": 2021,
+    "venue": "Neuropsychopharmacology",
+    "volume": "46",
+    "issue": "8",
+    "pages": "1510-1517",
+    "doi": "10.1038/s41386-021-01020-7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8209109/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "belov-enigma-depresion-2024": {
+    "title": "Multi-site benchmark classification of major depressive disorder using machine learning on cortical and subcortical measures",
+    "authors": [
+      {
+        "family": "Belov",
+        "given": "Vladimir"
+      },
+      {
+        "family": "Erwin-Grabner",
+        "given": "Tracy"
+      },
+      {
+        "family": "Aghajani",
+        "given": "Moji"
+      },
+      {
+        "family": "Aleman",
+        "given": "Andre"
+      },
+      {
+        "family": "Amod",
+        "given": "Alyssa R."
+      },
+      {
+        "family": "Basgoze",
+        "given": "Zeynep"
+      },
+      {
+        "family": "Benedetti",
+        "given": "Francesco"
+      },
+      {
+        "family": "Besteher",
+        "given": "Bianca"
+      },
+      {
+        "family": "Bülow",
+        "given": "Robin"
+      },
+      {
+        "family": "Ching",
+        "given": "Christopher R. K."
+      },
+      {
+        "family": "Connolly",
+        "given": "Colm G."
+      },
+      {
+        "family": "Cullen",
+        "given": "Kathryn"
+      },
+      {
+        "family": "Davey",
+        "given": "Christopher G."
+      },
+      {
+        "family": "Dima",
+        "given": "Danai"
+      },
+      {
+        "family": "Dols",
+        "given": "Annemiek"
+      },
+      {
+        "family": "Evans",
+        "given": "Jennifer W."
+      },
+      {
+        "family": "Fu",
+        "given": "Cynthia H. Y."
+      },
+      {
+        "family": "Gonul",
+        "given": "Ali Saffet"
+      },
+      {
+        "family": "Gotlib",
+        "given": "Ian H."
+      },
+      {
+        "family": "Grabe",
+        "given": "Hans J."
+      },
+      {
+        "family": "Groenewold",
+        "given": "Nynke"
+      },
+      {
+        "family": "Hamilton",
+        "given": "J Paul"
+      },
+      {
+        "family": "Harrison",
+        "given": "Ben J."
+      },
+      {
+        "family": "Ho",
+        "given": "Tiffany C."
+      },
+      {
+        "family": "Mwangi",
+        "given": "Benson"
+      },
+      {
+        "family": "Jaworska",
+        "given": "Natalia"
+      },
+      {
+        "family": "Jahanshad",
+        "given": "Neda"
+      },
+      {
+        "family": "Klimes-Dougan",
+        "given": "Bonnie"
+      },
+      {
+        "family": "Koopowitz",
+        "given": "Sheri-Michelle"
+      },
+      {
+        "family": "Lancaster",
+        "given": "Thomas"
+      },
+      {
+        "family": "Li",
+        "given": "Meng"
+      },
+      {
+        "family": "Linden",
+        "given": "David E. J."
+      },
+      {
+        "family": "MacMaster",
+        "given": "Frank P."
+      },
+      {
+        "family": "Mehler",
+        "given": "David M. A."
+      },
+      {
+        "family": "Melloni",
+        "given": "Elisa"
+      },
+      {
+        "family": "Mueller",
+        "given": "Bryon A."
+      },
+      {
+        "family": "Ojha",
+        "given": "Amar"
+      },
+      {
+        "family": "Oudega",
+        "given": "Mardien L."
+      },
+      {
+        "family": "Penninx",
+        "given": "Brenda W. J. H."
+      },
+      {
+        "family": "Poletti",
+        "given": "Sara"
+      },
+      {
+        "family": "Pomarol-Clotet",
+        "given": "Edith"
+      },
+      {
+        "family": "Portella",
+        "given": "Maria J."
+      },
+      {
+        "family": "Pozzi",
+        "given": "Elena"
+      },
+      {
+        "family": "Reneman",
+        "given": "Liesbeth"
+      },
+      {
+        "family": "Sacchet",
+        "given": "Matthew D."
+      },
+      {
+        "family": "Sämann",
+        "given": "Philipp G."
+      },
+      {
+        "family": "Schrantee",
+        "given": "Anouk"
+      },
+      {
+        "family": "Sim",
+        "given": "Kang"
+      },
+      {
+        "family": "Soares",
+        "given": "Jair C."
+      },
+      {
+        "family": "Stein",
+        "given": "Dan J."
+      },
+      {
+        "family": "Thomopoulos",
+        "given": "Sophia I."
+      },
+      {
+        "family": "Uyar-Demir",
+        "given": "Aslihan"
+      },
+      {
+        "family": "van der Wee",
+        "given": "Nic J. A."
+      },
+      {
+        "family": "van der Werff",
+        "given": "Steven J. A."
+      },
+      {
+        "family": "Völzke",
+        "given": "Henry"
+      },
+      {
+        "family": "Whittle",
+        "given": "Sarah"
+      },
+      {
+        "family": "Wittfeld",
+        "given": "Katharina"
+      },
+      {
+        "family": "Wright",
+        "given": "Margaret J."
+      },
+      {
+        "family": "Wu",
+        "given": "Mon-Ju"
+      },
+      {
+        "family": "Yang",
+        "given": "Tony T."
+      },
+      {
+        "family": "Zarate",
+        "given": "Carlos"
+      },
+      {
+        "family": "Veltman",
+        "given": "Dick J."
+      },
+      {
+        "family": "Schmaal",
+        "given": "Lianne"
+      },
+      {
+        "family": "Thompson",
+        "given": "Paul M."
+      },
+      {
+        "family": "Goya-Maldonado",
+        "given": "Roberto"
+      },
+      {
+        "name": "the ENIGMA Major Depressive Disorder working group"
+      }
+    ],
+    "year": 2024,
+    "venue": "Scientific Reports",
+    "volume": "14",
+    "issue": "1",
+    "pages": "1084",
+    "doi": "10.1038/s41598-023-47934-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10784593/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "yuen-eeg-formato-2026": {
+    "title": "When Subject-Level Validation Is Not Enough: Acquisition Format Confounding in a Public Depression Electroencephalography Archive",
+    "authors": [
+      {
+        "family": "Yuen",
+        "given": "Kin Tong"
+      },
+      {
+        "family": "Chao",
+        "given": "Chi Man"
+      },
+      {
+        "family": "Du",
+        "given": "Wencai"
+      }
+    ],
+    "year": 2026,
+    "venue": "Brain Sciences",
+    "volume": "16",
+    "issue": "11",
+    "pages": "1275",
+    "doi": "10.3390/brainsci16111275",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801296/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "hattori-participant-leakage-2026": {
+    "title": "Preventing Participant Leakage in Reissued Clinical Artificial Intelligence Benchmarks: A Biomedical Informatics Evaluation Protocol and DAIC-WOZ/E-DAIC Audit",
+    "authors": [
+      {
+        "family": "Hattori",
+        "given": "Minoru"
+      },
+      {
+        "family": "Hasunuma",
+        "given": "Naoko"
+      }
+    ],
+    "year": 2026,
+    "venue": "Methods of Information in Medicine",
+    "volume": "65",
+    "issue": "01/02",
+    "pages": "046-053",
+    "doi": "10.1055/a-2938-1280",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42601029/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "danylenko-daic-pitfalls-2025": {
+    "title": "Common Pitfalls and Recommendations for Use of Machine Learning in Depression Severity Estimation: DAIC-WOZ Study",
+    "authors": [
+      {
+        "family": "Danylenko",
+        "given": "Ivan"
+      },
+      {
+        "family": "Unold",
+        "given": "Olgierd"
+      }
+    ],
+    "year": 2025,
+    "venue": "PsyArXiv (preprint)",
+    "doi": "10.31234/osf.io/enrbq_v1",
+    "url": "https://osf.io/preprints/psyarxiv/enrbq_v1",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "burdisso-daic-prompts-2024": {
+    "title": "DAIC-WOZ: On the Validity of Using the Therapist's prompts in Automatic Depression Detection from Clinical Interviews",
+    "authors": [
+      {
+        "family": "Burdisso",
+        "given": "Sergio"
+      },
+      {
+        "family": "Reyes-Ramírez",
+        "given": "Ernesto"
+      },
+      {
+        "family": "Villatoro-Tello",
+        "given": "Esaú"
+      },
+      {
+        "family": "Sánchez-Vega",
+        "given": "Fernando"
+      },
+      {
+        "family": "López Monroy",
+        "given": "Adrian"
+      },
+      {
+        "family": "Motlicek",
+        "given": "Petr"
+      }
+    ],
+    "year": 2024,
+    "venue": "Proceedings of the 6th Clinical Natural Language Processing Workshop",
+    "doi": "10.18653/v1/2024.clinicalnlp-1.8",
+    "url": "https://arxiv.org/html/2404.14463v1",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo",
+    "pages": "82-90"
+  },
+  "collins-tripod-ai-2024": {
+    "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods",
+    "authors": [
+      {
+        "family": "Collins",
+        "given": "Gary S"
+      },
+      {
+        "family": "Moons",
+        "given": "Karel G M"
+      },
+      {
+        "family": "Dhiman",
+        "given": "Paula"
+      },
+      {
+        "family": "Riley",
+        "given": "Richard D"
+      },
+      {
+        "family": "Beam",
+        "given": "Andrew L"
+      },
+      {
+        "family": "Van Calster",
+        "given": "Ben"
+      },
+      {
+        "family": "Ghassemi",
+        "given": "Marzyeh"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Reitsma",
+        "given": "Johannes B"
+      },
+      {
+        "family": "van Smeden",
+        "given": "Maarten"
+      },
+      {
+        "family": "Boulesteix",
+        "given": "Anne-Laure"
+      },
+      {
+        "family": "Camaradou",
+        "given": "Jennifer Catherine"
+      },
+      {
+        "family": "Celi",
+        "given": "Leo Anthony"
+      },
+      {
+        "family": "Denaxas",
+        "given": "Spiros"
+      },
+      {
+        "family": "Denniston",
+        "given": "Alastair K"
+      },
+      {
+        "family": "Glocker",
+        "given": "Ben"
+      },
+      {
+        "family": "Golub",
+        "given": "Robert M"
+      },
+      {
+        "family": "Harvey",
+        "given": "Hugh"
+      },
+      {
+        "family": "Heinze",
+        "given": "Georg"
+      },
+      {
+        "family": "Hoffman",
+        "given": "Michael M"
+      },
+      {
+        "family": "Kengne",
+        "given": "André Pascal"
+      },
+      {
+        "family": "Lam",
+        "given": "Emily"
+      },
+      {
+        "family": "Lee",
+        "given": "Naomi"
+      },
+      {
+        "family": "Loder",
+        "given": "Elizabeth W"
+      },
+      {
+        "family": "Maier-Hein",
+        "given": "Lena"
+      },
+      {
+        "family": "Mateen",
+        "given": "Bilal A"
+      },
+      {
+        "family": "McCradden",
+        "given": "Melissa D"
+      },
+      {
+        "family": "Oakden-Rayner",
+        "given": "Lauren"
+      },
+      {
+        "family": "Ordish",
+        "given": "Johan"
+      },
+      {
+        "family": "Parnell",
+        "given": "Richard"
+      },
+      {
+        "family": "Rose",
+        "given": "Sherri"
+      },
+      {
+        "family": "Singh",
+        "given": "Karandeep"
+      },
+      {
+        "family": "Wynants",
+        "given": "Laure"
+      },
+      {
+        "family": "Logullo",
+        "given": "Patricia"
+      }
+    ],
+    "year": 2024,
+    "venue": "BMJ",
+    "volume": "385",
+    "pages": "e078378",
+    "doi": "10.1136/bmj-2023-078378",
+    "url": "https://doi.org/10.1136/bmj-2023-078378",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "riley-tamano-muestra-2024": {
+    "title": "Evaluation of clinical prediction models (part 3): calculating the sample size required for an external validation study",
+    "authors": [
+      {
+        "family": "Riley",
+        "given": "Richard D"
+      },
+      {
+        "family": "Snell",
+        "given": "Kym I E"
+      },
+      {
+        "family": "Archer",
+        "given": "Lucinda"
+      },
+      {
+        "family": "Ensor",
+        "given": "Joie"
+      },
+      {
+        "family": "Debray",
+        "given": "Thomas P A"
+      },
+      {
+        "family": "van Calster",
+        "given": "Ben"
+      },
+      {
+        "family": "van Smeden",
+        "given": "Maarten"
+      },
+      {
+        "family": "Collins",
+        "given": "Gary S"
+      }
+    ],
+    "year": 2024,
+    "venue": "BMJ",
+    "volume": "384",
+    "pages": "e074821",
+    "doi": "10.1136/bmj-2023-074821",
+    "url": "https://doi.org/10.1136/bmj-2023-074821",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "sounderajah-stard-ai-2025": {
+    "title": "The STARD-AI reporting guideline for diagnostic accuracy studies using artificial intelligence",
+    "authors": [
+      {
+        "family": "Sounderajah",
+        "given": "Viknesh"
+      },
+      {
+        "family": "Guni",
+        "given": "Ahmad"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Collins",
+        "given": "Gary S."
+      },
+      {
+        "family": "Karthikesalingam",
+        "given": "Alan"
+      },
+      {
+        "family": "Markar",
+        "given": "Sheraz R."
+      },
+      {
+        "family": "Golub",
+        "given": "Robert M."
+      },
+      {
+        "family": "Denniston",
+        "given": "Alastair K."
+      },
+      {
+        "family": "Shetty",
+        "given": "Shravya"
+      },
+      {
+        "family": "Moher",
+        "given": "David"
+      },
+      {
+        "family": "Bossuyt",
+        "given": "Patrick M."
+      },
+      {
+        "family": "Darzi",
+        "given": "Ara"
+      },
+      {
+        "family": "Ashrafian",
+        "given": "Hutan"
+      },
+      {
+        "name": "STARD-AI Steering Committee"
+      },
+      {
+        "family": "Acharya",
+        "given": "Amish"
+      },
+      {
+        "family": "Mateen",
+        "given": "Bilal A."
+      },
+      {
+        "family": "Kelly",
+        "given": "Christopher"
+      },
+      {
+        "family": "Ting",
+        "given": "Daniel"
+      },
+      {
+        "family": "Treanor",
+        "given": "Darren"
+      },
+      {
+        "family": "King",
+        "given": "Dominic"
+      },
+      {
+        "family": "Greaves",
+        "given": "Felix"
+      },
+      {
+        "family": "Harvey",
+        "given": "Hugh"
+      },
+      {
+        "family": "De Fauw",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Cohen",
+        "given": "Jérémie F."
+      },
+      {
+        "family": "Godwin",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Pearson-Stuttard",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Moons",
+        "given": "Karel"
+      },
+      {
+        "family": "Harling",
+        "given": "Leanne"
+      },
+      {
+        "family": "Maier-Hein",
+        "given": "Lena"
+      },
+      {
+        "family": "Hooft",
+        "given": "Lotty"
+      },
+      {
+        "family": "McInnes",
+        "given": "Matthew DF"
+      },
+      {
+        "family": "McCradden",
+        "given": "Melissa"
+      },
+      {
+        "family": "Rifai",
+        "given": "Nader"
+      },
+      {
+        "family": "Tomasev",
+        "given": "Nenad"
+      },
+      {
+        "family": "Normahani",
+        "given": "Pasha"
+      },
+      {
+        "family": "Whiting",
+        "given": "Penny"
+      },
+      {
+        "family": "Aggarwal",
+        "given": "Ravi"
+      },
+      {
+        "family": "Vollmer",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Markar",
+        "given": "Sheraz R."
+      },
+      {
+        "family": "Panch",
+        "given": "Trishan"
+      },
+      {
+        "name": "STARD-AI Consensus Group"
+      },
+      {
+        "family": "Ben Glocker"
+      },
+      {
+        "family": "Taylor",
+        "given": "David"
+      },
+      {
+        "family": "Moher",
+        "given": "David"
+      },
+      {
+        "family": "Samuel",
+        "given": "Diana"
+      },
+      {
+        "family": "Ordish",
+        "given": "Johan"
+      },
+      {
+        "family": "Singh",
+        "given": "Karandeep"
+      },
+      {
+        "family": "Celi",
+        "given": "Leo"
+      },
+      {
+        "family": "Bossuyt",
+        "given": "Patrick"
+      },
+      {
+        "family": "Rose",
+        "given": "Sherri"
+      },
+      {
+        "family": "Saria",
+        "given": "Suchi"
+      }
+    ],
+    "year": 2025,
+    "venue": "Nature Medicine",
+    "volume": "31",
+    "issue": "10",
+    "pages": "3283-3289",
+    "doi": "10.1038/s41591-025-03953-8",
+    "url": "https://doi.org/10.1038/s41591-025-03953-8",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "bossuyt-stard-2015": {
+    "title": "STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies",
+    "authors": [
+      {
+        "family": "Bossuyt",
+        "given": "Patrick M"
+      },
+      {
+        "family": "Reitsma",
+        "given": "Johannes B"
+      },
+      {
+        "family": "Bruns",
+        "given": "David E"
+      },
+      {
+        "family": "Gatsonis",
+        "given": "Constantine A"
+      },
+      {
+        "family": "Glasziou",
+        "given": "Paul P"
+      },
+      {
+        "family": "Irwig",
+        "given": "Les"
+      },
+      {
+        "family": "Lijmer",
+        "given": "Jeroen G"
+      },
+      {
+        "family": "Moher",
+        "given": "David"
+      },
+      {
+        "family": "Rennie",
+        "given": "Drummond"
+      },
+      {
+        "family": "de Vet",
+        "given": "Henrica C W"
+      },
+      {
+        "family": "Kressel",
+        "given": "Herbert Y"
+      },
+      {
+        "family": "Rifai",
+        "given": "Nader"
+      },
+      {
+        "family": "Golub",
+        "given": "Robert M"
+      },
+      {
+        "family": "Altman",
+        "given": "Douglas G"
+      },
+      {
+        "family": "Hooft",
+        "given": "Lotty"
+      },
+      {
+        "family": "Korevaar",
+        "given": "Daniël A"
+      },
+      {
+        "family": "Cohen",
+        "given": "Jérémie F"
+      }
+    ],
+    "year": 2015,
+    "venue": "BMJ",
+    "pages": "h5527",
+    "doi": "10.1136/bmj.h5527",
+    "url": "https://doi.org/10.1136/bmj.h5527",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "vasey-decide-ai-2022": {
+    "title": "Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI",
+    "authors": [
+      {
+        "family": "Vasey",
+        "given": "Baptiste"
+      },
+      {
+        "family": "Nagendran",
+        "given": "Myura"
+      },
+      {
+        "family": "Campbell",
+        "given": "Bruce"
+      },
+      {
+        "family": "Clifton",
+        "given": "David A."
+      },
+      {
+        "family": "Collins",
+        "given": "Gary S."
+      },
+      {
+        "family": "Denaxas",
+        "given": "Spiros"
+      },
+      {
+        "family": "Denniston",
+        "given": "Alastair K."
+      },
+      {
+        "family": "Faes",
+        "given": "Livia"
+      },
+      {
+        "family": "Geerts",
+        "given": "Bart"
+      },
+      {
+        "family": "Ibrahim",
+        "given": "Mudathir"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Mateen",
+        "given": "Bilal A."
+      },
+      {
+        "family": "Mathur",
+        "given": "Piyush"
+      },
+      {
+        "family": "McCradden",
+        "given": "Melissa D."
+      },
+      {
+        "family": "Morgan",
+        "given": "Lauren"
+      },
+      {
+        "family": "Ordish",
+        "given": "Johan"
+      },
+      {
+        "family": "Rogers",
+        "given": "Campbell"
+      },
+      {
+        "family": "Saria",
+        "given": "Suchi"
+      },
+      {
+        "family": "Ting",
+        "given": "Daniel S. W."
+      },
+      {
+        "family": "Watkinson",
+        "given": "Peter"
+      },
+      {
+        "family": "Weber",
+        "given": "Wim"
+      },
+      {
+        "family": "Wheatstone",
+        "given": "Peter"
+      },
+      {
+        "family": "McCulloch",
+        "given": "Peter"
+      },
+      {
+        "name": "the DECIDE-AI expert group"
+      },
+      {
+        "family": "Lee",
+        "given": "Aaron Y."
+      },
+      {
+        "family": "Fraser",
+        "given": "Alan G."
+      },
+      {
+        "family": "Connell",
+        "given": "Ali"
+      },
+      {
+        "family": "Vira",
+        "given": "Alykhan"
+      },
+      {
+        "family": "Esteva",
+        "given": "Andre"
+      },
+      {
+        "family": "Althouse",
+        "given": "Andrew D."
+      },
+      {
+        "family": "Beam",
+        "given": "Andrew L."
+      },
+      {
+        "family": "de Hond",
+        "given": "Anne"
+      },
+      {
+        "family": "Boulesteix",
+        "given": "Anne-Laure"
+      },
+      {
+        "family": "Bradlow",
+        "given": "Anthony"
+      },
+      {
+        "family": "Ercole",
+        "given": "Ari"
+      },
+      {
+        "family": "Paez",
+        "given": "Arsenio"
+      },
+      {
+        "family": "Tsanas",
+        "given": "Athanasios"
+      },
+      {
+        "family": "Kirby",
+        "given": "Barry"
+      },
+      {
+        "family": "Glocker",
+        "given": "Ben"
+      },
+      {
+        "family": "Velardo",
+        "given": "Carmelo"
+      },
+      {
+        "family": "Park",
+        "given": "Chang Min"
+      },
+      {
+        "family": "Hehakaya",
+        "given": "Charisma"
+      },
+      {
+        "family": "Baber",
+        "given": "Chris"
+      },
+      {
+        "family": "Paton",
+        "given": "Chris"
+      },
+      {
+        "family": "Johner",
+        "given": "Christian"
+      },
+      {
+        "family": "Kelly",
+        "given": "Christopher J."
+      },
+      {
+        "family": "Vincent",
+        "given": "Christopher J."
+      },
+      {
+        "family": "Yau",
+        "given": "Christopher"
+      },
+      {
+        "family": "McGenity",
+        "given": "Clare"
+      },
+      {
+        "family": "Gatsonis",
+        "given": "Constantine"
+      },
+      {
+        "family": "Faivre-Finn",
+        "given": "Corinne"
+      },
+      {
+        "family": "Simon",
+        "given": "Crispin"
+      },
+      {
+        "family": "Sent",
+        "given": "Danielle"
+      },
+      {
+        "family": "Bzdok",
+        "given": "Danilo"
+      },
+      {
+        "family": "Treanor",
+        "given": "Darren"
+      },
+      {
+        "family": "Wong",
+        "given": "David C."
+      },
+      {
+        "family": "Steiner",
+        "given": "David F."
+      },
+      {
+        "family": "Higgins",
+        "given": "David"
+      },
+      {
+        "family": "Benson",
+        "given": "Dawn"
+      },
+      {
+        "family": "O’Regan",
+        "given": "Declan P."
+      },
+      {
+        "family": "Gunasekaran",
+        "given": "Dinesh V."
+      },
+      {
+        "family": "Danks",
+        "given": "Dominic"
+      },
+      {
+        "family": "Neri",
+        "given": "Emanuele"
+      },
+      {
+        "family": "Kyrimi",
+        "given": "Evangelia"
+      },
+      {
+        "family": "Schwendicke",
+        "given": "Falk"
+      },
+      {
+        "family": "Magrabi",
+        "given": "Farah"
+      },
+      {
+        "family": "Ives",
+        "given": "Frances"
+      },
+      {
+        "family": "Rademakers",
+        "given": "Frank E."
+      },
+      {
+        "family": "Fowler",
+        "given": "George E."
+      },
+      {
+        "family": "Frau",
+        "given": "Giuseppe"
+      },
+      {
+        "family": "Hogg",
+        "given": "H. D. Jeffry"
+      },
+      {
+        "family": "Marcus",
+        "given": "Hani J."
+      },
+      {
+        "family": "Chan",
+        "given": "Heang-Ping"
+      },
+      {
+        "family": "Xiang",
+        "given": "Henry"
+      },
+      {
+        "family": "McIntyre",
+        "given": "Hugh F."
+      },
+      {
+        "family": "Harvey",
+        "given": "Hugh"
+      },
+      {
+        "family": "Kim",
+        "given": "Hyungjin"
+      },
+      {
+        "family": "Habli",
+        "given": "Ibrahim"
+      },
+      {
+        "family": "Fackler",
+        "given": "James C."
+      },
+      {
+        "family": "Shaw",
+        "given": "James"
+      },
+      {
+        "family": "Higham",
+        "given": "Janet"
+      },
+      {
+        "family": "Wohlgemut",
+        "given": "Jared M."
+      },
+      {
+        "family": "Chong",
+        "given": "Jaron"
+      },
+      {
+        "family": "Bibault",
+        "given": "Jean-Emmanuel"
+      },
+      {
+        "family": "Cohen",
+        "given": "Jérémie F."
+      },
+      {
+        "family": "Kers",
+        "given": "Jesper"
+      },
+      {
+        "family": "Morley",
+        "given": "Jessica"
+      },
+      {
+        "family": "Krois",
+        "given": "Joachim"
+      },
+      {
+        "family": "Monteiro",
+        "given": "Joao"
+      },
+      {
+        "family": "Horovitz",
+        "given": "Joel"
+      },
+      {
+        "family": "Fletcher",
+        "given": "John"
+      },
+      {
+        "family": "Taylor",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Yoon",
+        "given": "Jung Hyun"
+      },
+      {
+        "family": "Singh",
+        "given": "Karandeep"
+      },
+      {
+        "family": "Moons",
+        "given": "Karel G. M."
+      },
+      {
+        "family": "Karpathakis",
+        "given": "Kassandra"
+      },
+      {
+        "family": "Catchpole",
+        "given": "Ken"
+      },
+      {
+        "family": "Hood",
+        "given": "Kerenza"
+      },
+      {
+        "family": "Balaskas",
+        "given": "Konstantinos"
+      },
+      {
+        "family": "Kamnitsas",
+        "given": "Konstantinos"
+      },
+      {
+        "family": "Militello",
+        "given": "Laura"
+      },
+      {
+        "family": "Wynants",
+        "given": "Laure"
+      },
+      {
+        "family": "Oakden-Rayner",
+        "given": "Lauren"
+      },
+      {
+        "family": "Lovat",
+        "given": "Laurence B."
+      },
+      {
+        "family": "Smits",
+        "given": "Luc J. M."
+      },
+      {
+        "family": "Hinske",
+        "given": "Ludwig C."
+      },
+      {
+        "family": "ElZarrad",
+        "given": "M. Khair"
+      },
+      {
+        "family": "van Smeden",
+        "given": "Maarten"
+      },
+      {
+        "family": "Giavina-Bianchi",
+        "given": "Mara"
+      },
+      {
+        "family": "Daley",
+        "given": "Mark"
+      },
+      {
+        "family": "Sendak",
+        "given": "Mark P."
+      },
+      {
+        "family": "Sujan",
+        "given": "Mark"
+      },
+      {
+        "family": "Rovers",
+        "given": "Maroeska"
+      },
+      {
+        "family": "DeCamp",
+        "given": "Matthew"
+      },
+      {
+        "family": "Woodward",
+        "given": "Matthew"
+      },
+      {
+        "family": "Komorowski",
+        "given": "Matthieu"
+      },
+      {
+        "family": "Marsden",
+        "given": "Max"
+      },
+      {
+        "family": "Mackintosh",
+        "given": "Maxine"
+      },
+      {
+        "family": "Abramoff",
+        "given": "Michael D."
+      },
+      {
+        "family": "de la Hoz",
+        "given": "Miguel Ángel Armengol"
+      },
+      {
+        "family": "Hambidge",
+        "given": "Neale"
+      },
+      {
+        "family": "Daly",
+        "given": "Neil"
+      },
+      {
+        "family": "Peek",
+        "given": "Niels"
+      },
+      {
+        "family": "Redfern",
+        "given": "Oliver"
+      },
+      {
+        "family": "Ahmad",
+        "given": "Omer F."
+      },
+      {
+        "family": "Bossuyt",
+        "given": "Patrick M."
+      },
+      {
+        "family": "Keane",
+        "given": "Pearse A."
+      },
+      {
+        "family": "Ferreira",
+        "given": "Pedro N. P."
+      },
+      {
+        "family": "Schnell-Inderst",
+        "given": "Petra"
+      },
+      {
+        "family": "Mascagni",
+        "given": "Pietro"
+      },
+      {
+        "family": "Dasgupta",
+        "given": "Prokar"
+      },
+      {
+        "family": "Guan",
+        "given": "Pujun"
+      },
+      {
+        "family": "Barnett",
+        "given": "Rachel"
+      },
+      {
+        "family": "Kader",
+        "given": "Rawen"
+      },
+      {
+        "family": "Chopra",
+        "given": "Reena"
+      },
+      {
+        "family": "Mann",
+        "given": "Ritse M."
+      },
+      {
+        "family": "Sarkar",
+        "given": "Rupa"
+      },
+      {
+        "family": "Mäenpää",
+        "given": "Saana M."
+      },
+      {
+        "family": "Finlayson",
+        "given": "Samuel G."
+      },
+      {
+        "family": "Vollam",
+        "given": "Sarah"
+      },
+      {
+        "family": "Vollmer",
+        "given": "Sebastian J."
+      },
+      {
+        "family": "Park",
+        "given": "Seong Ho"
+      },
+      {
+        "family": "Laher",
+        "given": "Shakir"
+      },
+      {
+        "family": "Joshi",
+        "given": "Shalmali"
+      },
+      {
+        "family": "van der Meijden",
+        "given": "Siri L."
+      },
+      {
+        "family": "Shelmerdine",
+        "given": "Susan C."
+      },
+      {
+        "family": "Tan",
+        "given": "Tien-En"
+      },
+      {
+        "family": "Stocker",
+        "given": "Tom J. W."
+      },
+      {
+        "family": "Giannini",
+        "given": "Valentina"
+      },
+      {
+        "family": "Madai",
+        "given": "Vince I."
+      },
+      {
+        "family": "Newcombe",
+        "given": "Virginia"
+      },
+      {
+        "family": "Ng",
+        "given": "Wei Yan"
+      },
+      {
+        "family": "Rogers",
+        "given": "Wendy A."
+      },
+      {
+        "family": "Ogallo",
+        "given": "William"
+      },
+      {
+        "family": "Park",
+        "given": "Yoonyoung"
+      },
+      {
+        "family": "Perkins",
+        "given": "Zane B."
+      }
+    ],
+    "year": 2022,
+    "venue": "Nature Medicine",
+    "volume": "28",
+    "issue": "5",
+    "pages": "924-933",
+    "doi": "10.1038/s41591-022-01772-9",
+    "url": "https://doi.org/10.1038/s41591-022-01772-9",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "cruz-rivera-spirit-ai-es-2024": {
+    "title": "Directrices para los protocolos de ensayos clínicos de intervenciones con inteligencia artificial: la extensión SPIRIT-AI",
+    "authors": [
+      {
+        "family": "Cruz Rivera",
+        "given": "Samantha"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Chan",
+        "given": "An-Wen"
+      },
+      {
+        "family": "Denniston",
+        "given": "Alastair K."
+      },
+      {
+        "family": "Calvert",
+        "given": "Melanie J."
+      },
+      {
+        "family": "Grupo de Trabajo SPIRIT-AI y CONSORT-AI"
+      },
+      {
+        "family": "Grupo Directivo SPIRIT-AI y CONSORT-AI"
+      },
+      {
+        "family": "Grupo de Consenso SPIRIT-AI y CONSORT-AI"
+      }
+    ],
+    "year": 2024,
+    "venue": "Revista Panamericana de Salud Pública",
+    "volume": "48",
+    "pages": "e12",
+    "doi": "10.26633/RPSP.2024.12",
+    "url": "https://www.scielosp.org/pdf/rpsp/2024.v48/e12",
+    "kind": "norma",
+    "lang": "es",
+    "read": "resumen"
+  },
+  "liu-consort-ai-es-2024": {
+    "title": "Directrices para presentación de informes de ensayos clínicos sobre intervenciones con inteligencia artificial: extensión CONSORT-AI",
+    "authors": [
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Cruz Rivera",
+        "given": "Samantha"
+      },
+      {
+        "family": "Moher",
+        "given": "David"
+      },
+      {
+        "family": "Calvert",
+        "given": "Melanie J."
+      },
+      {
+        "family": "Denniston",
+        "given": "Alastair K."
+      },
+      {
+        "family": "Grupo de Trabajo SPIRIT-AI y CONSORT-AI"
+      }
+    ],
+    "year": 2024,
+    "venue": "Revista Panamericana de Salud Pública",
+    "volume": "48",
+    "pages": "e13",
+    "doi": "10.26633/RPSP.2024.13",
+    "url": "https://www.scielosp.org/pdf/rpsp/2024.v48/e13",
+    "kind": "norma",
+    "lang": "es",
+    "read": "resumen"
+  },
+  "huo-chart-2025": {
+    "title": "Reporting guideline for Chatbot Health Advice studies: the CHART statement",
+    "authors": [
+      {
+        "family": "Huo",
+        "given": "Bright"
+      },
+      {
+        "family": "Collins",
+        "given": "Gary"
+      },
+      {
+        "family": "Chartash",
+        "given": "David"
+      },
+      {
+        "family": "Thirunavukarasu",
+        "given": "Arun"
+      },
+      {
+        "family": "Flanagin",
+        "given": "Annette"
+      },
+      {
+        "family": "Iorio",
+        "given": "Alfonso"
+      },
+      {
+        "family": "Cacciamani",
+        "given": "Giovanni"
+      },
+      {
+        "family": "Chen",
+        "given": "Xi"
+      },
+      {
+        "family": "Liu",
+        "given": "Nan"
+      },
+      {
+        "family": "Mathur",
+        "given": "Piyush"
+      },
+      {
+        "family": "Chan",
+        "given": "An-Wen"
+      },
+      {
+        "family": "Laine",
+        "given": "Christine"
+      },
+      {
+        "family": "Pacella",
+        "given": "Daniela"
+      },
+      {
+        "family": "Berkwits",
+        "given": "Michael"
+      },
+      {
+        "family": "Antoniou",
+        "given": "Stavros A."
+      },
+      {
+        "family": "Camaradou",
+        "given": "Jennifer C."
+      },
+      {
+        "family": "Canfield",
+        "given": "Carolyn"
+      },
+      {
+        "family": "Mittelman",
+        "given": "Michael"
+      },
+      {
+        "family": "Feeney",
+        "given": "Timothy"
+      },
+      {
+        "family": "Loder",
+        "given": "Elizabeth"
+      },
+      {
+        "family": "Agha",
+        "given": "Riaz"
+      },
+      {
+        "family": "Saha",
+        "given": "Ashirbani"
+      },
+      {
+        "family": "Mayol",
+        "given": "Julio"
+      },
+      {
+        "family": "Sunjaya",
+        "given": "Anthony"
+      },
+      {
+        "family": "Harvey",
+        "given": "Hugh"
+      },
+      {
+        "family": "Ng",
+        "given": "Jeremy Y."
+      },
+      {
+        "family": "McKechnie",
+        "given": "Tyler"
+      },
+      {
+        "family": "Lee",
+        "given": "Yung"
+      },
+      {
+        "family": "Verma",
+        "given": "Nipun"
+      },
+      {
+        "family": "Stiglic",
+        "given": "Gregor"
+      },
+      {
+        "family": "McCradden",
+        "given": "Melissa"
+      },
+      {
+        "family": "Ramji",
+        "given": "Karim"
+      },
+      {
+        "family": "Boudreau",
+        "given": "Vanessa"
+      },
+      {
+        "family": "Ortenzi",
+        "given": "Monica"
+      },
+      {
+        "family": "Meerpohl",
+        "given": "Joerg"
+      },
+      {
+        "family": "Vandvik",
+        "given": "Per Olav"
+      },
+      {
+        "family": "Agoritsas",
+        "given": "Thomas"
+      },
+      {
+        "family": "Samuel",
+        "given": "Diana"
+      },
+      {
+        "family": "Frankish",
+        "given": "Helen"
+      },
+      {
+        "family": "Anderson",
+        "given": "Michael"
+      },
+      {
+        "family": "Yao",
+        "given": "Xiaomei"
+      },
+      {
+        "family": "Loeb",
+        "given": "Stacy"
+      },
+      {
+        "family": "Lokker",
+        "given": "Cynthia"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Guallar",
+        "given": "Eliseo"
+      },
+      {
+        "family": "Guyatt",
+        "given": "Gordon"
+      },
+      {
+        "name": "The CHART Collaborative"
+      }
+    ],
+    "year": 2025,
+    "venue": "BMC Medicine",
+    "volume": "23",
+    "issue": "1",
+    "pages": "447",
+    "doi": "10.1186/s12916-025-04274-w",
+    "url": "https://doi.org/10.1186/s12916-025-04274-w",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "gallifant-tripod-llm-2025": {
+    "title": "The TRIPOD-LLM reporting guideline for studies using large language models",
+    "authors": [
+      {
+        "family": "Gallifant",
+        "given": "Jack"
+      },
+      {
+        "family": "Afshar",
+        "given": "Majid"
+      },
+      {
+        "family": "Ameen",
+        "given": "Saleem"
+      },
+      {
+        "family": "Aphinyanaphongs",
+        "given": "Yindalon"
+      },
+      {
+        "family": "Chen",
+        "given": "Shan"
+      },
+      {
+        "family": "Cacciamani",
+        "given": "Giovanni"
+      },
+      {
+        "family": "Demner-Fushman",
+        "given": "Dina"
+      },
+      {
+        "family": "Dligach",
+        "given": "Dmitriy"
+      },
+      {
+        "family": "Daneshjou",
+        "given": "Roxana"
+      },
+      {
+        "family": "Fernandes",
+        "given": "Chrystinne"
+      },
+      {
+        "family": "Hansen",
+        "given": "Lasse Hyldig"
+      },
+      {
+        "family": "Landman",
+        "given": "Adam"
+      },
+      {
+        "family": "Lehmann",
+        "given": "Lisa"
+      },
+      {
+        "family": "McCoy",
+        "given": "Liam G."
+      },
+      {
+        "family": "Miller",
+        "given": "Timothy"
+      },
+      {
+        "family": "Moreno",
+        "given": "Amy"
+      },
+      {
+        "family": "Munch",
+        "given": "Nikolaj"
+      },
+      {
+        "family": "Restrepo",
+        "given": "David"
+      },
+      {
+        "family": "Savova",
+        "given": "Guergana"
+      },
+      {
+        "family": "Umeton",
+        "given": "Renato"
+      },
+      {
+        "family": "Gichoya",
+        "given": "Judy Wawira"
+      },
+      {
+        "family": "Collins",
+        "given": "Gary S."
+      },
+      {
+        "family": "Moons",
+        "given": "Karel G. M."
+      },
+      {
+        "family": "Celi",
+        "given": "Leo A."
+      },
+      {
+        "family": "Bitterman",
+        "given": "Danielle S."
+      }
+    ],
+    "year": 2025,
+    "venue": "Nature Medicine",
+    "volume": "31",
+    "issue": "1",
+    "pages": "60-69",
+    "doi": "10.1038/s41591-024-03425-5",
+    "url": "https://doi.org/10.1038/s41591-024-03425-5",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "moons-probast-ai-2025": {
+    "title": "PROBAST+AI: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods",
+    "authors": [
+      {
+        "family": "Moons",
+        "given": "Karel G M"
+      },
+      {
+        "family": "Damen",
+        "given": "Johanna A A"
+      },
+      {
+        "family": "Kaul",
+        "given": "Tabea"
+      },
+      {
+        "family": "Hooft",
+        "given": "Lotty"
+      },
+      {
+        "family": "Andaur Navarro",
+        "given": "Constanza"
+      },
+      {
+        "family": "Dhiman",
+        "given": "Paula"
+      },
+      {
+        "family": "Beam",
+        "given": "Andrew L"
+      },
+      {
+        "family": "Van Calster",
+        "given": "Ben"
+      },
+      {
+        "family": "Celi",
+        "given": "Leo Anthony"
+      },
+      {
+        "family": "Denaxas",
+        "given": "Spiros"
+      },
+      {
+        "family": "Denniston",
+        "given": "Alastair K"
+      },
+      {
+        "family": "Ghassemi",
+        "given": "Marzyeh"
+      },
+      {
+        "family": "Heinze",
+        "given": "Georg"
+      },
+      {
+        "family": "Kengne",
+        "given": "André Pascal"
+      },
+      {
+        "family": "Maier-Hein",
+        "given": "Lena"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Logullo",
+        "given": "Patricia"
+      },
+      {
+        "family": "McCradden",
+        "given": "Melissa D"
+      },
+      {
+        "family": "Liu",
+        "given": "Nan"
+      },
+      {
+        "family": "Oakden-Rayner",
+        "given": "Lauren"
+      },
+      {
+        "family": "Singh",
+        "given": "Karandeep"
+      },
+      {
+        "family": "Ting",
+        "given": "Daniel S"
+      },
+      {
+        "family": "Wynants",
+        "given": "Laure"
+      },
+      {
+        "family": "Yang",
+        "given": "Bada"
+      },
+      {
+        "family": "Reitsma",
+        "given": "Johannes B"
+      },
+      {
+        "family": "Riley",
+        "given": "Richard D"
+      },
+      {
+        "family": "Collins",
+        "given": "Gary S"
+      },
+      {
+        "family": "van Smeden",
+        "given": "Maarten"
+      }
+    ],
+    "year": 2025,
+    "venue": "BMJ",
+    "volume": "388",
+    "pages": "e082505",
+    "doi": "10.1136/bmj-2024-082505",
+    "url": "https://doi.org/10.1136/bmj-2024-082505",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "mcinnes-prisma-dta-2018": {
+    "title": "Preferred Reporting Items for a Systematic Review and Meta-analysis of Diagnostic Test Accuracy Studies",
+    "authors": [
+      {
+        "family": "McInnes",
+        "given": "Matthew D. F."
+      },
+      {
+        "family": "Moher",
+        "given": "David"
+      },
+      {
+        "family": "Thombs",
+        "given": "Brett D."
+      },
+      {
+        "family": "McGrath",
+        "given": "Trevor A."
+      },
+      {
+        "family": "Bossuyt",
+        "given": "Patrick M."
+      },
+      {
+        "name": "and the PRISMA-DTA Group"
+      },
+      {
+        "family": "Clifford",
+        "given": "Tammy"
+      },
+      {
+        "family": "Cohen",
+        "given": "Jérémie F."
+      },
+      {
+        "family": "Deeks",
+        "given": "Jonathan J."
+      },
+      {
+        "family": "Gatsonis",
+        "given": "Constantine"
+      },
+      {
+        "family": "Hooft",
+        "given": "Lotty"
+      },
+      {
+        "family": "Hunt",
+        "given": "Harriet A."
+      },
+      {
+        "family": "Hyde",
+        "given": "Christopher J."
+      },
+      {
+        "family": "Korevaar",
+        "given": "Daniël A."
+      },
+      {
+        "family": "Leeflang",
+        "given": "Mariska M. G."
+      },
+      {
+        "family": "Macaskill",
+        "given": "Petra"
+      },
+      {
+        "family": "Reitsma",
+        "given": "Johannes B."
+      },
+      {
+        "family": "Rodin",
+        "given": "Rachel"
+      },
+      {
+        "family": "Rutjes",
+        "given": "Anne W. S."
+      },
+      {
+        "family": "Salameh",
+        "given": "Jean-Paul"
+      },
+      {
+        "family": "Stevens",
+        "given": "Adrienne"
+      },
+      {
+        "family": "Takwoingi",
+        "given": "Yemisi"
+      },
+      {
+        "family": "Tonelli",
+        "given": "Marcello"
+      },
+      {
+        "family": "Weeks",
+        "given": "Laura"
+      },
+      {
+        "family": "Whiting",
+        "given": "Penny"
+      },
+      {
+        "family": "Willis",
+        "given": "Brian H."
+      }
+    ],
+    "year": 2018,
+    "venue": "JAMA",
+    "volume": "319",
+    "issue": "4",
+    "pages": "388",
+    "doi": "10.1001/jama.2017.19163",
+    "url": "https://doi.org/10.1001/jama.2017.19163",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "kapoor-fuga-datos-2023": {
+    "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+    "authors": [
+      {
+        "family": "Kapoor",
+        "given": "Sayash"
+      },
+      {
+        "family": "Narayanan",
+        "given": "Arvind"
+      }
+    ],
+    "year": 2023,
+    "venue": "Patterns",
+    "volume": "4",
+    "issue": "9",
+    "pages": "100804",
+    "doi": "10.1016/j.patter.2023.100804",
+    "url": "https://doi.org/10.1016/j.patter.2023.100804",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "kapoor-reforms-2024": {
+    "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+    "authors": [
+      {
+        "family": "Kapoor",
+        "given": "Sayash"
+      },
+      {
+        "family": "Cantrell",
+        "given": "Emily M."
+      },
+      {
+        "family": "Peng",
+        "given": "Kenny"
+      },
+      {
+        "family": "Pham",
+        "given": "Thanh Hien"
+      },
+      {
+        "family": "Bail",
+        "given": "Christopher A."
+      },
+      {
+        "family": "Gundersen",
+        "given": "Odd Erik"
+      },
+      {
+        "family": "Hofman",
+        "given": "Jake M."
+      },
+      {
+        "family": "Hullman",
+        "given": "Jessica"
+      },
+      {
+        "family": "Lones",
+        "given": "Michael A."
+      },
+      {
+        "family": "Malik",
+        "given": "Momin M."
+      },
+      {
+        "family": "Nanayakkara",
+        "given": "Priyanka"
+      },
+      {
+        "family": "Poldrack",
+        "given": "Russell A."
+      },
+      {
+        "family": "Raji",
+        "given": "Inioluwa Deborah"
+      },
+      {
+        "family": "Roberts",
+        "given": "Michael"
+      },
+      {
+        "family": "Salganik",
+        "given": "Matthew J."
+      },
+      {
+        "family": "Serra-Garcia",
+        "given": "Marta"
+      },
+      {
+        "family": "Stewart",
+        "given": "Brandon M."
+      },
+      {
+        "family": "Vandewiele",
+        "given": "Gilles"
+      },
+      {
+        "family": "Narayanan",
+        "given": "Arvind"
+      }
+    ],
+    "year": 2024,
+    "venue": "Science Advances",
+    "volume": "10",
+    "issue": "18",
+    "pages": "eadk3452",
+    "doi": "10.1126/sciadv.adk3452",
+    "url": "https://doi.org/10.1126/sciadv.adk3452",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "cioms-pautas-eticas-2016-es": {
+    "title": "Pautas éticas internacionales para la investigación relacionada con la salud con seres humanos",
+    "authors": [
+      {
+        "name": "Consejo de Organizaciones Internacionales de las Ciencias Médicas (CIOMS)"
+      },
+      {
+        "name": "Organización Mundial de la Salud"
+      }
+    ],
+    "year": 2017,
+    "venue": "CIOMS, 4.ª edición",
+    "url": "https://cioms.ch/wp-content/uploads/2017/12/CIOMS-EthicalGuideline_SP_INTERIOR-FINAL.pdf",
+    "kind": "norma",
+    "lang": "es",
+    "read": "resumen"
+  },
+  "uy-decreto-158-2019": {
+    "title": "Decreto 158/019 sobre investigación en seres humanos",
+    "authors": [
+      {
+        "name": "Poder Ejecutivo del Uruguay"
+      }
+    ],
+    "year": 2019,
+    "venue": "IMPO",
+    "url": "https://www.impo.com.uy/bases/decretos/158-2019",
+    "kind": "norma",
+    "lang": "es",
+    "read": "completo"
+  },
+  "uy-ley-18331-2008": {
+    "title": "Ley 18.331 de protección de datos personales y acción de habeas data (texto actualizado)",
+    "authors": [
+      {
+        "name": "Parlamento del Uruguay"
+      }
+    ],
+    "year": 2008,
+    "venue": "IMPO",
+    "url": "https://www.impo.com.uy/bases/leyes/18331-2008",
+    "kind": "norma",
+    "lang": "es",
+    "read": "completo"
+  },
+  "uy-urcdp-resolucion-24-2026": {
+    "title": "Resolución N° 24/026 sobre transparencia y responsabilidad proactiva",
+    "authors": [
+      {
+        "name": "Unidad Reguladora y de Control de Datos Personales"
+      }
+    ],
+    "year": 2026,
+    "venue": "URCDP, gub.uy",
+    "url": "https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-24026-sobre-transparencia-responsabilidad-proactiva",
+    "kind": "norma",
+    "lang": "es",
+    "read": "completo"
+  },
+  "oms-etica-ia-salud-2021": {
+    "title": "Ethics and governance of artificial intelligence for health: WHO guidance",
+    "authors": [
+      {
+        "name": "Organización Mundial de la Salud"
+      }
+    ],
+    "year": 2021,
+    "venue": "OMS, ISBN 9789240029200",
+    "url": "https://www.who.int/publications/i/item/9789240029200",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "oms-modelos-multimodales-2024": {
+    "title": "Ethics and governance of artificial intelligence for health: Guidance on large multi-modal models",
+    "authors": [
+      {
+        "name": "Organización Mundial de la Salud"
+      }
+    ],
+    "year": 2024,
+    "venue": "OMS, ISBN 9789240084759",
+    "url": "https://www.who.int/publications/i/item/9789240084759",
+    "kind": "norma",
+    "lang": "en",
+    "read": "resumen"
+  },
+  "nosova-2026": {
+    "title": "The Views of Autistic Adults on Early Autism Interventions: A Mixed-Methods Systematic Literature Review",
+    "authors": [
+      {
+        "family": "Nosova",
+        "given": "Elizaveta"
+      },
+      {
+        "family": "Sturrock",
+        "given": "Alexandra"
+      },
+      {
+        "family": "Humphrey",
+        "given": "Neil"
+      },
+      {
+        "family": "Leadbitter",
+        "given": "Kathy"
+      }
+    ],
+    "year": 2026,
+    "venue": "Autism",
+    "volume": "30",
+    "issue": "8",
+    "pages": "1924-1939",
+    "doi": "10.1177/13623613261460931",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392167/",
+    "kind": "articulo",
+    "lang": "en",
+    "read": "completo"
+  }
+}

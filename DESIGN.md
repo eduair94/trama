@@ -134,6 +134,9 @@ The stepper is a list and not a form: it has no state, no "next" and no script, 
 three steps of a stair, filled from one to three, always with its words: it is not a score, and no colour says it. What each
 mark means is a line over the list (`FirmLegend`).
 
+How hard a use of artificial intelligence was tested is the same stair (`StepsMark`), with its own words (`TriedMark`). Its
+legend says that a full stair is a harder test, not a better result.
+
 ## What goes first
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { HelpBox, Report } from '@/components/blocks';
+import { Hypothesis } from '@/components/hypothesis';
 import { Table, type Cell } from '@/components/table';
-import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Outside, Section, Small, Sources } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Outside, Section, Small } from '@/components/ui';
 import { ACCESS, CONCLUSIONS, CONCLUSIONS_CHECKED_ON, DEPRESSION_STUDIES, type Access, type Conclusion } from '@/content/conclusions';
 import { GAPS } from '@/content/research-gaps';
 import { attemptsPerDeath, departmentsNoise, drop, rise } from '@/lib/conclusions';
@@ -109,46 +110,15 @@ const TABLES: Record<string, ReactNode> = {
 };
 
 const Entry = ({ conclusion }: { conclusion: Conclusion }) => {
-  const { id, title, finding, sources, known, limits, study } = conclusion;
   const gap = GAPS.find((one) => one.id === conclusion.gap);
   return (
-    <Section id={id} title={title} className="border-t-3 border-line pt-5">
-      <div className="stack max-w-text">
-        {finding.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
-      </div>
-      {TABLES[id]}
-      <Sources sources={sources} />
-      <div className="mt-5 max-w-text space-y-4">
-        <div className="stack">
-          <h3 className="font-bold">Qué estaba publicado</h3>
-          <p>{known.text}</p>
-          <Sources sources={known.sources} />
-        </div>
-        <div className="stack">
-          <h3 className="font-bold">Por qué puede estar mal</h3>
-          <Bullets items={limits} />
-        </div>
-        <Box title="Una tesis posible" tone="wash" level={3}>
-          <p>
-            <strong>{study.question}</strong>
-          </p>
-          <p>{study.design}</p>
-          <p>
-            <strong>Quién tiene los datos:</strong> {study.data}
-          </p>
-          <p>
-            <strong>Tamaño:</strong> {study.size}.
-          </p>
-        </Box>
-        {gap && (
-          <p>
-            Relacionado: <Inside href={`/investigacion/que-falta#${gap.id}`}>{gap.title}</Inside>.
-          </p>
-        )}
-      </div>
-    </Section>
+    <Hypothesis {...conclusion} evidence={TABLES[conclusion.id]}>
+      {gap && (
+        <p>
+          Relacionado: <Inside href={`/investigacion/que-falta#${gap.id}`}>{gap.title}</Inside>.
+        </p>
+      )}
+    </Hypothesis>
   );
 };
 

@@ -80,22 +80,33 @@ export const datasetData = (set: {
   distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute(set.file) },
 });
 
-/** The research catalogue. Each work belongs to its authors: what is ours is the list and its order. */
-export const catalogueData = (set: { description: string; from: number; to: number; modified: string }) => ({
+interface Listed {
+  description: string;
+  from: number;
+  to: number;
+  modified: string;
+}
+/** A list of works. Each one belongs to its authors: what is ours is the list and its order. */
+const listData = (name: string, path: PagePath, file: string, place: string, set: Listed) => ({
   ...CONTEXT,
   '@type': 'Dataset',
-  name: 'Catálogo de investigación en salud mental en Uruguay',
+  name,
   description: set.description,
-  url: absolute('/investigacion'),
+  url: absolute(path),
   inLanguage: 'es-UY',
   isAccessibleForFree: true,
   license: SITE.license,
   creator: PUBLISHER,
   dateModified: set.modified,
   temporalCoverage: `${set.from}/${set.to}`,
-  spatialCoverage: 'Uruguay',
-  distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute('/investigacion/trabajos.csv') },
+  spatialCoverage: place,
+  distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute(file) },
 });
+export const catalogueData = (set: Listed) =>
+  listData('Catálogo de investigación en salud mental en Uruguay', '/investigacion', '/investigacion/trabajos.csv', 'Uruguay', set);
+/** The map of AI that looks at people and of augmented reality (`lib/ai-studies.ts`). */
+export const studiesData = (set: Listed) =>
+  listData('IA que mira y realidad aumentada en salud mental', '/investigacion/ia/mapa', '/investigacion/ia/estudios.csv', 'Mundo', set);
 
 /** The page of a work: ours is what it says about it, and the work belongs to whoever signs it. */
 export const workData = (work: Work) => ({

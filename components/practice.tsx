@@ -8,28 +8,30 @@ import { Numbered, WayList } from './blocks';
 import { Citations } from './synthesis';
 import { Box, Bullets, Details, Inside, Row, Small } from './ui';
 
-/** How much stands behind an action: a shape and words. More steps filled is firmer. */
-export const FirmMark = ({ firm }: { firm: Firmness }) => {
-  const filled = firmnessKeys.length - firmnessKeys.indexOf(firm);
-  return (
-    <span className="inline-flex flex-wrap items-center gap-x-2 text-small font-bold">
-      <svg viewBox="0 0 26 16" aria-hidden="true" className="h-4 w-6.5 shrink-0">
-        {firmnessKeys.map((key, index) => (
-          <rect
-            key={key}
-            x={1 + index * 9}
-            y={10 - index * 4.5}
-            width="6"
-            height={5 + index * 4.5}
-            className={index < filled ? 'fill-ink stroke-ink' : 'fill-none stroke-ink'}
-            strokeWidth="1.5"
-          />
-        ))}
-      </svg>
-      {FIRMNESS[firm].label}
-    </span>
-  );
-};
+/** How much stands behind something: a shape and words. More steps filled is firmer. */
+export const StepsMark = ({ filled, of, children }: { filled: number; of: number; children: string }) => (
+  <span className="inline-flex items-center gap-x-2 text-small font-bold">
+    <svg viewBox="0 0 26 16" aria-hidden="true" className="h-4 w-6.5 shrink-0">
+      {Array.from({ length: of }, (_, index) => (
+        <rect
+          key={index}
+          x={1 + index * 9}
+          y={10 - index * 4.5}
+          width="6"
+          height={5 + index * 4.5}
+          className={index < filled ? 'fill-ink stroke-ink' : 'fill-none stroke-ink'}
+          strokeWidth="1.5"
+        />
+      ))}
+    </svg>
+    <span className="min-w-0">{children}</span>
+  </span>
+);
+export const FirmMark = ({ firm }: { firm: Firmness }) => (
+  <StepsMark filled={firmnessKeys.length - firmnessKeys.indexOf(firm)} of={firmnessKeys.length}>
+    {FIRMNESS[firm].label}
+  </StepsMark>
+);
 
 /** What each mark means. `actions`: says too how many of them have it. */
 export const FirmLegend = ({ actions }: { actions?: Placed[] }) => (

@@ -14,6 +14,7 @@ const PAGES = {
   '/profesionales/novedades': 'Tipo',
   '/profesionales': 'Tipo',
   '/investigacion/trabajos': 'Tema',
+  '/investigacion/ia/estudios': 'Condición',
   '/psiquiatras': 'Dónde trabaja',
 };
 const openerOf = (page: Page, title: string) => page.locator('main .picker').filter({ hasText: new RegExp(`^${title} `) });

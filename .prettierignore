@@ -5,3 +5,4 @@ package-lock.json
 next-env.d.ts
 data
 content/psychiatrists.json
+content/ai-studies.json

@@ -182,6 +182,13 @@ export default function Method() {
         Las cuentas las hace un programa con código abierto, y el texto lo escribió una inteligencia artificial. Son hipótesis: ningún
         especialista las revisó. En cada una decimos qué estaba publicado y por qué puede estar mal.
       </p>
+      <p>
+        Las páginas de <Inside href="/investigacion/ia">inteligencia artificial en salud mental</Inside> cubren el mundo entero. Un programa
+        buscó en PubMed los trabajos sobre IA que mira a la persona y sobre realidad aumentada. La inteligencia artificial leyó cada título
+        y cada resumen, y los ordenó con una lista cerrada. Otra lectura a ciegas repitió una muestra, y{' '}
+        <Inside href="/investigacion/ia/mapa#metodo">la página del mapa</Inside> dice cuánto coincidieron. Un programa comprueba que cada
+        cifra de los usos esté en las palabras de su fuente. Ningún especialista revisó estas páginas.
+      </p>
       <h2>Adicciones, trastornos y beneficios</h2>
       <p>
         Las páginas de <Inside href="/adicciones">Adicciones</Inside>, <Inside href="/trastornos">Trastornos</Inside> y{' '}
