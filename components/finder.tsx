@@ -129,7 +129,7 @@ export function Finder({ className }: { className?: string }) {
         aria-label="Buscar"
         aria-keyshortcuts="Control+K Meta+K"
         aria-haspopup="dialog"
-        className={cx(ACCOUNT_BUTTON, 'hover:bg-wash folded:mr-1', className)}
+        className={cx(ACCOUNT_BUTTON, 'folded:mr-2', className)}
         onClick={(event: MouseEvent) => {
           // In another tab, it is the page.
           if (isElsewhere(event)) return;
@@ -169,7 +169,7 @@ export function Finder({ className }: { className?: string }) {
                 />
                 <Dialog.Close
                   aria-label="Cerrar"
-                  className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-wash"
+                  className="press flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-tint hover:bg-wash"
                 >
                   <Cross className="size-4" />
                 </Dialog.Close>

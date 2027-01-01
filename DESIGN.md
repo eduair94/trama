@@ -47,7 +47,7 @@ A status always has a shape and words too.
 | what a reader may need, on the home page | `Needs`                                     | a small sheet: a drawing, a name, four words  |
 | an entry that is chosen by how it looks  | `Entry` with `entry-photo` (`CentreCard`)   | the same sheet, under a picture of 3:2        |
 | a link on a line of its own              | `Inside alone`, and `strong` for the main   | a button with an arrow: across, down, out     |
-| a row in a menu of links                 | `Inside way`                                | a full row with an arrow                      |
+| a row in a menu of links                 | `Inside way`                                | a tinted row with an arrow                    |
 | a link inside a sentence                 | `Inside`, `Outside`                         | blue and underlined                           |
 | the way back to where this page belongs  | `Heading trail`                             | "Inicio / Servicios" over the title           |
 | to send the page, or print it            | `Share`, which `Heading` already has        | a tinted button; opens the ways to send it    |
@@ -61,6 +61,10 @@ A status always has a shape and words too.
 | a number to call now                     | `Phone strong`                              | a dark button with a phone                    |
 | something to read more of, in this place | `Details`                                   | a white line with a chevron                   |
 | an answer to choose                      | `tick` in a `pick`, `Radios`, `Checks`      | a box or a circle whose mark springs in       |
+
+**A button has a background or a border**, at rest too, and its edge is in line with the text over it: without one it looks
+out of line (owner, 2026-12-31). So no `-ml-*` to bring its words to the margin. Without one are only the links of a
+sentence, the headings that sort a table and the lines of a list that is all links: the menu, the footer and the index.
 
 A `Picker` takes as many answers as the reader wants. On a phone it opens a sheet from the lower edge, where the thumb is;
 on a wide screen, a panel under its button; with more than eight answers it has a box to look for one. Nothing changes
@@ -155,6 +159,9 @@ darkens and takes `--shadow-button`. Underlined is only a link inside a sentence
 A page comes in with its title, its words and its first column, one after the other (`enters`, only CSS, so nobody waits for a
 script). What is further down comes up when the reader gets there (`Revealing`, with Motion); until then nobody touches it, so
 it prints, is found and is read whole. What `Moving` already brings in carries `data-moves` and is left alone.
+
+The place of the page never travels: a new page, an `#anchor` and the way back are at their place at once, and back is
+where the reader was (owner, 2026-12-31: to see it slide makes people dizzy). `e2e/scroll.spec.ts` looks at it.
 
 The wave is the longest, under 0.8 s. With reduced motion nothing travels: what is pressed only darkens.
 

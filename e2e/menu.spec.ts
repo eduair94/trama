@@ -275,8 +275,8 @@ test.describe('the menu on a phone', () => {
     const frames = await follow(page, '/datos');
     expect([...new Set(frames.map((frame) => frame.scroll))].filter((place) => place !== from)).toEqual([0]);
     expect(await page.evaluate(() => (window as unknown as { asked: string[] }).asked)).toEqual(['auto']);
-    // An #anchor inside the page still moves smoothly.
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
+    // Nor does an #anchor inside the page.
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
   });
 });
 

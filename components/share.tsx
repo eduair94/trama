@@ -9,7 +9,7 @@ import { SheetHead, useOpen } from './sheet';
 import { Icon, Tick } from './symbols';
 
 const row =
-  'press flex min-h-12 w-full cursor-pointer items-center gap-3.5 rounded-control px-3 py-2 text-left leading-tight font-bold text-link hover:bg-tint';
+  'press lifts flex min-h-12 w-full cursor-pointer items-center gap-3.5 rounded-control bg-tint px-3 py-2 text-left leading-tight font-bold text-link';
 const Way = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
   <>
     {icon}
@@ -90,7 +90,7 @@ export function Share() {
                 onFocus={(event) => event.target.select()}
                 className="mt-2 block min-h-11 w-full rounded-control border border-line bg-paper px-3 text-small text-ink"
               />
-              <ul className="-mx-3 mt-3">
+              <ul className="mt-3 space-y-1.5">
                 <li>
                   <button type="button" onClick={copy} className={row}>
                     <Way icon={copied ? <Tick className="size-5" /> : <Icon name="link" />}>

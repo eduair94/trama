@@ -259,7 +259,7 @@ export function Assistant({
   useEffect(() => {
     if (!busy && seen.current === there) return;
     seen.current = there;
-    lastQuestion.current?.scrollIntoView({ block: 'start', behavior: busy ? 'auto' : 'instant' });
+    lastQuestion.current?.scrollIntoView({ block: 'start' });
     // The button that asked it is gone.
     if (busy && document.activeElement === document.body) lastQuestion.current?.focus({ preventScroll: true });
   }, [busy, there]);
@@ -375,11 +375,11 @@ export function Assistant({
       onLeave={leave}
     />
   );
-  const how = (className?: string) => (
+  const how = (
     <Aside
       title="Cómo funciona"
       button={
-        <Button quiet className={className}>
+        <Button quiet>
           <Icon name="info" />
           Cómo funciona
         </Button>
@@ -409,7 +409,7 @@ export function Assistant({
           Tus conversaciones
         </h2>
         {chatsList()}
-        {how('-ml-2.5')}
+        {how}
       </section>
       <div
         data-room="Un chat ocupa la ventana y se escribe al pie"
@@ -417,7 +417,7 @@ export function Assistant({
       >
         <div
           data-chrome
-          className="chat-bar top-header z-10 flex flex-wrap items-center justify-between gap-x-1 border-b border-hair bg-paper px-2.5 py-1 beside:hidden scriptless:hidden pinned:sticky"
+          className="chat-bar top-header z-10 flex flex-wrap items-center justify-between gap-2 border-b border-hair bg-paper px-2.5 py-1 beside:hidden scriptless:hidden pinned:sticky"
         >
           <Aside
             title="Tus conversaciones"
@@ -437,7 +437,7 @@ export function Assistant({
               <span className="sr-only"> conversación</span>
             </Button>
           ) : (
-            how()
+            how
           )}
         </div>
         <div

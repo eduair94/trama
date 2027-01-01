@@ -60,8 +60,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const reads = changesIn(reading).length > 0;
   const ask = companies(tools) && !reads && !hasAnswered(answer) && !refusesSharing(asked);
   return (
-    // The mark is for Next: a new page starts at its top at once, and only an #anchor inside a page moves smoothly.
-    <html lang="es-UY" data-scroll-behavior="smooth" className={`${rambla.variable} ${atkinson.variable}`} {...readingMarks(reading)}>
+    <html lang="es-UY" className={`${rambla.variable} ${atkinson.variable}`} {...readingMarks(reading)}>
       {/* The mark is for Clarity: it records shapes and movement, never the words. */}
       <body data-clarity-mask="true" className="flex min-h-dvh flex-col">
         <AsWritten mark="email_off" />

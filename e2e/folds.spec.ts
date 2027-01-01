@@ -57,7 +57,7 @@ const measure = () => {
     const [first, last] = [box(parts[0]!), box(parts.at(-1)!)];
     const measured = {
       name,
-      isOfRows: inside.matches(':has(> ul > li > .tints, > nav .way)'),
+      isOfRows: inside.matches(':has(> ul > li > .tints)'),
       shared: fold.matches('.fold'),
       line,
       isNextAFold: Boolean(under?.matches('details')),

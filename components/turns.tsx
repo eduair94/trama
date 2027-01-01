@@ -122,7 +122,7 @@ export const Said = ({ turn, onAsk, onAgain }: { turn: Turn; onAsk?: (question: 
       </div>
     )}
     {(canCopy(turn) || onAgain) && (
-      <div className="-ml-2.5 flex flex-wrap">
+      <div className="flex flex-wrap gap-2">
         {canCopy(turn) && <Aloud text={turn.text} />}
         {canCopy(turn) && <Copy quiet text={withoutMarks(turn.text, window.location.origin)} />}
         {onAgain && <Again onAgain={onAgain} />}

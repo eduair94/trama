@@ -50,7 +50,7 @@ export const SignOut = () => (
  */
 export const AccountMenu = ({ admin, className }: { admin?: boolean; className?: string }) => (
   <Menu.Root>
-    <Menu.Trigger aria-label="Mi cuenta" className={cx(ACCOUNT_BUTTON, 'bg-tint hover:bg-wash data-popup-open:bg-wash', className)}>
+    <Menu.Trigger aria-label="Mi cuenta" className={cx(ACCOUNT_BUTTON, 'data-popup-open:bg-wash', className)}>
       <Person inside />
       <span className="folded:hidden">Mi cuenta</span>
     </Menu.Trigger>

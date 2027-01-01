@@ -110,7 +110,7 @@ export function Microphone({ dictation }: { dictation: Dictation }) {
           aria-label={listening ? 'Dejar de escuchar' : 'Dictar la pregunta'}
           // After the yes it opens nothing: it listens, or stops.
           {...(!asks && !open && { 'aria-haspopup': undefined, 'aria-expanded': undefined })}
-          className={cx('size-11 shrink-0 rounded-full px-0 scriptless:hidden', listening && 'bg-tint')}
+          className="size-11 shrink-0 rounded-full px-0 scriptless:hidden"
         >
           {listening ? <span aria-hidden="true" className="working" /> : <Icon name="mic" className="size-6" />}
         </Button>
