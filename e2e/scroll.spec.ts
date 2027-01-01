@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // With movement, as most phones have it: a page that slides to its place is what makes some readers dizzy.
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, contextOptions: { reducedMotion: 'no-preference' } });
@@ -35,7 +35,7 @@ async function goDown(page: Page, path: string, to: string) {
 for (const [path, to] of [
   ['/investigacion/en-la-practica/servicios', '/investigacion/en-la-practica'],
   ['/indice', '/trastornos/tdah'],
-  ['/beneficios', '/beneficios/ayuda-extraordinaria-ayex'],
+  ['/beneficios', '/beneficios/defensoria-publica'],
 ] as const) {
   test(`${path}: a new page is at its top at once, and back is where it was`, async ({ page }) => {
     const link = await goDown(page, path, to);
@@ -58,3 +58,34 @@ for (const [path, to] of [
     expect((await placesIn(page, path)).filter((top) => top > 302 && top < before - 2)).toEqual([]);
   });
 }
+
+for (const [how, away] of [
+  ['through a link', async (page: Page, link: Locator) => void (await link.click())],
+  ['after the browser loaded another page', async (page: Page) => void (await page.goto('/ayuda'))],
+] as const)
+  test(`back to a page with open folds, ${how}, is the same text at the same height`, async ({ page }) => {
+    const path = '/investigacion/en-la-practica/servicios';
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    const folds = page.locator('main details');
+    for (const index of [1, 2, 3, 4]) await folds.nth(index).evaluate((fold: HTMLDetailsElement) => void (fold.open = true));
+    // They open in 0.3 s.
+    await page.waitForTimeout(600);
+    const link = folds.nth(4).locator('a[href^="/"]').last();
+    await link.evaluate((node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(400);
+    const heightOf = () => link.evaluate((node) => Math.round(node.getBoundingClientRect().top));
+    const before = await heightOf();
+    await away(page, link);
+    await page.waitForURL((url) => url.pathname !== path);
+    await page.waitForTimeout(600);
+    await page.goBack();
+    await page.waitForURL((url) => url.pathname === path);
+    await expect(folds.nth(4)).toHaveAttribute('open');
+    await page.waitForTimeout(600);
+    expect(Math.abs((await heightOf()) - before)).toBeLessThanOrEqual(2);
+
+    // Who comes in again through a link finds it as everybody does.
+    await page.goto(path);
+    await expect(folds.nth(4)).not.toHaveAttribute('open');
+  });

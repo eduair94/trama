@@ -630,6 +630,11 @@
         height: auto;
         opacity: 1;
       }
+      /* Open again on the way back (components/folds.tsx): at once, or the reader would be at another height. */
+      &[data-still]::details-content,
+      &[data-still] > summary::after {
+        transition: none;
+      }
     }
   }
   /*

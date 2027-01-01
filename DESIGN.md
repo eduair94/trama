@@ -161,7 +161,8 @@ script). What is further down comes up when the reader gets there (`Revealing`, 
 it prints, is found and is read whole. What `Moving` already brings in carries `data-moves` and is left alone.
 
 The place of the page never travels: a new page, an `#anchor` and the way back are at their place at once, and back is
-where the reader was (owner, 2026-12-31: to see it slide makes people dizzy). `e2e/scroll.spec.ts` looks at it.
+where the reader was (owner, 2026-12-31: to see it slide makes people dizzy). The folds that were open are open again
+(`components/folds.tsx`): closed, there was another text at that height. `e2e/scroll.spec.ts` looks at it.
 
 The wave is the longest, under 0.8 s. With reduced motion nothing travels: what is pressed only darkens.
 

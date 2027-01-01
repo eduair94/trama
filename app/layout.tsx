@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Next, Rambla } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import { Footer, Header } from '@/components/chrome';
 import { Family } from '@/components/family';
+import { KeepFolds } from '@/components/folds';
 import { Navigating } from '@/components/navigating';
 import { NotOnHelp } from '@/components/not-on-help';
 import { Measurement } from '@/components/measurement';
@@ -82,6 +83,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </NotOnHelp>
         </Footer>
         <Navigating />
+        <KeepFolds />
         <Wave />
         <Revealing />
         <ReadingRuler />
