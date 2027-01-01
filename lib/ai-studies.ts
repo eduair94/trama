@@ -175,15 +175,21 @@ export const howTested = {
   unsaid: READINGS.filter(({ validation }) => !validation).length,
 };
 export const withFairness = READINGS.filter(({ fairness }) => fairness).length;
+const middleOf = (told: Study[]) => (told.length ? median(numbers(told.map(({ accuracy }) => accuracy))) : 0);
 /** The headline accuracy by where the labels come from, the lowest first. */
 export const accuracyByTruth = (Object.keys(TRUTHS) as Truth[])
   .map((truth) => {
-    const values = numbers(READINGS.filter((study) => study.truth === truth).map(({ accuracy }) => accuracy));
-    return { truth, works: values.length, median: values.length ? median(values) : 0 };
+    const told = READINGS.filter((study) => study.truth === truth && study.accuracy !== undefined);
+    return { truth, works: told.length, median: middleOf(told), retracted: told.filter(({ retracted }) => retracted).length };
   })
   // Of very few works the middle one says nothing.
   .filter(({ works }) => works >= 8)
   .sort((a, b) => a.median - b.median);
+/** The same for the pictures of the internet without the works that their journal retracted: half of the group. */
+export const standingPhotos = (() => {
+  const told = READINGS.filter(({ truth, accuracy, retracted }) => truth === 'fotos-publicas' && accuracy !== undefined && !retracted);
+  return { works: told.length, median: middleOf(told) };
+})();
 const sized = READINGS.flatMap(({ people, accuracy }) => (people && accuracy !== undefined ? [[people, accuracy] as const] : []));
 export const sizeAndAccuracy = { works: sized.length, correlation: rankCorrelation(sized) };
 export const peopleIn = (studies: Study[]) => {

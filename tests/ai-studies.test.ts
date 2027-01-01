@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
+  accuracyByTruth,
   CONDITIONS,
   elsewhere,
   findStudies,
@@ -11,6 +12,7 @@ import {
   rangeOf,
   rankCorrelation,
   READINGS,
+  standingPhotos,
   STUDIES,
   studiesAddress,
   studyFilters,
@@ -83,4 +85,12 @@ test('says between which values a share may be', () => {
   expect(rangeOf(13, 44).map(Math.round)).toEqual([18, 44]);
   expect(rangeOf(0, 10)[0]).toBeCloseTo(0);
   expect(rangeOf(0, 10)[1]).toBeCloseTo(27.75, 1);
+});
+
+test('says how many of the works with pictures of the internet are retracted, and what is left without them', () => {
+  const photos = accuracyByTruth.find(({ truth }) => truth === 'fotos-publicas')!;
+  expect([photos.works, photos.retracted, photos.median]).toEqual([8, 4, 95.25]);
+  expect(standingPhotos).toEqual({ works: 4, median: 96 });
+  // The page says that none of them tells its size.
+  expect(READINGS.filter(({ truth, people, accuracy }) => truth === 'fotos-publicas' && people && accuracy !== undefined)).toEqual([]);
 });

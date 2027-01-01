@@ -1,18 +1,24 @@
-import { AiPages, MapBox, SaidList, TriedMark } from '@/components/ai';
+import { MapBox, SaidList, TriedMark } from '@/components/ai';
 import { Doors, HelpBox, Report, WayList } from '@/components/blocks';
 import { Filters } from '@/components/filters';
-import { Bullets, Columns, Day, Footnote, Heading, Inside, Row, Section } from '@/components/ui';
+import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Row, Section } from '@/components/ui';
 import { AI_CONCLUSIONS } from '@/content/ai-conclusions';
 import { AI_CHECKED_ON, IN_URUGUAY, TRIED_HOW, triedKeys, USES } from '@/content/ai-uses';
 import { CONDITIONS, STUDIES, studiesAddress } from '@/lib/ai-studies';
+import { articlePath, articlesAbout } from '@/lib/articles';
 import { choicesOf } from '@/lib/filters';
 import { staticMetadata } from '@/lib/metadata';
 import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion/ia');
 
+const USES_DOOR = [
+  '/investigacion/ia/usos',
+  'Uso por uso',
+  `${USES.length} usos, con qué encontraron los estudios y qué no se sabe.`,
+] as const;
+/** For whoever works in mental health or does research. */
 const DOORS = [
-  ['/investigacion/ia/usos', 'Uso por uso', `${USES.length} usos, con qué encontraron los estudios y qué no se sabe.`],
   ['/investigacion/ia/antes-de-usar', 'Antes de usar una', 'Diez preguntas para quien la vende y las normas de Uruguay.'],
   ['/investigacion/ia/resultado-positivo', 'Calculadora', 'Cuántos avisos de una prueba son correctos.'],
   ['/investigacion/ia/mapa', 'Mapa de estudios', `${thousands(STUDIES.length)} trabajos en gráficos: cuánto, dónde y cómo se probó.`],
@@ -30,6 +36,7 @@ const WORDS = [
 ] as const;
 
 export default function AiHub() {
+  const articles = articlesAbout('/investigacion/ia');
   return (
     <>
       <Heading
@@ -49,7 +56,16 @@ export default function AiHub() {
           <>
             <HelpBox />
             <MapBox />
-            <AiPages current="/investigacion/ia" />
+            <Box title="Qué quiere decir cada palabra">
+              <dl className="space-y-3">
+                {WORDS.map(([word, means]) => (
+                  <div key={word}>
+                    <dt className="font-bold">{word}</dt>
+                    <dd>{means}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Box>
           </>
         }
       >
@@ -64,7 +80,13 @@ export default function AiHub() {
             ]}
           />
         </Section>
-        <Section id="por-donde-empezar" title="Por dónde empezar">
+        <Section id="entender" title="Si querés entender el tema">
+          <Doors
+            doors={[USES_DOOR, ...articles.map(({ slug, heading, description }) => [articlePath(slug), heading, description] as const)]}
+            two
+          />
+        </Section>
+        <Section id="trabajar" title="Si trabajás o investigás en salud mental">
           <Doors doors={DOORS} two />
         </Section>
         <Section id="como-se-probo" title="Cómo se probó cada uso">
@@ -104,16 +126,6 @@ export default function AiHub() {
             search={{ label: 'Título, autor o revista', example: 'Autismo, eye tracking, phobia…' }}
             questions={[{ name: 'condicion', title: 'Condición', none: 'Todas', groups: [{ options: choicesOf(CONDITIONS) }] }]}
           />
-        </Section>
-        <Section id="palabras" title="Qué quiere decir cada palabra">
-          <dl className="grid gap-4 md:grid-cols-2">
-            {WORDS.map(([word, means]) => (
-              <div key={word}>
-                <dt className="font-bold">{word}</dt>
-                <dd>{means}</dd>
-              </div>
-            ))}
-          </dl>
         </Section>
         <Footnote>
           Leímos las fuentes el <Day day={AI_CHECKED_ON} long />. Una inteligencia artificial buscó los estudios, los leyó y escribió estas

@@ -32,9 +32,18 @@ export function outcomeOf({ sensitivity, specificity }: Test, prevalence: number
   const well = people - ill;
   const found = (ill * sensitivity) / 100;
   const cleared = (well * specificity) / 100;
-  const missed = ill - found;
-  const alarmed = well - cleared;
+  const missed = (ill * (100 - sensitivity)) / 100;
+  const alarmed = (well * (100 - specificity)) / 100;
   return { found, missed, alarmed, cleared, positive: share(found, alarmed), negative: share(cleared, missed) };
+}
+
+/** The same in whole people, who still add up: each group is rounded once and the other gets the rest. */
+export function inPeople({ found, missed, alarmed, cleared }: Outcome) {
+  const ill = Math.round(found + missed);
+  const all = Math.round(found + missed + alarmed + cleared);
+  const right = Math.min(ill, Math.round(found));
+  const wrong = Math.min(all - ill, Math.round(alarmed));
+  return { found: right, missed: ill - right, alarmed: wrong, cleared: all - ill - wrong, warned: right + wrong };
 }
 
 /** A percentage that somebody typed, with a comma or a point; `undefined` when it is not one. */

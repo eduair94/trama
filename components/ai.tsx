@@ -149,7 +149,7 @@ const UseFold = ({ use: { id, title, tried, short, shows, limits, team, person }
         <h4 className="mb-2 font-bold">Qué no se sabe</h4>
         <Bullets items={limits} />
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Box title="Si trabajás en salud mental" tone="wash" level={4}>
           <p>{team}</p>
         </Box>

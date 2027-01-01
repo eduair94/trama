@@ -66,14 +66,14 @@ export const FUNDS: Fund[] = [
     name: 'PAIE, Udelar',
     who: 'Equipos de estudiantes de grado',
     last: '8 de julio al 10 de agosto de 2026',
-    gives: 'Hasta $ 50.000',
+    gives: 'Hasta $\u00a050.000',
     from: 'csic-paie-bases-2026',
   },
   {
     name: 'Becas de posgrado nacional, ANII',
     who: 'Maestría y doctorado',
     last: '18 de agosto al 30 de setiembre de 2026',
-    gives: '$ 36.319 o $ 59.486 por mes',
+    gives: '$\u00a036.319 o $\u00a059.486 por mes',
     from: 'anii-posgrado-nacional-bases-2026',
   },
   {

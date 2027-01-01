@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { invited, outcomeOf, peopleFor, percentFrom } from '@/lib/screening';
+import { inPeople, invited, outcomeOf, peopleFor, percentFrom } from '@/lib/screening';
 
 describe('what a positive is worth', () => {
   test('the same test is worth less where what it looks for is rare', () => {
@@ -15,8 +15,17 @@ describe('what a positive is worth', () => {
     const { found, missed, alarmed, cleared } = outcomeOf({ sensitivity: 71, specificity: 80.7 }, 13.4);
     expect(found + missed + alarmed + cleared).toBeCloseTo(1000);
   });
+  test('in whole people it still adds up', () => {
+    for (let frequency = 0; frequency <= 100; frequency += 0.7) {
+      const { found, missed, alarmed, cleared, warned } = inPeople(outcomeOf({ sensitivity: 87.8, specificity: 80.8 }, frequency));
+      expect(found + missed + alarmed + cleared).toBe(1000);
+      expect(found + alarmed).toBe(warned);
+      expect(Math.min(found, missed, alarmed, cleared)).toBeGreaterThanOrEqual(0);
+    }
+  });
   test('without positives there is no share of them', () => {
     expect(outcomeOf({ sensitivity: 0, specificity: 100 }, 10).positive).toBeNull();
+    expect(outcomeOf({ sensitivity: 0, specificity: 100 }, 64.1).positive).toBeNull();
     expect(outcomeOf({ sensitivity: 100, specificity: 0 }, 10).negative).toBeNull();
   });
 });

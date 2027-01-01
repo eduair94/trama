@@ -10,7 +10,7 @@ import { Box, Bullets, Details, Inside, Row, Small } from './ui';
 
 /** How much stands behind something: a shape and words. More steps filled is firmer. */
 export const StepsMark = ({ filled, of, children }: { filled: number; of: number; children: string }) => (
-  <span className="inline-flex flex-wrap items-center gap-x-2 text-small font-bold">
+  <span className="inline-flex items-center gap-x-2 text-small font-bold">
     <svg viewBox="0 0 26 16" aria-hidden="true" className="h-4 w-6.5 shrink-0">
       {Array.from({ length: of }, (_, index) => (
         <rect
@@ -24,7 +24,7 @@ export const StepsMark = ({ filled, of, children }: { filled: number; of: number
         />
       ))}
     </svg>
-    {children}
+    <span className="min-w-0">{children}</span>
   </span>
 );
 export const FirmMark = ({ firm }: { firm: Firmness }) => (

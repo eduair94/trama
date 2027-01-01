@@ -1,4 +1,4 @@
-import { BarsChart, LinesChart, ShareChart, written } from '@/components/articles/charts';
+import { BarsChart, LinesChart, ShareChart } from '@/components/articles/charts';
 import { AI_TRAIL, AiPages } from '@/components/ai';
 import { PageIndex, Report } from '@/components/blocks';
 import { Table } from '@/components/table';
@@ -20,6 +20,7 @@ import {
   SEEN,
   SHOWN,
   sizeAndAccuracy,
+  standingPhotos,
   STUDIES,
   studiesAddress,
   tally,
@@ -55,6 +56,7 @@ const SECTIONS = {
 } as const;
 const FROM = 2015;
 const percent = (value: number) => Math.round(value);
+const percentage = (value: number) => `${decimal(value, 1)}\u00a0%`;
 const ofReadings = (count: number) => `${count} de ${READINGS.length} (${percent(percentOf(count, READINGS.length))}\u00a0%)`;
 const clinical = accuracyByTruth.find(({ truth }) => truth === 'clinica')!;
 const photos = accuracyByTruth.find(({ truth }) => truth === 'fotos-publicas')!;
@@ -166,8 +168,10 @@ export default function StudyMap() {
               parts: [
                 { label: 'no dice en el resumen cómo se probó', value: percent(percentOf(howTested.unsaid, READINGS.length)) },
                 { label: 'probó con una parte de los mismos datos', value: percent(percentOf(howTested.interna, READINGS.length)) },
-                { label: 'probó con personas de otro lugar', value: percent(percentOf(howTested.externa, READINGS.length)) },
-                { label: 'probó en la atención o con personas nuevas', value: percent(percentOf(howTested.prospectiva, READINGS.length)) },
+                {
+                  label: 'probó en otro lugar, en la atención o con personas nuevas',
+                  value: percent(percentOf(howTested.externa + howTested.prospectiva, READINGS.length)),
+                },
               ],
             }}
             note={`Sobre ${READINGS.length} trabajos que prueban un programa. El texto completo puede decir lo que el resumen calla.`}
@@ -202,19 +206,23 @@ export default function StudyMap() {
               caption: 'El acierto más alto aparece con fotos de internet, sin diagnóstico comprobado',
               rows: accuracyByTruth.map(({ truth, works, median: value }) => ({
                 label: `${TRUTHS[truth]} (${works} trabajos)`,
-                value,
+                value: Math.round(value * 10) / 10,
                 strong: truth === 'fotos-publicas',
               })),
               unit: ' %',
               digits: 1,
             }}
-            note="Acierto del trabajo del medio en cada grupo, según sus autores. No son pruebas sobre las mismas personas: no permite decir qué programa es mejor."
+            note="Acierto del trabajo del medio en cada grupo, según sus autores. No son las mismas personas, así que no dice qué programa es mejor. La barra de fotos incluye trabajos retirados."
             source={fromMap}
           />
           <p className="max-w-text">
-            Con personas diagnosticadas el acierto del medio es {written(clinical.median, { unit: ' %' })}. Con fotos de internet es{' '}
-            {written(photos.median, { unit: ' %' })}. En cambio, el tamaño del estudio no acompaña al acierto: la correlación es{' '}
-            {decimal(sizeAndAccuracy.correlation)} en {sizeAndAccuracy.works} trabajos.
+            Con personas diagnosticadas el acierto del medio es {percentage(clinical.median)}. Con fotos de internet es{' '}
+            {percentage(photos.median)}, pero las revistas ya retiraron {photos.retracted} de esos {photos.works} trabajos. Sin ellos quedan{' '}
+            {standingPhotos.works}, con {percentage(standingPhotos.median)}. Son muy pocos para sacar una conclusión.
+          </p>
+          <p className="max-w-text">
+            Miramos también el tamaño. En los {sizeAndAccuracy.works} trabajos que dicen cuántas personas estudiaron y cuánto acertaron, las
+            dos cifras no suben juntas: la correlación es {decimal(sizeAndAccuracy.correlation)}. Ninguno de ellos usa fotos de internet.
           </p>
         </Section>
         <Section id="aumentada" title={SECTIONS.aumentada}>
@@ -306,8 +314,9 @@ export default function StudyMap() {
               </>,
               <>
                 <strong>Segunda lectura.</strong> Otra lectura, sin ver la primera, repitió {MAP.agreed.tema.read} resúmenes. El acuerdo fue
-                alto: kappa {decimal(MAP.agreed.tema.kappa)} en el tema y {decimal(MAP.agreed.validation.kappa)} en la forma de prueba.
-                Kappa vale 1 cuando las dos lecturas coinciden siempre. Las dos las hizo una IA, así que pueden compartir errores.
+                alto: kappa {decimal(MAP.agreed.tema.kappa)} en el tema. En la forma de prueba fue {decimal(MAP.agreed.validation.kappa)},
+                sobre {MAP.agreed.validation.read} de ellos. Kappa vale 1 cuando las dos lecturas coinciden siempre. Las dos las hizo una
+                IA, así que pueden compartir errores.
               </>,
               <>
                 <strong>Lo que queda fuera de PubMed.</strong> OpenAlex tiene {thousands(MAP.elsewhere.found)} trabajos más, sobre todo de

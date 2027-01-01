@@ -10,7 +10,7 @@ import { FREQUENCIES, PUBLISHED_TESTS } from '@/content/ai-tests';
 import { EVIDENCE } from '@/lib/ai-evidence';
 import { pageMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
-import { EXAMPLE, outcomeOf, percentFrom } from '@/lib/screening';
+import { EXAMPLE, inPeople, outcomeOf, percentFrom } from '@/lib/screening';
 import { decimal, thousands } from '@/lib/text';
 
 const PATH = '/investigacion/ia/resultado-positivo';
@@ -57,7 +57,7 @@ export default async function PositiveResult({ searchParams }: { searchParams: S
     sensitivity !== undefined && specificity !== undefined && frequency !== undefined
       ? outcomeOf({ sensitivity, specificity }, frequency)
       : undefined;
-  const people = (value: number) => thousands(Math.round(value));
+  const counted = outcome && inPeople(outcome);
   return (
     <>
       <Heading title="Qué significa que una prueba dé positivo" trail={{ ...AI_TRAIL, path: PATH }} tone="black">
@@ -84,7 +84,7 @@ export default async function PositiveResult({ searchParams }: { searchParams: S
       >
         <Section id="calculadora" title="Hacé la cuenta">
           <Form action={PATH} scroll={false} prefetch={false} className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-3 md:items-end">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:items-end">
               {asked.map(({ name, label, hint, value, text }) => (
                 <Field key={name} label={label} hint={hint} error={value === undefined ? 'escribí un número entre 0 y 100.' : undefined}>
                   {(ids) => (
@@ -105,7 +105,7 @@ export default async function PositiveResult({ searchParams }: { searchParams: S
             </div>
             <Button strong>Calcular</Button>
           </Form>
-          {outcome && (
+          {outcome && counted && (
             <div role="status" className="stack">
               <p className="max-w-text text-h3">
                 {outcome.positive === null
@@ -116,16 +116,16 @@ export default async function PositiveResult({ searchParams }: { searchParams: S
                 block={{
                   caption: `Qué pasa con ${thousands(EXAMPLE)} personas`,
                   rows: [
-                    { label: 'Aviso correcto', value: Math.round(outcome.found) },
-                    { label: 'Falsa alarma', value: Math.round(outcome.alarmed) },
-                    { label: 'Tienen el problema y la prueba no avisa', value: Math.round(outcome.missed) },
-                    { label: 'No tienen el problema y no hay aviso', value: Math.round(outcome.cleared) },
+                    { label: 'Aviso correcto', value: counted.found },
+                    { label: 'Falsa alarma', value: counted.alarmed },
+                    { label: 'Tienen el problema y la prueba no avisa', value: counted.missed },
+                    { label: 'No tienen el problema y no hay aviso', value: counted.cleared },
                   ],
                 }}
                 source="cuenta nuestra con los tres números de arriba."
               />
               <p className="max-w-text">
-                La prueba avisa en {people(outcome.found + outcome.alarmed)} personas.
+                La prueba avisa en {thousands(counted.warned)} personas.
                 {outcome.negative !== null && ` Cuando no avisa, acierta en ${show(outcome.negative)} de cada 100.`}
               </p>
             </div>

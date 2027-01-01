@@ -51,6 +51,8 @@ export const placeIn = ({ volume, issue, pages }: Reference) =>
 
 const all = () => READING_IDS.map((id) => [id, REFERENCES[id]!] as const);
 const whole = ({ family, given, name }: Author) => (family ? [family, given].filter(Boolean).join(', ') : `{${name}}`);
+/** LaTeX reads these as orders. An address and a DOI go as they are, because whoever cites puts them in a link. */
+const plainly = (text = '') => text.replace(/[&%$#_]/g, '\\$&');
 const field = (name: string, value?: string | number) => (value ? `  ${name} = {${value}},\n` : '');
 /** Every one in the format that Zotero, Mendeley and LaTeX read. */
 export const bibtex = () =>
@@ -59,10 +61,10 @@ export const bibtex = () =>
       const isArticle = one.kind === 'articulo';
       return [
         `@${isArticle ? 'article' : 'techreport'}{${id},\n`,
-        field('title', `{${one.title}}`),
-        field('author', one.authors.map(whole).join(' and ')),
+        field('title', `{${plainly(one.title)}}`),
+        field('author', plainly(one.authors.map(whole).join(' and '))),
         field('year', one.year),
-        field(isArticle ? 'journal' : 'institution', one.venue),
+        field(isArticle ? 'journal' : 'institution', plainly(one.venue)),
         field('volume', one.volume),
         field('number', one.issue),
         field('pages', one.pages?.replace(/-/, '--')),

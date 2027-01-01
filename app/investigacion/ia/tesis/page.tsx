@@ -1,5 +1,5 @@
 import { AI_TRAIL, AiPages, SaidList } from '@/components/ai';
-import { Numbered, PageIndex, Report, Unknowns } from '@/components/blocks';
+import { HelpBox, Numbered, PageIndex, Report, Unknowns } from '@/components/blocks';
 import { Table } from '@/components/table';
 import { Box, Bullets, Columns, Day, Details, Footnote, Heading, Inside, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { READING_IDS, SHELVES, type Reading } from '@/content/ai-bibliography';
@@ -29,9 +29,34 @@ const EXPECTED = 80;
 const MARGINS = [5, 10, 15] as const;
 const FREQUENCIES = [30, 10, 2] as const;
 
-/** The name of something, with the page that says it. */
-const linked = (name: string, from: string) => ({ show: <Outside href={EVIDENCE[from]!.url}>{name}</Outside>, value: name });
-const words = (...labels: string[]) => labels.map((label) => ({ label, text: true as const }));
+interface Item {
+  name: string;
+  from: string;
+  about: string;
+  facts: Record<string, string>;
+}
+/** Things with a name and a page of their own. In a table of four columns their words had room for two of them in a line. */
+const Items = ({ items }: { items: Item[] }) => (
+  <ul>
+    {items.map(({ name, from, about, facts }) => (
+      <Row key={name} compact>
+        <p className="max-w-text">
+          <strong>
+            <Outside href={EVIDENCE[from]!.url}>{name}</Outside>
+          </strong>
+          . {about}.
+        </p>
+        <p className="max-w-text">
+          {Object.entries(facts).map(([label, text]) => (
+            <span key={label} className="block">
+              <strong>{label}:</strong> {text}.
+            </span>
+          ))}
+        </p>
+      </Row>
+    ))}
+  </ul>
+);
 
 const ReadingRow = ({ reading: { id, why } }: { reading: Reading }) => {
   const work = REFERENCES[id]!;
@@ -84,6 +109,7 @@ export default function Thesis() {
               </p>
               <p>Trae todos los autores y el DOI. Compará cada cita con el original antes de entregar.</p>
             </Box>
+            <HelpBox />
             <AiPages current="/investigacion/ia/tesis" />
           </>
         }
@@ -173,7 +199,7 @@ export default function Thesis() {
           </p>
         </Section>
         <Section id="permisos" title={SECTIONS.permisos}>
-          <p className="max-w-text">Empezá por acá. Un permiso puede demorar más que el trabajo con los datos.</p>
+          <p className="max-w-text">Empezá temprano. Estos permisos van antes de juntar el primer dato.</p>
           <Numbered
             joined
             items={PERMITS.map(({ title, steps, from }) => ({
@@ -190,13 +216,16 @@ export default function Thesis() {
         </Section>
         <Section id="dinero" title={SECTIONS.dinero}>
           <p className="max-w-text">
-            El <Day day={AI_CHECKED_ON} long /> no encontramos un llamado abierto para una tesis hecha en Uruguay. La tabla dice cuándo fue
+            El <Day day={AI_CHECKED_ON} long /> no encontramos un llamado abierto para una tesis hecha en Uruguay. La lista dice cuándo fue
             el último de cada uno.
           </p>
-          <Table
-            caption="Apoyos para una tesis"
-            columns={words('Programa', 'Para quién', 'Último llamado', 'Qué da')}
-            rows={FUNDS.map(({ name, who, last, gives, from }) => [linked(name, from), who, last, gives])}
+          <Items
+            items={FUNDS.map(({ name, who, last, gives, from }) => ({
+              name,
+              from,
+              about: who,
+              facts: { 'Último llamado': last, 'Qué da': gives },
+            }))}
           />
           <SaidList said={FUND_NOTES} />
           <h3 className="text-h3">Programas donde entra este tema</h3>
@@ -207,16 +236,17 @@ export default function Thesis() {
             <p>Nadie comprobó el diagnóstico ni el permiso de las familias. Las revistas retiran los estudios que las usan.</p>
             <Sources sources={sourcesOf(['plos-retraction-2025', 'transmitter-2025'])} />
           </Box>
-          <Table
-            caption="Bases de datos que podrías usar"
-            columns={words('Base', 'Qué tiene', 'Cómo se accede', 'Qué defecto tiene')}
-            rows={DATASETS.map(({ name, has, access, flaw, from }) => [linked(name, from), has, access, flaw])}
+          <h3 className="text-h3">Bases de datos que podrías usar</h3>
+          <Items
+            items={DATASETS.map(({ name, has, access, flaw, from }) => ({
+              name,
+              from,
+              about: has,
+              facts: { Acceso: access, Defecto: flaw },
+            }))}
           />
-          <Table
-            caption="Programas sin costo"
-            columns={words('Programa', 'Para qué', 'Qué permite')}
-            rows={TOOLS.map(({ name, does, terms, from }) => [linked(name, from), does, terms])}
-          />
+          <h3 className="text-h3">Programas sin costo</h3>
+          <Items items={TOOLS.map(({ name, does, terms, from }) => ({ name, from, about: does, facts: { Permiso: terms } }))} />
           <p className="max-w-text">Que un programa se pueda usar no prueba que sirva para diagnosticar.</p>
         </Section>
         <Section id="evitar" title={SECTIONS.evitar}>

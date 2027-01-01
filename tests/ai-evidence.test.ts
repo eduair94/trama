@@ -30,7 +30,17 @@ const TABLES: Said[] = [
   ...here.TOOLS.map(({ terms, from }) => ({ text: terms, from: [from] })),
   ...here.PERMITS.map(({ steps, from }) => ({ text: steps.join(' '), from })),
 ];
+/** Our own sums are worked out from the map: `tests/ai-studies.test.ts` looks at them. */
+const OURS =
+  /^(?:En PubMed encontramos|En salud mental, las revistas|Hicimos la cuenta|Encontramos|En \d+ trabajos|De \d+ trabajos que prueban|Son (?:sólo )?\d+ trabajos|Ninguno de ellos|Las revistas retiraron)|nuestro mapa|del mapa/;
+const CONCLUDED: Said[] = AI_CONCLUSIONS.flatMap(({ finding, known, limits, from }) => [
+  ...[...finding, ...limits]
+    .filter((text) => figures(text).length && !OURS.test(text))
+    .map((text) => ({ text, from: [...from, ...known.from] })),
+  known,
+]);
 const SAID = [
+  ...CONCLUDED,
   ...TABLES,
   ...here.FUND_NOTES,
   ...here.PLACES_TO_STUDY,
@@ -62,15 +72,11 @@ describe('what the pages about artificial intelligence say', () => {
   });
   test('a published test has the figures of its study', () => {
     for (const { name, sensitivity, specificity, from } of PUBLISHED_TESTS) {
-      const given = wordsOf([from]);
+      const given = knownFigures(wordsOf([from]));
       for (const value of [sensitivity, specificity]) {
-        const ways = [
-          String(value).replace('.', ','),
-          (value / 100).toFixed(3).replace('.', ','),
-          (value / 100).toFixed(2).replace('.', ','),
-        ];
+        const ways = [String(value), value.toFixed(1), (value / 100).toFixed(3), (value / 100).toFixed(2)];
         expect(
-          ways.some((way) => given.includes(way)),
+          ways.some((way) => given.has(figures(way)[0]!)),
           `${name}: ${value}`,
         ).toBe(true);
       }
@@ -123,6 +129,9 @@ describe('the bibliography', () => {
       expect(JSON.stringify(authors), id).not.toMatch(/et al/);
       expect([title, venue, url].every(Boolean) && year > 1990, id).toBe(true);
     }
+  });
+  test('has nothing that LaTeX reads as an order', () => {
+    for (const line of bibtex().split('\n')) if (!/^ {2}(?:url|doi) =|^@/.test(line)) expect(line).not.toMatch(/(?<!\\)[&%$#_]/);
   });
   test('goes out whole in both formats', () => {
     expect(entries).toHaveLength(READING_IDS.length);

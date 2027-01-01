@@ -1,5 +1,5 @@
 import { AI_TRAIL, AiPages, MapBox } from '@/components/ai';
-import { PageIndex, Report } from '@/components/blocks';
+import { HelpBox, PageIndex, Report } from '@/components/blocks';
 import { Hypothesis } from '@/components/hypothesis';
 import { Box, Columns, Day, Footnote, Heading, Inside, Outside } from '@/components/ui';
 import { AI_CONCLUSIONS } from '@/content/ai-conclusions';
@@ -24,6 +24,7 @@ export default function AiConclusions() {
         first={<PageIndex sections={Object.fromEntries(AI_CONCLUSIONS.map(({ id, title }) => [id, title]))} />}
         aside={
           <>
+            <HelpBox />
             <Box title="Son hipótesis, no resultados" tone="wash">
               <p>
                 <strong>«No encontramos» no es «no existe».</strong> Buscamos en PubMed, Europe PMC, OpenAlex y la web. Las búsquedas de

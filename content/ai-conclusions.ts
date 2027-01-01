@@ -8,6 +8,7 @@ import {
   rangeOf,
   READINGS,
   sizeAndAccuracy,
+  standingPhotos,
   STUDIES,
   TRIED,
   withFairness,
@@ -71,7 +72,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
     finding: [
       'El estudio más conocido de una app para detectar autismo informa en su resumen que 40,6 % de los avisos son correctos.',
       'Su propia tabla da otra cifra para la población general, donde tiene autismo 1 de cada 44 niños: 8,8 %.',
-      `Hicimos la cuenta con sus datos. De 1.000 niños, la app avisa en ${Math.round(SCREENED.found + SCREENED.alarmed)}. Tienen autismo ${Math.round(SCREENED.found)} de ellos.`,
+      `Hicimos la cuenta con sus datos. De 1.000 niños, la app avisa en ${Math.round(SCREENED.found + SCREENED.alarmed)}. Tienen autismo ${Math.round(SCREENED.found)} de ellos: ${decimal(SCREENED.positive!, 1)} %. Es un poco más que el 8,8 % de la tabla, y no sabemos por qué.`,
       'El artículo compara su 40,6 % con el 14,6 % de un cuestionario medido en consultorios. Son dos frecuencias distintas, así que la comparación favorece a la app.',
     ],
     from: ['perochon-2023'],
@@ -123,7 +124,7 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
     finding: [
       `En ${clinical.works} trabajos hechos con personas diagnosticadas por profesionales, el acierto del medio es ${decimal(clinical.median, 1)} %.`,
       `En ${photos.works} trabajos hechos con fotos de internet, el acierto del medio es ${decimal(photos.median, 1)} %.`,
-      `El tamaño no explica la diferencia. En ${sizeAndAccuracy.works} trabajos, la correlación entre cantidad de personas y acierto es ${decimal(sizeAndAccuracy.correlation)}, casi cero.`,
+      `Las revistas retiraron ${photos.retracted} de esos ${photos.works}. Sin los retirados quedan ${standingPhotos.works}, con un acierto del medio de ${decimal(standingPhotos.median)} %.`,
       'Una explicación posible: el programa aprende de la foto y no de la persona. En las fotos de autismo, un equipo tapó la cara y el programa todavía acertó 0,776.',
     ],
     from: ['molchanova-2026'],
@@ -132,7 +133,8 @@ export const AI_CONCLUSIONS: AiConclusion[] = [
       from: ['flint-tamano-muestra-2021'],
     },
     limits: [
-      `Son sólo ${photos.works} trabajos con fotos de internet.`,
+      `Son sólo ${photos.works} trabajos con fotos de internet, y ${photos.retracted} están retirados. Sus resultados no son confiables.`,
+      `Ninguno de ellos dice en el resumen cuántas personas estudió. No sabemos si el tamaño explica una parte. En los ${sizeAndAccuracy.works} trabajos que dicen las dos cifras, la correlación entre tamaño y acierto es ${decimal(sizeAndAccuracy.correlation)}.`,
       'Los estudios tratan condiciones distintas. Separar autismo de desarrollo típico puede ser más fácil que medir depresión.',
       'El acierto sale del resumen, donde los autores suelen poner su mejor cifra.',
     ],
