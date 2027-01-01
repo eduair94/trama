@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Emergency, HelpBox, Part, Report } from '@/components/blocks';
 import { Agreements, Comments, Gallery, Opinions, Precedents, Score } from '@/components/centre';
 import { Phones } from '@/components/service';
-import { Box, Columns, cx, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
+import { Amounts, Box, Columns, cx, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
 import { centreBySlug, hasPoints } from '@/lib/inpatient';
 import { pageMetadata } from '@/lib/metadata';
 import {
@@ -123,7 +123,9 @@ export default async function ServicePage({ params }: Props) {
         {/* Nobody asks the price of a public ward before going in. */}
         {(service.cost || !centre?.publicOf) && (
           <Section id="costo" title="Cuánto cuesta">
-            <p>{service.cost ?? 'Su página no lo dice. Preguntalo antes de empezar.'}</p>
+            <p>
+              <Amounts>{service.cost ?? 'Su página no lo dice. Preguntalo antes de empezar.'}</Amounts>
+            </p>
           </Section>
         )}
         {service.places.length > 0 && (

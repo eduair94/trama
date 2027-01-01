@@ -1,11 +1,11 @@
 import { centreBySlug, isOpen } from '@/lib/inpatient';
 import { RUN_BY, whereOf, type Service, type ServicePhone } from '@/lib/services';
 import { OpenCase } from './centre';
-import { Entries, Entry, Phone, Small, TitleLink } from './ui';
+import { Amounts, Entries, Entry, Phone, Small, TitleLink } from './ui';
 
 /** `costs`: what each one costs goes in its sheet, or that we did not find it. */
 export const ServiceList = ({ services, costs }: { services: Service[]; costs?: boolean }) => (
-  <Entries>
+  <Entries two={costs}>
     {services.map((service) => {
       const centre = centreBySlug(service.slug);
       return (
@@ -16,7 +16,7 @@ export const ServiceList = ({ services, costs }: { services: Service[]; costs?: 
           <p>{service.summary}</p>
           {costs && (
             <p>
-              <strong>Costo:</strong> {service.cost ?? 'no lo encontramos publicado.'}
+              <strong>Costo:</strong> <Amounts>{service.cost ?? 'no lo encontramos publicado.'}</Amounts>
             </p>
           )}
           {centre && isOpen(centre) && <OpenCase />}

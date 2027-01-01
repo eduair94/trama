@@ -507,9 +507,23 @@ export const Phone = ({
   </a>
 );
 
+/** Text whose amounts stay in one line: "$ 47.000" never ends one with its sign. */
+export const Amounts = ({ children }: { children: string }) =>
+  children.split(/(\$ \d[\d.,]*)/).map((part, index) =>
+    index % 2 ? (
+      <span key={index} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+
 /** Text whose phone numbers can be tapped. */
 export const Dialable = ({ children }: { children: string }) =>
-  children.split(DIALLED).map((part, index) => (index % 2 ? <Phone key={index} inline number={part} /> : part));
+  children
+    .split(DIALLED)
+    .map((part, index) => (index % 2 ? <Phone key={index} inline number={part} /> : <Amounts key={index}>{part}</Amounts>));
 
 export const Mail = ({ address }: { address: string }) => (
   <a href={`mailto:${address}`} className="wrap-anywhere link">
