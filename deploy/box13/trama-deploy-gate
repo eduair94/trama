@@ -63,7 +63,8 @@ LOCK=/run/lock/trama-deploy.lock
 BUILD_LOCK=/run/lock/trama-build.lock
 FETCH_LOCK=/run/lock/trama-fetch.lock
 LOG=/var/log/trama-deploy.log
-# What the gate knows of each release, where the app user cannot write: <sha>.built, <sha>.live.
+# What the gate knows of the releases, where the app user cannot write: <sha>.built, and `live`, with
+# those that were live in order, the last one at the end.
 MARKS=/var/cache/trama-deploy
 KEEP=3
 SECRET_KEYS='^(CLAUDE_CLI_API_KEY|OPENAI_API_KEY|IGAPI_TOKEN|REVIEW_TOKEN|LEADS_TOKEN|JOBS_API_KEY|SMTP_URL|ALERT_MAIL_TO)$'
@@ -74,6 +75,7 @@ BUILD_TIMEOUT=900
 TIME_TO_BUILD=1200
 START_POLLS=60
 SECRETS_CHANGED=0
+SHOW_BUILD_LOG=1
 
 request=${SSH_ORIGINAL_COMMAND:-}
 
@@ -190,7 +192,11 @@ build_release() {
     done
     npm run build
   ' _ "$rel/deploy/box13/production.env" "$SECRETS" "$sha" "$rel" >"$rel.build.log" 2>&1 8>&- 9>&- || {
-    tail -n 40 "$rel.build.log" | while IFS= read -r l; do say "  $l"; done
+    if [ "$SHOW_BUILD_LOG" = 1 ]; then
+      tail -n 40 "$rel.build.log" | while IFS= read -r l; do say "  $l"; done
+    else
+      say "what it said is in $rel.build.log"
+    fi
     return 1
   }
   # The standalone output carries its own node_modules; the build's copy is ~1 GB.
@@ -201,13 +207,14 @@ build_release() {
 # waits for its deploy, or is being built.
 prune() {
   local live=$1 last dir sha
-  last=$(ls -1t "$MARKS"/*.live | head -n "$KEEP")
+  last=$(tail -n "$KEEP" "$MARKS/live")
   for dir in "$RELEASES"/*/; do
     dir=${dir%/}
     sha=${dir##*/}
+    [ "$sha" = "$live" ] && continue
     [[ $last == *"$sha"* ]] && continue
     as_app git -C "$REPO" merge-base --is-ancestor "$sha" "$live" 2>/dev/null || continue
-    rm -rf "$dir" "$dir.build.log" "$MARKS/$sha.built" "$MARKS/$sha.live"
+    rm -rf "$dir" "$dir.build.log" "$MARKS/$sha.built"
   done
 }
 
@@ -226,6 +233,9 @@ must_be_on_main() {
 
 prepare() {
   local sha=$1 prev
+  # The log of CI is public, and GitHub only hides in it the secrets that the job itself was given:
+  # `deploy` gets them all and `prepare` none, and an error can quote a setting.
+  SHOW_BUILD_LOG=0
   must_be_on_main "$sha"
   prev=$(live_sha)
   if [ -n "$prev" ] && as_app git -C "$REPO" merge-base --is-ancestor "$sha" "$prev"; then
@@ -279,10 +289,10 @@ deploy() {
 
   if wait_live "$sha"; then
     note "$sha is live"
-    # The one before first: it is the last one to go back to, also when this gate never saw it go live.
-    [ -z "$prev" ] || [ -e "$MARKS/$prev.live" ] || touch -d '1 minute ago' "$MARKS/$prev.live"
-    touch "$MARKS/$sha.live"
-    prune "$sha"
+    # The one before goes first when it is not there: it is the one to go back to.
+    [ -z "$prev" ] || [ "$(tail -n 1 "$MARKS/live" 2>/dev/null)" = "$prev" ] || echo "$prev" >>"$MARKS/live"
+    echo "$sha" >>"$MARKS/live"
+    prune "$sha" || note "some old release could not be taken away"
     exit 0
   fi
 

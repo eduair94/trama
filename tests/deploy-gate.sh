@@ -28,7 +28,7 @@ stub npm <<'S'
 [ "$1" = ci ] && exit 0
 echo "$GIT_COMMIT" >>"$STATE/builds"
 [ -e "$STATE/slow" ] && { touch "$STATE/building"; while [ -e "$STATE/slow" ]; do /bin/sleep 0.1; done; }
-[ -e "$STATE/fails" ] && { mkdir -p .next/standalone; touch .next/standalone/server.js; exit 1; }
+[ -e "$STATE/fails" ] && { echo "bad address: $REVIEW_TOKEN"; mkdir -p .next/standalone; touch .next/standalone/server.js; exit 1; }
 mkdir -p .next/standalone && echo "$GIT_COMMIT" >.next/standalone/server.js
 S
 stub tar <<'S'
@@ -101,16 +101,21 @@ fourth=$(commit fourth)
 touch "$STATE/fails"
 exits 1 ask "prepare $fourth"
 live "$third" 'a build that fails'
+grep -q 'bad address' "$root/out" && fail 'prepare shows what the build said, which can quote a secret'
 [ ! -e "$root/opt/trama/releases/$fourth" ] || fail 'a build that fails leaves its folder'
 exits 1 ask "deploy $fourth"
 live "$third" 'a deploy whose build fails'
+grep -q 'bad address' "$root/out" || fail 'a deploy whose build fails does not say why'
 rm "$STATE/fails"
 
 # A build cut half way leaves a folder without its mark.
 mkdir -p "$root/opt/trama/releases/$fourth/.next/standalone"
 echo half >"$root/opt/trama/releases/$fourth/.next/standalone/server.js"
+# As on the day this gate is installed: it knows nothing of what is live.
+rm -r "$root/marks"
 exits 0 ask "deploy $fourth"
 live "$fourth" 'a build cut half way is not used'
+release "$third" || fail 'the first deploy of this gate takes away the release to go back to'
 
 fifth=$(commit fifth)
 echo "$fifth" >"$STATE/broken"

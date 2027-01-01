@@ -21,6 +21,10 @@ if [ ! -d /opt/trama/repo/.git ]; then
   runuser -u trama -- env HOME=/var/lib/trama git clone --quiet --no-checkout https://github.com/eduair94/trama.git /opt/trama/repo
 fi
 
+# The gate keeps the last releases that were live: those that were here before it knew count too.
+mkdir -p /var/cache/trama-deploy
+[ -e /var/cache/trama-deploy/live ] || { ls -1tr /opt/trama/releases | grep -xE '[0-9a-f]{40}' || true; } >/var/cache/trama-deploy/live
+
 install -o root -g root -m 0755 "$here/trama-deploy-gate" "$here/trama-offsite" /usr/local/sbin/
 install -o root -g root -m 0644 "$here"/*.service "$here"/*.timer /etc/systemd/system/
 systemctl daemon-reload
