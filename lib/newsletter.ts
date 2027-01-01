@@ -2,6 +2,7 @@ import { PROCESSES } from '@/content/processes';
 import { addDays, today, weekday } from './dates';
 import { all, get, now, run } from './db';
 import { deadlinesToTell, type Status } from './processes';
+import { noveltiesOfWeek, noveltyPath } from './novelties';
 import { TOPICS, type Topic } from './site';
 import { findStories, type Story } from './stories';
 
@@ -12,8 +13,17 @@ export const issuePath = (edition: Edition, day?: string) =>
   `/boletin${day ? `/${day}` : ''}${edition === 'general' ? '' : `?edicion=${edition}`}`;
 export const isEdition = (value: unknown): value is Edition => value === 'general' || value === 'profesional';
 
+/** A story of the week or, with `href`, something from another page of the site. */
+export interface Item {
+  slug: string;
+  title: string;
+  summary: string;
+  topic?: Topic;
+  href?: string;
+}
+export const itemPath = ({ slug, href }: Item) => href ?? `/noticias/${slug}`;
 export interface IssueContent {
-  sections: { title: string; stories: { slug: string; title: string; summary: string; topic: Topic }[] }[];
+  sections: { title: string; stories: Item[] }[];
   deadlines: { process: string; processTitle: string; title: string; date: string; estimated: boolean; status: Status }[];
 }
 export interface Issue {
@@ -24,7 +34,7 @@ export interface Issue {
   content: IssueContent;
 }
 
-const brief = ({ slug, title, summary, topic }: Story) => ({ slug, title, summary, topic });
+const brief = ({ slug, title, summary, topic }: Story): Item => ({ slug, title, summary, topic });
 const byWeight = (a: Story, b: Story) => b.weight - a.weight || b.happened_on.localeCompare(a.happened_on);
 
 const GENERAL: Topic[] = ['atencion', 'normas', 'prevencion', 'comunidad', 'trabajo'];
@@ -36,22 +46,38 @@ export function composeIssue(edition: Edition, day: string): { subject: string; 
   const { stories } = findStories({ since: addDays(day, -6), size: 100 });
   const week = stories.filter((story) => story.happened_on <= day).sort(byWeight);
   const main = week.filter((story) => GENERAL.includes(story.topic));
-  const pick = (topics: Topic[], max: number) => week.filter((story) => topics.includes(story.topic)).slice(0, max);
+  // In the professional edition what was decided about a treatment has a section of its own, so it is not told twice.
+  const pick = (topics: Topic[], max: number) =>
+    week
+      .filter((story) => topics.includes(story.topic) && !story.treatment)
+      .slice(0, max)
+      .map(brief);
+  const treatments = (): Item[] => [
+    ...week
+      .filter((story) => story.treatment)
+      .slice(0, 3)
+      .map(brief),
+    ...noveltiesOfWeek(day).map((novelty) => ({
+      slug: novelty.slug,
+      title: novelty.title,
+      summary: novelty.what,
+      href: noveltyPath(novelty),
+    })),
+  ];
   const sections =
     edition === 'general'
       ? [
-          { title: 'Lo importante', stories: main.slice(0, 3) },
-          { title: 'También pasó', stories: main.slice(3, 7) },
+          { title: 'Lo importante', stories: main.slice(0, 3).map(brief) },
+          { title: 'También pasó', stories: main.slice(3, 7).map(brief) },
         ]
       : [
           { title: 'Atención y normas', stories: pick(['atencion', 'normas', 'prevencion'], 5) },
+          { title: 'Tratamientos y tecnología', stories: treatments() },
           { title: 'Trabajo y gremios', stories: pick(['trabajo'], 3) },
           { title: 'Investigación', stories: pick(['investigacion'], 5) },
           { title: 'Llamados, cursos y agenda', stories: pick(['llamados', 'agenda'], 6) },
         ];
-  const filled = sections
-    .filter((section) => section.stories.length)
-    .map((section) => ({ ...section, stories: section.stories.map(brief) }));
+  const filled = sections.filter((section) => section.stories.length);
   const first = filled[0]?.stories[0];
   if (!first) return undefined;
   const soon = deadlinesToTell(PROCESSES, day, LOOK_AHEAD_DAYS, DEADLINES).map(({ process, milestone, status }) => ({

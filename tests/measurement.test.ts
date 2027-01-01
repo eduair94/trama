@@ -45,6 +45,8 @@ test('what tells something about a person is not', () => {
     '/psiquiatras',
     '/psiquiatras/alguien',
     '/tratamientos',
+    '/tratamientos/medicamentos',
+    '/profesionales/novedades',
     '/profesionales/salud-mental',
     '/contacto?sobre=/ayuda',
     '/revision',

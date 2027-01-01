@@ -78,6 +78,28 @@ describe('an issue', () => {
     const pro = composeIssue('profesional', DAY)!;
     expect(pro.content.sections.map((section) => section.title)).toEqual(['Atención y normas', 'Investigación']);
   });
+  test('tells professionals once what was decided about a treatment, with the novelties that came in that week', () => {
+    add('Nota', 'normas', 3, '2027-01-05');
+    add('Cobertura nueva', 'normas', 2, '2027-01-05');
+    run("UPDATE stories SET treatment = 'cobertura' WHERE slug = 'cobertura-nueva'");
+    const { sections } = composeIssue('profesional', '2027-01-08')!.content;
+    expect(sections.map(({ title }) => title)).toEqual(['Atención y normas', 'Tratamientos y tecnología']);
+    expect(sections[0]!.stories.map(({ title }) => title)).toEqual(['Nota']);
+    const [story, ...novelties] = sections[1]!.stories;
+    expect(story!.title).toBe('Cobertura nueva');
+    expect(novelties).toHaveLength(6);
+    // The week after they are not told again, and the general edition never tells them.
+    add('Otra', 'normas', 1, '2027-01-14');
+    expect(JSON.stringify(composeIssue('profesional', '2027-01-15'))).not.toContain('/profesionales/novedades');
+    expect(JSON.stringify(composeIssue('general', '2027-01-08'))).not.toContain('/profesionales/novedades');
+    closeIssues('2027-01-08');
+    const mail = renderIssue(issueOf('2027-01-08', 'profesional')!, 'abc');
+    for (const half of [mail.html, mail.text]) {
+      expect(half).toContain(`/profesionales/novedades#${novelties[0]!.slug}`);
+      expect(half).toContain('/noticias/cobertura-nueva');
+      expect(half).not.toContain(`/noticias/${novelties[0]!.slug}`);
+    }
+  });
   test('names the deadline that comes next, however many are over', () => {
     // The first Friday of 2027: everything promised "for 2026" is over, and ASSE's plan is due in six days.
     add('Nota', 'normas', 1, '2026-12-31');

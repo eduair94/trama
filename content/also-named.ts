@@ -77,4 +77,5 @@ export const PAGE_NAMES = {
   '/servicios': 'Servicios de salud mental',
   '/trabajar-con-un-trastorno': 'Trabajar con un trastorno mental',
   '/tratamientos': 'Tratamientos aprobados',
+  '/tratamientos/medicamentos': 'Medicamentos para la salud mental',
 } as const;

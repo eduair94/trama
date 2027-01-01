@@ -16,6 +16,8 @@ import { SERVICES } from '@/content/services';
 import { SITES } from '@/content/sites';
 import { SITUATIONS } from '@/content/situations';
 import { SYNTHESES } from '@/content/syntheses';
+import { MEDICINES } from '@/content/medicines';
+import { NOVELTIES } from '@/content/novelties';
 import { MEANINGS } from '@/content/treatments';
 import * as visit from '@/content/visit';
 import { NEEDS } from './apps';
@@ -111,6 +113,8 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/consulta': visit,
   '/familias': families,
   '/tratamientos': MEANINGS,
+  '/tratamientos/medicamentos': [MEDICINES.map(({ name }) => name), 'psicofarmacos remedios pastillas registro formulario mas recetados'],
+  '/profesionales/novedades': [NOVELTIES.map(({ title, what }) => [title, what]), 'tratamientos nuevos tecnologia actualizacion'],
   '/recursos': SITES,
   '/accesibilidad': TOOLS,
   '/rehabilitacion': [access.CHEAPER, access.DENIED, 'precio barato beca becas arancel convenio'],

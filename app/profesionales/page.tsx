@@ -12,6 +12,8 @@ import { findStories } from '@/lib/stories';
 const DOORS = [
   ['/trabajo', 'Trabajo', 'Llamados y suplencias en salud mental, con aviso por correo.'],
   ['/tratamientos', 'Tratamientos', 'Qué se autorizó, qué se cubre y quién puede indicarlo.'],
+  ['/profesionales/novedades', 'Tratamientos nuevos', 'Medicamentos, equipos y normas recientes, y cómo están en Uruguay.'],
+  ['/tratamientos/medicamentos', 'Medicamentos', 'Cuáles figuran en la lista del MSP, quién los indica y cuáles se usan más.'],
   ['/guia#profesional', 'Qué pide la norma', 'Internación, recetas y registros.'],
   ['/servicios', 'Servicios', 'Para derivar o coordinar.'],
   ['/profesionales/salud-mental', 'La salud mental de quienes trabajan en salud', 'Cómo está, según los estudios.'],

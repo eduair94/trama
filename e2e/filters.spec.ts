@@ -10,6 +10,8 @@ const PAGES = {
   '/noticias': 'Tema',
   '/recursos': 'Para qué',
   '/tratamientos': 'Tipo de decisión',
+  '/tratamientos/medicamentos': 'Grupo',
+  '/profesionales/novedades': 'Tipo',
   '/profesionales': 'Tipo',
   '/investigacion/trabajos': 'Tema',
   '/psiquiatras': 'Dónde trabaja',

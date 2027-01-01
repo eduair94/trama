@@ -5,7 +5,7 @@ import { Subscribe } from '@/components/chrome';
 import { Columns, Day, Entries, Entry, Heading, Inside, Row, Section, Small, StatusMark, TitleLink } from '@/components/ui';
 import { longDate } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
-import { EDITIONS, isEdition, issueOf, issuePath } from '@/lib/newsletter';
+import { EDITIONS, isEdition, issueOf, issuePath, itemPath } from '@/lib/newsletter';
 
 interface Props {
   params: Promise<{ dia: string }>;
@@ -50,7 +50,7 @@ export default async function IssuePage(props: Props) {
               <Entries>
                 {section.stories.map((story) => (
                   <Entry key={story.slug}>
-                    <TitleLink href={`/noticias/${story.slug}`} level={3}>
+                    <TitleLink href={itemPath(story)} level={3}>
                       {story.title}
                     </TitleLink>
                     <p>{story.summary}</p>
