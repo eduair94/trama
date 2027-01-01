@@ -279,6 +279,20 @@ test('Clarity comes without its cookie, and the marks of other sites leave the a
   expect(await sent(page)).toHaveLength(1);
 });
 
+test('a link to a place of the page does not load it again once the marks of other sites have left the address', async ({ page }) => {
+  await watch(page);
+  await page.goto('/noticias');
+  await question(page).getByRole('button', { name: 'Acepto' }).click();
+  await expect.poll(() => sent(page)).toHaveLength(1);
+  await page.goto('/trabajo?fbclid=quien-es');
+  await expect(page).toHaveURL(/\/trabajo$/);
+  await page.evaluate(() => void ((window as unknown as { same: true }).same = true));
+  await page.locator('main a[href="#avisos"]').first().click();
+  await expect(page).toHaveURL(/#avisos$/);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => 'same' in window)).toBe(true);
+});
+
 test('whoever said yes before Microsoft was named is asked again, and is not measured meanwhile', async ({ page, context }) => {
   const outside = await watch(page);
   await page.goto('/noticias');
