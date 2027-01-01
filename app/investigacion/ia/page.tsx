@@ -74,7 +74,7 @@ export default function AiHub() {
             items={[
               'La IA que mira a la persona acierta en muchos estudios. Casi nunca se prueba en otro lugar ni se compara con no usarla.',
               'La realidad aumentada para fobias tiene ensayos con sorteo. Casi ninguno usa IA.',
-              'Los chatbots bajan un poco los síntomas en promedio. No sabemos si son seguros para una persona en crisis.',
+              'En promedio, los chatbots pueden bajar un poco los síntomas. No sabemos si son seguros para una persona en crisis.',
               'Avisar de un riesgo no alcanza: alguien tiene que responder al aviso.',
               'No encontramos una herramienta de IA con resultados publicados en pacientes de salud mental de Uruguay.',
             ]}

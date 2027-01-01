@@ -142,7 +142,7 @@ export default async function PositiveResult({ searchParams }: { searchParams: S
               { label: 'Prueba', text: true },
               { label: 'Sensibilidad' },
               { label: 'Especificidad' },
-              ...FREQUENCIES.map((value) => ({ label: `Si lo tiene el ${value} %` })),
+              ...FREQUENCIES.map((value) => ({ label: `Si lo tiene el ${value}\u00a0%` })),
             ]}
             rows={PUBLISHED_TESTS.map(({ name, from, ...test }) => [
               { show: <Outside href={EVIDENCE[from]!.url}>{name}</Outside>, value: name },

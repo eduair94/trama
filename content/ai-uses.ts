@@ -342,7 +342,7 @@ export const USES: Use[] = [
     group: 'conversa',
     title: 'Conversar con un chatbot sobre lo que te pasa',
     tried: 'sorteo',
-    short: 'Algunos bajan un poco los síntomas leves. No son seguros para una crisis.',
+    short: 'Algunos pueden bajar un poco los síntomas leves. No son seguros para una crisis.',
     shows: [
       {
         text: 'Una revisión reunió 20 ensayos de IA que escribe. En los seis que midieron depresión con el mismo cuestionario, bajó poco: g de -0,21. Con otro método de cálculo, el efecto puede ser cero. En ansiedad no hubo una diferencia clara.',
