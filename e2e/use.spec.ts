@@ -82,6 +82,20 @@ test('text at 200 % and wide spacing cut nothing off', async ({ page }) => {
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('the 911 app explains who can start the chat before the other helplines', async ({ page }) => {
+    await page.goto('/ayuda');
+    const emergency = page.locator('main header');
+    await expect(emergency.locator('a[href="tel:911"]')).toBeVisible();
+    const summary = emergency.locator('summary').filter({ hasText: 'Si no podés hablar' });
+    await expect(summary).toBeVisible();
+    await summary.click();
+    const details = emergency.locator('details[open]');
+    await expect(details).toContainText('Solo el operador');
+    await expect(details).toContainText('GPS');
+    await expect(details.locator('a[href$="/emergencia-9-1-1"]')).toBeVisible();
+    await expect(details.locator('a[href$="/terminos-condiciones-del-uso-aplicacion-911"]')).toBeVisible();
+    await expect(page.locator('main')).not.toContainText('ni el 911');
+  });
   test('search and reading levels work', async ({ page }) => {
     await page.goto('/noticias');
     await page.getByRole('searchbox').fill('protocolo');

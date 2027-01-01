@@ -538,6 +538,9 @@ describe('with the pages of /temas in the database', () => {
   beforeAll(async () => {
     await loadArticles(fromFolder());
   });
+  test.each(['app 911', 'chat 911', '911 sin hablar', '911 personas sordas'])('%s leads to help before any article', (q) => {
+    expect(first(q)).toBe('/ayuda');
+  });
   test.each([
     ['clonazepam', '/temas/clonazepam-para-que-sirve'],
     ['seroquel', '/temas/quetiapina-para-que-sirve'],

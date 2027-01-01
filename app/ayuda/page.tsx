@@ -1,6 +1,17 @@
 import { Doors, InDanger, LineTerms, Numbered, PageIndex, Report, StepList, StepText } from '@/components/blocks';
-import { Box, Card, Columns, Day, Dialable, Heading, Outside, Phone, Section, Small } from '@/components/ui';
-import { CARE_STEPS, CHECKED_ON, COMPANY, COMPLAINTS, COVERAGE, LINES, NATIONAL_LINE, YOUTH_CENTRES, type Step } from '@/content/help';
+import { Box, Card, Columns, Day, Details, Dialable, Heading, Outside, Phone, Section, Small, Sources } from '@/components/ui';
+import {
+  CARE_STEPS,
+  CHECKED_ON,
+  COMPANY,
+  COMPLAINTS,
+  COVERAGE,
+  EMERGENCY_APP,
+  LINES,
+  NATIONAL_LINE,
+  YOUTH_CENTRES,
+  type Step,
+} from '@/content/help';
 import { staticMetadata } from '@/lib/metadata';
 
 export const metadata = staticMetadata('/ayuda');
@@ -46,6 +57,14 @@ export default function Help() {
         </p>
         <Box tone="yellow" className="mt-5 border-2 border-night text-body">
           <InDanger />
+          <Details summary={EMERGENCY_APP.title}>
+            <div className="stack">
+              {EMERGENCY_APP.steps.map((step) => (
+                <p key={step}>{step}</p>
+              ))}
+              <Sources sources={EMERGENCY_APP.sources} />
+            </div>
+          </Details>
         </Box>
       </Heading>
       <Columns
@@ -58,7 +77,8 @@ export default function Help() {
                 los números.
               </p>
               <p>
-                No encontramos un canal por texto o videollamada para personas sordas en el {NATIONAL_LINE.number}, el 0800 1920 ni el 911.
+                Revisamos la información de la app del 911 el <Day day={EMERGENCY_APP.checkedOn} long />. No encontramos un canal por texto
+                o videollamada para personas sordas en el {NATIONAL_LINE.number} ni en el 0800 1920.
               </p>
               <p>
                 <Report about="/ayuda" alone>

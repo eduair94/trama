@@ -3,7 +3,16 @@
  * the page that answers it: a name goes here only when that page speaks of it.
  */
 export const ALSO_NAMED: Record<string, readonly string[]> = {
-  '/ayuda': ['Suicidio', 'Líneas de ayuda', 'Crisis', 'Pedir hora con psiquiatría o psicología', 'Me siento mal'],
+  '/ayuda': [
+    'Suicidio',
+    'Líneas de ayuda',
+    'Crisis',
+    'Pedir hora con psiquiatría o psicología',
+    'Me siento mal',
+    'App del 911 para avisar sin hablar',
+    'Chat después de una alerta al 911',
+    '911 para personas sordas',
+  ],
   '/que-hacer/crisis-de-enojo': ['Ataque de ira', 'Crisis clástica', 'Enojo'],
   '/que-hacer/despues-de-un-intento': ['Intento de suicidio'],
   '/que-hacer/oye-voces': ['Delirios', 'Brote psicótico'],

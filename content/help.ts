@@ -45,6 +45,25 @@ const PAHO: Source = { name: 'OPS/OMS Uruguay, salud mental', url: 'https://www.
 const DECREE_2024: Source = { name: 'IMPO, Decreto 114/024', url: 'https://www.impo.com.uy/bases/decretos/114-2024' };
 /** Its page also names the two emergency numbers, 911 and 105. */
 export const INAU: Source = { name: 'INAU, Línea Azul', url: 'https://inau.gub.uy/linea-azul' };
+export const EMERGENCY_APP = {
+  checkedOn: '2026-12-31',
+  title: 'Si no podés hablar, ¿cómo avisás al 911?',
+  steps: [
+    'Si ya tenés la app Emergencia 9-1-1, podés enviar una alerta a la Policía. También la pueden usar las personas sordas.',
+    'Necesitás registrarte, tener conexión a internet y activar el GPS del teléfono. Si sos menor de edad, tu registro debe estar vinculado al de tu madre, padre o tutor.',
+    'Solo el operador puede iniciar un chat de texto después de la alerta. Puede que no lo abra. Si te escribe, respondé solo si es seguro para vos.',
+  ],
+  sources: [
+    {
+      name: 'Ministerio del Interior, cómo usar la app',
+      url: 'https://www.gub.uy/ministerio-interior/tramites-y-servicios/servicios/emergencia-9-1-1',
+    },
+    {
+      name: 'Registro de menores y uso del chat',
+      url: 'https://www.gub.uy/ministerio-interior/politicas-y-gestion/terminos-condiciones-del-uso-aplicacion-911',
+    },
+  ],
+};
 const WOMEN: Source = {
   name: 'MIDES, orientación a mujeres en situación de violencia doméstica',
   url: 'https://www.gub.uy/ministerio-desarrollo-social/tramites-y-servicios/servicios/servicio-orientacion-telefonica-mujeres-situacion-violencia',
