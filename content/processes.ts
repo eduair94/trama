@@ -21,6 +21,12 @@ const LAW_20585 = {
   url: 'https://parlamento.gub.uy/documentosyleyes/ficha-asunto/171530',
 };
 
+/** What the ministry says it will do next, published on the day that the promises of 2026 ran out. */
+const PRIORITIES = {
+  name: 'MSP, prioridades para 2027 y 2028, 31/12/2026',
+  url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias/pais-sistema-salud-prioridades-del-msp-para-2027-2028',
+};
+
 export const PROCESSES: Process[] = [
   {
     slug: 'vilardebo',
@@ -160,6 +166,14 @@ export const PROCESSES: Process[] = [
             url: 'https://grupormultimedio.com/reisch-cuestiona-la-gestion-de-salud-publica-tras-el-homicidio-en-el-hospital-vilardebo-id214566/',
           },
         ],
+      },
+      {
+        date: '2026-12-31',
+        kind: 'fact',
+        title: 'El MSP dice cómo sigue el Vilardebó en 2027 y 2028',
+        detail:
+          'Entre sus prioridades pone seguir el cambio del hospital, como pide la Ordenanza 1436. También mantiene 2029 para el cierre o la reestructura de los centros de larga estadía. No agrega fechas nuevas.',
+        sources: [PRIORITIES],
       },
       {
         date: '2027-01-07',
@@ -351,6 +365,14 @@ export const PROCESSES: Process[] = [
         sources: [{ name: 'Estrategia Nacional de Salud Mental y Bienestar 2025-2030, pág. 53', url: STRATEGY }],
       },
       {
+        date: '2026-12-31',
+        kind: 'fact',
+        title: 'El MSP publica sus prioridades para 2027 y 2028',
+        detail:
+          'En 2027 prevé avanzar en el Plan Nacional de Desinstitucionalización. Habla de planes de atención para cada persona, altas seguras y continuidad de los cuidados. No dice qué pasó con lo que la estrategia fijaba para 2026.',
+        sources: [PRIORITIES],
+      },
+      {
         date: '2027',
         kind: 'promise',
         title: 'Plan de desinstitucionalización con cronograma de cierre',
@@ -478,6 +500,14 @@ export const PROCESSES: Process[] = [
             url: 'https://www.gub.uy/presidencia/comunicacion/noticias/salud-mental-mejora-respuesta-policlinicas-ultimo-trimestre-acorta-listas',
           },
         ],
+      },
+      {
+        date: '2026-12-31',
+        kind: 'fact',
+        title: 'El MSP nombra la psicoterapia entre sus tareas de 2027 y 2028',
+        detail:
+          'Dice que va a trabajar en ampliar las prestaciones de salud mental y la psicoterapia. No da edades, cantidad de sesiones ni fecha, ni dice si es la ampliación que anunció para 2026. También anuncia que va a revisar las tasas moderadoras, que son los copagos, sin nombrar los de salud mental.',
+        sources: [PRIORITIES],
       },
       {
         date: '2026',
@@ -628,6 +658,14 @@ export const PROCESSES: Process[] = [
             url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias/encuentro-trabajo-dia-nacional-prevencion-del-suicidio',
           },
         ],
+      },
+      {
+        date: '2026-12-31',
+        kind: 'fact',
+        title: 'El MSP publica sus prioridades para 2027 y 2028',
+        detail:
+          'Nombra la prevención del suicidio, la atención de las crisis y el seguimiento después de un intento. No nombra la Estrategia 2026-2030 ni le pone fecha. Anuncia que el programa Ni Silencio Ni Tabú llega a cinco departamentos más y que va a seguir los 42 proyectos de Acción País.',
+        sources: [PRIORITIES],
       },
       {
         date: '2026',
