@@ -4,7 +4,7 @@
   "heading": "Sertralina: para qué sirve, qué efectos puede tener y cómo se consigue en Uruguay",
   "summary": [
     "La sertralina es un antidepresivo. Se usa para la depresión y también para el trastorno obsesivo compulsivo, los ataques de pánico, el estrés postraumático y la ansiedad social.[^nhs][^medline] Puede tardar unas semanas o más en hacer todo su efecto, y no se deja de golpe.[^medline]",
-    "En Uruguay ya no hace falta un especialista para que te la indiquen: desde 2026 también puede hacerlo medicina general.[^ordenanza] En las mutualistas no lleva copago, solo el timbre profesional.[^decreto]"
+    "En Uruguay ya no hace falta un especialista para que te la indiquen: desde 2026 también puede hacerlo medicina general.[^ordenanza] En las mutualistas no lleva copago para la depresión y otros trastornos del estado de ánimo, solo el timbre profesional.[^decreto]"
   ],
   "category": "medicacion",
   "searches": [
@@ -89,7 +89,7 @@
           "text": [
             "Antes, el Formulario Terapéutico de Medicamentos pedía que en la consulta ambulatoria la indicara un especialista. El Ministerio de Salud Pública lo cambió para la sertralina, la fluoxetina y el escitalopram.[^ordenanza]",
             "Un decreto de 2024 eliminó la tasa moderadora, que es el copago o «ticket», de la fluoxetina y la sertralina.[^decreto] El decreto habla de personas con un trastorno del estado de ánimo: si te lo cobran por otro diagnóstico, preguntá por qué.[^decreto] Para reclamar, mirá [qué podés hacer](/beneficios/medicacion-psiquiatrica-copago).",
-            "Se vende solo con receta. Desde 2026 una receta puede cubrir hasta 180 días de tratamiento, la farmacia la entrega mes a mes y tu prestador no puede fijar un máximo menor.[^decreto-receta] Fijate que la receta diga la duración del tratamiento: si falta, te pueden entregar menos.[^msp-receta]",
+            "Se vende solo con receta. Desde 2026 una receta puede cubrir hasta 180 días: cuántos, lo decide tu médico. La farmacia la entrega mes a mes y tu prestador no puede imponer un tope menor.[^decreto-receta] Fijate que la receta diga la duración del tratamiento: si falta, te pueden entregar menos.[^msp-receta]",
             "No es un medicamento raro. Un estudio de la Udelar encontró que fue el antidepresivo más consumido en Uruguay entre 2010 y 2014.[^rmu]"
           ]
         }
@@ -165,7 +165,8 @@
         {
           "type": "text",
           "text": [
-            "Para una emergencia médica llamá a tu emergencia móvil o al 105.[^inau] Si tomaste más de lo indicado, llamá enseguida al CIAT, el centro de toxicología, al 1722, aunque te sientas bien.[^ciat] Si la persona se desmayó, tiene convulsiones, respira mal o no se despierta, llamá primero al 105 o a tu emergencia móvil.[^medline][^inau] Esta lista no tiene todos los efectos: leé el prospecto."
+            "Para una emergencia médica llamá a tu emergencia móvil o al 105.[^inau] Si tomaste más de lo indicado, llamá enseguida al CIAT, el centro de toxicología, al 1722, aunque te sientas bien.[^ciat] Si la persona se desmayó, tiene convulsiones, respira mal o no se despierta, llamá primero al 105 o a tu emergencia móvil.[^medline][^inau] Esta lista no tiene todos los efectos: leé el prospecto.",
+            "**Si la tomaste para hacerte daño**, no te quedes a solas. Llamá ahora al 105 o al 911, o andá a la emergencia más cercana.[^inau]"
           ]
         },
         {

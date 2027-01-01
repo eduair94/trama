@@ -1,0 +1,701 @@
+{
+  "title": "Etapas del duelo: cuáles son y qué dicen los estudios",
+  "description": "Cuáles son las cinco etapas del duelo, de dónde salen y por qué no hay que pasarlas en orden. Qué ayuda, cuándo consultar y qué te corresponde en Uruguay.",
+  "heading": "Las etapas del duelo: cuáles son y por qué no tenés que pasarlas en orden",
+  "summary": [
+    "Las cinco etapas más conocidas son negación, ira, negociación, depresión y aceptación. Elisabeth Kübler-Ross las describió en 1969, a partir de entrevistas con personas que se estaban muriendo.[^internet] **No son un camino obligatorio.** Puede que no vivas todas, o que aparezcan en otro orden.[^nhs]",
+    "A la mayoría de las personas el dolor se le hace menos intenso con el tiempo.[^nhs] Si pensás en morir, llamá ahora al 0800 0767 o al *0767. Si la estás pasando mal y querés hablar, llamá al 0800 1920. Son gratis, las 24 horas.[^msp] También podés pedir una consulta en tu prestador de salud, sin que te derive nadie.[^plazos]"
+  ],
+  "category": "entender",
+  "searches": [
+    "etapas del duelo",
+    "las 5 etapas del duelo",
+    "fases del duelo",
+    "etapas del duelo kubler ross",
+    "cuanto dura el duelo",
+    "licencia por duelo uruguay"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 590 búsquedas por mes «etapas del duelo»",
+  "sensitive": true,
+  "publishedOn": "2027-01-01",
+  "checkedOn": "2027-01-01",
+  "related": [
+    "/trastornos/duelo",
+    "/beneficios/psicoterapia-gratis-o-con-copago",
+    "/trastornos/depresion",
+    "/temas/primeros-auxilios-psicologicos",
+    "/familias",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "cuales-son",
+      "title": "Cuáles son las cinco etapas",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Qué puede aparecer en cada una, según el servicio de salud del Reino Unido",
+          "columns": [
+            {
+              "label": "Etapa",
+              "text": true
+            },
+            {
+              "label": "Qué se puede sentir o hacer",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Negación", "Conmoción, incredulidad, pánico o confusión"],
+            ["Ira", "Culparte o culpar a otros"],
+            ["Negociación", "Culpa, con ideas como «si hubiera hecho más»"],
+            ["Depresión", "Cansancio, desesperanza o impotencia"],
+            ["Aceptación", "Aceptar la pérdida. No significa que te guste"]
+          ],
+          "source": "nhs"
+        },
+        {
+          "type": "text",
+          "text": [
+            "**Sentir culpa es común.** También por no haber podido evitar la muerte.[^nhs] Sentirla no quiere decir que haya sido por tu culpa. Si perdiste a alguien por suicidio, más abajo hay grupos para vos."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Estas reacciones pueden venir juntas o en cualquier orden. No todas las personas las sienten todas.[^medline]",
+            "La palabra «depresión» confunde. Un duelo común se distingue de una [depresión](/trastornos/depresion). En el duelo, el dolor va y viene. Pero se parecen, y pueden darse juntos: si tenés dudas, consultá.[^nci]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-donde-salen",
+      "title": "De dónde salen",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "1969",
+              "title": "Un libro sobre personas que se estaban muriendo",
+              "text": "Kübler-Ross contó lo que observó en entrevistas con pacientes con una enfermedad terminal. También incluyó un capítulo sobre sus familias.[^internet]"
+            },
+            {
+              "when": "2005",
+              "title": "Un segundo libro, ahora sobre el duelo",
+              "text": "Lo escribió con David Kessler. Ahí dicen que no todo el mundo pasa por todas las etapas, ni en un orden fijo.[^internet]"
+            },
+            {
+              "when": "2007",
+              "title": "Un estudio las pone a prueba",
+              "text": "Un equipo siguió a personas en duelo en Estados Unidos. Es el Estudio de Duelo de Yale. Según sus autores, hasta ahí nadie había probado la teoría con datos.[^yale]"
+            },
+            {
+              "when": "2017",
+              "title": "Una revisión pide dejarlas de lado",
+              "text": "Tres especialistas en duelo revisaron lo publicado. Concluyen que nadie debería usar esa teoría, tampoco quien está de duelo.[^revision]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "que-dicen-los-estudios",
+      "title": "Lo que se suele decir y lo que se encontró",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "«Primero viene la negación»",
+              "points": [
+                "El estudio de Yale siguió a 233 personas en duelo de Connecticut, Estados Unidos, entre 2000 y 2003.[^yale]",
+                "La incredulidad no fue la reacción principal del comienzo. La más frecuente fue la aceptación.[^yale]",
+                "Entre las reacciones dolorosas, la principal fue extrañar a la persona. Lo vieron desde el primer mes hasta los 24 meses.[^yale]"
+              ]
+            },
+            {
+              "title": "«Van en orden»",
+              "points": [
+                "El estudio de Yale midió cinco reacciones: incredulidad, extrañar, enojo, depresión y aceptación. No midió la negociación.[^yale]",
+                "Con un ajuste estadístico, cada reacción tuvo su punto más alto en el orden esperado.[^yale]",
+                "Sus autores hablan de la persona promedio, después de una muerte por causas naturales.[^yale]",
+                "Otros investigadores cuestionaron cómo se hizo. La revisión de 2017 concluye que la mayoría de las personas no vive el duelo en etapas.[^revision]"
+              ]
+            },
+            {
+              "title": "«Si no las pasás, algo anda mal»",
+              "points": [
+                "No hay una forma correcta ni incorrecta de sentirse.[^nhs]",
+                "Esperar que alguien pase por las etapas puede hacerle daño si no las vive.[^revision]"
+              ]
+            },
+            {
+              "title": "«Hay un tiempo para superarlo»",
+              "points": [
+                "No hay acuerdo sobre un plazo, dice el Instituto Nacional del Cáncer de Estados Unidos. En un duelo común, la mayoría nota algún alivio después de unos 6 meses.[^nci-pro]",
+                "El tiempo cambia con cada persona.[^nci] Si el dolor no afloja, podés pedir ayuda. No es una falla tuya.",
+                "El dolor puede volver con fuerza en una fiesta, en un aniversario o sin motivo aparente.[^nci]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "caption": "Quiénes creen «definitivamente cierto» que el duelo avanza por etapas previsibles, en Estados Unidos",
+          "rows": [
+            {
+              "label": "Público general",
+              "value": 30,
+              "strong": true
+            },
+            {
+              "label": "Profesionales de la salud mental",
+              "value": 8
+            }
+          ],
+          "unit": " %",
+          "note": "Encuesta publicada en 2021. Otro 38 % de cada grupo respondió «probablemente cierto».[^internet]",
+          "source": "internet"
+        }
+      ]
+    },
+    {
+      "id": "como-se-siente",
+      "title": "Cómo se puede sentir un duelo",
+      "blocks": [
+        {
+          "type": "text",
+          "text": ["Estas reacciones son comunes. Cada persona lo vive distinto.[^nhs]"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sentirte aturdido, como si no fuera real. También mucha tristeza, cansancio, enojo o culpa.[^nhs]",
+            "Dormir mal o comer distinto.[^perdida]",
+            "Momentos de dolor muy fuerte, de 20 a 30 minutos. A veces los trae un recuerdo.[^nci]",
+            "Soñar con la persona que murió, o creer por un momento que la ves o la oís.[^nci]",
+            "Alivio, si la persona sufría una enfermedad larga.[^medline]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["También se puede sentir duelo por una separación, por perder el trabajo o por mudarse a otro lugar.[^nhs]"]
+        }
+      ]
+    },
+    {
+      "id": "que-ayuda",
+      "title": "Qué ayuda y qué no",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Puede ayudar",
+              "points": [
+                "Hablar con un amigo, un familiar o un profesional.[^nhs]",
+                "Juntarte con personas que pasaron por algo parecido.[^nhs]",
+                "Hacer ejercicio seguido y comer sano, con comidas regulares.[^nhs]",
+                "Ponerte metas chicas, que puedas cumplir.[^nhs]"
+              ]
+            },
+            {
+              "title": "Mejor evitar",
+              "points": [
+                "Querer hacer todo a la vez.[^nhs]",
+                "Usar alcohol, tabaco u otras drogas para aliviar el dolor. Tampoco apostar.[^nhs]",
+                "Medir tu duelo, o el de otra persona, con las etapas.[^revision]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["Si acompañás a alguien, en la página de [duelo](/trastornos/duelo) está qué decir y qué ofrecer."]
+        }
+      ]
+    },
+    {
+      "id": "cuando-pedir-ayuda",
+      "title": "Cuándo pedir ayuda",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Cuál se parece más a lo que te pasa?",
+          "options": [
+            {
+              "when": "Pienso en morir, en hacerme daño o en irme con quien murió",
+              "answer": "Llamá ahora al 0800 0767 o al *0767. Es gratis y atiende las 24 horas.[^msp] Si hay peligro en este momento, llamá al 911. Si alguien está lastimado, llamá al 105.[^inau]",
+              "href": "/ayuda",
+              "label": "Todos los teléfonos"
+            },
+            {
+              "when": "No puedo con esto, o nada me alivia",
+              "answer": "Si querés hablar ahora, llamá al 0800 1920. Es gratis, las 24 horas.[^msp] Pedí una consulta si te cuesta sobrellevarlo o si lo que probás no te ayuda. También si tenés el ánimo bajo desde hace más de dos semanas.[^nhs]",
+              "href": "/trastornos/duelo",
+              "label": "A dónde ir"
+            },
+            {
+              "when": "Pasan los meses y el dolor no afloja",
+              "answer": "Consultá si te cuesta aceptar la muerte, pensás en eso mucho tiempo o no podés volver a tus actividades. Puede ser un duelo prolongado.[^nhs] Es más probable si la muerte fue traumática o repentina.[^nhs]",
+              "href": "/trastornos/duelo",
+              "label": "Señales y grupos"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "El **duelo prolongado** es un diagnóstico que hace un profesional. Dos clasificaciones médicas piden tiempos distintos. Ninguno es un plazo para estar bien."
+          ]
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Organización Mundial de la Salud (CIE-11)",
+              "points": [
+                "La persona extraña a quien murió, o piensa en él o ella, casi todo el tiempo. Sigue al menos 6 meses después de la muerte y complica la vida diaria.[^cie] Hay también al menos otro síntoma, como culpa o dificultad para aceptar la muerte.[^cie]",
+                "Además, supera lo esperable en la sociedad y la cultura de la persona.[^cie]"
+              ]
+            },
+            {
+              "title": "Asociación Americana de Psiquiatría (DSM-5-TR)",
+              "points": [
+                "En adultos, la muerte ocurrió hace al menos un año. En niños y adolescentes, hace al menos 6 meses.[^apa]",
+                "Hay al menos 3 síntomas de una lista, casi todos los días, durante el último mes.[^apa]",
+                "También dura más de lo esperable en la cultura o la religión de la persona.[^apa]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "La Asociación Americana de Psiquiatría estima que le pasa a entre 4 % y 15 % de los adultos en duelo. Hay tratamientos probados, con elementos de la [terapia cognitivo-conductual](/temas/terapia-cognitivo-conductual).[^apa]"
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "ninos",
+      "title": "Si hay niños o adolescentes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": ["Un niño puede estar triste un minuto y jugar al siguiente. No quiere decir que no entendió o que ya lo superó.[^nci]"]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Contale la verdad, sin demorarla. Empezá con poca información y agregá según lo que pregunte.[^unicef]",
+            "Aclarale tres dudas comunes: si la muerte fue por su culpa, si le va a pasar a él y quién lo va a cuidar.[^nci]",
+            "Si quiere ir al velorio, acompañalo. No lo obligues.[^unicef]",
+            "Mantené las rutinas todo lo que puedas.[^unicef]",
+            "Avisá en la escuela o el liceo, para que sus compañeros también sepan lo que pasó.[^unicef]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Hasta los 19 años, la pérdida de un familiar cercano o de un referente es un motivo para pedir psicoterapia en el prestador. Son hasta 24 sesiones individuales por año, o 12 en grupo. El comité de salud mental del prestador decide cuál.[^msp]",
+            "Entre los 15 y los 19 años también vale la lista de jóvenes, con hasta 48: preguntá cuál te corresponde.[^msp] En las mutualistas tiene copago.[^msp] En ASSE no se pagan tickets.[^asse]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-uruguay",
+      "title": "Qué te corresponde en Uruguay",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Agendate con el Comité de Recepción",
+              "text": "Es el equipo de salud mental que te entrevista y decide la atención. Pedilo en la administración de tu mutualista o de ASSE. Te tienen que recibir en 15 días, y la atención que indiquen empieza en otros 15. Si tenés un consumo problemático de drogas, cada espera es de hasta 7 días. [Después de un intento de suicidio](/que-hacer/despues-de-un-intento), la primera consulta es en 7 días como máximo.[^plazos]"
+            },
+            {
+              "title": "Preguntá por el grupo gratuito",
+              "text": "Es para quienes sufrieron la muerte inesperada de un familiar: suicidio, accidente, o muerte en la infancia o la adolescencia temprana. Son hasta 16 sesiones por año.[^msp]"
+            },
+            {
+              "title": "Si tenés entre 15 y 30 años, pedí psicoterapia",
+              "text": "La edad alcanza para pedirla, sin importar cómo fue la muerte. El comité decide si empieza y de qué modo.[^plazos] Son hasta 48 sesiones individuales por año, o 16 en grupo.[^msp] En las mutualistas tiene copago. En ASSE no se pagan tickets.[^asse]"
+            },
+            {
+              "title": "Si tenés más de 30 y no entrás en ese grupo, pedí la entrevista igual",
+              "text": "El comité te dice si te corresponde una atención o no.[^plazos] Las listas completas están en [psicoterapia gratis o con copago](/beneficios/psicoterapia-gratis-o-con-copago)."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Estos lugares son de la sociedad civil. Cada uno es para una pérdida en particular. GASS Uruguay y Último Recurso acompañan a quienes perdieron a alguien por suicidio."
+          ]
+        },
+        {
+          "type": "services",
+          "slugs": ["gass-uruguay", "ultimo-recurso", "grupo-renacer", "era-en-abril-uruguay"]
+        }
+      ]
+    },
+    {
+      "id": "licencia-por-duelo",
+      "title": "Licencia por duelo en el trabajo",
+      "blocks": [
+        {
+          "type": "note",
+          "title": "Si tu bebé murió antes de nacer",
+          "text": [
+            "Madre y padre tienen licencia por duelo, si la muerte fue espontánea. El certificado de defunción alcanza como prueba.[^ley-nacidos]",
+            "Si el embarazo pasó las veinte semanas, o el bebé pesaba más de quinientos gramos, corresponde la licencia por maternidad y por paternidad. Vale para el sector privado y el público.[^ley-nacidos]"
+          ]
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Trabajás en una empresa privada",
+              "points": [
+                "Son 3 días hábiles, pagos.[^ley-privados]",
+                "Es por la muerte de padre, madre, hijos, cónyuge, concubino o hermanos. Incluye hijos adoptivos y padres adoptantes.[^ley-privados]",
+                "La lista no nombra a abuelos, nietos ni suegros. Un convenio puede dar más: preguntá cuál es el tuyo.[^ley-privados]",
+                "**Presentá el comprobante antes de los 30 días.** Si no, te pueden descontar los días. No te los pueden descontar de tus vacaciones.[^impo]"
+              ]
+            },
+            {
+              "title": "Sos funcionario del Poder Ejecutivo",
+              "points": [
+                "Son 10 días corridos por padres, hijos, cónyuge o concubino. Incluye hijos adoptivos y padres adoptantes.[^ley-publicos]",
+                "Son 4 días por hermanos.[^ley-publicos]",
+                "Son 2 días por abuelos, nietos, suegros, yernos, nueras, cuñados, padrastros o hijastros.[^ley-publicos]",
+                "Hay que justificarlo. No rige para diplomáticos, cónsules, militares, policías ni magistrados del Ministerio Público y Fiscal.[^ley-publicos]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["Si trabajás en una intendencia, un ente u otro organismo público, preguntá en la oficina de personal."]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "No encontramos un estudio que haya puesto a prueba las cinco etapas con personas de Uruguay.",
+    "No encontramos un grupo gratuito para cualquier duelo, fuera de los prestadores de salud.",
+    "No pudimos leer completo el estudio de Yale: usamos su resumen."
+  ],
+  "sources": [
+    {
+      "id": "nhs",
+      "name": "Ayuda para el duelo después de una muerte o una pérdida",
+      "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/",
+      "by": "NHS, servicio de salud del Reino Unido",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "they affect people in different ways. There's no right or wrong way to feel.",
+        "You may not experience all of the stages, they may not happen in a particular order, and you may not move smoothly between them.",
+        "feelings of shock, disbelief, panic or confusion",
+        "feelings and behaviours such as blaming yourself or blaming others",
+        "feeling tired, hopeless or helpless",
+        "feelings of guilt often raise questions like \"If only I had done more\"",
+        "this does not mean that you like the situation, it’s about accepting your loss and being ready to move forward",
+        "this is usually the first reaction to loss, and people often talk about \"being in a daze\"",
+        "For most people grief after the death of a loved one becomes less intense over time.",
+        "try talking about your feelings to a friend, family member, healthcare professional or counsellor",
+        "consider peer support, where people use their experiences to help each other",
+        "regular exercise can improve your mood and may help you sleep better",
+        "eat a healthy diet with regular meals to keep your energy levels stable",
+        "do not try to do everything at once",
+        "set small targets that you can easily achieve",
+        "try not to use alcohol, cigarettes, gambling or drugs to relieve grief",
+        "you're struggling to cope with stress, anxiety or a low mood",
+        "you've had a low mood for more than 2 weeks",
+        "things you're trying yourself are not helping",
+        "very difficult feelings such as sadness or guilt that do not get any easier as the months go by",
+        "spending a lot of time thinking about the person who's died",
+        "not being able to return to everyday activities",
+        "You're more likely to have prolonged grief disorder if the death was traumatic or sudden and unexpected.",
+        "the end of a relationship",
+        "moving to a new place to live",
+        "not being able to stop your loved one dying"
+      ]
+    },
+    {
+      "id": "internet",
+      "name": "Las etapas del duelo en internet: análisis sistemático y crítico (2021)",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.772696/full",
+      "by": "Avis, Stroebe y Schut, en Frontiers in Psychology",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "The origin of the five stages model of grief can be traced to Kübler-Ross’s (1969) On Death and Dying",
+        "Kübler-Ross detailed her observations from interviews she conducted with patients who were dying of a terminal illness.",
+        "the dying individual goes through five stages: denial, anger, bargaining, depression, and acceptance",
+        "including a chapter to address “The Patient’s Family.”",
+        "turned her attention specifically to bereavement in their 2005 book, On Grief and Grieving",
+        "“are not stops on some linear timeline in grief. Not everyone goes through all of them or in a prescribed order”",
+        "widespread belief in the model was recently demonstrated in a survey conducted by Sawyer et al. (2021)",
+        "as many as 30% of the general public believed this was definitely true, compared with 8% of mental health professionals, while an additional 38% of each of these groups answered that the statement was probably true",
+        "Grief and bereavement beliefs among U. S. mental health professionals and the general public."
+      ]
+    },
+    {
+      "id": "yale",
+      "name": "Examen empírico de la teoría de las etapas del duelo, resumen (2007)",
+      "url": "https://pedpalascnetlibrary.omeka.net/items/show/14465",
+      "by": "Maciejewski y otros, en JAMA. Resumen en la biblioteca PedPalASCNET",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Publisher Jama Date 2007 Subject Grief",
+        "the stage theory of grief has previously not been tested empirically",
+        "Longitudinal cohort study (Yale Bereavement Study)",
+        "233 bereaved individuals living in Connecticut, with data collected between January 2000 and January 2003",
+        "Counter to stage theory, disbelief was not the initial, dominant grief indicator. Acceptance was the most frequently endorsed item and yearning was the dominant negative grief indicator from 1 to 24 months postloss.",
+        "The 5 grief indicators achieved their respective maximum values in the sequence (disbelief, yearning, anger, depression, and acceptance) predicted by the stage theory of grief.",
+        "Identification of the normal stages of grief following a death from natural causes enhances understanding of how the average person cognitively and emotionally processes the loss of a family member.",
+        "Five rater-administered items assessing disbelief, yearning, anger, depression, and acceptance of the death"
+      ]
+    },
+    {
+      "id": "revision",
+      "name": "Advertencia a los profesionales de la salud sobre las etapas del duelo (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5375020/",
+      "by": "Stroebe, Schut y Boerner, en Omega. Texto completo en PubMed Central",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "© The Author(s) 2017",
+        "Major concerns include the absence of sound empirical evidence, conceptual clarity, or explanatory potential.",
+        "the expectation that bereaved persons will, even should, go through stages of grieving can be harmful to those who do not",
+        "stage theory should be discarded by all concerned (including bereaved persons themselves)",
+        "There is no scientific foundation, and decades of research have shown that most people do not grieve in stages.",
+        "raised questions about the design and methodological features of the study"
+      ]
+    },
+    {
+      "id": "medline",
+      "name": "Aflicción",
+      "url": "https://medlineplus.gov/spanish/ency/article/001530.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Es posible que estas reacciones no se presenten en un orden específico y pueden ocurrir juntas. No todas las personas experimentan todas estas emociones",
+        "si la persona que murió sufría una enfermedad crónica",
+        "El fin del sufrimiento de la persona podría incluso haber llegado como un alivio."
+      ]
+    },
+    {
+      "id": "perdida",
+      "name": "Pérdida de un ser querido",
+      "url": "https://medlineplus.gov/spanish/bereavement.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2027-01-01",
+      "quotes": ["Las reacciones físicas pueden incluir problemas para dormir, cambios en el apetito, problemas físicos o enfermedades."]
+    },
+    {
+      "id": "nci",
+      "name": "Duelo y pérdida, versión para pacientes",
+      "url": "https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/bereavement-pdq",
+      "by": "Instituto Nacional del Cáncer de Estados Unidos",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Normal grief is different from major depression in the following ways",
+        "Painful feelings come and go instead of being constant.",
+        "having dreams, illusions, and hallucinations of the deceased",
+        "Grief bursts or pangs are short periods (20-30 minutes) of very intense distress. These bursts are caused by reminders of the deceased person, such as during holidays, the anniversary of the loved one’s death, or when giving away items that belonged to the person. At other times they seem to happen for no reason.",
+        "A child who grieves may be sad one minute and playful the next.",
+        "Often families think the child doesn’t understand the loss or has gotten over it quickly. Usually, neither is true.",
+        "Did I make the death happen?",
+        "Is it going to happen to me?",
+        "Who is going to take care of me?",
+        "they can have symptoms that overlap with major depression",
+        "A bereaved person can be diagnosed with major depression",
+        "Recovery time will vary with each person."
+      ]
+    },
+    {
+      "id": "nci-pro",
+      "name": "Duelo y pérdida, versión para profesionales de la salud",
+      "url": "https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/bereavement-hp-pdq",
+      "by": "Instituto Nacional del Cáncer de Estados Unidos",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Although there is no clear agreement on any specific time period needed for recovery, most bereaved persons experiencing normal grief will note a lessening of symptoms after about 6 months."
+      ]
+    },
+    {
+      "id": "cie",
+      "name": "Factores asociados al duelo prolongado en Alemania (2022), con los criterios de la CIE-11",
+      "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2022.853698/full",
+      "by": "Doering y otros, en Frontiers in Psychiatry",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "A diagnosis according to ICD-11 requires the presence of at least one of two symptoms of separation distress",
+        "these symptoms must persist to an impairing degree for at least six months after the loss and exceed social and cultural norms of grief",
+        "persistent and pervasive longing for the deceased or persistent and pervasive preoccupation with the deceased"
+      ]
+    },
+    {
+      "id": "apa",
+      "name": "Trastorno por duelo prolongado",
+      "url": "https://www.psychiatry.org/patients-families/prolonged-grief-disorder",
+      "by": "Asociación Americana de Psiquiatría",
+      "kind": "organizacion",
+      "lang": "en",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "the loss of a close other person must have occurred at least a year ago for adults and at least 6 months ago for children and adolescents",
+        "the grieving individual must have experienced at least 3 of the symptoms below nearly every day for at least the last month prior to the diagnosis",
+        "the person’s grief is required to last longer than might be expected based on social, cultural, or religious norms",
+        "An estimated 4%-15% of bereaved adults will experience the persistent symptoms of prolonged grief disorder",
+        "Treatments using elements of cognitive-behavioral therapy (CBT) have been found to be effective in reducing symptoms"
+      ]
+    },
+    {
+      "id": "unicef",
+      "name": "El duelo: cómo apoyar a niños y niñas a atravesarlo",
+      "url": "https://www.unicef.org/uruguay/crianza/etapa-escolar/como-apoyar-a-ninos-y-ninas-a-atravesar-el-duelo",
+      "by": "UNICEF Uruguay",
+      "kind": "organizacion",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Lo más importante es no ocultar la verdad ni retrasarla.",
+        "Es mejor dar poca información al principio e ir agregando más detalles dependiendo de las preguntas que hagan.",
+        "lo importante es que no debe ser obligado a hacerlo, pero si manifiesta que quiere ir, entonces se lo debe acompañar",
+        "Mantener las rutinas y la estructura de la vida normal tanto como sea posible.",
+        "estén informados a través de sus maestros o familia sobre lo sucedido"
+      ]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "0800 0767 / *0767",
+        "Gratuitas, atención las 24 horas, todos los días.",
+        "Usuarios que hayan sufrido la muerte inesperada de un familiar (suicidio, accidente, muerte en la infancia o adolescencia temprana).",
+        "Hasta 16 sesiones anuales para cada usuario",
+        "Prestaciones para niños, adolescentes (hasta los 19 años), sus referentes afectivos y cuidadores",
+        "pérdida de un familiar cercano o referente afectivo",
+        "Individual, grupal o de familia según indicación del Comité de Recepción.",
+        "Prestación con un copago preestablecido.",
+        "La atención individual incluye 24 sesiones anuales con frecuencia semanal.",
+        "La atención grupal incluye 12 sesiones anuales.",
+        "Apoyo emocional 0800 1920",
+        "Adolescentes y adultos jóvenes de 15 a 30 años de edad inclusive.",
+        "La atención individual incluye 48 sesiones anuales. La atención grupal incluye 16 sesiones anuales."
+      ]
+    },
+    {
+      "id": "plazos",
+      "name": "Modalidad de acceso y plazos",
+      "url": "https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "La modalidad de acceso puede ser por iniciativa del usuario o por derivación de un profesional tratante. Tendrá que agendarse en la administración del prestador para concurrir al Comité de Recepción, que luego de una entrevista determinará si corresponde o no el inicio de la prestación, así como su modalidad.",
+        "El plazo para ser recibido por el Comité de Recepción es de 15 días. Luego de realizada la indicación la institución tiene 15 días para dar inicio a la prestación.",
+        "Para los usuarios con consumo problemático de drogas el tiempo de espera para cada una de las instancias no será mayor a 7 días.",
+        "deben recibir la primera consulta con un integrante del equipo de salud mental en un plazo máximo de 7 días"
+      ]
+    },
+    {
+      "id": "ley-privados",
+      "name": "Ley 18.345, licencias especiales de los trabajadores privados",
+      "url": "https://www.impo.com.uy/bases/leyes/18345-2008",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Todos los trabajadores de la actividad privada tendrán derecho a las licencias especiales con goce de sueldo",
+        "Los trabajadores tendrán derecho a disponer de una licencia de tres días hábiles con motivo del fallecimiento del padre, madre, hijos, cónyuge, hijos adoptivos, padres adoptantes, concubinos y hermanos.",
+        "podrán acordarse regímenes más favorables para los trabajadores"
+      ]
+    },
+    {
+      "id": "impo",
+      "name": "Licencias especiales, explicadas",
+      "url": "https://www.impo.com.uy/licenciasespeciales/",
+      "by": "IMPO",
+      "kind": "oficial",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Dentro del plazo de 30 días se deberá acreditar el fallecimiento ante el empleador mediante documentación que lo pruebe. En caso de no hacerlo, los días podrán ser descontados del salario como si fuesen faltas sin aviso.",
+        "tampoco se podrán descontar de los días de la licencia ordinaria"
+      ]
+    },
+    {
+      "id": "ley-publicos",
+      "name": "Ley 19.121, estatuto del funcionario público de la Administración Central",
+      "url": "https://www.impo.com.uy/bases/leyes/19121-2013",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Por duelo, de diez días corridos por fallecimiento de padres, hijos, cónyuges, hijos adoptivos, padres adoptantes y concubinos; de cuatro días en caso de hermanos, y de dos días para abuelos, nietos, padres, hijos o hermanos políticos, padrastros o hijastros, en todos los casos deberá justificarse oportunamente.",
+        "El presente Estatuto se aplica a los funcionarios públicos del Poder Ejecutivo, con excepción de los funcionarios diplomáticos, consulares, militares, policiales y de los magistrados dependientes del Ministerio Público y Fiscal."
+      ]
+    },
+    {
+      "id": "ley-nacidos",
+      "name": "Ley 20.377, derechos de madres y padres de bebés nacidos sin vida",
+      "url": "https://www.impo.com.uy/bases/leyes/20377-2024",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Los progenitores del nacido sin vida tienen derecho -siempre que se trate de muerte fetal espontánea- a gozar de la licencia especial por duelo, prevista en la normativa vigente, para cuyo goce el certificado de defunción será prueba suficiente del hecho",
+        "sea mayor de veinte semanas o con un peso superior a quinientos gramos"
+      ]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2027-01-01",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica).", "0800 0767 · *0767"]
+    },
+    {
+      "id": "asse",
+      "name": "Afiliación a ASSE",
+      "url": "https://www.gub.uy/tramites/afiliacion-asse",
+      "by": "ASSE",
+      "kind": "oficial",
+      "readOn": "2027-01-01",
+      "quotes": [
+        "Las personas con afiliación Gratuita tienen derecho a la atención integral de su salud de manera gratuita",
+        "no pagan órdenes ni tickets, por ningún concepto de su atención",
+        "No se pagan tickets ni ordenes"
+      ]
+    }
+  ]
+}
