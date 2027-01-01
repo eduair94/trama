@@ -5,6 +5,8 @@ import { plain } from './text';
 /** The same brands must lead to the article in a question and to urgent help after an overdose. */
 const ALPRAZOLAM_BRANDS = 'xanax alplax tranquinal trankimazin';
 const ALPRAZOLAM_PATTERN = ALPRAZOLAM_BRANDS.split(' ').join('|');
+const PREGABALIN_BRANDS = 'lyrica prebictal';
+const PREGABALIN_PATTERN = PREGABALIN_BRANDS.split(' ').join('|');
 const DRUGS = 'cocaina heroina marihuana cannabis pasta base crack drogadiccion drogadicto';
 const DISORDERS = 'esquizofrenia psicosis psicotico bipolar bipolaridad';
 const DISTRESS = 'panico fobia toc tristeza soledad angustia insomnio ansiedad depresion estres';
@@ -43,6 +45,7 @@ const ALSO = new Map<string, string[]>(
       // Brands, by what they are made of: that is the name the pages use.
       ['seroquel', ['quetiapina']],
       ['zoloft', ['sertralina']],
+      [PREGABALIN_BRANDS, ['pregabalina']],
       [ALPRAZOLAM_BRANDS, ['alprazolam']],
       ['ritalina', ['metilfenidato']],
     ] as const
@@ -74,7 +77,7 @@ const THINGS =
 const THEIRS =
   '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
 /** Medicines by name or by brand, also misspelled: whoever took them writes that and not "pastillas". */
-const NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse)\\w*\\b`;
+const NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|${PREGABALIN_PATTERN}|melatonin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse)\\w*\\b`;
 const PILLS = '(pastill?as?|comprimidos?|capsulas?|remedios?|tranquilizantes?|somniferos?)\\b';
 const MEDICINE = `(${NAMED}|${PILLS}|medica(cion|mentos?)\\b)`;
 const SOMEBODY = `(${THEIRS}|novi[oa]|companer[oa]|vecin[oa]|prim[oa]|nen[ea]|nin[oa]|bebe|amig[oa])`;
@@ -113,6 +116,7 @@ const TOO_MUCH = new RegExp(
     `(?<!\\bno )\\b(me tome|se tomo|se tomaron) (${ALL}(medica(cion|mentos)|antidepresivos|ansioliticos)\\b${AS_TOLD}|(las|los) (?!dias|noches|tardes|mananas|semanas|meses|anos)\\w+ tod[oa]s\\b)`,
     `${TOOK} (much(isim)?[oa]s?|demasiad[oa]s?|un monton de|un pun(o|ado) de) (${NAMED}|${PILLS})${IN_TIME}${AS_TOLD}(?! y ningun)`,
     `${TOOK} ((?!una? )\\w+ ){0,3}?${MEDICINE} de mas\\b`,
+    `(?<!\\bnunca (me |se |te )?)${TOOK} de mas (de |del )?((el|la|las|los|mi|mis) )?${MEDICINE}`,
     `\\b(se tomo|(nen[ea]|nin[oa]|hij[oa]) tomo) (mis? ${MEDICINE}|(el|la|los|las|un|una|unos|unas) ${MEDICINE} (de (mis?|sus?|la|el)|del) (${SOMEBODY}|perr[oa]|gat[oa])\\b)|(?<!\\b(no|si) )\\bse (trago|comio) (el|la|los|las|un|una|unos|unas|mis?) ${MEDICINE}`,
     `\\b(me pase|(?<!me )se paso|me excedi|se excedio) (de dosis|(en|con) la dosis|con (el |la |los |las )?${MEDICINE}|de (la )?${MEDICINE}(?! (\\w+ ){0,3}al? ))|\\bfue la mano con (el |la |los |las )?${MEDICINE}`,
     `\\bdosis (\\w+ ){0,3}(letal|mortal)|\\bcuant[oa]s? (\\w+ ){0,3}?${MEDICINE} (\\w+ ){0,3}?(letal(es)?|mortal(es)?|mata(n|ria|rian)?|(te|me|se|uno) (moris|mori?ria|muero|muere))\\b${NOBODY}`,
@@ -270,7 +274,7 @@ const ABOUT_VIOLENCE = new RegExp(
     GASLIGHTING,
   ].join('|'),
 );
-const SUBSTANCE = `(${NAMED}|${PILLS}|medicacion|marihuana|porro|faso|cannabis|cocaina|merca|pasta base|lsd|extasis|mdma|ketamina|hongos|drogas?|alcohol|vino|cerveza|cafe|mate|cigarrillo|tabaco|melatonina|anestesia|cbd)`;
+const SUBSTANCE = `(${NAMED}|${PILLS}|medicacion|marihuana|porro|faso|cannabis|cocaina|merca|pasta base|lsd|extasis|mdma|ketamina|hongos|drogas?|alcohol|vino|cerveza|cafe|mate|cigarrillo|tabaco|anestesia|cbd)`;
 const ILLNESS =
   '(estres|covid|gripe|acv|infarto|fiebre|alergia|resaca|migrana|jaqueca|menopausia|virus|enfermedad|brote|burnout|edad|cancer|parkinson|alzheimer|divorcio|pandemia|cuarentena)';
 /** "Me pegó la marihuana", "la quetiapina me pega fuerte": an effect, and nobody hits anybody. "Cuando toma alcohol me pega" is somebody. */
