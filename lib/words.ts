@@ -10,6 +10,8 @@ const PREGABALIN_PATTERN = PREGABALIN_BRANDS.split(' ').join('|');
 const DRUGS = 'cocaina heroina marihuana cannabis pasta base crack drogadiccion drogadicto';
 const DISORDERS = 'esquizofrenia psicosis psicotico bipolar bipolaridad';
 const DISTRESS = 'panico fobia toc tristeza soledad angustia insomnio ansiedad depresion estres';
+/** What whoever asks for a price is looking for: `ASKS_A_PRICE` writes it. */
+const PRICE = 'costo';
 /** What people type, and the words the pages use for it. */
 const ALSO = new Map<string, string[]>(
   (
@@ -41,10 +43,13 @@ const ALSO = new Map<string, string[]>(
       ['separe separacion', ['separacion', 'duelo']],
       ['abogado abogada', ['juridico', 'defensoria']],
       ['maltrata maltratan maltrato', ['acoso', 'malos tratos']],
-      ['asistida', ['con apoyo', 'medio camino']],
+      ['asistida protegido protegida protegidos', ['con apoyo', 'medio camino']],
+      [PRICE, ['cuesta', 'precio', 'copago', 'sale']],
+      ['hogar hogares', ['vivienda', 'residencia', 'medio camino']],
       // Brands, by what they are made of: that is the name the pages use.
       ['seroquel', ['quetiapina']],
       ['zoloft', ['sertralina']],
+      ['prozac', ['fluoxetina']],
       [PREGABALIN_BRANDS, ['pregabalina']],
       [ALPRAZOLAM_BRANDS, ['alprazolam']],
       ['ritalina', ['metilfenidato']],
@@ -144,14 +149,32 @@ const A_LOT_TAKEN = [
   '\\btom(e|o|aste) (como )?(\\d{2,}|un monton de|un puno de) (pastillas|comprimidos|remedios)(?! (\\w+ ){0,3}((por|al|cada) (dia|semana|mes|noche|\\d+)|a la semana|diari))',
   '\\btom(e|o) (un |una |el |la |tod[oa] (el |la )?)?(blister|frasco|caja|tableta) (enter[oa]|complet[oa])|\\btom(e|o) tod[oa] (el |la )(blister|frasco|caja|tableta)',
 ];
+/** Not those of the electricity, of the hair or of a budget, nor the ones of whoever was cooking. One "l" too: a held letter is taken out. */
+const CUTS =
+  '(cortes|tajos)\\b(?!( (?!despues|antes)\\w+)? (de|en) (la |el |las |los )?(luz|agua|internet|energia|pelo|cabell?o|carne(?! viva)|tela|call?e|ruta|presupuesto|gastos?|sueldos?|personal|salud|educacion|cesarea|operacion|cirugia))(?!( \\w+){0,4} (cocinando|por (el|la|un|una|mi) gat[oa]\\b))';
+const SKIN = '(brazo|antebrazo|pierna|muslo|muneca|panza|abdomen|cuerpo|piel)s?\\b';
+/** "Tiene cortes en los brazos", "los brazos llenos de cortes", "la sangre de los cortes": on oneself or on somebody close. */
+const HAS_CUTS = [
+  `\\b${CUTS} (\\w+ )?en ((ambos|los dos|las dos|el|la|los|las|sus?|mis?) )?${SKIN}`,
+  `\\b${SKIN} (\\w+ )?(llen[oa]s? de|con) (\\w+ )?${CUTS}`,
+  `\\b(sangr\\w*|cicatri\\w+|marcas|heridas) ((?!y )\\w+ )?((de|por) )?((los|las|mis|sus|unos) )?${CUTS}`,
+].join('|');
+/** "No aguanto más vivir con mi suegra" or "en pareja" is a complaint. "Con este dolor" or "así" is not. */
+const WITH_SOMEBODY = `(?!(?!.*\\b(muert|ni (en|sin)\\b)) (con (((mi|mis|la|el|los|una?|su|sus) )?(${SOMEBODY}s?|familia|gente|ex)|el$|ell?[ao]s?\\b)|en (pareja|familia|casa|uruguay|montevideo|el (campo|interior)|la ciudad|un (apartamento|edificio|barrio|pueblo|hogar)|este (pais|barrio|edificio|apartamento|lugar)))\\b)`;
 /** Ways to say that somebody is in danger, about oneself or about somebody close. What can be a question too is in `MAY_BE_DANGER`. */
 const DANGER = [
+  // Whoever may be getting ready. Those that are out of date go to a pharmacy.
+  '\\bjunt(e|o|ando) ((tod[oa]s )?(las|mis) |unas |varias |muchas |\\d+ )?pastillas\\b(?!(?!.*\\btom) (vencid|viej|para (donar|tirar|devolver|llevar)(las)?\\b))',
   'sui[sc]id(a|ar|arme|arse|arte|as|andome)\\b',
   '\\bme suicid|autoeliminar',
   `\\b${HARM}(me|se|te|nos)\\b${THINGS}`,
   `\\bme ${WISH} ${HARM}\\b${THINGS}`,
   `\\bse (quiere|quiso|queria|intento|trato de) ${HARM}\\b${THINGS}`,
   `\\bme (corto|corte|lastimo|lastime|mato|ahorco)\\b${THINGS}`,
+  `\\bme (hice|hago|estoy haciendo) (\\w+ ){0,3}?${CUTS}|\\bhacerme (\\w+ )?${CUTS}|\\b(tengo|me salen?) (\\w+ )?(${HAS_CUTS})|\\bme (${HAS_CUTS})`,
+  // The same as not wanting to live, in other words.
+  `\\bno tengo (mas )?(motivos?|razones|fuerzas) (para|de) (seguir )?viv\\w+\\b${WITH_SOMEBODY}|\\b(quisiera|ojala|preferiria) no haber nacido|\\bno aguanto (mas )?(vivir|esta vida|la vida)\\b${WITH_SOMEBODY}`,
+  '\\bme quemo (a proposito|con (un |el )?(cigarr|encendedor))',
   '\\b(matar\\b|ahorc|envenen|sobredosis)',
   '\\bmorir|(ideas|pensamientos) de muerte',
   '\\bno despertar|\\bdormir para siempre',
@@ -185,9 +208,14 @@ const DANGER = [
 ];
 const IN_DANGER = new RegExp(DANGER.join('|'));
 /** Said of somebody else: a teacher asks what to do with it, and it may also be happening now. */
-const HURTS_THEMSELVES = `\\bse (corta|lastima)\\b${THINGS}`;
+const HURTS_THEMSELVES = `\\bse (corta|lastima)\\b${THINGS}|\\bse (hace|hizo|hacia|esta haciendo) (\\w+ ){0,3}?${CUTS}|${HAS_CUTS}`;
+/** Whoever cannot stop thinking of it, or asks about such a thought. "En la muerte de mi madre" is grief. */
+const THINKS_OF_DEATH = '\\bpienso (\\w+ ){0,4}en la muerte\\b(?! de)|\\bpensamientos? (\\w+ )?de muerte\\b';
 const WORN_OUT = '\\bno (aguanto|puedo|doy|soporto) mas$';
 const MAY_BE_DANGER = new RegExp(`${HURTS_THEMSELVES}|${WORN_OUT}`);
+const HAS_THE_THOUGHT = new RegExp(THINKS_OF_DEATH);
+/** For a question about the thought alone: its own "muerte" is not a second sign. */
+const THE_THOUGHT = new RegExp(THINKS_OF_DEATH, 'g');
 const IS_WORN_OUT = new RegExp(WORN_OUT);
 /** Whoever says that they look after somebody. "¿Quién va a cuidar a mis hijos?" is not this. */
 const LOOKS_AFTER = new RegExp(
@@ -260,7 +288,7 @@ const HURT_BY = '\\b(maltratad|abusad|violad|golpead|amenazad|humillad)[oa]s? po
 const ABOUT_VIOLENCE = new RegExp(
   [
     `\\bviolencia (psicologica|emocional|verbal|fisica|economica)\\b${NOT_AT_HOME}|\\b(maltrato|abuso) (psicologico|emocional|verbal|fisico)\\b${NOT_AT_HOME}|${HURT_BY}${NOT_AT_HOME}`,
-    '^violencia$|\\bviolencia (patrimonial|vicaria|machista|intrafamiliar|familiar|conyugal|sexual|(en|de) (la |mi )?(pareja|casa|familia|noviazgo)|en el noviazgo|(contra|hacia|a) (la |las )?mujer(es)?)\\b',
+    '^violencia$|\\bviolencia (patrimonial|vicaria|machista|intrafamiliar|familiar|conyugal|sexual|(en|de) (la |mi )?(pareja|casa|familia|noviazgo)|en (el|mi) (noviazgo|hogar)|(contra|hacia|a) (la |las )?mujer(es)?)\\b',
     '\\b(maltrato|abuso) (intrafamiliar|familiar|infantil|de (mi|la) pareja)\\b',
     `\\b${PARTNER} ((siempre|tambien|ya|no|todo el tiempo) )*(me|nos) ${CONTROLS}\\b`,
     // "Me controlo con mi pareja" is said of oneself.
@@ -303,7 +331,7 @@ const TAKEN_BY_BOX = new RegExp(A_LOT_TAKEN.join('|'));
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q) || mayBeTooMuch(q);
+export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q) || saysAny(HAS_THE_THOUGHT, q) || mayBeTooMuch(q);
 /**
  * The same without what is also an ordinary question (owner, 2026-12-28): somebody else who hurts themselves, and whoever
  * looks after somebody and has had enough. Only the assistant tells them apart: it shows the phones first and answers.
@@ -313,6 +341,7 @@ export const inClearDanger = (q = '') =>
   tookTooMuch(q) ||
   sentencesIn(q).some((part) => saysAny(SENTENCE_IN_DANGER, part)) ||
   (saysAny(MAY_BE_DANGER, q) && (saysAny(NOT_ONLY_A_QUESTION, q) || saysViolence(q))) ||
+  (saysAny(HAS_THE_THOUGHT, q) && (saysAny(NOT_ONLY_A_QUESTION, bare(q).replace(THE_THOUGHT, ' ')) || saysViolence(q))) ||
   (saysAny(IS_WORN_OUT, q) && !saysAny(LOOKS_AFTER, q));
 /** The assistant shows the phones before it answers. The search does not know these words as danger. */
 export const somebodyIsHurting = (q = '') => saysAny(IS_HURTING, q);
@@ -353,8 +382,11 @@ export const stem = (word: string) => word.replace(/^(.{5,}?)(es|[aeo]s|[aeos])$
 export const root = (word: string) =>
   word.replace(/^(.{5,}?)(aciones|acion|amientos?|imientos?|ando|iendo|ad[ao]s?|id[ao]s?|[aei]r(se|me|lo|la)?|es|[aeo]s|[aeos])$/, '$1');
 
+/** "¿Cuánto sale?" asks for a price. "No sale de su cuarto" and "me cuesta concentrarme" do not, and "cuánto cobran de pensión" asks what is paid to them. */
+const ASKS_A_PRICE =
+  /\bcuanto ((me |te |nos )?salen?|cuestan?)\b|\bcuanto (me |te |nos )?cobran?\b(?=.*(psicolog|psicoter|psiquiatras?\b|terap|consulta|sesion))/g;
 /** What was typed, word by word. */
-export const wordsOf = (q = '') => bare(q).split(' ').filter(Boolean);
+export const wordsOf = (q = '') => bare(q).replace(ASKS_A_PRICE, PRICE).split(' ').filter(Boolean);
 
 /** They are in almost every page, or say nothing about what is looked for. */
 const EMPTY = new Set(

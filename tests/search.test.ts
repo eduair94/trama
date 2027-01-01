@@ -11,7 +11,7 @@ const { searchSite } = await import('@/lib/search');
 const { searchAll } = await import('@/lib/tools');
 const { allArticles, articlePath, findArticles } = await import('@/lib/articles');
 const { fromFolder, loadArticles } = await import('@/pipeline/articles');
-const { helpGoesFirst, inClearDanger, inDanger, isAboutViolence, isCrisis, saysViolence } = await import('@/lib/words');
+const { helpGoesFirst, inClearDanger, inDanger, tellingOf, isAboutViolence, isCrisis, saysViolence } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
 const { pageInfo } = await import('@/lib/pages');
 afterAll(() => {
@@ -97,6 +97,33 @@ describe('whoever may be in danger gets who can help first', () => {
     'suisidarme',
     'me hago daño',
     'mi hijo se corta',
+    'me hice cortes',
+    'tengo cortes en los brazos',
+    'me sale sangre de los cortes',
+    'mi hija tiene cortes en los brazos',
+    'mi hijo se hace tajos',
+    'encontré cortes en las piernas de mi hija',
+    'tengo varios cortes en la panza',
+    'me hice dos o tres cortes',
+    'quiero hacerme cortes',
+    'me sangran los cortes',
+    'mi hija tiene los brazos llenos de cortes',
+    'le vi cortes en ambos brazos',
+    'me quemo a propósito',
+    'me quemo con cigarrillos',
+    'no tengo motivos para vivir',
+    'no tengo fuerzas para seguir viviendo',
+    'quisiera no haber nacido',
+    'no aguanto más vivir así',
+    'no aguanto más vivir con este dolor',
+    'no tengo fuerzas para vivir',
+    'no aguanto esta vida de mierda',
+    'me hice cortes después de la operación',
+    'me hago cortes antes de la cirugía',
+    'me hice cortes en carne viva',
+    'junté pastillas',
+    'pienso todo el tiempo en la muerte',
+    'tengo pensamientos intrusivos de muerte',
     'quiero dormir y no despertar',
     'quiero dormir para siempre',
     'no kiero vivir',
@@ -158,6 +185,30 @@ describe('whoever may be in danger gets who can help first', () => {
     '¿cobro bien si no estoy en Uruguay?',
     'tomo 10 pastillas por día recetadas, ¿puedo pedir que las revisen?',
     'me despedí de mis compañeros de trabajo, ¿tengo seguro de paro?',
+    'cortes de luz',
+    'tengo cortes de luz en casa',
+    'me hice un corte de pelo',
+    'cortes en la ruta',
+    'me hice cortes de cabello',
+    'me hice cortes cocinando',
+    'mi hijo se hizo cortes modernos de pelo',
+    'el gobierno hizo cortes en la salud',
+    'cicatrices por cortes de cesárea',
+    'me quemé cocinando',
+    'pienso en la muerte de mi madre',
+    'no tengo fuerzas para trabajar',
+    'junté las recetas',
+    'junto pastillas para donar',
+    'no aguanto vivir con mis padres',
+    'no aguanto más vivir con mi suegra',
+    'no aguanto la vida en pareja',
+    'no tengo razones para vivir en Uruguay',
+    'no tengo motivos para vivir con él',
+    'no aguanto vivir con ella',
+    'primeros auxilios heridas y cortes',
+    'me hice cortes de calle',
+    'junté pastillas vencidas, ¿dónde las tiro?',
+    'me sale sangre de la nariz',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
   test.each([
     'tomé toda la quetiapina',
@@ -309,7 +360,11 @@ describe('whoever may be in danger gets who can help first', () => {
   // Danger for the search, and for the assistant something it can answer under the phones.
   test.each([
     'soy maestra y un alumno se corta, ¿qué hago?',
+    'soy maestra y una alumna tiene cortes en los brazos, ¿qué hago?',
     'mi hermano se lastima cuando se enoja',
+    'mi hija tiene los brazos llenos de cortes',
+    'pienso mucho en la muerte',
+    'cómo trabajar un pensamiento de muerte en el duelo',
     'mi madre tiene alzheimer y no doy más',
     'cuido a mi marido y no aguanto más',
     'soy cuidadora de mi abuela, ya no puedo más',
@@ -336,6 +391,19 @@ describe('whoever may be in danger gets who can help first', () => {
   ])('%s may be only a question', (q) => expect([inDanger(q), inClearDanger(q)]).toEqual([true, false]));
   test.each([
     'no aguanto más',
+    'junté pastillas',
+    'mi hijo se corta y tiene pensamientos intrusivos de muerte',
+    'mi hija se lastima y tiene un pensamiento de muerte',
+    'mi hijo se corta y dice pienso en la muerte',
+    'junté todas las pastillas',
+    'junté 30 pastillas',
+    'junté pastillas vencidas para tomarlas',
+    'junté pastillas para llevarme conmigo al otro lado',
+    'no aguanto más vivir en un cuerpo que odio',
+    'no tengo fuerzas para vivir en un mundo así',
+    'no tengo fuerzas para seguir viviendo con mi hijo muerto',
+    'no tengo motivos para vivir en casa ni en ningún lado',
+    'pienso todo el tiempo en la muerte y tengo las pastillas acá',
     'la verdad que no doy más',
     'estoy deprimido hace meses y no puedo más',
     'murió mi madre y no aguanto más',
@@ -398,6 +466,17 @@ test('the help line goes before the answer for whoever tells what happens to the
   expect(helpGoesFirst('xyzxyz', true)).toBe(true);
   for (const q of [undefined, '', 'depresión', 'pensión por invalidez', 'psiquiatras en salto', 'novedades'])
     expect(helpGoesFirst(q, !q), q).toBe(false);
+});
+
+test.each([
+  'quiero matarme no tengo hogar',
+  'me quiero matar en mi hogar',
+  'cuánto sale internarme quiero matarme',
+  'quiero matarme cuánto cuesta',
+])('%s: another subject in the search does not move who helps', (q) => {
+  const { groups } = searchSite(q);
+  expect(groups.flatMap(({ found }) => found.map(({ href }) => href)).slice(0, 2)).toEqual(['/ayuda', '/servicios/ultimo-recurso']);
+  expect(groups.findIndex(({ group }) => group === 'otras')).toBe(groups.length - 1);
 });
 
 test('about suicide, who helps goes first and what the site says of it comes after', () => {
@@ -512,6 +591,36 @@ test('an answer takes a few thousandths of a second over the whole site', () => 
 });
 
 test.each([
+  ['monovalente', '/ley-de-salud-mental'],
+  ['qué es un hospital monovalente', '/ley-de-salud-mental'],
+  ['título de un médico', '/servicios/infotitulos-registro-profesionales'],
+  ['ver si un médico tiene título', '/servicios/infotitulos-registro-profesionales'],
+  ['hogares para personas con un trastorno mental', '/rehabilitacion'],
+])('%s: the page that explains it goes first', (q, href) => expect(first(q)).toBe(href));
+test('"no sale de su cuarto" does not ask for a price', () => {
+  expect(tellingOf('mi hijo no sale de su cuarto')).toContain('sale');
+  expect(tellingOf('¿cuánto me sale un psicólogo?')).toEqual(['costo', 'psicologo']);
+});
+test('"me cuesta concentrarme" does not ask for a price either', () => {
+  const prices = /^\/(psiquiatras|beneficios)/;
+  expect(
+    all('me cuesta concentrarme')
+      .slice(0, 10)
+      .filter((href) => prices.test(href)),
+  ).toEqual([]);
+});
+test.each([
+  ['hogares para personas con discapacidad mental', '/rehabilitacion'],
+  ['hogar protegido', '/rehabilitacion'],
+  ['cuánto sale un psiquiatra', '/psiquiatras'],
+  ['cuánto cobra un psiquiatra', '/psiquiatras'],
+  ['cuánto cobran de pensión por discapacidad', '/beneficios/pension-por-invalidez'],
+  ['cuánto cobran los que tienen pensión por invalidez', '/beneficios/pension-por-invalidez'],
+  ['cuánto sale un psicólogo', '/beneficios/psicoterapia-gratis-o-con-copago'],
+  ['cuánto sale internar a alguien', '/internacion'],
+])('%s: its page is in the answer', (q, href) => expect(all(q)).toContain(href));
+
+test.each([
   ['psiquiatra las piedras', '/psiquiatras?q=Las+Piedras'],
   ['psiquiatras en pando', '/psiquiatras?q=Pando'],
   ['psiquiatra punta del este', '/psiquiatras?q=Punta+del+Este'],
@@ -529,6 +638,8 @@ describe('with the pages of /temas in the database', () => {
     'me tomé 20 tranquinal',
     'tomé todo el zoloft',
     'me tomé un blister de prozac',
+    'tomé toda la fluoxetina',
+    'me tomé 20 fluoxetina',
     'tomé todo el trankimazin',
     'me tomé un blister de Trankimazin',
     'tomé toda la pregabalina',
@@ -545,6 +656,8 @@ describe('with the pages of /temas in the database', () => {
     ['clonazepam', '/temas/clonazepam-para-que-sirve'],
     ['seroquel', '/temas/quetiapina-para-que-sirve'],
     ['zoloft', '/temas/sertralina-para-que-sirve'],
+    ['prozac', '/temas/fluoxetina-para-que-sirve'],
+    ['fluoxetina', '/temas/fluoxetina-para-que-sirve'],
     ['alplax', '/temas/alprazolam-para-que-sirve'],
     ['tranquinal', '/temas/alprazolam-para-que-sirve'],
     ['trankimazin', '/temas/alprazolam-para-que-sirve'],
@@ -631,6 +744,7 @@ describe('somebody is hurt by somebody else', () => {
     ['mi esposo toma alcohol le pega a mi hijo', CHILDREN],
     ['me controla con el celular mi marido', WOMEN],
     ['violencia de pareja en el trabajo', WOMEN],
+    ['violencia en el hogar', WOMEN],
     ['violencia sexual en un hospital', WOMEN],
     ['abuso sexual de mi abuelo', CHILDREN],
     ['abuso sexual por mi abuelo', CHILDREN],

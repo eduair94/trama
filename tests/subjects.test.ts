@@ -6,6 +6,7 @@ import { ALSO_NAMED, PAGE_NAMES } from '@/content/also-named';
 import { BENEFITS } from '@/content/benefits';
 import { CONCERNS } from '@/content/concerns';
 import { AUDIENCES, GUIDE } from '@/content/guide';
+import { LAW_PARTS } from '@/content/law';
 import { SITUATIONS } from '@/content/situations';
 import { pathOf } from '@/lib/concerns';
 import { PAGES } from '@/lib/pages';
@@ -43,7 +44,10 @@ describe('the index from A to Z', () => {
       ...BENEFITS.map(({ slug }) => `/beneficios/${slug}`),
       ...SITUATIONS.map((situation) => guidePath(situation)),
     ]);
-    const places = new Set(Object.keys(AUDIENCES).map((id) => `/guia#${id}`));
+    const places = new Set([
+      ...Object.keys(AUDIENCES).map((id) => `/guia#${id}`),
+      ...Object.keys(LAW_PARTS).map((id) => `/ley-de-salud-mental#${id}`),
+    ]);
     for (const href of [...Object.keys(ALSO_NAMED), ...Object.keys(PAGE_NAMES)])
       expect(real.has(href) || places.has(href), href).toBe(true);
   });

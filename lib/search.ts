@@ -63,6 +63,8 @@ export const GROUPS = {
   apps: 'Apps',
   seguimiento: 'Compromisos en seguimiento',
   noticias: 'Noticias',
+  /** Only for whoever may be in danger: who helps stays together, and the other pages with those words come last. */
+  otras: 'Otras páginas con esas palabras',
 } as const;
 export type Group = keyof typeof GROUPS;
 const ORDER = Object.keys(GROUPS) as Group[];
@@ -92,17 +94,18 @@ const comparable = (text: string) => ` ${plain(text).replace(/[^a-z0-9]+/g, ' ')
 /** The other names of the index from A to Z are as good as its title. */
 const namesOf = (href: string) =>
   Object.entries(ALSO_NAMED).flatMap(([address, names]) => (address.replace(/#.*/, '') === href ? names : []));
-const entry = (group: Group, href: string, title: string, text: string | undefined, rest = ''): Entry => ({
+/** `also`: another title of the same page, such as the one that search engines show. */
+const entry = (group: Group, href: string, title: string, text: string | undefined, rest = '', also = ''): Entry => ({
   group,
   href,
   title,
   text,
-  parts: [comparable([title, ...namesOf(href)].join(' ')), comparable(text ?? ''), comparable(rest)],
+  parts: [comparable([title, also, ...namesOf(href)].join(' ')), comparable(text ?? ''), comparable(rest)],
 });
 
 /** What the pages with a fixed address say beyond their description. */
 const INSIDE: Partial<Record<PagePath, unknown>> = {
-  '/ayuda': [help.LINES, help.CARE_STEPS, help.COVERAGE, help.COMPANY, help.COMPLAINTS, help.YOUTH_CENTRES],
+  '/ayuda': [help.THE_CALL, help.LINES, help.CARE_STEPS, help.COVERAGE, help.COMPANY, help.COMPLAINTS, help.YOUTH_CENTRES],
   '/guia': GUIDE,
   '/ley-de-salud-mental': LAW_PARTS,
   '/consulta': visit,
@@ -113,7 +116,7 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/rehabilitacion': [access.CHEAPER, access.DENIED, 'precio barato beca becas arancel convenio'],
   '/trabajar-con-un-trastorno': [employment, 'empleo laburo portal bolsa de trabajo inclusion laboral discapacidad psicosocial'],
   '/trabajo': [PROFESSIONS, JOB_KINDS, 'empleo laburo llamado concurso vacante suplencia cargo puesto oferta laboral bolsa de trabajo'],
-  '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista'],
+  '/internacion': [ADMISSION, CENTRES.map(({ agreements }) => agreements.map(({ provider }) => provider)), 'convenio mutualista costo'],
 };
 
 const build = (): Entry[] => [
@@ -171,7 +174,14 @@ const build = (): Entry[] => [
     );
   }),
   ...SERVICES.map((service) =>
-    entry('servicios', `/servicios/${service.slug}`, service.name, sentenceOf(service), `${wordsIn(service)} ${KINDS[service.kind].label}`),
+    entry(
+      'servicios',
+      `/servicios/${service.slug}`,
+      service.name,
+      sentenceOf(service),
+      `${wordsIn(service)} ${KINDS[service.kind].label}`,
+      service.searchTitle,
+    ),
   ),
   ...BENEFITS.map((benefit) =>
     entry(
@@ -426,8 +436,13 @@ function answerTo(q: string): Answer {
   if (!danger) help.push(help.shift()!);
   const first = new Set(help.flatMap(({ found }) => found.map(({ href }) => href)));
   const others = groups
-    .map((part) => ({ ...part, found: part.found.filter(({ href }) => !first.has(href) && !(danger && isNotNow(href))) }))
-    .filter(({ found }) => found.length);
+    .map((part) => ({
+      ...part,
+      group: danger && part.group === 'paginas' ? ('otras' as const) : part.group,
+      found: part.found.filter(({ href }) => !first.has(href) && !(danger && isNotNow(href))),
+    }))
+    .filter(({ found }) => found.length)
+    .sort((a, b) => Number(a.group === 'otras') - Number(b.group === 'otras'));
   const together = [
     ...help.map((part) => ({ ...part, found: [...part.found, ...(others.find(({ group }) => group === part.group)?.found ?? [])] })),
     ...others.filter(({ group }) => !help.some((part) => part.group === group)),
