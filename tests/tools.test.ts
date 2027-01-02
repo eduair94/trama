@@ -322,11 +322,25 @@ test('the box of the header sees danger in all that was typed, and takes anythin
   const { found } = await urgent.json();
   const paths = found.map(({ href }: { href: string }) => href);
   expect(paths[0]).toBe('/ayuda');
+  expect(new Set(paths).size).toBe(paths.length);
+  expect(paths.length).toBeLessThanOrEqual(8);
   expect(paths).toContain('/que-hacer/consumio-de-mas');
   expect(paths).not.toContain('/tratamientos/medicamentos');
   const late = 'Estuve preguntando por la psicoterapia de mi madre y vivimos lejos del centro de salud. Ahora me quiero morir';
   const indexed = await type(JSON.stringify({ q: late }));
   expect((await indexed.json()).found[0].href).toBe('/ayuda');
+  // The phone is also shown for ordinary personal questions. Only danger changes what Enter opens.
+  const ending = ' soy una carga';
+  const atLimit = 'a'.repeat(300 - ending.length) + ending;
+  const answers = await Promise.all(
+    [atLimit, '¿Cómo me atiendo con mi prestador?', 'me quiero morri', atLimit].map(async (q) =>
+      (await type(JSON.stringify({ q }))).json(),
+    ),
+  );
+  expect(answers.map(({ urgent }) => Boolean(urgent))).toEqual([true, false, true, true]);
+  expect(answers[1].help).toBe(true);
+  expect(answers[2].instead).toBeUndefined();
+  expect(answers[0]).toEqual(answers[3]);
   // With a letter wrong something is found: the help line stays, and it says for which words.
   for (const [q, instead] of [
     ['sucidio', 'suicidio'],

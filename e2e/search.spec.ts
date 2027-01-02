@@ -11,6 +11,30 @@ test('from the front page to the page of a topic', async ({ page }) => {
   await expect(page).toHaveURL(/\/trastornos\/ansiedad/);
 });
 
+test('a long search shows the same count as the full list of works', async ({ page }) => {
+  const q = 'jornadas investigadores investigacion profesional psicologia encuentro mercosur internacional';
+  await visit(page, `/buscar?${new URLSearchParams({ q })}`);
+  await expect(page.getByRole('searchbox')).toHaveValue(q);
+  const more = page.getByRole('link', { name: /^Ver los \d+ trabajos$/ });
+  const count = (await more.innerText()).match(/\d+/)![0];
+  await more.click();
+  await expect(page.locator('main [role=status]')).toHaveText(new RegExp(`^${count} trabajos,`));
+  await expect(page.getByRole('searchbox')).toHaveAttribute('maxlength', '80');
+});
+
+test('a full phone search keeps the last words without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 720 } });
+  const end = ' soy una carga';
+  const q = 'a'.repeat(300 - end.length) + end;
+  await page.goto('/');
+  await page.getByRole('searchbox').fill(q);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main .entry a').first()).toHaveAttribute('href', '/ayuda');
+  await expect(page.locator('main h1')).toHaveText('Buscar en Trama');
+  await expect(page.getByRole('searchbox')).toHaveValue(q);
+  await page.close();
+});
+
 test('a surname that only signs works finds them, though it looks like a misspelling', async ({ page }) => {
   await page.goto('/buscar?q=m%C3%ADguez');
   await expect(page.getByRole('status')).toContainText(/\d+ trabajos? (de investigación )?con «míguez»|\d+ resultados? con «míguez»/);

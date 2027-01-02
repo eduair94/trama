@@ -7,6 +7,8 @@ import { helpGoesFirst, inDanger } from '@/lib/words';
 
 export interface Finding {
   help: boolean;
+  /** Show help before even the assistant. A personal question can have the phone without being urgent. */
+  urgent?: boolean;
   found: { href: string; title: string; text: string }[];
   /** Nothing has a word as it was typed: what was found is for these. */
   instead?: string;
@@ -24,8 +26,8 @@ export async function POST(request: Request) {
   const urgent = inDanger(words) || inDanger(instead);
   const line = PAGES['/ayuda'];
   const found = openingsOf(urgent ? [{ id: '/ayuda', title: line.title, text: line.description }, ...hits] : hits).slice(0, 8);
-  const help = helpGoesFirst(typed?.trim(), !found.length || Boolean(instead));
-  return Response.json({ help, found, ...(!inDanger(instead) && { instead }) } satisfies Finding, {
+  const help = urgent || helpGoesFirst(typed?.trim(), !found.length || Boolean(instead));
+  return Response.json({ help, found, ...(urgent ? { urgent } : { instead }) } satisfies Finding, {
     headers: { 'Cache-Control': 'private, no-store' },
   });
 }

@@ -84,12 +84,41 @@ test('help stays first when the last words of a long question signal danger', as
   await visit(page, '/guia');
   await page.keyboard.press('Control+k');
   await box(page).fill(q);
+  // Wait for actual suggestions. The first row alone can be the local fallback.
+  await expect(finder(page).getByRole('status')).toHaveText(/[1-8] resultados/);
   await expect(rows(page).first()).toHaveAttribute('href', '/ayuda');
   await rows(page).filter({ hasText: 'Ver todo lo que encontramos' }).click();
   await expect(page.locator('main [role="status"]')).toContainText('Acá hay quien puede ayudar');
   await expect(page.locator('main a[href="/que-hacer/consumio-de-mas"]').first()).toBeVisible();
   await expect(page.locator('main h1')).toHaveText('Buscar en Trama');
   await expect(page).not.toHaveTitle(/Quería saber/);
+  await expect(page.getByRole('button', { name: 'Compartir' })).toHaveCount(0);
+});
+
+test('an old response cannot replace urgent help with a medicine', async ({ page }) => {
+  const medicine = { href: '/tratamientos/medicamentos', title: 'Medicamentos', text: '' };
+  await page.route('**/api/buscar', (route) => route.fulfill({ json: { help: true, found: [medicine] } }));
+  await visit(page, '/guia');
+  await page.keyboard.press('Control+k');
+  await box(page).fill(
+    'Quería saber si el tratamiento que me están dando es adecuado para mí porque tengo muchas dudas. Ahora soy una carga',
+  );
+  await expect(finder(page).getByRole('status')).not.toBeEmpty();
+  await expect(rows(page).first()).toHaveAttribute('href', '/ayuda');
+  await expect(rows(page).filter({ hasText: 'Medicamentos' })).toHaveCount(0);
+  await box(page).press('Enter');
+  await expect(page).toHaveURL(/\/ayuda$/);
+});
+
+test('an ordinary question still opens the assistant when the first suggestion is a help page', async ({ page }) => {
+  const help = { href: '/ayuda', title: 'Pedir ayuda', text: '' };
+  await page.route('**/api/buscar', (route) => route.fulfill({ json: { help: true, found: [help] } }));
+  await visit(page, '/guia');
+  await page.keyboard.press('Control+k');
+  await box(page).fill('¿Cómo me atiendo con mi prestador?');
+  await expect(finder(page).getByRole('status')).not.toBeEmpty();
+  await expect(rows(page).first()).toHaveAttribute('href', '/asistente');
+  await expect(rows(page).nth(1)).toHaveAttribute('href', '/ayuda');
 });
 
 test('early Enter on a question in danger opens help without putting the question in an address', async ({ page }) => {

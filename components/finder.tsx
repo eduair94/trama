@@ -4,7 +4,7 @@ import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import type { Finding } from '@/app/api/buscar/route';
 import { NATIONAL_LINE } from '@/content/help';
 import { leaveQuestion } from '@/lib/chats';
@@ -95,9 +95,8 @@ export function Finder({ className }: { className?: string }) {
     };
   }, [q]);
 
-  // Enter can arrive before the first request. Use the same rule here and keep the phone visible even offline.
-  const urgent = !known && Boolean(q) && inDanger(q);
-  const helpFirst = urgent || (known?.help && known.found[0]?.href === '/ayuda');
+  // Enter can precede the request. The server also knows when a spelling correction signals danger.
+  const urgent = useMemo(() => inDanger(q), [q]) || known?.urgent;
   const everything: Way = {
     href: `/buscar?${new URLSearchParams({ q })}`,
     title: urgent || (known?.help && known.found.length) ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
@@ -108,9 +107,9 @@ export function Finder({ className }: { className?: string }) {
     text: q ? 'Con lo que escribiste' : 'Contesta con lo que publica el sitio',
     question: q,
   };
-  // What was found for the letters before stays while the next ones are looked for: the list does not flicker.
-  const found = urgent ? [USUAL[0]!] : (finding?.found ?? []);
-  const ways = !q ? [...USUAL, ask] : isQuestion(q) && !helpFirst ? [ask, ...found, everything] : [...found, everything, ask];
+  // Old servers read only the first 80 characters. Neither their results nor a previous query can override local help.
+  const found = urgent && !known?.urgent ? [USUAL[0]!] : (finding?.found ?? []);
+  const ways = !q ? [...USUAL, ask] : isQuestion(q) && !urgent ? [ask, ...found, everything] : [...found, everything, ask];
 
   const leave = (way: Way) => {
     if (way.question) leaveQuestion(way.question);
@@ -187,10 +186,10 @@ export function Finder({ className }: { className?: string }) {
                   </div>
                 )}
                 <p role="status" className="sr-only">
-                  {q && known && (known.found.length ? `${known.found.length} resultados` : 'No encontramos nada con esas palabras')}
+                  {q && known && (found.length ? `${found.length} resultados` : 'No encontramos nada con esas palabras')}
                 </p>
-                {q && known?.instead && <p className="px-3 py-2 wrap-anywhere">Lo que encontramos con «{known.instead}»:</p>}
-                {q && known && !known.found.length && <p className="px-3 py-2">No encontramos nada con esas palabras.</p>}
+                {q && !urgent && known?.instead && <p className="px-3 py-2 wrap-anywhere">Lo que encontramos con «{known.instead}»:</p>}
+                {q && known && !found.length && <p className="px-3 py-2">No encontramos nada con esas palabras.</p>}
                 <Autocomplete.List aria-label="Resultados">
                   {(way: Way) => (
                     <Autocomplete.Item
