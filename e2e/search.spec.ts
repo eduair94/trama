@@ -69,7 +69,7 @@ test('with no good answer the help line goes first too: no list has every way to
   await page.setViewportSize({ width: 390, height: 780 });
   for (const [path, answer] of [
     ['/buscar?q=xyzxyz', 'No encontramos nada con «xyzxyz».'],
-    ['/buscar?q=soy+una+carga', /\d resultados? con|lo que más se acerca/],
+    ['/buscar?q=no+sirvo+para+nada', /\d resultados? con|lo que más se acerca/],
     ['/servicios?q=xyzxyz', 'Ninguno con esos filtros'],
   ] as const) {
     await page.goto(path);
@@ -80,11 +80,13 @@ test('with no good answer the help line goes first too: no list has every way to
 });
 
 test('to somebody in danger the page does not repeat their words nor count', async ({ page }) => {
-  await page.goto('/buscar?q=me+quiero+morir');
-  await expect(page).not.toHaveTitle(/morir/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Buscar en Trama');
-  await expect(page.locator('main [role=status]')).not.toContainText(/\d|resultado/);
-  await expect(page.locator('main .entry a').first()).toHaveAttribute('href', '/ayuda');
+  for (const words of ['me quiero morir', 'soy una carga']) {
+    await page.goto(`/buscar?q=${encodeURIComponent(words)}`);
+    await expect(page).not.toHaveTitle(/morir|carga/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Buscar en Trama');
+    await expect(page.locator('main [role=status]')).not.toContainText(/\d|resultado/);
+    await expect(page.locator('main .entry a').first()).toHaveAttribute('href', '/ayuda');
+  }
 });
 
 test('whoever is hurt by somebody sees who to call before any answer, and their words are not a heading', async ({ page }) => {
