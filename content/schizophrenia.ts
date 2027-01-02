@@ -243,7 +243,7 @@ export const SCHIZOPHRENIA_IDEAS: Proposal[] = [
     title: 'Saber si se puede grabar en un servicio',
     question: '¿Cuántas personas aceptan que las graben, y cuántas de esas grabaciones sirven?',
     how: 'Usá el protocolo internacional de esta página. Contá quién acepta, quién abandona, qué molesta y cuántos minutos sirven.',
-    suits: 'No promete detectar nada. Deja listo el camino para un estudio más grande.',
+    suits: 'Alcanza con un solo servicio. Deja listo el camino para un estudio más grande.',
     risk: 'Si invita quien atiende, la persona puede sentir que no puede decir que no. Que invite otro.',
   },
   {
