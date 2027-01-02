@@ -193,25 +193,43 @@ export const AT_RISK: Said = {
   from: ['simon-riesgo-2011'],
 };
 
+/** What each question is about: the page gives it a drawing. */
+export type AskedAbout = 'grabaciones' | 'diagnostico' | 'comparacion' | 'cantidad' | 'programa' | 'guardado' | 'aviso' | 'empresa';
 /** What to ask whoever offers the thesis, before a yes. */
-export const BEFORE_YES: { ask: string; why: string }[] = [
+export const BEFORE_YES: { about: AskedAbout; ask: string; why: string }[] = [
   {
+    about: 'grabaciones',
     ask: '¿Las grabaciones ya existen?',
     why: 'Pedí ver el consentimiento que firmó cada persona. Tiene que permitir este uso, no sólo la atención.',
   },
   {
+    about: 'diagnostico',
     ask: '¿Quién hizo el diagnóstico, y cómo?',
     why: 'Lo mejor es una entrevista estructurada, hecha por alguien que no ve el resultado del programa.',
   },
-  { ask: '¿Con quién se compara?', why: 'Si son sólo personas sanas, el trabajo no responde la duda de una consulta.' },
-  { ask: '¿Cuántas personas hay?', why: 'Preguntá por personas, no por videos ni por minutos.' },
-  { ask: '¿Quién se ocupa del programa?', why: 'Hace falta alguien con experiencia en datos. Que su tiempo esté escrito en el proyecto.' },
   {
+    about: 'comparacion',
+    ask: '¿Con quién se compara?',
+    why: 'Si son sólo personas sanas, el trabajo no responde la duda de una consulta.',
+  },
+  { about: 'cantidad', ask: '¿Cuántas personas hay?', why: 'Preguntá por personas, no por videos ni por minutos.' },
+  {
+    about: 'programa',
+    ask: '¿Quién se ocupa del programa?',
+    why: 'Hace falta alguien con experiencia en datos. Que su tiempo esté escrito en el proyecto.',
+  },
+  {
+    about: 'guardado',
     ask: '¿Dónde se guardan los videos y cuándo se borran?',
     why: 'Una cara identifica a la persona. Preguntá también quién puede ver los videos.',
   },
-  { ask: '¿Qué pasa si el programa marca a alguien?', why: 'Tiene que estar decidido quién se lo dice, cuándo y qué atención recibe.' },
   {
+    about: 'aviso',
+    ask: '¿Qué pasa si el programa marca a alguien?',
+    why: 'Tiene que estar decidido quién se lo dice, cuándo y qué atención recibe.',
+  },
+  {
+    about: 'empresa',
     ask: '¿Hay una empresa o un producto detrás?',
     why: 'Acordá por escrito quién firma y que podés publicar aunque el resultado sea malo.',
   },
@@ -342,38 +360,58 @@ export const SPEECH_IN_SPANISH: Said = {
 };
 
 /** What was done in Uruguay and close to it. */
-export const NEARBY: Said[] = [
+export const NEARBY: { id: string; place: string; said: Said[] }[] = [
   {
-    text: 'Uruguay: un equipo de la Facultad de Ciencias estudió el desorden del habla en la esquizofrenia con modelos de computadora. Publicó en 2007, 2011 y 2014. Son sobre todo trabajos teóricos. Sus resúmenes no dicen que usen habla de Uruguay.',
-    from: ['mizraji-habla-2007', 'cabana-discurso-2011', 'valle-lisboa-lenguaje-2014'],
+    id: 'cerca-uruguay',
+    place: 'Uruguay',
+    said: [
+      {
+        text: 'Un equipo de la Facultad de Ciencias estudió el desorden del habla en la esquizofrenia con modelos de computadora. Publicó en 2007, 2011 y 2014. Son sobre todo trabajos teóricos. Sus resúmenes no dicen que usen habla de Uruguay.',
+        from: ['mizraji-habla-2007', 'cabana-discurso-2011', 'valle-lisboa-lenguaje-2014'],
+      },
+    ],
   },
   {
-    text: 'Chile: un programa separó a personas con esquizofrenia crónica de personas sanas por su habla en español. El acierto fue de 80,97 %. Las personas sanas tenían más años de estudio, y eso pudo influir.',
-    from: ['figueroa-espanol-2022'],
+    id: 'cerca-chile',
+    place: 'Chile',
+    said: [
+      {
+        text: 'Un programa separó a personas con esquizofrenia crónica de personas sanas por su habla en español. El acierto fue de 80,97 %. Las personas sanas tenían más años de estudio, y eso pudo influir.',
+        from: ['figueroa-espanol-2022'],
+      },
+      {
+        text: 'El programa Whisper pasó a texto entrevistas psiquiátricas en español, con un error de 7,80 % de las palabras.',
+        from: ['garcia-molina-whisper-2025'],
+      },
+    ],
   },
   {
-    text: 'Chile: el programa Whisper pasó a texto entrevistas psiquiátricas en español, con un error de 7,80 % de las palabras.',
-    from: ['garcia-molina-whisper-2025'],
+    id: 'cerca-brasil',
+    place: 'Brasil',
+    said: [
+      {
+        text: 'Un programa separó por la cara a 58 personas en riesgo de 70 sanas. El acierto fue de 85 %, promediado entre los dos grupos. Se probó sólo con partes de esas mismas personas.',
+        from: ['loch-cara-riesgo-2023'],
+      },
+      {
+        text: 'Un equipo analizó videos de 50 personas en riesgo y las siguió 22,8 meses en promedio. De ellas, 29 tuvieron un trastorno psiquiátrico y sólo 9 una psicosis. La cara anticipó cualquier trastorno con 66 % de sensibilidad y 76 % de especificidad.',
+        from: ['loch-cara-seguimiento-2026'],
+      },
+      {
+        text: 'Un programa separó a 8 personas con esquizofrenia de 8 con manía por la forma de unir las palabras. Son muy pocas personas.',
+        from: ['mota-grafos-2012'],
+      },
+    ],
   },
   {
-    text: 'Brasil: un programa separó por la cara a 58 personas en riesgo de 70 sanas. El acierto fue de 85 %, promediado entre los dos grupos. Se probó sólo con partes de esas mismas personas.',
-    from: ['loch-cara-riesgo-2023'],
-  },
-  {
-    text: 'Brasil: un equipo analizó videos de 50 personas en riesgo y las siguió 22,8 meses en promedio. De ellas, 29 tuvieron un trastorno psiquiátrico y sólo 9 una psicosis.',
-    from: ['loch-cara-seguimiento-2026'],
-  },
-  {
-    text: 'En ese estudio, la cara anticipó cualquier trastorno con 66 % de sensibilidad y 76 % de especificidad.',
-    from: ['loch-cara-seguimiento-2026'],
-  },
-  {
-    text: 'Brasil: un programa separó a 8 personas con esquizofrenia de 8 con manía por la forma de unir las palabras. Son muy pocas personas.',
-    from: ['mota-grafos-2012'],
-  },
-  {
-    text: 'Diez centros del mundo, uno de ellos en Chile, juntaron la voz de 453 pacientes.',
-    from: ['he-habla-diez-centros-2026'],
+    id: 'cerca-varios-paises',
+    place: 'Varios países',
+    said: [
+      {
+        text: 'Diez centros del mundo, uno de ellos en Chile, juntaron la voz de 453 pacientes.',
+        from: ['he-habla-diez-centros-2026'],
+      },
+    ],
   },
 ];
 /** The permissions are in the page of the thesis: here goes what a recording adds to them. */

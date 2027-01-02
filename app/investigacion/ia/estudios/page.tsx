@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { AI_TRAIL, AiPages, MapBox, StudyList } from '@/components/ai';
+import { AI_TRAIL, AiPages, MapBox, StudyList, TestedLegend } from '@/components/ai';
 import { Filters } from '@/components/filters';
 import { Columns, Heading, Inside, Pager, Small } from '@/components/ui';
 import {
@@ -78,12 +78,15 @@ export default async function Studies({ searchParams }: { searchParams: Search }
           action={STUDIES_PATH}
           filters={filters}
           addressOf={studiesAddress}
-          search={{ label: 'Título, primer autor o revista', example: 'eye tracking, smartphone, Dawson…' }}
+          search={{ label: 'Título, primer autor o revista', example: 'eye tracking, Dawson…' }}
           questions={QUESTIONS}
         />
-        <Small muted role="status" className="my-4 border-t border-hair pt-4">
-          {plural(studies.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.
-        </Small>
+        <div className="stack my-4 border-t border-hair pt-4">
+          <Small muted role="status">
+            {plural(studies.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.
+          </Small>
+          <TestedLegend />
+        </div>
         {studies.length ? (
           <StudyList studies={studies.slice((page - 1) * SIZE, page * SIZE)} />
         ) : (
