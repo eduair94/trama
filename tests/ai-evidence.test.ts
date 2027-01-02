@@ -52,7 +52,7 @@ const ABOUT_SCHIZOPHRENIA: Said[] = [
   ...ill.RECORDING.flatMap(({ why }) => why ?? []),
   ...ill.SCHIZOPHRENIA_DATASETS.map(({ has, from }) => ({ text: has, from: [from] })),
   ill.SPEECH_IN_SPANISH,
-  ...ill.NEARBY,
+  ...ill.NEARBY.flatMap(({ said }) => said),
   ...ill.RECORDING_LAW,
   ill.NOT_READY,
 ];

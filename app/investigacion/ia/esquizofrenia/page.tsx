@@ -1,12 +1,11 @@
-import { AI_TRAIL, AiPages, Items, ProposalList, ProvenSteps, SaidList } from '@/components/ai';
+import { AI_TRAIL, AiPages, ByPlace, Items, ProposalList, ProvenSteps, SaidList } from '@/components/ai';
 import { HelpBox, PageIndex, Report, Unknowns } from '@/components/blocks';
 import { Snippet } from '@/components/copy';
-import { PatternFiles } from '@/components/schizophrenia';
-import { Table } from '@/components/table';
-import { Box, Bullets, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Row, Section, Sources } from '@/components/ui';
+import { Narrowing, Portion } from '@/components/figures';
+import { AskFirst, PatternFiles, SignalList } from '@/components/schizophrenia';
+import { Box, Bullets, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Section, Sources } from '@/components/ui';
 import {
   AT_RISK,
-  BEFORE_YES,
   NEARBY,
   NOT_READY,
   RECORDING,
@@ -16,8 +15,6 @@ import {
   SCHIZOPHRENIA_DATASETS,
   SCHIZOPHRENIA_IDEAS,
   SCHIZOPHRENIA_UNKNOWNS,
-  SIGNAL_FACTS,
-  SIGNALS,
   SPEECH_IN_SPANISH,
   TOGETHER,
   TRAPS,
@@ -27,7 +24,6 @@ import { staticMetadata } from '@/lib/metadata';
 import { PAGES } from '@/lib/pages';
 import {
   ALL,
-  BY_SIGNAL,
   CATALOGUE,
   GUIDE_PATH,
   LATIN_COUNT,
@@ -41,7 +37,7 @@ import {
 import { EXAMPLE, inPeople, outcomeOf } from '@/lib/screening';
 import { absolute } from '@/lib/site';
 import { patternsData } from '@/lib/structured';
-import { decimal, thousands } from '@/lib/text';
+import { decimal, thousands, tied } from '@/lib/text';
 
 export const metadata = staticMetadata(GUIDE_PATH);
 
@@ -108,9 +104,15 @@ export default function SchizophreniaGuide() {
         }
       >
         <Section id="en-corto" title={SECTIONS['en-corto']}>
+          <Narrowing
+            steps={[
+              { value: ALL.works, text: 'estudios encontramos.' },
+              { value: ALL.programs, text: 'de ellos prueban un programa.' },
+              { value: ALL.elsewhere, text: 'dicen en su resumen que lo probaron con personas de otro lugar.' },
+            ]}
+          />
           <Bullets
             items={[
-              `Encontramos ${ALL.works} estudios. De ellos, ${ALL.programs} prueban un programa. Sólo ${ALL.elsewhere} dicen en su resumen que lo probaron con personas de otro lugar.`,
               `Una cámara también graba sonido. ${TOGETHER_COUNT} estudios juntan la imagen con la voz o con las palabras.`,
               'El remedio, la edad o el lugar de la grabación pueden engañar al programa.',
               'Lo que más falta no es otro programa. Falta probar bien los que ya existen y saber qué los engaña.',
@@ -125,14 +127,7 @@ export default function SchizophreniaGuide() {
         </Section>
         <Section id="antes-de-aceptar" title={SECTIONS['antes-de-aceptar']}>
           <p className="max-w-text">Hacé estas preguntas antes de decir que sí. Son un consejo nuestro.</p>
-          <ul className="grid gap-x-8 sm:grid-cols-2">
-            {BEFORE_YES.map(({ ask, why }) => (
-              <Row key={ask} compact>
-                <h3 className="text-h3">{ask}</h3>
-                <p>{why}</p>
-              </Row>
-            ))}
-          </ul>
+          <AskFirst />
         </Section>
         <Section id="ideas" title={SECTIONS.ideas}>
           <Bullets items={SCHIZOPHRENIA_ADVICE} />
@@ -143,43 +138,11 @@ export default function SchizophreniaGuide() {
           </p>
         </Section>
         <Section id="senales" title={SECTIONS.senales}>
-          <Table
-            caption="Estudios que encontramos, según lo que miden"
-            columns={[
-              { label: 'Señal', text: true },
-              { label: 'Estudios' },
-              { label: 'Prueban un programa' },
-              { label: 'Con personas de otro lugar' },
-            ]}
-            rows={BY_SIGNAL.map(({ signal, works, programs, elsewhere }) => [SIGNALS[signal], works, programs, elsewhere])}
-          />
           <p className="max-w-text">
-            Un estudio puede medir más de una señal. {WITH_IMAGE.works} miden algo que se ve. Abrí cada señal para saber qué se encontró.
+            Contamos lo que dicen los resúmenes. Cada barra son los estudios de una señal. Su primer tramo son los que prueban un programa.
+            Un estudio puede medir más de una señal. {WITH_IMAGE.works} miden algo que se ve.
           </p>
-          <ul className="space-y-2">
-            {BY_SIGNAL.map(({ signal, works }) => (
-              <li key={signal}>
-                <Details
-                  id={signal}
-                  summary={
-                    <span>
-                      <h3 className="text-h3">{SIGNALS[signal]}</h3>
-                      <span className="mt-1 block font-normal">{SIGNAL_FACTS[signal].measures}</span>
-                    </span>
-                  }
-                >
-                  <div className="stack">
-                    <SaidList said={SIGNAL_FACTS[signal].said} />
-                    <p>
-                      <Inside href={patternsAddress({ senal: signal })} alone>
-                        Ver los {works} estudios
-                      </Inside>
-                    </p>
-                  </div>
-                </Details>
-              </li>
-            ))}
-          </ul>
+          <SignalList />
           <SaidList said={TOGETHER} />
           <p>
             <Inside href={patternsAddress({ marca: 'juntas' })} alone>
@@ -203,18 +166,22 @@ export default function SchizophreniaGuide() {
                     </span>
                   }
                 >
-                  <p className="max-w-text">{said.text}</p>
-                  <Sources sources={sourcesOf(said.from)} />
+                  <div className="stack">
+                    <p className="max-w-text">{tied(said.text)}</p>
+                    <Sources sources={sourcesOf(said.from)} />
+                  </div>
                 </Details>
               </li>
             ))}
           </ul>
           <h3 className="text-h3">Aunque acierte, la mayoría de los avisos puede estar mal</h3>
           <p className="max-w-text">
-            Supongamos un programa con {TRIED.sensitivity} % de sensibilidad y {TRIED.specificity} % de especificidad. Lo usamos con{' '}
-            {thousands(EXAMPLE)} personas, y {warnings.found + warnings.missed} tienen el trastorno. Daría {warnings.warned} avisos, y sólo{' '}
-            {warnings.found} serían correctos.
+            Supongamos un programa con {TRIED.sensitivity}&nbsp;% de sensibilidad y {TRIED.specificity}&nbsp;% de especificidad. Lo usamos
+            con {thousands(EXAMPLE)} personas, y {warnings.found + warnings.missed} tienen el trastorno. Cada punto es un aviso.
           </p>
+          <Portion figure={`${warnings.found} de ${warnings.warned}`} of={warnings.warned} filled={warnings.found}>
+            avisos serían correctos.
+          </Portion>
           <p>
             <Inside href={CALCULATOR} alone>
               Cambiar los números en la calculadora
@@ -245,7 +212,7 @@ export default function SchizophreniaGuide() {
           <SaidList said={[SPEECH_IN_SPANISH]} />
         </Section>
         <Section id="cerca" title={SECTIONS.cerca}>
-          <SaidList said={NEARBY} />
+          <ByPlace places={NEARBY} />
           <p>
             <Inside href={patternsAddress({ marca: 'america-latina' })} alone>
               Ver los {LATIN_COUNT} estudios firmados desde América Latina

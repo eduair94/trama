@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { AiPages } from '@/components/ai';
+import { AiPages, TestedLegend } from '@/components/ai';
 import { HelpBox } from '@/components/blocks';
 import { Filters } from '@/components/filters';
 import { PatternFiles, PatternList, PATTERNS_TRAIL, PatternsWorth } from '@/components/schizophrenia';
@@ -84,12 +84,15 @@ export default async function PatternStudies({ searchParams }: { searchParams: S
           action={PATTERNS_PATH}
           filters={filters}
           addressOf={patternsAddress}
-          search={{ label: 'Título, autor, revista o resultado', example: 'smartphone, Corcoran, antipsicótico…' }}
+          search={{ label: 'Título, autor, revista o resultado', example: 'mirada, Corcoran…' }}
           questions={QUESTIONS}
         />
-        <Small muted role="status" className="my-4 border-t border-hair pt-4">
-          {plural(studies.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.
-        </Small>
+        <div className="stack my-4 border-t border-hair pt-4">
+          <Small muted role="status">
+            {plural(studies.length, 'trabajo', 'trabajos')}, del más nuevo al más antiguo.
+          </Small>
+          <TestedLegend />
+        </div>
         {studies.length ? (
           <PatternList studies={studies.slice((page - 1) * SIZE, page * SIZE)} />
         ) : (

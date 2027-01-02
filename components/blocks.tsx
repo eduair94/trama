@@ -344,6 +344,23 @@ export const Needs = ({ needs }: { needs: readonly Need[] }) => (
   </ul>
 );
 
+/** One thing to look at: its drawing, what it is in a few words, and a sentence or two about it. */
+export type Point = readonly [icon: LucideIcon, title: string, text: string];
+/** Several of them on one sheet, to go through one by one. Nothing in it is pressed. Give it an even number. */
+export const Points = ({ points }: { points: Point[] }) => (
+  <ul className="grid grid-cols-1 gap-x-8 overflow-hidden rounded-card border border-hair bg-surface px-5 min-[40rem]:usual-letters:grid-cols-2">
+    {points.map(([Icon, title, text]) => (
+      <li key={title} className="-mt-px grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 border-t border-hair py-4">
+        <Icon aria-hidden="true" className="size-[min(1.5rem,32px)]" strokeWidth={2} />
+        <div className="space-y-1">
+          <h3 className="text-h3">{title}</h3>
+          <p>{text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+);
+
 /** Opens the contact form with the page it is about already written. */
 export const Report = ({ about, alone, children }: { about: string; alone?: boolean; children: ReactNode }) => (
   <Inside href={`/contacto?sobre=${encodeURIComponent(about)}`} alone={alone}>
