@@ -8,7 +8,7 @@ import { all, get } from './db';
  */
 
 /** A link, `[words](address)`, or a source, `[^name]`, in a text of an article. Whoever looks for either uses this one. */
-export const MARKED = /\[[^\]]+\]\([^)\s]+\)|\[\^[a-z0-9-]+\]/g;
+export const MARKED = /\[[^[\]]+\]\([^)\s]+\)|\[\^[a-z0-9-]+\]/g;
 
 export const CATEGORIES = {
   atencion: { label: 'Cómo atenderse', about: 'A quién consultar, dónde, cuánto cuesta y qué te corresponde.' },
