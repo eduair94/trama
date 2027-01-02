@@ -39,7 +39,6 @@ export function tellingMedicines(texts: string[]): { tell: Tell; some: boolean }
   const pieces = namingMedicines(once);
   const shown = new Map(once.map((text, index) => [text, pieces[index]!]));
   return {
-    // eslint-disable-next-line react/display-name
     tell: (text) => <Pieces of={shown.get(text) ?? [text]} />,
     some: pieces.flat().some((piece) => typeof piece === 'object'),
   };
