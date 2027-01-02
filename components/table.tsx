@@ -160,11 +160,12 @@ export function Table({
                             side(index) === 'text-left' && 'text-left',
                           )}
                         >
-                          {columns[index]!.label}
+                          {/* A long word with the letters twice as big is wider than a phone. */}
+                          <span className="min-w-0 carded:wrap-anywhere">{columns[index]!.label}</span>
                           <Arrow aria-hidden="true" className={cx('size-4 shrink-0', !sorted && 'text-muted')} />
                         </button>
                       ) : (
-                        <span className="block px-4 py-2.5 font-bold">{columns[index]!.label}</span>
+                        <span className="block px-4 py-2.5 font-bold carded:wrap-anywhere">{columns[index]!.label}</span>
                       )}
                     </th>
                   );
@@ -199,7 +200,7 @@ export function Table({
                     side(index),
                     cards
                       ? 'carded:border-0 carded:bg-transparent! carded:p-0'
-                      : 'carded:max-w-full carded:border-0 carded:bg-transparent! carded:py-0 carded:wrap-break-word',
+                      : 'carded:max-w-full carded:border-0 carded:bg-transparent! carded:py-0 carded:wrap-anywhere',
                   );
                   return index ? (
                     <td
