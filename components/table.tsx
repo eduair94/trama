@@ -184,7 +184,12 @@ export function Table({
                 cards && 'carded:mt-2 carded:rounded-card carded:border carded:border-hair carded:bg-surface carded:px-4 carded:py-3',
               )}
             >
-              <tr role="row" className={cards ? 'carded:block' : cx(PAIR, place > 0 && 'carded:border-t carded:border-hair')}>
+              <tr
+                role="row"
+                className={
+                  cards ? 'carded:block' : cx(PAIR, 'carded:gap-y-1 carded:py-3', place > 0 && 'carded:border-t carded:border-hair')
+                }
+              >
                 {cells.map((cell, index) => {
                   const { label } = columns[index]!;
                   const look = cx(
@@ -194,7 +199,7 @@ export function Table({
                     side(index),
                     cards
                       ? 'carded:border-0 carded:bg-transparent! carded:p-0'
-                      : 'carded:max-w-full carded:border-0 carded:wrap-break-word',
+                      : 'carded:max-w-full carded:border-0 carded:bg-transparent! carded:py-0 carded:wrap-break-word',
                   );
                   return index ? (
                     <td
