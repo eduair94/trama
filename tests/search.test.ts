@@ -534,6 +534,11 @@ describe('a word as it sounds, or typed in a hurry, still leads to its page', ()
     '%s: whoever asks for the studies gets them',
     (q) => expect(first(q)).toMatch(/^\/investigacion\/ia\/esquizofrenia/),
   );
+  test.each(['inteligencia artificial', 'tesis', 'estudios'])('%s: the general page goes before the one of a disorder', (q) => {
+    const found = all(q);
+    expect(found[0]).not.toMatch(/esquizofrenia/);
+    expect(found.slice(0, 3)).not.toContain('/investigacion/ia/esquizofrenia');
+  });
   test('the everyday names lead there too', () => {
     expect(first('TLP')).toBe('/trastornos/trastorno-limite-de-la-personalidad');
     expect(all('ludopatia')).toContain('/adicciones/juego-y-apuestas');

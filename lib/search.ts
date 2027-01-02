@@ -485,12 +485,14 @@ function answerTo(q: string): Answer {
 /**
  * Written for whoever does research, with the name of a disorder in every line. Who looks for that name may be ill, or have
  * somebody ill at home: unless they say that they want studies, what helps goes first, and "me vigilan con cámaras" is not
- * a question about a thesis.
+ * a question about a thesis. Who asks for artificial intelligence without naming the disorder gets the page about all of it.
  */
 const FOR_RESEARCH = ['/investigacion/ia/esquizofrenia', '/investigacion/ia/esquizofrenia/estudios'];
 const WANTS_STUDIES =
   /\b(?:tesis|estudios?|investiga\w*|inteligencia artificial|ia|ai|machine|datasets?|papers?|schizophrenia|bibliografia)\b|\bdetec\w* .*\b(?:camaras?|videos?|voz)\b/;
-export const isForLater = (href: string, q: string) => FOR_RESEARCH.includes(href) && !WANTS_STUDIES.test(plain(q));
+const NAMED_THERE = /\b(?:e[sz]qui[sz]o|psico(?:sis|tic)|schizo|psychosis)/;
+export const isForLater = (href: string, q: string) =>
+  FOR_RESEARCH.includes(href) && !(WANTS_STUDIES.test(plain(q)) && NAMED_THERE.test(plain(q)));
 
 function searchWords(q: string): Answer {
   const words = tellingOf(q);
