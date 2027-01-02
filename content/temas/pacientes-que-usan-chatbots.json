@@ -201,7 +201,7 @@
             },
             {
               "when": "No puede bajar el uso",
-              "answer": "Mirá qué necesidad cubre. Una revisión de 21 estudios controlados sobre videojuegos muestra mejoría con tratamiento, con seguimientos cortos.[^harpas] Aplicarlo a la IA es una extrapolación. Criterio nuestro: bajar de a poco si hay malestar al cortar."
+              "answer": "Mirá qué necesidad cubre. Una revisión de 21 estudios controlados sobre videojuegos muestra mejoría con tratamiento, pero son dispares y de seguimiento corto.[^harpas] Aplicarlo a la IA es una extrapolación. Criterio nuestro: bajar de a poco si hay malestar al cortar."
             },
             {
               "when": "Aislamiento",
