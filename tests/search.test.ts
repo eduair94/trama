@@ -543,6 +543,9 @@ describe('a word as it sounds, or typed in a hurry, still leads to its page', ()
     expect(first('TLP')).toBe('/trastornos/trastorno-limite-de-la-personalidad');
     expect(all('ludopatia')).toContain('/adicciones/juego-y-apuestas');
   });
+  test.each(['mania', 'manía', 'hipomania', 'episodio maniaco'])('%s: the disorder before the effects of a medicine', (q) => {
+    expect(first(q)).toBe('/trastornos/trastorno-bipolar');
+  });
   test.each(['suicidio', 'autolesión', 'suicidarme'])('%s with a letter wrong is never taken for anything else', (right) => {
     const letters = [...right];
     const wrong = letters.flatMap((letter, at) => [

@@ -35,6 +35,7 @@ export const ALSO_NAMED: Record<string, readonly string[]> = {
   '/trastornos/insomnio': ['Dormir mal', 'Apnea del sueño'],
   '/trastornos/estres-laboral-y-burnout': ['Burnout'],
   '/trastornos/esquizofrenia-y-psicosis': ['Psicosis', 'Oír voces'],
+  '/trastornos/trastorno-bipolar': ['Manía', 'Hipomanía'],
   '/trastornos/trastorno-limite-de-la-personalidad': ['TLP'],
   '/trastornos/trastornos-de-la-conducta-alimentaria': ['Anorexia', 'Bulimia', 'Atracones'],
   '/trastornos/autismo': ['TEA'],
