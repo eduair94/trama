@@ -11,6 +11,8 @@ export const ELDERS_LINE = lineNamed('Personas mayores');
 const WOMEN = 'violencia-de-genero-mides';
 const CHILDREN = 'inau-maltrato-y-abuso';
 const ELDERS = 'inmayores-personas-mayores-vulnerabilidad';
+/** Whoever opens one of these may have beside them the person who hurts them. */
+export const isAboutHarm = (slug: string) => [WOMEN, CHILDREN, ELDERS].includes(slug);
 /** Who goes first when it is said who is hurt. A service that leaves the directory leaves this too. */
 export const whoSeesThem = (whose?: 'child' | 'elder'): Service[] =>
   (whose === 'child' ? [CHILDREN, WOMEN] : whose === 'elder' ? [ELDERS, WOMEN] : [WOMEN, CHILDREN]).flatMap(

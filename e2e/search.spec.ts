@@ -99,6 +99,25 @@ test('whoever is hurt by somebody sees who to call before any answer, and their 
   }
 });
 
+test('whoever is hurt by somebody can leave the page with one tap, also without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
+  const page = await context.newPage();
+  await context.route('https://www.inumet.gub.uy/**', (route) => route.fulfill({ body: 'El tiempo' }));
+  for (const path of ['/buscar?q=me+pega+mi+pareja', '/servicios/violencia-de-genero-mides']) {
+    await page.goto(path);
+    const leave = page.getByRole('link', { name: 'Salir rápido de esta página' });
+    await expect(leave).toHaveCount(1);
+    // Before the numbers of a list that they may not have time to read.
+    expect((await leave.boundingBox())!.y).toBeLessThan(800);
+    await expect(page.getByText('No borra el historial del navegador.')).toBeVisible();
+    await leave.click();
+    await expect(page.getByText('El tiempo')).toBeVisible();
+  }
+  await page.goto('/buscar?q=ansiedad');
+  await expect(page.getByRole('link', { name: 'Salir rápido de esta página' })).toHaveCount(0);
+  await context.close();
+});
+
 test('a search is not for search engines, and the box alone is', async ({ page }) => {
   await page.goto('/buscar?q=ansiedad');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);

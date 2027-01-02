@@ -189,10 +189,24 @@ export const Emergency = ({ className, children }: { className?: string; childre
   </Box>
 );
 
+/**
+ * For whoever reads this beside the person who hurts them: one tap to a page that says nothing of them, without JavaScript.
+ * It says what it does not do, as GOV.UK asks: https://design-system.service.gov.uk/patterns/exit-a-page-quickly/
+ */
+export const LeaveFast = ({ className }: { className?: string }) => (
+  <div data-unread className={className}>
+    <Outside href="https://www.inumet.gub.uy/" asButton>
+      Salir rápido de esta página
+    </Outside>
+    <Small className="mt-2">Abre la página del clima. No borra el historial del navegador.</Small>
+  </div>
+);
+
 /** Who to call when somebody hurts them, or hurts who they speak of. */
 export const IfHurt = ({ className }: { className?: string }) => (
   <Box title="Si alguien te lastima, te amenaza o te controla" tone="yellow" className={className}>
     <InDanger />
+    <LeaveFast />
     <ul className="stack">
       {[WOMEN_LINE, CHILDREN_LINE, ELDERS_LINE].map(({ name, numbers, hours }) => (
         <li key={name}>

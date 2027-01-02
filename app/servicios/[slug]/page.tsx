@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Emergency, HelpBox, Part, Report } from '@/components/blocks';
+import { Emergency, HelpBox, LeaveFast, Part, Report } from '@/components/blocks';
 import { Agreements, Comments, Gallery, Opinions, Precedents, Score } from '@/components/centre';
 import { Phones } from '@/components/service';
 import { Amounts, Box, Columns, cx, Day, Heading, Inside, JsonLd, Mail, Outside, Row, Section, Small, Sources } from '@/components/ui';
@@ -19,6 +19,7 @@ import {
   type Service,
 } from '@/lib/services';
 import { serviceData } from '@/lib/structured';
+import { isAboutHarm } from '@/lib/violence';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -103,6 +104,7 @@ export default async function ServicePage({ params }: Props) {
           </>
         }
       >
+        {isAboutHarm(service.slug) && <LeaveFast className="mb-5" />}
         {/* First, not in the side column: on a phone that column comes last, and most people come for the number. */}
         <Contact service={service} />
         {centre && (
