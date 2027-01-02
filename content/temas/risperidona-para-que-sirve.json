@@ -1,0 +1,770 @@
+{
+  "title": "Risperidona: para qué sirve, efectos y uso en niños",
+  "description": "Para qué se usa la risperidona, qué se sabe en niños con autismo y en personas mayores con demencia, qué efectos vigilar, cómo se deja y cómo se receta en Uruguay.",
+  "heading": "Risperidona: para qué sirve, qué efectos tiene y qué cuidar en niños y mayores",
+  "summary": [
+    "La risperidona es un antipsicótico. Se usa para la esquizofrenia y para la manía del trastorno bipolar. También se indica, por poco tiempo, para la agresividad grave en algunos niños y en algunas personas con Alzheimer.[^nhs][^prospecto]",
+    "Alivia síntomas, pero no cura.[^nhs-preguntas] No la dejes por tu cuenta, aunque te sientas bien: los síntomas pueden volver.[^nhs-tomar][^prospecto] En niños y en personas con demencia hay que revisar seguido si sigue haciendo falta.[^nice-autismo][^nice-demencia]"
+  ],
+  "category": "medicacion",
+  "searches": [
+    "risperidona",
+    "risperidona para que sirve",
+    "risperidona efectos secundarios",
+    "risperidona para niños",
+    "risperidona autismo",
+    "risperidona sirve para dormir",
+    "risperidona en adultos mayores",
+    "risperidona gotas para que sirve",
+    "risperidona uruguay"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 2900 búsquedas por mes «risperidona» y 720 «risperidona para que sirve»; Google sugiere las demás",
+  "sensitive": true,
+  "publishedOn": "2027-01-02",
+  "checkedOn": "2027-01-02",
+  "related": [
+    "/trastornos/esquizofrenia-y-psicosis",
+    "/trastornos/trastorno-bipolar",
+    "/trastornos/autismo",
+    "/trastornos/demencias-y-alzheimer",
+    "/consulta",
+    "/ayuda"
+  ],
+  "sections": [
+    {
+      "id": "para-que",
+      "title": "Para qué se indica",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Los usos aprobados cambian según el país. Que tu caso no figure en una lista no quiere decir que la indicación esté mal. Sí es una buena razón para preguntar por qué te la dan."
+          ]
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "En el prospecto de España",
+              "points": [
+                "Esquizofrenia.[^prospecto]",
+                "Manía: ánimo muy acelerado, en el trastorno bipolar.[^prospecto]",
+                "Agresión persistente en personas con Alzheimer que se hacen daño o dañan a otros. Hasta 6 semanas, y después de probar opciones sin medicamentos.[^prospecto]",
+                "Agresión persistente desde los 5 años, con discapacidad intelectual y un trastorno de conducta, hasta 6 semanas.[^ficha]"
+              ]
+            },
+            {
+              "title": "En Estados Unidos",
+              "points": [
+                "Esquizofrenia y trastorno bipolar.[^medline]",
+                "Irritabilidad en niños y adolescentes con autismo, de 5 a 17 años: agresión, rabietas y cambios bruscos de humor.[^fda]",
+                "No está aprobada para los problemas de conducta de personas mayores con demencia.[^medline]"
+              ]
+            },
+            {
+              "title": "En la lista oficial de Uruguay de 2012",
+              "points": [
+                "Esquizofrenia.[^ftm]",
+                "Episodios de manía del trastorno bipolar.[^ftm]",
+                "No nombra el autismo ni la demencia. La lista aclara que no define todo lo que se puede recetar.[^ftm]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Cuánto tarda en hacer efecto?",
+              "answer": ["No actúa enseguida. Algunos síntomas mejoran en días y otros pueden tardar meses.[^nhs]"]
+            },
+            {
+              "question": "¿Sirve para dormir?",
+              "answer": [
+                "No es un medicamento para el insomnio. La guía europea no recomienda los antipsicóticos para eso.[^guia] Puede dar sueño, y también puede hacer lo contrario: dormir mal es uno de sus efectos más frecuentes.[^prospecto] Si no podés dormir, mirá [qué hacer con el insomnio](/trastornos/insomnio)."
+              ]
+            },
+            {
+              "question": "¿Crea adicción o cambia la personalidad?",
+              "answer": [
+                "No, según el servicio de salud británico.[^nhs-preguntas] Dejarla de golpe igual puede traer síntomas.[^nhs-preguntas]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ninos",
+      "title": "En niñas, niños y adolescentes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "**En el autismo** no es un tratamiento del autismo en sí. Se usa para la irritabilidad: agresión, autoagresión o rabietas fuertes.[^fda] Una revisión de Cochrane reunió 17 estudios sobre varios antipsicóticos, con 1027 personas y datos hasta enero de 2024. La mayoría eran en niñas y niños.[^cochrane] Encontró que la risperidona podría reducir la irritabilidad por un período corto.[^cochrane] Esos estudios no alcanzan para saber cuánto cambia la agresión ni cuánto peso se gana.[^cochrane] Que puede hacer subir de peso sí se sabe.[^medline]",
+            "**En la esquizofrenia y la manía**, el prospecto de España no la recomienda antes de los 18 años.[^prospecto] En Estados Unidos se estudió desde los 13 años para la esquizofrenia y desde los 10 para la manía.[^fda] Si se la indicaron a tu hijo o hija, no la cortes: preguntá por qué.",
+            "La guía británica pide probar antes apoyos psicológicos y cambios en el entorno. El medicamento queda para cuando no alcanzan, o cuando la conducta es tan grave que no se pueden hacer.[^nice-autismo] Lo inicia y lo controla un pediatra o un psiquiatra.[^nice-autismo] Antes hay que descartar otras causas de la conducta, como un dolor.[^ficha]"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Antes de empezar",
+              "title": "Medidas y análisis",
+              "text": "Las pautas pediátricas de Uruguay piden medir la cintura, la presión, la relación entre peso y altura, el azúcar y las grasas en sangre.[^pereira] Conviene acordar qué conducta se quiere mejorar y cómo se va a medir.[^nice-autismo]"
+            },
+            {
+              "when": "A las 3 o 4 semanas",
+              "title": "Ver si sirve",
+              "text": "La guía británica pide revisar si hizo efecto y qué efectos no deseados trajo.[^nice-autismo] Las pautas de Uruguay piden un control al mes y otro a los dos meses.[^pereira]"
+            },
+            {
+              "when": "A las 6 semanas",
+              "title": "Decidir si sigue",
+              "text": "Si no hay una mejoría clara, la guía británica dice que el médico la suspenda.[^nice-autismo]"
+            },
+            {
+              "when": "A los 4 meses y cada año",
+              "title": "Repetir los análisis",
+              "text": "Si el tratamiento sigue, las pautas de Uruguay repiten las medidas y los análisis del comienzo. Piden usarla el menor tiempo posible y volver a evaluar si pasa de 12 meses.[^pereira]"
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "caption": "Antipsicóticos que usaban 53 niñas, niños y adolescentes internados en el Hospital Pereira Rossell, julio a setiembre de 2022",
+          "rows": [
+            {
+              "label": "Risperidona",
+              "value": 20,
+              "strong": true
+            },
+            {
+              "label": "Quetiapina",
+              "value": 18
+            },
+            {
+              "label": "Aripiprazol",
+              "value": 15
+            }
+          ],
+          "unit": " personas",
+          "note": "Algunos usaban más de uno. De quienes los tomaban hacía más de tres meses, el 40 % tenía análisis de sangre: 9 personas. Los autores aclaran que no vieron los controles hechos fuera del hospital.[^pereira]",
+          "source": "pereira"
+        },
+        {
+          "type": "checklist",
+          "title": "Para preguntar en la consulta de tu hijo o hija",
+          "items": [
+            "Qué conducta esperan que mejore, y en cuánto tiempo.",
+            "Qué apoyo sin medicamentos va a tener al mismo tiempo.",
+            "Cada cuánto le controlan el peso, la presión y la sangre.",
+            "Quién decide cuándo se termina, y cómo."
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Lo que pueden notar en casa",
+          "text": [
+            "Puede aumentar de peso más de lo esperado. A los varones les puede crecer el pecho.[^medline] También puede tener sueño, cansancio, más hambre o hacerse pis.[^ficha]",
+            "Contalo en la consulta. No le saques el medicamento por tu cuenta."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mayores",
+      "title": "En personas mayores con demencia",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "**Advertencia.** En personas mayores con demencia, los antipsicóticos como la risperidona pueden aumentar el riesgo de muerte y de un ataque cerebral.[^medline] También puede causar mareos y caídas.[^medline] El prospecto español dice que no debe tomarla quien tiene una demencia causada por un infarto cerebral.[^prospecto] Si ya la toma, no se la cortes: llamá hoy a quien la indicó.",
+            "Por eso la guía británica reserva estos medicamentos para dos casos.[^nice-demencia] Uno es cuando la persona puede hacerse daño o dañar a otros. El otro es cuando la agitación, las alucinaciones o los delirios le causan un sufrimiento grave.[^nice-demencia] Pide la menor cantidad que haga efecto, por el menor tiempo posible, y volver a evaluar al menos cada 6 semanas.[^nice-demencia]"
+          ]
+        },
+        {
+          "type": "paths",
+          "question": "Si cuidás a alguien que la toma",
+          "options": [
+            {
+              "when": "La toma hace más de 6 semanas y nadie la revisó",
+              "answer": "Llamá a quien la indicó y pedí una revisión. Preguntá si sigue haciendo falta. No se la cortes por tu cuenta.[^prospecto]"
+            },
+            {
+              "when": "Tiene demencia con cuerpos de Lewy o por Parkinson",
+              "answer": "Avisalo antes de la primera toma. En esos casos los antipsicóticos pueden empeorar el movimiento y causar reacciones graves.[^nice-demencia] Si ya la toma, no se la cortes: llamá hoy a quien la indicó."
+            },
+            {
+              "when": "También toma furosemida, un diurético",
+              "answer": "No suspendas ninguno de los dos. Llamá hoy a quien los indicó y avisale que los toma juntos. En personas mayores con demencia, esa combinación se asoció con más muertes.[^ficha]"
+            },
+            {
+              "when": "De golpe está confundida, se le cae un lado de la cara, pierde fuerza o habla raro",
+              "answer": "Llamá al 105 o a su emergencia móvil, aunque se le pase enseguida.[^prospecto][^inau]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efectos",
+      "title": "Efectos: qué esperar y cuándo avisar",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Para contar en la consulta",
+              "points": [
+                "Sueño o menos atención, o dormir mal.[^prospecto]",
+                "Dolor de cabeza.[^prospecto]",
+                "Movimientos lentos, rigidez o temblor.[^prospecto]",
+                "Más hambre y aumento de peso.[^prospecto]",
+                "Mareo al pararte, sobre todo al empezar. Levantate despacio.[^medline]",
+                "Crecimiento del pecho, salida de leche, falta de menstruación o problemas sexuales. Puede haber subido la prolactina, una hormona.[^prospecto] Si dura más de unos días, llamá a tu médico.[^nhs-efectos]"
+              ]
+            },
+            {
+              "title": "Llamá ya a tu médico",
+              "points": [
+                "Movimientos de la lengua, la boca o la cara que no controlás.[^prospecto]",
+                "Mucha sed, orinar muy seguido, mucha hambre o vista borrosa. Puede haber subido el azúcar.[^medline]",
+                "Una pierna hinchada, roja y con dolor. Puede ser un coágulo.[^prospecto]",
+                "Fiebre, tos, escalofríos u otra señal de infección.[^medline]",
+                "Rigidez que no te deja moverte bien.[^nhs-efectos]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["Si tu médico no te atiende enseguida, llamá a tu emergencia móvil o andá a una puerta de emergencia."]
+        },
+        {
+          "type": "emergency",
+          "signs": [
+            "Fiebre con músculos rígidos, mucho sudor o confusión.[^prospecto][^medline]",
+            "Dolor en el pecho o dificultad para respirar.[^nhs-efectos]",
+            "Debilidad en un lado del cuerpo o dificultad para hablar, aunque se pase enseguida.[^nhs-efectos][^prospecto]",
+            "Convulsiones.[^nhs-efectos]",
+            "Latidos muy rápidos.[^nhs-efectos]",
+            "Cara, labios, lengua o garganta que se hinchan de golpe.[^nhs-efectos]",
+            "El cuello se pone duro de golpe, la garganta se cierra o no podés tragar.[^medline]",
+            "Ampollas o piel que se descama, sobre todo cerca de la boca, los ojos o los genitales.[^prospecto]",
+            "Una erección dolorosa de más de 3 horas.[^nhs-efectos]",
+            "Mucha sed junto con vómitos, falta de aire, aliento con olor a fruta o mucha somnolencia.[^medline]",
+            "Se desmayó, no se despierta o cuesta mucho despertarlo.[^medline][^prospecto]"
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "En esos casos llamá al 105 o a tu emergencia móvil.[^inau] Esta lista no tiene todos los efectos: leé el prospecto de tu caja.",
+            "**Si fue para hacerte daño**, llamá ahora al 105, aunque te sientas bien, y avisale a alguien cercano.[^inau] Si fue otra persona, quedate con ella y llamá al 105.[^inau]",
+            "**Si fue sin querer**, porque tomaste de más o alguien la tomó por error, mirá primero si hay alguna de esas señales. Con cualquiera de ellas, llamá al 105.[^inau] Si no hay ninguna, llamá enseguida al 1722, el centro de toxicología, aunque se sienta bien.[^ciat][^nhs-tomar] Tené la caja a mano."
+          ]
+        },
+        {
+          "type": "help"
+        }
+      ]
+    },
+    {
+      "id": "cuidados",
+      "title": "Qué contar antes de tomarla",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "Decile a tu médico si",
+          "items": [
+            "Alguna vez la risperidona u otro medicamento te dio alergia.[^prospecto]",
+            "Tenés un problema del corazón, presión baja, o tuviste un ataque cerebral.[^nhs-quien]",
+            "Tenés diabetes, epilepsia, Parkinson, o un problema del hígado o de los riñones.[^nhs-quien]",
+            "Vos o alguien de tu familia tuvo coágulos en la sangre.[^nhs-quien]",
+            "Alguna vez un antipsicótico te dio fiebre con rigidez, o movimientos que no controlabas.[^nhs-quien]",
+            "Te van a operar de cataratas: avisale también al oculista.[^prospecto]",
+            "Tomás fluoxetina, paroxetina, sertralina, carbamazepina, metilfenidato o algo que da sueño. Pueden cambiar el efecto de uno o del otro.[^prospecto] No dejes ninguno por tu cuenta.",
+            "Tomás hierba de San Juan o ginkgo: no van con la risperidona.[^nhs-mezclas]"
+          ]
+        },
+        {
+          "type": "questions",
+          "items": [
+            {
+              "question": "¿Puedo tomar alcohol?",
+              "answer": ["Evitalo mientras la tomás.[^prospecto] Aumenta el sueño que da el medicamento.[^medline]"]
+            },
+            {
+              "question": "¿Puedo manejar?",
+              "answer": ["No manejes ni uses máquinas hasta saber cómo te cae.[^medline] Preguntale antes a tu médico.[^prospecto]"]
+            },
+            {
+              "question": "¿Y con mucho calor?",
+              "answer": [
+                "Al cuerpo le puede costar enfriarse.[^medline] Avisale a tu médico si vas a hacer ejercicio intenso o a estar expuesto a temperaturas extremas.[^medline]"
+              ]
+            },
+            {
+              "question": "¿Se puede usar en el embarazo o la lactancia?",
+              "answer": [
+                "Si te enterás de un embarazo, no la cortes: llamá cuanto antes a tu médico.[^nhs-embarazo] El servicio británico dice que suele convenir seguir, porque dejarla puede ser más riesgoso.[^nhs-embarazo] Hay poca información sobre su seguridad.[^nhs-embarazo] Si se toma en los últimos tres meses, el bebé puede nacer con temblor, sueño o problemas para respirar.[^prospecto] Avisá en la maternidad que la tomás.",
+                "Con un bebé sano se puede amamantar, pero hablalo antes con tu médico.[^nhs-embarazo] No duermas en la misma cama que tu bebé mientras la tomás.[^nhs-embarazo]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dejarla",
+      "title": "Olvidos y cómo se deja",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Lo que sigue sobre olvidos vale para la que se toma por boca. Si te la dan en inyección y perdiste una fecha, llamá ese mismo día a donde te la aplican."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Si te olvidaste de una toma",
+              "text": "Tomala cuando te acuerdes. Si ya casi es hora de la siguiente, salteala.[^prospecto] Nunca tomes el doble.[^prospecto]"
+            },
+            {
+              "title": "Si te olvidaste de dos o más",
+              "text": "Llamá a tu médico ese mismo día: te va a decir cómo seguir.[^prospecto]"
+            },
+            {
+              "title": "Si querés dejarla",
+              "text": "Pedí una consulta y contá por qué. Si te molesta un efecto, puede haber otra opción.[^nhs-preguntas] Mientras tanto, seguí tomándola como te la indicaron."
+            },
+            {
+              "title": "Si deciden terminarla",
+              "text": "El médico la reduce de a poco.[^nhs-tomar] De golpe pueden volver los síntomas, o aparecer náuseas, sudor y dificultad para dormir.[^nhs-preguntas]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "Receta y precio en Uruguay",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Risperidona en Uruguay: qué dice la norma de recetas",
+          "columns": [
+            {
+              "label": "Pregunta",
+              "text": true
+            },
+            {
+              "label": "Respuesta",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["¿Se vende sin receta?", "No"],
+            ["¿Cuánto puede cubrir una receta?", "Hasta 180 días. Tu médico puede indicar menos"],
+            ["¿Cómo la entrega la farmacia?", "Por mes, 30 días completos cada vez"],
+            ["¿Tu mutualista o ASSE puede poner un tope menor para todos?", "No"]
+          ],
+          "source": "decreto-receta"
+        },
+        {
+          "type": "text",
+          "text": [
+            "Fijate que la receta diga cuánto dura el tratamiento. Si falta, te pueden entregar menos.[^msp-receta]",
+            "**Quién la indica.** La lista oficial de 2012 pide que la indique un especialista cuando no estás internado.[^ftm] Ahí figura solo la forma que se toma por boca.[^ftm] Mirá [qué más figura de este medicamento](/tratamientos/medicamentos).",
+            "**Cuánto cuesta.** No encontramos un precio oficial. En una mutualista, el decreto de julio de 2026 puso un tope de $ 880 por ticket.[^decreto-ticket] El monto se actualiza: preguntá el de hoy. En ASSE no se pagan tickets ni órdenes.[^asse]"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Para qué se indica la risperidona a niñas, niños y adolescentes en Uruguay. El estudio del Pereira Rossell dice que no analizó los motivos.[^pereira]",
+    "Si sigue vigente que la tenga que indicar un especialista cuando no hay internación. No encontramos una versión completa de la lista más nueva que la de 2012.[^ftm]",
+    "Cuánto cuesta comprarla sin pasar por tu prestador. No encontramos una lista oficial de precios."
+  ],
+  "sources": [
+    {
+      "id": "prospecto",
+      "name": "Prospecto de Risperdal en comprimidos",
+      "url": "https://cima.aemps.es/cima/dochtml/p/60336/P_60336.html",
+      "by": "Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Esquizofrenia, con la que puede ver, oír, o sentir cosas que no están ahí",
+        "Manía, con la que puede sentirse muy excitado, exaltado, agitado, entusiasmado o hiperactivo",
+        "Tratamiento a corto plazo (hasta 6 semanas) de la agresión persistente en personas con demencia de tipo Alzheimer, que se hacen daño a sí mismos o a otros. Deben haber intentado otros tratamientos alternativos (no farmacológicos) previamente",
+        "Tratamiento a corto plazo (hasta 6 semanas) de la agresión persistente en niños intelectualmente disminuidos (al menos de 5 años de edad) y adolescentes con trastornos de conducta.",
+        "No debe dejar de tomar este medicamento a menos que se lo indique su médico. Los síntomas pueden reaparecer.",
+        "Dificultad para quedarse o permanecer dormido",
+        "Sentirse somnoliento o menos atento",
+        "movimiento lento o alterado, sensación de rigidez o tirantez de los músculos",
+        "temblor en reposo",
+        "Aumento de peso, aumento del apetito",
+        "Los niños y adolescentes menores de 18 años no deben recibir tratamiento con Risperdal para la esquizofrenia o la manía.",
+        "Erupción grave o mortal con ampollas y descamación de la piel que puede comenzar alrededor de la boca, nariz, ojos, genitales",
+        "Si es alérgico a risperidona",
+        "un cambio súbito de su estado mental",
+        "No debe tomar risperidona si tiene demencia provocada por un infarto cerebral.",
+        "Risperdal, tomado solo o con furosemida, puede aumentar el riesgo de infarto cerebral o de muerte en personas de edad avanzada con demencia.",
+        "la aparición repentina de debilidad o entumecimiento de la cara, los brazos o las piernas, sobre todo si es un lado, o habla confusa, aunque sea por poco tiempo, busque tratamiento médico inmediatamente",
+        "hinchazón de los pechos, dificultad en tener o mantener erecciones, disminución del deseo sexual",
+        "secreción de leche por las mamas, pérdida de períodos menstruales",
+        "Informe a su médico inmediatamente si experimenta movimientos rítmicos involuntarios de la lengua, boca y cara.",
+        "los síntomas incluyen hinchazón, dolor y enrojecimiento de la pierna",
+        "Presenta fiebre, rigidez muscular, sudoración o una disminución del nivel de consciencia",
+        "asegúrese de informar a su oftalmólogo que está usando este medicamento",
+        "psicoestimulantes, tales como metilfenidato",
+        "Carbamazepina, fenitoína (medicamentos para la epilepsia)",
+        "Antidepresivos como paroxetina, fluoxetina, antidepresivos tricíclicos",
+        "Sertralina y fluvoxamina",
+        "los utilizados para calmarse (benzodiazepinas)",
+        "Debe evitar consumir alcohol mientras toma Risperdal.",
+        "No conduzca ni maneje herramientas o máquinas sin consultarlo antes con su médico.",
+        "en el último trimestre de embarazo (últimos tres meses de su embarazo): temblor, rigidez y/o debilidad muscular, somnolencia, agitación, problemas al respirar",
+        "Si olvida tomar una dosis, tómela en cuanto se acuerde. Pero si se acerca la hora de la siguiente dosis, prescinda de la olvidada",
+        "Si se olvida de dos dosis o más, póngase en contacto con su médico",
+        "No tome una dosis doble (dos dosis a la vez) para compensar la dosis olvidada."
+      ]
+    },
+    {
+      "id": "ficha",
+      "name": "Ficha técnica de Risperdal en comprimidos",
+      "url": "https://cima.aemps.es/cima/dochtml/ft/60336/FT_60336.html",
+      "by": "Agencia Española de Medicamentos y Productos Sanitarios (AEMPS)",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "tratamiento sintomático a corto plazo (hasta 6 semanas) de la agresión persistente en los trastornos de la conducta en niños de 5 años de edad en adelante y adolescentes con un funcionamiento intelectual por debajo de la media",
+        "el tratamiento con furosemida más risperidona se asoció a una incidencia mayor de mortalidad",
+        "se deben analizar completamente las causas físicas y sociales del comportamiento agresivo tales como el dolor",
+        "somnolencia/sedación, cansancio, cefalea, aumento del apetito, vómitos",
+        "temblor, diarrea y enuresis"
+      ]
+    },
+    {
+      "id": "nhs",
+      "name": "About risperidone",
+      "url": "https://www.nhs.uk/medicines/risperidone/about-risperidone/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "the mania symptoms of bipolar disorder",
+        "behaviour in children over 5 years old, or young people with conditions such as conduct disorder or autism",
+        "behaviour in adults with Alzheimer's disease",
+        "It can take several days or even months for some symptoms to get better."
+      ]
+    },
+    {
+      "id": "nhs-preguntas",
+      "name": "Common questions about risperidone",
+      "url": "https://www.nhs.uk/medicines/risperidone/common-questions-about-risperidone/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "It does not cure your condition, but it can help the symptoms.",
+        "Taking risperidone will not change your personality and it is not addictive.",
+        "your symptoms may come back. You may also get withdrawal symptoms such as feeling or being sick, sweating and difficulty sleeping",
+        "your doctor may be able to recommend another medicine that will suit you better"
+      ]
+    },
+    {
+      "id": "nhs-tomar",
+      "name": "How and when to take risperidone",
+      "url": "https://www.nhs.uk/medicines/risperidone/how-and-when-to-take-risperidone/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Keep taking risperidone even if you feel better. Do not stop taking it without talking to your doctor.",
+        "your doctor will help you reduce your dose so that you come off the medicine gradually",
+        "you've taken more than your prescribed dose of risperidone, even if you do not have any side effects"
+      ]
+    },
+    {
+      "id": "nhs-efectos",
+      "name": "Side effects of risperidone",
+      "url": "https://www.nhs.uk/medicines/risperidone/side-effects-of-risperidone/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "you have chest pain and difficulty breathing",
+        "you have weakness on one side of your face and body, trouble speaking or thinking",
+        "you have had a seizure or fit",
+        "you have a fast heartbeat",
+        "you have stiff muscles, find it difficult to move or control your muscles",
+        "last longer than a few days",
+        "you get a painful erection (priapism) lasting more than 3 to 4 hours",
+        "your lips, mouth, throat or tongue suddenly become swollen"
+      ]
+    },
+    {
+      "id": "nhs-quien",
+      "name": "Who can and cannot take risperidone",
+      "url": "https://www.nhs.uk/medicines/risperidone/who-can-and-cannot-take-risperidone/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "low blood pressure (hypotension)",
+        "had a stroke or are at high risk of having a stroke",
+        "Parkinson's disease or dementia",
+        "kidney or liver problems",
+        "had a blood clot or someone in your family has had blood clots",
+        "ever had problems controlling the movements of your tongue, mouth and face",
+        "neuroleptic malignant syndrome (symptoms include a high temperature, muscle stiffness"
+      ]
+    },
+    {
+      "id": "nhs-embarazo",
+      "name": "Pregnancy, breastfeeding and fertility while taking risperidone",
+      "url": "https://www.nhs.uk/medicines/risperidone/pregnancy-breastfeeding-and-fertility-while-taking-risperidone/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "although there is little information on its safety",
+        "The risk of you becoming unwell if you stop taking your medicine is potentially much greater.",
+        "you will usually be advised to keep taking risperidone in pregnancy. Talk to your doctor about your treatment as soon as possible.",
+        "If your baby is healthy, you can take risperidone while breastfeeding, but talk to your doctor or pharmacist first.",
+        "It's important not to share a bed with your baby while you're taking risperidone."
+      ]
+    },
+    {
+      "id": "nhs-mezclas",
+      "name": "Taking risperidone with other medicines and herbal supplements",
+      "url": "https://www.nhs.uk/medicines/risperidone/taking-risperidone-with-other-medicines-and-herbal-supplements/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": ["St John's wort, a herbal remedy for depression", "ginkgo biloba – this can increase the side effects of risperidone"]
+    },
+    {
+      "id": "medline",
+      "name": "Risperidona",
+      "url": "https://medlineplus.gov/spanish/druginfo/meds/a694015-es.html",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "pueden tener un mayor riesgo de muerte si se les trata con medicamentos antipsicóticos como la risperidona",
+        "una mayor posibilidad de sufrir un derrame cerebral o un mini derrame cerebral",
+        "La risperidona no está aprobada por la Administración de Medicamentos y Alimentos (FDA, Food and Drug Administration) para el tratamiento de problemas de conducta en adultos mayores que padecen demencia.",
+        "La risperidona se utiliza para tratar la esquizofrenia",
+        "La risperidona puede provocar que los niños ganen más peso del esperado y que a los niños y adolescentes masculinos les aumente el tamaño del pecho.",
+        "Informe a su médico inmediatamente si tiene alguno de los síntomas siguientes mientras toma risperidona: sed extrema",
+        "boca seca, molestias estomacales y vómitos, falta de aliento, aliento con olor a fruta y disminución del estado de conciencia",
+        "fiebre, rigidez muscular, sudoración, confusión",
+        "problemas de coordinación o aumento de las caídas",
+        "tensión en los músculos del cuello u opresión en la garganta, dificultad para tragar",
+        "fiebre, tos, escalofríos, y/u otros signos de infección",
+        "puede ocasionarle mareo, aturdimiento y desmayo cuando se levanta muy rápido al estar acostado",
+        "Si la víctima se ha desmayado, ha tenido una convulsión, tiene problemas para respirar o no puede despertarse, llame inmediatamente a los servicios de emergencia",
+        "el alcohol puede aumentar la somnolencia ocasionada por este medicamento",
+        "No conduzca ningún vehículo ni opere maquinaria hasta que sepa cómo le afecta este medicamento.",
+        "puede hacer más difícil que su cuerpo se enfríe cuando hace mucho calor",
+        "Informe a su médico si planea realizar ejercicio intenso o exponerse a temperaturas extremas altas o bajas."
+      ]
+    },
+    {
+      "id": "fda",
+      "name": "Prospecto de Risperdal en Estados Unidos",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e117c7e-02fc-4343-92a1-230061dfc5e0",
+      "by": "DailyMed, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "indicated for the treatment of irritability associated with autistic disorder, including symptoms of aggression towards others, deliberate self-injuriousness, temper tantrums, and quickly changing moods",
+        "in children and adolescents (ages 5 to 17 years)",
+        "2 short-term trials in adolescents (ages 13 to 17 years)",
+        "one short-term trial in children and adolescents (ages 10 to 17 years)"
+      ]
+    },
+    {
+      "id": "cochrane",
+      "name": "¿Los antipsicóticos atípicos son útiles para tratar la irritabilidad y otros síntomas en las personas con autismo?",
+      "url": "https://www.cochrane.org/es/evidence/CD014965_are-atypical-antipsychotic-medicines-useful-treating-irritability-and-other-symptoms-people-autism",
+      "by": "Cochrane",
+      "kind": "cientifica",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Se encontraron 17 estudios que incluyeron a 1027 personas. La mayoría de los estudios se centraron en niños, y solo un estudio incluyó adultos.",
+        "Algunos antipsicóticos atípicos, como la risperidona y el aripiprazol, podrían reducir la irritabilidad en los niños con trastorno del espectro autista durante un período corto",
+        "La información está actualizada hasta enero de 2024.",
+        "Hay dudas significativas sobre los efectos de estos medicamentos sobre la agresión, el aumento de peso y los movimientos corporales anómalos"
+      ]
+    },
+    {
+      "id": "nice-autismo",
+      "name": "Autism spectrum disorder in under 19s: support and management (CG170)",
+      "url": "https://www.nice.org.uk/guidance/cg170/chapter/Recommendations",
+      "by": "NICE, guías de salud del Reino Unido",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "when psychosocial or other interventions are insufficient or could not be delivered because of the severity of the behaviour",
+        "should be initially prescribed and monitored by a paediatrician or psychiatrist",
+        "decide on an appropriate measure to monitor effectiveness",
+        "review the effectiveness and any side effects of the medication after 3–4 weeks",
+        "stop treatment if there is no indication of a clinically important response at 6 weeks"
+      ]
+    },
+    {
+      "id": "nice-demencia",
+      "name": "Dementia: assessment, management and support (NG97)",
+      "url": "https://www.nice.org.uk/guidance/ng97/chapter/Recommendations",
+      "by": "NICE, guías de salud del Reino Unido",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "at risk of harming themselves or others or",
+        "experiencing agitation, hallucinations or delusions that are causing them severe distress",
+        "use the lowest effective dose and use them for the shortest possible time",
+        "reassess the person at least every 6 weeks",
+        "antipsychotics can worsen the motor features of the condition, and in some cases cause severe antipsychotic sensitivity reactions"
+      ]
+    },
+    {
+      "id": "pereira",
+      "name": "Monitorización de variables metabólicas en niñas, niños y adolescentes hospitalizados en el Centro Hospitalario Pereira Rossell que utilizan antipsicóticos atípicos",
+      "url": "https://adp.sup.org.uy/index.php/adp/article/download/636/403",
+      "by": "Archivos de Pediatría del Uruguay, 2025",
+      "kind": "cientifica",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Este incluye medición de perímetro abdominal, presión arterial, glucemia, perfil lipídico",
+        "IMC al inicio del tratamiento, a los cuatro meses y anualmente",
+        "evaluación de eficacia, seguridad y adherencia al mes y a los dos meses del inicio del fármaco",
+        "El 33% (20) de los participantes utilizaba al",
+        "momento de la encuesta risperidona, 30% (18) quetia",
+        "pina y 25% (15) aripiprazol",
+        "Aceptaron participar un total de 53 NNA",
+        "en el período de julio - setiembre de 2022",
+        "hace >3 meses, 9 tenían monitorización paraclínica",
+        "40% de los usuarios >3 meses presentaban bioquímica sanguínea",
+        "limitar su uso al menor tiempo posible",
+        "en caso de necesitar un tratamiento mayor a 12 meses, realizar reevaluaciones periódicas",
+        "es posible que esta información estuviera recogida en servicios clínicos del primer nivel de atención",
+        "Si bien no fue objetivo de este trabajo, hay interrogantes sin contestar, como lo son las indicaciones"
+      ]
+    },
+    {
+      "id": "guia",
+      "name": "The European Insomnia Guideline: An update on the diagnosis and treatment of insomnia 2023",
+      "url": "https://pure.uva.nl/ws/files/260029353/Journal_of_Sleep_Research_-_2023_-_Riemann_-_The_European_Insomnia_Guideline.pdf",
+      "by": "Sociedad Europea de Investigación del Sueño, en Journal of Sleep Research",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "antipsychotics are not recommended for insomnia treatment",
+        "The European Insomnia Guideline An update on the diagnosis and treatment of insomnia 2023"
+      ]
+    },
+    {
+      "id": "decreto-receta",
+      "name": "Decreto 454/976, recetas de psicofármacos, con los cambios del Decreto 66/026",
+      "url": "https://www.impo.com.uy/bases/decretos/454-1976",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "se realizará únicamente previa presentación de receta profesional",
+        "Ciento ochenta (180) días de tratamiento para el resto de los psicofármacos",
+        "Los prestadores de salud no podrán imponer restricciones que reduzcan los límites establecidos",
+        "exclusivamente podrán realizar dispensaciones mensuales, debiendo cada una de ellas asegurar 30 días completos de tratamiento por cada entrega"
+      ]
+    },
+    {
+      "id": "msp-receta",
+      "name": "Adecuación de la prescripción de psicofármacos, Decreto 66/026",
+      "url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/comunicados/adecuacion-prescripcion-psicofarmacos-decreto-66026",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "La omisión de datos esenciales, en particular la duración del tratamiento impedirá la correcta interpretación de la prescripción, debiendo la dispensación ajustarse a criterios de tratamiento agudo"
+      ]
+    },
+    {
+      "id": "ftm",
+      "name": "Formulario Terapéutico de Medicamentos, noviembre de 2012",
+      "url": "https://www.gub.uy/ministerio-salud-publica/sites/ministerio-salud-publica/files/documentos/publicaciones/Formulario%20Terap%C3%A9utico%20de%20Medicamentos%20del%202012.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Tratamiento de la esquizofrenia. Tratamiento de episodios maníacos del trastorno bipolar",
+        "noviembre de 2012",
+        "Indicación por especialista en asistencia ambulatoria",
+        "No constituyen una definición expresa del ámbito de prescripción"
+      ]
+    },
+    {
+      "id": "decreto-ticket",
+      "name": "Decreto 163/026, tope de las tasas moderadoras",
+      "url": "https://www.impo.com.uy/bases/decretos/163-2026",
+      "by": "IMPO",
+      "kind": "norma",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "en ningún caso las Instituciones de Asistencia Médica Colectiva podrán tener valores de tasas moderadoras que superen los $ 880",
+        "JULIO DE 2026"
+      ]
+    },
+    {
+      "id": "asse",
+      "name": "Afiliación a ASSE",
+      "url": "https://www.gub.uy/tramites/afiliacion-asse",
+      "by": "ASSE",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Las personas con afiliación Gratuita tienen derecho a la atención integral de su salud de manera gratuita",
+        "no pagan órdenes ni tickets, por ningún concepto de su atención",
+        "Las personas con afiliación Fonasa tienen derecho a la atención integral de su salud de manera gratuita",
+        "No se pagan tickets ni ordenes."
+      ]
+    },
+    {
+      "id": "ciat",
+      "name": "Más info, menos riesgos: claves para comprender y abordar los usos de drogas, 2026",
+      "url": "https://www.gub.uy/junta-nacional-drogas/sites/junta-nacional-drogas/files/documentos/publicaciones/INFO_RIESGOS_GUIA_digital_2026.pdf",
+      "by": "Junta Nacional de Drogas",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": ["al teléfono 1722. Allí lo atenderá un médico especialista en toxicología"]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    }
+  ]
+}

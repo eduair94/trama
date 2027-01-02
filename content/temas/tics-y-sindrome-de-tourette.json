@@ -1,0 +1,578 @@
+{
+  "title": "Tics nerviosos y síndrome de Tourette: cuándo consultar",
+  "description": "Qué son los tics, por qué es mejor no señalarlos, cuándo consultar por un niño o un adulto, qué es el síndrome de Tourette y cómo pedir atención en Uruguay.",
+  "heading": "Tics y síndrome de Tourette: qué hacer en casa y cuándo consultar",
+  "summary": [
+    "Un tic es un movimiento o un sonido rápido, que se repite y cuesta controlar.[^nhs-tics] Es común en la infancia, y en la mayoría de los casos mejora o se va con el tiempo.[^nhs-tics]",
+    "En casa ayuda no señalarlo ni retar.[^nhs-trat] Consultá si duele, si complica la escuela o el trabajo, si dura o si preocupa.[^nhs-tics][^ml-todo] El síndrome de Tourette es una forma que dura más de un año y junta movimientos y sonidos.[^nhs-tourette]"
+  ],
+  "category": "entender",
+  "sensitive": true,
+  "searches": [
+    "tics nerviosos",
+    "tics",
+    "sindrome de tourette",
+    "tics nerviosos en niños",
+    "tics en niños",
+    "tics en el ojo",
+    "tics nerviosos por ansiedad",
+    "tourette uruguay"
+  ],
+  "demand": "DataForSEO, Uruguay, diciembre de 2026: 2400 búsquedas por mes «tics», palabra que también se usa para las tecnologías, y 1600 «sindrome de tourette»; Google sugiere las demás",
+  "publishedOn": "2027-01-02",
+  "checkedOn": "2027-01-02",
+  "related": [
+    "/trastornos/infancia-y-adolescencia",
+    "/trastornos/tdah",
+    "/trastornos/toc",
+    "/beneficios/ajustes-en-escuela-liceo-utu",
+    "/temas/terapia-cognitivo-conductual"
+  ],
+  "sections": [
+    {
+      "id": "que-son",
+      "title": "Cómo es un tic",
+      "blocks": [
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "De movimiento",
+              "points": [
+                "Parpadear, arrugar la nariz o hacer muecas.[^nhs-tics]",
+                "Sacudir la cabeza o encoger los hombros.[^nhs-tics][^nhs-tourette]",
+                "Tocar cosas o a otras personas.[^nhs-tics]"
+              ]
+            },
+            {
+              "title": "De sonido",
+              "points": [
+                "Toser, gruñir o aspirar por la nariz.[^nhs-tics]",
+                "Carraspear muchas veces.[^nhs-tourette]",
+                "Repetir un sonido o una frase. Decir malas palabras es raro.[^nhs-tourette]"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Muchas personas sienten antes una molestia que crece y se alivia con el tic.[^nhs-tics] Algunas lo pueden aguantar un rato, y después suele volver con más fuerza.[^ml-tourette] Aguantarlo no quiere decir que lo haga a propósito.[^ninds]",
+            "Con el estrés, el cansancio o la emoción suele aumentar.[^nhs-tics] No se sabe bien qué lo causa. Puede venir de familia, y muchas veces aparece junto con [TDAH](/trastornos/tdah) o [TOC](/trastornos/toc).[^nhs-tics]"
+          ]
+        },
+        {
+          "type": "image",
+          "file": "dibujar-en-la-mesa.webp",
+          "alt": "Grabado en azul: una niña dibuja tranquila en la mesa de la cocina y una persona adulta lee a su lado, sin mirarla.",
+          "credit": "Grabado hecho con inteligencia artificial para Trama."
+        }
+      ]
+    },
+    {
+      "id": "en-casa",
+      "title": "Qué hacer en casa y en la escuela",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "No lo señales ni lo retes",
+              "text": "Hablar mucho del tic o pedirle que pare puede empeorarlo.[^nhs-trat] Tratá de no darle importancia delante de él o de ella."
+            },
+            {
+              "title": "Dale tranquilidad",
+              "text": "Decile que está todo bien y que no tiene por qué sentir vergüenza.[^nhs-trat]"
+            },
+            {
+              "title": "Cuidá el descanso",
+              "text": "Dormir bien, moverse y tener una rutina tranquila ayuda. También evitar el estrés que se pueda evitar.[^nhs-tourette]"
+            },
+            {
+              "title": "Avisá a quienes lo ven seguido",
+              "text": "Así saben qué es y no reaccionan cuando aparece.[^nhs-trat]"
+            },
+            {
+              "title": "Hablá con la maestra o el adscripto",
+              "text": "Puede servir, por ejemplo, que lo dejen salir un rato del salón cuando los tics están muy fuertes.[^nhs-trat] Si se burlan, mirá [qué hacer ante el bullying](/temas/bullying-que-hacer)."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Si sos adulto",
+          "text": [
+            "También te puede pasar: en pocos casos los tics empiezan en la adultez.[^nhs-tics] Si te complica el trabajo, podés preguntar si te pueden dar algún apoyo.[^nhs-trat] Contarlo es decisión tuya. Un tic que empieza de adulto conviene consultarlo, porque puede hacer falta un especialista.[^ninds]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consultar",
+      "title": "Cuándo consultar",
+      "blocks": [
+        {
+          "type": "paths",
+          "question": "¿Cómo es en este caso?",
+          "options": [
+            {
+              "when": "Es leve y no molesta",
+              "answer": "No siempre hace falta consultar. A veces se va tan rápido como llegó.[^nhs-tics] Podés comentarlo en el próximo control. Si sigue después de tres meses, consultá: es más probable que dure.[^ml-todo]"
+            },
+            {
+              "when": "Es muy seguido, aumenta, duele, da vergüenza o complica el día",
+              "answer": "Pedí hora con pediatría o medicina general. También si el tic mismo lo golpea o lo lastima, o si aparece junto con mucho enojo o tristeza.[^nhs-tics]"
+            },
+            {
+              "when": "No sabés si es un tic o una convulsión",
+              "answer": "Llamá al 105 o a tu emergencia móvil si parece su primera convulsión.[^ml-conv][^inau] También si se cayó de golpe, le tembló todo el cuerpo, se desmayó, quedó confundido o con la mirada fija, o no responde.[^ml-conv] Si ya tuvo convulsiones, llamá si esta dura más de 2 minutos o si empieza otra poco después. También si pasó en el agua, o si hay un embarazo, una herida o diabetes.[^ml-conv] Si ya está como siempre y solo te queda la duda de si fue un tic, comunicate de inmediato con tu prestador.[^ml-todo]"
+            },
+            {
+              "when": "Quiere lastimarse, o se lastima a propósito",
+              "answer": "No lo dejes a solas y pedí ayuda ahora. La Línea de prevención del suicidio es gratis y atiende a toda hora: 0800 0767 o *0767.[^msp] Si hay peligro en este momento, llamá al 911 o al 105.[^inau]",
+              "href": "/ayuda",
+              "label": "Ver los teléfonos"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "Para llevar a la consulta",
+          "items": [
+            "Cuándo empezó y qué tics tuvo desde entonces.[^nhs-tourette]",
+            "Con qué frecuencia aparece, y qué lo aumenta o lo calma.[^nhs-tourette]",
+            "Si alguien de la familia tuvo tics o síndrome de Tourette.[^nhs-tourette]",
+            "Si hay otras cosas que preocupan, como la atención, el ánimo o las obsesiones.",
+            "Qué medicamentos toma.[^ml-tourette]",
+            "Un video corto, si se puede filmar sin llamar la atención sobre el tic.[^nhs-tics] Si es adolescente, pedile permiso."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tourette",
+      "title": "Qué es el síndrome de Tourette",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Muchos niños tienen tics en algún momento, y eso no quiere decir que tengan síndrome de Tourette.[^nhs-tourette] El nombre depende de qué tics hay y de cuánto duran. Solo un profesional puede decir cuál es."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Qué mira el médico para distinguirlos",
+          "columns": [
+            {
+              "label": "Nombre",
+              "text": true
+            },
+            {
+              "label": "Cuánto dura",
+              "text": true
+            },
+            {
+              "label": "Qué tics hay",
+              "text": true
+            }
+          ],
+          "rows": [
+            ["Tic provisional", "Menos de 1 año", "De movimiento, de sonido o los dos"],
+            ["Tic persistente o crónico", "Más de 1 año", "De movimiento o de sonido, pero no los dos"],
+            ["Síndrome de Tourette", "1 año o más", "Varios de movimiento y al menos uno de sonido, no siempre a la vez"]
+          ],
+          "source": "ml-cronico"
+        },
+        {
+          "type": "text",
+          "text": [
+            "La tabla junta tres páginas de MedlinePlus.[^ml-todo][^ml-cronico][^ml-tourette] El tic crónico es más común que el síndrome de Tourette.[^ml-cronico]",
+            "Para decir que es síndrome de Tourette, los tics tienen que haber empezado antes de los 18 años. Tampoco pueden deberse a un medicamento, a otra sustancia o a otra enfermedad.[^ninds]"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Cerca de los 6 años",
+              "title": "Suele empezar",
+              "text": "Es más común en varones.[^nhs-tourette] Muchas veces el primero es un tic de la cara.[^ml-tourette]"
+            },
+            {
+              "when": "Comienzo de la adolescencia",
+              "title": "Suele ser la etapa más fuerte",
+              "text": "Los tics van y vienen, y cambian.[^ninds]"
+            },
+            {
+              "when": "Entre el final de la adolescencia y los 20 y pocos",
+              "title": "Suele aflojar",
+              "text": "En algunas personas sigue en la adultez, y a veces empeora.[^ninds] No acorta la vida.[^ninds]"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "No hay un análisis de sangre ni una imagen que lo confirme. A veces se piden estudios para descartar otra cosa.[^ninds]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-golpe",
+      "title": "Si aparecieron de golpe en la adolescencia",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "A veces los tics empiezan de golpe y muy fuertes. Pueden ser tics funcionales, que suelen empezar después de los 10 u 11 años.[^fnd] No son fingidos: la persona no los controla.[^fnd]",
+            "Distinguirlos no es fácil y lo tiene que hacer un médico que conozca del tema.[^fnd] Una persona puede tener tics funcionales y síndrome de Tourette a la vez.[^fnd] También hay drogas que pueden causar tics, como la cocaína o las anfetaminas.[^nhs-tics]",
+            "Durante 2020 y 2021 los especialistas vieron más casos, sobre todo en adolescentes, y no está claro por qué.[^fnd] No hay evidencia de que ese aumento se deba directamente al covid ni a las vacunas.[^fnd] Los médicos se preguntan si mirar videos de personas con tics puede aumentar los tics funcionales.[^fnd] Mirar a otros no causa síndrome de Tourette.[^fnd]"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Consultá, y contá que empezaron de golpe. El tratamiento puede ser distinto: algunos medicamentos para el síndrome de Tourette no ayudan con los tics funcionales.[^fnd]",
+            "Si ya toma un medicamento, no lo suspendas ni lo cambies sin hablar con quien lo indicó.",
+            "Si mira muchos videos sobre tics, ayudalo a que sea menos tiempo.[^fnd]",
+            "Preguntale si algo le pesa, como la escuela, las amistades o la ansiedad.[^fnd] No siempre hay un motivo, y no es culpa de nadie."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tratamiento",
+      "title": "Qué tratamientos hay",
+      "blocks": [
+        {
+          "type": "text",
+          "text": [
+            "Si el tic es leve y no molesta, puede no hacer falta ninguno.[^nhs-trat] El síndrome de Tourette no tiene cura, pero los tics se pueden manejar mejor.[^nhs-tourette]"
+          ]
+        },
+        {
+          "type": "compare",
+          "options": [
+            {
+              "title": "Terapia de conducta",
+              "points": [
+                "Suele estar entre lo primero que se recomienda.[^nhs-trat]",
+                "Una forma es la reversión del hábito: aprender a notar el impulso y hacer otro movimiento en su lugar.[^nhs-trat]",
+                "Lleva varias sesiones, y funciona mejor si se sigue practicando después.[^nhs-trat]"
+              ],
+              "href": "/temas/terapia-cognitivo-conductual",
+              "label": "Cómo es una terapia cognitivo conductual"
+            },
+            {
+              "title": "Medicamentos",
+              "points": [
+                "Se pueden dar junto con la terapia, o después si la terapia no alcanzó.[^nhs-tics]",
+                "Ninguno les sirve a todos ni saca los tics por completo.[^ninds]",
+                "Tienen efectos no deseados. Preguntá cuáles son y cómo se controlan.[^nhs-tourette]",
+                "No los suspendas ni los cambies sin hablar con quien los indicó."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ["De las hierbas y los suplementos hay poca evidencia de que ayuden.[^nhs-tourette]"]
+        }
+      ]
+    },
+    {
+      "id": "uruguay",
+      "title": "Cómo pedir atención en Uruguay",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Empezá por pediatría o medicina general",
+              "text": "Contale qué viste y desde cuándo. Preguntá si hace falta un pase a neurología o a psiquiatría."
+            },
+            {
+              "title": "Pedí la entrevista de salud mental de tu prestador",
+              "text": "Se agenda en la administración, con o sin pase. El Comité de Recepción te tiene que recibir en 15 días, y decide si corresponde una atención y cuál. Si te la indican, empieza en otros 15.[^msp-plazos] Por consumo problemático de drogas, cada espera es de hasta 7 días.[^msp-plazos]"
+            },
+            {
+              "title": "Si hubo un intento de suicidio, los plazos son más cortos",
+              "text": "La primera consulta es en 7 días como máximo.[^msp-plazos] El plan del Ministerio dice que el Comité recibe antes de las 48 horas, y que el tratamiento indicado empieza sin espera.[^plan] Si hay peligro ahora, no esperes estos plazos: andá a una emergencia, o llamá al 911 o al 105.[^inau] También está el 0800 0767, gratis y a toda hora.[^msp] Mirá [todos los teléfonos](/ayuda)."
+            },
+            {
+              "title": "Preguntá si corresponde una psicoterapia",
+              "text": "La lista del Ministerio no nombra los tics. Entre los 15 y los 30 años podés pedirla sin que la lista exija un diagnóstico. Después de los 30, pide otras situaciones.[^msp] Los más chicos pueden entrar por ansiedad, problemas con sus pares o dificultades de aprendizaje.[^msp] El Comité decide si corresponde, y puede haber un copago.[^msp-plazos][^msp] Mirá [cómo es y qué se paga](/beneficios/psicoterapia-gratis-o-con-copago)."
+            },
+            {
+              "title": "Hablá con la escuela o el liceo",
+              "text": "Siempre podés contarle a la escuela qué ayudaría. El derecho a los ajustes es para estudiantes con discapacidad: una dificultad de largo plazo que, con las barreras del entorno, puede impedirles participar como los demás.[^protocolo] Los tics leves o pasajeros pueden no entrar. Pedir un diagnóstico como requisito previo para los ajustes puede ser discriminación.[^protocolo] Mirá [cómo pedirlos](/beneficios/ajustes-en-escuela-liceo-utu)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Qué prestadores de Uruguay tienen profesionales formados en terapia de conducta para tics. Preguntalo en el tuyo.",
+    "Un grupo o una asociación de Uruguay para personas con síndrome de Tourette y sus familias. Buscamos y no encontramos.",
+    "Cuántas personas tienen síndrome de Tourette en Uruguay. No encontramos una cifra oficial."
+  ],
+  "sources": [
+    {
+      "id": "nhs-tics",
+      "name": "Tics",
+      "url": "https://www.nhs.uk/conditions/tics/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Tics are fast, repetitive muscle movements that result in sudden and difficult to control body jolts or sounds.",
+        "They're fairly common in childhood",
+        "Very occasionally they can start in adulthood.",
+        "In most cases, tics improve over time or stop completely.",
+        "blinking, wrinkling the nose or grimacing",
+        "jerking or banging the head",
+        "touching other people or things",
+        "coughing, grunting or sniffing",
+        "They often start with an unpleasant sensation that builds up in the body until relieved by the tic",
+        "associated with something such as stress , anxiety , tiredness , excitement or happiness",
+        "Sometimes they can disappear as quickly as they appear.",
+        "occur very regularly, or become more frequent or severe",
+        "cause pain or discomfort",
+        "interfere with daily activities, school or work",
+        "are accompanied by anger, depression or self harm",
+        "some tics can cause the person to accidentally hurt themselves",
+        "Tics can sometimes be triggered by taking illegal drugs, such as cocaine or amphetamines",
+        "Recording a short video can be helpful, but be careful not to draw too much attention to the tic while filming as this can make it worse.",
+        "It's not clear what causes tics.",
+        "They can run in families",
+        "attention deficit hyperactivity disorder (ADHD) obsessive compulsive disorder (OCD)",
+        "These may be used alongside psychological therapies or after trying these therapies unsuccessfully."
+      ]
+    },
+    {
+      "id": "nhs-trat",
+      "name": "Tics: treatment",
+      "url": "https://www.nhs.uk/conditions/tics/treatment/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "try to ignore your child's tic and not talk about it too much",
+        "do not tell a child off when their tic occurs",
+        "reassure your child that everything's OK and there's no reason for them to feel embarrassed",
+        "let other people you're in regular contact with know about tics, so they're aware of them and know not to react when they occur",
+        "it may help if they're allowed to leave the classroom if their tics are particularly bad",
+        "speak to your employer to find out if any help and support is available",
+        "Tics do not always need to be treated if they're mild",
+        "Behavioural therapy is often recommended as one of the first treatments for tics.",
+        "teach you a new response to do when you feel the urge to tic",
+        "These techniques usually require several sessions with a therapist. They work best if you continue using them yourself after treatment finishes."
+      ]
+    },
+    {
+      "id": "nhs-tourette",
+      "name": "Tourette syndrome",
+      "url": "https://www.nhs.uk/conditions/tourettes-syndrome/",
+      "by": "Servicio Nacional de Salud del Reino Unido (NHS)",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "if your tics started before the age of 18, they have been happening for 1 year or more and involve both sounds and movements",
+        "Symptoms of Tourette syndrome usually start around the age of 6 and can get more noticeable around age 10.",
+        "Tourette syndrome is more common in boys than girls.",
+        "Lots of children have tics at some point, this does not always mean they have Tourette syndrome.",
+        "sniffing or clearing your throat a lot",
+        "swearing (this is rare)",
+        "shrugging your shoulders",
+        "have a consistent daily routine with lots of physical activity",
+        "have a calm, regular bedtime or sleep routine",
+        "avoid stressful situations as much as possible",
+        "when the tics started",
+        "how often the tics happen",
+        "if anyone in your family has been diagnosed with Tourette syndrome",
+        "Tourette syndrome cannot be cured.",
+        "medicine if behavioural therapy has not helped",
+        "Medicines for Tourette syndrome can cause side effects. Your doctor should discuss these with you.",
+        "there is little evidence that they help with symptoms of Tourette syndrome"
+      ]
+    },
+    {
+      "id": "ml-todo",
+      "name": "Trastorno de tic provisional",
+      "url": "https://medlineplus.gov/spanish/ency/article/000747.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "es una afección en la cual una persona hace uno o muchos movimientos o ruidos (tics) breves y repetitivos",
+        "Provisional significa que el tic ha estado presente durante menos de un año.",
+        "comuníquese con su proveedor de inmediato si no está seguro de que los movimientos sean o no un tic o una convulsión",
+        "en especial si este continúa o interfiere con la vida de su hijo",
+        "Si los síntomas persisten durante más de tres meses, es más probable que se vuelvan crónicos",
+        "Un diagnóstico de síndrome de Tourette requiere de la presencia de síntomas durante por lo menos un año."
+      ]
+    },
+    {
+      "id": "ml-tourette",
+      "name": "Síndrome de la Tourette",
+      "url": "https://medlineplus.gov/spanish/ency/article/000733.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Haber tenido muchos tics motores y uno o más tics vocales, aunque estos tics pueden no haberse presentado al mismo tiempo.",
+        "El síntoma inicial más común es un tic facial",
+        "descubren que este es más intenso durante unos cuantos minutos después de que lo dejan comenzar de nuevo",
+        "No tener otro problema cerebral o tomar medicamentos que pudiera ser una causa de los síntomas."
+      ]
+    },
+    {
+      "id": "ml-cronico",
+      "name": "Trastorno crónico de tic motor o vocal",
+      "url": "https://medlineplus.gov/spanish/ency/article/000745.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "consiste en arrebatos verbales o movimientos rápidos e incontrolables (pero no ambos)",
+        "es más común que el síndrome de Tourette",
+        "Han tenido tics durante más de un año"
+      ]
+    },
+    {
+      "id": "ninds",
+      "name": "Tourette Syndrome",
+      "url": "https://www.ninds.nih.gov/health-information/disorders/tourette-syndrome",
+      "by": "Instituto Nacional de Trastornos Neurológicos de Estados Unidos (NINDS)",
+      "kind": "oficial",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Most people with TS experience their worst tic symptoms in their early teens, but tics typically lessen and become controlled by the late teens to early 20s.",
+        "with symptoms that last into adulthood",
+        "In some cases, tics may worsen in adulthood.",
+        "can appear to be voluntary or purposeful but are not",
+        "individuals with TS have a normal life expectancy",
+        "Onset of tics before age 18",
+        "Tics not caused by medications, other substances, or medical conditions",
+        "symptoms that begin in adulthood) may require additional expertise for diagnosis",
+        "There are no blood, laboratory, or imaging tests needed for diagnosis.",
+        "there is no one medication that is helpful to all people with TS, nor does any medication completely eliminate symptoms"
+      ]
+    },
+    {
+      "id": "fnd",
+      "name": "Functional Tics",
+      "url": "https://neurosymptoms.org/en/symptoms/fnd-symptoms/functional-tics/",
+      "by": "neurosymptoms.org, guía escrita por neurólogos y psiquiatras de varios países",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Over the course of 2020 and 2021, a number of doctors specialising in tic disorders have noticed that more people, especially teenagers, are presenting with functional tics. Its not clear why this is.",
+        "which usually begin after the age of 10 or 11",
+        "making a diagnosis of functional tics is not easy. It usually requires a doctor who is very familiar with Tourette syndrome and other causes of tics.",
+        "a person can have both Tourette’s AND functional tics",
+        "medication sometimes used for Tourette syndrome does not always help functional tics",
+        "There is no evidence that its directly related to covid infection or vaccines.",
+        "you are not in control of these movements",
+        "Tourette syndrome, however, can’t be induced by watching other people have tics.",
+        "if exposure to social media sites showing tics could inadvertently increase functional tics in the observer",
+        "as the treatment and explanations may vary",
+        "we would advise limiting the amount of time you do this",
+        "such as school or work stress or friendship issues",
+        "especially when they appear out of the blue"
+      ]
+    },
+    {
+      "id": "ml-conv",
+      "name": "Convulsiones",
+      "url": "https://medlineplus.gov/spanish/ency/article/003200.htm",
+      "by": "MedlinePlus, Biblioteca Nacional de Medicina de Estados Unidos",
+      "kind": "salud",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "Es la primera vez que la persona ha tenido una convulsión",
+        "Una convulsión dura más de 2 a 5 minutos",
+        "Caída repentina",
+        "Estremecimiento de todo el cuerpo",
+        "Desvanecimiento breve seguido de un período de confusión",
+        "períodos de mirada fija",
+        "Se inicia otra convulsión poco después de que termina una",
+        "La persona tuvo una convulsión en el agua",
+        "La persona está embarazada, lesionada o tiene diabetes",
+        "La persona no se despierta o no tiene un comportamiento normal después de una convulsión"
+      ]
+    },
+    {
+      "id": "msp",
+      "name": "Prestaciones en salud mental",
+      "url": "https://www.gub.uy/ministerio-salud-publica/salud-mental",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "0800 0767 / *0767",
+        "Gratuitas, atención las 24 horas, todos los días.",
+        "Adolescentes y adultos jóvenes de 15 a 30 años de edad inclusive.",
+        "Prestación con un copago preestablecido.",
+        "Niños y adolescentes con dificultades de aprendizaje, problemas situacionales y/o adaptativos",
+        "dificultades de relación con pares",
+        "Trastornos disruptivos, trastornos del humor o de ansiedad."
+      ]
+    },
+    {
+      "id": "msp-plazos",
+      "name": "Modalidad y plazos",
+      "url": "https://www.gub.uy/ministerio-salud-publica/politicas-y-gestion/modalidad-plazos",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "La modalidad de acceso puede ser por iniciativa del usuario o por derivación de un profesional tratante. Tendrá que agendarse en la administración del prestador para concurrir al Comité de Recepción",
+        "luego de una entrevista determinará si corresponde o no el inicio de la prestación",
+        "Para los usuarios con consumo problemático de drogas el tiempo de espera para cada una de las instancias no será mayor a 7 días",
+        "deben recibir la primera consulta con un integrante del equipo de salud mental en un plazo máximo de 7 días",
+        "El plazo para ser recibido por el Comité de Recepción es de 15 días. Luego de realizada la indicación la institución tiene 15 días para dar inicio a la prestación."
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Plan de Implementación de Prestaciones en Salud Mental, 2011",
+      "url": "https://www.gub.uy/sites/gubuy/files/documentos/publicaciones/Plan%20de%20Prestaciones%20en%20Salud%20Mental%20%281%29.pdf",
+      "by": "Ministerio de Salud Pública",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "En caso de IAE, deberá ser recibido por el Comité de Recepción antes de las 48 horas. Lo resuelto por este último no considerará el plazo de 30 días, iniciándose la prestación, si correspondiera, sin previo tiempo de espera."
+      ]
+    },
+    {
+      "id": "protocolo",
+      "name": "Protocolo de educación inclusiva, 2025",
+      "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/Protocolo%20-%20GT%20Educaci%C3%B3n%20Inclusiva_1.pdf",
+      "by": "Institución Nacional de Derechos Humanos, MEC y MIDES",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "deficiencias físicas, mentales, intelectuales o sensoriales a largo plazo que, al interactuar con diversas barreras, puedan impedir su participación plena y efectiva en la sociedad",
+        "A continuación, se presentan algunos criterios orientativos que sirven como referencia para identificar posibles situaciones de discriminación",
+        "Se incluye la solicitud de diagnósticos o informes médicos como requisito previo para la implementación de ajustes razonables o la provisión de apoyos."
+      ]
+    },
+    {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica)."]
+    }
+  ]
+}
