@@ -79,6 +79,30 @@ test('what is typed goes in no address, and whoever may be in danger sees the ph
   expect(asked.filter((address) => /morir/.test(address))).toEqual([]);
 });
 
+test('help stays first when the last words of a long question signal danger', async ({ page }) => {
+  const q = 'Quería saber si el tratamiento que me están dando es adecuado para mí porque tengo muchas dudas. Tomé de más clonazepam';
+  await visit(page, '/guia');
+  await page.keyboard.press('Control+k');
+  await box(page).fill(q);
+  await expect(rows(page).first()).toHaveAttribute('href', '/ayuda');
+  await rows(page).filter({ hasText: 'Ver todo lo que encontramos' }).click();
+  await expect(page.locator('main [role="status"]')).toContainText('Acá hay quien puede ayudar');
+  await expect(page.locator('main a[href="/que-hacer/consumio-de-mas"]').first()).toBeVisible();
+  await expect(page.locator('main h1')).toHaveText('Buscar en Trama');
+  await expect(page).not.toHaveTitle(/Quería saber/);
+});
+
+test('early Enter on a question in danger opens help without putting the question in an address', async ({ page }) => {
+  await page.route('**/api/buscar', () => {});
+  await visit(page, '/guia');
+  await page.keyboard.press('Control+k');
+  await box(page).fill(
+    'Quería saber si el tratamiento que me están dando es adecuado para mí porque tengo muchas dudas. Ahora me quiero morir',
+  );
+  await box(page).press('Enter');
+  await expect(page).toHaveURL(/\/ayuda$/);
+});
+
 test('with nothing found there is still a way on', async ({ page }) => {
   await visit(page, '/guia');
   await page.keyboard.press('Control+k');

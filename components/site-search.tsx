@@ -2,6 +2,7 @@
 
 import Form from 'next/form';
 import type { FormEvent } from 'react';
+import { SITE_SEARCH_LIMIT } from '@/lib/filters';
 import { searchAddress } from '@/lib/pressed';
 import { SearchRow } from './forms';
 
@@ -16,6 +17,13 @@ const toTheTop = ({ currentTarget }: FormEvent<HTMLFormElement>) => {
 /** The box that looks in the whole site. What is typed goes to `/buscar`, which nobody measures. */
 export const SiteSearch = ({ words = '', onField }: { words?: string; onField?: boolean }) => (
   <Form action="/buscar" prefetch={false} role="search" onSubmit={toTheTop}>
-    <SearchRow label="Buscar en todo el sitio" words={words} placeholder="Por ejemplo: pensión" enterKeyHint="search" onField={onField} />
+    <SearchRow
+      label="Buscar en todo el sitio"
+      words={words}
+      maxLength={SITE_SEARCH_LIMIT}
+      placeholder="Por ejemplo: pensión"
+      enterKeyHint="search"
+      onField={onField}
+    />
   </Form>
 );

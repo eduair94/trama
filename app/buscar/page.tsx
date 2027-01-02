@@ -4,7 +4,7 @@ import { Doors, Emergency, HelpBox, IfHurt, Report } from '@/components/blocks';
 import { WorkList } from '@/components/research';
 import { SiteSearch } from '@/components/site-search';
 import { Box, Columns, Details, Entries, Entry, Heading, Inside, Section, Small, TitleLink } from '@/components/ui';
-import { wordsFrom } from '@/lib/filters';
+import { siteWordsFrom } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { areOfAuthor, findWorks, worksAddress, type Work } from '@/lib/research';
 import type { Search } from '@/lib/requests';
@@ -13,7 +13,7 @@ import { plural } from '@/lib/text';
 import { helpGoesFirst, inDanger, isAboutViolence, isCrisis, tellingOf } from '@/lib/words';
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
-  const q = wordsFrom((await searchParams).q);
+  const q = siteWordsFrom((await searchParams).q);
   if (!q) return pageMetadata('/buscar', {});
   // What somebody in danger typed, or meant, does not stay in the tab nor in the history of the browser.
   const isPrivate = [q, searchSite(q).instead].some((said) => inDanger(said) || isAboutViolence(said));
@@ -54,7 +54,7 @@ const worksWith = (q: string | undefined) => {
 };
 
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
-  const q = wordsFrom((await searchParams).q);
+  const q = siteWordsFrom((await searchParams).q);
   const { groups, total, nearly, instead } = searchSite(q ?? '');
   const danger = inDanger(q) || inDanger(instead);
   // What was typed first: a surname that no page has may sign a work, and look like the misspelling of another one.

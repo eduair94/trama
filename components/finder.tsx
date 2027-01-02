@@ -8,7 +8,9 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from
 import type { Finding } from '@/app/api/buscar/route';
 import { NATIONAL_LINE } from '@/content/help';
 import { leaveQuestion } from '@/lib/chats';
+import { SITE_SEARCH_LIMIT } from '@/lib/filters';
 import { UNMEASURED } from '@/lib/measurement';
+import { inDanger } from '@/lib/words';
 import { ACCOUNT_BUTTON } from './account-button';
 import { isElsewhere } from './ask-link';
 import { cx } from './cx';
@@ -93,9 +95,12 @@ export function Finder({ className }: { className?: string }) {
     };
   }, [q]);
 
+  // Enter can arrive before the first request. Use the same rule here and keep the phone visible even offline.
+  const urgent = !known && Boolean(q) && inDanger(q);
+  const helpFirst = urgent || (known?.help && known.found[0]?.href === '/ayuda');
   const everything: Way = {
-    href: `/buscar?q=${encodeURIComponent(q.slice(0, 80))}`,
-    title: known?.help && known.found.length ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
+    href: `/buscar?${new URLSearchParams({ q })}`,
+    title: urgent || (known?.help && known.found.length) ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
   };
   const ask: Way = {
     href: '/asistente',
@@ -104,8 +109,8 @@ export function Finder({ className }: { className?: string }) {
     question: q,
   };
   // What was found for the letters before stays while the next ones are looked for: the list does not flicker.
-  const found = finding?.found ?? [];
-  const ways = !q ? [...USUAL, ask] : isQuestion(q) ? [ask, ...found, everything] : [...found, everything, ask];
+  const found = urgent ? [USUAL[0]!] : (finding?.found ?? []);
+  const ways = !q ? [...USUAL, ask] : isQuestion(q) && !helpFirst ? [ask, ...found, everything] : [...found, everything, ask];
 
   const leave = (way: Way) => {
     if (way.question) leaveQuestion(way.question);
@@ -113,7 +118,7 @@ export function Finder({ className }: { className?: string }) {
   };
   /** Faster than the answer: when what is marked was found for other words, Enter goes to the search of these ones. */
   const onEarly = (event: KeyboardEvent) => {
-    if (event.key !== 'Enter' || event.target !== box.current || !q || known || event.nativeEvent.isComposing) return;
+    if (event.key !== 'Enter' || event.target !== box.current || !q || known || urgent || event.nativeEvent.isComposing) return;
     if (!found.some(({ href }) => href === marked.current?.href)) return;
     event.preventDefault();
     event.stopPropagation();
@@ -164,7 +169,7 @@ export function Finder({ className }: { className?: string }) {
                   ref={box}
                   aria-label="Buscar en todo el sitio"
                   placeholder="Un tema, un trámite o una pregunta"
-                  maxLength={300}
+                  maxLength={SITE_SEARCH_LIMIT}
                   className="min-h-11 min-w-0 grow rounded-control bg-surface px-2 text-body text-ink placeholder:text-hint"
                 />
                 <Dialog.Close
@@ -175,7 +180,7 @@ export function Finder({ className }: { className?: string }) {
                 </Dialog.Close>
               </div>
               <div className="min-h-0 overflow-y-auto overscroll-contain p-2">
-                {q && (known ?? finding)?.help && (
+                {q && (urgent || (known ?? finding)?.help) && (
                   <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-control bg-yellow px-4 py-2 text-night field">
                     <span>Si necesitás hablar con alguien ahora:</span>
                     <Phone strong number={NATIONAL_LINE.number} />

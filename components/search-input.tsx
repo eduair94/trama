@@ -22,5 +22,5 @@ export function SearchInput({ words, ...rest }: ComponentProps<'input'> & { word
     form?.addEventListener('formdata', clean);
     return () => form?.removeEventListener('formdata', clean);
   }, []);
-  return <input {...rest} ref={box} type="search" name="q" defaultValue={words} maxLength={80} className={input} />;
+  return <input maxLength={80} {...rest} ref={box} type="search" name="q" defaultValue={words} className={input} />;
 }
