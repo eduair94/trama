@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
+import { MARKED } from '@/lib/articles';
 import { MEDLINE } from '@/lib/medicine-pages';
 import { Dialable, Inside, Outside } from '../ui';
 
-const PIECE = /(\*\*[^*]+\*\*|\[\^[a-z0-9-]+\]|\[[^\]]+\]\([^)\s]+\))/;
+const PIECE = new RegExp(`(\\*\\*[^*]+\\*\\*|${MARKED.source})`);
 
 /**
  * A text of an article: `**strong**`, `[words](address)` and `[^source]`. Nothing else is read, and nothing of it is ever

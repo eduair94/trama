@@ -43,7 +43,7 @@ export function boughtFrom(code: string, product: Product): Bought {
     buyers: product.buyerCount,
     from: product.firstYear,
     to: product.lastYear,
-    ...(price && { price: { middle: Math.round(price.p50 * 100) / 100, unit: price.unitName.replace(/\s*\(.*$/, ''), of: price.n } }),
+    ...(price && { price: { middle: Math.round(price.p50 * 100) / 100, unit: price.unitName.split('(')[0]!.trim(), of: price.n } }),
   };
 }
 

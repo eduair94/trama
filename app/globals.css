@@ -106,7 +106,7 @@
 }
 /* A table without room for its columns (`components/table.tsx`): each row is a card. It looks at its own place, not at the screen. */
 @custom-variant carded {
-  @container few (width < 34rem) {
+  @container few (width < 37rem) {
     @slot;
   }
   @container some (width < 43rem) {

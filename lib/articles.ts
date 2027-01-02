@@ -7,6 +7,9 @@ import { all, get } from './db';
  * one looks is in `components/articles/`. The guide for whoever writes one is `content/temas/README.md`.
  */
 
+/** A link, `[words](address)`, or a source, `[^name]`, in a text of an article. Whoever looks for either uses this one. */
+export const MARKED = /\[[^\]]+\]\([^)\s]+\)|\[\^[a-z0-9-]+\]/g;
+
 export const CATEGORIES = {
   atencion: { label: 'Cómo atenderse', about: 'A quién consultar, dónde, cuánto cuesta y qué te corresponde.' },
   entender: { label: 'Entender lo que pasa', about: 'Qué es cada cosa, sin ponerte un diagnóstico.' },

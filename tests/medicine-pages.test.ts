@@ -61,6 +61,12 @@ describe('a medicine named in a text', () => {
       'Sertralina y [litio](https://medlineplus.gov/spanish/druginfo/meds/a681039-es.html).',
     ]);
   });
+  test('nor a link with brackets in its address, which the page reads in the same way', () => {
+    const text = '[el litio](https://x.org/Litio_(medicamento)) y la sertralina';
+    const sections = [{ id: 'a', title: 'A', blocks: [{ type: 'text', text: [text] }] }] as unknown as Article['sections'];
+    const [linked] = (linkingMedicines(sections).sections[0]!.blocks[0] as { text: string[] }).text;
+    expect(linked).toMatch(/^\[el litio\]\(https:\/\/x\.org\/Litio_\(medicamento\)\) y la \[sertralina\]/);
+  });
   test('the pages for a crisis never use these links', () => {
     for (const file of ['components/situation.tsx', 'components/concern.tsx', 'app/ayuda/page.tsx', 'components/answer.tsx'])
       expect(readFileSync(file, 'utf8'), file).not.toMatch(/\.\/medicine'|components\/medicine'| medicines /);
