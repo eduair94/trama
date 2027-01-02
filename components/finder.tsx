@@ -4,13 +4,11 @@ import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog } from '@base-ui/react/dialog';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import type { Finding } from '@/app/api/buscar/route';
 import { NATIONAL_LINE } from '@/content/help';
 import { leaveQuestion } from '@/lib/chats';
-import { SITE_SEARCH_LIMIT } from '@/lib/filters';
 import { UNMEASURED } from '@/lib/measurement';
-import { inDanger } from '@/lib/words';
 import { ACCOUNT_BUTTON } from './account-button';
 import { isElsewhere } from './ask-link';
 import { cx } from './cx';
@@ -95,11 +93,9 @@ export function Finder({ className }: { className?: string }) {
     };
   }, [q]);
 
-  // Enter can precede the request. The server also knows when a spelling correction signals danger.
-  const urgent = useMemo(() => inDanger(q), [q]) || known?.urgent;
   const everything: Way = {
-    href: `/buscar?${new URLSearchParams({ q })}`,
-    title: urgent || (known?.help && known.found.length) ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
+    href: `/buscar?q=${encodeURIComponent(q.slice(0, 80))}`,
+    title: known?.help && known.found.length ? 'Ver todo lo que encontramos' : `Ver todo sobre «${q}»`,
   };
   const ask: Way = {
     href: '/asistente',
@@ -107,9 +103,9 @@ export function Finder({ className }: { className?: string }) {
     text: q ? 'Con lo que escribiste' : 'Contesta con lo que publica el sitio',
     question: q,
   };
-  // Old servers read only the first 80 characters. Neither their results nor a previous query can override local help.
-  const found = urgent && !known?.urgent ? [USUAL[0]!] : (finding?.found ?? []);
-  const ways = !q ? [...USUAL, ask] : isQuestion(q) && !urgent ? [ask, ...found, everything] : [...found, everything, ask];
+  // What was found for the letters before stays while the next ones are looked for: the list does not flicker.
+  const found = finding?.found ?? [];
+  const ways = !q ? [...USUAL, ask] : isQuestion(q) ? [ask, ...found, everything] : [...found, everything, ask];
 
   const leave = (way: Way) => {
     if (way.question) leaveQuestion(way.question);
@@ -117,7 +113,7 @@ export function Finder({ className }: { className?: string }) {
   };
   /** Faster than the answer: when what is marked was found for other words, Enter goes to the search of these ones. */
   const onEarly = (event: KeyboardEvent) => {
-    if (event.key !== 'Enter' || event.target !== box.current || !q || known || urgent || event.nativeEvent.isComposing) return;
+    if (event.key !== 'Enter' || event.target !== box.current || !q || known || event.nativeEvent.isComposing) return;
     if (!found.some(({ href }) => href === marked.current?.href)) return;
     event.preventDefault();
     event.stopPropagation();
@@ -168,7 +164,7 @@ export function Finder({ className }: { className?: string }) {
                   ref={box}
                   aria-label="Buscar en todo el sitio"
                   placeholder="Un tema, un trámite o una pregunta"
-                  maxLength={SITE_SEARCH_LIMIT}
+                  maxLength={300}
                   className="min-h-11 min-w-0 grow rounded-control bg-surface px-2 text-body text-ink placeholder:text-hint"
                 />
                 <Dialog.Close
@@ -179,17 +175,17 @@ export function Finder({ className }: { className?: string }) {
                 </Dialog.Close>
               </div>
               <div className="min-h-0 overflow-y-auto overscroll-contain p-2">
-                {q && (urgent || (known ?? finding)?.help) && (
+                {q && (known ?? finding)?.help && (
                   <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-control bg-yellow px-4 py-2 text-night field">
                     <span>Si necesitás hablar con alguien ahora:</span>
                     <Phone strong number={NATIONAL_LINE.number} />
                   </div>
                 )}
                 <p role="status" className="sr-only">
-                  {q && known && (found.length ? `${found.length} resultados` : 'No encontramos nada con esas palabras')}
+                  {q && known && (known.found.length ? `${known.found.length} resultados` : 'No encontramos nada con esas palabras')}
                 </p>
-                {q && !urgent && known?.instead && <p className="px-3 py-2 wrap-anywhere">Lo que encontramos con «{known.instead}»:</p>}
-                {q && known && !found.length && <p className="px-3 py-2">No encontramos nada con esas palabras.</p>}
+                {q && known?.instead && <p className="px-3 py-2 wrap-anywhere">Lo que encontramos con «{known.instead}»:</p>}
+                {q && known && !known.found.length && <p className="px-3 py-2">No encontramos nada con esas palabras.</p>}
                 <Autocomplete.List aria-label="Resultados">
                   {(way: Way) => (
                     <Autocomplete.Item

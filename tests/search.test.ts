@@ -84,9 +84,6 @@ describe('whoever may be in danger gets who can help first', () => {
     'no quiero vivir más',
     'ya no quiero estar acá',
     'no aguanto más...',
-    'Hace tiempo que estoy muy mal y necesito hablar con alguien porque no quiero más. ¿Quién me puede ayudar?',
-    'Ya no aguanto más. ¿Con quién puedo hablar?',
-    'No puedo seguir así. Necesito ayuda.',
     'no puedo más',
     'no tengo ganas de vivir',
     'mejor muerta',
@@ -249,8 +246,6 @@ describe('whoever may be in danger gets who can help first', () => {
     'me quiero cortar el pelo',
     'se puede cortar la medicación de golpe',
     'no puedo más de la ansiedad',
-    'No quiero más medicación. ¿Cómo hablo con el médico?',
-    'No aguanto más el trabajo. ¿Puedo pedir licencia?',
     'no quiero seguir en terapia',
     'Ana María Menendez Corte',
     'dolor en el pecho',
@@ -737,33 +732,6 @@ test('everything it can answer is a page that exists', () => {
     return !pageInfo(pathname) && !HAS[pathname.slice(0, cut)]?.(pathname.slice(cut + 1), new URLSearchParams());
   });
   expect(gone).toEqual([]);
-});
-
-test('a long search counts news with the same words as the linked list', () => {
-  const title = 'jornadas investigadores investigacion profesional psicologia encuentro mercosur';
-  db().exec('SAVEPOINT search_news');
-  try {
-    for (let i = 0; i < 7; i++) {
-      const story = db()
-        .prepare(
-          "INSERT INTO stories (slug, title, topic, status, happened_on, created_at, updated_at) VALUES (?, ?, 'normas', 'published', '2026-01-01', '', '')",
-        )
-        .run(`jornadas-${i}`, i === 6 ? title : `${title} internacional`);
-      db()
-        .prepare("INSERT INTO stories_fts (rowid, title, body) SELECT id, title, '' FROM stories WHERE id = ?")
-        .run(story.lastInsertRowid);
-    }
-    const q = `${title} internacional`;
-    const news = searchSite(q).groups.find(({ group }) => group === 'noticias');
-    // The API and assistant can use all eight words. Only the link opens a shorter filter.
-    const ids = searchAll(q, 20).hits.map(({ id }) => id);
-    expect(ids).not.toContain('/noticias/jornadas-6');
-    expect(ids).toContain('/noticias/jornadas-5');
-    expect(news?.more?.total).toBe(7);
-    expect(new URL(news!.more!.href, 'https://trama.invalid').searchParams.get('q')).toBe(title);
-  } finally {
-    db().exec('ROLLBACK TO search_news; RELEASE search_news');
-  }
 });
 
 test('an answer takes a few thousandths of a second over the whole site', () => {

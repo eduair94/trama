@@ -29,7 +29,7 @@ import { NEEDS } from './apps';
 import { allArticles, articlePath, articlesVersion, labelOf } from './articles';
 import { AREAS, whereOf as whereGiven } from './benefits';
 import { pathOf } from './concerns';
-import { lone, withFilters, wordsFrom } from './filters';
+import { lone, withFilters } from './filters';
 import { JOB_KINDS, PROFESSIONS } from './jobs';
 import { PAGES, type PagePath } from './pages';
 import { placePath } from './practice';
@@ -283,7 +283,7 @@ interface Part {
   group: Group;
   found: Found[];
   /** Where the rest is, when it does not come here. */
-  more?: { href: string; total: number; unseen: number };
+  more?: { href: string; total: number };
 }
 /**
  * How much of its name was typed, from 0 to 1: with every word in two titles, the one that says nothing else goes first.
@@ -310,23 +310,15 @@ export interface Answer {
 }
 
 const STORIES = 5;
-/** A link to a filtered list must open the same results that we count here. */
-export const listWords = (words: string[]) => wordsFrom(words.join(' '))?.trimEnd() ?? '';
 /** The news that have every word. In a title they are worth the same as in any other title. */
 function newsWith(words: string[]) {
-  const query = words.join(' ');
-  const { stories, total } = findStories({ words: query, size: STORIES });
+  const { stories, total } = findStories({ words: words.join(' '), size: STORIES });
   const inTitle = stories.some(({ title }) => words.every((word) => inside(comparable(title), stem(word))));
   const part: Part = {
     group: 'noticias',
     found: stories.map(({ slug, title, summary }) => ({ href: `/noticias/${slug}`, title, text: summary })),
+    ...(total > STORIES && { more: { href: withFilters('/noticias', { q: words.join(' ') }), total } }),
   };
-  if (total > STORIES) {
-    // The list accepts fewer characters. Count its results without dropping words from the original search.
-    const q = listWords(words);
-    const linked = q === query ? total : findStories({ words: q, size: 1 }).total;
-    part.more = { href: withFilters('/noticias', { q }), total: linked, unseen: total - stories.length };
-  }
   return { part, total, worth: words.length * WORTH[inTitle ? 0 : 2]! };
 }
 
@@ -486,7 +478,7 @@ function answerTo(q: string): Answer {
     ...others.filter(({ group }) => !help.some((part) => part.group === group)),
   ];
   // The news left for their own page count too.
-  const unseen = together.reduce((sum, { more }) => sum + (more?.unseen ?? 0), 0);
+  const unseen = together.reduce((sum, { found, more }) => sum + (more ? more.total - found.length : 0), 0);
   return { groups: together, total: together.reduce((sum, { found }) => sum + found.length, unseen), nearly: nearly && !danger };
 }
 

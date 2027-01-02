@@ -1,32 +1,23 @@
 import type { Metadata } from 'next';
-import { cache } from 'react';
 import { AskLink } from '@/components/ask-link';
 import { Doors, Emergency, HelpBox, IfHurt, Report } from '@/components/blocks';
 import { WorkList } from '@/components/research';
 import { SiteSearch } from '@/components/site-search';
 import { Box, Columns, Details, Entries, Entry, Heading, Inside, Section, Small, TitleLink } from '@/components/ui';
-import { siteWordsFrom } from '@/lib/filters';
+import { wordsFrom } from '@/lib/filters';
 import { pageMetadata } from '@/lib/metadata';
 import { areOfAuthor, findWorks, worksAddress, type Work } from '@/lib/research';
 import type { Search } from '@/lib/requests';
-import { GROUPS, listWords, searchSite, type Found } from '@/lib/search';
+import { GROUPS, searchSite, type Found } from '@/lib/search';
 import { plural } from '@/lib/text';
 import { helpGoesFirst, inDanger, isAboutViolence, isCrisis, tellingOf } from '@/lib/words';
 
-// The title and the page need the same spelling correction. Share it only within this request.
-const resultsFor = cache((q: string) => {
-  const answer = searchSite(q);
-  const danger = inDanger(q) || inDanger(answer.instead);
-  const violence = isAboutViolence(q) || isAboutViolence(answer.instead);
-  return { ...answer, danger, violence };
-});
-
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
-  const q = siteWordsFrom((await searchParams).q);
+  const q = wordsFrom((await searchParams).q);
   if (!q) return pageMetadata('/buscar', {});
-  // An explicit search has its own address. Do not repeat a sensitive query in the tab title.
-  const { danger, violence } = resultsFor(q);
-  return pageMetadata('/buscar', { ...(!danger && !violence && { title: `«${q}» en Trama` }), index: false });
+  // What somebody in danger typed, or meant, does not stay in the tab nor in the history of the browser.
+  const isPrivate = [q, searchSite(q).instead].some((said) => inDanger(said) || isAboutViolence(said));
+  return pageMetadata('/buscar', { ...(!isPrivate && { title: `«${q}» en Trama` }), index: false });
 }
 
 /** The way in by section, for whoever has not typed anything or found nothing. */
@@ -55,7 +46,7 @@ const FoundList = ({ found }: { found: Found[] }) => (
 const SHOWN = 4;
 
 const NOTHING = { words: '', works: [] as Work[] };
-const asWords = (q: string | undefined) => listWords(tellingOf(q ?? ''));
+const asWords = (q: string | undefined) => tellingOf(q ?? '').join(' ');
 const worksWith = (q: string | undefined) => {
   const words = asWords(q);
   const works = words ? findWorks({ q: words }) : [];
@@ -63,8 +54,9 @@ const worksWith = (q: string | undefined) => {
 };
 
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
-  const q = siteWordsFrom((await searchParams).q);
-  const { groups, total, nearly, instead, danger, violence } = resultsFor(q ?? '');
+  const q = wordsFrom((await searchParams).q);
+  const { groups, total, nearly, instead } = searchSite(q ?? '');
+  const danger = inDanger(q) || inDanger(instead);
   // What was typed first: a surname that no page has may sign a work, and look like the misspelling of another one.
   const { words, works } = danger ? NOTHING : (worksWith(q) ?? worksWith(instead) ?? NOTHING);
   const isOnlyInWorks = Boolean(instead) && works.length > 0 && words === asWords(q);
@@ -72,6 +64,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const areFirst = isOnlyInWorks && areOfAuthor(works, words);
   const helpFirst = helpGoesFirst(q, !total || nearly || Boolean(instead));
   const isInCrisis = isCrisis(q) || isCrisis(instead);
+  const violence = isAboutViolence(q) || isAboutViolence(instead);
   const studies = works.length > 0 && (
     <Section id="trabajos" title="Trabajos de investigación">
       <WorkList works={works.slice(0, SHOWN)} />
@@ -86,7 +79,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   );
   return (
     <>
-      <Heading path={q ? undefined : '/buscar'} title={q && !danger && !violence ? `«${q}»` : 'Buscar en Trama'} alone={danger || violence}>
+      <Heading path={q ? undefined : '/buscar'} title={q && !danger && !violence ? `«${q}»` : 'Buscar en Trama'}>
         <SiteSearch words={q} onField />
       </Heading>
       <Columns

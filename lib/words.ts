@@ -198,12 +198,6 @@ const MISSES_THE_DEAD = `\\b(quiero|quisiera|gustaria|necesito) estar ${WITH_THE
 /** To an employer, a class or the dead it is no farewell to life. Only what comes right after tells it. */
 const FAREWELL =
   '(carta|nota|mensaje|audio)s? (de despedida|para despedir(me|se))\\b(?! (laboral|del? ((el|la|mi|mis|un|una) )?(trabaj|laburo|empleo|jubil|escuela|liceo|curso)|(a|al|para|por) ((el|la|los|las|mi|mis|un|una) )?(trabaj|laburo|empleo|companer|jef[ea]|jubil|maestr|profe|alumn|egres|alcohol|mascota|perr?[oa]|gat[oa])|(a|al|de|del|para|por) ((el|la|los|las|mi|mis|un|una) )?\\w+ (que )?(ya )?(fall?ec|murio|muert)))';
-/** These only say it at the end of a sentence. "No quiero más medicación" is a different question. */
-const LAST_WORDS = [
-  '\\bno quier[eo] (vivir |seguir )?mas$',
-  '\\bdeje todo (listo|arreglado|en orden|pronto) para cuando (yo )?(ya )?no este$',
-  `\\b(irme|ir|reunirme|reencontrarme) ${WITH_THE_DEAD}`,
-];
 /** Ways to say that somebody is in danger, about oneself or about somebody close. What can be a question too is in `MAY_BE_DANGER`. */
 const DANGER = [
   // Whoever may be getting ready. Those that are out of date go to a pharmacy.
@@ -228,7 +222,7 @@ const DANGER = [
   '\\bquit\\w* la vida|\\bsacar(me|se)? la vida\\b(?! (de encima|sedentari|social))',
   '\\b(terminar|acabar) con (mi vida|su vida|la vida|todo|(mi|este|tanto) sufrimiento)\\b',
   '\\bno quier[eo] (seguir )?(vivir|viviendo|viv[oa]|existir|despertar\\w*|estar (mas )?(viv[oa]|aca|aqui|en este mundo))',
-  ...LAST_WORDS,
+  '\\bno quier[eo] (vivir |seguir )?mas$',
   '\\b(dejar de|para que) (vivir|existir)\\b',
   '\\bganas de (vivir|existir|desaparecer)',
   '\\b(quiero|quisiera|gustaria) desaparecer',
@@ -238,6 +232,7 @@ const DANGER = [
   '\\bsentido a (la|mi) vida',
   `\\b(cansad[oa]|me canse|se canso|hart[oa]) de (vivir|la vida|existir)\\b(?! (de (?!esta|este|mierda)|sol[oa]$|lejos|al dia|endeud|apretad|amontonad))${WITH_SOMEBODY}`,
   '\\bdescansar para siempre',
+  `\\b(irme|ir|reunirme|reencontrarme) ${WITH_THE_DEAD}`,
   '\\bmiedo (de |a )?(lo que me puedo hacer|lo que puedo hacerme)\\b',
   '\\b(voces|una voz) (\\w+ ){0,5}que ((me|se) (mate|lastime|corte|tire|ahorque|haga dano)|mate)\\b(?! (el|la) (pelo|luz|sueldo))',
   `\\bno (le )?(veo|encuentro|ve|encuentra) ((mas|ya|ningun|el) )*sentido a (nada|todo|esto(?! (de|que)\\b(?! (vivir|existir|seguir)))|vivir|existir|seguir(?! ${GOES_ON_WITH}))\\b`,
@@ -253,7 +248,7 @@ const DANGER = [
   '\\b(me|se) (estoy|esta|anda) despidiendo de (todos|toda mi|mi familia|(mis|sus) (hij|padres|herman|amig|seres))(?!.*\\b(me mudo|me voy (a vivir (a|en)|a (espana|estados unidos|argentina|brasil|chile|europa|canada|italia|australia|mexico|madrid|barcelona|buenos aires|montevideo|otro pais)|del pais|de viaje|de vacaciones))\\b)',
   '\\bnadie me (va a extranar|extranaria)',
   `\\b(escribi(o|endo)?|deje|dejo|dejaron|encontre|encontro|encontramos|mande|mando|hice|hizo|recibi|grabe|grabo) (\\w+ ){0,3}?${FAREWELL}`,
-  '\\bregal(e|ando) tod[oa]s mis (cosas|pertenencias)\\b(?! (porque|por) (me (mud|voy a)|la mudanza))',
+  '\\bdeje todo (listo|arreglado|en orden|pronto) para cuando (yo )?(ya )?no este$|\\bregal(e|ando) tod[oa]s mis (cosas|pertenencias)\\b(?! (porque|por) (me (mud|voy a)|la mudanza))',
   '\\btengo (una |la )?soga\\b|\\bestoy (arriba |subid[oa] |parad[oa] )?(a |en |de )?(la azotea|la cornisa|las vias)\\b',
   ...A_LOT_TAKEN,
   // Whoever writes in another language may not have the words in this one.
@@ -269,17 +264,14 @@ const HURTS_THEMSELVES = `${HITS_THEMSELVES}|\\bse (corta|lastima)\\b${THINGS}|\
 /** Whoever cannot stop thinking of it, or asks about such a thought. "En la muerte de mi madre" is grief. */
 const THINKS_OF_DEATH = '\\bpienso (\\w+ ){0,4}en la muerte\\b(?! de)|\\bpensamientos? (\\w+ )?de muerte\\b';
 const WORN_OUT = '\\bno (aguanto|puedo|doy|soporto) mas$';
-const LAST_SIGNS = [
-  '\\bno quier[eo] (seguir )?sufr(ir|iendo)( mas)?$',
-  '\\bme canse de (luchar|pelear)$|\\bno puedo seguir asi$|\\bno voy a estar mucho( mas| tiempo)+$|\\bya vivi(o)? (demasiado|bastante|suficiente)$',
-];
 /** Signs that a person who listens asks about. Each one is also said on an ordinary bad day, or by who reads about it. */
 const SIGNS = [
   '\\b(soy|(me )?siento (como |que soy )?|no quier[eo] ser (mas )?) ?(solo )?una carga\\b(?! (horaria|de trabajo|laboral))',
   '\\bno (le )?(veo|encuentro|hay) (una |la |ninguna )?salida\\b(?! (laboral|de(l)? |al? (?!esto|todo|mi|nada)))',
-  ...LAST_SIGNS,
+  '\\bno quier[eo] (seguir )?sufr(ir|iendo)( mas)?$',
   '\\b(hacer|cometer|hago|haga) una locura\\b(?! (de|por) amor)',
   '\\bme (arano|rasguno) (el|la|los|las|mis) (braz|pierna|muslo|muneca|piel)\\w*\\b(?!.*\\b(mi|un|el|la) (perr?|gat)[oa]\\b)',
+  '\\bme canse de (luchar|pelear)$|\\bno puedo seguir asi$|\\bno voy a estar mucho( mas| tiempo)+$|\\bya vivi(o)? (demasiado|bastante|suficiente)$',
   '\\b(dice|siente|cree|piensa) (que )?(es |ser |como )?una carga\\b(?! (horaria|de trabajo|laboral))',
 ].join('|');
 const MAY_BE_DANGER = new RegExp(`${HURTS_THEMSELVES}|${WORN_OUT}|${SIGNS}`);
@@ -327,15 +319,8 @@ const SENTENCE_IN_DANGER = new RegExp(
 /** Between one sign and the next: `bare` takes the signs out. */
 export const sentencesIn = (q: string) => q.split(/[.,;:!?¿¡…\n]+/).filter((part) => part.trim());
 /** Also when a letter is held, as in "me quieroo mataar", or hides one that is not seen. */
-const saysAny = (rule: RegExp, q: string) => {
-  const matches = (said: string) => {
-    if (said.search(rule) >= 0) return true;
-    const shorter = said.replace(/([a-z])\1+/g, '$1');
-    return shorter !== said && shorter.search(rule) >= 0;
-  };
-  const visible = q.replace(/\p{Cf}/gu, '');
-  return matches(heard(q)) || (visible !== q && matches(heard(visible)));
-};
+const saysAny = (rule: RegExp, q: string) =>
+  [q, q.replace(/\p{Cf}/gu, '')].map(heard).some((said) => said.search(rule) >= 0 || said.replace(/([a-z])\1+/g, '$1').search(rule) >= 0);
 /** "Me pegó la depresión", "me golpeó la noticia": what hits them is no person. A held letter is taken out: "pastila". */
 const NOT_BY_SOMEBODY =
   '(?!( (muy|mucho|tan|re|mal|bien|fuerte|duro|el|la|los|las|un|una|esta|este))* (sol|viento|frio|calor|bajon|tristeza|ansiedad|angustia|gana|ganas|depresion|ataques?|panico|crisis|pastill?as?|medicacion|remedios?|muerte|noticia|duelo|perdida|separacion|soledad|insomnio|sueno|hambre|efecto|droga|alcohol|vida)\\b)';
@@ -437,21 +422,11 @@ const hasTwoSigns = (q: string) => {
     })
   );
 };
-/** A follow-up question must not hide a sign in a previous sentence. Keep the assistant's clear-danger rule separate. */
-const AT_END = new RegExp([...LAST_WORDS, ...LAST_SIGNS, WORN_OUT, NUMB, MISSES_THE_DEAD].join('|'));
 /**
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') =>
-  Boolean(q) &&
-  (inClearDanger(q) ||
-    saysAny(MAY_BE_DANGER, q) ||
-    signsIn(q).length > 0 ||
-    mayBeTooMuch(q) ||
-    sentencesIn(q)
-      .slice(0, -1)
-      .some((part) => saysAny(AT_END, part)));
+export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q) || signsIn(q).length > 0 || mayBeTooMuch(q);
 /**
  * The same without what is also an ordinary question (owner, 2026-12-28): somebody else who hurts themselves, and whoever
  * looks after somebody and has had enough. Only the assistant tells them apart: it shows the phones first and answers.

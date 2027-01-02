@@ -21,11 +21,7 @@ export function chosenFrom<T extends string>(word: Word, options: readonly T[]):
   return several(options.filter((option) => asked.includes(option)));
 }
 /** The words that somebody typed to search. */
-const readWords = (word: Word, limit: number) => (typeof word === 'string' ? word.trim().slice(0, limit) : '') || undefined;
-export const wordsFrom = (word: Word) => readWords(word, 80);
-/** The last words of a question can change who can help. Keep the full input through the site search. */
-export const SITE_SEARCH_LIMIT = 300;
-export const siteWordsFrom = (word: Word) => readWords(word, SITE_SEARCH_LIMIT);
+export const wordsFrom = (word: Word) => (typeof word === 'string' ? word.trim().slice(0, 80) : '') || undefined;
 /** Without the questions where nothing was chosen. */
 export const given = <Filters extends object>(filters: Filters) =>
   Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== undefined)) as Filters;
