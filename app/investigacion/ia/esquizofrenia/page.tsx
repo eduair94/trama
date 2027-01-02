@@ -300,8 +300,8 @@ export default function SchizophreniaGuide() {
                 Kappa vale 1 cuando las dos lecturas coinciden siempre.
               </>,
               <>
-                <strong>Límites.</strong> No leímos los textos completos ni medimos la calidad de cada estudio. No es una revisión
-                sistemática. Agregamos a mano algunos trabajos que la búsqueda no encontró.
+                <strong>Límites.</strong> Abrimos el texto completo de unos pocos estudios, para revisar una cifra. No medimos la calidad de
+                cada uno. No es una revisión sistemática. Agregamos a mano algunos trabajos que la búsqueda no encontró.
               </>,
             ]}
           />

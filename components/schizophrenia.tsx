@@ -36,7 +36,8 @@ export const PatternFiles = () => (
 export const PatternsWorth = () => (
   <Box title="Qué valor tiene esta lista" tone="wash">
     <p>
-      Buscamos en PubMed el <Day day={CATALOGUE.checkedOn} long />. Una inteligencia artificial leyó los resúmenes, no los textos completos.
+      Buscamos en PubMed el <Day day={CATALOGUE.checkedOn} long />. Una inteligencia artificial leyó los resúmenes. Del texto completo
+      revisamos sólo unas cifras.
     </p>
     <p>Ningún especialista la revisó. «El resumen no lo dice» no prueba que el estudio no lo hizo.</p>
     <p>

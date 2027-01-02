@@ -101,7 +101,7 @@ export const SIGNAL_FACTS: Record<Signal, { measures: string; said: Said[] }> = 
         from: ['corcoran-habla-2018'],
       },
       {
-        text: 'Ese 79 % engaña. El programa reconoció a 3 de los 5 que tuvieron una psicosis. Decir siempre que no habría acertado más veces.',
+        text: 'El programa reconoció a 3 de los 5 que tuvieron una psicosis. Según nuestra cuenta, ese 79 % engaña. Decir siempre que no habría acertado más veces.',
         from: ['corcoran-habla-2018'],
       },
       {

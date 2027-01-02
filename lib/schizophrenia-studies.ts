@@ -75,6 +75,8 @@ export interface PatternStudy {
   /** What it found, in one sentence of ours. */
   found?: string;
   latin?: Latin[];
+  /** We opened its whole text to check a figure or how it was tested. */
+  opened?: true;
   retracted?: true;
 }
 interface Agreement {
@@ -189,7 +191,7 @@ const WARNED: Record<keyof typeof TRIALS, string> = {
 };
 /** What its abstract does not prove, by how it was made: for whoever reads the result without the rest. */
 export const limitsOfPattern = (study: PatternStudy) => [
-  'Leímos el resumen, no el texto completo.',
+  study.opened ? 'Del texto completo revisamos sólo una cifra o la prueba.' : 'Leímos el resumen, no el texto completo.',
   ...(study.retracted ? ['La revista lo retiró. No lo uses como prueba.'] : []),
   ...(isOfProgram(study) ? [WARNED[study.validation ?? UNSAID]] : []),
   ...(study.medication ? [] : ['El resumen no habla de los remedios, que pueden cambiar la mirada y el habla.']),
