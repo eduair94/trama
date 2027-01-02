@@ -4,7 +4,7 @@
   "heading": "Las etapas del duelo: cuáles son y por qué no tenés que pasarlas en orden",
   "summary": [
     "Las cinco etapas más conocidas son negación, ira, negociación, depresión y aceptación. Elisabeth Kübler-Ross las describió en 1969, a partir de entrevistas con personas que se estaban muriendo.[^internet] **No son un camino obligatorio.** Puede que no vivas todas, o que aparezcan en otro orden.[^nhs]",
-    "A la mayoría de las personas el dolor se le hace menos intenso con el tiempo.[^nhs] Si pensás en morir, llamá ahora al 0800 0767 o al *0767. Si la estás pasando mal y querés hablar, llamá al 0800 1920. Son gratis, las 24 horas.[^msp] También podés pedir una consulta en tu prestador de salud, sin que te derive nadie.[^plazos]"
+    "A la mayoría de las personas el dolor se le hace menos intenso con el tiempo.[^nhs] Si hay peligro ahora, llamá al 911 o al 105 si es una emergencia médica.[^inau] Si pensás en morir, llamá ahora al 0800 0767 o al *0767. Si la estás pasando mal y querés hablar, llamá al 0800 1920. Son gratis, las 24 horas.[^msp] También podés pedir una consulta en tu prestador de salud, sin que te derive nadie.[^plazos]"
   ],
   "category": "entender",
   "searches": [
@@ -226,8 +226,8 @@
           "question": "¿Cuál se parece más a lo que te pasa?",
           "options": [
             {
-              "when": "Pienso en morir, en hacerme daño o en irme con quien murió",
-              "answer": "Llamá ahora al 0800 0767 o al *0767. Es gratis y atiende las 24 horas.[^msp] Si hay peligro en este momento, llamá al 911. Si alguien está lastimado, llamá al 105.[^inau]",
+              "when": "Pienso en morir o en hacerme daño",
+              "answer": "Si hay peligro en este momento, llamá al 911. Si es una emergencia médica, llamá al 105.[^inau] Para hablar con alguien ahora, llamá al 0800 0767 o al *0767. Es gratis y atiende las 24 horas.[^msp]",
               "href": "/ayuda",
               "label": "Todos los teléfonos"
             },
@@ -257,7 +257,7 @@
             {
               "title": "Organización Mundial de la Salud (CIE-11)",
               "points": [
-                "La persona extraña a quien murió, o piensa en él o ella, casi todo el tiempo. Sigue al menos 6 meses después de la muerte y complica la vida diaria.[^cie] Hay también al menos otro síntoma, como culpa o dificultad para aceptar la muerte.[^cie]",
+                "La persona extraña a quien murió, o piensa en él o ella, casi todo el tiempo. Sigue al menos 6 meses después de la muerte y complica la vida diaria.[^cie] El estudio citado también menciona síntomas como la culpa y la dificultad para aceptar la muerte.[^cie]",
                 "Además, supera lo esperable en la sociedad y la cultura de la persona.[^cie]"
               ]
             },
@@ -304,7 +304,7 @@
           "type": "text",
           "text": [
             "Hasta los 19 años, la pérdida de un familiar cercano o de un referente es un motivo para pedir psicoterapia en el prestador. Son hasta 24 sesiones individuales por año, o 12 en grupo. El comité de salud mental del prestador decide cuál.[^msp]",
-            "Entre los 15 y los 19 años también vale la lista de jóvenes, con hasta 48: preguntá cuál te corresponde.[^msp] En las mutualistas tiene copago.[^msp] En ASSE no se pagan tickets.[^asse]"
+            "Entre los 15 y los 19 años también vale la lista de jóvenes, con hasta 48 sesiones individuales por año o 16 en grupo. Preguntá cuál te corresponde.[^msp] En las mutualistas tiene copago.[^msp] En ASSE no se pagan tickets.[^asse]"
           ]
         }
       ]
@@ -322,11 +322,11 @@
             },
             {
               "title": "Preguntá por el grupo gratuito",
-              "text": "Es para quienes sufrieron la muerte inesperada de un familiar: suicidio, accidente, o muerte en la infancia o la adolescencia temprana. Son hasta 16 sesiones por año.[^msp]"
+              "text": "Es para jóvenes y adultos que sufrieron la muerte inesperada de un familiar: suicidio, accidente, o muerte en la infancia o la adolescencia temprana. Son hasta 16 sesiones por año.[^msp]"
             },
             {
               "title": "Si tenés entre 15 y 30 años, pedí psicoterapia",
-              "text": "La edad alcanza para pedirla, sin importar cómo fue la muerte. El comité decide si empieza y de qué modo.[^plazos] Son hasta 48 sesiones individuales por año, o 16 en grupo.[^msp] En las mutualistas tiene copago. En ASSE no se pagan tickets.[^asse]"
+              "text": "La edad alcanza para pedirla, sin importar cómo fue la muerte. El comité decide si empieza y de qué modo.[^plazos] Son hasta 48 sesiones individuales por año, o 16 en grupo.[^msp] En las mutualistas tiene copago.[^msp] En ASSE no se pagan tickets.[^asse]"
             },
             {
               "title": "Si tenés más de 30 y no entrás en ese grupo, pedí la entrevista igual",
@@ -367,7 +367,7 @@
                 "Son 3 días hábiles, pagos.[^ley-privados]",
                 "Es por la muerte de padre, madre, hijos, cónyuge, concubino o hermanos. Incluye hijos adoptivos y padres adoptantes.[^ley-privados]",
                 "La lista no nombra a abuelos, nietos ni suegros. Un convenio puede dar más: preguntá cuál es el tuyo.[^ley-privados]",
-                "**Presentá el comprobante antes de los 30 días.** Si no, te pueden descontar los días. No te los pueden descontar de tus vacaciones.[^impo]"
+                "**Presentá el comprobante dentro de los 30 días.** Si no, te pueden descontar los días. No te los pueden descontar de tus vacaciones.[^impo]"
               ]
             },
             {
@@ -390,8 +390,7 @@
   ],
   "unknowns": [
     "No encontramos un estudio que haya puesto a prueba las cinco etapas con personas de Uruguay.",
-    "No encontramos un grupo gratuito para cualquier duelo, fuera de los prestadores de salud.",
-    "No pudimos leer completo el estudio de Yale: usamos su resumen."
+    "No encontramos un grupo gratuito que se reúna regularmente en Uruguay para cualquier duelo fuera de los prestadores de salud."
   ],
   "sources": [
     {
@@ -465,6 +464,7 @@
         "Longitudinal cohort study (Yale Bereavement Study)",
         "233 bereaved individuals living in Connecticut, with data collected between January 2000 and January 2003",
         "Counter to stage theory, disbelief was not the initial, dominant grief indicator. Acceptance was the most frequently endorsed item and yearning was the dominant negative grief indicator from 1 to 24 months postloss.",
+        "In models that take into account the rise and fall of psychological responses, once rescaled",
         "The 5 grief indicators achieved their respective maximum values in the sequence (disbelief, yearning, anger, depression, and acceptance) predicted by the stage theory of grief.",
         "Identification of the normal stages of grief following a death from natural causes enhances understanding of how the average person cognitively and emotionally processes the loss of a family member.",
         "Five rater-administered items assessing disbelief, yearning, anger, depression, and acceptance of the death"
@@ -553,6 +553,7 @@
       "quotes": [
         "A diagnosis according to ICD-11 requires the presence of at least one of two symptoms of separation distress",
         "these symptoms must persist to an impairing degree for at least six months after the loss and exceed social and cultural norms of grief",
+        "difficulty accepting the death or feelings of guilt in relation to the loss",
         "persistent and pervasive longing for the deceased or persistent and pervasive preoccupation with the deceased"
       ]
     },
@@ -598,7 +599,8 @@
         "0800 0767 / *0767",
         "Gratuitas, atención las 24 horas, todos los días.",
         "Usuarios que hayan sufrido la muerte inesperada de un familiar (suicidio, accidente, muerte en la infancia o adolescencia temprana).",
-        "Hasta 16 sesiones anuales para cada usuario",
+        "Prestaciones para jóvenes y adultos",
+        "Gratuito Hasta 16 sesiones anuales para cada usuario",
         "Prestaciones para niños, adolescentes (hasta los 19 años), sus referentes afectivos y cuidadores",
         "pérdida de un familiar cercano o referente afectivo",
         "Individual, grupal o de familia según indicación del Comité de Recepción.",

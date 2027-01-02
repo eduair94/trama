@@ -4,7 +4,7 @@
   "heading": "Fluoxetina: para qué sirve, cuánto tarda y qué se sabe sobre el peso",
   "summary": [
     "La fluoxetina es un antidepresivo. Se usa para la depresión, el trastorno obsesivo compulsivo y la bulimia.[^prospecto] No está autorizada para tratar la obesidad.[^cochrane] Puede tardar 4 a 5 semanas, o más, en hacer todo su efecto.[^medline]",
-    "En Uruguay la puede indicar medicina general, sin pasar por un especialista.[^ordenanza] En las mutualistas no lleva copago para la depresión y otros trastornos del estado de ánimo, solo el timbre profesional.[^decreto]"
+    "En Uruguay la puede indicar medicina general en la consulta ambulatoria.[^ordenanza] En las mutualistas no lleva copago para la depresión y otros trastornos del estado de ánimo, solo el timbre profesional.[^decreto]"
   ],
   "category": "medicacion",
   "searches": [
@@ -96,9 +96,9 @@
         {
           "type": "list",
           "items": [
-            "En esos ensayos, quienes tomaron fluoxetina perdieron más peso que quienes tomaron placebo, una pastilla sin medicamento.[^cochrane]",
+            "En los ensayos que la compararon con placebo, una pastilla sin medicamento, el grupo que tomó fluoxetina perdió más peso en promedio.[^cochrane]",
             "La certeza de esa evidencia es baja o muy baja. No está claro que otro estudio vuelva a mostrar lo mismo.[^cochrane]",
-            "Los mareos, el sueño, el cansancio, el insomnio y las náuseas aparecieron cerca del doble de veces que con placebo.[^cochrane]",
+            "Los mareos, el sueño, el cansancio, el insomnio y las náuseas afectaron a casi el doble de personas que con placebo.[^cochrane]",
             "La revisión cubre estudios hasta diciembre de 2018.[^cochrane]",
             "Los ensayos eran con personas sin depresión, otra enfermedad mental ni problemas de alimentación.[^cochrane] Por eso no muestran qué pasa con el peso de quien los tiene."
           ]
@@ -132,7 +132,7 @@
             {
               "when": "Al menos 6 meses",
               "title": "Se sigue aunque te sientas bien",
-              "text": "Es lo que pide el prospecto de España para la depresión.[^prospecto] El servicio de salud británico habla de al menos 6 meses desde que te sentís mejor.[^nhs-antidepresivos] Cuándo parar se decide con quien te la indicó."
+              "text": "Es lo que indica el prospecto de España para la depresión en adultos.[^prospecto] El servicio de salud británico habla de al menos 6 meses desde que te sentís mejor.[^nhs-antidepresivos] Cuándo parar se decide con quien te la indicó."
             },
             {
               "when": "Después de dejarla",
@@ -158,7 +158,7 @@
           "type": "checklist",
           "title": "Para que no te falte",
           "items": [
-            "Se vende solo con receta. Una receta puede cubrir hasta 180 días.[^decreto-receta] Cuántos, lo decide tu médico.",
+            "Se vende solo con receta. Una receta puede cubrir hasta 180 días. Tu médico decide cuántos.[^decreto-receta]",
             "La farmacia la entrega mes a mes. Tu prestador no puede imponer un tope menor.[^decreto-receta]",
             "Fijate que la receta diga la duración del tratamiento. Si falta, te pueden entregar menos.[^msp-receta]",
             "Pedí la próxima receta antes de quedarte sin nada."
@@ -198,7 +198,7 @@
                 "Mucha energía o euforia fuera de lo común.[^nhs]",
                 "No poder quedarte quieto ni sentado.[^prospecto]",
                 "Sangrados o moretones sin explicación, o sangre en la materia fecal.[^nhs]",
-                "Erupción en la piel, ronchas o ampollas.[^medline]",
+                "Erupción en la piel, ronchas o ampollas.[^medline] Ante una erupción o una reacción alérgica, el prospecto indica que dejes de tomarla y avises de inmediato al médico.[^prospecto]",
                 "Debilidad, sueño o confusión, sobre todo en personas mayores o si tomás diuréticos.[^prospecto]",
                 "Erección prolongada y dolorosa.[^prospecto]"
               ]
@@ -219,7 +219,7 @@
           "type": "text",
           "text": [
             "Para una emergencia médica llamá a tu emergencia móvil o al 105.[^inau] Esta lista no tiene todos los efectos: leé el prospecto.",
-            "**Si tomaste más de lo indicado**, no esperes a sentirte mal. Andá a la emergencia más cercana con la caja, o llamá enseguida a un médico.[^prospecto] También podés llamar al 1722, el centro de toxicología: atiende un médico especialista.[^ciat] Si la persona se desmayó, tiene convulsiones, respira mal o no se despierta, llamá primero al 105 o a tu emergencia móvil.[^medline][^inau]",
+            "**Si tomaste más de lo indicado**, no esperes a sentirte mal. Andá a la emergencia más cercana o llamá enseguida a un médico. Si podés, llevá el envase.[^prospecto] También podés llamar al 1722, el centro de toxicología: atiende un médico especialista.[^ciat] Si la persona se desmayó, tiene convulsiones, respira mal o no se despierta, llamá primero al 105 o a tu emergencia móvil.[^medline][^inau]",
             "**Si la tomaste para hacerte daño**, no te quedes a solas. Llamá ahora al 105 o al 911, o andá a la emergencia más cercana.[^inau]"
           ]
         },
@@ -244,7 +244,7 @@
         {
           "type": "text",
           "text": [
-            "No la cortes de un día para otro, aunque te sientas bien. Puede dar mareos, hormigueo, ansiedad, irritabilidad, cansancio y problemas para dormir.[^medline] El médico la reduce de a poco, durante semanas o meses.[^nhs] La excepción es una reacción alérgica, con ronchas, hinchazón o falta de aire: dejá de tomarla y pedí ayuda enseguida.[^prospecto]"
+            "No la cortes de un día para otro, aunque te sientas bien. Puede dar mareos, hormigueo, ansiedad, irritabilidad, cansancio y problemas para dormir.[^medline] El médico te indica cómo reducirla de a poco.[^nhs] La excepción es una reacción alérgica, con ronchas, hinchazón o falta de aire: dejá de tomarla y pedí ayuda enseguida.[^prospecto]"
           ]
         },
         {
@@ -336,6 +336,7 @@
         "no deberá utilizarse para otras indicaciones en este grupo de edad",
         "vaya al servicio de urgencias del hospital más cercano o consulte inmediatamente a su médico. Si puede lleve consigo el envase de fluoxetina",
         "ya que puede ocurrir una reacción adversa grave o mortal",
+        "Si presenta una erupción u otro tipo de reacción alérgica",
         "deje de tomar las cápsulas inmediatamente y contacte con su médico lo antes posible",
         "triptanos (para el tratamiento de la migraña)",
         "Si está tomando diuréticos",
@@ -425,7 +426,10 @@
       "kind": "oficial",
       "lang": "en",
       "readOn": "2027-01-01",
-      "quotes": ["PROZAC monotherapy is not indicated for the treatment of depressive episodes associated with Bipolar I Disorder"]
+      "quotes": [
+        "PROZAC and olanzapine in combination is approved for the acute treatment of depressive episodes associated with Bipolar I Disorder",
+        "PROZAC monotherapy is not indicated for the treatment of depressive episodes associated with Bipolar I Disorder"
+      ]
     },
     {
       "id": "cochrane",
@@ -523,6 +527,7 @@
       "quotes": [
         "se realizará únicamente previa presentación de receta profesional",
         "Ciento ochenta (180) días de tratamiento para el resto de los psicofármacos",
+        "bajo la estricta supervisión del profesional médico tratante",
         "Los prestadores de salud no podrán imponer restricciones que reduzcan los límites establecidos",
         "exclusivamente podrán realizar dispensaciones mensuales",
         "Decreto Nº 66/026 de 19/03/2026"

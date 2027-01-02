@@ -66,17 +66,22 @@ export const EMERGENCY_APP = {
     },
   ],
 };
-/** What the State published about the line, from when it opened. Nothing newer says how a call goes. Read on 2027-01-01. */
+/** ASSE describes the line today. The accounts from 2018 describe the team when it opened. */
 export const THE_CALL = {
   checkedOn: '2027-01-01',
   title: `¿Qué pasa cuando llamás al ${NATIONAL_LINE.number}?`,
   steps: [
+    'Según ASSE, la línea es confidencial.',
     'Te atiende un profesional capacitado. Cuando la línea abrió, en 2018, la mayoría del equipo eran psicólogos.',
     'Te escucha, te acompaña y te da información. Al abrir la línea, el Estado dijo que también coordina lo necesario en una emergencia.',
     'Podés llamar si estás sufriendo, si necesitás orientación o si pensás en el suicidio. También si le pasa a alguien cercano.',
     'Es para todo el país. No importa en qué mutualista te atendés, ni si te atendés en ASSE.',
   ],
   sources: [
+    {
+      name: 'ASSE, líneas de interés',
+      url: 'https://www.asse.com.uy/home',
+    },
     {
       name: 'MSP, quién atiende la línea (2018)',
       url: 'https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias/linea-de-prevencion-del-suicidio-0800-0767',
