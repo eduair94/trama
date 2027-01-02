@@ -6,7 +6,7 @@ import { Rich } from '@/components/articles/rich';
 import { HelpBox, PageIndex, Part, Report, Ways } from '@/components/blocks';
 import { MoreHelp, NotDiagnosis } from '@/components/about-health';
 import { Bullets, Columns, Day, Footnote, Heading, JsonLd, Outside, Section, Small } from '@/components/ui';
-import { articleBySlug, articleMovedTo, articlePath, findArticles } from '@/lib/articles';
+import { articleBySlug, articleMovedTo, articlePath, articlesNextTo } from '@/lib/articles';
 import { longDate } from '@/lib/dates';
 import { pageMetadata } from '@/lib/metadata';
 import { titleOfPage } from '@/lib/search';
@@ -38,7 +38,7 @@ export default async function ArticlePage({ params }: Props) {
   const { sources, sections, unknowns = [], updates = [] } = article;
   const numbers = new Map(sources.map(({ id }, index) => [id, index + 1]));
   const names = new Map(sources.map(({ id, name }) => [id, name]));
-  const others = findArticles({ category: article.category, size: 5 }).articles.filter((other) => other.slug !== slug);
+  const others = articlesNextTo(article);
   const ways = article.related.flatMap((href) => {
     const title = titleOfPage(href);
     return title ? [[href, title] as const] : [];
@@ -114,7 +114,7 @@ export default async function ArticlePage({ params }: Props) {
         </Section>
         {others.length > 0 && (
           <Section id="seguir" title="Otros temas">
-            <ArticleList articles={others.slice(0, 4)} />
+            <ArticleList articles={others} />
           </Section>
         )}
         <Part id="cambios" title="Qué cambió en esta página" items={updates.map(({ on, what }) => `${longDate(on)}. ${what}`)} />

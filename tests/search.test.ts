@@ -10,7 +10,7 @@ vi.stubEnv('TRAMA_DATA', folder);
 const { db } = await import('@/lib/db');
 const { searchSite } = await import('@/lib/search');
 const { searchAll } = await import('@/lib/tools');
-const { allArticles, articlePath, findArticles } = await import('@/lib/articles');
+const { allArticles, articlePath, articlesNextTo, findArticles } = await import('@/lib/articles');
 const { fromFolder, loadArticles } = await import('@/pipeline/articles');
 const { helpGoesFirst, inClearDanger, inDanger, tellingOf, isAboutViolence, isCrisis, saysViolence } = await import('@/lib/words');
 const { HAS } = await import('@/lib/missing');
@@ -865,6 +865,19 @@ describe('with the pages of /temas in the database', () => {
     expect(inClearDanger(`no, me pasé con ${name}`)).toBe(true);
     expect(inClearDanger(`nena tomó ${name}`)).toBe(false);
     expect(isAboutViolence(`me pegó la ${name}`)).toBe(false);
+  });
+  test('every article is reached from others, and not only the newest', () => {
+    const articles = allArticles();
+    const links = new Map(articles.map(({ slug }) => [slug, 0]));
+    for (const article of articles) {
+      const next = articlesNextTo(article).map(({ slug }) => slug);
+      expect(next, article.slug).not.toContain(article.slug);
+      expect(new Set(next).size, article.slug).toBe(4);
+      for (const slug of next) links.set(slug, links.get(slug)! + 1);
+    }
+    expect([...links].filter(([, count]) => !count)).toEqual([]);
+    const medicine = articles.filter(({ category }) => category === 'medicacion');
+    expect(Math.min(...medicine.map(({ slug }) => links.get(slug)!))).toBeGreaterThanOrEqual(3);
   });
   test('what people search to reach them is not taken for danger', () => {
     const searches = allArticles().flatMap((article) => (article.category === 'medicacion' ? article.searches : []));

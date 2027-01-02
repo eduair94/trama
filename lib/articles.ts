@@ -8,13 +8,37 @@ import { all, get } from './db';
  */
 
 export const CATEGORIES = {
-  atencion: { label: 'Cómo atenderse', about: 'A quién consultar, dónde, cuánto cuesta y qué te corresponde.' },
-  entender: { label: 'Entender lo que pasa', about: 'Qué es cada cosa, sin ponerte un diagnóstico.' },
-  acompanar: { label: 'Qué hacer y cómo acompañar', about: 'Para vos o para alguien cercano, paso a paso.' },
-  derechos: { label: 'Trabajo, estudio y derechos', about: 'Qué dicen las normas de Uruguay y dónde reclamar.' },
-  medicacion: { label: 'Medicación', about: 'Qué dicen los prospectos oficiales. Nunca dosis ni indicaciones.' },
-  datos: { label: 'Datos', about: 'Cifras oficiales y cómo leerlas.' },
-  profesionales: { label: 'Para profesionales', about: 'Para quien atiende: qué preguntar, qué se probó y qué falta saber.' },
+  atencion: {
+    label: 'Cómo atenderse',
+    title: 'Cómo atenderse en salud mental en Uruguay',
+    about: 'A quién consultar, dónde, cuánto cuesta y qué te corresponde.',
+  },
+  entender: {
+    label: 'Entender lo que pasa',
+    title: 'Salud mental: entender lo que pasa',
+    about: 'Qué es cada cosa, sin ponerte un diagnóstico.',
+  },
+  acompanar: {
+    label: 'Qué hacer y cómo acompañar',
+    title: 'Salud mental: qué hacer y cómo acompañar',
+    about: 'Para vos o para alguien cercano, paso a paso.',
+  },
+  derechos: {
+    label: 'Trabajo, estudio y derechos',
+    title: 'Salud mental, trabajo y estudio: tus derechos',
+    about: 'Qué dicen las normas de Uruguay y dónde reclamar.',
+  },
+  medicacion: {
+    label: 'Medicación',
+    title: 'Medicamentos de salud mental: para qué sirven',
+    about: 'Qué dicen los prospectos oficiales. Nunca dosis ni indicaciones.',
+  },
+  datos: { label: 'Datos', title: 'Salud mental en Uruguay: las cifras oficiales', about: 'Cifras oficiales y cómo leerlas.' },
+  profesionales: {
+    label: 'Para profesionales',
+    title: 'Salud mental: temas para profesionales',
+    about: 'Para quien atiende: qué preguntar, qué se probó y qué falta saber.',
+  },
 } as const;
 export type Category = keyof typeof CATEGORIES;
 /** The words for one that a version of the site before it does not know yet. */
@@ -226,6 +250,25 @@ export function findArticles({ category, page = 1, size = ARTICLES_PER_PAGE }: {
     (page - 1) * size,
   );
   return { articles, total, pages: Math.max(1, Math.ceil(total / size)) };
+}
+/** The ones that come after it, and from the last one to the first: each article is in the same number of lists. */
+const after = (slug: string, category: Category | null, size: number) =>
+  all<ArticleCard>(
+    `WITH here AS (SELECT published_on day, slug name FROM articles WHERE slug = ?1)
+     SELECT ${CARD} FROM articles, here WHERE slug <> name AND (?2 IS NULL OR category = ?2)
+     ORDER BY published_on < day OR (published_on = day AND slug > name) DESC, published_on DESC, slug LIMIT ?3`,
+    slug,
+    category,
+    size,
+  );
+/**
+ * Where to go on from an article: three about the same and one of any kind, so none is left without a link to it.
+ * With the newest ones for everybody, three of 25 had none on 2027-01-02.
+ */
+export function articlesNextTo({ slug, category }: Pick<Article, 'slug' | 'category'>, size = 4) {
+  const alike = after(slug, category, size - 1);
+  const shown = new Set(alike.map((article) => article.slug));
+  return [...alike, ...after(slug, null, size * 2).filter((article) => !shown.has(article.slug))].slice(0, size);
 }
 /** The articles that send the reader to a page of the site: that page sends to them too. */
 export const articlesAbout = (path: string, size = 6) =>

@@ -18,7 +18,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return pageMetadata('/temas', {
     canonical: addressOf(category, pageOf(pagina)),
     ...(category && {
-      title: `${CATEGORIES[category].label}: salud mental en Uruguay`,
+      title: CATEGORIES[category].title,
       description: `${CATEGORIES[category].about} Temas de salud mental explicados para Uruguay, con sus fuentes.`,
     }),
   });
@@ -33,8 +33,16 @@ export default async function Articles({ searchParams }: { searchParams: Search 
   const counts = countByCategory();
   return (
     <>
-      <Heading path={addressOf(category, page)} title="Temas de salud mental, explicados" symbol="libro">
-        <p>Respuestas a lo que la gente busca en Uruguay: a quién consultar, qué hacer y qué te corresponde.</p>
+      <Heading
+        path={addressOf(category, page)}
+        title={category ? CATEGORIES[category].title : 'Temas de salud mental, explicados'}
+        symbol="libro"
+      >
+        <p>
+          {category
+            ? CATEGORIES[category].about
+            : 'Respuestas a lo que la gente busca en Uruguay: a quién consultar, qué hacer y qué te corresponde.'}
+        </p>
         <p>Cada página dice de dónde sale lo que cuenta. Sumamos temas nuevos todos los días.</p>
         <p>
           También podés ver <Inside href="/indice">la lista completa, de la A a la Z</Inside>.
@@ -61,7 +69,6 @@ export default async function Articles({ searchParams }: { searchParams: Search 
           />
         )}
         <Section id="lista" title={category ? CATEGORIES[category].label : 'Los más nuevos'} className="mt-6 first:mt-0">
-          {category && <p>{CATEGORIES[category].about}</p>}
           {articles.length ? (
             <ArticleList articles={articles} />
           ) : (
