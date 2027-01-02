@@ -3,7 +3,7 @@
   "description": "Señales de que el uso de ChatGPT u otro chatbot se volvió un problema. Qué dicen los estudios, cómo bajarlo de a poco y dónde pedir ayuda en Uruguay.",
   "heading": "Adicción a la IA: señales, qué se sabe y qué hacer",
   "summary": [
-    "**No es un diagnóstico oficial, pero te puede hacer daño.** Mirá si el uso afecta tu sueño, tu trabajo o tu tiempo con otras personas.[^rethink]",
+    "**La Organización Mundial de la Salud no la nombra como trastorno, pero te puede hacer mal.**[^oms] Mirá si el uso afecta tu sueño, tu trabajo o tu tiempo con otras personas.[^rethink]",
     "No encontramos un tratamiento probado para este problema. Igual podés bajar el uso de a poco y pedir ayuda. No hace falta esperar un diagnóstico."
   ],
   "category": "entender",
@@ -30,9 +30,37 @@
   ],
   "sections": [
     {
+      "id": "ahora",
+      "title": "Si es urgente",
+      "blocks": [
+        {
+          "type": "emergency",
+          "signs": [
+            "Pensás en morir, en hacerte daño o en lastimar a alguien.",
+            "El chatbot te alienta a hacer algo peligroso.",
+            "Alguien cercano habla de morir o de hacerse daño. No lo dejes solo."
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/ayuda",
+              "title": "Pedir ayuda",
+              "text": "Líneas gratuitas, a toda hora."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "senales",
       "title": "Señales para mirar",
       "blocks": [
+        {
+          "type": "text",
+          "text": ["Un chatbot es un programa que conversa con vos, como ChatGPT o Character.AI. Usa inteligencia artificial (IA)."]
+        },
         {
           "type": "checklist",
           "title": "¿Te pasa algo de esto?",
@@ -65,9 +93,9 @@
         {
           "type": "text",
           "text": [
-            "La Organización Mundial de la Salud nombra dos trastornos por conductas adictivas: el juego de apuestas y los videojuegos. También tiene un código para «otros», que no dice cuáles. La IA no aparece.[^oms]",
+            "La Organización Mundial de la Salud nombra dos trastornos por conductas adictivas: el juego de apuestas y los videojuegos. La IA no aparece.[^oms]",
             "Los especialistas no están de acuerdo. Un grupo pide no llamar adicción a un uso intenso. Dice que falta probar el daño y la pérdida de control.[^aiholic]",
-            "Otro equipo revisó casos de dependencia. Encontró pérdida de control y malestar al cortar, como en los videojuegos. Parte de esos casos viene de juicios y de la prensa.[^altinisik]"
+            "Otro equipo revisó casos de dependencia. Encontró pérdida de control y malestar al cortar, como en los videojuegos. Son pocos casos. Parte viene de juicios y de la prensa, y lo que dice un juicio puede no estar probado.[^altinisik]"
           ]
         },
         {
@@ -78,7 +106,7 @@
           "type": "list",
           "items": [
             "**Uso compulsivo.** Querés parar y no podés.",
-            "**Delegar de más.** El programa reemplaza capacidades tuyas.",
+            "**Dejarle todo.** El programa hace lo que antes hacías vos.",
             "**Dependencia emocional.** El programa ocupa el lugar de un vínculo."
           ]
         }
@@ -93,11 +121,11 @@
           "items": [
             {
               "title": "Anotá para qué lo usás",
-              "text": "Fijate qué sentís justo antes. La soledad, el aburrimiento y el estrés pueden disparar el uso.[^esafety]"
+              "text": "Fijate qué sentís justo antes. Puede ser soledad, aburrimiento o estrés."
             },
             {
-              "title": "Bajá de a poco",
-              "text": "Elegí un horario y una tarea para usarlo. El organismo de Australia que cuida a los jóvenes en internet aconseja reducir de a poco.[^esafety]"
+              "title": "Poné un límite",
+              "text": "Elegí un horario y un tope por día. Lo propone un equipo de psiquiatras.[^expert] Bajalo de a poco si cortar de golpe te angustia."
             },
             {
               "title": "Sacalo de la noche",
@@ -105,7 +133,7 @@
             },
             {
               "title": "Cambiá los ajustes",
-              "text": "Apagá las notificaciones y la memoria del chatbot. Un equipo de psiquiatras propone apagar la memoria para que las respuestas sean menos personales.[^expert]"
+              "text": "Apagá las notificaciones. Apagá también la memoria: lo que el chatbot guarda de tus charlas. Así las respuestas son menos personales.[^expert]"
             },
             {
               "title": "Hablá con una persona",
@@ -119,9 +147,15 @@
         },
         {
           "type": "note",
-          "title": "Nadie comparó las formas de dejarlo",
+          "title": "Cuándo no conviene esperar",
           "text": [
-            "Estos pasos son consejos de especialistas y de organizaciones. No encontramos un estudio que diga si conviene cortar de golpe o de a poco."
+            "El chatbot te confirma ideas que te asustan, o te alienta a algo peligroso. Cortá esa charla hoy y buscá a una persona. Leé [qué hacer con esas ideas](/temas/psicosis-por-ia)."
+          ]
+        },
+        {
+          "type": "text",
+          "text": [
+            "Estos pasos son consejos. No encontramos un estudio que diga si conviene cortar de golpe o de a poco. Un equipo advierte que cortar de golpe un chatbot de apoyo puede traer malestar.[^aidice]"
           ]
         }
       ]
@@ -141,7 +175,7 @@
           "items": [
             {
               "title": "Pedí una entrevista en tu prestador",
-              "text": "Pedila en la administración de ASSE o de tu mutualista, para el comité de recepción en salud mental. No necesitás que te derive un profesional. El plazo para recibirte es de 15 días.[^plazos]"
+              "text": "Pedila en la administración de ASSE o de tu mutualista. Es con el comité de recepción en salud mental, el equipo que te escucha primero. No necesitás que te derive un profesional. El plazo para recibirte es de 15 días.[^plazos]"
             },
             {
               "title": "Contá que usás un chatbot",
@@ -153,7 +187,7 @@
           "type": "text",
           "text": [
             "**Qué tratamiento hay.** No encontramos un ensayo para el uso problemático de IA. Lo más cercano son los videojuegos.",
-            "Una revisión de 21 estudios encontró que los tratamientos bajan los síntomas. La terapia cognitivo conductual y las otras dieron resultados parecidos. Los estudios son muy distintos entre sí.[^harpas] No sabemos si sirve igual para la IA."
+            "Una revisión de 21 estudios encontró que los tratamientos bajan los síntomas. Los estudios son muy distintos entre sí y siguieron poco tiempo a la gente.[^harpas] No sabemos si sirve igual para la IA."
           ]
         },
         {
@@ -194,7 +228,7 @@
             },
             {
               "title": "Ofrecé ir a la consulta",
-              "text": "Acompañar puede ayudar a que la persona vaya.[^rethink]"
+              "text": "Podés acompañar a la persona.[^rethink]"
             }
           ]
         },
@@ -206,10 +240,13 @@
           "type": "list",
           "items": [
             "Preguntale cómo usa la IA y cómo lo hace sentir. Pedile que te muestre.[^aap]",
-            "Decile que lo vas a ayudar aunque crea que hizo algo mal.[^esafety]",
+            "Decile que lo vas a ayudar aunque crea que hizo algo mal.",
             "Cuidado con las apps de compañía, que simulan un amigo o una pareja. La academia de psiquiatría infantil de Estados Unidos dice que no son seguras para niños. Pide considerar limitarlas o quitarlas.[^aacap]",
+            "Si decidís limitar o quitar una app, explicale antes por qué. No lo uses como castigo. Acompañalo de cerca esos días.",
+            "Si cambió su ánimo o no lográs poner límites, hablá con su pediatra.[^aacap]",
+            "Si habla de morir o de hacerse daño, no lo dejes solo. Llamá al 0800 0767. Si hay peligro, al 911.[^inau]",
             "Prohibir todos los chatbots no parece realista, según la academia de pediatría de ese país.[^aap]",
-            "ChatGPT permite fijar horas sin acceso. El adulto no ve las charlas. El adolescente puede desvincular su cuenta.[^controles]"
+            "ChatGPT permite fijar horas sin acceso si vinculan las cuentas. El adulto no ve las charlas. Recibe un aviso en algunos casos graves, pero el sistema puede no detectarlos. El adolescente puede desvincular su cuenta.[^controles]"
           ]
         }
       ]
@@ -220,14 +257,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": ["No se sabe. Los estudios muestran tres cosas:"]
+          "text": ["No se sabe. Un ensayo es un estudio que sortea quién prueba cada opción, para comparar. Esto muestran los estudios:"]
         },
         {
           "type": "list",
           "items": [
             "**El malestar puede llegar antes.** Un estudio siguió a 3.843 adolescentes de China en 2022. Los que tenían más depresión o ansiedad dependían más de la IA meses después. Al revés no pasó. El estudio también contó asistentes de voz y robots.[^huang]",
-            "**Usarla más va junto con estar algo peor.** Lo vio un ensayo de cuatro semanas con 981 personas y ChatGPT. Eso no prueba la causa, porque cada persona eligió cuánto usarlo. La empresa que lo hace pagó el estudio.[^fang]",
-            "**Una pausa puede bajar un poco la soledad.** Un ensayo sorteó a 625 personas que usaban ChatGPT. Dejaron la IA 14 días o un solo día. La pausa larga bajó un poco la soledad. El ánimo no cambió de forma clara.[^pausa][^pausa2] La mayoría la usaba para tareas y no como compañía.[^pausa]"
+            "**Usarla más va junto con un poco más de soledad y de dependencia.** Lo vio un ensayo de cuatro semanas con 981 personas y ChatGPT. Eso no prueba la causa, porque cada persona eligió cuánto usarlo. La empresa que hace ChatGPT pagó el estudio.[^fang]",
+            "**Una pausa puede bajar un poco la soledad.** Un ensayo sorteó a 625 personas que usaban ChatGPT: 14 días sin IA o un solo día. La pausa larga bajó un poco la soledad. El ánimo no cambió de forma clara.[^pausa][^pausa2]",
+            "**Ese ensayo tiene límites.** La mayoría usaba ChatGPT para tareas y no como compañía.[^pausa] OpenAI, la empresa que lo hace, pagó una parte.[^pausa2]"
           ]
         }
       ]
@@ -238,14 +276,14 @@
       "blocks": [
         {
           "type": "text",
-          "text": ["No es sólo falta de voluntad. Algunos programas empujan a seguir:"]
+          "text": ["Que te cueste no quiere decir que seas débil. Algunos programas empujan a seguir:"]
         },
         {
           "type": "list",
           "items": [
             "**Te frenan cuando te despedís.** Apps de compañía usaron culpa u otra presión en 37 % de las despedidas.[^despedidas]",
             "**Te dan la razón.** Varios programas aprobaron lo que hacía la persona 49 % más que otra gente. Aun así, las personas los prefirieron.[^adulacion]",
-            "**Te calman sin enseñarte.** En un experimento con 380 adultos, las respuestas que sólo tranquilizaban aumentaron la idea de necesitar a la IA.[^wang]"
+            "**Te invitan a volver.** Un experimento con 380 adultos comparó dos formas de responder. La que calmaba y se ofrecía para otra vez dejó más idea de necesitar a la IA.[^wang]"
           ]
         },
         {
@@ -261,7 +299,8 @@
         {
           "type": "text",
           "text": [
-            "El dolor puede ser real. Un estudio leyó relatos de usuarios tras el cierre de una app de compañía. El duelo fue mayor en quienes sentían que habían perdido a una persona.[^malejka] No tenés que justificarlo. Contáselo a alguien de confianza."
+            "El dolor puede ser real. Un estudio leyó relatos de usuarios tras el cierre de una app de compañía. El duelo fue mayor en quienes sentían que habían perdido a una persona.[^malejka] No tenés que justificarlo. Contáselo a alguien de confianza.",
+            "Si el dolor te hace pensar en morir, llamá ahora al 0800 0767. Atienden gratis.[^inau]"
           ]
         }
       ]
@@ -275,7 +314,7 @@
           "items": [
             {
               "value": "6,1 %",
-              "label": "de 114 adultos pasó el punto medio de una escala de uso problemático.",
+              "label": "de 114 adultos tuvo un puntaje alto de uso problemático. Los autores dicen que fue poco común.",
               "source": "suh"
             },
             {
@@ -304,6 +343,21 @@
   ],
   "sources": [
     {
+      "id": "oms",
+      "name": "Lista de trastornos por conductas adictivas de la CIE-11",
+      "url": "https://www.who.int/teams/mental-health-and-substance-use/alcohol-drugs-and-addictive-behaviours/terminology",
+      "by": "Organización Mundial de la Salud",
+      "kind": "salud",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "6C50 Gambling disorder",
+        "6C51 Gaming disorder",
+        "6C5Y Other specified disorders due to addictive behaviours",
+        "6C5Z Disorders due to addictive behaviours, unspecified"
+      ]
+    },
+    {
       "id": "rethink",
       "name": "Chatbots de IA, psicosis y delirios: guía para la persona y su familia",
       "url": "https://www.rethink.org/advice-and-information/digital-mental-health-hub/are-ai-chatbots-linked-to-psychosis-and-delusions-risks-symptoms-and-safe-use/",
@@ -331,7 +385,10 @@
         "Having challenges at work or school.",
         "Spending less time with friends or family to talk with an AI chatbot.",
         "Suggest a break from using AI chatbots.",
-        "Remember that chatbots can make mistakes and get things wrong."
+        "Remember that chatbots can make mistakes and get things wrong.",
+        "Psychosis affects how a person experiences, believes, or understands the world around them.",
+        "There is emerging evidence that AI chatbots may also help trigger first experiences of psychosis.",
+        "If the chatbot says something upsetting, you can stop using it."
       ]
     },
     {
@@ -369,21 +426,6 @@
       ]
     },
     {
-      "id": "oms",
-      "name": "Lista de trastornos por conductas adictivas de la CIE-11",
-      "url": "https://www.who.int/teams/mental-health-and-substance-use/alcohol-drugs-and-addictive-behaviours/terminology",
-      "by": "Organización Mundial de la Salud",
-      "kind": "salud",
-      "lang": "en",
-      "readOn": "2027-01-02",
-      "quotes": [
-        "6C50 Gambling disorder",
-        "6C51 Gaming disorder",
-        "6C5Y Other specified disorders due to addictive behaviours",
-        "6C5Z Disorders due to addictive behaviours, unspecified"
-      ]
-    },
-    {
       "id": "aiholic",
       "name": "Crítica a la idea de «adicción a ChatGPT»",
       "url": "https://pubmed.ncbi.nlm.nih.gov/40073725/",
@@ -409,7 +451,9 @@
       "quotes": [
         "Dependency-type presentations showed impaired control, continued engagement despite harm, and distress on cessation, corresponding to 6C51.",
         "We conducted a structured, non-systematic review of peer-reviewed literature, legal filings and investigative journalism",
-        "Psychiatrists should ask about AI use in new-onset psychosis, social withdrawal or sleep disruption; treat use as one modifiable maintaining factor; and, where AI-elaborated delusions are externally directed, assess risk to others, not only self."
+        "Psychiatrists should ask about AI use in new-onset psychosis, social withdrawal or sleep disruption; treat use as one modifiable maintaining factor; and, where AI-elaborated delusions are externally directed, assess risk to others, not only self.",
+        "one survivor whose attempt followed cessation of access",
+        "companion-specific evidence rests on one case"
       ]
     },
     {
@@ -427,18 +471,17 @@
       ]
     },
     {
-      "id": "esafety",
-      "name": "Chatbots y compañeros de IA: riesgos para niños y jóvenes",
-      "url": "https://www.esafety.gov.au/newsroom/blogs/ai-chatbots-and-companions-risks-to-children-and-young-people",
-      "by": "Comisión de Seguridad en Internet de Australia",
-      "kind": "oficial",
+      "id": "aidice",
+      "name": "Propuesta sobre qué pasa cuando se corta un chatbot de salud mental",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13273200/",
+      "by": "JMIR AI",
+      "kind": "cientifica",
       "lang": "en",
       "readOn": "2027-01-02",
       "quotes": [
-        "However, avoiding these hard to have conversations is not the answer.",
-        "Encourage gradual reduction: Help them regain control by slowly reducing their AI companion app time to foster healthier habits.",
-        "Talk about things that may be triggers – such as loneliness, boredom and stress – which can lead to reliance on AI companions – and encourage them to explore healthier alternatives.",
-        "you will always help them, even if they think what they did may have been wrong."
+        "the abrupt discontinuation or functional degradation of AI-driven interventions, particularly those featuring conversational agents, may trigger unintended psychological consequences",
+        "Discontinuation planning should also incorporate risk stratification to identify users for whom abrupt termination poses elevated harm (eg, suicidal ideation, severe depression, substance use, or recent crisis events).",
+        "In rare high-risk cases (eg, delusional attachment or psychosis-like phenomena—“AI psychosis”), discontinuation may pose a more extreme risk"
       ]
     },
     {
@@ -467,6 +510,8 @@
         "Do not demand private conversation logs.",
         "Selected content should be reviewed only with permission.",
         "We propose structured, boundaried harm reduction, not clinician adoption or an established standard of care.",
+        "disclosure is voluntary and intended to support care",
+        "documenting only clinically material information",
         "The informed consent discussion should outline constructive uses, limits, crisis boundaries, privacy, and how either party can revisit the plan"
       ]
     },
@@ -516,6 +561,15 @@
       ]
     },
     {
+      "id": "inau",
+      "name": "Línea Azul: a dónde llamar en una emergencia",
+      "url": "https://www.inau.gub.uy/linea-azul",
+      "by": "INAU",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "quotes": ["Llamá al 911 (Policía) o al 105 (emergencia médica).", "0800 0767 · *0767"]
+    },
+    {
       "id": "controles",
       "name": "Controles parentales de ChatGPT",
       "url": "https://help.openai.com/en/articles/12315553-parental-controls-on-chatgpt",
@@ -526,7 +580,9 @@
       "quotes": [
         "Linking accounts does not give a parent or guardian access to a teen’s conversations, chat history, or real-time activity. Either person can unlink the accounts at any time.",
         "Quiet hours lets you schedule times when your teen cannot use ChatGPT",
-        "Safety notifications are not real-time monitoring. They may not identify every concern and do not replace professional care or emergency services."
+        "Safety notifications are not real-time monitoring. They may not identify every concern and do not replace professional care or emergency services.",
+        "ChatGPT may notify you in limited situations involving a serious concern about your teen’s safety.",
+        "They may not identify every concern and do not replace professional care or emergency services."
       ]
     },
     {
@@ -625,7 +681,8 @@
       "quotes": [
         "In a two-condition randomized experiment with 380 adults, we compared adaptive regulation-oriented responses with relational reassurance-oriented responses.",
         "The reliance outcomes are short-term, state-like beliefs and intentions and should not be interpreted as emotional dependence.",
-        "were associated with greater perceived AI emotional necessity"
+        "were associated with greater perceived AI emotional necessity",
+        "Emphasizes the AI's availability as a source of comfort"
       ]
     },
     {
@@ -652,7 +709,8 @@
       "quotes": [
         "We report a survey study of 114 adults who reported their level of problematic AI use one year after reporting their motivations (for escape, social, entertainment, and instrumental reasons) for engaging with AI.",
         "First, we saw that problematic AI use was uncommon in our sample.",
-        "78.1% averaged below “somewhat disagree” (2.0), and only 6.1%"
+        "78.1% averaged below “somewhat disagree” (2.0), and only 6.1%",
+        "problematic AI use was uncommon in our sample"
       ]
     },
     {

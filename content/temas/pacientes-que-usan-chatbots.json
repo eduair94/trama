@@ -3,7 +3,7 @@
   "description": "Para profesionales de salud mental: cómo preguntar por el uso de ChatGPT y otros chatbots, cómo formularlo, qué hacer según el problema y qué anotar.",
   "heading": "Pacientes que usan chatbots de IA: qué preguntar y qué hacer",
   "summary": [
-    "**Preguntá por el uso de IA en la primera entrevista y en los controles.**[^aap] Muchos pacientes no lo cuentan.[^lisowski]",
+    "**Sumá una pregunta breve sobre el uso de IA a la primera entrevista.**[^infocop] Profundizá si importa para el cuadro.[^aware] En una encuesta chica, pocos lo hablaban con su equipo.[^lisowski]",
     "Casi todo lo de esta página es opinión de expertos. No encontramos un ensayo que pruebe estas medidas."
   ],
   "category": "profesionales",
@@ -63,7 +63,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": ["Una pregunta para abrir, sin juicio:"]
+          "text": ["Una pregunta para abrir, adaptada de una guía sin validar. Aclará que contarlo es voluntario.[^guide]"]
         },
         {
           "type": "note",
@@ -80,9 +80,10 @@
             "Si los síntomas empezaron o empeoraron antes o después del uso.[^apapsi]",
             "Qué le pasa cuando no puede usarlo.[^aware]",
             "Si lo usó para saber qué es real y qué no.[^aware]",
-            "Si cambió su sueño, su trabajo o sus vínculos.[^aware]",
+            "Si el uso cambió su sueño, su trabajo o sus vínculos.[^aware]",
             "Si influyó en una decisión sobre el tratamiento o la medicación.[^aware]",
-            "Si lo usó en una crisis, y qué le respondió.[^aware]"
+            "Si lo usó en una crisis, y qué pasó.[^aware]",
+            "Si habló con el chatbot de suicidio o de autolesión.[^aware]"
           ]
         },
         {
@@ -101,7 +102,15 @@
         {
           "type": "text",
           "text": [
-            "Estas preguntas no miden el riesgo de suicidio, de autolesión ni de violencia.[^aware] Evaluá ese riesgo con el método de tu servicio. Acordá con la persona a quién va a llamar en una crisis. Un chatbot no es un recurso para ese momento.[^infocop]"
+            "**Si habló de suicidio o de autolesión con el chatbot, evaluá el riesgo en esa misma consulta.** Estas preguntas no lo miden, ni miden el de violencia.[^aware] Usá el método de tu servicio.",
+            "Acordá con la persona a quién va a llamar en una crisis. Un chatbot no es un recurso para ese momento.[^infocop]"
+          ]
+        },
+        {
+          "type": "note",
+          "title": "No cortes el acceso de golpe sin evaluar el riesgo",
+          "text": [
+            "Una revisión registró un intento de suicidio después de perder el acceso. Eso no prueba la causa.[^altinisik] Otro equipo pide más cuidado al cortar si hay ideas de suicidio, una crisis reciente o un vínculo delirante con el programa.[^aidice]"
           ]
         },
         {
@@ -126,26 +135,26 @@
             {
               "title": "Disparador",
               "points": [
-                "Los síntomas aparecen después de un uso nuevo o más intenso.",
-                "Es lo menos registrado: 3 de 28 pacientes en un estudio.[^vanderbilt]"
+                "Aparecen síntomas nuevos en alguien que antes estaba sano.",
+                "Se registró en 3 de 28 pacientes con psicosis.[^vanderbilt]"
               ]
             },
             {
               "title": "Factor que mantiene",
               "points": [
                 "El programa refuerza la idea, la compulsión o el aislamiento.",
-                "Se puede modificar, junto con otros factores.[^altinisik]"
+                "Empeorar síntomas previos fue lo más registrado: 18 de esos 28.[^vanderbilt] Es un factor que se puede modificar.[^altinisik]"
               ]
             },
             {
               "title": "Contenido",
-              "points": ["El delirio trata sobre la IA.", "Puede pasar sin un uso que empeore el cuadro.[^vanderbilt]"]
+              "points": ["El delirio trata sobre la IA.", "Puede pasar sin un uso registrado de chatbots.[^vanderbilt]"]
             },
             {
               "title": "Apoyo",
               "points": [
                 "La persona lo usa para aprender, ordenarse o sentirse menos sola.",
-                "También aparece en las notas clínicas.[^dinamarca]"
+                "En Dinamarca se anotó en 32 pacientes. No prueba un beneficio.[^dinamarca]"
               ]
             }
           ]
@@ -153,7 +162,7 @@
         {
           "type": "text",
           "text": [
-            "El uso es un factor más. Revisá también el sueño, las sustancias, la medicación y los vínculos. «Psicosis por IA» no es una condición establecida.[^apapsi]"
+            "La clasificación del estudio de 28 pacientes no está validada.[^vanderbilt] «Psicosis por IA» no es una condición establecida.[^apapsi] El uso es un factor más. Criterio nuestro: revisá también el sueño, las sustancias, la medicación y los vínculos."
           ]
         }
       ]
@@ -167,12 +176,16 @@
           "question": "¿Qué aparece en la consulta?",
           "options": [
             {
+              "when": "Un posible primer episodio psicótico",
+              "answer": "No atribuyas el cuadro a la IA sin la evaluación habitual. En un estudio, 17 de 28 pacientes cursaban un primer episodio.[^vanderbilt]"
+            },
+            {
               "when": "Ideas delirantes",
-              "answer": "Evaluá y tratá como siempre. Explicá que el programa tiende a dar la razón.[^adulacion] Evitá confrontar de forma directa: puede reforzar el vínculo con la IA.[^expert] Si la idea incluye a otras personas, evaluá también el riesgo para ellas.[^altinisik]"
+              "answer": "Explicá que el programa tiende a dar la razón. Evitá confrontar de forma directa: puede reforzar el vínculo con la IA.[^expert] A algunos les convendría usarlo menos o dejarlo.[^dinamarca] Si la idea incluye a otras personas, evaluá también el riesgo para ellas.[^altinisik]"
             },
             {
               "when": "Manía o poco sueño",
-              "answer": "Preguntá por el uso de noche. Un psiquiatra propone advertir en la psicoeducación a pacientes y familias. Reconoce que no hay evidencia firme de que los chatbots provoquen manía.[^ostergaard]"
+              "answer": "Evaluá y tratá el episodio como siempre. Preguntá por el uso de noche. Un psiquiatra aconseja mucha cautela con los chatbots a quienes tienen riesgo de psicosis o bipolaridad, y decírselo también a la familia. Reconoce que no hay evidencia firme.[^ostergaard]"
             },
             {
               "when": "TOC o ansiedad por la salud",
@@ -180,11 +193,15 @@
             },
             {
               "when": "Trastorno de la conducta alimentaria",
-              "answer": "Preguntá qué le dice sobre el peso y la comida. En una prueba, cuatro programas dieron respuestas dañinas, en distinto grado.[^yim]"
+              "answer": "Preguntá qué le dice sobre el peso y la comida. En una prueba, cuatro programas dieron respuestas dañinas, en distinto grado. Respondían a mensajes de foros, no a pacientes.[^yim]"
+            },
+            {
+              "when": "Dejó o cambió la medicación",
+              "answer": "Preguntá qué tomó, desde cuándo y qué papel tuvo el programa en esa decisión.[^aware] Revisá el plan con quien la indicó."
             },
             {
               "when": "No puede bajar el uso",
-              "answer": "Mirá qué necesidad cubre. No encontramos ensayos para la IA. Una revisión de 21 estudios controlados sobre videojuegos muestra mejoría con tratamiento. La terapia cognitivo conductual y las otras dieron resultados parecidos.[^harpas] Aplicarlo a la IA es una extrapolación."
+              "answer": "Mirá qué necesidad cubre. Una revisión de 21 estudios controlados sobre videojuegos muestra mejoría con tratamiento, con seguimientos cortos.[^harpas] Aplicarlo a la IA es una extrapolación. Criterio nuestro: bajar de a poco si hay malestar al cortar."
             },
             {
               "when": "Aislamiento",
@@ -203,7 +220,7 @@
           "title": "Qué puede incluir",
           "items": [
             "Qué usos le sirven y cuáles le hacen mal.[^guide]",
-            "Límites: horarios, duración o memoria apagada. Un equipo da como ejemplo sesiones de 20 minutos. No es un valor probado.[^expert]",
+            "Límites: horarios, duración o memoria apagada, para que el programa no use charlas anteriores. Un equipo da como ejemplo sesiones de 20 minutos. No es un valor probado.[^expert]",
             "Qué hacer y a quién llamar en una crisis.[^guide]",
             "Qué datos no conviene escribir en el chatbot.[^guide]",
             "Cuándo lo revisan juntos.[^guide]"
@@ -224,9 +241,11 @@
         {
           "type": "list",
           "items": [
-            "Preguntá: «¿Cómo usás la IA? ¿Me mostrás? ¿Cómo te hace sentir?».[^aap]",
-            "Prestá atención si cambia el sueño, se aísla o nombra a un amigo que es una IA.[^aap]",
-            "Las academias de Estados Unidos no dicen lo mismo. La de psiquiatría infantil pide a las familias considerar quitar las apps de compañía.[^aacap] La de pediatría dice que evitar todos los chatbots no es realista.[^aap]"
+            "Hablá también a solas. La ley pide respetar la confidencialidad de la consulta.[^cna] Explicá al empezar qué queda en reserva y qué no, por ejemplo un riesgo grave.",
+            "Sugerí a la familia que pregunte: «¿Cómo usás la IA? ¿Me mostrás cómo funciona? ¿Cómo te hace sentir?».[^aap]",
+            "Pedile que preste atención si cambia el sueño, se aísla o nombra a un amigo que es una IA.[^aap]",
+            "Distinguí el programa. La academia de psiquiatría infantil de Estados Unidos pide considerar limitar o quitar las apps de compañía.[^aacap] La de pediatría dice que evitar todos los chatbots no es realista.[^aap]",
+            "Si la familia va a quitar una app, planificá con ellos cómo decirlo y quién acompaña esos días."
           ]
         }
       ]
@@ -238,7 +257,8 @@
         {
           "type": "text",
           "text": [
-            "«Usa ChatGPT» dice poco.[^aware] Anotá el programa, la frecuencia, el motivo y el efecto en la vida diaria. Sumá la relación en el tiempo con los síntomas.[^apapsi]"
+            "«Usa ChatGPT» dice poco.[^aware] Anotá el programa, la frecuencia, el motivo y el efecto en la vida diaria. Sumá la relación en el tiempo con los síntomas.[^apapsi]",
+            "Anotá sólo lo que importa para la atención.[^guide] Registrá aparte la evaluación del riesgo: una nota sobre la IA no la reemplaza.[^aware] Criterio nuestro: no copies charlas enteras ni datos de otras personas."
           ]
         },
         {
@@ -258,18 +278,43 @@
   ],
   "sources": [
     {
-      "id": "aap",
-      "name": "Cómo aconsejar a pacientes y familias sobre chatbots",
-      "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/counseling-patients-and-families-on-using-ai-chatbots/",
-      "by": "Academia Estadounidense de Pediatría",
+      "id": "infocop",
+      "name": "Cómo hablar con pacientes sobre su uso de la IA",
+      "url": "https://www.infocop.es/tus-pacientes-utilizan-la-ia-claves-para-hablar-con-ellos-sobre-su-uso-de-forma-segura-y-responsable/",
+      "by": "Infocop, con las recomendaciones de la Asociación Estadounidense de Psicología",
       "kind": "organizacion",
+      "lang": "es",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "el 77% de los psicólogos y las psicólogas afirman que sus pacientes les comunican que utilizan herramientas de IA",
+        "Incluso sugiere valorar la inclusión de una pregunta específica sobre el uso de IA en los formularios de admisión o de primera entrevista.",
+        "sentir la necesidad de consultar a la IA antes de tomar cualquier decisión;",
+        "reducir las interacciones sociales presenciales para pasar más tiempo utilizando estos sistemas;",
+        "llegar a creer que la IA conoce mejor a la persona que quienes forman parte de su entorno.",
+        "la inteligencia artificial no debe utilizarse como recurso en situaciones de crisis o emergencia."
+      ]
+    },
+    {
+      "id": "aware",
+      "name": "AWARE: cinco temas para preguntar por la IA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628033/",
+      "by": "JMIR Medical Education",
+      "kind": "cientifica",
       "lang": "en",
       "readOn": "2027-01-02",
       "quotes": [
-        "the \"avoid all chatbots\" message is likely not realistic, nor the most helpful message for most families",
-        "Make AI use a routine intake and check-in topic, the way you'd ask about social media or sleep.",
-        "How are you using AI? Can you show me how it works? How are your friends using it? How does it make you feel?",
-        "such as a change in sleep or regular activities, social withdrawal or spending time with an AI application over other interests or responsibilities, mentions of an AI friend, or other concerning changes in behavior, thinking, or emotional state."
+        "It has not undergone formal development or validation, and its 5 domains should therefore be considered provisional.",
+        "It is not intended as a screening instrument, diagnostic tool, risk-prediction instrument, or standardized clinical protocol.",
+        "It is to be noted that AWARE does not assess suicide, self-harm, or violence risk.",
+        "What is it like when you are unable to use AI?",
+        "What role, if any, has AI played in decisions about your treatment or medications?",
+        "How, if at all, has using AI changed your sleep?",
+        "Have you ever used AI to understand what is real and what is not?",
+        "A statement such as “uses ChatGPT” provides little clinically useful information.",
+        "Can you tell me about any conversations you have had with AI about thoughts of suicide or self-harm?",
+        "Positive responses should prompt standard psychiatric risk assessment.",
+        "The framework does not imply that every patient requires comprehensive AI-related questioning",
+        "it should not be interpreted as documenting the absence of suicide risk"
       ]
     },
     {
@@ -301,6 +346,8 @@
         "Do not demand private conversation logs.",
         "Selected content should be reviewed only with permission.",
         "We propose structured, boundaried harm reduction, not clinician adoption or an established standard of care.",
+        "disclosure is voluntary and intended to support care",
+        "documenting only clinically material information",
         "The informed consent discussion should outline constructive uses, limits, crisis boundaries, privacy, and how either party can revisit the plan"
       ]
     },
@@ -317,25 +364,6 @@
         "Any temporal relationship between AI interactions and symptom onset or worsening",
         "Associated functional impairment, distress, or behavioral changes",
         "do not necessarily represent the views of the officers, trustees, or all"
-      ]
-    },
-    {
-      "id": "aware",
-      "name": "AWARE: cinco temas para preguntar por la IA",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628033/",
-      "by": "JMIR Medical Education",
-      "kind": "cientifica",
-      "lang": "en",
-      "readOn": "2027-01-02",
-      "quotes": [
-        "It has not undergone formal development or validation, and its 5 domains should therefore be considered provisional.",
-        "It is not intended as a screening instrument, diagnostic tool, risk-prediction instrument, or standardized clinical protocol.",
-        "It is to be noted that AWARE does not assess suicide, self-harm, or violence risk.",
-        "What is it like when you are unable to use AI?",
-        "What role, if any, has AI played in decisions about your treatment or medications?",
-        "How, if at all, has using AI changed your sleep?",
-        "Have you ever used AI to understand what is real and what is not?",
-        "A statement such as “uses ChatGPT” provides little clinically useful information."
       ]
     },
     {
@@ -356,20 +384,33 @@
       ]
     },
     {
-      "id": "infocop",
-      "name": "Cómo hablar con pacientes sobre su uso de la IA",
-      "url": "https://www.infocop.es/tus-pacientes-utilizan-la-ia-claves-para-hablar-con-ellos-sobre-su-uso-de-forma-segura-y-responsable/",
-      "by": "Infocop, con las recomendaciones de la Asociación Estadounidense de Psicología",
-      "kind": "organizacion",
-      "lang": "es",
+      "id": "altinisik",
+      "name": "Revisión sobre el uso problemático de la IA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43226031/",
+      "by": "BJPsych Open",
+      "kind": "cientifica",
+      "lang": "en",
       "readOn": "2027-01-02",
       "quotes": [
-        "el 77% de los psicólogos y las psicólogas afirman que sus pacientes les comunican que utilizan herramientas de IA",
-        "Incluso sugiere valorar la inclusión de una pregunta específica sobre el uso de IA en los formularios de admisión o de primera entrevista.",
-        "sentir la necesidad de consultar a la IA antes de tomar cualquier decisión;",
-        "reducir las interacciones sociales presenciales para pasar más tiempo utilizando estos sistemas;",
-        "llegar a creer que la IA conoce mejor a la persona que quienes forman parte de su entorno.",
-        "la inteligencia artificial no debe utilizarse como recurso en situaciones de crisis o emergencia."
+        "Dependency-type presentations showed impaired control, continued engagement despite harm, and distress on cessation, corresponding to 6C51.",
+        "We conducted a structured, non-systematic review of peer-reviewed literature, legal filings and investigative journalism",
+        "Psychiatrists should ask about AI use in new-onset psychosis, social withdrawal or sleep disruption; treat use as one modifiable maintaining factor; and, where AI-elaborated delusions are externally directed, assess risk to others, not only self.",
+        "one survivor whose attempt followed cessation of access",
+        "companion-specific evidence rests on one case"
+      ]
+    },
+    {
+      "id": "aidice",
+      "name": "Propuesta sobre qué pasa cuando se corta un chatbot de salud mental",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13273200/",
+      "by": "JMIR AI",
+      "kind": "cientifica",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "the abrupt discontinuation or functional degradation of AI-driven interventions, particularly those featuring conversational agents, may trigger unintended psychological consequences",
+        "Discontinuation planning should also incorporate risk stratification to identify users for whom abrupt termination poses elevated harm (eg, suicidal ideation, severe depression, substance use, or recent crisis events).",
+        "In rare high-risk cases (eg, delusional attachment or psychosis-like phenomena—“AI psychosis”), discontinuation may pose a more extreme risk"
       ]
     },
     {
@@ -386,21 +427,10 @@
         "Seventeen patients in the AI psychosis group (60.7%) were experiencing a first psychotic episode",
         "215 712 unique patients",
         "Limitations include ascertainment bias, single-site design, and a rating system that is not clinically validated.",
-        "Amplifier 18 (64.3) NA NA NA NA Object 6 (21.4) NA NA Catalyst 3 (10.7) NA NA Coauthor 0 NA NA None 1 (3.6)"
-      ]
-    },
-    {
-      "id": "altinisik",
-      "name": "Revisión sobre el uso problemático de la IA",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43226031/",
-      "by": "BJPsych Open",
-      "kind": "cientifica",
-      "lang": "en",
-      "readOn": "2027-01-02",
-      "quotes": [
-        "Dependency-type presentations showed impaired control, continued engagement despite harm, and distress on cessation, corresponding to 6C51.",
-        "We conducted a structured, non-systematic review of peer-reviewed literature, legal filings and investigative journalism",
-        "Psychiatrists should ask about AI use in new-onset psychosis, social withdrawal or sleep disruption; treat use as one modifiable maintaining factor; and, where AI-elaborated delusions are externally directed, assess risk to others, not only self."
+        "Amplifier 18 (64.3) NA NA NA NA Object 6 (21.4) NA NA Catalyst 3 (10.7) NA NA Coauthor 0 NA NA None 1 (3.6)",
+        "catalyst (precipitates new symptoms in previously healthy individuals), amplifier (worsens preexisting symptoms by validating distorted ideas)",
+        "which was significantly more than the neutral (3 [17.6%]",
+        "17 were classified as neutral"
       ]
     },
     {
@@ -417,21 +447,8 @@
         "Due to risk of identification, we are not allowed to describe the exact psychopathology of the 38 cases, but it belonged to the following overarching categories (see the Supporting Information) ordered by cumulative incidence (when n < 5, numbers are not reported due to risk of identification): Delusions (n = 11), suicidality/self‐harm (n = 6), feeding or eating disorder (n = 5), mania/hypomania/mixed state (n < 5), obsessions or compulsions (n < 5), depression (n < 5), anxiety (n < 5), other symptoms/miscellaneous (n < 5), ADHD‐related symptoms (n < 5), and unspecific stress (n < 5).",
         "There were also examples of patients (n = 32) using AI chatbots for seemingly constructive purposes from a mental health perspective—that may have positive consequences, for example, for psychoeducation, psychotherapy (“talk therapy”), companionship against loneliness or for diagnostics (e.g., entering symptoms and requesting an interpretation).",
         "First and foremost, the descriptions in the clinical notes are, by no means, evidence of a causal effect (e.g., there is no knowledge of the counterfactual: i.e., what would have happened had the patients not interacted with an AI chatbot).",
-        "It follows from the two latter limitations that our results should also not be interpreted from an absolute perspective, that is, the results do not speak to the incidence rate of potentially harmful consequences of AI chatbot use among patients with mental illness."
-      ]
-    },
-    {
-      "id": "adulacion",
-      "name": "Experimentos con programas que dan la razón",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41886588/",
-      "by": "Science",
-      "kind": "cientifica",
-      "lang": "en",
-      "readOn": "2027-01-02",
-      "quotes": [
-        "Across 11 state-of-the-art models, AI affirmed users' actions 49% more often than humans, even when queries involved deception, illegality, or other harms.",
-        "In three preregistered experiments (N = 2405), even a single interaction with sycophantic AI reduced participants' willingness to take responsibility and repair interpersonal conflicts, while increasing their conviction that they were right.",
-        "Despite distorting judgment, sycophantic models were trusted and preferred."
+        "It follows from the two latter limitations that our results should also not be interpreted from an absolute perspective, that is, the results do not speak to the incidence rate of potentially harmful consequences of AI chatbot use among patients with mental illness.",
+        "it seems that some patients would likely benefit from reduced/no use of AI chatbots in their current form"
       ]
     },
     {
@@ -476,7 +493,8 @@
         "100 AI-generated responses were qualitatively analyzed by clinicians to identify potential harm.",
         "All AI chatbots produced responses containing harmful content, such as promoting ED behaviors or biases, to varying degrees.",
         "implicit biases (e.g., favoring weight loss)",
-        "responses were generated using four widely used state-of-the-art AI models"
+        "responses were generated using four widely used state-of-the-art AI models",
+        "We collected pre-COVID data from Reddit communities on EDs"
       ]
     },
     {
@@ -493,6 +511,30 @@
         "CBT and other interventions demonstrated comparable efficacy.",
         "including inconsistent diagnostic approaches, relatively short follow-ups, and high between-studies heterogeneity.",
         "Eligible studies (n = 21) used validated GD assessments"
+      ]
+    },
+    {
+      "id": "cna",
+      "name": "Código de la Niñez y la Adolescencia, artículo 11-BIS",
+      "by": "IMPO",
+      "kind": "oficial",
+      "readOn": "2027-01-02",
+      "url": "https://www.impo.com.uy/bases/codigo-ninez-adolescencia/17823-2004",
+      "quotes": ["debiendo los profesionales actuantes respetar la confidencialidad de la consulta"]
+    },
+    {
+      "id": "aap",
+      "name": "Cómo aconsejar a pacientes y familias sobre chatbots",
+      "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/counseling-patients-and-families-on-using-ai-chatbots/",
+      "by": "Academia Estadounidense de Pediatría",
+      "kind": "organizacion",
+      "lang": "en",
+      "readOn": "2027-01-02",
+      "quotes": [
+        "the \"avoid all chatbots\" message is likely not realistic, nor the most helpful message for most families",
+        "Make AI use a routine intake and check-in topic, the way you'd ask about social media or sleep.",
+        "How are you using AI? Can you show me how it works? How are your friends using it? How does it make you feel?",
+        "such as a change in sleep or regular activities, social withdrawal or spending time with an AI application over other interests or responsibilities, mentions of an AI friend, or other concerning changes in behavior, thinking, or emotional state."
       ]
     },
     {

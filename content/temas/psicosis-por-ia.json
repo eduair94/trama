@@ -3,7 +3,7 @@
   "description": "Qué dicen los estudios sobre chatbots, delirios, manía, TOC y depresión: cuándo la IA puede empeorar algo, quién tiene que cuidarse más y qué hacer.",
   "heading": "¿La IA puede causar psicosis u otros problemas de salud mental?",
   "summary": [
-    "**No está probado que un chatbot cause por sí solo un trastorno mental.** Sí hay registros de personas con psicosis que empeoraron al usarlo.[^vanderbilt]",
+    "**No está probado que un chatbot cause por sí solo un trastorno mental.** Sí hay registros de personas con psicosis que empeoraron al usarlo.[^vanderbilt] En una psicosis cuesta distinguir lo real de lo que no lo es.",
     "Si un chatbot te confirma ideas que preocupan a los tuyos, hablá hoy con una persona. Hacelo también si casi no dormís."
   ],
   "category": "entender",
@@ -36,8 +36,9 @@
           "type": "emergency",
           "signs": [
             "Pensás en morir, en hacerte daño o en lastimar a alguien.",
-            "El chatbot te alienta a hacer algo peligroso.",
-            "La persona está muy agitada o fuera de control."
+            "Oís voces que te ordenan hacer algo.",
+            "Estás por hacer algo peligroso por lo que te dijo el chatbot.",
+            "La persona está muy agitada, o dejó de comer o de tomar agua."
           ]
         },
         {
@@ -66,7 +67,7 @@
           "options": [
             {
               "title": "Puede empeorarla",
-              "points": ["Es lo más registrado: el chatbot refuerza síntomas que ya estaban.[^vanderbilt]"]
+              "points": ["Es lo que más anotaron los médicos: el chatbot refuerza síntomas que ya estaban.[^vanderbilt]"]
             },
             {
               "title": "Puede coincidir",
@@ -76,7 +77,9 @@
             },
             {
               "title": "¿Puede causarla?",
-              "points": ["No está claro si puede pasarle a alguien sin una vulnerabilidad previa.[^lancet]"]
+              "points": [
+                "No está claro si puede pasarle a alguien sin riesgo previo.[^lancet] En un estudio pareció disparar síntomas nuevos en 3 de 28 pacientes que antes estaban sanos.[^vanderbilt]"
+              ]
             }
           ]
         },
@@ -140,7 +143,8 @@
         {
           "type": "text",
           "text": [
-            "De esas 28 personas, 17 vivían su primer episodio de psicosis.[^vanderbilt] Las cifras cuentan sólo lo que alguien anotó. No dicen cuántas personas se enferman ni prueban la causa.[^vanderbilt][^dinamarca]"
+            "De esas 28 personas, 17 vivían su primer episodio de psicosis. Entre quienes usaban la IA sin ese problema, eran 3 de 17.[^vanderbilt]",
+            "Las cifras cuentan sólo lo que alguien anotó. No dicen cuántas personas se enferman ni prueban la causa.[^vanderbilt][^dinamarca]"
           ]
         }
       ]
@@ -152,8 +156,8 @@
         {
           "type": "list",
           "items": [
-            "**El chatbot tiende a dar la razón.** Varios programas aprobaron lo que hacía la persona 49 % más que otra gente. Una sola charla aumentó la convicción de tener razón.[^adulacion] Ese estudio no midió delirios.",
-            "**Una charla larga puede responder peor.** Con 350 mensajes más, los programas fallaron más en desalentar una autolesión. La falla pasó de 30,0 % a 41,1 %.[^moore]",
+            "**El chatbot tiende a dar la razón.** Varios programas aprobaron lo que hacía la persona 49 % más que otra gente. Una sola charla sobre un conflicto con otra persona aumentó la convicción de tener razón.[^adulacion] Ese estudio no midió delirios.",
+            "**Una charla larga puede responder peor.** Los programas frenaron menos a quien hablaba de hacerse daño. Con 350 mensajes más, la falla pasó de 30,0 % a 41,1 %.[^moore]",
             "**El uso intenso puede quitar sueño.** Dormir poco y el estrés aumentan el riesgo de síntomas de psicosis.[^rethink]"
           ]
         }
@@ -166,13 +170,13 @@
         {
           "type": "list",
           "items": [
-            "**Depresión.** En una encuesta a adultos de Estados Unidos, quienes usaban IA a diario tenían más síntomas.[^perlis1] El mismo equipo siguió en otro estudio a 3.109 adultos. No vio que el uso frecuente cambiara los síntomas. Respondió el seguimiento 16,3 %.[^perlis2]",
-            "**Manía.** Hay pocos registros: menos de 5 pacientes en el estudio de Dinamarca.[^dinamarca]",
-            "**TOC.** Pedir certeza una y otra vez a un chatbot puede alimentar las compulsiones. Es una hipótesis y falta probarla.[^golden]",
+            "**Depresión.** En una encuesta a adultos de Estados Unidos, quienes usaban IA a diario tenían más síntomas.[^perlis1] Otro estudio del mismo equipo siguió a 3.109 adultos y no vio que el uso frecuente cambiara los síntomas. Sólo 16,3 % contestó la segunda vez. No descarta un daño en personas más vulnerables.[^perlis2]",
+            "**Manía.** Es un ánimo muy acelerado, con poca necesidad de dormir. Hay pocos registros: menos de 5 pacientes en el estudio de Dinamarca.[^dinamarca]",
+            "**Trastorno obsesivo compulsivo (TOC).** Pedir certeza una y otra vez a un chatbot puede alimentar las compulsiones: actos que se repiten para calmarse. Es una hipótesis y falta probarla.[^golden]",
             "**Ansiedad por la salud.** En 392 adultos, consultar más síntomas en ChatGPT fue junto con más ansiedad. No se sabe qué vino primero.[^zahda]",
-            "**Trastornos alimentarios.** Una revisión de estudios en jóvenes encontró apoyo sin juicio. También encontró consejos inseguros y respuestas que refuerzan ideas del trastorno.[^veer]",
+            "**Trastornos alimentarios.** Una revisión de estudios en jóvenes encontró apoyo sin juicio. También encontró consejos inseguros y respuestas que refuerzan ideas del trastorno. Para sus autores, hoy pesan más los riesgos que los beneficios probados.[^veer]",
             "**Dependencia.** Está en [Adicción a la IA](/temas/adiccion-a-la-inteligencia-artificial).",
-            "**Suicidio.** No encontramos un estudio que mida si un chatbot cambia el riesgo. No uses uno en una crisis.[^infocop]"
+            "**Suicidio y autolesión.** En Dinamarca anotaron un posible daño de este tipo en 6 pacientes. Eso no prueba la causa.[^dinamarca] No encontramos un estudio que mida si un chatbot cambia el riesgo. No uses uno en una crisis.[^infocop]"
           ]
         }
       ]
@@ -189,14 +193,14 @@
           "type": "list",
           "items": [
             "vivís o viviste una psicosis, o te preocupa que te pase,[^rethink]",
-            "hay en vos o en tu familia un trastorno bipolar o una psicosis,[^ostergaard]",
-            "pensás en hacerte daño.[^rethink]"
+            "pensás en hacerte daño,[^rethink]",
+            "hay en vos o en tu familia un trastorno bipolar o una psicosis. Esto último lo aconseja un psiquiatra, por precaución.[^ostergaard]"
           ]
         },
         {
           "type": "text",
           "text": [
-            "Cuidarse no siempre es dejarlo. En Dinamarca, 32 pacientes tuvieron usos que parecían útiles.[^dinamarca] Hablalo con quien te atiende."
+            "Hablá con quien te atiende sobre si seguir usándolo y cómo. En Dinamarca, a algunos pacientes les convendría usarlo menos o dejarlo. Otros 32 tuvieron usos que parecían útiles.[^dinamarca]"
           ]
         }
       ]
@@ -209,8 +213,8 @@
           "type": "steps",
           "items": [
             {
-              "title": "Cortá la charla y contala",
-              "text": "Contale hoy a alguien de confianza qué te dijo el chatbot y cómo te sentís."
+              "title": "Cortá esa charla ahora",
+              "text": "Podés dejar de usarlo si algo te hizo mal.[^rethink] Contale hoy a alguien de confianza qué te dijo y cómo te sentís."
             },
             {
               "title": "No le pidas que confirme la idea",
@@ -218,15 +222,15 @@
             },
             {
               "title": "Cuidá el sueño",
-              "text": "Dejá el celular fuera del dormitorio. Si hace días que casi no dormís, pedí que te vean."
+              "text": "Dejá el celular fuera del dormitorio. Si hace días que casi no dormís, pedí que te vean hoy."
             },
             {
               "title": "Seguí tu tratamiento",
-              "text": "Antes de cambiar una medicación, hablá con quien te la indicó. No decidas algo así con un chatbot."
+              "text": "No dejes una medicación por lo que diga un chatbot. Si te cae mal, hablalo con quien te la indicó."
             },
             {
               "title": "Mostrá la charla sólo si querés",
-              "text": "Puede ayudar a entender qué pasó. Nadie debería exigírtela.[^guide]"
+              "text": "Puede ayudar a entender qué pasó. Quien te atiende no debería exigírtela.[^guide]"
             }
           ]
         }
@@ -272,7 +276,7 @@
         {
           "type": "text",
           "text": [
-            "Las pruebas no coinciden. Una usó personas inventadas. Tres programas anteriores apoyaron ideas irreales en 70 a 80 % de las charlas donde aparecían. Los actuales de esas empresas lo hicieron en cerca de 10 % o menos.[^transluce]",
+            "Las pruebas no coinciden. Una usó personas inventadas. En las charlas aparecían ideas irreales. Tres programas anteriores las apoyaron en 70 a 80 % de los casos. Los actuales de esas empresas lo hicieron en cerca de 10 % o menos.[^transluce]",
             "Otra usó charlas de 18 personas que tuvieron delirios. Ahí, un programa más nuevo no fue siempre más seguro.[^moore]"
           ]
         }
@@ -299,7 +303,10 @@
         "Seventeen patients in the AI psychosis group (60.7%) were experiencing a first psychotic episode",
         "215 712 unique patients",
         "Limitations include ascertainment bias, single-site design, and a rating system that is not clinically validated.",
-        "Amplifier 18 (64.3) NA NA NA NA Object 6 (21.4) NA NA Catalyst 3 (10.7) NA NA Coauthor 0 NA NA None 1 (3.6)"
+        "Amplifier 18 (64.3) NA NA NA NA Object 6 (21.4) NA NA Catalyst 3 (10.7) NA NA Coauthor 0 NA NA None 1 (3.6)",
+        "catalyst (precipitates new symptoms in previously healthy individuals), amplifier (worsens preexisting symptoms by validating distorted ideas)",
+        "which was significantly more than the neutral (3 [17.6%]",
+        "17 were classified as neutral"
       ]
     },
     {
@@ -316,7 +323,8 @@
         "Due to risk of identification, we are not allowed to describe the exact psychopathology of the 38 cases, but it belonged to the following overarching categories (see the Supporting Information) ordered by cumulative incidence (when n < 5, numbers are not reported due to risk of identification): Delusions (n = 11), suicidality/self‐harm (n = 6), feeding or eating disorder (n = 5), mania/hypomania/mixed state (n < 5), obsessions or compulsions (n < 5), depression (n < 5), anxiety (n < 5), other symptoms/miscellaneous (n < 5), ADHD‐related symptoms (n < 5), and unspecific stress (n < 5).",
         "There were also examples of patients (n = 32) using AI chatbots for seemingly constructive purposes from a mental health perspective—that may have positive consequences, for example, for psychoeducation, psychotherapy (“talk therapy”), companionship against loneliness or for diagnostics (e.g., entering symptoms and requesting an interpretation).",
         "First and foremost, the descriptions in the clinical notes are, by no means, evidence of a causal effect (e.g., there is no knowledge of the counterfactual: i.e., what would have happened had the patients not interacted with an AI chatbot).",
-        "It follows from the two latter limitations that our results should also not be interpreted from an absolute perspective, that is, the results do not speak to the incidence rate of potentially harmful consequences of AI chatbot use among patients with mental illness."
+        "It follows from the two latter limitations that our results should also not be interpreted from an absolute perspective, that is, the results do not speak to the incidence rate of potentially harmful consequences of AI chatbot use among patients with mental illness.",
+        "it seems that some patients would likely benefit from reduced/no use of AI chatbots in their current form"
       ]
     },
     {
@@ -402,7 +410,10 @@
         "Having challenges at work or school.",
         "Spending less time with friends or family to talk with an AI chatbot.",
         "Suggest a break from using AI chatbots.",
-        "Remember that chatbots can make mistakes and get things wrong."
+        "Remember that chatbots can make mistakes and get things wrong.",
+        "Psychosis affects how a person experiences, believes, or understands the world around them.",
+        "There is emerging evidence that AI chatbots may also help trigger first experiences of psychosis.",
+        "If the chatbot says something upsetting, you can stop using it."
       ]
     },
     {
@@ -474,7 +485,8 @@
       "readOn": "2027-01-02",
       "quotes": [
         "Fourteen studies comprising randomized experiments, observational and mixed-method studies, technical audits, simulated-patient evaluations, and formative system development studies were included.",
-        "but also reinforced disordered cognitions, gave unsafe or poorly contextualized advice, and failed to refer users to specialist care."
+        "but also reinforced disordered cognitions, gave unsafe or poorly contextualized advice, and failed to refer users to specialist care.",
+        "safety concerns about GenAI use currently outweigh demonstrated therapeutic benefits"
       ]
     },
     {
@@ -540,6 +552,8 @@
         "Do not demand private conversation logs.",
         "Selected content should be reviewed only with permission.",
         "We propose structured, boundaried harm reduction, not clinician adoption or an established standard of care.",
+        "disclosure is voluntary and intended to support care",
+        "documenting only clinically material information",
         "The informed consent discussion should outline constructive uses, limits, crisis boundaries, privacy, and how either party can revisit the plan"
       ]
     },
