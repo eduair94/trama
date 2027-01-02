@@ -24,6 +24,7 @@ Si no hay fuentes para responderlo bien, no se escribe: se elige otro tema.
 - Al menos una pieza que ayude más que un párrafo: tabla, gráfico, pasos, comparación, imagen.
 - `unknowns`: lo que buscamos y nadie publica. Nunca «no hay»: «no encontramos».
 - `related`: de una a seis páginas del sitio. Las de un trastorno, una adicción o un beneficio nombran a cambio esta.
+  Una página para quien atiende lleva la categoría `profesionales` y nombra `/profesionales`: esa página la muestra sola.
 
 ## Lo que no pasa los controles
 
