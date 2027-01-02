@@ -57,6 +57,10 @@ export const PatternList = ({ studies }: { studies: PatternStudy[] }) => (
         .slice(0, SIGNED)
         .map((name) => name.split(',')[0])
         .join(', ');
+      const took = [
+        patients !== undefined && `${patients} ${patients === 1 ? 'paciente' : 'pacientes'}`,
+        controls !== undefined && `${controls} personas de comparación`,
+      ].filter(Boolean);
       const results = resultsOf(study);
       const spoken = languagesOf(study);
       const whole = wholeText(study);
@@ -79,9 +83,7 @@ export const PatternList = ({ studies }: { studies: PatternStudy[] }) => (
           <p className="max-w-text">
             <strong>{signal.map((key) => SIGNALS[key]).join(', ')}.</strong> {WORK_KINDS[kind]}. {GOALS[goal]}.
             {stage.length > 0 && ` ${stage.map((key) => STAGES[key]).join(', ')}.`}
-            {patients !== undefined && controls !== undefined
-              ? ` ${patients} pacientes y ${controls} personas de comparación.`
-              : people !== undefined && ` ${people} personas.`}
+            {took.length > 0 ? ` ${took.join(' y ')}.` : people !== undefined && ` ${people} personas.`}
             {spoken.length > 0 && ` Habla en ${new Intl.ListFormat('es').format(spoken)}.`}
             {device && ` Con ${DEVICES[device]}.`}
           </p>

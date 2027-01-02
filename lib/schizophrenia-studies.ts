@@ -175,19 +175,23 @@ export const findPatterns = ({ senal, objetivo, tipo, etapa, prueba, marca, q = 
 };
 
 /** How a program asks for them (`lib/tools.ts`): the page says it too. */
-export const PATTERNS_TOOL = { name: 'find_schizophrenia_ai_studies', path: 'schizophrenia-ai-studies' } as const;
+export const PATTERNS_TOOL = {
+  name: 'find_schizophrenia_ai_studies',
+  path: 'schizophrenia-ai-studies',
+  /** A question that has an answer, for the page to show. */
+  example: 'signal=gaze&validation=external',
+} as const;
+const WARNED: Record<keyof typeof TRIALS, string> = {
+  externa: 'Se probó con personas de otro lugar. Eso todavía no prueba que ayude en la atención.',
+  prospectiva: 'Se probó en la atención o con personas nuevas. Eso todavía no prueba que ayude.',
+  interna: 'Se probó sólo con una parte de los mismos datos. Con otras personas puede acertar menos.',
+  [UNSAID]: 'El resumen no dice cómo se probó.',
+};
 /** What its abstract does not prove, by how it was made: for whoever reads the result without the rest. */
 export const limitsOfPattern = (study: PatternStudy) => [
   'Leímos el resumen, no el texto completo.',
-  ...(isOfProgram(study)
-    ? [
-        study.validation === 'externa'
-          ? 'Se probó con personas de otro lugar. Eso todavía no prueba que ayude en la atención.'
-          : study.validation === 'interna'
-            ? 'Se probó sólo con una parte de los mismos datos. Con otras personas puede acertar menos.'
-            : 'El resumen no dice cómo se probó.',
-      ]
-    : []),
+  ...(study.retracted ? ['La revista lo retiró. No lo uses como prueba.'] : []),
+  ...(isOfProgram(study) ? [WARNED[study.validation ?? UNSAID]] : []),
   ...(study.medication ? [] : ['El resumen no habla de los remedios, que pueden cambiar la mirada y el habla.']),
 ];
 export const wholeText = ({ pmc }: PatternStudy) => pmc && `https://pmc.ncbi.nlm.nih.gov/articles/${pmc}/`;

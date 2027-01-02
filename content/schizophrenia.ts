@@ -33,7 +33,7 @@ export const SIGNAL_FACTS: Record<Signal, { measures: string; said: Said[] }> = 
         from: ['birnbaum-cara-voz-2022'],
       },
       {
-        text: 'En la vida diaria, 33 personas con esquizofrenia mostraron emociones comparables a las de 31 personas sin el trastorno.',
+        text: 'En la vida diaria, 33 personas con esquizofrenia mostraron emociones comparables a las de 31 personas sin el trastorno. Eran pacientes estables, y muchos no tenían síntomas negativos graves.',
         from: ['cowan-blunted-affect-2022'],
       },
     ],
@@ -42,7 +42,7 @@ export const SIGNAL_FACTS: Record<Signal, { measures: string; said: Said[] }> = 
     measures: 'Cómo los ojos siguen un punto, saltan de un lugar a otro o recorren una imagen.',
     said: [
       {
-        text: 'Un estudio grande midió cómo los ojos siguen un punto. Al probarlo en otros grupos de personas, acertó entre 58 y 66 %.',
+        text: 'Un estudio grande separó a personas con psicosis de personas sanas por cómo los ojos siguen un punto. En otros grupos acertó entre 58 y 66 %. Al azar se acierta la mitad de las veces.',
         from: ['meyhoefer-mirada-2024'],
       },
       {
@@ -80,7 +80,7 @@ export const SIGNAL_FACTS: Record<Signal, { measures: string; said: Said[] }> = 
         from: ['parola-voz-metaanalisis-2020'],
       },
       {
-        text: 'Al comparar cuatro idiomas, una sola diferencia se repitió en todos: el tono varía menos.',
+        text: 'Al comparar cuatro idiomas, sólo dos diferencias aparecieron en general, y fueron chicas. El tono varía menos y cada tramo de habla dura más.',
         from: ['parola-voz-idiomas-2023'],
       },
       {
@@ -97,11 +97,15 @@ export const SIGNAL_FACTS: Record<Signal, { measures: string; said: Said[] }> = 
         from: ['bedi-habla-2015'],
       },
       {
-        text: 'En 2018 se probó con un segundo grupo de jóvenes. El acierto fue de 83 %, y de 79 % al pasar de un grupo al otro.',
+        text: 'En 2018 el equipo armó otro programa con 59 jóvenes de otra ciudad. Acertó en 83 % de ellos y en 79 % de los jóvenes del primer estudio.',
         from: ['corcoran-habla-2018'],
       },
       {
-        text: 'Los estudios no coinciden en qué buscar. Uno de 2026 encontró ideas más parecidas entre sí en los pacientes, no menos.',
+        text: 'Ese 79 % engaña. El programa reconoció a 3 de los 5 que tuvieron una psicosis. Decir siempre que no habría acertado más veces.',
+        from: ['corcoran-habla-2018'],
+      },
+      {
+        text: 'Los estudios no coinciden en qué buscar. Uno de 2026 encontró ideas más parecidas entre sí en los pacientes, no menos. Todavía no lo revisaron otros especialistas.',
         from: ['nikzad-similitud-2026'],
       },
     ],
@@ -120,7 +124,7 @@ export const TRAPS: { title: string; said: Said; avoid: string }[] = [
   {
     title: 'El remedio',
     said: {
-      text: 'Un análisis del habla reconoció qué tipo de antipsicótico tomaba cada persona. La sensibilidad fue de 80,0 %.',
+      text: 'Con el habla de 41 pacientes, un análisis distinguió entre dos grupos de antipsicóticos. La sensibilidad fue de 80,0 % y la especificidad de 76,5 %.',
       from: ['de-boer-antipsicoticos-2020'],
     },
     avoid: 'Anotá el remedio y la dosis de cada persona. Después probá si tu programa adivina eso.',
@@ -128,7 +132,7 @@ export const TRAPS: { title: string; said: Said; avoid: string }[] = [
   {
     title: 'Comparar sólo con personas sanas',
     said: {
-      text: 'En un metaanálisis del habla, la sensibilidad fue 0,804 contra personas sanas. Contra otros pacientes fue 0,637, con sólo 3 estudios.',
+      text: 'En un metaanálisis del habla, la sensibilidad fue 0,804 contra personas sanas. Contra otros pacientes, o contra grupos mezclados, fue 0,637. Son sólo 3 estudios.',
       from: ['tang-habla-metaanalisis-2026'],
     },
     avoid: 'Sumá personas con depresión o trastorno bipolar. Esa es la duda real en una consulta.',
@@ -185,8 +189,8 @@ export const TRAPS: { title: string; said: Said; avoid: string }[] = [
 ];
 /** Why a warning about somebody at risk is wrong more often than right. */
 export const AT_RISK: Said = {
-  text: 'La mayoría de las personas que cumplen los criterios de riesgo, el 76 %, no llega a tener un trastorno psicótico.',
-  from: ['loch-etica-2022'],
+  text: 'En promedio, el 76 % de las personas que cumplen los criterios de riesgo no tuvo una psicosis durante el seguimiento. Ese seguimiento duró entre 6 y 40 meses.',
+  from: ['simon-riesgo-2011'],
 };
 
 /** What to ask whoever offers the thesis, before a yes. */
@@ -257,7 +261,7 @@ export const SCHIZOPHRENIA_IDEAS: Proposal[] = [
     title: 'Separar la esquizofrenia de otros diagnósticos',
     question: '¿Distingue el programa entre esquizofrenia, trastorno bipolar y depresión, con personas de otro centro?',
     how: 'Sumá dos servicios o más. Grabá igual en todos. Entrená el programa con uno y probalo con el otro.',
-    suits: 'Es la pregunta que más le importa a quien atiende, y muy pocos estudios la responden.',
+    suits: 'Es la duda de una consulta. Encontramos muy pocos estudios que la prueben con personas de otro centro.',
     risk: 'Pide muchas personas y varios años. Una tesis de grado no alcanza.',
   },
 ];
@@ -278,7 +282,7 @@ export const RECORDING: { title: string; steps: string[]; why?: Said }[] = [
     title: 'Sonido',
     steps: ['Poné un micrófono a cada persona.', 'Guardá un archivo de audio para cada una. Así el programa no mezcla las voces.'],
     why: {
-      text: 'AMP SCZ recomienda un micrófono para cada persona. Guarda un archivo por cada voz, en formato WAV a 44,1 kHz.',
+      text: 'AMP SCZ recomienda un micrófono para cada persona. Guarda un archivo por cada voz. Después los pasa a WAV a 44,1 kHz para analizarlos.',
       from: ['amp-scz-grabacion-2025'],
     },
   },
@@ -311,7 +315,7 @@ export const SCHIZOPHRENIA_DATASETS: Dataset[] = [
   },
   {
     name: 'DISCOURSE in Psychosis',
-    has: 'Audio y texto de 109 pacientes y 60 personas sanas, con otra medición a los 12 meses',
+    has: 'Audio y texto de 109 pacientes con psicosis, 58 de ellos con esquizofrenia, y 60 personas sanas. A los 12 meses volvieron 92 pacientes',
     access: 'Lo aprueba un comité, para investigar y sin fines comerciales',
     flaw: 'Está en inglés y no trae video',
     from: 'discourse-habla-2026',
@@ -327,7 +331,7 @@ export const SCHIZOPHRENIA_DATASETS: Dataset[] = [
     name: 'AMP SCZ',
     has: 'Entrevistas grabadas de personas en riesgo de psicosis, en varios idiomas. Uno es el español',
     access: 'Se pide al archivo de datos del NIMH, el instituto de salud mental de Estados Unidos',
-    flaw: 'No sabemos si entregan el video original. Preguntalo antes de escribir el proyecto',
+    flaw: 'No entregan el video original, salvo con un acuerdo especial. Lo común es recibir medidas de la cara y la voz ya calculadas',
     from: 'amp-scz-grabacion-2025',
   },
 ];
@@ -340,11 +344,11 @@ export const SPEECH_IN_SPANISH: Said = {
 /** What was done in Uruguay and close to it. */
 export const NEARBY: Said[] = [
   {
-    text: 'Uruguay: un equipo de la Facultad de Ciencias estudió el desorden del habla en la esquizofrenia con modelos de computadora. Publicó en 2007, 2011 y 2014.',
+    text: 'Uruguay: un equipo de la Facultad de Ciencias estudió el desorden del habla en la esquizofrenia con modelos de computadora. Publicó en 2007, 2011 y 2014. Son sobre todo trabajos teóricos. Sus resúmenes no dicen que usen habla de Uruguay.',
     from: ['mizraji-habla-2007', 'cabana-discurso-2011', 'valle-lisboa-lenguaje-2014'],
   },
   {
-    text: 'Chile: un programa separó a personas con esquizofrenia crónica de personas sanas por su habla en español. El acierto fue de 85,9 %.',
+    text: 'Chile: un programa separó a personas con esquizofrenia crónica de personas sanas por su habla en español. El acierto fue de 80,97 %. Las personas sanas tenían más años de estudio, y eso pudo influir.',
     from: ['figueroa-espanol-2022'],
   },
   {
@@ -352,15 +356,19 @@ export const NEARBY: Said[] = [
     from: ['garcia-molina-whisper-2025'],
   },
   {
-    text: 'Brasil: un programa separó por la cara a 58 personas en riesgo de 70 sanas. El acierto fue de 85 %, promediado entre los dos grupos.',
+    text: 'Brasil: un programa separó por la cara a 58 personas en riesgo de 70 sanas. El acierto fue de 85 %, promediado entre los dos grupos. Se probó sólo con partes de esas mismas personas.',
     from: ['loch-cara-riesgo-2023'],
   },
   {
-    text: 'Brasil: un equipo filmó a 50 personas en riesgo y las siguió 22,8 meses. La cara anticipó un trastorno con 66 % de sensibilidad.',
+    text: 'Brasil: un equipo analizó videos de 50 personas en riesgo y las siguió 22,8 meses en promedio. De ellas, 29 tuvieron un trastorno psiquiátrico y sólo 9 una psicosis.',
     from: ['loch-cara-seguimiento-2026'],
   },
   {
-    text: 'Brasil: un programa separó la esquizofrenia de la manía por la forma de unir las palabras al hablar.',
+    text: 'En ese estudio, la cara anticipó cualquier trastorno con 66 % de sensibilidad y 76 % de especificidad.',
+    from: ['loch-cara-seguimiento-2026'],
+  },
+  {
+    text: 'Brasil: un programa separó a 8 personas con esquizofrenia de 8 con manía por la forma de unir las palabras. Son muy pocas personas.',
     from: ['mota-grafos-2012'],
   },
   {
@@ -372,6 +380,10 @@ export const NEARBY: Said[] = [
 export const RECORDING_LAW: Said[] = [
   {
     text: 'Un dato sobre la salud es un dato sensible. La ley pide el consentimiento expreso y escrito de la persona.',
+    from: ['uy-ley-18331-2008'],
+  },
+  {
+    text: 'La ley también permite usarlo para investigar si se separa de la identidad de la persona. Con una cara a la vista, entendemos que no está separado.',
     from: ['uy-ley-18331-2008'],
   },
   {

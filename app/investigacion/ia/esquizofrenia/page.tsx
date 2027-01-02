@@ -73,7 +73,7 @@ const warnings = inPeople(outcomeOf(TRIED, IN_A_HUNDRED));
 const CALCULATOR = `/investigacion/ia/resultado-positivo?sensibilidad=${TRIED.sensitivity}&especificidad=${TRIED.specificity}&frecuencia=${IN_A_HUNDRED}`;
 
 const ASK = [
-  '¿Qué estudios detectan esquizofrenia con video de la cara y se probaron en otro lugar?',
+  '¿Qué estudios detectan esquizofrenia por la mirada y se probaron con personas de otro lugar?',
   'Buscame estudios del habla en español en personas con psicosis.',
   '¿Qué trabajos hablan del efecto de los remedios en la mirada?',
 ];
@@ -168,12 +168,14 @@ export default function SchizophreniaGuide() {
                     </span>
                   }
                 >
-                  <SaidList said={SIGNAL_FACTS[signal].said} />
-                  <p>
-                    <Inside href={patternsAddress({ senal: signal })} alone>
-                      Ver los {works} estudios
-                    </Inside>
-                  </p>
+                  <div className="stack">
+                    <SaidList said={SIGNAL_FACTS[signal].said} />
+                    <p>
+                      <Inside href={patternsAddress({ senal: signal })} alone>
+                        Ver los {works} estudios
+                      </Inside>
+                    </p>
+                  </div>
                 </Details>
               </li>
             ))}
@@ -187,7 +189,8 @@ export default function SchizophreniaGuide() {
         </Section>
         <Section id="enganos" title={SECTIONS.enganos}>
           <p className="max-w-text">
-            Un programa puede acertar por un motivo que no es el trastorno. Abrí cada motivo para ver un estudio donde se ve.
+            Un programa puede acertar por un motivo que no es el trastorno. Abrí cada motivo para ver un estudio que lo muestra o que corre
+            ese riesgo.
           </p>
           <ul className="space-y-2">
             {TRAPS.map(({ title, said, avoid }) => (
@@ -222,7 +225,7 @@ export default function SchizophreniaGuide() {
         <Section id="grabar" title={SECTIONS.grabar}>
           <p className="max-w-text">
             AMP SCZ es un proyecto de varios países que graba entrevistas a personas en riesgo de psicosis. Su protocolo es público. Los
-            pasos son un consejo nuestro. Debajo de cada uno está lo que hace ese proyecto.
+            pasos son un consejo nuestro. Debajo de casi todos está lo que hace ese proyecto.
           </p>
           <ProvenSteps steps={RECORDING} />
           <p className="max-w-text">
@@ -266,7 +269,7 @@ export default function SchizophreniaGuide() {
           <p className="max-w-text">Después preguntale, por ejemplo:</p>
           <Bullets items={ASK} />
           <p className="max-w-text">La consulta se llama {PATTERNS_TOOL.name}. Desde un programa propio, la misma lista sale en JSON:</p>
-          <Snippet text={`curl '${absolute(`/api/v1/${PATTERNS_TOOL.path}?signal=face&validation=external`)}'`} />
+          <Snippet text={`curl '${absolute(`/api/v1/${PATTERNS_TOOL.path}?${PATTERNS_TOOL.example}`)}'`} />
           <p>
             <Inside href="/desarrolladores" alone>
               Cómo conectar cada asistente, paso a paso

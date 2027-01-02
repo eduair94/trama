@@ -64,7 +64,7 @@ import {
   wholeText,
   WORK_KINDS,
 } from './schizophrenia-studies';
-import { isNotNow, searchSite, titleOfPage } from './search';
+import { isForLater, isNotNow, searchSite, titleOfPage } from './search';
 import {
   departmentsOf,
   findServices,
@@ -189,7 +189,7 @@ export function searchAll(query: string, size: number): { hits: Hit[]; instead?:
   const danger = inDanger(query) || inDanger(instead);
   const hits = [...votes.values()]
     .filter(({ hit }) => !(danger && (isNotNow(hit.id) || pageAt(hit.id) === '/')))
-    .sort((a, b) => b.worth - a.worth)
+    .sort((a, b) => Number(isForLater(pageAt(a.hit.id), query)) - Number(isForLater(pageAt(b.hit.id), query)) || b.worth - a.worth)
     .slice(0, size)
     .map(({ hit }) => ({ ...hit, url: absolute(hit.id) }));
   return { hits, instead };
@@ -599,6 +599,13 @@ export const TOOLS: Tool[] = [
       page,
     }),
     run: ({ query, signal, goal, validation, stage, feature, page: at }) => ({
+      // First, because whoever reads only the beginning of a long answer needs it the most.
+      not_a_diagnosis: 'Ningún estudio de esta lista prueba que un video, una voz o un texto alcancen para diagnosticar a una persona.',
+      checked_on: CATALOGUE.checkedOn,
+      guide: { id: GUIDE_PATH, url: absolute(GUIDE_PATH) },
+      thesis_guide: { id: '/investigacion/ia/tesis', url: absolute('/investigacion/ia/tesis') },
+      catalog: absolute(PATTERNS_PATH),
+      files: Object.fromEntries(Object.entries(PATTERN_FILES).map(([kind, path]) => [kind, absolute(path)])),
       ...paged(
         findPatterns({
           q: query,
@@ -616,6 +623,7 @@ export const TOOLS: Tool[] = [
           ...(study.doi && { doi: study.doi }),
           ...(study.pmc && { open_text: wholeText(study) }),
           signals: study.signal.map((key) => SIGNALS[key]),
+          ...(study.retracted && { retracted: true }),
           kind: WORK_KINDS[study.kind],
           goal: GOALS[study.goal],
           ...(study.stage && { stage: study.stage.map((key) => STAGES[key]) }),
@@ -632,11 +640,6 @@ export const TOOLS: Tool[] = [
         })),
         at,
       ),
-      checked_on: CATALOGUE.checkedOn,
-      guide: { id: GUIDE_PATH, url: absolute(GUIDE_PATH) },
-      thesis_guide: { id: '/investigacion/ia/tesis', url: absolute('/investigacion/ia/tesis') },
-      catalog: absolute(PATTERNS_PATH),
-      files: Object.fromEntries(Object.entries(PATTERN_FILES).map(([kind, path]) => [kind, absolute(path)])),
     }),
   }),
   tool({

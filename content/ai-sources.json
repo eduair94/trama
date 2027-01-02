@@ -28,7 +28,8 @@
       "Interviewers are instructed to use study identifiers instead of participant names during recordings to protect participant identities.",
       "the length of the interview (0–80 min), the overall decibel level (40–90 dB), the number of faces detected in the video",
       "The languages in this project include English, German, Danish, Korean, Cantonese, Mandarin, French, Spanish, and Italian.",
-      "Finalized files are sent to the NIMH data archive (NDA)"
+      "Finalized files are sent to the NIMH data archive (NDA)",
+      "The original raw A/V files are stored on the aggregation servers and are not distributed to the broader research community without special case agreements"
     ]
   },
   "anii-posgrado-nacional-2026": {
@@ -317,12 +318,14 @@
   "corcoran-habla-2018": {
     "name": "Corcoran y otros, 2018 (World psychiatry)",
     "title": "Prediction of psychosis across protocols and risk cohorts using automated language analysis",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/29352548/",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5775133/",
     "year": 2018,
     "read": "resumen",
     "quotes": [
       "had an 83% accuracy in predicting psychosis onset (intra-protocol), a cross-validated accuracy of 79% of psychosis onset prediction in the original risk cohort (cross-protocol)",
-      "a second larger risk cohort, also English-speaking"
+      "a second larger risk cohort, also English-speaking",
+      "included 59 CHR individuals",
+      "with a true negative ratio of 0.82 (24/29) and a true positive ratio of 0.60 (3/5), that is, an overall accuracy of 0.79"
     ]
   },
   "cowan-blunted-affect-2022": {
@@ -429,7 +432,8 @@
     "read": "resumen",
     "quotes": [
       "Language analyses successfully predicted drug type (sensitivity = 80.0%, specificity = 76.5%).",
-      "Several language disturbances were more related to drug type and dose, than to other psychotic symptoms"
+      "Several language disturbances were more related to drug type and dose, than to other psychotic symptoms",
+      "on language disturbances in 41 patients with schizophrenia, relative to 40 healthy controls"
     ]
   },
   "dean-cuerpo-2018": {
@@ -491,7 +495,9 @@
     "quotes": [
       "109 patients were recruited from the Prevention and Early Intervention Program for Psychosis in London Ontario, along with 60 health controls.",
       "the DISCOURSE protocol and clinical assessments were repeated after a 12-month follow-up",
-      "Access to the Data is granted by the DISCOURSE consortium Data Access Committee to approved researchers (No access will be granted for commercial purposes)."
+      "Access to the Data is granted by the DISCOURSE consortium Data Access Committee to approved researchers (No access will be granted for commercial purposes).",
+      "n=58 had a diagnosis of Schizophrenia",
+      "Returned for 12 month follow up # (%) | 92 (84.40%)"
     ]
   },
   "duan-saliency4asd-2019": {
@@ -584,10 +590,15 @@
   "figueroa-espanol-2022": {
     "name": "Figueroa-Barra y otros, 2022 (Schizophrenia)",
     "title": "Automatic language analysis identifies and predicts schizophrenia in first-episode of psychosis",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/35853943/",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261086/",
     "year": 2022,
     "read": "resumen",
-    "quotes": ["133 Spanish-speaking subjects from three groups", "an automated HC vs SZ classification achieved 85.9% accuracy"]
+    "quotes": [
+      "133 Spanish-speaking subjects from three groups",
+      "an automated HC vs SZ classification achieved 85.9% accuracy",
+      "80.97% (HC vs SZ), 85.93% (HC vs FEP + SZ), and 91.11% (HC vs FEP)",
+      "healthy and psychotic recruited subjects had different demographic variables, which could be a potential bias"
+    ]
   },
   "fing-maestria-ciencia-datos-plan": {
     "name": "Plan de estudios, Facultad de Ingeniería",
@@ -998,16 +1009,9 @@
       "followed for a mean of 22.8 months",
       "Baseline videos from 50 participants were analyzed.",
       "sensitivity = 66%, specificity = 76%",
-      "Future studies should aim at larger samples and external validation."
+      "Future studies should aim at larger samples and external validation.",
+      "29 participants transitioned to a psychiatric disorder, including 9 psychotic and 20 non-psychotic outcomes"
     ]
-  },
-  "loch-etica-2022": {
-    "name": "Loch y otros, 2022 (JMIR mental health)",
-    "title": "Ethical Implications of the Use of Language Analysis Technologies for the Diagnosis and Prediction of Psychiatric Disorders",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9667377/",
-    "year": 2022,
-    "read": "resumen",
-    "quotes": ["most individuals that fall into the criteria (76%) do not develop a psychotic disorder at all"]
   },
   "lopes-rocha-cuerpo-2022": {
     "name": "Lopes-Rocha y otros, 2022 (Schizophrenia)",
@@ -1126,13 +1130,14 @@
   "meyhoefer-mirada-2024": {
     "name": "Meyhoefer y otros, 2024 (Scientific reports)",
     "title": "Evidence from comprehensive independent validation studies for smooth pursuit dysfunction as a sensorimotor biomarker for psychosis",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/38879556/",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180169/",
     "year": 2024,
     "read": "resumen",
     "quotes": [
       "They are confirmed by external validation in independent large samples",
       "yielding accuracies of 65%, 66% and 58%, respectively",
-      "Balanced accuracies of 64% for the prediction of psychosis status"
+      "Balanced accuracies of 64% for the prediction of psychosis status",
+      "revealing a balanced accuracy of 58.37%"
     ]
   },
   "miegel-realidad-mixta-toc-2025": {
@@ -1176,12 +1181,13 @@
   "mota-grafos-2012": {
     "name": "Mota y otros, 2012 (PloS one)",
     "title": "Speech graphs provide a quantitative measure of thought disorder in psychosis",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/22506057/",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3322168/",
     "year": 2012,
     "read": "resumen",
     "quotes": [
       "interviews with schizophrenics, manics and normal subjects were recorded and represented as graphs",
-      "Binary classifiers based on speech graph measures sorted schizophrenics from manics with up to 93.8% of sensitivity and 93.7% of specificity."
+      "Binary classifiers based on speech graph measures sorted schizophrenics from manics with up to 93.8% of sensitivity and 93.7% of specificity.",
+      "24 adult subjects, comprising 8 schizophrenic patients, 8 manic patients, and 8 controls"
     ]
   },
   "msp-ceii-acreditados-2020": {
@@ -1343,12 +1349,14 @@
   "parola-voz-idiomas-2023": {
     "name": "Parola y otros, 2023 (Schizophrenia bulletin)",
     "title": "Voice Patterns as Markers of Schizophrenia: Building a Cumulative Generalizable Approach Via a Cross-Linguistic and Meta-analysis Based Investigation",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/36946527/",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10031745/",
     "year": 2023,
     "read": "resumen",
     "quotes": [
       "We found only a minimal generalizable acoustic profile of schizophrenia (reduced pitch variability), while duration atypicalities replicated only in some languages.",
-      "recordings in Danish, German, Mandarin and Japanese"
+      "recordings in Danish, German, Mandarin and Japanese",
+      "We also identified a new potential marker across languages: longer utterance duration",
+      "albeit with modest effect sizes"
     ]
   },
   "parola-voz-metaanalisis-2020": {
@@ -1481,6 +1489,16 @@
       "The 2022 NICE guideline recommendations on risk assessment tools were based on an evidence review that only included two studies.",
       "While prediction models should not be prematurely implemented in clinical practice without adequate validation and impact assessment, well-developed and validated tools in this area have the potential to improve clinical care for individuals who self-harm.",
       "a pragmatic cluster randomised controlled trial (RCT) to evaluate the implementation of a suicide prediction model developed and validated in mental health clinics is currently under way"
+    ]
+  },
+  "simon-riesgo-2011": {
+    "name": "Simon y otros, 2011 (Schizophrenia research)",
+    "title": "Ultra high-risk state for psychosis and non-transition: a systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21784618/",
+    "year": 2011,
+    "read": "resumen",
+    "quotes": [
+      "On average 76% (range 46-92.6%) of the UHR patients made no transition to psychosis during follow-up (range 6 to 40 months)."
     ]
   },
   "smith-challenge-2025": {
@@ -1686,6 +1704,7 @@
       "E) Dato sensible: datos personales que revelen origen racial y étnico, preferencias políticas, convicciones religiosas o morales, afiliación sindical e informaciones referentes a la salud o a la vida sexual.",
       "Ñ) Datos biométricos: datos personales obtenidos a partir de un tratamiento técnico específico, relativos a las características físicas, fisiológicas o conductuales de una persona física que permitan o confirmen la identificación única de dicha persona tales como datos dactiloscópicos, reconocimiento de imagen o voz.",
       "Ninguna persona puede ser obligada a proporcionar datos sensibles. Estos sólo podrán ser objeto de tratamiento con el consentimiento expreso y escrito del titular.",
+      "También podrán ser tratados con finalidades estadísticas o científicas cuando se disocien de sus titulares.",
       "Los datos biométricos regulados en la presente ley podrán ser objeto de tratamiento en el marco de lo dispuesto en el artículo 9° de la presente ley, previa realización de una evaluación de impacto en la protección de datos personales.",
       "Los establecimientos sanitarios públicos o privados y los profesionales vinculados a las ciencias de la salud pueden recolectar y tratar los datos personales relativos a la salud física o mental de los pacientes que acudan a los mismos",
       "Las personas tienen derecho a no verse sometidas a una decisión con efectos jurídicos que les afecte de manera significativa, que se base en un tratamiento automatizado de datos destinado a evaluar determinados aspectos de su personalidad, como su rendimiento laboral, crédito, fiabilidad, conducta, entre otros.",

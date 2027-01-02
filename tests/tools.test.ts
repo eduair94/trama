@@ -9,6 +9,7 @@ vi.stubEnv('TRAMA_DATA', folder);
 vi.stubEnv('SITE_URL', 'https://trama.invalid');
 const { db, run } = await import('@/lib/db');
 const { TOOLS, toolNamed, INSTRUCTIONS, answerOf, openingsOf } = await import('@/lib/tools');
+const { PATTERNS_TOOL } = await import('@/lib/schizophrenia-studies');
 const { keep } = await import('@/pipeline/passages');
 const { PSYCHIATRISTS } = await import('@/lib/psychiatrists');
 const api = await import('@/app/api/v1/[tool]/route');
@@ -100,6 +101,14 @@ describe('the studies of schizophrenia and AI', () => {
       expect(study.limits.length).toBeGreaterThan(1);
     }
     expect(guide).toEqual({ id: '/investigacion/ia/esquizofrenia', url: 'https://trama.invalid/investigacion/ia/esquizofrenia' });
+  });
+  test('say first that none of them diagnoses anybody', () => {
+    const answer = find({});
+    expect(Object.keys(answer)[0]).toBe('not_a_diagnosis');
+    expect(Object.keys(answer).indexOf('guide')).toBeLessThan(Object.keys(answer).indexOf('results'));
+  });
+  test('and the example of the page has an answer', () => {
+    expect(find(Object.fromEntries(new URLSearchParams(PATTERNS_TOOL.example))).total).toBeGreaterThan(0);
   });
   test('each word in English finds something, and none is the same as no word', () => {
     const all = find({}).total;

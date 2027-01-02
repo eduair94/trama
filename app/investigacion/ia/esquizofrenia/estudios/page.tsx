@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { AiPages } from '@/components/ai';
+import { HelpBox } from '@/components/blocks';
 import { Filters } from '@/components/filters';
 import { PatternFiles, PatternList, PATTERNS_TRAIL, PatternsWorth } from '@/components/schizophrenia';
 import { Columns, Heading, Inside, Pager, Small } from '@/components/ui';
@@ -65,7 +66,8 @@ export default async function PatternStudies({ searchParams }: { searchParams: S
           original, casi siempre en inglés.
         </p>
         <p>
-          Si estás pensando en una tesis, empezá por <Inside href="/investigacion/ia/esquizofrenia">la guía</Inside>.
+          Si estás pensando en una tesis, empezá por <Inside href="/investigacion/ia/esquizofrenia">la guía</Inside>. Un video no alcanza
+          para un diagnóstico. Si buscás ayuda, mirá <Inside href="/trastornos/esquizofrenia-y-psicosis">por dónde empezar</Inside>.
         </p>
       </Heading>
       <Columns
@@ -73,6 +75,7 @@ export default async function PatternStudies({ searchParams }: { searchParams: S
           <>
             <PatternFiles />
             <PatternsWorth />
+            <HelpBox />
             <AiPages current={PATTERNS_PATH} />
           </>
         }
