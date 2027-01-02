@@ -23,6 +23,7 @@ const PAGES = [
   '/investigacion/trabajos',
   '/investigacion/ia/usos',
   '/investigacion/ia/tesis',
+  '/investigacion/ia/esquizofrenia',
   '/investigacion/en-la-practica/servicios',
   '/profesionales',
 ];

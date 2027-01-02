@@ -8,6 +8,7 @@ import { CONDITIONS, STUDIES, studiesAddress } from '@/lib/ai-studies';
 import { articlePath, articlesAbout } from '@/lib/articles';
 import { choicesOf } from '@/lib/filters';
 import { staticMetadata } from '@/lib/metadata';
+import { ALL, GUIDE_PATH, PATTERNS_PATH } from '@/lib/schizophrenia-studies';
 import { thousands } from '@/lib/text';
 
 export const metadata = staticMetadata('/investigacion/ia');
@@ -25,6 +26,8 @@ const DOORS = [
   ['/investigacion/ia/conclusiones', 'Nuestras hipótesis', `${AI_CONCLUSIONS.length} ideas para probar, cada una con sus límites.`],
   ['/investigacion/ia/tesis', 'Hacer una tesis', 'Ideas, pasos para Uruguay y una bibliografía comentada.'],
   ['/investigacion/ia/estudios', 'Buscador', 'Estudios por condición, tipo y forma de prueba.'],
+  [GUIDE_PATH, 'Esquizofrenia y cámaras', `${ALL.works} estudios sobre la cara, la mirada, el cuerpo, la voz y las palabras.`],
+  [PATTERNS_PATH, 'Sus estudios, uno por uno', 'Buscador con archivos para Excel, Zotero y Mendeley.'],
 ] as const;
 
 /** Words that the news use one for another. */

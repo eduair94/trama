@@ -19,7 +19,9 @@ import {
   THEMES,
   themeKeys,
 } from '@/content/research-vocabulary';
+import { SIGNALS } from '@/content/schizophrenia';
 import { ATTEMPTS, SUICIDE_BY_DEPARTMENT, SUICIDE_DEATHS, VITAL_STATISTICS } from '@/content/series';
+import { UNSAID } from './ai-studies';
 import { EVIDENCE, findApps, NEEDS, needKeys, storesOf } from './apps';
 import { AREAS, areaKeys, benefitBySlug, findBenefits, whereOf as whereGiven } from './benefits';
 import { BY_DEPARTMENT, COUNTRY_RATE } from './coverage';
@@ -43,6 +45,25 @@ import {
   type Kind,
 } from './psychiatrists';
 import { findWorks, placesOf, RESEARCH, signedBy, workBySlug, workPath, type Work } from './research';
+import {
+  CATALOGUE,
+  findPatterns,
+  GOALS,
+  GUIDE_PATH,
+  languagesOf,
+  latinNames,
+  limitsOfPattern,
+  PATTERN_FILES,
+  PATTERN_MARKS,
+  PATTERNS_PATH,
+  PATTERNS_TOOL,
+  patternMarksOf,
+  sourceOf,
+  STAGES,
+  TRIALS,
+  wholeText,
+  WORK_KINDS,
+} from './schizophrenia-studies';
 import { isNotNow, searchSite, titleOfPage } from './search';
 import {
   departmentsOf,
@@ -100,6 +121,27 @@ const paged = <T>(found: T[], at: number, size = PER_PAGE) => ({
   pages: Math.max(1, Math.ceil(found.length / size)),
   results: found.slice((at - 1) * size, at * size),
 });
+
+/* The studies of schizophrenia are looked for from anywhere: their parameters are words in English. */
+const PATTERN_WORDS = {
+  signal: { face: 'cara', gaze: 'mirada', body: 'cuerpo', voice: 'voz', words: 'lenguaje' },
+  goal: { distinguish: 'distinguir', predict: 'anticipar', measure: 'medir', understand: 'entender' },
+  validation: { external: 'externa', prospective: 'prospectiva', internal: 'interna', not_said: UNSAID },
+  stage: { at_risk: 'riesgo', first_episode: 'primer-episodio', chronic: 'cronica' },
+  feature: {
+    image_and_speech: 'juntas',
+    smartphone: 'telefono',
+    medication: 'medicacion',
+    spanish_speech: 'espanol',
+    latin_america: 'america-latina',
+    open_text: 'abierto',
+  },
+} as const;
+const wordIn = <Words extends Record<string, string>>(words: Words, what: string) =>
+  z
+    .enum(Object.keys(words) as [keyof Words & string, ...(keyof Words & string)[]])
+    .optional()
+    .describe(what);
 
 /** All of them, also where nothing was found: asking for one of those is no mistake, and the answer is that there is none. */
 const COUNTRY = DEPARTMENTS_MAP.map(({ name }) => name).sort((a, b) => a.localeCompare(b, 'es'));
@@ -261,7 +303,7 @@ const workText = (work: Work) => {
 
 const FETCH_SIZE = 12_000;
 const LISTS =
-  /^\/(?:psiquiatras|servicios|rehabilitacion|internacion|beneficios|noticias|apps|buscar|investigacion\/trabajos|investigacion\/ia\/estudios)$/;
+  /^\/(?:psiquiatras|servicios|rehabilitacion|internacion|beneficios|noticias|apps|buscar|investigacion\/trabajos|investigacion\/ia\/estudios|investigacion\/ia\/esquizofrenia\/estudios)$/;
 /** The address of a page as somebody pastes it: whole, or only its path, with or without the place in it. */
 function pathOf(id: string) {
   const url = URL.parse(id.trim(), SITE.url);
@@ -269,7 +311,7 @@ function pathOf(id: string) {
   // Read without its filter, a list would pass for the answer. In any other page what follows the "?" is only a way to see it.
   if (url.search && LISTS.test(url.pathname))
     throw new ToolError(
-      `${url.pathname}${url.search} is a filtered list, not a page: ask for the same with find_psychiatrists, find_services, find_benefits, find_research or latest_news.`,
+      `${url.pathname}${url.search} is a filtered list, not a page: ask for the same with find_psychiatrists, find_services, find_benefits, find_research, find_schizophrenia_ai_studies or latest_news.`,
     );
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/$/, '') : '/';
   // The two sides of a guide are two texts.
@@ -534,6 +576,70 @@ export const TOOLS: Tool[] = [
     }),
   }),
   tool({
+    ...PATTERNS_TOOL,
+    title: 'Buscar estudios de IA y esquizofrenia',
+    description:
+      'Catalogue of studies from the whole world on detecting, predicting or measuring schizophrenia and psychosis from recordings with artificial intelligence: computer vision of facial expressions, eye tracking, body movement and gait, voice acoustics, speech and language (NLP). For a thesis or a literature review: each study with its authors, sample, sensitivity, specificity and AUC when its abstract gives them, how it was validated, its limits and its links to PubMed, DOI and open text. The guide (fetch its id) has thesis ideas, datasets, a recording protocol, confounders and permissions in Uruguay. None of these programs diagnoses anybody.',
+    input: z.object({
+      query: text('Words in the title, the authors, the journal (in English) or the finding (in Spanish).').optional(),
+      signal: wordIn(PATTERN_WORDS.signal, 'What the program reads.'),
+      goal: wordIn(
+        PATTERN_WORDS.goal,
+        'distinguish: who has it. predict: a psychosis or a relapse. measure: the symptoms. understand: the disorder.',
+      ),
+      validation: wordIn(
+        PATTERN_WORDS.validation,
+        'Only studies that test a program. external: with people from another place. prospective: in care or with new people. internal: with part of the same data. not_said: the abstract does not say it.',
+      ),
+      stage: wordIn(PATTERN_WORDS.stage, 'Who took part.'),
+      feature: wordIn(
+        PATTERN_WORDS.feature,
+        'image_and_speech: video or gaze together with voice or words. medication: the abstract speaks of medicines. latin_america: signed from there. open_text: free to read whole.',
+      ),
+      page,
+    }),
+    run: ({ query, signal, goal, validation, stage, feature, page: at }) => ({
+      ...paged(
+        findPatterns({
+          q: query,
+          senal: signal && PATTERN_WORDS.signal[signal],
+          objetivo: goal && PATTERN_WORDS.goal[goal],
+          prueba: validation && PATTERN_WORDS.validation[validation],
+          etapa: stage && PATTERN_WORDS.stage[stage],
+          marca: feature && PATTERN_WORDS.feature[feature],
+        }).map((study) => ({
+          title: study.title,
+          authors: study.authors.length > 6 ? [...study.authors.slice(0, 6), 'y otros'] : study.authors,
+          year: study.year,
+          published_in: study.journal,
+          url: sourceOf(study),
+          ...(study.doi && { doi: study.doi }),
+          ...(study.pmc && { open_text: wholeText(study) }),
+          signals: study.signal.map((key) => SIGNALS[key]),
+          kind: WORK_KINDS[study.kind],
+          goal: GOALS[study.goal],
+          ...(study.stage && { stage: study.stage.map((key) => STAGES[key]) }),
+          ...(study.found && { found: study.found }),
+          sample: { patients: study.patients, controls: study.controls, people: study.people },
+          ...(study.kind === 'modelo' && {
+            results: { accuracy_percent: study.accuracy, sensitivity_percent: study.sens, specificity_percent: study.spec, auc: study.auc },
+            validation: TRIALS[study.validation ?? UNSAID],
+          }),
+          ...(study.language && { speech_in: languagesOf(study) }),
+          ...(study.latin && { signed_from: latinNames(study) }),
+          marks: patternMarksOf(study).map((key) => PATTERN_MARKS[key]),
+          limits: limitsOfPattern(study),
+        })),
+        at,
+      ),
+      checked_on: CATALOGUE.checkedOn,
+      guide: { id: GUIDE_PATH, url: absolute(GUIDE_PATH) },
+      thesis_guide: { id: '/investigacion/ia/tesis', url: absolute('/investigacion/ia/tesis') },
+      catalog: absolute(PATTERNS_PATH),
+      files: Object.fromEntries(Object.entries(PATTERN_FILES).map(([kind, path]) => [kind, absolute(path)])),
+    }),
+  }),
+  tool({
     name: 'latest_news',
     path: 'news',
     title: 'Noticias',
@@ -699,7 +805,7 @@ export const inputProblems = (error: z.ZodError) =>
   error.issues.map(({ path, message }) => `${path.join('.') || 'input'}: ${message}`).join('; ');
 
 /** What the plugin, the skill and the MCP registry say too (`tests/plugin.test.ts`). It goes up when a tool or the skill changes. */
-export const VERSION = '1.4.0';
+export const VERSION = '1.5.0';
 
 /** For whoever uses any of the tools, a model above all. */
 export const INSTRUCTIONS = `${SITE.name} (${SITE.url}) publishes information on mental health in Uruguay: where to get help, services, benefits, rights, psychiatrists, official commitments, research and news, each fact with its source. Everything here is read only and in Spanish.

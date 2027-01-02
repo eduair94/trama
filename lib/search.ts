@@ -2,6 +2,7 @@ import { CHECKS, RULES } from '@/content/ai-checks';
 import { AI_CONCLUSIONS } from '@/content/ai-conclusions';
 import { PROPOSALS } from '@/content/ai-thesis';
 import { USES } from '@/content/ai-uses';
+import { SCHIZOPHRENIA_IDEAS, SIGNAL_FACTS } from '@/content/schizophrenia';
 import { ALSO_NAMED } from '@/content/also-named';
 import { APPS } from '@/content/apps';
 import { BENEFITS } from '@/content/benefits';
@@ -136,6 +137,14 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/investigacion/ia/tesis': [
     PROPOSALS.map(({ title }) => title),
     'bibliografia zotero tesis monografia maestria doctorado metodologia comite de etica',
+  ],
+  '/investigacion/ia/esquizofrenia': [
+    SCHIZOPHRENIA_IDEAS.map(({ title }) => title),
+    Object.values(SIGNAL_FACTS).map(({ measures }) => measures),
+    'esquizofrenia psicosis camara camaras video grabaciones deteccion temprana vision por computadora reconocimiento facial voz habla tesis',
+  ],
+  '/investigacion/ia/esquizofrenia/estudios': [
+    'esquizofrenia psicosis camara video voz habla inteligencia artificial schizophrenia detection machine learning eye tracking speech',
   ],
   '/investigacion/ia/conclusiones': AI_CONCLUSIONS.map(({ title }) => title),
 };

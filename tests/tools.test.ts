@@ -89,6 +89,30 @@ describe('every tool', () => {
   });
 });
 
+describe('the studies of schizophrenia and AI', () => {
+  const find = (input: object): Any => ask('find_schizophrenia_ai_studies', input);
+  test('are found from anywhere, each with how it was tested and where to read it', () => {
+    const { total, results, guide } = find({ signal: 'gaze', validation: 'external' });
+    expect(total).toBeGreaterThan(0);
+    for (const study of results) {
+      expect(study.validation).toBe('Con personas de otro lugar');
+      expect(study.url).toMatch(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/);
+      expect(study.limits.length).toBeGreaterThan(1);
+    }
+    expect(guide).toEqual({ id: '/investigacion/ia/esquizofrenia', url: 'https://trama.invalid/investigacion/ia/esquizofrenia' });
+  });
+  test('each word in English finds something, and none is the same as no word', () => {
+    const all = find({}).total;
+    const tool = toolNamed('find_schizophrenia_ai_studies')!;
+    const schema = z.toJSONSchema(tool.input, { io: 'input' }) as { properties: Record<string, { enum?: string[] }> };
+    for (const [name, { enum: words = [] }] of Object.entries(schema.properties))
+      for (const word of words.filter((one) => one !== 'prospective')) {
+        const { total } = find({ [name]: word });
+        expect(total > 0 && total < all, `${name}: ${word}`).toBe(true);
+      }
+  });
+});
+
 describe('what they answer', () => {
   test('search joins the entries and what the pages say', () => {
     const ids = ask('search', { query: 'internación involuntaria' }).results.map(({ id }: Any) => id);
