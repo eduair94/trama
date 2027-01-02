@@ -108,7 +108,8 @@ const HowToRead = () => (
         <dt className="font-bold">Precio al Estado</dt>
         <dd>
           Lo que suele pagar en sus compras, sin IVA y con todas las concentraciones juntas. No es el precio de una farmacia. Lleva al
-          detalle en Con la tuya, otro sitio del responsable de Trama. <Inside href="/datos/inversion">Qué más compra el Estado</Inside>.
+          detalle en Con la tuya, otro sitio del responsable de Trama. «Ver compras» quiere decir que hay pocas compras recientes, o que sus
+          precios son muy distintos entre sí. <Inside href="/datos/inversion">Qué más compra el Estado</Inside>.
         </dd>
       </div>
     </dl>
