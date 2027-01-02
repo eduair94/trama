@@ -101,7 +101,7 @@ export function namingMedicines(texts: readonly string[], skip?: RegExp): Piece[
 }
 
 /** What an article already turned into something else: bold is only text, and a link or a source is not. */
-const MARKED = /\[[^\]]+\]\([^)\s]+\)|\[\^[a-z0-9-]+\]/g;
+const MARKED = /\[[^[\]]+\]\([^()\s]+\)|\[\^[a-z0-9-]+\]/g;
 /** The texts of a block that a reader goes through as prose, each one changed by `as`. Titles and signs of danger stay as they are. */
 function withTexts(block: Block, as: (text: string) => string): Block {
   switch (block.type) {

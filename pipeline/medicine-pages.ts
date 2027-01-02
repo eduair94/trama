@@ -22,7 +22,7 @@ const TOGETHER = 6;
 
 /** The pages that the index of MedlinePlus has under one letter, by their id. */
 export const pagesIn = (html: string) =>
-  new Map([...html.matchAll(/href="[^"]*?meds\/(a\d+)-es\.html"[^>]*>([^<]+)</g)].map(([, id, title]) => [id!, title!.trim()]));
+  new Map([...html.matchAll(/\/meds\/(a\d{6})-es\.html"[^<>]*>([^<>]+)</g)].map(([, id, title]) => [id!, title!.trim()]));
 
 interface Product {
   canonicalName: string;
