@@ -2,6 +2,7 @@ import { CHECKS, RULES } from '@/content/ai-checks';
 import { AI_CONCLUSIONS } from '@/content/ai-conclusions';
 import { PROPOSALS } from '@/content/ai-thesis';
 import { USES } from '@/content/ai-uses';
+import { SCHIZOPHRENIA_IDEAS, SIGNAL_FACTS } from '@/content/schizophrenia';
 import { ALSO_NAMED } from '@/content/also-named';
 import { APPS } from '@/content/apps';
 import { BENEFITS } from '@/content/benefits';
@@ -136,6 +137,14 @@ const INSIDE: Partial<Record<PagePath, unknown>> = {
   '/investigacion/ia/tesis': [
     PROPOSALS.map(({ title }) => title),
     'bibliografia zotero tesis monografia maestria doctorado metodologia comite de etica',
+  ],
+  '/investigacion/ia/esquizofrenia': [
+    SCHIZOPHRENIA_IDEAS.map(({ title }) => title),
+    Object.values(SIGNAL_FACTS).map(({ measures }) => measures),
+    'esquizofrenia psicosis camara camaras video grabaciones deteccion temprana vision por computadora reconocimiento facial voz habla tesis',
+  ],
+  '/investigacion/ia/esquizofrenia/estudios': [
+    'esquizofrenia psicosis camara video voz habla inteligencia artificial schizophrenia detection machine learning eye tracking speech',
   ],
   '/investigacion/ia/conclusiones': AI_CONCLUSIONS.map(({ title }) => title),
 };
@@ -473,15 +482,28 @@ function answerTo(q: string): Answer {
   return { groups: together, total: together.reduce((sum, { found }) => sum + found.length, unseen), nearly: nearly && !danger };
 }
 
+/**
+ * Written for whoever does research, with the name of a disorder in every line. Who looks for that name may be ill, or have
+ * somebody ill at home: unless they say that they want studies, what helps goes first, and "me vigilan con cámaras" is not
+ * a question about a thesis.
+ */
+const FOR_RESEARCH = ['/investigacion/ia/esquizofrenia', '/investigacion/ia/esquizofrenia/estudios'];
+const WANTS_STUDIES =
+  /\b(?:tesis|estudios?|investiga\w*|inteligencia artificial|ia|ai|machine|datasets?|papers?|schizophrenia|bibliografia)\b|\bdetec\w* .*\b(?:camaras?|videos?|voz)\b/;
+export const isForLater = (href: string, q: string) => FOR_RESEARCH.includes(href) && !WANTS_STUDIES.test(plain(q));
+
 function searchWords(q: string): Answer {
   const words = tellingOf(q);
   if (!words.length) return { groups: [], total: 0, nearly: false };
 
-  const scored = all().map((candidate) => {
+  const scoreOf = (candidate: Entry) => {
     const worth = words.map((word) => worthOf(candidate, word));
     const has = worth.filter(Boolean).length;
     return { ...candidate, has, worth: worth.reduce((sum, one) => sum + one, 0) + (has && WORTH[0]! * named(candidate, words)) };
-  });
+  };
+  const scored = all()
+    .filter(({ href }) => !isForLater(href, q))
+    .map(scoreOf);
   const news = newsWith(words);
   const most = Math.max(...scored.map(({ has }) => has));
   const nearly = !news.total && most > 0 && most < words.length;
@@ -494,9 +516,13 @@ function searchWords(q: string): Answer {
     const own = best.filter((one) => one.group === group);
     return own.length ? [{ worth: own[0]!.worth, part: { group, found: own.map(shown) } }] : [];
   });
+  const later = all()
+    .filter(({ href }) => isForLater(href, q))
+    .filter((candidate) => scoreOf(candidate).has === words.length);
+  const groups = parts.sort((a, b) => b.worth - a.worth).map(({ part }) => part);
   return {
-    groups: parts.sort((a, b) => b.worth - a.worth).map(({ part }) => part),
-    total: best.length + news.total,
+    groups: later.length ? joined(groups, [{ group: 'paginas', found: later.map(shown) }]) : groups,
+    total: best.length + later.length + news.total,
     nearly,
   };
 }

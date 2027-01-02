@@ -9,6 +9,7 @@ const PAGES = [
   '/investigacion/trabajos',
   '/investigacion/ia',
   '/investigacion/ia/estudios',
+  '/investigacion/ia/esquizofrenia/estudios',
   '/noticias',
   '/profesionales',
   '/profesionales/novedades',

@@ -12,6 +12,26 @@
       "After 6 weeks of treatment, 12 patients were lost to follow‐up."
     ]
   },
+  "amp-scz-grabacion-2025": {
+    "name": "Bilgrami y otros, 2025 (Schizophrenia)",
+    "title": "Collecting language, speech acoustics, and facial expression to predict psychosis and other clinical outcomes: strategies from the AMP® SCZ initiative",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12528486/",
+    "year": 2025,
+    "read": "resumen",
+    "quotes": [
+      "These SOPs specify how to elicit speech, capture facial expressions, and record acoustics in synchronized audio-video files",
+      "This process creates individual audio files for each speaker",
+      "To optimize the sound quality in the recording of Open interviews, it was recommended that sites purchase two WirelessFinest Monaural Headset Headphones with Microphones",
+      "one for the participant and the other for the interviewer",
+      "the videos are recorded at a rate of 25 frames per second",
+      "The audio files are first converted to WAV format at 44.1 KHz",
+      "Interviewers are instructed to use study identifiers instead of participant names during recordings to protect participant identities.",
+      "the length of the interview (0–80 min), the overall decibel level (40–90 dB), the number of faces detected in the video",
+      "The languages in this project include English, German, Danish, Korean, Cantonese, Mandarin, French, Spanish, and Italian.",
+      "Finalized files are sent to the NIMH data archive (NDA)",
+      "The original raw A/V files are stored on the aggregation servers and are not distributed to the broader research community without special case agreements"
+    ]
+  },
   "anii-posgrado-nacional-2026": {
     "name": "Agencia Nacional de Investigación e Innovación, 2026 (ANII)",
     "title": "Programa de becas de posgrado nacional",
@@ -76,6 +96,17 @@
       "varies substantially across cultures, situations, and even across people within a single situation."
     ]
   },
+  "bedi-habla-2015": {
+    "name": "Bedi y otros, 2015 (NPJ schizophrenia)",
+    "title": "Automated analysis of free speech predicts psychosis onset in high-risk youths",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27336038/",
+    "year": 2015,
+    "read": "resumen",
+    "quotes": [
+      "Thirty-four CHR youths (11 females) had baseline interviews and were assessed quarterly for up to 2.5 years; five transitioned to psychosis.",
+      "These speech features predicted later psychosis development with 100% accuracy"
+    ]
+  },
   "bekele-2027": {
     "name": "Bekele y otros, 2027 (Artificial Intelligence in Medicine)",
     "title": "Facial data for autism spectrum disorder detection using machine learning, deep learning, and emerging large language and vision-language models: A systematic review",
@@ -99,6 +130,14 @@
       "from 30 cohorts worldwide",
       "Future studies incorporating higher dimensional brain imaging/phenotype features, and/or using more advanced machine and deep learning methods may yield more encouraging prospects."
     ]
+  },
+  "ben-moshe-voz-texto-2024": {
+    "name": "Ben Moshe y otros, 2024 (Schizophrenia)",
+    "title": "The contribution of prosody to machine classification of schizophrenia",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38762536/",
+    "year": 2024,
+    "read": "resumen",
+    "quotes": ["when combined with those acoustic features, textual features improve classification only slightly"]
   },
   "bergsnev-ia-exposicion-vr-2026": {
     "name": "Bergsnev y otros, 2026 (Translational psychiatry)",
@@ -125,6 +164,17 @@
       "this public release does not comprise any primary data from the study",
       "41 out of 61 children finished all 8 interventions and the final diagnosis.",
       "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Licence"
+    ]
+  },
+  "birnbaum-cara-voz-2022": {
+    "name": "Birnbaum y otros, 2022 (JMIR mental health)",
+    "title": "Acoustic and Facial Features From Clinical Interviews for Machine Learning-Based Psychiatric Diagnosis: Algorithm Development",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35072648/",
+    "year": 2022,
+    "read": "resumen",
+    "quotes": [
+      "The model successfully differentiated between schizophrenia spectrum disorders and bipolar disorder (AUROC 0.73) when aggregating face and voice features.",
+      "individuals with schizophrenia spectrum disorders (n=41), individuals with bipolar disorder (n=21)"
     ]
   },
   "bmc-retraction-2025": {
@@ -197,6 +247,17 @@
       "All authors agreed with the retraction."
     ]
   },
+  "cabana-discurso-2011": {
+    "name": "Cabana y otros, 2011 (Schizophrenia research)",
+    "title": "Detecting order-disorder transitions in discourse: implications for schizophrenia",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21640558/",
+    "year": 2011,
+    "read": "resumen",
+    "quotes": [
+      "we apply these tools to speech transcriptions from patients and a healthy participant",
+      "we introduce a representation of discourse that allows for the computation of measures of disorganization"
+    ]
+  },
   "cai-modma-2022": {
     "name": "Cai y otros, 2022 (Scientific Data, 9(1), 178)",
     "title": "A multi-modal open dataset for mental-disorder analysis",
@@ -243,6 +304,30 @@
       "However, lack of a double-blind design and the large amount of missing data limit the validity of these results."
     ]
   },
+  "cohen-voz-2016": {
+    "name": "Cohen y otros, 2016 (Journal of abnormal psychology)",
+    "title": "Vocal expression in schizophrenia: Less than meets the ear",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26854511/",
+    "year": 2016,
+    "read": "resumen",
+    "quotes": [
+      "After controlling for context and demographics, there were no meaningful differences in vocal expression between patients and controls.",
+      "patient N = 309; control N = 117"
+    ]
+  },
+  "corcoran-habla-2018": {
+    "name": "Corcoran y otros, 2018 (World psychiatry)",
+    "title": "Prediction of psychosis across protocols and risk cohorts using automated language analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5775133/",
+    "year": 2018,
+    "read": "resumen",
+    "quotes": [
+      "had an 83% accuracy in predicting psychosis onset (intra-protocol), a cross-validated accuracy of 79% of psychosis onset prediction in the original risk cohort (cross-protocol)",
+      "a second larger risk cohort, also English-speaking",
+      "included 59 CHR individuals",
+      "with a true negative ratio of 0.82 (24/29) and a true positive ratio of 0.60 (3/5), that is, an overall accuracy of 0.79"
+    ]
+  },
   "cowan-blunted-affect-2022": {
     "name": "Cowan y otros, 2022 (Journal of Psychiatric Research)",
     "title": "How do social factors relate to blunted facial affect in schizophrenia? A digital phenotyping study using ambulatory video recordings",
@@ -254,6 +339,17 @@
       "Individuals with schizophrenia displayed comparable expression of positive and negative emotion to controls during daily life",
       "The null findings from this study are particularly striking in light of laboratory and clinical studies",
       "this patient sample was a stable outpatient sample, and many of the participants lacked severe negative symptoms."
+    ]
+  },
+  "cowan-video-ambulatorio-2022": {
+    "name": "Cowan y otros, 2022 (Psychiatry research)",
+    "title": "Ambulatory audio and video recording for digital phenotyping in schizophrenia: Adherence & data usability",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35276573/",
+    "year": 2022,
+    "read": "resumen",
+    "quotes": [
+      "Black participants were less likely to have analyzable video frames than White participants.",
+      "These results suggest potential racial disparities in camera technologies and/or facial analysis algorithms."
     ]
   },
   "csic-iniciacion-pausa-2027": {
@@ -328,6 +424,29 @@
       "reported MAEs on DAIC-WOZ are of the same magnitude as the dataset's own PHQ-8 variability, and are comparable to or larger than the variability typically observed in general population samples."
     ]
   },
+  "de-boer-antipsicoticos-2020": {
+    "name": "de Boer y otros, 2020 (NPJ schizophrenia)",
+    "title": "Language disturbances in schizophrenia: the relation with antipsychotic medication",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32895389/",
+    "year": 2020,
+    "read": "resumen",
+    "quotes": [
+      "Language analyses successfully predicted drug type (sensitivity = 80.0%, specificity = 76.5%).",
+      "Several language disturbances were more related to drug type and dose, than to other psychotic symptoms",
+      "on language disturbances in 41 patients with schizophrenia, relative to 40 healthy controls"
+    ]
+  },
+  "dean-cuerpo-2018": {
+    "name": "Dean y otros, 2018 (Schizophrenia research)",
+    "title": "Motion energy analysis reveals altered body movement in youth at risk for psychosis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28587814/",
+    "year": 2018,
+    "read": "resumen",
+    "quotes": [
+      "the UHR group showed greater total body movement and speed of body movements, and lower variation in body movement compared to healthy controls",
+      "there were no differences in head movement but significant differences in body movement"
+    ]
+  },
   "decreto-158-2019-requisitos": {
     "name": "Decreto 158/019 (IMPO)",
     "title": "Decreto 158/019: reglamento de investigación en seres humanos",
@@ -367,6 +486,20 @@
       "Randomization was clustered by clinicians"
     ]
   },
+  "discourse-habla-2026": {
+    "name": "Cho y otros, 2026 (Data in brief)",
+    "title": "The DISCOURSE in psychosis (London Ontario): A speech dataset to examine communication disturbances in early-stage psychosis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12907862/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "109 patients were recruited from the Prevention and Early Intervention Program for Psychosis in London Ontario, along with 60 health controls.",
+      "the DISCOURSE protocol and clinical assessments were repeated after a 12-month follow-up",
+      "Access to the Data is granted by the DISCOURSE consortium Data Access Committee to approved researchers (No access will be granted for commercial purposes).",
+      "n=58 had a diagnosis of Schizophrenia",
+      "Returned for 12 month follow up # (%) | 92 (84.40%)"
+    ]
+  },
   "duan-saliency4asd-2019": {
     "name": "Página de Saliency4ASD",
     "title": "A Dataset of Eye Movements for the Children with Autism Spectrum Disorder",
@@ -375,6 +508,18 @@
     "read": "completo",
     "quotes": [
       "It consists of 300 natural scene images and the corresponding eye movement data collected from 14 children with ASD and 14 healthy controls."
+    ]
+  },
+  "ems-pagina": {
+    "name": "Página de EMS",
+    "title": "EMS: A Large-Scale Eye Movement Dataset",
+    "url": "https://github.com/YingjieSong1/EMS",
+    "year": 2024,
+    "read": "completo",
+    "quotes": [
+      "eye movement data from 104 schizophrenics and 104 healthy controls based on the free-viewing paradigm with 100 stimuli",
+      "Dataset link 1",
+      "Dataset link 2"
     ]
   },
   "expresso-ai-shortcut-2026": {
@@ -440,6 +585,19 @@
       "Clinical testing was not performed in support of this submission",
       "Optimization of Decision Thresholds: Adjusting the predefined decision thresholds based on new data without modifying the existing model architecture, parameters, or structure.",
       "Model Retraining: Retraining the model with new data while maintaining the same set of input features and model architecture."
+    ]
+  },
+  "figueroa-espanol-2022": {
+    "name": "Figueroa-Barra y otros, 2022 (Schizophrenia)",
+    "title": "Automatic language analysis identifies and predicts schizophrenia in first-episode of psychosis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261086/",
+    "year": 2022,
+    "read": "resumen",
+    "quotes": [
+      "133 Spanish-speaking subjects from three groups",
+      "an automated HC vs SZ classification achieved 85.9% accuracy",
+      "80.97% (HC vs SZ), 85.93% (HC vs FEP + SZ), and 91.11% (HC vs FEP)",
+      "healthy and psychotic recruited subjects had different demographic variables, which could be a potential bias"
     ]
   },
   "fing-maestria-ciencia-datos-plan": {
@@ -527,6 +685,17 @@
       "The differences between groups in O-AS scores were not significant at 26 weeks (appendix pp 122–123).",
       "In the post-hoc analysis of the outcome effects on the primary outcome measure by severity of agoraphobic avoidance and distress, treatment benefits with VR therapy were only seen in the groups with severe and high agoraphobia at baseline, and these benefits were maintained at 26 weeks (table 4).",
       "DF is a founder and a non-executive director of Oxford VR, which will commercialise the therapy; holds equity in and receives personal payments from Oxford VR; holds a contract for his university team to advise Oxford VR on treatment development; and reports grants from National Institute for Health Research (NIHR), Medical Research Council (MRC), and International Foundation."
+    ]
+  },
+  "garcia-molina-whisper-2025": {
+    "name": "García Molina y otros, 2025 (Revista Colombiana de psiquiatria)",
+    "title": "Automatic Speech Recognition in Psychiatric Interviews: A Rocket to Diagnostic Support in Psychosis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41390185/",
+    "year": 2025,
+    "read": "resumen",
+    "quotes": [
+      "Sixteen interviews were transcribed using Whisper",
+      "A word error ratio (WER, which measures the insertions, deletions, and substitutions that are required to change one word for another) of 7.80% was obtained"
     ]
   },
   "garety-avatar2-2024": {
@@ -618,6 +787,16 @@
       "Leak-free reference baselines were approximately AUROC of 0.60."
     ]
   },
+  "he-habla-diez-centros-2026": {
+    "name": "He y otros, 2026 (EClinicalMedicine)",
+    "title": "Predicting PANSS symptoms in schizophrenia spectrum disorders using speech only: an international, multi-centre, computational secondary analysis across multiple languages",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42991136/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "we compiled data from 453 patients with schizophrenia spectrum disorders, recruited between 2005 and 2026 from ten global sites in the Czech Republic, United States, Spain, Chile, France, Switzerland, the Netherlands, Türkiye, Germany, and China"
+    ]
+  },
   "inddhh-salas-asse-2024": {
     "name": "INDDHH, informe 143, 2024",
     "title": "Informe Nº 143: Monitoreo de las salas de salud mental en hospitales generales de ASSE",
@@ -668,6 +847,18 @@
       "In the CBTp group, 5 (4%) participants attended no sessions, 26 participants (20%) discontinued and 97 (76%) completed full treatment (Fig. 1).",
       "First, the absence of an inactive control group complicates the interpretation of the lack of difference between the VR-CBTp and CBTp groups on the primary outcome.",
       "Given the rapid pace of technological advancement, for instance, the exponential advancement of artificial intelligence-driven solutions, definitive conclusions about the long-term potential of VR in clinical care may be premature; however, its promise is likely to expand over time."
+    ]
+  },
+  "jiang-cara-revision-2022": {
+    "name": "Jiang y otros, 2022 (PloS one)",
+    "title": "Utilizing computer vision for facial behavior analysis in schizophrenia studies: A systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35395049/",
+    "year": 2022,
+    "read": "resumen",
+    "quotes": [
+      "Seventeen studies published between 2007 to 2021 were included",
+      "The number of subjects ranged from 2-120, with an average of 38.",
+      "When studies were evaluated with a quality assessment checklist, most had a low reporting quality."
     ]
   },
   "jones-2023": {
@@ -747,6 +938,31 @@
       "In Uruguay these tools are infrequently used and remain unfamiliar to many professionals."
     ]
   },
+  "lee-marcha-2026": {
+    "name": "Lee y otros, 2026 (Diagnostics)",
+    "title": "Markerless Video-Based Gait Analysis for Motor Phenotyping in Individuals with Schizophrenia Using Interpretable Machine Learning",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42650987/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "Gait videos were collected from 100 individuals with schizophrenia and 35 healthy controls",
+      "the healthy control group was substantially younger and not age-matched",
+      "segment-wise cross-validation allowed segments from the same participant to occur across folds",
+      "should not be regarded as evidence of participant-level generalization, diagnostic validity, screening accuracy, or clinical applicability",
+      "MediaPipe Pose was used to extract skeletal landmarks"
+    ]
+  },
+  "lee-riesgo-lenguaje-2026": {
+    "name": "Lee y otros, 2026 (Schizophrenia research)",
+    "title": "Natural language processing for predicting psychosis conversion in clinical high-risk individuals: Methodological evolution, translational barriers, and future directions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43216293/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "no NLP tool for early psychosis risk has been validated for routine clinical use, tested in a prospective trial, or granted regulatory authorization",
+      "we survey the technological evolution of NLP for psychosis transition prediction from 2015 to 2026"
+    ]
+  },
   "leicestershire-piloto-2025": {
     "name": "Evaluación del piloto de Leicestershire, 2025",
     "title": "Oxevision Ashby Ward Pilot Evaluation Report (LPT022552) y audiencia del 21 de julio de 2026",
@@ -757,6 +973,55 @@
       "During the 8-week pilot 38 patients have been a patient on Ashby ward 16 of which consented to Oxevision being used and 3 had it turned on in their best interest.",
       "During the pilot 2 patients changed their consent from not consented to consented and 3 patients withdrew their consent.",
       "There was no reduction in the use of one-to-one observations, no evidence of released staff time, and no measurable reduction in either incidents or length of stay."
+    ]
+  },
+  "lencer-mirada-remedio-2008": {
+    "name": "Lencer y otros, 2008 (Archives of general psychiatry)",
+    "title": "Effects of second-generation antipsychotic medication on smooth pursuit performance in antipsychotic-naive schizophrenia",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18838631/",
+    "year": 2008,
+    "read": "resumen",
+    "quotes": [
+      "After antipsychotic treatment initiation, pursuit gain decreased with ramp targets, indicating treatment-emergent impairments in sensorimotor processing.",
+      "Thirty-three antipsychotic-naive patients with schizophrenia performed 3 different smooth pursuit paradigms",
+      "No changes were observed for predictive pursuit."
+    ]
+  },
+  "loch-cara-riesgo-2023": {
+    "name": "Loch y otros, 2023 (Schizophrenia research)",
+    "title": "Detecting at-risk mental states for psychosis (ARMS) using machine learning ensembles and facial features",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37473667/",
+    "year": 2023,
+    "read": "resumen",
+    "quotes": [
+      "58 non-help-seeking medication-naïve ARMS and 70 healthy subjects were screened from a general population sample.",
+      "filmed (5-10 min)",
+      "balanced accuracy of 85 %"
+    ]
+  },
+  "loch-cara-seguimiento-2026": {
+    "name": "Loch y otros, 2026 (Schizophrenia research)",
+    "title": "Predicting transition to psychiatric disorders in clinical high-risk for psychosis subjects using machine learning and facial features",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42269195/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "followed for a mean of 22.8 months",
+      "Baseline videos from 50 participants were analyzed.",
+      "sensitivity = 66%, specificity = 76%",
+      "Future studies should aim at larger samples and external validation.",
+      "29 participants transitioned to a psychiatric disorder, including 9 psychotic and 20 non-psychotic outcomes"
+    ]
+  },
+  "lopes-rocha-cuerpo-2022": {
+    "name": "Lopes-Rocha y otros, 2022 (Schizophrenia)",
+    "title": "Motion energy analysis during speech tasks in medication-naïve individuals with at-risk mental states for psychosis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36114187/",
+    "year": 2022,
+    "read": "resumen",
+    "quotes": [
+      "ARMS individuals had significantly lower mean amplitude of head movement and higher coefficients of movement variability for both head and torso, compared to controls.",
+      "Thirty-two medication-naïve ARMS and forty-six healthy control individuals were filmed during speech tasks."
     ]
   },
   "lukac-escribas-2025": {
@@ -862,6 +1127,19 @@
     "read": "completo",
     "quotes": ["3 female, 2 male, and 6 child voices are available", "CC BY 4.0"]
   },
+  "meyhoefer-mirada-2024": {
+    "name": "Meyhoefer y otros, 2024 (Scientific reports)",
+    "title": "Evidence from comprehensive independent validation studies for smooth pursuit dysfunction as a sensorimotor biomarker for psychosis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180169/",
+    "year": 2024,
+    "read": "resumen",
+    "quotes": [
+      "They are confirmed by external validation in independent large samples",
+      "yielding accuracies of 65%, 66% and 58%, respectively",
+      "Balanced accuracies of 64% for the prediction of psychosis status",
+      "revealing a balanced accuracy of 58.37%"
+    ]
+  },
   "miegel-realidad-mixta-toc-2025": {
     "name": "Miegel y otros, 2025 (JAMA network open)",
     "title": "Exposure Therapy in Mixed Reality for Obsessive-Compulsive Disorder: A Randomized Clinical Trial",
@@ -877,6 +1155,16 @@
       "contamination-related OCD (C-OCD)"
     ]
   },
+  "mizraji-habla-2007": {
+    "name": "Mizraji y Valle-Lisboa, 2007 (Medical hypotheses)",
+    "title": "Schizophrenic speech as a disordered trajectory in a collapsed cognitive \"Small-World\"",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16996227/",
+    "year": 2007,
+    "read": "resumen",
+    "quotes": [
+      "a context-dependent graph can be constructed in order to explore if, when the disease became more severe, a transition from a quasi ordered graph to a nearly completely random graph occurs"
+    ]
+  },
   "molchanova-2026": {
     "name": "Molchanova y otros, 2026 (CEUR)",
     "title": "Confound-Controlled Neural Network Autism Screening from Children's Facial Photographs",
@@ -888,6 +1176,18 @@
       "This remainder should not be read as evidence of a facial marker of ASD.",
       "The network that receives only the surroundings of an occluded face reaches 0.776",
       "to 0.584 on the context-only images"
+    ]
+  },
+  "mota-grafos-2012": {
+    "name": "Mota y otros, 2012 (PloS one)",
+    "title": "Speech graphs provide a quantitative measure of thought disorder in psychosis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3322168/",
+    "year": 2012,
+    "read": "resumen",
+    "quotes": [
+      "interviews with schizophrenics, manics and normal subjects were recorded and represented as graphs",
+      "Binary classifiers based on speech graph measures sorted schizophrenics from manics with up to 93.8% of sensitivity and 93.7% of specificity.",
+      "24 adult subjects, comprising 8 schizophrenic patients, 8 manic patients, and 8 controls"
     ]
   },
   "msp-ceii-acreditados-2020": {
@@ -962,6 +1262,18 @@
       "The exploratory model suggested that gameChangeVR had around 26% probability (at £20,000 per QALY gained) and 31% probability (at £30,000 per QALY gained) of being a cost-effective treatment."
     ]
   },
+  "nikzad-similitud-2026": {
+    "name": "Nikzad y otros, 2026 (medRxiv)",
+    "title": "Systematic evaluation of semantic similarity across language models for schizophrenia spectrum disorders",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42990337/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "prior studies have reported inconsistent directions of effect",
+      "SSD was predominantly associated with increased semantic similarity across models and comparison strategies.",
+      "152 SSD, 76 healthy volunteers"
+    ]
+  },
   "nosova-2026": {
     "name": "Nosova y otros, 2026 (Autism)",
     "title": "The Views of Autistic Adults on Early Autism Interventions: A Mixed-Methods Systematic Literature Review",
@@ -1034,6 +1346,42 @@
       "Maximum 4 years from creation date"
     ]
   },
+  "parola-voz-idiomas-2023": {
+    "name": "Parola y otros, 2023 (Schizophrenia bulletin)",
+    "title": "Voice Patterns as Markers of Schizophrenia: Building a Cumulative Generalizable Approach Via a Cross-Linguistic and Meta-analysis Based Investigation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10031745/",
+    "year": 2023,
+    "read": "resumen",
+    "quotes": [
+      "We found only a minimal generalizable acoustic profile of schizophrenia (reduced pitch variability), while duration atypicalities replicated only in some languages.",
+      "recordings in Danish, German, Mandarin and Japanese",
+      "We also identified a new potential marker across languages: longer utterance duration",
+      "albeit with modest effect sizes"
+    ]
+  },
+  "parola-voz-metaanalisis-2020": {
+    "name": "Parola y otros, 2020 (Schizophrenia research)",
+    "title": "Voice patterns in schizophrenia: A systematic review and Bayesian meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31839552/",
+    "year": 2020,
+    "read": "resumen",
+    "quotes": [
+      "We identified 46 articles, including 55 studies with a total of 1254 patients with schizophrenia and 699 healthy controls.",
+      "stronger atypicalities in proportion of spoken time, speech rate, and pauses",
+      "the effects were mostly modest (with the important exception of pause duration) compared to perceptual and clinical judgments, and characterized by large heterogeneity between studies"
+    ]
+  },
+  "parola-voz-modelos-2026": {
+    "name": "Parola y otros, 2026 (Schizophrenia bulletin)",
+    "title": "Vocal Markers of Schizophrenia: Assessing the Generalizability of Machine Learning Models and Their Clinical Applicability",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40825192/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "models did not generalize well-showing a substantial decrease-when tested on new languages",
+      "a large cross-linguistic dataset (Danish, German, Chinese) of 217 patients with schizophrenia and 221 controls"
+    ]
+  },
   "pedeciba-informatica-reglamento-2005": {
     "name": "Reglamento de PEDECIBA Informática",
     "title": "Reglamento de posgrado, área Informática",
@@ -1075,6 +1423,25 @@
       "However, this diagnosis does not appear to have been validated.",
       "it is not clear whether the legal guardians of the children included in the dataset gave consent for these images to be distributed in a public dataset or used in academic research",
       "This article [1] was removed from the PLOS One website on December 23, 2025."
+    ]
+  },
+  "psychosisbank-corpus": {
+    "name": "Lista de grupos de PsychosisBank",
+    "title": "PsychosisBank Corpora",
+    "url": "https://talkbank.org/psychosis/access/",
+    "year": null,
+    "read": "completo",
+    "quotes": ["Spanish Santander protocol", "Portuguese C-ORAL-ESQ interview"]
+  },
+  "psychosisbank-pagina": {
+    "name": "Página de PsychosisBank",
+    "title": "PsychosisBank, TalkBank",
+    "url": "https://talkbank.org/psychosis/",
+    "year": null,
+    "read": "completo",
+    "quotes": [
+      "Access to PsychosisBank materials is only open to members.",
+      "PsychosisBank transcripts are still being checked and verified for accuracy. This means that they are open to members for browsing, but not yet for any analysis."
     ]
   },
   "py-feat-licencia": {
@@ -1124,6 +1491,16 @@
       "a pragmatic cluster randomised controlled trial (RCT) to evaluate the implementation of a suicide prediction model developed and validated in mental health clinics is currently under way"
     ]
   },
+  "simon-riesgo-2011": {
+    "name": "Simon y otros, 2011 (Schizophrenia research)",
+    "title": "Ultra high-risk state for psychosis and non-transition: a systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21784618/",
+    "year": 2011,
+    "read": "resumen",
+    "quotes": [
+      "On average 76% (range 46-92.6%) of the UHR patients made no transition to psychosis during follow-up (range 6 to 40 months)."
+    ]
+  },
   "smith-challenge-2025": {
     "name": "Smith y otros, 2025 (The lancet. Psychiatry)",
     "title": "Immersive virtual reality-assisted therapy targeting persistent auditory verbal hallucinations in patients diagnosed with schizophrenia spectrum disorders in Denmark: the Challenge assessor-masked, randomised clinical trial",
@@ -1153,6 +1530,17 @@
       "Using in-sample prevalence values, the positive predictive values ranged from 6% to 17%."
     ]
   },
+  "st-clair-mirada-2022": {
+    "name": "St Clair y otros, 2022 (Schizophrenia bulletin open)",
+    "title": "Eye Movement Patterns Can Distinguish Schizophrenia From the Major Affective Disorders and Healthy Control Subjects",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35669867/",
+    "year": 2022,
+    "read": "resumen",
+    "quotes": [
+      "Estimates of AUC in one-versus-all comparisons were: SCZ (0.85), BPAD (0.78), MDD (0.76), and CON (0.85).",
+      "In all cases, there was good specificity but only moderate sensitivity."
+    ]
+  },
   "sterns-tdtect-2025": {
     "name": "Sterns y otros, 2025 (Journal of Clinical Psychiatry)",
     "title": "Detecting Tardive Dyskinesia Using Video-Based Artificial Intelligence",
@@ -1166,6 +1554,19 @@
       "we measured the average Cohen κ of the reviewers on the binary presence of TD, resulting in 0.37 ± 0.05.",
       "72 total participants (17%) were excluded from the evaluation dataset.",
       "Dr Sterns is the CEO of iRxReminder"
+    ]
+  },
+  "tang-habla-metaanalisis-2026": {
+    "name": "Tang y otros, 2026 (International journal of medical informatics)",
+    "title": "Clinical speech AI for schizophrenia: Diagnostic accuracy of speech- and language-based digital biomarkers in a PRISMA-DTA systematic review and meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42691873/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "The primary patient-level healthy-control set (k = 15; median total N = 100, range 16-284) yielded sensitivity 0.804",
+      "the exploratory psychiatric/mixed-comparator set (k = 3) yielded sensitivity 0.637",
+      "No primary dataset provided verified independent external validation",
+      "specificity 0.829"
     ]
   },
   "transmitter-2025": {
@@ -1303,6 +1704,7 @@
       "E) Dato sensible: datos personales que revelen origen racial y étnico, preferencias políticas, convicciones religiosas o morales, afiliación sindical e informaciones referentes a la salud o a la vida sexual.",
       "Ñ) Datos biométricos: datos personales obtenidos a partir de un tratamiento técnico específico, relativos a las características físicas, fisiológicas o conductuales de una persona física que permitan o confirmen la identificación única de dicha persona tales como datos dactiloscópicos, reconocimiento de imagen o voz.",
       "Ninguna persona puede ser obligada a proporcionar datos sensibles. Estos sólo podrán ser objeto de tratamiento con el consentimiento expreso y escrito del titular.",
+      "También podrán ser tratados con finalidades estadísticas o científicas cuando se disocien de sus titulares.",
       "Los datos biométricos regulados en la presente ley podrán ser objeto de tratamiento en el marco de lo dispuesto en el artículo 9° de la presente ley, previa realización de una evaluación de impacto en la protección de datos personales.",
       "Los establecimientos sanitarios públicos o privados y los profesionales vinculados a las ciencias de la salud pueden recolectar y tratar los datos personales relativos a la salud física o mental de los pacientes que acudan a los mismos",
       "Las personas tienen derecho a no verse sometidas a una decisión con efectos jurídicos que les afecte de manera significativa, que se base en un tratamiento automatizado de datos destinado a evaluar determinados aspectos de su personalidad, como su rendimiento laboral, crédito, fiabilidad, conducta, entre otros.",
@@ -1368,6 +1770,17 @@
       "resulta pertinente incorporar la intervención humana en la explicación y revisión de las operaciones de tratamiento automatizado",
       "los pesos relativos definidos para la valoración y las segmentaciones determinadas",
       "Otórgase un plazo de 6 (seis) meses a contar de la publicación de la presente resolución para que responsables y encargados de tratamiento en su caso realicen la evaluación de impacto referida en el numeral 7 de la presente resolución."
+    ]
+  },
+  "valle-lisboa-lenguaje-2014": {
+    "name": "Valle-Lisboa y otros, 2014 (Cortex; a journal devoted to the study of the nervous system and behavior)",
+    "title": "A modular approach to language production: models and facts",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23517653/",
+    "year": 2014,
+    "read": "resumen",
+    "quotes": [
+      "we design a graphical representation for the discourse as a trajectory that allows us to visualize and measure the degree of order in the discourse",
+      "Facultad de Ciencias, Universidad de la República, Montevideo, Uruguay"
     ]
   },
   "van-der-stouwe-vr-tcc-2025": {
@@ -1512,6 +1925,16 @@
       "Our model is capable of almost perfectly (area under the ROC curve = 0.987) distinguishing schizophrenia patients from healthy controls on unseen structural MRI scans.",
       "we observed significantly superior AUC performance of SE-VGG-11BN (0.913) over the benchmark model (0.810)",
       "impressive state-of-the-art performance (area under the ROC curve = 0.96) using 3D CNN for schizophrenia classification based on structural MRI data and was thus compared to as the benchmark model. Nevertheless, they struggled to generalize well on an unseen private dataset."
+    ]
+  },
+  "zhao-cara-privacidad-2026": {
+    "name": "Zhao y otros, 2026 (IEEE journal of biomedical and health informatics)",
+    "title": "AI-powered Schizophrenia Screening with Consideration of Facial Feature and Privacy Protection",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43024545/",
+    "year": 2026,
+    "read": "resumen",
+    "quotes": [
+      "two datasets, one with schizophrenia patients collected with smartphones at a hospital and the other with healthy individuals from the CAS PEAL-R1 dataset"
     ]
   },
   "zimmer-phobys-telefono-2021": {

@@ -353,6 +353,23 @@ export const PAGES = {
     tone: 'black',
     symbol: 'libro',
   },
+  '/investigacion/ia/esquizofrenia': {
+    title: 'Detectar esquizofrenia con cámaras, voz e IA: qué hay',
+    description:
+      'Estudios sobre detección de esquizofrenia con cámaras, voz e inteligencia artificial, ideas de tesis, bases de datos, cómo grabar y bibliografía.',
+    headline: 'Esquizofrenia, cámaras e inteligencia artificial: guía para una tesis',
+    tone: 'black',
+    symbol: 'libro',
+    sensitive: true,
+  },
+  '/investigacion/ia/esquizofrenia/estudios': {
+    title: 'Estudios de IA para detectar esquizofrenia en video y voz',
+    description:
+      'Catálogo de estudios sobre esquizofrenia e inteligencia artificial: cara, mirada, movimiento, voz y lenguaje. Con CSV, BibTeX y RIS.',
+    headline: 'Estudios sobre esquizofrenia, cámaras, voz e inteligencia artificial',
+    tone: 'black',
+    symbol: 'libro',
+  },
   '/investigacion/trabajos': {
     title: 'Tesis y artículos de salud mental en Uruguay',
     description: 'Buscador de tesis, artículos e informes sobre salud mental en Uruguay por tema, edad, grupo, método y departamento.',
