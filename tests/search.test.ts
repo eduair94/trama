@@ -523,9 +523,28 @@ describe('a word as it sounds, or typed in a hurry, still leads to its page', ()
     expect(searchSite(q).instead).toBe(instead);
     expect(first(q)).toBe(href);
   });
+  test.each(['esquizofrenia', 'tengo esquizofrenia', 'psicosis'])('%s: help before a thesis', (q) => {
+    expect(first(q)).toBe('/trastornos/esquizofrenia-y-psicosis');
+    expect(all(q).slice(0, 3)).not.toContain('/investigacion/ia/esquizofrenia');
+  });
+  test.each(['como saber si tengo esquizofrenia', 'me vigilan con camaras', 'deteccion temprana'])('%s: never a thesis first', (q) =>
+    expect(first(q) ?? '').not.toMatch(/^\/investigacion\/ia\/esquizofrenia/),
+  );
+  test.each(['tesis esquizofrenia', 'detectar esquizofrenia con camaras', 'esquizofrenia inteligencia artificial', 'schizophrenia'])(
+    '%s: whoever asks for the studies gets them',
+    (q) => expect(first(q)).toMatch(/^\/investigacion\/ia\/esquizofrenia/),
+  );
+  test.each(['inteligencia artificial', 'tesis', 'estudios'])('%s: the general page goes before the one of a disorder', (q) => {
+    const found = all(q);
+    expect(found[0]).not.toMatch(/esquizofrenia/);
+    expect(found.slice(0, 3)).not.toContain('/investigacion/ia/esquizofrenia');
+  });
   test('the everyday names lead there too', () => {
     expect(first('TLP')).toBe('/trastornos/trastorno-limite-de-la-personalidad');
     expect(all('ludopatia')).toContain('/adicciones/juego-y-apuestas');
+  });
+  test.each(['mania', 'manía', 'hipomania', 'episodio maniaco'])('%s: the disorder before the effects of a medicine', (q) => {
+    expect(first(q)).toBe('/trastornos/trastorno-bipolar');
   });
   test.each(['suicidio', 'autolesión', 'suicidarme'])('%s with a letter wrong is never taken for anything else', (right) => {
     const letters = [...right];

@@ -49,14 +49,16 @@ export const signedBy = ({ authors }: Reference) =>
 export const placeIn = ({ volume, issue, pages }: Reference) =>
   [volume && `${volume}${issue ? `(${issue})` : ''}`, pages].filter(Boolean).join(', ');
 
-const all = () => READING_IDS.map((id) => [id, REFERENCES[id]!] as const);
+/** A work and the name that LaTeX gives it. */
+export type Cited = readonly [id: string, work: Reference];
+const readings = (): Cited[] => READING_IDS.map((id) => [id, REFERENCES[id]!]);
 const whole = ({ family, given, name }: Author) => (family ? [family, given].filter(Boolean).join(', ') : `{${name}}`);
 /** LaTeX reads these as orders. An address and a DOI go as they are, because whoever cites puts them in a link. */
 const plainly = (text = '') => text.replace(/[&%$#_]/g, '\\$&');
 const field = (name: string, value?: string | number) => (value ? `  ${name} = {${value}},\n` : '');
-/** Every one in the format that Zotero, Mendeley and LaTeX read. */
-export const bibtex = () =>
-  all()
+/** The ones of the page for a thesis, unless others are given, in the format that Zotero, Mendeley and LaTeX read. */
+export const bibtex = (works = readings()) =>
+  works
     .map(([id, one]) => {
       const isArticle = one.kind === 'articulo';
       return [
@@ -65,9 +67,9 @@ export const bibtex = () =>
         field('author', plainly(one.authors.map(whole).join(' and '))),
         field('year', one.year),
         field(isArticle ? 'journal' : 'institution', plainly(one.venue)),
-        field('volume', one.volume),
-        field('number', one.issue),
-        field('pages', one.pages?.replace(/-/, '--')),
+        field('volume', plainly(one.volume)),
+        field('number', plainly(one.issue)),
+        field('pages', plainly(one.pages).replace(/-/, '--')),
         field('doi', one.doi),
         field('url', one.url),
         '}\n',
@@ -77,8 +79,8 @@ export const bibtex = () =>
 
 const line = (tag: string, value?: string | number) => (value ? `${tag}  - ${value}\r\n` : '');
 /** The same for EndNote and the rest. */
-export const ris = () =>
-  all()
+export const ris = (works = readings()) =>
+  works
     .map(([, one]) => {
       const [from, to] = one.pages?.split('-') ?? [];
       return [
@@ -97,3 +99,11 @@ export const ris = () =>
       ].join('');
     })
     .join('\r\n');
+
+/** The two files that a page offers to whoever keeps references. */
+const fileOf = (type: string, ending: string) => (name: string, text: string) =>
+  new Response(text, {
+    headers: { 'Content-Type': `${type}; charset=utf-8`, 'Content-Disposition': `attachment; filename="${name}.${ending}"` },
+  });
+export const bibFile = fileOf('application/x-bibtex', 'bib');
+export const risFile = fileOf('application/x-research-info-systems', 'ris');

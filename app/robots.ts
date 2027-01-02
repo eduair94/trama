@@ -11,6 +11,7 @@ import { absolute } from '@/lib/site';
 const MIXES = [
   '/investigacion/trabajos?',
   '/investigacion/ia/estudios?',
+  '/investigacion/ia/esquizofrenia/estudios?',
   '/investigacion/ia/resultado-positivo?',
   '/contacto?',
   '/profesionales/aportar?',

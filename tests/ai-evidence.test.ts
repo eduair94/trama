@@ -6,18 +6,23 @@ import { ADVICE, AVOID, PROPOSALS, STEPS } from '@/content/ai-thesis';
 import * as here from '@/content/ai-thesis-uruguay';
 import { IN_URUGUAY, triedKeys, USES, type Said } from '@/content/ai-uses';
 import { READING_IDS } from '@/content/ai-bibliography';
+import * as ill from '@/content/schizophrenia';
 import { EVIDENCE } from '@/lib/ai-evidence';
 import { bibtex, REFERENCES, ris, signedBy } from '@/lib/ai-references';
 import { figures, harmIn, knownFigures } from '@/lib/careful';
 
 /** Most sources write their small figures in English words. */
 const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen'.split(' ');
+const TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 /** What a source gives to check a figure with: its own words, which write 0.83 where we write 0,83. */
 const wordsOf = (ids: string[]) =>
   ids
     .map((id) => `${EVIDENCE[id]!.title} ${EVIDENCE[id]!.year} ${EVIDENCE[id]!.quotes.join(' ')}`)
     .join(' ')
     .replace(/(\d)\.(\d)/g, '$1,$2')
+    .replace(new RegExp(`\\b(${TENS.join('|')})(?:-(\\w+))?`, 'gi'), (_, ten: string, one = 'zero') =>
+      String((TENS.indexOf(ten.toLowerCase()) + 2) * 10 + Math.max(0, WORDS.indexOf(one.toLowerCase()))),
+    )
     .replace(/[a-z]+/gi, (word) => String(WORDS.includes(word.toLowerCase()) ? WORDS.indexOf(word.toLowerCase()) : word));
 const missing = ({ text, from }: Said) => {
   const given = wordsOf(from);
@@ -39,8 +44,21 @@ const CONCLUDED: Said[] = AI_CONCLUSIONS.flatMap(({ finding, known, limits, from
     .map((text) => ({ text, from: [...from, ...known.from] })),
   known,
 ]);
+const ABOUT_SCHIZOPHRENIA: Said[] = [
+  ...Object.values(ill.SIGNAL_FACTS).flatMap(({ said }) => said),
+  ...ill.TOGETHER,
+  ...ill.TRAPS.map(({ said }) => said),
+  ill.AT_RISK,
+  ...ill.RECORDING.flatMap(({ why }) => why ?? []),
+  ...ill.SCHIZOPHRENIA_DATASETS.map(({ has, from }) => ({ text: has, from: [from] })),
+  ill.SPEECH_IN_SPANISH,
+  ...ill.NEARBY.flatMap(({ said }) => said),
+  ...ill.RECORDING_LAW,
+  ill.NOT_READY,
+];
 const SAID = [
   ...CONCLUDED,
+  ...ABOUT_SCHIZOPHRENIA,
   ...TABLES,
   ...here.FUND_NOTES,
   ...here.PLACES_TO_STUDY,
@@ -98,7 +116,14 @@ describe('what the pages about artificial intelligence say', () => {
       ...SAID.map(({ text }) => text),
       ...ADVICE,
       ...STEPS.flatMap(({ title, steps, why }) => [title, ...steps, why?.text ?? '']),
-      ...PROPOSALS.flatMap(({ title, question, how, suits, risk }) => [title, question, how, suits, risk]),
+      ...ill.signalKeys.map((key) => ill.SIGNAL_FACTS[key].measures),
+      ...ill.TRAPS.flatMap(({ title, avoid }) => [title, avoid]),
+      ...ill.BEFORE_YES.flatMap(({ ask, why }) => [ask, why]),
+      ...ill.SCHIZOPHRENIA_ADVICE,
+      ...ill.RECORDING.flatMap(({ title, steps }) => [title, ...steps]),
+      ...ill.SCHIZOPHRENIA_DATASETS.flatMap(({ access, flaw }) => [access, flaw]),
+      ...ill.SCHIZOPHRENIA_UNKNOWNS,
+      ...[...PROPOSALS, ...ill.SCHIZOPHRENIA_IDEAS].flatMap(({ title, question, how, suits, risk }) => [title, question, how, suits, risk]),
       ...AVOID.map(({ text }) => text),
       ...AI_CONCLUSIONS.flatMap(({ title, finding, known, limits, study }) => [
         title,

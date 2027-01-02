@@ -9,6 +9,7 @@ vi.stubEnv('TRAMA_DATA', folder);
 vi.stubEnv('SITE_URL', 'https://trama.invalid');
 const { db, run } = await import('@/lib/db');
 const { TOOLS, toolNamed, INSTRUCTIONS, answerOf, openingsOf } = await import('@/lib/tools');
+const { PATTERNS_TOOL } = await import('@/lib/schizophrenia-studies');
 const { keep } = await import('@/pipeline/passages');
 const { PSYCHIATRISTS } = await import('@/lib/psychiatrists');
 const api = await import('@/app/api/v1/[tool]/route');
@@ -86,6 +87,38 @@ describe('every tool', () => {
   test('names and addresses are not repeated', () => {
     expect(new Set(TOOLS.map(({ name }) => name)).size).toBe(TOOLS.length);
     expect(new Set(TOOLS.map(({ path }) => path)).size).toBe(TOOLS.length);
+  });
+});
+
+describe('the studies of schizophrenia and AI', () => {
+  const find = (input: object): Any => ask('find_schizophrenia_ai_studies', input);
+  test('are found from anywhere, each with how it was tested and where to read it', () => {
+    const { total, results, guide } = find({ signal: 'gaze', validation: 'external' });
+    expect(total).toBeGreaterThan(0);
+    for (const study of results) {
+      expect(study.validation).toBe('Con personas de otro lugar');
+      expect(study.url).toMatch(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/);
+      expect(study.limits.length).toBeGreaterThan(1);
+    }
+    expect(guide).toEqual({ id: '/investigacion/ia/esquizofrenia', url: 'https://trama.invalid/investigacion/ia/esquizofrenia' });
+  });
+  test('say first that none of them diagnoses anybody', () => {
+    const answer = find({});
+    expect(Object.keys(answer)[0]).toBe('not_a_diagnosis');
+    expect(Object.keys(answer).indexOf('guide')).toBeLessThan(Object.keys(answer).indexOf('results'));
+  });
+  test('and the example of the page has an answer', () => {
+    expect(find(Object.fromEntries(new URLSearchParams(PATTERNS_TOOL.example))).total).toBeGreaterThan(0);
+  });
+  test('each word in English finds something, and none is the same as no word', () => {
+    const all = find({}).total;
+    const tool = toolNamed('find_schizophrenia_ai_studies')!;
+    const schema = z.toJSONSchema(tool.input, { io: 'input' }) as { properties: Record<string, { enum?: string[] }> };
+    for (const [name, { enum: words = [] }] of Object.entries(schema.properties))
+      for (const word of words.filter((one) => one !== 'prospective')) {
+        const { total } = find({ [name]: word });
+        expect(total > 0 && total < all, `${name}: ${word}`).toBe(true);
+      }
   });
 });
 

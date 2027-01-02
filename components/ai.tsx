@@ -1,11 +1,27 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
+import type { Proposal, Step } from '@/content/ai-thesis';
 import { TRIED_HOW, triedKeys, type Said, type TriedHow, type Use } from '@/content/ai-uses';
-import { sourcesOf } from '@/lib/ai-evidence';
-import { ABOUT, CONDITIONS, KINDS, LOOKS, MAP, MARKS, marksOf, sourceOf, STUDIES, TESTED, UNSAID, type Study } from '@/lib/ai-studies';
-import { decimal, thousands } from '@/lib/text';
-import { Report, WayList } from './blocks';
+import { EVIDENCE, sourcesOf } from '@/lib/ai-evidence';
+import {
+  ABOUT,
+  CONDITIONS,
+  KINDS,
+  LOOKS,
+  MAP,
+  MARKS,
+  marksOf,
+  sourceOf,
+  STUDIES,
+  TESTED,
+  UNSAID,
+  type Study,
+  type Validation,
+} from '@/lib/ai-studies';
+import type { PagePath } from '@/lib/pages';
+import { decimal, thousands, tied } from '@/lib/text';
+import { Numbered, Report, WayList } from './blocks';
 import { StepsMark } from './practice';
-import { Box, Bullets, Day, Details, Inside, Outside, Row, Small, Sources } from './ui';
+import { Box, Bullets, Card, Day, Details, Entries, Facts, Inside, Outside, Row, Section, Small, Sources } from './ui';
 
 export const AI_TRAIL = { section: '/investigacion/ia', label: 'IA en salud mental' } as const;
 
@@ -33,7 +49,7 @@ export const MapBox = ({ children }: { children?: ReactNode }) => (
 
 const percent = (value: number) => `${decimal(value, Number.isInteger(value) ? 0 : 1)}\u00a0%`;
 /** What the abstract says of its results, as its authors call it. */
-const resultsOf = ({ accuracy, auc, sens, spec }: Study) =>
+export const resultsOf = ({ accuracy, auc, sens, spec }: Pick<Study, 'accuracy' | 'auc' | 'sens' | 'spec'>) =>
   [
     accuracy !== undefined && `acierto ${percent(accuracy)}`,
     auc !== undefined && `AUC ${decimal(auc)}`,
@@ -41,39 +57,95 @@ const resultsOf = ({ accuracy, auc, sens, spec }: Study) =>
     spec !== undefined && `especificidad ${percent(spec)}`,
   ].filter((text) => text !== false);
 
+/** From the one that asks the least of a program to the one that asks the most. */
+const HARDER = [UNSAID, 'interna', 'externa', 'prospectiva'] as const;
+/** How a program was tested: the words, and the same stair as `TriedMark`. */
+export const TestedMark = ({ validation = UNSAID }: { validation?: Validation | typeof UNSAID }) => (
+  <StepsMark filled={HARDER.indexOf(validation)} of={HARDER.length - 1}>
+    {TESTED[validation]}
+  </StepsMark>
+);
+/** What the stairs of a list mean, over it. */
+export const TestedLegend = () => (
+  <Small muted>Cada escalón lleno es una prueba más exigente del programa. No quiere decir que el resultado sea mejor.</Small>
+);
+
+interface Listed {
+  /** Where its original abstract is. */
+  href: string;
+  title: string;
+  retracted?: boolean;
+  /** Who signs it and where it came out. */
+  signed: ReactNode;
+  /** A line of marks over the rest: what it looks at. */
+  marks?: ReactNode;
+  /** What it found, in one sentence. */
+  found?: string;
+  /** What was done and with whom. What the abstract does not say is left out. */
+  facts: (readonly [label: string, fact: ReactNode] | false)[];
+  children?: ReactNode;
+}
+/** A work of a list: its title, in the language it has, opens the original. Goes in `Entries`. */
+export const StudyCard = ({ href, title, retracted, signed, marks, found, facts, children }: Listed) => (
+  <Card>
+    <article className="stack">
+      <h2 lang="en" className="text-h3">
+        <Outside href={href} className="outside text-link">
+          {title}
+        </Outside>
+      </h2>
+      <Small muted>{signed}</Small>
+      {retracted && (
+        <p>
+          <strong>Retirado por la revista.</strong> No uses sus resultados.
+        </p>
+      )}
+      {marks}
+      {found && <p className="max-w-text">{found}</p>}
+      <Facts facts={facts.filter((fact) => fact !== false)} />
+      {children}
+    </article>
+  </Card>
+);
+/** The results of a program, said to be of its authors. */
+export const resultFact = (study: Pick<Study, 'accuracy' | 'auc' | 'sens' | 'spec'>) => {
+  const results = resultsOf(study).join(', ');
+  return results !== '' && (['Según sus autores', `${results[0]!.toUpperCase()}${results.slice(1)}.`] as const);
+};
+
 export const StudyList = ({ studies }: { studies: Study[] }) => (
-  <ul>
-    {studies.map((study) => {
-      const results = resultsOf(study);
-      const marks = marksOf(study).filter((mark) => mark !== 'retirado');
-      return (
-        <Row key={study.id}>
-          <article className="stack">
-            <h2 lang="en" className="text-h3">
-              <Outside href={sourceOf(study)}>{study.title}</Outside>
-            </h2>
-            {study.retracted && (
-              <p>
-                <strong>Retirado por la revista.</strong> No uses sus resultados.
-              </p>
-            )}
-            <p className="max-w-text">
-              {KINDS[study.kind]}. {ABOUT[study.about]}
-              {study.looks && `: ${study.looks.map((key) => LOOKS[key].toLowerCase()).join(', ')}`}.
-              {study.people !== undefined && ` ${thousands(study.people)} personas.`}
-              {study.about === 'vista' && study.kind === 'modelo' && ` Prueba: ${TESTED[study.validation ?? UNSAID].toLowerCase()}.`}
-              {results.length > 0 && ` Resultado según sus autores: ${results.join(', ')}.`}
-            </p>
-            <Small muted>
-              {study.first}
-              {study.authors > 1 && ' y otros'}, {study.year}. {study.journal}.{' '}
-              {[...study.condition.map((key) => CONDITIONS[key]), ...marks.map((mark) => MARKS[mark])].join('. ')}
-            </Small>
-          </article>
-        </Row>
-      );
-    })}
-  </ul>
+  <Entries>
+    {studies.map((study) => (
+      <StudyCard
+        key={study.id}
+        href={sourceOf(study)}
+        title={study.title}
+        retracted={study.retracted}
+        signed={
+          <>
+            {study.first}
+            {study.authors > 1 && ' y otros'}, {study.year}. {study.journal}.
+          </>
+        }
+        facts={[
+          ['Tema', `${ABOUT[study.about]}${study.looks ? `: ${study.looks.map((key) => LOOKS[key].toLowerCase()).join(', ')}` : ''}.`],
+          study.condition.length > 0 && ['Condición', `${study.condition.map((key) => CONDITIONS[key]).join('. ')}.`],
+          [
+            'Tipo',
+            `${[
+              KINDS[study.kind],
+              ...marksOf(study)
+                .filter((mark) => mark !== 'retirado')
+                .map((mark) => MARKS[mark]),
+            ].join('. ')}.`,
+          ],
+          study.people !== undefined && ['Personas', thousands(study.people)],
+          study.about === 'vista' && study.kind === 'modelo' && ['Prueba', <TestedMark key="tested" validation={study.validation} />],
+          resultFact(study),
+        ]}
+      />
+    ))}
+  </Entries>
 );
 
 /** The other pages of the hub, in the side column of each one. */
@@ -86,8 +158,9 @@ export const AI_PAGES = [
   ['/investigacion/ia/conclusiones', 'Nuestras conclusiones'],
   ['/investigacion/ia/tesis', 'Hacer una tesis en Uruguay'],
   ['/investigacion/ia/estudios', 'Buscar un estudio'],
+  ['/investigacion/ia/esquizofrenia', 'Esquizofrenia, cámaras y voz'],
 ] as const;
-export const AiPages = ({ current }: { current: (typeof AI_PAGES)[number][0] }) => (
+export const AiPages = ({ current }: { current: PagePath }) => (
   <nav aria-label="IA en salud mental">
     <Box title="IA en salud mental">
       <WayList ways={AI_PAGES.filter(([href]) => href !== current)} />
@@ -119,7 +192,7 @@ export const SaidList = ({ said }: { said: Said[] }) => (
   <ul>
     {said.map(({ text, from }) => (
       <Row key={text} compact>
-        <p className="max-w-text">{text}</p>
+        <p className="max-w-text">{tied(text)}</p>
         <Sources sources={sourcesOf(from)} />
       </Row>
     ))}
@@ -168,4 +241,108 @@ export const UseList = ({ uses }: { uses: Use[] }) => (
       </li>
     ))}
   </ul>
+);
+
+/** Ideas for a thesis. Closed, the question; open, how, why here and what can stop it. */
+export const ProposalList = ({ proposals }: { proposals: Proposal[] }) => (
+  <ul className="space-y-2">
+    {proposals.map(({ id, level, title, question, how, suits, risk }) => (
+      <li key={id}>
+        <Details
+          id={id}
+          summary={
+            <span>
+              <h3 className="text-h3">{title}</h3>
+              <span className="mt-1 block font-normal">{question}</span>
+              <span className="mt-1.5 block text-small font-normal text-muted">Nivel: {level.toLowerCase()}</span>
+            </span>
+          }
+        >
+          <Facts
+            long
+            facts={[
+              ['Cómo', how],
+              ['Por qué se puede acá', suits],
+              ['Qué la puede frenar', risk],
+            ]}
+          />
+        </Details>
+      </li>
+    ))}
+  </ul>
+);
+
+/** Steps in order, each with the study that shows why when there is one. */
+export const ProvenSteps = ({ steps }: { steps: Step[] }) => (
+  <Numbered
+    joined
+    items={steps.map(({ title, steps: todo, why }) => ({
+      key: title,
+      body: (
+        <div className="stack">
+          <h3 className="text-h3">{title}</h3>
+          <Bullets items={todo} />
+          {why && (
+            <>
+              <p className="max-w-text">
+                <strong>Por qué:</strong> {why.text}
+              </p>
+              <Sources sources={sourcesOf(why.from)} />
+            </>
+          )}
+        </div>
+      ),
+    }))}
+  />
+);
+
+export interface Item {
+  name: string;
+  /** Its source, which is its page too. */
+  from: string;
+  about: string;
+  facts: Record<string, ReactNode>;
+}
+/** Things with a name and a page of their own, a sheet for each one. */
+export const Items = ({ items }: { items: Item[] }) => (
+  <Entries two>
+    {items.map(({ name, from, about, facts }) => (
+      <Card key={name}>
+        <p className="font-display text-h3 font-bold">
+          <Outside href={EVIDENCE[from]!.url} className="outside text-link">
+            {name}
+          </Outside>
+        </p>
+        <p>{about}.</p>
+        <Facts long facts={Object.entries(facts).map(([label, fact]) => [label, <Fragment key={label}>{fact}.</Fragment>] as const)} />
+      </Card>
+    ))}
+  </Entries>
+);
+
+/** What the sources say, by the place they speak of. */
+export const ByPlace = ({ places }: { places: { id: string; place: string; said: Said[] }[] }) => (
+  <div className="space-y-5">
+    {places.map(({ id, place, said }) => (
+      <Section key={id} id={id} title={place} level={3}>
+        <SaidList said={said} />
+      </Section>
+    ))}
+  </div>
+);
+
+/** A bibliography to take away, in the two formats that programs for references read. */
+export const CiteFiles = ({ bib, ris }: Record<'bib' | 'ris', string>) => (
+  <>
+    <p>
+      <Inside href={bib} alone download>
+        Para Zotero, Mendeley o LaTeX (.bib)
+      </Inside>
+    </p>
+    <p>
+      <Inside href={ris} alone download>
+        Para EndNote y otros (.ris)
+      </Inside>
+    </p>
+  </>
 );

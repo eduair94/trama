@@ -110,6 +110,8 @@ const PAGES = [
   '/investigacion/ia/conclusiones',
   '/investigacion/ia/tesis',
   '/investigacion/ia/estudios?condicion=autismo',
+  '/investigacion/ia/esquizofrenia',
+  '/investigacion/ia/esquizofrenia/estudios?senal=cara&prueba=interna',
   '/investigacion/trabajos?tema=suicidio&edad=mayores',
   '/investigacion/trabajos?q=nadaquever',
   '/investigacion/temas/medicacion',

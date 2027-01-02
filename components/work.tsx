@@ -5,6 +5,7 @@ import { pageOf } from '@/lib/authors';
 import { worksAddress, type Chart, type Digest, type Work } from '@/lib/research';
 import { languageOf } from '@/lib/text';
 import { BarsChart } from './articles/charts';
+import { Portion } from './figures';
 import { asItIs, type Tell } from './medicine';
 import { Drawing, type SymbolName } from './symbols';
 import { Bullets, Details, Inside, Outside, Row } from './ui';
@@ -20,22 +21,6 @@ const DRAWINGS: Record<ContributionKey, SymbolName> = {
   memoria: 'reloj',
 };
 
-const DOTS = Array.from({ length: 100 }, (_, index) => index);
-/** A share as how many of a hundred. The figure is beside it in words: this only shows its size. */
-const OfHundred = ({ percent }: { percent: number }) => (
-  <svg viewBox="0 0 200 50" aria-hidden="true" className="w-full max-w-64 forced-color-adjust-none">
-    {DOTS.map((index) => (
-      <circle
-        key={index}
-        cx={(index % 20) * 10 + 5}
-        cy={Math.floor(index / 20) * 10 + 5}
-        r="3.8"
-        className={index < Math.round(percent) ? 'fill-ink' : 'fill-hair'}
-      />
-    ))}
-  </svg>
-);
-
 /** What a work found, and the words of its authors that prove it. */
 export const Findings = ({ found, tell = asItIs }: { found: Digest['found']; tell?: Tell }) => (
   <>
@@ -43,12 +28,9 @@ export const Findings = ({ found, tell = asItIs }: { found: Digest['found']; tel
       {found.map(({ text, share }) => (
         <Row key={text}>
           {share && (
-            <div className="grid items-center gap-x-6 gap-y-3 sm:grid-cols-[17rem_minmax(0,1fr)]">
-              <p>
-                <strong className="block font-display text-h1">{String(share.percent).replace('.', ',')}&nbsp;%</strong> {share.of}
-              </p>
-              <OfHundred percent={share.percent} />
-            </div>
+            <Portion figure={`${String(share.percent).replace('.', ',')}\u00a0%`} of={100} filled={Math.round(share.percent)}>
+              {share.of}
+            </Portion>
           )}
           <p className="max-w-text">{tell(text)}</p>
         </Row>

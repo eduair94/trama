@@ -110,6 +110,7 @@ export default function Research() {
               ['/investigacion/ia/usos', 'Uso por uso, con sus pruebas'],
               ['/investigacion/ia/mapa', 'El mapa de lo publicado'],
               ['/investigacion/ia/tesis', 'Bibliografía y pasos para una tesis'],
+              ['/investigacion/ia/esquizofrenia', 'Esquizofrenia, cámaras y voz'],
             ]}
           />
           <Inside href="/investigacion/ia" alone strong>

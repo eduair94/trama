@@ -17,7 +17,7 @@ Other agents (Codex, Gemini CLI, Cursor, Copilot): `npx skills add eduair94/tram
 
 ## What it holds
 
-- An MCP server, `https://tramasalud.uy/mcp`, with 13 tools that only read what the site already publishes.
+- An MCP server, `https://tramasalud.uy/mcp`, with 14 tools that only read what the site already publishes.
 - A skill, `trama`, that says which tool answers what and how to speak about it: help lines first, phones and amounts as they come, no diagnosis, and the PAHO/WHO guidance on suicide.
 
 It has no scripts and needs no key, account or environment variable.

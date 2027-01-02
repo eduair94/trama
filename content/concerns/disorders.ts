@@ -828,7 +828,7 @@ export const DISORDERS: Concern[] = [
       'Ideas de suicidio o de hacerse daño. Llamá al 0800 0767 o al *0767, gratis y a toda hora. Si el peligro es ahora, llamá al 911.',
     ],
     signs: [
-      'Épocas de energía o euforia fuera de lo común, o de mucha irritabilidad.',
+      'Épocas de energía o euforia fuera de lo común, o de mucha irritabilidad. Se llaman manía o episodios maníacos. Si son más leves, hipomanía.',
       'Dormir muy poco y no sentir cansancio.',
       'Hablar muy rápido y saltar de una idea a otra.',
       'Sentirte mucho más importante o capaz que siempre.',

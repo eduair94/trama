@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react';
-import { AI_TRAIL, AiPages, SaidList } from '@/components/ai';
+import { AI_TRAIL, AiPages, CiteFiles, Items, ProposalList, ProvenSteps, SaidList } from '@/components/ai';
 import { HelpBox, Numbered, PageIndex, Report, Unknowns } from '@/components/blocks';
 import { Table } from '@/components/table';
 import { Box, Bullets, Columns, Day, Details, Footnote, Heading, Inside, Outside, Row, Section, Small, Sources } from '@/components/ui';
@@ -29,35 +28,6 @@ const SECTIONS = {
 const EXPECTED = 80;
 const MARGINS = [5, 10, 15] as const;
 const FREQUENCIES = [30, 10, 2] as const;
-
-interface Item {
-  name: string;
-  from: string;
-  about: string;
-  facts: Record<string, ReactNode>;
-}
-/** Things with a name and a page of their own. In a table of four columns their words had room for two of them in a line. */
-const Items = ({ items }: { items: Item[] }) => (
-  <ul>
-    {items.map(({ name, from, about, facts }) => (
-      <Row key={name} compact>
-        <p className="max-w-text">
-          <strong>
-            <Outside href={EVIDENCE[from]!.url}>{name}</Outside>
-          </strong>
-          . {about}.
-        </p>
-        <p className="max-w-text">
-          {Object.entries(facts).map(([label, text]) => (
-            <span key={label} className="block">
-              <strong>{label}:</strong> {text}.
-            </span>
-          ))}
-        </p>
-      </Row>
-    ))}
-  </ul>
-);
 
 const ReadingRow = ({ reading: { id, why } }: { reading: Reading }) => {
   const work = REFERENCES[id]!;
@@ -98,16 +68,7 @@ export default function Thesis() {
         aside={
           <>
             <Box title="Llevate la bibliografía">
-              <p>
-                <Inside href="/investigacion/ia/bibliografia.bib" alone download>
-                  Para Zotero, Mendeley o LaTeX (.bib)
-                </Inside>
-              </p>
-              <p>
-                <Inside href="/investigacion/ia/bibliografia.ris" alone download>
-                  Para EndNote y otros (.ris)
-                </Inside>
-              </p>
+              <CiteFiles bib="/investigacion/ia/bibliografia.bib" ris="/investigacion/ia/bibliografia.ris" />
               <p>Trae todos los autores y el DOI. Compará cada cita con el original antes de entregar.</p>
             </Box>
             <HelpBox />
@@ -117,58 +78,14 @@ export default function Thesis() {
       >
         <Section id="que-tesis" title={SECTIONS['que-tesis']}>
           <Bullets items={ADVICE} />
-          <ul className="space-y-2">
-            {PROPOSALS.map(({ id, level, title, question, how, suits, risk }) => (
-              <li key={id}>
-                <Details
-                  id={id}
-                  summary={
-                    <span>
-                      <h3 className="text-h3">{title}</h3>
-                      <span className="mt-1 block font-normal">
-                        {level}. {question}
-                      </span>
-                    </span>
-                  }
-                >
-                  <p>
-                    <strong>Cómo:</strong> {how}
-                  </p>
-                  <p>
-                    <strong>Por qué se puede acá:</strong> {suits}
-                  </p>
-                  <p>
-                    <strong>Qué la puede frenar:</strong> {risk}
-                  </p>
-                </Details>
-              </li>
-            ))}
-          </ul>
+          <ProposalList proposals={PROPOSALS} />
           <p className="max-w-text">
-            Cada una de <Inside href="/investigacion/ia/conclusiones">nuestras hipótesis</Inside> trae otra tesis posible.
+            Cada una de <Inside href="/investigacion/ia/conclusiones">nuestras hipótesis</Inside> trae otra tesis posible. Si te interesa la
+            esquizofrenia, hay <Inside href="/investigacion/ia/esquizofrenia">una guía sobre cámaras, voz e IA</Inside>.
           </p>
         </Section>
         <Section id="pasos" title={SECTIONS.pasos}>
-          <Numbered
-            joined
-            items={STEPS.map(({ title, steps, why }) => ({
-              key: title,
-              body: (
-                <div className="stack">
-                  <h3 className="text-h3">{title}</h3>
-                  <Bullets items={steps} />
-                  {why && (
-                    <>
-                      <p className="max-w-text">
-                        <strong>Por qué:</strong> {why.text}
-                      </p>
-                      <Sources sources={sourcesOf(why.from)} />
-                    </>
-                  )}
-                </div>
-              ),
-            }))}
-          />
+          <ProvenSteps steps={STEPS} />
         </Section>
         <Section id="personas" title={SECTIONS.personas}>
           <p className="max-w-text">

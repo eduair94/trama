@@ -73,6 +73,7 @@ const COUNTRIES = {
 } as const;
 
 export type About = keyof typeof ABOUT;
+export type Latin = keyof typeof COUNTRIES;
 export type Validation = keyof typeof VALIDATIONS;
 export type Truth = keyof typeof TRUTHS;
 export interface Study {
@@ -107,7 +108,7 @@ export interface Study {
   ai?: true;
   retracted?: true;
   /** Countries of Latin America where somebody who signs it works. */
-  latin?: (keyof typeof COUNTRIES)[];
+  latin?: Latin[];
 }
 type Sampled = Pick<Study, 'id' | 'about' | 'kind' | 'truth' | 'validation' | 'accuracy' | 'people'>;
 interface StudyMap {
@@ -268,7 +269,7 @@ export const findStudies = ({ que, mira, condicion, tipo, prueba, marca, q = '' 
     );
   });
 };
-export const latinNames = (study: Study) => (study.latin ?? []).map((code) => COUNTRIES[code]);
+export const latinNames = ({ latin = [] }: { latin?: Latin[] }) => latin.map((code) => COUNTRIES[code]);
 
 /** Wilson: between which percentages the real share may be, 95 times of 100, when only some were counted. */
 export function rangeOf(part: number, whole: number): [number, number] {

@@ -60,3 +60,5 @@ export const surnames = (authors: string[]) =>
       return (all.length > 1 ? all.slice(1) : all).flatMap((word) => word.match(/[a-z]{4,}/g) ?? []);
     }),
   );
+/** A figure and its sign stay in the same line. */
+export const tied = (text: string) => text.replace(/(\d) %/g, '$1\u00a0%');

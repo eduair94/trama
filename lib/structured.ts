@@ -2,6 +2,7 @@ import type { PagePath } from './pages';
 import { shareImage } from './metadata';
 import { jobPath, lastDay, type Job } from './jobs';
 import { placesOf, workPath, type Work } from './research';
+import { PATTERN_FILES, PATTERNS_TOOL } from './schizophrenia-studies';
 import type { Service } from './services';
 import { absolute, SITE } from './site';
 import { WEBSITE_ID } from './trail';
@@ -107,6 +108,38 @@ export const catalogueData = (set: Listed) =>
 /** The map of AI that looks at people and of augmented reality (`lib/ai-studies.ts`). */
 export const studiesData = (set: Listed) =>
   listData('IA que mira y realidad aumentada en salud mental', '/investigacion/ia/mapa', '/investigacion/ia/estudios.csv', 'Mundo', set);
+
+/** The catalogue of schizophrenia, cameras, voice and AI. Whoever looks for it does so in English too. */
+export const patternsData = (set: Listed) => ({
+  ...listData(
+    'Esquizofrenia, cámaras, voz e inteligencia artificial: catálogo de estudios',
+    '/investigacion/ia/esquizofrenia',
+    PATTERN_FILES.csv,
+    'Mundo',
+    set,
+  ),
+  alternateName: 'Schizophrenia detection from video, voice and language with artificial intelligence: catalogue of studies',
+  keywords: [
+    'schizophrenia detection',
+    'psychosis',
+    'computer vision',
+    'facial expression analysis',
+    'eye tracking',
+    'speech analysis',
+    'natural language processing',
+    'machine learning',
+    'digital phenotyping',
+    'esquizofrenia',
+    'inteligencia artificial',
+    'tesis',
+  ],
+  distribution: [
+    ['text/csv', PATTERN_FILES.csv],
+    ['application/x-bibtex', PATTERN_FILES.bib],
+    ['application/x-research-info-systems', PATTERN_FILES.ris],
+    ['application/json', `/api/v1/${PATTERNS_TOOL.path}`],
+  ].map(([encodingFormat, file]) => ({ '@type': 'DataDownload', encodingFormat, contentUrl: absolute(file!) })),
+});
 
 /** The page of a work: ours is what it says about it, and the work belongs to whoever signs it. */
 export const workData = (work: Work) => ({

@@ -137,6 +137,24 @@ mark means is a line over the list (`FirmLegend`).
 How hard a use of artificial intelligence was tested is the same stair (`StepsMark`), with its own words (`TriedMark`). Its
 legend says that a full stair is a harder test, not a better result.
 
+A study of a list is a `StudyCard` (`components/ai.tsx`): its title goes to the original, then who signs it, what it found and
+its `Facts`. A card of a list on a phone shows first what tells it from the next one.
+
+## Figures as drawings
+
+`components/figures.tsx` has them, drawn on the server without a script. Each one says its figures in words beside it, in
+both themes, and a length is never the only way to know something.
+
+| To show                                        | Piece       |
+| ---------------------------------------------- | ----------- |
+| what is left each time something more is asked | `Narrowing` |
+| a part of a whole, when each one is a person   | `Portion`   |
+| several amounts, and a part of each one        | `Tally`     |
+
+What goes beside them is text with an order: `Facts` (`ui.tsx`) puts a label and its answer on one line, and the answer under
+the label where there is no room; `Points` (`blocks.tsx`) is a few things with a drawing each, in two columns on a wide
+screen. Neither is pressed.
+
 ## What goes first
 
 `Columns first` is what a person in trouble needs: before everything on a phone, at the top of the side column on a wide

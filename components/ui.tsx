@@ -224,6 +224,22 @@ export const Bullets = ({ items }: { items: ReactNode[] }) => (
 );
 
 /**
+ * What is known of one thing, each fact with its name. They stand side by side where the fact has room, and one over the
+ * other where not: on a narrow phone, or with large letters. `long`: facts of a sentence or more, which need more of it.
+ */
+export const Facts = ({ facts, long }: { facts: (readonly [label: string, fact: ReactNode])[]; long?: boolean }) => (
+  <dl className={long ? 'space-y-3' : 'space-y-1.5 text-small'}>
+    {facts.map(([label, fact]) => (
+      <div key={label} className="flex flex-wrap items-start gap-x-3">
+        {/* On a line of its own the name takes all of it; beside its fact it leaves the room to it. */}
+        <dt className={cx('grow', long ? 'basis-[8rem] font-bold' : 'basis-[5rem] text-muted')}>{label}</dt>
+        <dd className={cx('min-w-0 grow-999', long ? 'max-w-text basis-[20rem]' : 'basis-[9rem]')}>{fact}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
+/**
  * A line that opens. The only one in the site: whatever folds uses it, so that all of them look, move and leave the same
  * space.
  */
