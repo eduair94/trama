@@ -4,7 +4,7 @@
   "heading": "Sertralina: para qué sirve, qué efectos puede tener y cómo se consigue en Uruguay",
   "summary": [
     "La sertralina es un antidepresivo. Se usa para la depresión y también para el trastorno obsesivo compulsivo, los ataques de pánico, el estrés postraumático y la ansiedad social.[^nhs][^medline] Puede tardar unas semanas o más en hacer todo su efecto, y no se deja de golpe.[^medline]",
-    "En Uruguay ya no hace falta un especialista para que te la indiquen: desde 2026 también puede hacerlo medicina general.[^ordenanza] En las mutualistas no lleva copago para la depresión y otros trastornos del estado de ánimo, solo el timbre profesional.[^decreto]"
+    "En Uruguay, desde 2026 también puede indicarla medicina general en la consulta ambulatoria.[^ordenanza] En las mutualistas no lleva copago para la depresión y otros trastornos del estado de ánimo, solo el timbre profesional.[^decreto]"
   ],
   "category": "medicacion",
   "searches": [
@@ -78,10 +78,7 @@
               "text": true
             }
           ],
-          "rows": [
-            ["Quién la puede indicar", "También medicina general, en consulta ambulatoria", "Abril de 2026"],
-            ["Copago en mutualistas", "No tiene: solo el timbre profesional", "2024"]
-          ],
+          "rows": [["Quién la puede indicar", "También medicina general, en consulta ambulatoria", "Abril de 2026"]],
           "source": "ordenanza"
         },
         {
@@ -409,6 +406,7 @@
       "quotes": [
         "se realizará únicamente previa presentación de receta profesional",
         "Ciento ochenta (180) días de tratamiento para el resto de los psicofármacos",
+        "bajo la estricta supervisión del profesional médico tratante",
         "Los prestadores de salud no podrán imponer restricciones que reduzcan los límites establecidos",
         "exclusivamente podrán realizar dispensaciones mensuales",
         "Decreto Nº 66/026 de 19/03/2026"

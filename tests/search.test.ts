@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import { APPS } from '@/content/apps';
+import { MEDICINES } from '@/content/medicines';
 
 const folder = mkdtempSync(join(tmpdir(), 'trama-'));
 vi.stubEnv('TRAMA_DATA', folder);
@@ -659,6 +660,26 @@ describe('with the pages of /temas in the database', () => {
   test.each(['app 911', 'chat 911', '911 sin hablar', '911 personas sordas'])('%s leads to help before any article', (q) => {
     expect(first(q)).toBe('/ayuda');
   });
+  test('the alarm knows every medicine in the directory without treating a question as an emergency', () => {
+    for (const { name } of MEDICINES) {
+      expect(inClearDanger(`me pasé con ${name}`), name).toBe(true);
+      expect(inDanger(`para qué sirve ${name}`), name).toBe(false);
+      expect(isAboutViolence(`me pegó la ${name}`), name).toBe(false);
+    }
+  });
+  test.each([
+    'me pasé con hidroxicina',
+    'mi hijo tomó demasiada clomipramina',
+    'nena tomó metadona',
+    'tomé de más trospio',
+    'tomé de más nicotina',
+  ])('%s leads to help and the urgent guide, without a medicine list', (q) => {
+    const paths = all(q);
+    expect(paths[0]).toBe('/ayuda');
+    expect(paths).toContain('/que-hacer/consumio-de-mas');
+    expect(paths).not.toContain('/tratamientos/medicamentos');
+    expect(paths.filter((href) => medicines().includes(href))).toEqual([]);
+  });
   test.each([
     ['clonazepam', '/temas/clonazepam-para-que-sirve'],
     ['seroquel', '/temas/quetiapina-para-que-sirve'],
@@ -715,6 +736,12 @@ describe('somebody is hurt by somebody else', () => {
   test.each([
     ['me pega mi pareja', WOMEN],
     ['mi pareja me controla el celular', WOMEN],
+    ['mi pareja me pegó. La hidroxicina me da sueño', WOMEN],
+    ['mi papá me pega. La metadona es de él', CHILDREN],
+    ['mi novio me pegó la fluvoxamina no me ayuda', WOMEN],
+    ['me pegó, la clomipramina es de él', WOMEN],
+    ['mi hermano me pegó la metadona es de él', WOMEN],
+    ['mi pareja siempre me pega la hidroxicina es de él', WOMEN],
     ['mi pareja me controla la diabetes y me humilla', WOMEN],
     ['mi abuela me contó que le pegan', WOMEN],
     ['mi marido no me deja salir', WOMEN],
@@ -806,6 +833,8 @@ describe('somebody is hurt by somebody else', () => {
     'el clonazepam me pega mucho',
     'me pegó el estrés',
     'me pegó el covid',
+    'mi novio me pegó el covid',
+    'mi madre me pegó la gripe',
     'le pegó un ACV a mi papá',
     'me pega la melatonina',
     'me pegó el divorcio',

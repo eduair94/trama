@@ -1,3 +1,4 @@
+import { MEDICINES } from '@/content/medicines';
 import { plain } from './text';
 
 /* The words people type, for every search over what is written by hand. The news have their own index (`lib/stories.ts`). */
@@ -82,7 +83,15 @@ const THINGS =
 const THEIRS =
   '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
 /** Medicines by name or by brand, also misspelled: whoever took them writes that and not "pastillas". */
-const NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|${PREGABALIN_PATTERN}|melatonin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse)\\w*\\b`;
+const ALSO_NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|${PREGABALIN_PATTERN}|melatonin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse)\\w*\\b`;
+// A directory entry can pair ingredients ("con", "y") or give the presentation ("en parches o chicles").
+const INGREDIENTS = MEDICINES.flatMap(({ name }) =>
+  bare(name)
+    .split(' en ')[0]!
+    .split(/ con | y /),
+);
+const LISTED = `\\b(?:${INGREDIENTS.join('|')})\\b`;
+const NAMED = `(?:${LISTED}|${ALSO_NAMED})`;
 const PILLS = '(pastill?as?|comprimidos?|capsulas?|remedios?|tranquilizantes?|somniferos?)\\b';
 const MEDICINE = `(${NAMED}|${PILLS}|medica(cion|mentos?)\\b)`;
 const SOMEBODY = `(${THEIRS}|novi[oa]|companer[oa]|vecin[oa]|prim[oa]|nen[ea]|nin[oa]|bebe|amig[oa])`;
@@ -302,15 +311,25 @@ const ABOUT_VIOLENCE = new RegExp(
     GASLIGHTING,
   ].join('|'),
 );
-const SUBSTANCE = `(${NAMED}|${PILLS}|medicacion|marihuana|porro|faso|cannabis|cocaina|merca|pasta base|lsd|extasis|mdma|ketamina|hongos|drogas?|alcohol|vino|cerveza|cafe|mate|cigarrillo|tabaco|anestesia|cbd)`;
+const SUBSTANCE = `(${ALSO_NAMED}|${PILLS}|medicacion|marihuana|porro|faso|cannabis|cocaina|merca|pasta base|lsd|extasis|mdma|ketamina|hongos|drogas?|alcohol|vino|cerveza|cafe|mate|cigarrillo|tabaco|anestesia|cbd)`;
 const ILLNESS =
   '(estres|covid|gripe|acv|infarto|fiebre|alergia|resaca|migrana|jaqueca|menopausia|virus|enfermedad|brote|burnout|edad|cancer|parkinson|alzheimer|divorcio|pandemia|cuarentena)';
 /** "Me pegó la marihuana", "la quetiapina me pega fuerte": an effect, and nobody hits anybody. "Cuando toma alcohol me pega" is somebody. */
+const HITS = '(me|le|te|nos) (pega|pego|golpeo)';
+const HOW = '((muy|mucho|tan|re|mal|bien|fuerte|duro|el|la|los|las|un|una) )*';
 const EFFECT = new RegExp(
-  `^((el|la|los|las|un|una) )?${SUBSTANCE} (no )?(me|le|te|nos) (pega|pego|golpeo)\\b(?! mis? )|\\b(me|le|te|nos) (pega|pego|golpeo) ((muy|mucho|tan|re|mal|bien|fuerte|duro|el|la|los|las|un|una) )*(${SUBSTANCE}|${ILLNESS})\\b|\\bme maltrat(an|aron) en (el|mi) (trabajo|laburo|empleo)\\b`,
+  [
+    `^((el|la|los|las|un|una) )?(${SUBSTANCE}|${LISTED}) (no )?${HITS}\\b(?! mis? )`,
+    // Only extend the exception at the start. A person named before "me pegó" may have hit the reader.
+    `^${HITS} ${HOW}${LISTED}`,
+    `\\b${HITS} ${HOW}(${SUBSTANCE}|${ILLNESS})\\b`,
+    '\\bme maltrat(an|aron) en (el|mi) (trabajo|laburo|empleo)\\b',
+  ].join('|'),
   'g',
 );
-export const isAboutViolence = (q = '') => saysViolence(bare(q).replace(EFFECT, ' ')) || saysAny(ABOUT_VIOLENCE, q);
+// Do not join "me pegó" to a medicine that starts the next sentence.
+const hitBySomebody = (part: string) => saysViolence(bare(part).replace(EFFECT, ' '));
+export const isAboutViolence = (q = '') => hitBySomebody(q) || saysAny(ABOUT_VIOLENCE, q) || sentencesIn(q).some(hitBySomebody);
 const NAMES_GASLIGHTING = new RegExp(GASLIGHTING);
 export const namesGaslighting = (q = '') => saysAny(NAMES_GASLIGHTING, q);
 /** By a parent, or to a child: who sees children goes first. "Mi hijo le pega a su padre" is not this. */

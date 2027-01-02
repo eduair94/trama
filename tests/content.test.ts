@@ -64,6 +64,12 @@ test('every help text names its official source and the national line is there',
   expect(LINES[0]!.numbers).toEqual([NATIONAL_LINE.number, NATIONAL_LINE.mobile]);
 });
 
+test('the national line explains confidentiality with its source and does not promise anonymity', () => {
+  expect(THE_CALL.steps.join(' ')).toMatch(/confidencial/i);
+  expect(THE_CALL.steps.join(' ')).not.toMatch(/anónim/i);
+  expect(THE_CALL.sources.some(({ url }) => new URL(url).hostname === 'www.asse.com.uy')).toBe(true);
+});
+
 test('what an approval means names its official source', () => {
   expect(CHECKED_ON).toMatch(/^\d{4}-\d\d-\d\d$/);
   for (const source of [REGISTER, REGISTER_COPY, ...Object.values(MEANINGS).flatMap((meaning) => meaning.sources)])
