@@ -316,6 +316,31 @@ test('the box of the header sees danger in all that was typed, and takes anythin
     POST(new Request('https://trama.invalid/api/buscar', { method: 'POST', body, headers: { origin: 'https://trama.invalid' } }));
   const long = await type(JSON.stringify({ q: `${'palabra '.repeat(15)}suicidio` }));
   expect(await long.json()).toMatchObject({ help: true });
+  // The alert alone is not enough if the results still lead to a medicine.
+  const prefix = 'clonazepam '.repeat(9);
+  const urgent = await type(JSON.stringify({ q: `${prefix}tomé de más clonazepam` }));
+  const { found } = await urgent.json();
+  const paths = found.map(({ href }: { href: string }) => href);
+  expect(paths[0]).toBe('/ayuda');
+  expect(new Set(paths).size).toBe(paths.length);
+  expect(paths.length).toBeLessThanOrEqual(8);
+  expect(paths).toContain('/que-hacer/consumio-de-mas');
+  expect(paths).not.toContain('/tratamientos/medicamentos');
+  const late = 'Estuve preguntando por la psicoterapia de mi madre y vivimos lejos del centro de salud. Ahora me quiero morir';
+  const indexed = await type(JSON.stringify({ q: late }));
+  expect((await indexed.json()).found[0].href).toBe('/ayuda');
+  // The phone is also shown for ordinary personal questions. Only danger changes what Enter opens.
+  const ending = ' soy una carga';
+  const atLimit = 'a'.repeat(300 - ending.length) + ending;
+  const answers = await Promise.all(
+    [atLimit, '¿Cómo me atiendo con mi prestador?', 'me quiero morri', atLimit].map(async (q) =>
+      (await type(JSON.stringify({ q }))).json(),
+    ),
+  );
+  expect(answers.map(({ urgent }) => Boolean(urgent))).toEqual([true, false, true, true]);
+  expect(answers[1].help).toBe(true);
+  expect(answers[2].instead).toBeUndefined();
+  expect(answers[0]).toEqual(answers[3]);
   // With a letter wrong something is found: the help line stays, and it says for which words.
   for (const [q, instead] of [
     ['sucidio', 'suicidio'],
@@ -326,6 +351,23 @@ test('the box of the header sees danger in all that was typed, and takes anythin
   expect(ask('search', { query: 'sucidio' })).toHaveProperty('help_first');
   expect(ask('search', { query: 'deprecion' })).toHaveProperty('help_first');
   for (const body of ['null', '{', '[]']) expect(await (await type(body)).json()).toEqual({ help: false, found: [] });
+});
+
+test('long questions with several misspellings stay within the search budget', async () => {
+  const { POST } = await import('@/app/api/buscar/route');
+  const ask = (q: string) => POST(new Request('https://trama.invalid/api/buscar', { method: 'POST', body: JSON.stringify({ q }) }));
+  const q = 'anciedad pregunat respesuta dolro palabar deprecion burnaut insomio';
+  await ask(q);
+  const start = performance.now();
+  for (let i = 0; i < 10; i++) {
+    const response = await ask(`¿Cómo puedo pedir por ${q} en la consulta ${i}?`);
+    const { found, instead } = await response.json();
+    expect(found.length).toBeGreaterThan(0);
+    expect(instead).toContain('ansiedad');
+  }
+  const each = (performance.now() - start) / 10;
+  console.log(`finder: ${each.toFixed(1)} ms each`);
+  expect(each).toBeLessThan(100);
 });
 
 test('from the search box every page opens at its top, and is there once', () => {

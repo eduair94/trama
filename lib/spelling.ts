@@ -38,22 +38,31 @@ function distance(one: string, other: string, most: number) {
 /** A short word with a letter changed is another word: "carrera" is not "cabrera", nor "preso" is "precio". */
 const allowed = (length: number) => (length < 7 ? 0 : length < 9 ? 1 : 2);
 
+/** Keep the first spelling of each sound, in vocabulary order. Only published words belong in this index. */
+export function bySound(known: Iterable<string>) {
+  const first = new Map<string, string>();
+  for (const word of known) {
+    const sound = soundOf(word);
+    if (!first.has(sound)) first.set(sound, word);
+  }
+  return first;
+}
+type Known = Iterable<string> | Map<string, string>;
+const sounds = (known: Known) => (known instanceof Map ? known : bySound(known));
+
 /** The word of `known` that sounds the same. Of two or three letters there are too many. */
-export function sameSound(word: string, known: Iterable<string>) {
+export function sameSound(word: string, known: Known) {
   if (word.length < 4) return undefined;
-  const sound = soundOf(word);
-  for (const candidate of known) if (soundOf(candidate) === sound) return candidate;
-  return undefined;
+  return sounds(known).get(soundOf(word));
 }
 
 /** The word of `known` with the fewest letters to mend, which has to begin with the same sound. Between two as close, the one that comes first. */
-export function nearest(word: string, known: Iterable<string>) {
+export function nearest(word: string, known: Known) {
   const sound = soundOf(word);
   let least = allowed(sound.length) + 1;
   let best: string | undefined;
-  for (const candidate of known) {
+  for (const [heard, candidate] of sounds(known)) {
     if (least <= 1) break;
-    const heard = soundOf(candidate);
     if (heard[0] !== sound[0]) continue;
     const most = Math.min(least - 1, allowed(heard.length));
     const off = distance(sound, heard, most);

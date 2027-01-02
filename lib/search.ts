@@ -29,14 +29,14 @@ import { NEEDS } from './apps';
 import { allArticles, articlePath, articlesVersion, labelOf } from './articles';
 import { AREAS, whereOf as whereGiven } from './benefits';
 import { pathOf } from './concerns';
-import { lone, withFilters } from './filters';
+import { lone, withFilters, wordsFrom } from './filters';
 import { JOB_KINDS, PROFESSIONS } from './jobs';
 import { PAGES, type PagePath } from './pages';
 import { placePath } from './practice';
 import { addressOf as psychiatristsAt, DEPARTMENTS, PSYCHIATRISTS, TOWNS } from './psychiatrists';
 import { addressOf as servicesAt, FILTER_PAGES, KINDS, sentenceOf, titleOf, wordsIn } from './services';
 import { guidePath } from './situations';
-import { nearest, oneAway, sameSound } from './spelling';
+import { bySound, nearest, oneAway, sameSound } from './spelling';
 import { findStories } from './stories';
 import { synthesisPath } from './syntheses';
 import { clip, plain } from './text';
@@ -99,8 +99,12 @@ const textsIn = (content: unknown): string[] =>
 /** Letters and numbers, with a space before each word: " centro diurno ". */
 const comparable = (text: string) => ` ${plain(text).replace(/[^a-z0-9]+/g, ' ')} `;
 /** The other names of the index from A to Z are as good as its title. */
-const namesOf = (href: string) =>
-  Object.entries(ALSO_NAMED).flatMap(([address, names]) => (address.replace(/#.*/, '') === href ? names : []));
+const otherNames = new Map<string, string[]>();
+for (const [address, names] of Object.entries(ALSO_NAMED)) {
+  const href = address.replace(/#.*/, '');
+  otherNames.set(href, [...(otherNames.get(href) ?? []), ...names]);
+}
+const namesOf = (href: string) => otherNames.get(href) ?? [];
 /** `also`: another title of the same page, such as the one that search engines show. */
 const entry = (group: Group, href: string, title: string, text: string | undefined, rest = '', also = ''): Entry => ({
   group,
@@ -264,9 +268,42 @@ function articleEntries() {
   }
   return articles;
 }
-const all = () => [...(entries ??= build()), ...articleEntries().entries];
+// Short words match whole tokens. Longer words need at least the first four letters, even for a synonym.
+const prefix = (word: string) => word.slice(0, 4);
+function indexOf(list: Entry[]) {
+  const prefixes = new Map<string, Entry[]>();
+  const order = new Map(list.map((one, at) => [one, at]));
+  for (const one of list) {
+    const keys = new Set(one.parts.join(' ').split(' ').filter(Boolean).map(prefix));
+    for (const key of keys) {
+      const matches = prefixes.get(key) ?? [];
+      matches.push(one);
+      prefixes.set(key, matches);
+    }
+  }
+  return { list, prefixes, order, pages: Map.groupBy(list, (one) => one.href) };
+}
+let catalog: { version: string; index: ReturnType<typeof indexOf> } | undefined;
+function current() {
+  const { version, entries: latest } = articleEntries();
+  if (catalog?.version !== version) catalog = { version, index: indexOf([...(entries ??= build()), ...latest]) };
+  return catalog.index;
+}
+/** Keep the original order for ties. The score still checks the whole word or phrase in each part. */
+function candidates(words: string[]) {
+  const { prefixes, order } = current();
+  const matches = new Set<Entry>();
+  for (const word of words)
+    for (const option of [stem(word), ...alsoCalled(word)])
+      for (const one of prefixes.get(prefix(option.split(' ', 1)[0]!)) ?? []) matches.add(one);
+  return [...matches].sort((a, b) => order.get(a)! - order.get(b)!);
+}
+const pagesAt = (hrefs: string[]) => {
+  const { pages } = current();
+  return hrefs.flatMap((href) => pages.get(href) ?? []);
+};
 /** What the site calls one of its pages. */
-export const titleOfPage = (href: string) => all().find((one) => one.href === href)?.title;
+export const titleOfPage = (href: string) => current().pages.get(href)?.[0]?.title;
 const shown = ({ href, title, text }: Entry): Found => ({ href, title, text });
 
 /** In the title, in the summary, in the rest. A word that only means nearly the same counts less than any of them. */
@@ -283,19 +320,19 @@ interface Part {
   group: Group;
   found: Found[];
   /** Where the rest is, when it does not come here. */
-  more?: { href: string; total: number };
+  more?: { href: string; total: number; unseen: number };
 }
 /**
  * How much of its name was typed, from 0 to 1: with every word in two titles, the one that says nothing else goes first.
  * The address counts as a name: it is shorter than a title made for search engines.
  */
-const named = ({ href, title }: Entry, words: string[]) =>
+const named = ({ href, title }: Entry, stems: string[]) =>
   Math.max(
     ...[title, href.slice(href.lastIndexOf('/'))].map((name) => {
       const parts = comparable(name)
         .split(' ')
         .filter((part) => part && !isEmpty(part));
-      return parts.filter((part) => words.some((word) => inside(` ${part} `, stem(word)))).length / Math.max(1, parts.length);
+      return parts.filter((part) => stems.some((word) => inside(` ${part} `, word))).length / Math.max(1, parts.length);
     }),
   );
 
@@ -310,15 +347,23 @@ export interface Answer {
 }
 
 const STORIES = 5;
+/** A link to a filtered list must open the same results that we count here. */
+export const listWords = (words: string[]) => wordsFrom(words.join(' '))?.trimEnd() ?? '';
 /** The news that have every word. In a title they are worth the same as in any other title. */
 function newsWith(words: string[]) {
-  const { stories, total } = findStories({ words: words.join(' '), size: STORIES });
+  const query = words.join(' ');
+  const { stories, total } = findStories({ words: query, size: STORIES });
   const inTitle = stories.some(({ title }) => words.every((word) => inside(comparable(title), stem(word))));
   const part: Part = {
     group: 'noticias',
     found: stories.map(({ slug, title, summary }) => ({ href: `/noticias/${slug}`, title, text: summary })),
-    ...(total > STORIES && { more: { href: withFilters('/noticias', { q: words.join(' ') }), total } }),
   };
+  if (total > STORIES) {
+    // The list accepts fewer characters. Count its results without dropping words from the original search.
+    const q = listWords(words);
+    const linked = q === query ? total : findStories({ words: q, size: 1 }).total;
+    part.more = { href: withFilters('/noticias', { q }), total: linked, unseen: total - stories.length };
+  }
   return { part, total, worth: words.length * WORTH[inTitle ? 0 : 2]! };
 }
 
@@ -331,17 +376,16 @@ const TAKEN = /sobredosis|pastilla|medicament|remedios|envenen|intoxic|consum|dr
 /** For somebody who may be in danger: where to call, who sees people, what to know. */
 function whoHelps(q: string): Part[] {
   const worth = (one: Entry) => HELP_WORDS.reduce((sum, word) => sum + worthOf(one, word), 0);
-  const about = all().filter((one) => worthOf(one, HELP_WORDS[0]!) > 0);
+  const about = candidates([HELP_WORDS[0]!]).filter((one) => worthOf(one, HELP_WORDS[0]!) > 0);
   const best = (group: Group) => about.filter((one) => one.group === group).sort((a, b) => worth(b) - worth(a));
-  const pages = (hrefs: string[]) => hrefs.flatMap((href) => all().filter((one) => one.href === href));
   return [
-    { group: 'paginas' as const, found: pages(['/ayuda']) },
+    { group: 'paginas' as const, found: pagesAt(['/ayuda']) },
     { group: 'servicios' as const, found: best('servicios') },
     {
       group: 'temas' as const,
       found: [
         ...new Set([
-          ...pages(TAKEN.test(plain(q)) || saysTooMuch(q) ? [...KNOW_FIRST, guidePath({ slug: 'consumio-de-mas' })] : KNOW_FIRST),
+          ...pagesAt(TAKEN.test(plain(q)) || saysTooMuch(q) ? [...KNOW_FIRST, guidePath({ slug: 'consumio-de-mas' })] : KNOW_FIRST),
           ...best('temas'),
         ]),
       ],
@@ -358,11 +402,11 @@ export const isNotNow = (href: string) =>
   NOT_NOW.test(href) || (href.startsWith('/temas/') && articleEntries().medicines.has(href.split('#')[0]!));
 
 /** Words as they are written, by how they are compared. Of two ways to write one, the first. */
-type Words = Map<string, string>;
-function written(words: Iterable<string>): Words {
-  const known: Words = new Map();
+type Words = ReturnType<typeof written>;
+function written(words: Iterable<string>) {
+  const known = new Map<string, string>();
   for (const word of words) if (!known.has(plain(word))) known.set(plain(word), word);
-  return known;
+  return { known, sounds: bySound(known.keys()) };
 }
 const CRISIS = written(CRISIS_WORDS);
 /** The words of the titles: those of the subjects, the most used before, and apart the names of people. */
@@ -372,7 +416,7 @@ function knownWords() {
   if (vocabulary?.version !== version) {
     const times = new Map<string, number>();
     const people = new Set<string>();
-    for (const { group, href, title } of all())
+    for (const { group, href, title } of current().list)
       for (const word of [title, ...namesOf(href)]
         .join(' ')
         .toLowerCase()
@@ -393,19 +437,21 @@ function knownWords() {
 function meant(word: string) {
   if (isOrdinary(word)) return undefined;
   const { subjects, people } = knownWords();
-  const from = (words: Words, find: (word: string, known: string[]) => string | undefined) => {
-    const found = find(word, [...words.keys()]);
-    return found && words.get(found);
+  const from = ({ known, sounds }: Words, find: typeof sameSound) => {
+    const found = find(word, sounds);
+    return found && known.get(found);
   };
-  return (
-    from(CRISIS, sameSound) ?? from(subjects, sameSound) ?? from(CRISIS, oneAway) ?? from(subjects, nearest) ?? from(people, sameSound)
-  );
+  const crisis = () => {
+    const found = oneAway(word, [...CRISIS.known.keys()]);
+    return found && CRISIS.known.get(found);
+  };
+  return from(CRISIS, sameSound) ?? from(subjects, sameSound) ?? crisis() ?? from(subjects, nearest) ?? from(people, sameSound);
 }
 /** What was typed, with the words that nothing has changed for the ones that were meant. Nothing when there are none. */
 function mended(q: string) {
   const mends = new Map<string, string>();
   for (const word of tellingOf(q)) {
-    if (all().some((candidate) => worthOf(candidate, word)) || findStories({ words: word, size: 1 }).total) continue;
+    if (candidates([word]).some((candidate) => worthOf(candidate, word)) || findStories({ words: word, size: 1 }).total) continue;
     const right = meant(word);
     if (right) mends.set(word, right);
   }
@@ -446,7 +492,7 @@ function joined(before: Part[], after: Part[]): Part[] {
  */
 function withWhoSeesThem(q: string, answer: Answer): Answer {
   if (!isAboutViolence(q)) return answer;
-  const pages = (hrefs: string[]) => hrefs.flatMap((href) => all().filter((one) => one.href === href)).map(shown);
+  const pages = (hrefs: string[]) => pagesAt(hrefs).map(shown);
   const whose = isAboutAChild(q) ? 'child' : isAboutAnElder(q) ? 'elder' : undefined;
   const seen: Part = { group: 'servicios', found: pages(whoSeesThem(whose).map(({ slug }) => `/servicios/${slug}`)) };
   const known: Part = { group: 'lecturas', found: pages([NOT_ONLY_BLOWS]) };
@@ -478,7 +524,7 @@ function answerTo(q: string): Answer {
     ...others.filter(({ group }) => !help.some((part) => part.group === group)),
   ];
   // The news left for their own page count too.
-  const unseen = together.reduce((sum, { found, more }) => sum + (more ? more.total - found.length : 0), 0);
+  const unseen = together.reduce((sum, { more }) => sum + (more?.unseen ?? 0), 0);
   return { groups: together, total: together.reduce((sum, { found }) => sum + found.length, unseen), nearly: nearly && !danger };
 }
 
@@ -501,16 +547,17 @@ function searchWords(q: string): Answer {
   const scoreOf = (candidate: Entry) => {
     const worth = words.map((word) => worthOf(candidate, word));
     const has = worth.filter(Boolean).length;
-    return { ...candidate, has, worth: worth.reduce((sum, one) => sum + one, 0) + (has && WORTH[0]! * named(candidate, words)) };
+    return { ...candidate, has, worth: worth.reduce((sum, one) => sum + one, 0) };
   };
-  const scored = all()
-    .filter(({ href }) => !isForLater(href, q))
-    .map(scoreOf);
+  const possible = candidates(words);
+  const scored = possible.filter(({ href }) => !isForLater(href, q)).map(scoreOf);
   const news = newsWith(words);
-  const most = Math.max(...scored.map(({ has }) => has));
+  const most = Math.max(0, ...scored.map(({ has }) => has));
   const nearly = !news.total && most > 0 && most < words.length;
+  const stems = words.map(stem);
   const best = scored
     .filter(({ has }) => has > 0 && has === (nearly ? most : words.length))
+    .map((one) => ({ ...one, worth: one.worth + WORTH[0]! * named(one, stems) }))
     .sort((a, b) => b.worth - a.worth || a.title.localeCompare(b.title, 'es'));
 
   const parts = ORDER.flatMap((group): { part: Part; worth: number }[] => {
@@ -518,9 +565,7 @@ function searchWords(q: string): Answer {
     const own = best.filter((one) => one.group === group);
     return own.length ? [{ worth: own[0]!.worth, part: { group, found: own.map(shown) } }] : [];
   });
-  const later = all()
-    .filter(({ href }) => isForLater(href, q))
-    .filter((candidate) => scoreOf(candidate).has === words.length);
+  const later = possible.filter(({ href }) => isForLater(href, q)).filter((candidate) => scoreOf(candidate).has === words.length);
   const groups = parts.sort((a, b) => b.worth - a.worth).map(({ part }) => part);
   return {
     groups: later.length ? joined(groups, [{ group: 'paginas', found: later.map(shown) }]) : groups,

@@ -50,14 +50,15 @@ const queryOf = (words: string[]) =>
 const TALK = 0.3;
 const weightOf = (word: string) =>
   get('SELECT 1 FROM passages_fts WHERE passages_fts MATCH ? LIMIT 1', `{title} : (${queryOf([word])})`) ? 1 : TALK;
+const weighted = (word: string) => ({ weight: weightOf(word), options: [word.length > 3 ? root(word) : word, ...alsoCalled(word)] });
 /** How much of the words it has, from 0 to 1. SQLite likes one rare word in a short piece more than all of them in a long one. */
-const shareOf = ({ title, heading, text }: Row, words: Map<string, number>) => {
+const shareOf = ({ title, heading, text }: Row, words: ReturnType<typeof weighted>[]) => {
   const said = ` ${plain(`${title} ${heading} ${text}`).replace(/[^a-z0-9]+/g, ' ')} `;
   const has = (word: string) => said.includes(word.length > 3 ? ` ${word}` : ` ${word} `);
   let [found, whole] = [0, 0];
-  for (const [word, weight] of words) {
+  for (const { weight, options } of words) {
     whole += weight;
-    if ([word.length > 3 ? root(word) : word, ...alsoCalled(word)].some(has)) found += weight;
+    if (options.some(has)) found += weight;
   }
   return found / whole;
 };
@@ -94,14 +95,18 @@ const CANDIDATES = 150;
 export function findPassages(q: string, limit = 8, each = 2): Passage[] {
   const words = tellingOf(q, 12);
   if (!words.length) return [];
+  // Rank the index alone before fetching text and sources. The index job writes both tables in one transaction.
   const rows = all<Row>(
-    `SELECT p.id, p.path, r.title, p.heading, p.anchor, p.text, p.sources, bm25(passages_fts, 5, 4, 1) rank
-     FROM passages_fts JOIN passages p ON p.id = passages_fts.rowid JOIN pages_read r ON r.path = p.path
-     WHERE passages_fts MATCH ? ORDER BY rank LIMIT ?`,
+    `SELECT p.id, p.path, r.title, p.heading, p.anchor, p.text, p.sources, best.rank
+     FROM (SELECT rowid, bm25(passages_fts, 5, 4, 1) rank FROM passages_fts
+           WHERE passages_fts MATCH ? ORDER BY rank, rowid LIMIT ?) best
+     JOIN passages p ON p.id = best.rowid JOIN pages_read r ON r.path = p.path
+     ORDER BY best.rank, p.id`,
     queryOf(words),
     CANDIDATES,
   );
-  const weights = new Map(words.map((word) => [word, weightOf(word)]));
+  if (!rows.length) return [];
+  const weights = words.map(weighted);
   const taken = new Map<string, number>();
   const best = rows.map((row) => ({ ...row, rank: row.rank * shareOf(row, weights) })).sort((a, b) => a.rank - b.rank);
   const found = best.filter(({ path }) => {
