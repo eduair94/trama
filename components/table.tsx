@@ -106,6 +106,9 @@ export function Table({
   const lines = table.getRowModel().rows;
   const cards = columns.length > 2;
   const side = (column: number) => (columns[column]!.text || !column ? 'text-left' : 'text-right');
+  /** The space beside a text: less between many columns, so that they fit before they turn into cards. */
+  const room = (column: number) =>
+    columns.length < SOME ? 'px-4' : cx(column ? 'pl-2.5' : 'pl-4', column < columns.length - 1 ? 'pr-2.5' : 'pr-4');
   const more = () => {
     flushSync(() => setSeen(seen + first));
     // The button may be gone: whoever uses the keyboard goes on from the first of the new rows.
@@ -154,7 +157,8 @@ export function Table({
                           type="button"
                           onClick={column.getToggleSortingHandler()}
                           className={cx(
-                            'flex min-h-11 w-full cursor-pointer items-center gap-1.5 px-4 py-2 font-bold hover:bg-tint hover:text-link',
+                            'flex min-h-11 w-full cursor-pointer items-center gap-1.5 py-2 font-bold hover:bg-tint hover:text-link',
+                            room(index),
                             sorted && 'text-link',
                             side(index) === 'text-right' && 'justify-end text-right',
                             side(index) === 'text-left' && 'text-left',
@@ -165,7 +169,7 @@ export function Table({
                           <Arrow aria-hidden="true" className={cx('size-4 shrink-0', !sorted && 'text-muted')} />
                         </button>
                       ) : (
-                        <span className="block px-4 py-2.5 font-bold carded:wrap-anywhere">{columns[index]!.label}</span>
+                        <span className={cx('block py-2.5 font-bold carded:wrap-anywhere', room(index))}>{columns[index]!.label}</span>
                       )}
                     </th>
                   );
@@ -194,7 +198,8 @@ export function Table({
                 {cells.map((cell, index) => {
                   const { label } = columns[index]!;
                   const look = cx(
-                    'px-4 align-baseline group-hover/row:bg-tint/50',
+                    'align-baseline group-hover/row:bg-tint/50',
+                    room(index),
                     detail ? 'pt-3 pb-1' : 'py-3',
                     place > 0 && 'border-t border-hair',
                     side(index),
