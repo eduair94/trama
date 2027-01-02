@@ -3,6 +3,7 @@ import { Subscribe } from '@/components/chrome';
 import { Filters } from '@/components/filters';
 import { StoryList } from '@/components/story';
 import { Body, Heading, Inside } from '@/components/ui';
+import { articlePath, articlesAbout } from '@/lib/articles';
 import { chosenFrom, given, listOf, withFilters, type Question } from '@/lib/filters';
 import { staticMetadata } from '@/lib/metadata';
 import type { Search } from '@/lib/requests';
@@ -38,6 +39,9 @@ export default async function Professionals({ searchParams }: { searchParams: Se
   const { tipo } = await searchParams;
   const filters = given({ tipo: chosenFrom(tipo, PROFESSIONAL_TOPICS) });
   const topics = listOf(filters.tipo);
+  const articles = articlesAbout('/profesionales').map(
+    ({ slug, heading, description }) => [articlePath(slug), heading, description] as const,
+  );
   const { stories, total } = findStories({ topics: topics.length ? topics : PROFESSIONAL_TOPICS, size: 40 });
   return (
     <>
@@ -45,7 +49,7 @@ export default async function Professionals({ searchParams }: { searchParams: Se
         <p>Normativa, investigación con autores en Uruguay, llamados y cursos. Con enlace directo al documento.</p>
       </Heading>
       <Body>
-        <Doors level={2} doors={DOORS} three className="mb-5" />
+        <Doors level={2} doors={[...DOORS, ...articles]} three className="mb-5" />
         <Filters
           action="/profesionales"
           filters={filters}

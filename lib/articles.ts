@@ -14,6 +14,7 @@ export const CATEGORIES = {
   derechos: { label: 'Trabajo, estudio y derechos', about: 'Qué dicen las normas de Uruguay y dónde reclamar.' },
   medicacion: { label: 'Medicación', about: 'Qué dicen los prospectos oficiales. Nunca dosis ni indicaciones.' },
   datos: { label: 'Datos', about: 'Cifras oficiales y cómo leerlas.' },
+  profesionales: { label: 'Para profesionales', about: 'Para quien atiende: qué preguntar, qué se probó y qué falta saber.' },
 } as const;
 export type Category = keyof typeof CATEGORIES;
 /** The words for one that a version of the site before it does not know yet. */
