@@ -199,7 +199,7 @@ export function Finder({ className }: { className?: string }) {
                       onClick={(event) => {
                         if (!isElsewhere(event)) leave(way);
                       }}
-                      className="block rounded-control px-3 py-2 wrap-anywhere data-highlighted:bg-tint"
+                      className="block min-h-11 rounded-control px-3 py-2 wrap-anywhere data-highlighted:bg-tint"
                     >
                       <span className="block font-display font-bold text-link">{way.title}</span>
                       {way.text && <span className="line-clamp-2 text-small text-muted">{way.text}</span>}

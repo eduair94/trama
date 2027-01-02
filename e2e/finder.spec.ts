@@ -145,6 +145,9 @@ test('a late sign with a typo replaces the previous suggestions even when the co
   await expect(rows(page).first()).toHaveAttribute('href', '/ayuda');
   await failed;
   await expect(rows(page).first()).toHaveAttribute('href', '/ayuda');
+  const more = rows(page).filter({ hasText: 'Ver todo lo que encontramos' });
+  await expect(more).toBeVisible();
+  expect((await more.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await box(page).press('Enter');
   await expect(page).toHaveURL(/\/ayuda$/);
 });
