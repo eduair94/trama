@@ -1,4 +1,5 @@
 import { MoreToRead } from '@/components/articles/list';
+import { Told } from '@/components/medicine';
 import { HelpBox, PageIndex, Report } from '@/components/blocks';
 import { CatalogBox, GapLinks, WorkList } from '@/components/research';
 import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Section, Small, Sources } from '@/components/ui';
@@ -26,7 +27,9 @@ const Entry = ({ gap }: { gap: Gap }) => (
     <div className="max-w-text space-y-4">
       {gap.why.map((fact) => (
         <div key={fact.text} className="stack">
-          <p>{fact.text}</p>
+          <p>
+            <Told>{fact.text}</Told>
+          </p>
           <Sources sources={[fact.source]} />
         </div>
       ))}
@@ -44,7 +47,9 @@ const Entry = ({ gap }: { gap: Gap }) => (
             );
           })}
         />
-        <p>{gap.found}</p>
+        <p>
+          <Told>{gap.found}</Told>
+        </p>
       </div>
       <div className="stack">
         <h4 className="font-bold">Qué falta</h4>

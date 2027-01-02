@@ -102,7 +102,7 @@ export function piecesOf(html: string): { title: string; pieces: Piece[] } {
     // The mark of a source in a page of /temas: a number that leads to the list at its end.
     const mark = name === 'a' && /^#fuente-[a-z0-9-]+$/.exec(element.attr('href') ?? '')?.[0];
     const proof = mark ? main.find(mark).find('a').first() : element;
-    if (name === 'a' && /\bexternal\b/.test(proof.attr('rel') ?? '')) {
+    if (name === 'a' && /\bexternal\b/.test(proof.attr('rel') ?? '') && proof.attr('data-aside') === undefined) {
       const url = proof.attr('href')!;
       const words = tidy(proof.text());
       if (words && !current.sources.some((source) => source.url === url)) current.sources.push({ name: words, url });

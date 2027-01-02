@@ -1,5 +1,5 @@
 import { Bars } from '@/components/bars';
-import { HelpBox } from '@/components/blocks';
+import { HelpBox, Ways } from '@/components/blocks';
 import { Table } from '@/components/table';
 import { Box, Bullets, Columns, Details, Heading, Inside, JsonLd, Outside, Section } from '@/components/ui';
 import { ATTEMPTS, SUICIDE_BY_AGE_2025, SUICIDE_DEATHS, VITAL_STATISTICS } from '@/content/series';
@@ -67,6 +67,7 @@ export default function Data() {
                 Fuente: <Outside href={VITAL_STATISTICS.url}>{VITAL_STATISTICS.name}</Outside>.
               </p>
             </Box>
+            <Ways title="Otras cifras" ways={[['/datos/inversion', 'Cuánto destina el Estado a la salud mental']]} />
             <HelpBox />
           </>
         }

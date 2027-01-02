@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Save } from '@/components/account';
+import { AboutMedicineLinks, asItIs, tellingMedicines } from '@/components/medicine';
 import { HelpBox, ReadingLevel, Report, Unknowns, Ways } from '@/components/blocks';
 import { Claims, kindOf, NotAdvice, StoryList, StorySources } from '@/components/story';
 import { Body, Box, Columns, Day, Details, Footnote, Heading, Inside, JsonLd, Section, Small } from '@/components/ui';
@@ -42,6 +43,9 @@ export default async function StoryPage({ params, searchParams }: Props) {
   const claims = storyClaims(story.id);
   const process = PROCESSES.find((candidate) => candidate.slug === story.process);
   const { label } = TOPICS[story.topic];
+  const texts = forPros ? story.pro : story.plain;
+  // A delicate story may tell of a death: no page about a medicine hangs from it.
+  const { tell, some } = isDelicate(story.sensitive) ? { tell: asItIs, some: false } : tellingMedicines(texts);
   const others = findStories({ topics: [story.topic], size: 4 }).stories.filter((other) => other.id !== story.id);
   return (
     <>
@@ -99,10 +103,11 @@ export default async function StoryPage({ params, searchParams }: Props) {
       >
         <ReadingLevel path={path} forPros={forPros} />
         <div className="prose mt-5">
-          {(forPros ? story.pro : story.plain).map((text) => (
-            <p key={text}>{text}</p>
+          {texts.map((text) => (
+            <p key={text}>{tell(text)}</p>
           ))}
         </div>
+        {some && <AboutMedicineLinks />}
         <div className="mt-4">
           <Save story={story} path={path} />
         </div>

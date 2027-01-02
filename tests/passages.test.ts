@@ -163,3 +163,14 @@ describe('the job that reads them', () => {
     expect(found.indexOf('/que-hacer/recaida#ahora')).toBe(2);
   });
 });
+
+test('a link to read more about a medicine is not a source of what the page says', () => {
+  const { pieces } = piecesOf(
+    page(
+      'Guía',
+      `<section><h2 id="a">Litio</h2><p>El <a href="https://medlineplus.gov/x" rel="noopener external" data-aside="true">litio</a> está en <a href="https://www.gub.uy/y" rel="noopener external">la lista</a>.</p></section>`,
+    ),
+  );
+  expect(pieces.flatMap(({ sources }) => sources.map(({ url }) => url))).toEqual(['https://www.gub.uy/y']);
+  expect(pieces.map(({ text }) => text).join(' ')).toContain('litio');
+});

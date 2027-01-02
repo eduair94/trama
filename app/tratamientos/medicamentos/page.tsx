@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { Bars } from '@/components/bars';
 import { Report } from '@/components/blocks';
 import { Filters } from '@/components/filters';
+import { MedicineLink, priceCell } from '@/components/medicine';
 import { NotAdvice } from '@/components/story';
-import { Table, type Cell } from '@/components/table';
+import { Table, type Row } from '@/components/table';
 import { Box, Bullets, Columns, Day, Footnote, Heading, Inside, Outside, Section, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, FORMULARY, LIST, LOCAL_USE, MEDICINES, NO_COUNT, TWO_COUNTS, USE } from '@/content/medicines';
 import { MEANINGS } from '@/content/treatments';
@@ -12,7 +13,6 @@ import {
   addressOf,
   filtersFrom,
   findMedicines,
-  groupKeys,
   GROUPS,
   LEVELS,
   medicineBySlug,
@@ -21,6 +21,7 @@ import {
   SITUATIONS,
   type Medicine,
 } from '@/lib/medicines';
+import { medlineOf } from '@/lib/medicine-pages';
 import { pageMetadata } from '@/lib/metadata';
 import { newsOf, noveltyPath } from '@/lib/novelties';
 import type { Search } from '@/lib/requests';
@@ -31,42 +32,65 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return pageMetadata(MEDICINES_PATH, { index: !Object.keys(filtersFrom(await searchParams)).length });
 }
 
-const COLUMNS = [{ label: 'Medicamento', text: true }, { label: 'Registros en la lista' }, { label: 'Formulario', text: true }];
+const COLUMNS = [
+  { label: 'Medicamento', text: true },
+  { label: 'Grupo', text: true },
+  { label: 'Formulario', text: true },
+  { label: 'Registros' },
+  { label: 'Precio al Estado' },
+];
 const inSpanish = (value: number) => value.toLocaleString('es-UY');
+/** How many rows are seen at first, and how many more each time. */
+const ROWS = 20;
 
-/** Its name and what its columns do not say. */
-function Named({ medicine: { slug, name, note } }: { medicine: Medicine }) {
+/** What the columns do not say of a medicine. */
+function detailOf({ slug, note }: Medicine) {
   const [news] = newsOf(slug);
   return (
-    <>
-      {name}
-      {note && (
-        <span className="block text-small font-normal">
-          {note.text} <Outside href={note.source.url}>{note.source.name}</Outside>
-        </span>
-      )}
-      {news && (
-        <span className="block text-small font-normal">
-          Novedad: <Inside href={noveltyPath(news)}>{news.title}</Inside>
-        </span>
-      )}
-    </>
+    (note || news) && (
+      <>
+        {note && (
+          <span className="block">
+            {note.text} <Outside href={note.source.url}>{note.source.name}</Outside>
+          </span>
+        )}
+        {news && (
+          <span className="block">
+            Novedad: <Inside href={noveltyPath(news)}>{news.title}</Inside>
+          </span>
+        )}
+      </>
+    )
   );
 }
-const rowOf = (medicine: Medicine): Cell[] => [
-  { show: <Named medicine={medicine} />, value: medicine.name },
-  medicine.registers || { show: medicine.unlaunched ? 'Aprobado, pero no figura' : 'No figura', value: 0 },
-  {
-    show: medicine.formulary ? LEVELS[medicine.formulary] : 'No lo encontramos',
-    value: medicine.formulary ? LEVELS[medicine.formulary] : null,
-  },
-];
+const rowOf = (medicine: Medicine): Row => ({
+  cells: [
+    { show: <MedicineLink slug={medicine.slug}>{medicine.name}</MedicineLink>, value: medicine.name },
+    GROUPS[medicine.group],
+    {
+      show: medicine.formulary ? LEVELS[medicine.formulary] : 'No lo encontramos',
+      value: medicine.formulary ? LEVELS[medicine.formulary] : null,
+    },
+    medicine.registers || { show: medicine.unlaunched ? 'Aprobado, no figura' : 'No figura', value: 0 },
+    priceCell(medicine.slug),
+  ],
+  detail: detailOf(medicine),
+});
+/** Those without a page in MedlinePlus: most of them are not sold in the United States. */
+const WITHOUT = MEDICINES.filter(({ slug }) => !medlineOf(slug)).length;
 
 const HowToRead = () => (
   <Box title="Cómo leer la tabla">
     <dl className="space-y-3">
       <div>
-        <dt className="font-bold">Registros en la lista</dt>
+        <dt className="font-bold">El nombre</dt>
+        <dd>
+          Lleva a MedlinePlus, de la Biblioteca Nacional de Medicina de Estados Unidos. Explica para qué es, cómo se toma y sus efectos. Las
+          marcas, las dosis y los usos pueden ser otros acá. {WITHOUT} medicamentos no tienen página ahí.
+        </dd>
+      </div>
+      <div>
+        <dt className="font-bold">Registros</dt>
         <dd>
           Cuántos tiene en la lista que el MSP entregó el <Day day={LIST.day} long />. Cada concentración lleva el suyo: no cuenta marcas ni
           dice cuánto se usa.
@@ -79,6 +103,14 @@ const HowToRead = () => (
       <div>
         <dt className="font-bold">Formulario</dt>
         <dd>La lista que los prestadores tienen que cubrir. Dice quién puede indicar cada medicamento fuera de una internación.</dd>
+      </div>
+      <div>
+        <dt className="font-bold">Precio al Estado</dt>
+        <dd>
+          Lo que suele pagar en sus compras, sin IVA y con todas las concentraciones juntas. No es el precio de una farmacia. Lleva al
+          detalle en Con la tuya, otro sitio del responsable de Trama. «Ver compras» quiere decir que hay pocas compras recientes, o que sus
+          precios son muy distintos entre sí. <Inside href="/datos/inversion">Qué más compra el Estado</Inside>.
+        </dd>
       </div>
     </dl>
     <Sources sources={[LIST, ...FORMULARY, ...MEANINGS.cobertura.sources]} />
@@ -194,12 +226,16 @@ export default async function Medicines({ searchParams }: { searchParams: Search
             <Report about={MEDICINES_PATH}>avisanos</Report>.
           </p>
         )}
-        <div className="space-y-5">
-          {groupKeys.map((group) => {
-            const own = found.filter((medicine) => medicine.group === group);
-            return own.length > 0 && <Table key={group} caption={GROUPS[group]} columns={COLUMNS} rows={own.map(rowOf)} sortable />;
-          })}
-        </div>
+        {found.length > 0 && (
+          <Table
+            key={addressOf(filters)}
+            caption="Medicamentos, por orden alfabético"
+            columns={COLUMNS}
+            rows={found.map(rowOf)}
+            sortable
+            first={ROWS}
+          />
+        )}
         <Use />
         <Footnote>
           Leímos los documentos el <Day day={CHECKED_ON} long />. En 123 filas de la lista del MSP falta la sustancia, así que puede haber

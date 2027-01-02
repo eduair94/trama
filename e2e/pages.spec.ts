@@ -88,6 +88,7 @@ const PAGES = [
   '/recursos',
   '/recursos?para=datos&cuales=ingles',
   '/datos',
+  '/datos/inversion',
   '/investigacion',
   '/investigacion/que-falta',
   '/investigacion/que-se-sabe',
@@ -336,6 +337,27 @@ test.describe('nothing scrolls sideways or is cut on a phone', () => {
         await page.setViewportSize(size);
         await page.evaluate((value) => (document.documentElement.style.fontSize = value), text ?? '');
         expect.soft(await page.evaluate(sideways, 'body'), `${size.width}x${size.height}${text ? `, text at ${text}` : ''}`).toEqual([]);
+      }
+    });
+});
+
+/** From a big phone to a wide screen: a table turns into cards by the room it has, and what matters is the width just before it does. */
+const TABLE_WIDTHS = Array.from({ length: 24 }, (_, step) => 480 + step * 36);
+test.describe('a table fits in its box at every width', () => {
+  for (const path of PAGES)
+    test(path, async ({ page }) => {
+      await page.setViewportSize({ width: TABLE_WIDTHS[0]!, height: 900 });
+      await open(page, path);
+      await page.evaluate(() => document.querySelectorAll('details').forEach((closed) => (closed.open = true)));
+      for (const width of (await page.locator('table').count()) ? TABLE_WIDTHS : []) {
+        await page.setViewportSize({ width, height: 900 });
+        const wide = await page.evaluate(() =>
+          [...document.querySelectorAll('table')]
+            .map((table) => ({ table, by: Math.round(table.getBoundingClientRect().width - table.parentElement!.clientWidth) }))
+            .filter(({ by }) => by > 1)
+            .map(({ table, by }) => `${by}px wider than its box: ${table.textContent.trim().slice(0, 60)}`),
+        );
+        expect.soft([...wide, ...(await page.evaluate(sideways, 'table'))], `${width} px`).toEqual([]);
       }
     });
 });

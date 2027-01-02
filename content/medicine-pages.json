@@ -1,0 +1,1178 @@
+{
+  "readOn": "2027-01-01",
+  "medline": {
+    "amitriptilina": {
+      "id": "a682388",
+      "title": "Amitriptilina"
+    },
+    "bupropion": {
+      "id": "a695033",
+      "title": "Bupropion"
+    },
+    "citalopram": {
+      "id": "a699001",
+      "title": "Citalopram"
+    },
+    "clomipramina": {
+      "id": "a697002",
+      "title": "Clomipramina"
+    },
+    "desvenlafaxina": {
+      "id": "a608022",
+      "title": "Desvenlafaxina"
+    },
+    "dextrometorfano-con-bupropion": {
+      "id": "a622070",
+      "title": "Dextrometorfano y bupropión"
+    },
+    "duloxetina": {
+      "id": "a604030",
+      "title": "Duloxetina"
+    },
+    "escitalopram": {
+      "id": "a603005",
+      "title": "Escitalopram"
+    },
+    "esketamina": {
+      "id": "a619017",
+      "title": "Aerosol nasal de esketamina"
+    },
+    "fluoxetina": {
+      "id": "a689006",
+      "title": "Fluoxetina"
+    },
+    "fluvoxamina": {
+      "id": "a695004",
+      "title": "Fluvoxamina"
+    },
+    "gepirona": {
+      "id": "a623052",
+      "title": "Gepirona"
+    },
+    "imipramina": {
+      "id": "a682389",
+      "title": "Imipramina"
+    },
+    "levomilnacipran": {
+      "id": "a613048",
+      "title": "Levomilnacipran"
+    },
+    "mirtazapina": {
+      "id": "a697009",
+      "title": "Mirtazapina"
+    },
+    "nortriptilina": {
+      "id": "a682620",
+      "title": "Nortriptilina"
+    },
+    "paroxetina": {
+      "id": "a698032",
+      "title": "Paroxetina"
+    },
+    "sertralina": {
+      "id": "a697048",
+      "title": "Sertralina"
+    },
+    "trazodona": {
+      "id": "a681038",
+      "title": "Trazodona"
+    },
+    "venlafaxina": {
+      "id": "a694020",
+      "title": "Venlafaxina"
+    },
+    "vilazodona": {
+      "id": "a611020",
+      "title": "Vilazodona"
+    },
+    "vortioxetina": {
+      "id": "a614003",
+      "title": "Vortioxetina"
+    },
+    "zuranolona": {
+      "id": "a623048",
+      "title": "Zuranolona"
+    },
+    "aripiprazol": {
+      "id": "a603012",
+      "title": "Aripiprazol"
+    },
+    "asenapina": {
+      "id": "a610015",
+      "title": "Asenapina"
+    },
+    "brexpiprazol": {
+      "id": "a615046",
+      "title": "Brexpiprazola"
+    },
+    "cariprazina": {
+      "id": "a615050",
+      "title": "Cariprazina"
+    },
+    "clorpromazina": {
+      "id": "a682040",
+      "title": "Clorpromazina"
+    },
+    "clozapina": {
+      "id": "a691001",
+      "title": "Clozapina"
+    },
+    "flufenazina": {
+      "id": "a682172",
+      "title": "Flufenazina"
+    },
+    "haloperidol": {
+      "id": "a682180",
+      "title": "Haloperidol"
+    },
+    "iloperidona": {
+      "id": "a609026",
+      "title": "Iloperidona"
+    },
+    "lumateperona": {
+      "id": "a620014",
+      "title": "Lumateperona"
+    },
+    "lurasidona": {
+      "id": "a611016",
+      "title": "Lurasidona"
+    },
+    "milsaperidona": {
+      "id": "a626033",
+      "title": "Milsaperidona"
+    },
+    "olanzapina": {
+      "id": "a601213",
+      "title": "Olanzapina"
+    },
+    "paliperidona": {
+      "id": "a607005",
+      "title": "Paliperidona"
+    },
+    "pimavanserina": {
+      "id": "a616032",
+      "title": "Pimavanserina"
+    },
+    "quetiapina": {
+      "id": "a698019",
+      "title": "Quetiapina"
+    },
+    "risperidona": {
+      "id": "a694015",
+      "title": "Risperidona"
+    },
+    "tioridazina": {
+      "id": "a682119",
+      "title": "Tioridazina"
+    },
+    "trifluoperazina": {
+      "id": "a682121",
+      "title": "Trifluoperazina"
+    },
+    "xanomelina-con-trospio": {
+      "id": "a624070",
+      "title": "Xanomelina y cloruro de trospio"
+    },
+    "ziprasidona": {
+      "id": "a699062",
+      "title": "Ziprasidona"
+    },
+    "carbamazepina": {
+      "id": "a682237",
+      "title": "Carbamazepina"
+    },
+    "gabapentina": {
+      "id": "a694007",
+      "title": "Gabapentina"
+    },
+    "lamotrigina": {
+      "id": "a695007",
+      "title": "Lamotrigina"
+    },
+    "litio": {
+      "id": "a681039",
+      "title": "Litio"
+    },
+    "oxcarbazepina": {
+      "id": "a601245",
+      "title": "Oxcarbazepina"
+    },
+    "pregabalina": {
+      "id": "a605045",
+      "title": "Pregabalina"
+    },
+    "topiramato": {
+      "id": "a697012",
+      "title": "Topiramato"
+    },
+    "valproato-y-divalproato": {
+      "id": "a682412",
+      "title": "Ácido valproico"
+    },
+    "alprazolam": {
+      "id": "a684001",
+      "title": "Alprazolam"
+    },
+    "buspirona": {
+      "id": "a688005",
+      "title": "Buspirona"
+    },
+    "clobazam": {
+      "id": "a612008",
+      "title": "Clobazam"
+    },
+    "clonazepam": {
+      "id": "a682279",
+      "title": "Clonazepam"
+    },
+    "clordiazepoxido": {
+      "id": "a682078",
+      "title": "Clordiazepóxido"
+    },
+    "daridorexant": {
+      "id": "a622034",
+      "title": "Daridorexant"
+    },
+    "diazepam": {
+      "id": "a682047",
+      "title": "Diazepam"
+    },
+    "eszopiclona": {
+      "id": "a605009",
+      "title": "Eszopiclona"
+    },
+    "hidroxicina": {
+      "id": "a682866",
+      "title": "Hidroxicina"
+    },
+    "lemborexant": {
+      "id": "a620039",
+      "title": "Lemborexant"
+    },
+    "lorazepam": {
+      "id": "a682053",
+      "title": "Lorazepam"
+    },
+    "midazolam": {
+      "id": "a609003",
+      "title": "Midazolam"
+    },
+    "oxazepam": {
+      "id": "a682050",
+      "title": "Oxazepam"
+    },
+    "prometazina": {
+      "id": "a682284",
+      "title": "Prometazina"
+    },
+    "suvorexant": {
+      "id": "a614046",
+      "title": "Suvorexant"
+    },
+    "zolpidem": {
+      "id": "a693025",
+      "title": "Zolpidem"
+    },
+    "armodafinilo": {
+      "id": "a607067",
+      "title": "Armodafinilo"
+    },
+    "atomoxetina": {
+      "id": "a603013",
+      "title": "Atomoxetina"
+    },
+    "centanafadina": {
+      "id": "a626089",
+      "title": "Centanafadina"
+    },
+    "guanfacina": {
+      "id": "a601059",
+      "title": "Guanfacina"
+    },
+    "lisdexanfetamina": {
+      "id": "a607047",
+      "title": "Lisdexanfetamina"
+    },
+    "metilfenidato": {
+      "id": "a682188",
+      "title": "Metilfenidato"
+    },
+    "modafinilo": {
+      "id": "a602016",
+      "title": "Modafinilo"
+    },
+    "viloxazina": {
+      "id": "a621027",
+      "title": "Viloxazina"
+    },
+    "donanemab": {
+      "id": "a624048",
+      "title": "Inyección de donanemab-azbt"
+    },
+    "donepezilo": {
+      "id": "a697032",
+      "title": "Donepezilo"
+    },
+    "galantamina": {
+      "id": "a699058",
+      "title": "Galantamina"
+    },
+    "lecanemab": {
+      "id": "a623004",
+      "title": "Inyección de lecanemab-irmb"
+    },
+    "memantina": {
+      "id": "a604006",
+      "title": "Memantina"
+    },
+    "rivastigmina": {
+      "id": "a602009",
+      "title": "Rivastigmina"
+    },
+    "acamprosato": {
+      "id": "a604028",
+      "title": "Acamprosato"
+    },
+    "buprenorfina": {
+      "id": "a626094",
+      "title": "Buprenorfina sublingual (dependencia de opiáceos)"
+    },
+    "disulfiram": {
+      "id": "a682602",
+      "title": "Disulfiram"
+    },
+    "metadona": {
+      "id": "a682134",
+      "title": "Metadona"
+    },
+    "naltrexona": {
+      "id": "a685041",
+      "title": "Naltrexona"
+    },
+    "nicotina-en-parches-o-chicles": {
+      "id": "a684056",
+      "title": "Goma de mascar de nicotina"
+    },
+    "vareniclina": {
+      "id": "a606024",
+      "title": "Vareniclina"
+    },
+    "deutetrabenazina": {
+      "id": "a617022",
+      "title": "Deutetrabenazina"
+    },
+    "tetrabenazina": {
+      "id": "a618009",
+      "title": "Tetrabenazina"
+    },
+    "valbenazina": {
+      "id": "a617023",
+      "title": "Valbenazina"
+    },
+    "melatonina": {
+      "id": "940",
+      "title": "Melatonina"
+    }
+  },
+  "bought": {
+    "agomelatina": {
+      "code": "75698",
+      "name": "AGOMELATINA ( COMPRIMIDOS)",
+      "times": 4,
+      "buyers": 1,
+      "from": 2018,
+      "to": 2021
+    },
+    "amitriptilina": {
+      "code": "16616",
+      "name": "AMITRIPTILINA (COMPRIMIDOS)",
+      "times": 134,
+      "buyers": 46,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 8.12,
+        "unit": "comprimido",
+        "of": 57
+      }
+    },
+    "bupropion": {
+      "code": "16656",
+      "name": "BUPROPION (COMPRIMIDOS)",
+      "times": 116,
+      "buyers": 28,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 5.23,
+        "unit": "comprimido",
+        "of": 70
+      }
+    },
+    "citalopram": {
+      "code": "16698",
+      "name": "CITALOPRAM (COMPRIMIDOS)",
+      "times": 38,
+      "buyers": 17,
+      "from": 2005,
+      "to": 2026
+    },
+    "clomipramina": {
+      "code": "16718",
+      "name": "CLOMIPRAMINA (COMPRIMIDOS)",
+      "times": 24,
+      "buyers": 12,
+      "from": 2006,
+      "to": 2026
+    },
+    "duloxetina": {
+      "code": "45238",
+      "name": "DULOXETINA (COMPRIMIDOS)",
+      "times": 162,
+      "buyers": 24,
+      "from": 2007,
+      "to": 2026,
+      "price": {
+        "middle": 11.35,
+        "unit": "comprimido",
+        "of": 119
+      }
+    },
+    "escitalopram": {
+      "code": "42323",
+      "name": "ESCITALOPRAM (COMPRIMIDOS)",
+      "times": 369,
+      "buyers": 35,
+      "from": 2007,
+      "to": 2026,
+      "price": {
+        "middle": 4,
+        "unit": "comprimido",
+        "of": 271
+      }
+    },
+    "fluoxetina": {
+      "code": "16806",
+      "name": "FLUOXETINA (COMPRIMIDOS)",
+      "times": 73,
+      "buyers": 40,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 1.75,
+        "unit": "comprimido",
+        "of": 13
+      }
+    },
+    "fluvoxamina": {
+      "code": "16809",
+      "name": "FLUVOXAMINA (COMPRIMIDOS)",
+      "times": 81,
+      "buyers": 32,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 8.36,
+        "unit": "comprimido",
+        "of": 42
+      }
+    },
+    "imipramina": {
+      "code": "16851",
+      "name": "IMIPRAMINA (COMPRIMIDOS)",
+      "times": 44,
+      "buyers": 24,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 4.45,
+        "unit": "comprimido",
+        "of": 7
+      }
+    },
+    "mirtazapina": {
+      "code": "16919",
+      "name": "MIRTAZAPINA (COMPRIMIDOS)",
+      "times": 34,
+      "buyers": 10,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 8.17,
+        "unit": "comprimido",
+        "of": 29
+      }
+    },
+    "nortriptilina": {
+      "code": "26315",
+      "name": "NORTRIPTILINA (COMPRIMIDOS)",
+      "times": 2,
+      "buyers": 2,
+      "from": 2006,
+      "to": 2018
+    },
+    "paroxetina": {
+      "code": "16974",
+      "name": "PAROXETINA (COMPRIMIDOS)",
+      "times": 106,
+      "buyers": 41,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 4.15,
+        "unit": "comprimido",
+        "of": 50
+      }
+    },
+    "sertralina": {
+      "code": "17038",
+      "name": "SERTRALINA (COMPRIMIDOS)",
+      "times": 254,
+      "buyers": 82,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 2.9,
+        "unit": "comprimido",
+        "of": 43
+      }
+    },
+    "trazodona": {
+      "code": "70428",
+      "name": "TRAZODONA (COMPRIMIDOS)",
+      "times": 12,
+      "buyers": 3,
+      "from": 2017,
+      "to": 2026
+    },
+    "venlafaxina": {
+      "code": "17100",
+      "name": "VENLAFAXINA (COMPRIMIDOS)",
+      "times": 157,
+      "buyers": 46,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 2.48,
+        "unit": "comprimido",
+        "of": 79
+      }
+    },
+    "vortioxetina": {
+      "code": "101769",
+      "name": "VORTIOXETINA ( COMPRIMIDOS)",
+      "times": 1,
+      "buyers": 1,
+      "from": 2026,
+      "to": 2026
+    },
+    "aripiprazol": {
+      "code": "49358",
+      "name": "ARIPIPRAZOL (COMPRIMIDOS)",
+      "times": 296,
+      "buyers": 40,
+      "from": 2008,
+      "to": 2026,
+      "price": {
+        "middle": 47.37,
+        "unit": "comprimido",
+        "of": 181
+      }
+    },
+    "cariprazina": {
+      "code": "104026",
+      "name": "CARIPRAZINA (COMPRIMIDOS)",
+      "times": 1,
+      "buyers": 1,
+      "from": 2026,
+      "to": 2026
+    },
+    "clorpromazina": {
+      "code": "16719",
+      "name": "CLORPROMAZINA",
+      "times": 99,
+      "buyers": 40,
+      "from": 2003,
+      "to": 2026
+    },
+    "clorprotixeno": {
+      "code": "31407",
+      "name": "CLORPROTIXENO (INYECTABLE)",
+      "times": 324,
+      "buyers": 45,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 154,
+        "unit": "ampolla",
+        "of": 171
+      }
+    },
+    "clozapina": {
+      "code": "16725",
+      "name": "CLOZAPINA (COMPRIMIDOS)",
+      "times": 81,
+      "buyers": 29,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 15.88,
+        "unit": "comprimido",
+        "of": 19
+      }
+    },
+    "haloperidol": {
+      "code": "31662",
+      "name": "HALOPERIDOL (DE DEPOSITO)",
+      "times": 242,
+      "buyers": 39,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 295.58,
+        "unit": "ampolla",
+        "of": 167
+      }
+    },
+    "levomepromazina": {
+      "code": "31406",
+      "name": "LEVOMEPROMAZINA (INYECTABLE)",
+      "times": 219,
+      "buyers": 45,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 133.31,
+        "unit": "ampolla",
+        "of": 132
+      }
+    },
+    "lurasidona": {
+      "code": "76439",
+      "name": "LURASIDONA (COMPRIMIDOS)",
+      "times": 33,
+      "buyers": 4,
+      "from": 2019,
+      "to": 2026,
+      "price": {
+        "middle": 35.58,
+        "unit": "comprimido",
+        "of": 11
+      }
+    },
+    "olanzapina": {
+      "code": "16951",
+      "name": "OLANZAPINA (COMPRIMIDOS)",
+      "times": 90,
+      "buyers": 38,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 7.32,
+        "unit": "comprimido",
+        "of": 26
+      }
+    },
+    "pipotiazina": {
+      "code": "16983",
+      "name": "PIPOTIAZINA (INYECTABLE)",
+      "times": 40,
+      "buyers": 20,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 682.18,
+        "unit": "ampolla",
+        "of": 13
+      }
+    },
+    "quetiapina": {
+      "code": "17015",
+      "name": "QUETIAPINA (COMPRIMIDOS)",
+      "times": 552,
+      "buyers": 53,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 4.4,
+        "unit": "comprimido",
+        "of": 297
+      }
+    },
+    "risperidona": {
+      "code": "17026",
+      "name": "RISPERIDONA (COMPRIMIDO)",
+      "times": 196,
+      "buyers": 48,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 2.15,
+        "unit": "comprimido",
+        "of": 98
+      }
+    },
+    "carbamazepina": {
+      "code": "16665",
+      "name": "CARBAMAZEPINA (COMPRIMIDO)",
+      "times": 286,
+      "buyers": 53,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 12,
+        "unit": "comprimido",
+        "of": 128
+      }
+    },
+    "gabapentina": {
+      "code": "16815",
+      "name": "GABAPENTINA (COMPRIMIDOS)",
+      "times": 260,
+      "buyers": 50,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 7.03,
+        "unit": "comprimido",
+        "of": 139
+      }
+    },
+    "lamotrigina": {
+      "code": "16870",
+      "name": "LAMOTRIGINA (COMPRIMIDOS)",
+      "times": 289,
+      "buyers": 46,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 7.91,
+        "unit": "comprimido",
+        "of": 174
+      }
+    },
+    "litio": {
+      "code": "16883",
+      "name": "CARBONATO DE LITIO (COMPRIMIDOS)",
+      "times": 504,
+      "buyers": 58,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 6.34,
+        "unit": "comprimido",
+        "of": 319
+      }
+    },
+    "oxcarbazepina": {
+      "code": "16963",
+      "name": "OXCARBAZEPINA (COMPRIMIDOS)",
+      "times": 115,
+      "buyers": 28,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 19.85,
+        "unit": "comprimido",
+        "of": 50
+      }
+    },
+    "pregabalina": {
+      "code": "37085",
+      "name": "PREGABALINA (COMPRIMIDOS)",
+      "times": 252,
+      "buyers": 37,
+      "from": 2007,
+      "to": 2026,
+      "price": {
+        "middle": 3.4,
+        "unit": "comprimido",
+        "of": 188
+      }
+    },
+    "topiramato": {
+      "code": "17079",
+      "name": "TOPIRAMATO (COMPRIMIDOS)",
+      "times": 409,
+      "buyers": 48,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 7.5,
+        "unit": "comprimido",
+        "of": 175
+      }
+    },
+    "valproato-y-divalproato": {
+      "code": "28076",
+      "name": "DIVALPROATOS (COMPRIMIDOS)",
+      "times": 268,
+      "buyers": 50,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 8.55,
+        "unit": "comprimido",
+        "of": 163
+      }
+    },
+    "alprazolam": {
+      "code": "16607",
+      "name": "ALPRAZOLAM (COMPRIMIDOS)",
+      "times": 178,
+      "buyers": 55,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 1.76,
+        "unit": "comprimido",
+        "of": 78
+      }
+    },
+    "bromazepam": {
+      "code": "16650",
+      "name": "BROMAZEPAM (COMPRIMIDOS)",
+      "times": 69,
+      "buyers": 34,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 1.25,
+        "unit": "comprimido",
+        "of": 22
+      }
+    },
+    "clobazam": {
+      "code": "16705",
+      "name": "CLOBAZAM (COMPRIMIDOS)",
+      "times": 171,
+      "buyers": 31,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 5.6,
+        "unit": "comprimido",
+        "of": 80
+      }
+    },
+    "clonazepam": {
+      "code": "16708",
+      "name": "CLONAZEPAM (COMPRIMIDO)",
+      "times": 188,
+      "buyers": 61,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 1.5,
+        "unit": "comprimido",
+        "of": 67
+      }
+    },
+    "diazepam": {
+      "code": "16738",
+      "name": "DIAZEPAM (COMPRIMIDO)",
+      "times": 266,
+      "buyers": 79,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 0.42,
+        "unit": "comprimido",
+        "of": 72
+      }
+    },
+    "eszopiclona": {
+      "code": "69887",
+      "name": "ESZOPICLONA (COMPRIMIDOS)",
+      "times": 20,
+      "buyers": 6,
+      "from": 2020,
+      "to": 2026,
+      "price": {
+        "middle": 4.67,
+        "unit": "comprimido",
+        "of": 8
+      }
+    },
+    "flunitrazepam": {
+      "code": "16803",
+      "name": "FLUNITRAZEPAM (COMPRIMIDO)",
+      "times": 106,
+      "buyers": 30,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 1.98,
+        "unit": "comprimido",
+        "of": 23
+      }
+    },
+    "lorazepam": {
+      "code": "16888",
+      "name": "LORAZEPAM (COMPRIMIDO)",
+      "times": 95,
+      "buyers": 41,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 0.9,
+        "unit": "comprimido",
+        "of": 31
+      }
+    },
+    "melatonina": {
+      "code": "16895",
+      "name": "MELATONINA (COMPRIMIDOS)",
+      "times": 283,
+      "buyers": 42,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 2.61,
+        "unit": "comprimido",
+        "of": 182
+      }
+    },
+    "midazolam": {
+      "code": "26296",
+      "name": "MIDAZOLAM (INYECTABLE)",
+      "times": 816,
+      "buyers": 72,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 85,
+        "unit": "ampolla",
+        "of": 356
+      }
+    },
+    "zolpidem": {
+      "code": "17119",
+      "name": "ZOLPIDEM (COMPRIMIDOS)",
+      "times": 199,
+      "buyers": 36,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 2.08,
+        "unit": "comprimido",
+        "of": 125
+      }
+    },
+    "atomoxetina": {
+      "code": "63068",
+      "name": "ATOMOXETINA (COMPRIMIDOS)",
+      "times": 48,
+      "buyers": 14,
+      "from": 2009,
+      "to": 2026,
+      "price": {
+        "middle": 69,
+        "unit": "comprimido",
+        "of": 13
+      }
+    },
+    "metilfenidato": {
+      "code": "16717",
+      "name": "METILFENIDATO (COMPRIMIDOS)",
+      "times": 204,
+      "buyers": 28,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 19.12,
+        "unit": "comprimido",
+        "of": 83
+      }
+    },
+    "modafinilo": {
+      "code": "57969",
+      "name": "MODAFINILO (COMPRIMIDOS)",
+      "times": 27,
+      "buyers": 11,
+      "from": 2009,
+      "to": 2026,
+      "price": {
+        "middle": 49.72,
+        "unit": "comprimido",
+        "of": 16
+      }
+    },
+    "donepezilo": {
+      "code": "16755",
+      "name": "DONEPEZILO (COMPRIMIDOS)",
+      "times": 146,
+      "buyers": 46,
+      "from": 2004,
+      "to": 2026,
+      "price": {
+        "middle": 1.28,
+        "unit": "unidad",
+        "of": 14
+      }
+    },
+    "galantamina": {
+      "code": "16816",
+      "name": "GALANTAMINA (COMPRIMIDOS)",
+      "times": 18,
+      "buyers": 4,
+      "from": 2008,
+      "to": 2026,
+      "price": {
+        "middle": 38.15,
+        "unit": "comprimido",
+        "of": 15
+      }
+    },
+    "memantina": {
+      "code": "16898",
+      "name": "MEMANTINA (COMPRIMIDOS)",
+      "times": 147,
+      "buyers": 33,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 2.97,
+        "unit": "comprimido",
+        "of": 68
+      }
+    },
+    "rivastigmina": {
+      "code": "72861",
+      "name": "RIVASTIGMINA",
+      "times": 21,
+      "buyers": 2,
+      "from": 2016,
+      "to": 2026
+    },
+    "metadona": {
+      "code": "16905",
+      "name": "METADONA (COMPRIMIDOS)",
+      "times": 202,
+      "buyers": 32,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 46,
+        "unit": "comprimido",
+        "of": 152
+      }
+    },
+    "naltrexona": {
+      "code": "37892",
+      "name": "NALTREXONA COMPRIMIDOS",
+      "times": 8,
+      "buyers": 3,
+      "from": 2006,
+      "to": 2024
+    },
+    "tetrabenazina": {
+      "code": "77730",
+      "name": "TETRABENAZINA (COMPRIMIDO)",
+      "times": 50,
+      "buyers": 11,
+      "from": 2020,
+      "to": 2026,
+      "price": {
+        "middle": 48.34,
+        "unit": "comprimido",
+        "of": 33
+      }
+    },
+    "nicotina-en-parches-o-chicles": {
+      "code": "56569",
+      "name": "NICOTINA (GOMA DE MASCAR)",
+      "times": 32,
+      "buyers": 4,
+      "from": 2008,
+      "to": 2026,
+      "price": {
+        "middle": 19.25,
+        "unit": "unidad",
+        "of": 18
+      }
+    },
+    "periciazina": {
+      "code": "26353",
+      "name": "PROPERICIAZINA (SOLUCION)",
+      "times": 16,
+      "buyers": 10,
+      "from": 2006,
+      "to": 2008
+    },
+    "tioridazina": {
+      "code": "26426",
+      "name": "TIORIDAZINA (SOLUCION)",
+      "times": 12,
+      "buyers": 7,
+      "from": 2005,
+      "to": 2007
+    },
+    "flufenazina": {
+      "code": "26167",
+      "name": "FLUFENAZINA (INYECTABLE)",
+      "times": 3,
+      "buyers": 2,
+      "from": 2007,
+      "to": 2008
+    },
+    "buspirona": {
+      "code": "16657",
+      "name": "BUSPIRONA (COMPRIMIDOS)",
+      "times": 2,
+      "buyers": 1,
+      "from": 2004,
+      "to": 2005
+    },
+    "hidroxicina": {
+      "code": "16840",
+      "name": "HIDROXICINA (COMPRIMIDO)",
+      "times": 95,
+      "buyers": 34,
+      "from": 2006,
+      "to": 2026,
+      "price": {
+        "middle": 20.99,
+        "unit": "comprimido",
+        "of": 41
+      }
+    },
+    "prometazina": {
+      "code": "17004",
+      "name": "PROMETAZINA (INYECTABLE)",
+      "times": 46,
+      "buyers": 16,
+      "from": 2004,
+      "to": 2015
+    },
+    "vareniclina": {
+      "code": "49115",
+      "name": "VARENICLINA (COMPRIMIDOS)",
+      "times": 4,
+      "buyers": 1,
+      "from": 2011,
+      "to": 2011
+    },
+    "biperideno": {
+      "code": "16644",
+      "name": "BIPERIDENO (COMPRIMIDO)",
+      "times": 538,
+      "buyers": 57,
+      "from": 2005,
+      "to": 2026,
+      "price": {
+        "middle": 11.29,
+        "unit": "comprimido",
+        "of": 449
+      }
+    },
+    "profenamina": {
+      "code": "17002",
+      "name": "PROFENAMINA (COMPRIMIDOS)",
+      "times": 41,
+      "buyers": 23,
+      "from": 2005,
+      "to": 2018
+    }
+  }
+}

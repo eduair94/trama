@@ -5,9 +5,11 @@ import { ArticleList } from '@/components/articles/list';
 import { Rich } from '@/components/articles/rich';
 import { HelpBox, PageIndex, Part, Report, Ways } from '@/components/blocks';
 import { MoreHelp, NotDiagnosis } from '@/components/about-health';
+import { AboutMedicineLinks } from '@/components/medicine';
 import { Bullets, Columns, Day, Footnote, Heading, JsonLd, Outside, Section, Small } from '@/components/ui';
 import { articleBySlug, articleMovedTo, articlePath, findArticles } from '@/lib/articles';
 import { longDate } from '@/lib/dates';
+import { linkingMedicines } from '@/lib/medicine-pages';
 import { pageMetadata } from '@/lib/metadata';
 import { titleOfPage } from '@/lib/search';
 import { articleData } from '@/lib/structured';
@@ -35,7 +37,8 @@ export default async function ArticlePage({ params }: Props) {
     notFound();
   }
   const path = articlePath(slug);
-  const { sources, sections, unknowns = [], updates = [] } = article;
+  const { sources, unknowns = [], updates = [] } = article;
+  const { sections, some } = linkingMedicines(article.sections);
   const numbers = new Map(sources.map(({ id }, index) => [id, index + 1]));
   const names = new Map(sources.map(({ id, name }) => [id, name]));
   const others = findArticles({ category: article.category, size: 5 }).articles.filter((other) => other.slug !== slug);
@@ -87,6 +90,7 @@ export default async function ArticlePage({ params }: Props) {
             <Blocks blocks={blocks} numbers={numbers} names={names} />
           </Section>
         ))}
+        {some && <AboutMedicineLinks />}
         {unknowns.length > 0 && (
           <Section id="falta" title="Qué no encontramos">
             <Bullets

@@ -153,8 +153,8 @@ export function Measurement({ gaId, clarityId }: Tools) {
       if (isToSend(element)) return event.stopPropagation();
       const web = to.protocol.startsWith('http');
       if (web && to.origin !== origin) {
-        // The other sites of the family are not sources.
-        if (!running.current || event.type !== 'click' || element.closest('[data-family]')) return;
+        // Neither the other sites of the family nor a page about a medicine are sources.
+        if (!running.current || event.type !== 'click' || element.closest('[data-family], [data-aside]')) return;
         window.gtag?.('event', 'source_open', { link_domain: to.hostname });
         window.clarity?.('event', 'source_open');
       } else if (!mayMeasure(to.href, origin)) {

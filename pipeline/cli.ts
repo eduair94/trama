@@ -5,6 +5,7 @@ import { collect } from './collect';
 import { sendIssues } from './newsletter';
 import { notify } from './notify';
 import { jobs } from './jobs';
+import { medicines } from './medicine-pages';
 import { sendOffers } from './offers';
 import { index } from './passages';
 import { psychiatrists } from './psychiatrists';
@@ -20,7 +21,7 @@ let failed = false;
 const orTell = (what: string, lines: Promise<string[]>) =>
   lines.catch((error: Error) => ((failed = true), [`FALLÓ ${what}: ${error.stack}`]));
 
-/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists`, `references` and `novelties` run every week and `research` every month in .github/workflows. */
+/** `node dist/jobs.mjs collect triage write` runs the named jobs in order. The timers live in deploy/box13; `psychiatrists`, `references`, `novelties` and `medicines` run every week and `research` every month in .github/workflows. */
 const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   // The pages of /temas ride along: the timer that runs `collect` is on the server and knows no other name.
   collect: async () => {
@@ -56,6 +57,7 @@ const JOBS: Record<string, () => string[] | Promise<string[]>> = {
   research,
   references,
   novelties,
+  medicines,
 };
 
 for (const name of process.argv.slice(2)) {
