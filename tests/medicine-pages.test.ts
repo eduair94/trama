@@ -5,7 +5,7 @@ import { MEDICINES } from '@/content/medicines';
 import { ASSIGNED, FOLLOW } from '@/content/spending';
 import type { Article } from '@/lib/articles';
 import { linkingMedicines, medlineOf, medlineUrl, mostBought, namingMedicines } from '@/lib/medicine-pages';
-import { boughtFrom, pagesIn } from '@/pipeline/medicine-pages';
+import { boughtFrom, mostOften, pagesIn } from '@/pipeline/medicine-pages';
 
 const slugs = MEDICINES.map(({ slug }) => slug);
 const named = (...texts: string[]) =>
@@ -76,7 +76,14 @@ describe('the weekly reading', () => {
   });
   test('gives a price only with enough purchases in pesos, by the unit with more of them', () => {
     const product = { canonicalName: 'X', lineCount: 9, buyerCount: 2, firstYear: 2005, lastYear: 2026 };
-    const price = (currency: string, unitName: string, n: number, p50: number) => ({ currency, unitName, n, p50 });
+    const price = (currency: string, unitName: string, n: number, p50: number, p75 = p50) => ({
+      currency,
+      unitName,
+      n,
+      p25: p50,
+      p50,
+      p75,
+    });
     expect(boughtFrom('1', { ...product, priceUnits: [price('UYU', 'comprimido', 4, 1), price('USD', 'comprimido', 90, 1)] })).toEqual({
       code: '1',
       name: 'X',
@@ -88,6 +95,26 @@ describe('the weekly reading', () => {
     expect(
       boughtFrom('1', { ...product, priceUnits: [price('UYU', 'caja', 6, 80), price('UYU', 'comprimido (cp)', 50, 2.904)] }).price,
     ).toEqual({ middle: 2.9, unit: 'comprimido', of: 50 });
+    // Tablets and ampoules noted as one thing: no price is better than one in between.
+    expect(boughtFrom('1', { ...product, priceUnits: [price('UYU', 'ampolla', 12, 4, 690)] }).price).toBeUndefined();
+  });
+  test('looks for the form that is bought most, and not for what only has the name in it', () => {
+    const product = (canonicalName: string, lineCount: number, isService = false) => ({
+      code: canonicalName,
+      canonicalName,
+      lineCount,
+      isService,
+    });
+    const found = [
+      product('ESCITALOPRAM (COMPRIMIDOS)', 369),
+      product('CITALOPRAM (COMPRIMIDOS)', 38),
+      product('CITALOPRAM (GOTAS)', 50),
+      product('DOSIFICACION DE CITALOPRAM', 90, true),
+      product('CITALOPRAM (USO VETERINARIO)', 80),
+      product('ESTANDAR DE CITALOPRAM', 70),
+    ];
+    expect(mostOften('Citalopram', found)?.code).toBe('CITALOPRAM (GOTAS)');
+    expect(mostOften('Clordiazepóxido', found)).toBeUndefined();
   });
 });
 

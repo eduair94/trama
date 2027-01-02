@@ -183,6 +183,7 @@ export const NOVELTIES: Novelty[] = [
     care: ELDERLY,
     here: 'En la lista del MSP de diciembre de 2025 sólo figuran comprimidos.',
     medicine: 'olanzapina',
+    medline: { id: 'a614016', title: 'Inyección de olanzapina' },
     sources: [drug(219007)],
   },
   {
@@ -256,6 +257,7 @@ export const NOVELTIES: Novelty[] = [
     care: ELDERLY,
     here: 'En la lista del MSP de diciembre de 2025 figura otro inyectable de acción prolongada.',
     medicine: 'risperidona',
+    medline: { id: 'a615012', title: 'Inyección de risperidona' },
     sources: [drug(213586)],
   },
   {

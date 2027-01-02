@@ -8,7 +8,7 @@ const opener = (page: Page) => page.getByRole('button', { name: 'Menú' });
 const drawer = (page: Page) => page.getByRole('dialog', { name: 'Menú' });
 /** The title of a group, which opens and closes it. */
 const group = (page: Page, name: string) => drawer(page).getByRole('button', { name, exact: true });
-const GROUPS = { 'Atención y apoyo': 11, 'Derechos y beneficios': 4, Actualidad: 11 };
+const GROUPS = { 'Atención y apoyo': 11, 'Derechos y beneficios': 4, Actualidad: 10 };
 const isInside = (page: Page) => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')));
 /** Whether something is on top of what has the focus. */
 const covered = (page: Page) =>

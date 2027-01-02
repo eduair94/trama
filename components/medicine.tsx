@@ -1,14 +1,24 @@
 import type { ReactNode } from 'react';
-import { boughtOf, boughtUrl, medlineOf, medlineUrl, namingMedicines, type Piece } from '@/lib/medicine-pages';
+import { boughtOf, boughtUrl, medlineOf, medlineUrl, namingMedicines, type Page, type Piece } from '@/lib/medicine-pages';
 import { decimal } from '@/lib/text';
 import type { Cell } from './table';
 import { Dialable, Outside, Small } from './ui';
 
 /** The name of a medicine, which leads to its page in MedlinePlus when it has one. */
-export const MedicineLink = ({ slug, children, alone }: { slug: string; children: ReactNode; alone?: boolean }) => {
-  const page = medlineOf(slug);
+export const MedicineLink = ({
+  slug,
+  page = medlineOf(slug),
+  children,
+  alone,
+}: {
+  slug: string;
+  /** Another page than its own, as the one of its injection. */
+  page?: Page;
+  children: ReactNode;
+  alone?: boolean;
+}) => {
   return page ? (
-    <Outside href={medlineUrl(page)} title={`${page.title}, en MedlinePlus (Estados Unidos)`} alone={alone}>
+    <Outside href={medlineUrl(page)} title={`${page.title}, en MedlinePlus (Estados Unidos)`} aside alone={alone}>
       {children}
     </Outside>
   ) : (
@@ -49,15 +59,15 @@ export const Told = ({ children }: { children: string }) => <Pieces of={namingMe
 /** What the State usually pays for a medicine, which leads to its purchases in Con la tuya. */
 export function priceCell(slug: string): Cell {
   const bought = boughtOf(slug);
-  if (!bought) return { show: 'Sin compras', value: null };
+  if (!bought) return { show: <span className="whitespace-nowrap">Sin compras</span>, value: null };
   const { price } = bought;
   return {
     show: (
       <>
-        <Outside href={boughtUrl(bought)} title={`Compras de ${bought.name.toLowerCase()}, en Con la tuya`}>
+        <Outside href={boughtUrl(bought)} title={`Compras de ${bought.name.toLowerCase()}, en Con la tuya`} aside>
           {price ? `$ ${decimal(price.middle, 2)}` : 'Ver compras'}
         </Outside>
-        {price && <span className="block text-small text-muted">por {price.unit}</span>}
+        {price && <span className="inline-block text-small whitespace-nowrap text-muted">&nbsp;por {price.unit}</span>}
       </>
     ),
     value: price?.middle ?? null,

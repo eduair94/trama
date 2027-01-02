@@ -100,7 +100,7 @@ export default function Spending() {
                 show: (
                   <>
                     <MedicineLink slug={medicine.slug}>{medicine.name}</MedicineLink>
-                    {/INYECTABLE/.test(name) && <span className="block text-small font-normal text-muted">inyectable</span>}
+                    {/INYECTABLE|DEPOSITO/.test(name) && <span className="block text-small font-normal text-muted">inyectable</span>}
                   </>
                 ),
                 value: medicine.name,

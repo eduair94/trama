@@ -1,3 +1,4 @@
+import type { Page } from './medicine-pages';
 import { NOVELTIES } from '@/content/novelties';
 import { addDays, shortDate } from './dates';
 import { chosenFrom, fits, given, withFilters, type Several } from './filters';
@@ -35,6 +36,8 @@ export interface Novelty {
   here?: string;
   /** Its medicine in `content/medicines.ts`. */
   medicine?: string;
+  /** Its page in MedlinePlus, when it is not the one of its medicine: an injection has its own. */
+  medline?: Page;
   sources: Source[];
 }
 

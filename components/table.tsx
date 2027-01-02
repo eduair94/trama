@@ -59,13 +59,16 @@ const columnsOf = (columns: Column[]): ColumnDef<Features, Line>[] =>
   }));
 const sortingOf = (order?: Order): SortingState => (order ? [{ id: String(order.column), desc: order.down }] : []);
 
-/** From this many columns on, a table needs the width of a page not to be read as cards. */
+/** From this many columns on, a table needs more than a narrow column, or the width of a page, not to be read as cards. */
+const SOME = 5;
 const MANY = 6;
+/** A row of two columns with no room: its two ends, one under the other when they do not fit. */
+const PAIR = 'carded:flex carded:flex-wrap carded:justify-between';
 
 /**
  * Every table of the site: TanStack Table keeps the order, and the look is ours. Where it has no room, each row is a card
  * with its labels (`carded`, in app/globals.css): what counts is the width of its own place, not that of the screen. One
- * with two columns fits as it is. The first column names the row. The roles are written out because a browser forgets that
+ * with two columns stays a list: each name has its value at the other end, or under it. The first column names the row. The roles are written out because a browser forgets that
  * something is a table once it is drawn as cards.
  *
  * `sortable` is for a table with enough rows to look for something in: the reader orders it from its headings, or from a
@@ -109,18 +112,28 @@ export function Table({
     box.current?.tBodies[seen]?.querySelector<HTMLElement>('th')?.focus({ preventScroll: true });
   };
   return (
-    <div className={cx('my-4 text-small last:mb-0 md:text-body', columns.length < MANY ? '@container/few' : '@container/many')}>
+    <div
+      className={cx(
+        'my-4 text-small last:mb-0 md:text-body',
+        columns.length < SOME ? '@container/few' : columns.length < MANY ? '@container/some' : '@container/many',
+      )}
+    >
       {sortable && cards && <Orders columns={columns} sorting={sorting} onChange={setSorting} />}
       <div
         className={cx('rounded-card border border-hair bg-surface', cards && 'carded:rounded-none carded:border-0 carded:bg-transparent')}
       >
-        <table ref={box} role="table" className={cx('w-full border-separate border-spacing-0', cards && 'carded:block')}>
-          <caption className={cx('px-4 pt-4 pb-3 text-left font-bold text-pretty', cards && 'carded:block carded:px-0 carded:pt-0')}>
+        <table ref={box} role="table" className={'w-full border-separate border-spacing-0 carded:block'}>
+          <caption className={cx('px-4 pt-4 pb-3 text-left font-bold text-pretty', 'carded:block', cards && 'carded:px-0 carded:pt-0')}>
             {caption}
           </caption>
-          <thead role="rowgroup" className={cx(cards && 'carded:hidden')}>
+          <thead
+            role="rowgroup"
+            className={
+              cards ? 'carded:hidden' : 'carded:sticky carded:top-header carded:block carded:border-y carded:border-hair carded:bg-wash'
+            }
+          >
             {table.getHeaderGroups().map((group) => (
-              <tr key={group.id} role="row">
+              <tr key={group.id} role="row" className={cx(!cards && PAIR)}>
                 {group.headers.map(({ id, column }, index) => {
                   const sorted = column.getIsSorted();
                   const Arrow = sorted === 'desc' ? ArrowDown : sorted ? ArrowUp : ChevronsUpDown;
@@ -130,7 +143,11 @@ export function Table({
                       role="columnheader"
                       scope="col"
                       aria-sort={sorted ? (sorted === 'desc' ? 'descending' : 'ascending') : undefined}
-                      className={cx('sticky top-header border-y border-hair bg-wash align-bottom text-small', side(index))}
+                      className={cx(
+                        'sticky top-header border-y border-hair bg-wash align-bottom text-small',
+                        side(index),
+                        !cards && 'carded:static carded:max-w-full carded:border-0',
+                      )}
                     >
                       {column.getCanSort() ? (
                         <button
@@ -163,12 +180,11 @@ export function Table({
               data-later={place >= seen || undefined}
               className={cx(
                 // A link that takes the focus stops under the headings, which stay in sight.
-                'group/row [&_a]:scroll-mt-20',
-                cards &&
-                  'carded:mt-2 carded:block carded:rounded-card carded:border carded:border-hair carded:bg-surface carded:px-4 carded:py-3',
+                'group/row carded:block [&_a]:scroll-mt-20',
+                cards && 'carded:mt-2 carded:rounded-card carded:border carded:border-hair carded:bg-surface carded:px-4 carded:py-3',
               )}
             >
-              <tr role="row" className={cx(cards && 'carded:block')}>
+              <tr role="row" className={cards ? 'carded:block' : cx(PAIR, place > 0 && 'carded:border-t carded:border-hair')}>
                 {cells.map((cell, index) => {
                   const { label } = columns[index]!;
                   const look = cx(
@@ -176,7 +192,9 @@ export function Table({
                     detail ? 'pt-3 pb-1' : 'py-3',
                     place > 0 && 'border-t border-hair',
                     side(index),
-                    cards && 'carded:border-0 carded:bg-transparent! carded:p-0',
+                    cards
+                      ? 'carded:border-0 carded:bg-transparent! carded:p-0'
+                      : 'carded:max-w-full carded:border-0 carded:wrap-break-word',
                   );
                   return index ? (
                     <td
@@ -185,11 +203,13 @@ export function Table({
                       className={cx(
                         look,
                         isPlain(cell) && 'tabular-nums',
+                        // What we do not have weighs less than what we do.
+                        valueOf(cell) === null && 'text-muted',
                         cards && 'carded:mt-1.5 carded:flex carded:flex-wrap carded:justify-between carded:gap-x-4 carded:text-left',
                       )}
                     >
                       {cards && <span className="hidden text-muted carded:block">{label}</span>}
-                      {cards ? <span className="carded:min-w-0">{shownIn(cell)}</span> : shownIn(cell)}
+                      {cards ? <span className="carded:min-w-0 carded:text-right">{shownIn(cell)}</span> : shownIn(cell)}
                     </td>
                   ) : (
                     <th
@@ -205,13 +225,13 @@ export function Table({
                 })}
               </tr>
               {detail && (
-                <tr role="row" className={cx(cards && 'carded:block')}>
+                <tr role="row" className="carded:block">
                   <td
                     role="cell"
                     colSpan={columns.length}
                     className={cx(
-                      'px-4 pb-3 text-small group-hover/row:bg-tint/50',
-                      cards && 'carded:mt-2 carded:block carded:bg-transparent! carded:p-0',
+                      'px-4 pb-3 text-small group-hover/row:bg-tint/50 carded:block',
+                      cards && 'carded:mt-2 carded:bg-transparent! carded:p-0',
                     )}
                   >
                     {detail}

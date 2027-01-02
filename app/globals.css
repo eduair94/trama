@@ -109,6 +109,9 @@
   @container few (width < 34rem) {
     @slot;
   }
+  @container some (width < 43rem) {
+    @slot;
+  }
   @container many (width < 60rem) {
     @slot;
   }

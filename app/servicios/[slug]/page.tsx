@@ -155,7 +155,7 @@ export default async function ServicePage({ params }: Props) {
             {hasPoints(centre) && <Score centre={centre} />}
           </>
         )}
-        <Part id="profesionales" title="Para profesionales" items={service.professionals} />
+        <Part id="profesionales" title="Para profesionales" items={service.professionals} medicines />
         <Part id="falta" title="Qué no dice su página" items={service.unknowns} />
         <Section id="fuentes" title="De dónde sale">
           <Sources sources={service.sources} />

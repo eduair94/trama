@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 const Sheet = ({ novelty }: { novelty: Novelty }) => {
   const here = inUruguay(novelty);
   const { tell } = tellingMedicines([novelty.what, novelty.care ?? '', here ?? '']);
-  const page = novelty.medicine && medlineOf(novelty.medicine);
+  const page = novelty.medline ?? (novelty.medicine && medlineOf(novelty.medicine));
   return (
     <Card id={novelty.slug}>
       <Small muted>
@@ -43,7 +43,7 @@ const Sheet = ({ novelty }: { novelty: Novelty }) => {
       <Sources sources={novelty.sources} />
       {page && (
         <p className="mt-auto pt-1">
-          <MedicineLink slug={novelty.medicine!} alone>
+          <MedicineLink slug={novelty.medicine!} page={page} alone>
             Leer en MedlinePlus: {page.title}
           </MedicineLink>
         </p>

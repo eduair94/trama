@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MEDLINE } from '@/lib/medicine-pages';
 import { Dialable, Inside, Outside } from '../ui';
 
 const PIECE = /(\*\*[^*]+\*\*|\[\^[a-z0-9-]+\]|\[[^\]]+\]\([^)\s]+\))/;
@@ -23,7 +24,7 @@ export const Rich = ({ children, numbers }: { children: string; numbers: Readonl
         {words}
       </Inside>
     ) : (
-      <Outside key={index} href={href!}>
+      <Outside key={index} href={href!} aside={href!.startsWith(MEDLINE)}>
         {words}
       </Outside>
     );

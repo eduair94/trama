@@ -438,6 +438,7 @@ export const Outside = ({
   alone,
   apart,
   title,
+  aside,
   children,
   className = 'link',
 }: {
@@ -446,6 +447,8 @@ export const Outside = ({
   alone?: boolean;
   apart?: boolean;
   title?: string;
+  /** More to read, not where a fact comes from: neither counted nor given as a source. */
+  aside?: boolean;
   children: ReactNode;
   className?: string;
 }) => (
@@ -453,6 +456,7 @@ export const Outside = ({
     href={href}
     lang={lang}
     title={title}
+    data-aside={aside || undefined}
     rel="noopener external"
     className={cx(alone && 'outside inline-block py-2.5 text-balance', alone && (apart ? '-mb-1.5' : '-my-1.5'), className)}
   >
