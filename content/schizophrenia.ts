@@ -360,8 +360,9 @@ export const SPEECH_IN_SPANISH: Said = {
 };
 
 /** What was done in Uruguay and close to it. */
-export const NEARBY: { place: string; said: Said[] }[] = [
+export const NEARBY: { id: string; place: string; said: Said[] }[] = [
   {
+    id: 'cerca-uruguay',
     place: 'Uruguay',
     said: [
       {
@@ -371,6 +372,7 @@ export const NEARBY: { place: string; said: Said[] }[] = [
     ],
   },
   {
+    id: 'cerca-chile',
     place: 'Chile',
     said: [
       {
@@ -384,6 +386,7 @@ export const NEARBY: { place: string; said: Said[] }[] = [
     ],
   },
   {
+    id: 'cerca-brasil',
     place: 'Brasil',
     said: [
       {
@@ -401,6 +404,7 @@ export const NEARBY: { place: string; said: Said[] }[] = [
     ],
   },
   {
+    id: 'cerca-varios-paises',
     place: 'Varios países',
     said: [
       {

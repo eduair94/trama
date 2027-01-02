@@ -75,17 +75,17 @@ const SIGNAL_ICONS: Record<Signal, LucideIcon> = {
 };
 /** What a recording is read for, each with the drawing it has in the guide and in the list. */
 const Signals = ({ signals }: { signals: Signal[] }) => (
-  <p className="flex flex-wrap gap-x-4 gap-y-1 text-small font-bold">
+  <ul className="flex flex-wrap gap-x-4 gap-y-1 text-small font-bold">
     {signals.map((key) => {
       const Icon = SIGNAL_ICONS[key];
       return (
-        <span key={key} className="inline-flex items-center gap-1.5">
+        <li key={key} className="inline-flex items-center gap-1.5">
           <Icon aria-hidden="true" className="size-[min(1.25rem,28px)] shrink-0" strokeWidth={2} />
           {SIGNALS[key]}
-        </span>
+        </li>
       );
     })}
-  </p>
+  </ul>
 );
 
 const MOST = Math.max(...BY_SIGNAL.map(({ works }) => works));

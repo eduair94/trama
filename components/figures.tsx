@@ -39,7 +39,7 @@ export const Narrowing = ({ steps }: { steps: { value: number; text: string }[] 
       <li key={text}>
         <p className="flex flex-wrap items-baseline gap-x-3">
           {/* As wide as three figures, so that the words of all the steps begin at the same place. */}
-          <strong className="min-w-[1.9em] font-display text-h1">{value}</strong>
+          <strong className="min-w-[1.9em] font-display text-h1">{value}</strong>{' '}
           <span className="min-w-0 flex-1 basis-[10rem]">{text}</span>
         </p>
         <span aria-hidden="true" className="mt-1.5 block h-2.5 bg-tint forced-color-adjust-none">

@@ -129,7 +129,7 @@ export const StudyList = ({ studies }: { studies: Study[] }) => (
         }
         facts={[
           ['Tema', `${ABOUT[study.about]}${study.looks ? `: ${study.looks.map((key) => LOOKS[key].toLowerCase()).join(', ')}` : ''}.`],
-          ['Condición', `${study.condition.map((key) => CONDITIONS[key]).join('. ')}.`],
+          study.condition.length > 0 && ['Condición', `${study.condition.map((key) => CONDITIONS[key]).join('. ')}.`],
           [
             'Tipo',
             `${[
@@ -321,10 +321,10 @@ export const Items = ({ items }: { items: Item[] }) => (
 );
 
 /** What the sources say, by the place they speak of. */
-export const ByPlace = ({ places }: { places: { place: string; said: Said[] }[] }) => (
+export const ByPlace = ({ places }: { places: { id: string; place: string; said: Said[] }[] }) => (
   <div className="space-y-5">
-    {places.map(({ place, said }) => (
-      <Section key={place} title={place} level={3}>
+    {places.map(({ id, place, said }) => (
+      <Section key={id} id={id} title={place} level={3}>
         <SaidList said={said} />
       </Section>
     ))}
