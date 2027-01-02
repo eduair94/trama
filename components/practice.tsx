@@ -6,6 +6,7 @@ import { workPath, type Work } from '@/lib/research';
 import { plural } from '@/lib/text';
 import { Numbered, WayList } from './blocks';
 import { Citations } from './synthesis';
+import { Told } from './medicine';
 import { Box, Bullets, Details, Inside, Row, Small } from './ui';
 
 /** How much stands behind something: a shape and words. More steps filled is firmer. */
@@ -89,7 +90,9 @@ const ActionFold = ({ action }: { action: Placed }) => {
           <ul>
             {why.map(({ text, works }) => (
               <Row key={text} compact>
-                <p className="max-w-text">{text}</p>
+                <p className="max-w-text">
+                  <Told>{text}</Told>
+                </p>
                 <Citations works={works} />
               </Row>
             ))}

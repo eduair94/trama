@@ -5,6 +5,7 @@ import { NATIONAL_LINE, type Step } from '@/content/help';
 import { cx } from './cx';
 import { EDITIONS, issuePath, type Edition } from '@/lib/newsletter';
 import { CHILDREN_LINE, ELDERS_LINE, WOMEN_LINE } from '@/lib/violence';
+import { Told } from './medicine';
 import {
   Box,
   Bullets,
@@ -74,13 +75,11 @@ export const Unknowns = ({ items }: { items: string[] }) =>
     </Section>
   );
 
-/** One right, step or procedure, with the page that says so. */
-export const StepText = ({ step }: { step: Step }) => (
+/** One right, step or procedure, with the page that says so. `medicines`: the ones it names lead to their page (`Told`). */
+export const StepText = ({ step, medicines }: { step: Step; medicines?: boolean }) => (
   <>
     <h3 className="text-h3">{step.title}</h3>
-    <p className="max-w-text">
-      <Dialable>{step.detail}</Dialable>
-    </p>
+    <p className="max-w-text">{medicines ? <Told>{step.detail}</Told> : <Dialable>{step.detail}</Dialable>}</p>
     {step.mail && (
       <p>
         Correo: <Mail address={step.mail} />
@@ -140,12 +139,14 @@ export const Part = ({
   title,
   items,
   ordered,
+  medicines,
   children,
 }: {
   id: string;
   title: string;
   items?: string[];
   ordered?: boolean;
+  medicines?: boolean;
   children?: ReactNode;
 }) =>
   items?.length ? (
@@ -154,19 +155,11 @@ export const Part = ({
         <Numbered
           items={items.map((text) => ({
             key: text,
-            body: (
-              <p className="max-w-text">
-                <Dialable>{text}</Dialable>
-              </p>
-            ),
+            body: <p className="max-w-text">{medicines ? <Told>{text}</Told> : <Dialable>{text}</Dialable>}</p>,
           }))}
         />
       ) : (
-        <Bullets
-          items={items.map((text) => (
-            <Dialable key={text}>{text}</Dialable>
-          ))}
-        />
+        <Bullets items={items.map((text) => (medicines ? <Told key={text}>{text}</Told> : <Dialable key={text}>{text}</Dialable>))} />
       )}
       {children}
     </Section>
@@ -205,11 +198,11 @@ export const IfHurt = ({ className }: { className?: string }) => (
   </Box>
 );
 
-export const StepList = ({ steps }: { steps: Step[] }) => (
+export const StepList = ({ steps, medicines }: { steps: Step[]; medicines?: boolean }) => (
   <ul>
     {steps.map((step) => (
       <Row key={step.title}>
-        <StepText step={step} />
+        <StepText step={step} medicines={medicines} />
       </Row>
     ))}
   </ul>

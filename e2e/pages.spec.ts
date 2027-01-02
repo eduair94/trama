@@ -88,6 +88,7 @@ const PAGES = [
   '/recursos',
   '/recursos?para=datos&cuales=ingles',
   '/datos',
+  '/datos/inversion',
   '/investigacion',
   '/investigacion/que-falta',
   '/investigacion/que-se-sabe',

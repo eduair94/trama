@@ -225,6 +225,14 @@ export const PAGES = {
     tone: 'black',
     symbol: 'persona',
   },
+  '/datos/inversion': {
+    title: 'Presupuesto de salud mental en Uruguay y compras',
+    description:
+      'Cuánto asigna la Ley de Presupuesto a la salud mental en Uruguay, qué medicamentos psiquiátricos compra el Estado y a qué precio, con cada fuente.',
+    headline: 'Cuánto destina el Estado a la salud mental y qué medicamentos compra',
+    tone: 'black',
+    symbol: 'barras',
+  },
   '/datos': {
     title: `Suicidio en Uruguay: tasa y muertes por año, ${first}-${last}`,
     description: `Muertes por suicidio en Uruguay de ${first} a ${last}, por sexo y edad, e intentos registrados. Con la fuente oficial y cómo leer cada cifra.`,

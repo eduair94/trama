@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { Report } from '@/components/blocks';
 import { Subscribe } from '@/components/chrome';
 import { Filters } from '@/components/filters';
+import { MedicineLink, tellingMedicines } from '@/components/medicine';
 import { NotAdvice } from '@/components/story';
 import { Box, Card, Columns, Day, Footnote, Heading, Inside, Small, Sources } from '@/components/ui';
 import { CHECKED_ON, LOCAL_WORKS, NOVELTIES, SINCE } from '@/content/novelties';
 import { MEANINGS } from '@/content/treatments';
 import { choicesOf } from '@/lib/filters';
+import { medlineOf } from '@/lib/medicine-pages';
 import { pageMetadata } from '@/lib/metadata';
 import { addressOf, filtersFrom, findNovelties, inUruguay, NOVELTIES_PATH, NOVELTY_KINDS, WHERE, type Novelty } from '@/lib/novelties';
 import type { Search } from '@/lib/requests';
@@ -19,24 +21,33 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 
 const Sheet = ({ novelty }: { novelty: Novelty }) => {
   const here = inUruguay(novelty);
+  const { tell } = tellingMedicines([novelty.what, novelty.care ?? '', here ?? '']);
+  const page = novelty.medicine && medlineOf(novelty.medicine);
   return (
     <Card id={novelty.slug}>
       <Small muted>
         {NOVELTY_KINDS[novelty.kind]}. {WHERE[novelty.where]}. <Day day={novelty.date} />
       </Small>
       <h2 className="text-h3">{novelty.title}</h2>
-      <p>{novelty.what}</p>
+      <p>{tell(novelty.what)}</p>
       {novelty.care && (
         <p>
-          <strong>A tener en cuenta.</strong> {novelty.care}
+          <strong>A tener en cuenta.</strong> {tell(novelty.care)}
         </p>
       )}
       {here && (
         <p>
-          <strong>En Uruguay.</strong> {here}
+          <strong>En Uruguay.</strong> {tell(here)}
         </p>
       )}
       <Sources sources={novelty.sources} />
+      {page && (
+        <p className="mt-auto pt-1">
+          <MedicineLink slug={novelty.medicine!} alone>
+            Leer en MedlinePlus: {page.title}
+          </MedicineLink>
+        </p>
+      )}
     </Card>
   );
 };

@@ -1,5 +1,6 @@
 import type { Synthesis } from '@/content/syntheses';
 import { signedBy, workPath, worksWith, type Work } from '@/lib/research';
+import { Told } from './medicine';
 import { Inside } from './ui';
 
 /** "Ana Pérez y otros, 2021", for a link in the middle of a text. */
@@ -21,7 +22,9 @@ export const Together = ({ shows, so }: Pick<Synthesis, 'shows' | 'so'>) => (
     <ul className="space-y-3 border-l-3 border-line pl-5">
       {shows.map(({ text, works }) => (
         <li key={text} className="stack knot">
-          <p>{text}</p>
+          <p>
+            <Told>{text}</Told>
+          </p>
           <Citations works={works} />
         </li>
       ))}

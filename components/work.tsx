@@ -5,6 +5,7 @@ import { pageOf } from '@/lib/authors';
 import { worksAddress, type Chart, type Digest, type Work } from '@/lib/research';
 import { languageOf } from '@/lib/text';
 import { BarsChart } from './articles/charts';
+import { asItIs, type Tell } from './medicine';
 import { Drawing, type SymbolName } from './symbols';
 import { Bullets, Details, Inside, Outside, Row } from './ui';
 
@@ -36,7 +37,7 @@ const OfHundred = ({ percent }: { percent: number }) => (
 );
 
 /** What a work found, and the words of its authors that prove it. */
-export const Findings = ({ found }: { found: Digest['found'] }) => (
+export const Findings = ({ found, tell = asItIs }: { found: Digest['found']; tell?: Tell }) => (
   <>
     <ul>
       {found.map(({ text, share }) => (
@@ -49,7 +50,7 @@ export const Findings = ({ found }: { found: Digest['found'] }) => (
               <OfHundred percent={share.percent} />
             </div>
           )}
-          <p className="max-w-text">{text}</p>
+          <p className="max-w-text">{tell(text)}</p>
         </Row>
       ))}
     </ul>

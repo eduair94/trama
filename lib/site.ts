@@ -64,6 +64,7 @@ export const SECTIONS = [
       { href: '/tratamientos', label: 'Tratamientos', about: 'Qué se autoriza, qué se cubre y quién lo indica' },
       { href: '/tratamientos/medicamentos', label: 'Medicamentos', about: 'Cuáles hay en el país y quién los puede indicar' },
       { href: '/datos', label: 'Datos', about: 'Cifras oficiales y cómo leerlas' },
+      { href: '/datos/inversion', label: 'Inversión', about: 'Cuánto destina el Estado y qué medicamentos compra' },
       { href: '/investigacion', label: 'Investigación', about: 'Tesis, artículos y qué falta estudiar' },
       { href: '/recursos', label: 'Webs y recursos', about: 'Páginas oficiales y fuentes confiables' },
       { href: '/profesionales', label: 'Profesionales', about: 'Normativa, llamados y cursos' },

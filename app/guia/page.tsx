@@ -49,7 +49,7 @@ export default function Guide() {
       >
         {(Object.keys(AUDIENCES) as Audience[]).map((audience) => (
           <Section key={audience} id={audience} title={AUDIENCES[audience]}>
-            <StepList steps={GUIDE[audience]} />
+            <StepList steps={GUIDE[audience]} medicines />
           </Section>
         ))}
       </Columns>

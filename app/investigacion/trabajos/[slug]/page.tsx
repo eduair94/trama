@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { HelpBox, Report, WayList, Ways } from '@/components/blocks';
+import { AboutMedicineLinks, asItIs, tellingMedicines } from '@/components/medicine';
 import { ActionsOf } from '@/components/practice';
 import { GapLinks, WorkList } from '@/components/research';
 import { Box, Columns, Heading, Inside, JsonLd, Outside, Section, Small } from '@/components/ui';
@@ -58,6 +59,9 @@ export default async function WorkPage({ params }: Props) {
   const reason = reasonOf(work);
   const near = reason ? nearTo(work) : [];
   const terms = digest ? termsOf(digest) : [];
+  const { tell, some } = work.themes.some(isDelicateTheme)
+    ? { tell: asItIs, some: false }
+    : tellingMedicines(digest ? [...digest.found.map(({ text }) => text), digest.sums?.conclusion ?? '', digest.did] : []);
   const gaps = GAPS.filter((gap) => gap.works.includes(work.id));
   const who = [...work.ages.map((key) => AGES[key]), ...work.groups.map((key) => GROUPS[key]), ...work.departments];
   return (
@@ -129,7 +133,7 @@ export default async function WorkPage({ params }: Props) {
           <>
             {digest.found.length > 0 ? (
               <Section title="Qué encontró">
-                <Findings found={digest.found} />
+                <Findings found={digest.found} tell={tell} />
                 {digest.sums?.chart && <WorkChart chart={digest.sums.chart} work={work} />}
               </Section>
             ) : (
@@ -143,14 +147,15 @@ export default async function WorkPage({ params }: Props) {
             )}
             {digest.sums?.conclusion && (
               <Section title="Qué se puede concluir">
-                <p className="max-w-text">{digest.sums.conclusion}</p>
+                <p className="max-w-text">{tell(digest.sums.conclusion)}</p>
               </Section>
             )}
             <Section title="Qué aporta a la salud mental">
               <Contributions adds={digest.adds} />
             </Section>
             <Section title="Qué hicieron">
-              <p className="max-w-text">{digest.did}</p>
+              <p className="max-w-text">{tell(digest.did)}</p>
+              {some && <AboutMedicineLinks />}
               {who.length > 0 && <Small muted>A quiénes o qué lugares mira: {who.join(', ')}.</Small>}
               {work.shared && <Small muted>Estudió varios países, y Uruguay es uno de ellos.</Small>}
             </Section>

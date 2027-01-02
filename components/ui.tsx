@@ -437,6 +437,7 @@ export const Outside = ({
   lang,
   alone,
   apart,
+  title,
   children,
   className = 'link',
 }: {
@@ -444,12 +445,14 @@ export const Outside = ({
   lang?: string;
   alone?: boolean;
   apart?: boolean;
+  title?: string;
   children: ReactNode;
   className?: string;
 }) => (
   <a
     href={href}
     lang={lang}
+    title={title}
     rel="noopener external"
     className={cx(alone && 'outside inline-block py-2.5 text-balance', alone && (apart ? '-mb-1.5' : '-my-1.5'), className)}
   >

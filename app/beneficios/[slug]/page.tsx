@@ -64,7 +64,7 @@ export default async function BenefitPage({ params }: Props) {
           <p>{benefit.mental}</p>
           {caveat && <p>{caveat}</p>}
         </Box>
-        <Part id="da" title="Qué te da" items={benefit.gives} />
+        <Part id="da" title="Qué te da" items={benefit.gives} medicines />
         <Part id="quien" title="Quién lo puede pedir" items={benefit.who} />
         <Part id="papeles" title="Qué llevar" items={benefit.papers} />
         <Part id="pasos" title="Cómo se pide" items={benefit.steps} ordered />
@@ -84,7 +84,7 @@ export default async function BenefitPage({ params }: Props) {
           </Section>
         )}
         <Part id="plazos" title="Cuánto tarda y cuánto dura" items={time ? [time] : []} />
-        <Part id="costo" title="Cuánto cuesta" items={cost ? [cost] : []} />
+        <Part id="costo" title="Cuánto cuesta" items={cost ? [cost] : []} medicines />
         {ifDenied && (
           <Section id="negado" title="Si te lo niegan">
             <p>

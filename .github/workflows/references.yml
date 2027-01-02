@@ -1,7 +1,7 @@
 name: References of the treatments page
 
 # Every Monday: are the articles behind the explanations of /tratamientos still the same, and does the online register of
-# the ministry answer? Is there something new for /profesionales/novedades? It publishes nothing. A red run means there is something to do: the last step says what.
+# the ministry answer? Is there something new for /profesionales/novedades? Does each medicine still have its page in MedlinePlus? It publishes nothing. A red run means there is something to do: the last step says what.
 
 on:
   schedule:
@@ -13,6 +13,8 @@ on:
       - pipeline/novelties.ts
       - content/references.json
       - content/novelties-seen.json
+      - pipeline/medicine-pages.ts
+      - content/medicine-pages.json
       - .github/workflows/references.yml
 
 permissions:
@@ -32,8 +34,8 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run jobs --silent -- references novelties | tee "$RUNNER_TEMP/log.txt"
+      - run: npm run jobs --silent -- references novelties medicines | tee "$RUNNER_TEMP/log.txt"
       - name: What changed, and what to do about it
         run: |
-          git diff -- content/references.json content/novelties-seen.json
+          git diff -- content/references.json content/novelties-seen.json content/medicine-pages.json
           if grep '^REVISAR' "$RUNNER_TEMP/log.txt" | sed 's/^/::error::/'; then exit 1; fi
