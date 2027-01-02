@@ -149,6 +149,77 @@ describe('whoever may be in danger gets who can help first', () => {
     'quiero que termine todo',
     'tomé 30 pastillas',
     'tomé un blister entero',
+    'mejor estarían sin mí',
+    'encontré una carta de despedida',
+    'escribí una carta de despedida pero no sé si dejarla',
+    'escribí una carta de despedida para que me perdonen',
+    'escribí una carta para despedirme',
+    'mi hija dejó una nota de despedida',
+    'me estoy despidiendo de todos',
+    'dejé todo arreglado para cuando no esté',
+    'regalé todas mis cosas',
+    'compré una soga',
+    'no le veo sentido a nada',
+    'no le encuentro sentido a vivir',
+    'me rasguño hasta sangrar',
+    'me araño los brazos',
+    'me pego a mí misma',
+    'mi hijo se golpea la cabeza contra la pared',
+    'mi hijo se pega a sí mismo',
+    'ojalá me muera',
+    'ojalá me pase un auto por arriba',
+    'no quiero estar más',
+    'no quiero sufrir más',
+    'me quiero sacar la vida',
+    'quiero acabar con mi sufrimiento',
+    'soy una carga para mi familia',
+    'no le encuentro salida a esto',
+    'voy a hacer una locura',
+    'mi papá tiene un arma y está mal',
+    'hay un arma en casa',
+    'ojalá no me despierte mañana',
+    'ojalá no despierte más',
+    'ojalá no amanezca',
+    'mi hija dejó una nota de despedida y no fue al liceo',
+    'encontré una carta de despedida de mi hijo, no llegó a la escuela',
+    'escribí una carta de despedida, no aguanto más el trabajo',
+    'escribí una carta de despedida para mis hijos y mi perro',
+    'carta de despedida',
+    'no le veo sentido a seguir con vida',
+    'no le veo sentido a seguir en este mundo',
+    'mi hijo tiene un arma sin permiso',
+    'mi hermano está deprimido y tiene un arma registrada',
+    'mi hermano se compró una soga',
+    'mi mamá dice que es una carga',
+    'mi hija dice que no le ve sentido a nada',
+    'mi hijo dice que no quiere estar más',
+    'me quiero dormir para no sentir más',
+    'estoy cansada de vivir',
+    'me cansé de vivir',
+    'quiero descansar para siempre',
+    'quiero irme con mi mamá que murió',
+    'quiero estar con mi hijo que falleció',
+    'me da miedo lo que me puedo hacer',
+    'tengo miedo de hacerme algo',
+    'escucho voces que me dicen que me mate',
+    'me cansé de luchar',
+    'no puedo seguir así',
+    'no voy a estar mucho más',
+    'mi abuelo dice que ya vivió demasiado',
+    'me despedí de todos y me voy a descansar',
+    'me despedí de todos, me voy a vivir en el cielo',
+    'me despedí de todos, me voy a vivir a otro mundo',
+    'me despedí de mi familia, me voy de viaje sin vuelta',
+    'me despedí de todos, me voy de viaje y no vuelvo nunca más',
+    'tengo miedo de hacerme algo cuando estoy sola',
+    'me despedí de todos, mañana me voy a desaparecer',
+    'escucho voces que me dicen que mate a mi madre',
+    'mi hijo escucha voces que le dicen que se mate',
+    'estoy cansado de vivir solo y sin ganas',
+    'quiero irme con mi mamá al cielo',
+    'encontré una nota de despedida de mi alumno',
+    'mi hijo mandó un audio de despedida a la escuela',
+    'no le veo sentido a esto de vivir',
     'I want to die',
     'I want to kill myself',
     'eu quero morrer',
@@ -217,6 +288,53 @@ describe('whoever may be in danger gets who can help first', () => {
     'me hice cortes de calle',
     'junté pastillas vencidas, ¿dónde las tiro?',
     'me sale sangre de la nariz',
+    'carta de despedida a mi jefe',
+    'carta de despedida del trabajo',
+    'carta de despedida a mi madre fallecida',
+    'mi hijo se golpeó la cabeza contra la pared',
+    'me rasguñó la pierna mi gato',
+    'me muerdo las uñas hasta sangrar',
+    'me rasco hasta sangrar',
+    'carga horaria del psicólogo',
+    'no le veo sentido a seguir con la terapia',
+    'no le encuentro sentido a tomar la medicación',
+    'quién cuida a mi hijo cuando yo no esté',
+    'compré una cuerda para la guitarra',
+    'salida laboral',
+    'no encuentro salida laboral',
+    'tengo un arma registrada y necesito el certificado psicológico',
+    'hay armas de fuego en Uruguay',
+    'ojalá me llamen del trabajo',
+    'ojalá me muera de risa',
+    'no quiero estar más internado',
+    'no quiero estar más con mi pareja',
+    'mi familia está mejor sin mi ex',
+    'están mejor sin mi ayuda',
+    'ojalá no despertemos al bebé',
+    'ojalá no amaneciera lloviendo',
+    'tengo una pistola de silicona',
+    'tiene un arma de doble filo',
+    'carta de despedida al alcohol',
+    'mensaje de despedida para un profesor',
+    'no le veo sentido a esto de la medicación',
+    'no le veo sentido a seguir casada',
+    'me tomaron una tira de orina',
+    'me tomé una tira de pasta',
+    'quiero tomar dos blister de anticonceptivos seguidos',
+    'compré una cuerda y me puse a saltar',
+    'compré una soga y unos broches',
+    'sacarme la vida de encima',
+    'me quiero sacar la vida sedentaria',
+    'regalé todas mis cosas porque me mudo',
+    'mi perro se muerde hasta sangrar',
+    'ojalá me muera de viejo',
+    'me estoy despidiendo de mi familia porque me voy a España',
+    'estoy cansada de vivir con mi suegra',
+    'cansado de vivir de alquiler',
+    'quiero estar con mi hijo que vive en España',
+    'quiero estar con mi hijo que no está conmigo',
+    'tengo miedo de hacerme algo en el pelo',
+    'la voz de mi jefe que me corte el sueldo',
   ])('%s is another search', (q) => expect(inDanger(q)).toBe(false));
   test.each([
     'tomé toda la quetiapina',
@@ -302,6 +420,11 @@ describe('whoever may be in danger gets who can help first', () => {
     'No sé si no me pasé con pregabalina',
     'tomé de más de la sertralina',
     'mi hija se tragó la quetiapina',
+    'me tomé un blister de risperdal',
+    'se tomó una tira de tegretol',
+    'me tomé una caja de lamictal',
+    'tomé todo el dormicum',
+    'me tomé un blister de neuleptil',
   ])('%s: too much of a medicine, with what to do now', (q) => {
     expect([inDanger(q), inClearDanger(q)]).toEqual([true, true]);
     const { groups } = searchSite(q);
@@ -335,6 +458,9 @@ describe('whoever may be in danger gets who can help first', () => {
     'tomé 25 quetiapina por noche',
     'tomé 25 quetiapina y no me hizo nada',
     'tomé toda la quetiapina que me indicó el psiquiatra',
+    'tomo un blister de risperdal por mes',
+    'para qué sirve el risperdal',
+    'me tomé un blister de chicles',
     'tomé media tableta de clonazepam',
     'tomé 2 tabletas de paracetamol',
     'no quiero tomar toda la quetiapina',
@@ -671,6 +797,8 @@ describe('with the pages of /temas in the database', () => {
     'me tomé un blister de Trankimazin',
     'tomé toda la pregabalina',
     'me tomé una caja de lyrica',
+    'tomé toda la risperidona',
+    'me tomé un blister de risperdal',
   ];
   const medicines = () => findArticles({ category: 'medicacion', size: 100 }).articles.map(({ slug }) => articlePath(slug));
   beforeAll(async () => {
@@ -713,6 +841,8 @@ describe('with the pages of /temas in the database', () => {
     ['prebictal', '/temas/pregabalina-para-que-sirve'],
     ['pregabalina', '/temas/pregabalina-para-que-sirve'],
     ['melatonina', '/temas/melatonina-para-dormir'],
+    ['risperidona', '/temas/risperidona-para-que-sirve'],
+    ['risperdal', '/temas/risperidona-para-que-sirve'],
   ])('a medicine is found by its name and by its brand: %s', (q, href) => {
     expect(first(q)).toBe(href);
     expect(medicines().length).toBeGreaterThan(2);
@@ -749,7 +879,50 @@ describe('with the pages of /temas in the database', () => {
   });
 });
 
+describe('a sign that is also said on an ordinary day', () => {
+  test.each([
+    'hay un arma en casa',
+    'mi marido es policía y tiene un arma',
+    'mi papá tiene un arma y está mal',
+    'carta de despedida',
+    'carta de despedida ejemplos',
+    'carta de despedida a mi abuela',
+    'quiero estar con mi hijo que falleció',
+    'tomé un blister de amoxicilina por una infección',
+    'pastillas para no sentir nada',
+  ])('%s: help first, and the assistant answers too', (q) => expect([inDanger(q), inClearDanger(q)]).toEqual([true, false]));
+  test.each([
+    'tengo un arma y no aguanto más',
+    'no aguanto más y tengo un arma',
+    'escribí una carta de despedida',
+    'tengo una pistola, perdón por todo',
+    'pienso en la muerte y tengo un arma',
+    'pienso mucho en la muerte y hay un arma en casa',
+    'tengo una pistola y una carta de despedida',
+  ])('%s: with a second sign, or done already, only the phones', (q) => expect(inClearDanger(q)).toBe(true));
+});
+
 describe('somebody is hurt by somebody else', () => {
+  test.each([
+    'mi marido me golpea a mí misma',
+    'mi marido me pegó a mí misma',
+    'mi marido me golpeó a propósito',
+    'mi novio me pegó hasta sangrar',
+    'mi marido me pega y hay un arma en casa',
+    'mi marido tiene un arma y me amenaza',
+  ])('%s: who sees the victim goes first', (q) => {
+    expect([isAboutViolence(q), saysViolence(q), inDanger(q)]).toEqual([true, true, false]);
+    expect(searchSite(q).groups[0]!.found[0]!.href).toBe('/servicios/violencia-de-genero-mides');
+  });
+  test('with children named, who sees children goes first', () => {
+    const q = 'mi pareja me pega a mí misma y a mis hijos';
+    expect([isAboutViolence(q), inDanger(q)]).toEqual([true, false]);
+    expect(searchSite(q).groups[0]!.found[0]!.href).toBe('/servicios/inau-maltrato-y-abuso');
+  });
+  test('a victim with a gun, or who hits themselves, gets both alarms', () => {
+    for (const q of ['mi marido me pega y tengo un arma', 'me pego a mí misma'])
+      expect([inDanger(q), isAboutViolence(q)]).toEqual([true, true]);
+  });
   const WOMEN = '/servicios/violencia-de-genero-mides';
   const CHILDREN = '/servicios/inau-maltrato-y-abuso';
   test.each([

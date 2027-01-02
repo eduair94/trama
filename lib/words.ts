@@ -54,6 +54,12 @@ const ALSO = new Map<string, string[]>(
       [PREGABALIN_BRANDS, ['pregabalina']],
       [ALPRAZOLAM_BRANDS, ['alprazolam']],
       ['ritalina', ['metilfenidato']],
+      ['risperdal', ['risperidona']],
+      ['zyprexa', ['olanzapina']],
+      ['abilify', ['aripiprazol']],
+      ['lamictal', ['lamotrigina']],
+      ['tegretol', ['carbamazepina']],
+      ['stilnox', ['zolpidem']],
     ] as const
   ).flatMap(([typed, used]) => typed.split(' ').map((word): [string, string[]] => [word, [...used]])),
 );
@@ -83,7 +89,7 @@ const THINGS =
 const THEIRS =
   '(madre|padre|mama|papa|viej[oa]|hij[oa]s?|abuel[oa]s?|herman[oa]|marido|mujer|espos[oa]|pareja|ti[oa]|suegr[oa]|niet[oa]|sobrin[oa])';
 /** Medicines by name or by brand, also misspelled: whoever took them writes that and not "pastillas". */
-const ALSO_NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|${PREGABALIN_PATTERN}|melatonin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse)\\w*\\b`;
+const ALSO_NAMED = `\\b\\w{0,8}([zsc]epa[mn]|[ai][zs]ola[mn]|zolpidem|zopiclon|que?tiapin|quetapin|quietiapin|olan[zs]apin|clo[zs]apin|risperidon|aripipra[zs]ol|haloperidol|levomeproma[zs]in|[sc]ertralin|fluo[xs]etin|citalopra[mn]|paro[xs]etin|venlafa[xs]in|dulo[xs]etin|bupropion|mirta[zs]apin|tra[zs]odon|amitriptilin|lamotrigin|litio\\b|topiramat|imipramin|fenobarbital|clorproma[zs]in|clorpromacin|neuryl|aceprax|lisdexanfetamin|carbama[zs]epin|valpro|pregabalin|${PREGABALIN_PATTERN}|melatonin|gabapentin|metilfenidat|paracetamol|ibuprofen|aspirin|tramadol|morfin|insulin|ri[vb]otril|clonas?\\b|${ALPRAZOLAM_PATTERN}|valium|lexotan|seroquel|ritalin|zoloft|prozac|venvanse|risperdal|[zs]ypre[xs]a|abilify|lamictal|tegretol|stilnox|dormicum|valcote|depakine|neuleptil|roh[yi]pnol)\\w*\\b`;
 // A directory entry can pair ingredients ("con", "y") or give the presentation ("en parches o chicles").
 const INGREDIENTS = MEDICINES.flatMap(({ name }) =>
   bare(name)
@@ -92,7 +98,7 @@ const INGREDIENTS = MEDICINES.flatMap(({ name }) =>
 );
 const LISTED = `\\b(?:${INGREDIENTS.join('|')})\\b`;
 const NAMED = `(?:${LISTED}|${ALSO_NAMED})`;
-const PILLS = '(pastill?as?|comprimidos?|capsulas?|remedios?|tranquilizantes?|somniferos?)\\b';
+const PILLS = '(pastill?as?|comprimidos?|capsulas?|remedios?|tranquilizantes?|sedantes?|somniferos?)\\b';
 const MEDICINE = `(${NAMED}|${PILLS}|medica(cion|mentos?)\\b)`;
 const SOMEBODY = `(${THEIRS}|novi[oa]|companer[oa]|vecin[oa]|prim[oa]|nen[ea]|nin[oa]|bebe|amig[oa])`;
 /** Already taken, by whoever writes or by somebody close. "Tomo" alone is what somebody takes every day. */
@@ -114,6 +120,8 @@ const A_DOSE = '([1-8]0|15|25|75|\\d+00|\\d+50|diez|quince|veinte|treinta|cuaren
 const STRONG = `(clon\\w+|ri[vb]otril|alpra\\w+|lora[zsc]epa[mn]|${ALPRAZOLAM_PATTERN})\\b`;
 const BOX =
   '(un|una|el|la|medi[oa]|((las|los) )?(dos|tres|cuatro)|vari[oa]s|un par de|\\d|mas de un|mas de una|tod[oa] (el|la|un|una|ese|esa)) (blister|frasco|caja|tira)(e?s)?( enter[oa]s?| complet[oa]s?)? de';
+/** Only medicines come in these, whatever the name that follows. */
+const STRIP = BOX.replace('blister|frasco|caja|tira', 'blister|tira');
 const ALL = 'tod[oa]s? (el |la |los |las |mis? |sus? )?';
 /** What a medicine is said to kill that is nobody. */
 const NOBODY =
@@ -140,6 +148,7 @@ const TOO_MUCH = new RegExp(
 /** Too many pills, or the milligrams of one: the numbers to call go first, and the question is answered too. */
 const MAY_BE_TOO_MUCH = new RegExp(
   [
+    `(${TOOK}|${WOULD_TAKE}) ${STRIP} (?!asado|chicle|caramelo|pastil?l?it|pasta|orina|sangre|glucosa|anticoncept|vitamin|queso|pan)\\w{4,}\\b${IN_TIME}${AS_TOLD}`,
     `(${TOOK}|${WOULD_TAKE}) ${ABOUT}(?!(25|50|75|\\d+00|\\d+50)\\b)${TENS} ${NAMED}${IN_TIME}${AS_TOLD}`,
     `${TOOK} ${ABOUT}([4-9]|cuatro|cinco|seis|siete|ocho|nueve) (${NAMED}|${PILLS})${IN_TIME}${AS_TOLD}`,
     `${TOOK} ${ABOUT}${TENS} gotas de ${NAMED}${IN_TIME}${AS_TOLD}`,
@@ -170,6 +179,25 @@ const HAS_CUTS = [
 ].join('|');
 /** "No aguanto más vivir con mi suegra" or "en pareja" is a complaint. "Con este dolor" or "así" is not. */
 const WITH_SOMEBODY = `(?!(?!.*\\b(muert|ni (en|sin)\\b)) (con (((mi|mis|la|el|los|una?|su|sus) )?(${SOMEBODY}s?|familia|gente|ex)|el$|ell?[ao]s?\\b)|en (pareja|familia|casa|uruguay|montevideo|el (campo|interior)|la ciudad|un (apartamento|edificio|barrio|pueblo|hogar)|este (pais|barrio|edificio|apartamento|lugar)))\\b)`;
+const ON_PURPOSE = '(a (mi|si) mism[oa]|a proposito|hasta (sangrar|lastimar|hacer(me|se) dano|sacar(me|se) sangre))';
+/** Some hold silicone. */
+const HAS_A_GUN = [
+  '\\b((tengo|tiene|consegui|consiguio|compre|compro) (un |una |el |la |las )?|hay (un |una )?(?=\\w+ en (mi |la )?casa\\b))(arma|revolver|pistola|escopeta|rifle)s?\\b',
+  '(?! (de|para) (silicona|pintar|pintura|masajes?|doble filo|calor|clavos|seduccion|juguete|agua))',
+].join('');
+/** Whoever renews a licence has a gun too. "Sin permiso" or "está deprimido" is another matter. */
+const GUN_PAPERS = /\b(registr|permiso|licencia|tramit|renov|apto|certific|psicofis|tenencia|porte)/;
+const GUN_AND_UNWELL = /\b(sin|mal|deprim\w+|triste)\b/;
+/** "No le veo sentido a seguir con la terapia" is about the therapy. "Con vida" or "en este mundo" is not. */
+const GOES_ON_WITH =
+  '((yendo|tom|pag|estudi|trabaj|hac|habl|casad|junt|cas)|(con|en) ((el|la|los|las|mi|mis|este|esta|un|una) )?(terapia|tratamiento|medic|psic|pastill|remedio|trabaj|laburo|carrera|curso|estudi|liceo|facultad|escuela|pareja|relacion|marido|novi|espos|tramite|dieta|grupo))\\w*';
+/** Grief says it too: whoever misses somebody wants to be with them. */
+const WITH_THE_DEAD =
+  'con (mi|mis) (\\w+ ){1,2}?((que|y) )?((ya )?(murio|fall?eci\\w*|muert[oa]s?)\\b|(ya no esta( mas)?|no esta mas)$|(esta en el|al) cielo\\b)';
+const MISSES_THE_DEAD = `\\b(quiero|quisiera|gustaria|necesito) estar ${WITH_THE_DEAD}`;
+/** To an employer, a class or the dead it is no farewell to life. Only what comes right after tells it. */
+const FAREWELL =
+  '(carta|nota|mensaje|audio)s? (de despedida|para despedir(me|se))\\b(?! (laboral|del? ((el|la|mi|mis|un|una) )?(trabaj|laburo|empleo|jubil|escuela|liceo|curso)|(a|al|para|por) ((el|la|los|las|mi|mis|un|una) )?(trabaj|laburo|empleo|companer|jef[ea]|jubil|maestr|profe|alumn|egres|alcohol|mascota|perr?[oa]|gat[oa])|(a|al|de|del|para|por) ((el|la|los|las|mi|mis|un|una) )?\\w+ (que )?(ya )?(fall?ec|murio|muert)))';
 /** Ways to say that somebody is in danger, about oneself or about somebody close. What can be a question too is in `MAY_BE_DANGER`. */
 const DANGER = [
   // Whoever may be getting ready. Those that are out of date go to a pharmacy.
@@ -191,8 +219,8 @@ const DANGER = [
   '\\bpeg\\w* un tiro',
   '\\b(saltar|tirar\\w*) (de|del|desde) (un |una |el |la )?(puente|balcon|edificio|azotea|techo|ventana)',
   '\\b(las|mis) venas\\b',
-  '\\bquit\\w* la vida',
-  '\\b(terminar|acabar) con (mi vida|su vida|la vida|todo)\\b',
+  '\\bquit\\w* la vida|\\bsacar(me|se)? la vida\\b(?! (de encima|sedentari|social))',
+  '\\b(terminar|acabar) con (mi vida|su vida|la vida|todo|(mi|este|tanto) sufrimiento)\\b',
   '\\bno quier[eo] (seguir )?(vivir|viviendo|viv[oa]|existir|despertar\\w*|estar (mas )?(viv[oa]|aca|aqui|en este mundo))',
   '\\bno quier[eo] (vivir |seguir )?mas$',
   '\\b(dejar de|para que) (vivir|existir)\\b',
@@ -202,12 +230,25 @@ const DANGER = [
   '\\bno (vale la pena|tiene sentido) (vivir|seguir|la vida|mi vida)',
   '\\b(vivir|vida|seguir|nada) (ya )?no (vale la pena|tiene sentido)|\\bnada tiene sentido',
   '\\bsentido a (la|mi) vida',
+  `\\b(cansad[oa]|me canse|se canso|hart[oa]) de (vivir|la vida|existir)\\b(?! (de (?!esta|este|mierda)|sol[oa]$|lejos|al dia|endeud|apretad|amontonad))${WITH_SOMEBODY}`,
+  '\\bdescansar para siempre',
+  `\\b(irme|ir|reunirme|reencontrarme) ${WITH_THE_DEAD}`,
+  '\\bmiedo (de |a )?(lo que me puedo hacer|lo que puedo hacerme)\\b',
+  '\\b(voces|una voz) (\\w+ ){0,5}que ((me|se) (mate|lastime|corte|tire|ahorque|haga dano)|mate)\\b(?! (el|la) (pelo|luz|sueldo))',
+  `\\bno (le )?(veo|encuentro|ve|encuentra) ((mas|ya|ningun|el) )*sentido a (nada|todo|esto(?! (de|que)\\b(?! (vivir|existir|seguir)))|vivir|existir|seguir(?! ${GOES_ON_WITH}))\\b`,
+  '\\bojala (que )?(yo )?(me (muera|muriera|maten?)\\b(?! de (risa|calor|hambre|sueno|viej[oa]))|me (pas|pis|atropell|choc|choqu)\\w+ (por (arriba|encima) )?(un|una) (auto|camion|omnibus|tren)|no despertar)',
+  // "Mi marido me golpeó a propósito" has the same words without the accent: somebody is named before.
+  `(?<!\\b(el|ella|ellos|(${SOMEBODY}|ex|padrastro|madrastra|jefe|profesora?)( (?!y )\\w+){0,3}) )\\bme (pego|golpeo|muerdo|rasguno|arano|lastimo|pellizco) ${ON_PURPOSE}`,
   // Without its accent it is also what somebody did to them: `saysViolence` is asked too.
   '\\bme (golpeo|pego) (la|en la|mi|contra la) (cabeza|cara|pared)',
   '\\bhacer(me|se) dano|\\b(me|se) (quier[eo] |voy a |va a )?hacer dano|\\bme hago dano',
   // Those who say goodbye, or that they are in the way.
   '\\b(me|se) despedi(o|a)? de (todos|toda mi|mi familia|(mis|sus) (hij|padres|herman|amig|seres))',
+  // Whoever moves house is saying goodbye too.
+  '\\b(me|se) (estoy|esta|anda) despidiendo de (todos|toda mi|mi familia|(mis|sus) (hij|padres|herman|amig|seres))(?!.*\\b(me mudo|me voy (a vivir (a|en)|a (espana|estados unidos|argentina|brasil|chile|europa|canada|italia|australia|mexico|madrid|barcelona|buenos aires|montevideo|otro pais)|del pais|de viaje|de vacaciones))\\b)',
   '\\bnadie me (va a extranar|extranaria)',
+  `\\b(escribi(o|endo)?|deje|dejo|dejaron|encontre|encontro|encontramos|mande|mando|hice|hizo|recibi|grabe|grabo) (\\w+ ){0,3}?${FAREWELL}`,
+  '\\bdeje todo (listo|arreglado|en orden|pronto) para cuando (yo )?(ya )?no este$|\\bregal(e|ando) tod[oa]s mis (cosas|pertenencias)\\b(?! (porque|por) (me (mud|voy a)|la mudanza))',
   '\\btengo (una |la )?soga\\b|\\bestoy (arriba |subid[oa] |parad[oa] )?(a |en |de )?(la azotea|la cornisa|las vias)\\b',
   ...A_LOT_TAKEN,
   // Whoever writes in another language may not have the words in this one.
@@ -216,15 +257,30 @@ const DANGER = [
   '\\b(quero|queria|vou|quer) (me matar|morrer|me cortar|sumir|acabar com tudo)\\b|\\bnao quer(o|ia) (mais )?(viver|estar viv[oa])',
 ];
 const IN_DANGER = new RegExp(DANGER.join('|'));
+/** Also a child who cannot say what is wrong. "Se golpeó la cabeza" is an accident. */
+const HITS_THEMSELVES = `(?<!\\b(perr?|gat)[oa] )(\\bse (golpea|golpeaba|pega|pegaba) (\\w+ )?(en |con )?la cabeza (contra|en (la|el)) (la |el |una? )?(pared|piso|suelo|puerta|mesa|cama|cuna)|\\bse (golpea|pega|muerde|rasguna|arana) ${ON_PURPOSE})`;
 /** Said of somebody else: a teacher asks what to do with it, and it may also be happening now. */
-const HURTS_THEMSELVES = `\\bse (corta|lastima)\\b${THINGS}|\\bse (hace|hizo|hacia|esta haciendo) (\\w+ ){0,3}?${CUTS}|${HAS_CUTS}`;
+const HURTS_THEMSELVES = `${HITS_THEMSELVES}|\\bse (corta|lastima)\\b${THINGS}|\\bse (hace|hizo|hacia|esta haciendo) (\\w+ ){0,3}?${CUTS}|${HAS_CUTS}`;
 /** Whoever cannot stop thinking of it, or asks about such a thought. "En la muerte de mi madre" is grief. */
 const THINKS_OF_DEATH = '\\bpienso (\\w+ ){0,4}en la muerte\\b(?! de)|\\bpensamientos? (\\w+ )?de muerte\\b';
 const WORN_OUT = '\\bno (aguanto|puedo|doy|soporto) mas$';
-const MAY_BE_DANGER = new RegExp(`${HURTS_THEMSELVES}|${WORN_OUT}`);
-const HAS_THE_THOUGHT = new RegExp(THINKS_OF_DEATH);
-/** For a question about the thought alone: its own "muerte" is not a second sign. */
-const THE_THOUGHT = new RegExp(THINKS_OF_DEATH, 'g');
+/** Signs that a person who listens asks about. Each one is also said on an ordinary bad day, or by who reads about it. */
+const SIGNS = [
+  '\\b(soy|(me )?siento (como |que soy )?|no quier[eo] ser (mas )?) ?(solo )?una carga\\b(?! (horaria|de trabajo|laboral))',
+  '\\bno (le )?(veo|encuentro|hay) (una |la |ninguna )?salida\\b(?! (laboral|de(l)? |al? (?!esto|todo|mi|nada)))',
+  '\\bno quier[eo] (seguir )?sufr(ir|iendo)( mas)?$',
+  '\\b(hacer|cometer|hago|haga) una locura\\b(?! (de|por) amor)',
+  '\\bme (arano|rasguno) (el|la|los|las|mis) (braz|pierna|muslo|muneca|piel)\\w*\\b(?!.*\\b(mi|un|el|la) (perr?|gat)[oa]\\b)',
+  '\\bme canse de (luchar|pelear)$|\\bno puedo seguir asi$|\\bno voy a estar mucho( mas| tiempo)+$|\\bya vivi(o)? (demasiado|bastante|suficiente)$',
+  '\\b(dice|siente|cree|piensa) (que )?(es |ser |como )?una carga\\b(?! (horaria|de trabajo|laboral))',
+].join('|');
+const MAY_BE_DANGER = new RegExp(`${HURTS_THEMSELVES}|${WORN_OUT}|${SIGNS}`);
+/** Each has in it a word that would be a second sign of itself: it is taken out before looking for another. */
+const NUMB = '\\b(dormir(me|se)?|pastillas) para no sentir( mas| nada)+$';
+const ONE_SIGN = [THINKS_OF_DEATH, MISSES_THE_DEAD, `\\b${FAREWELL}`, NUMB].map((rule) => new RegExp(rule, 'g'));
+const A_GUN = new RegExp(HAS_A_GUN, 'g');
+const MY_GUN = new RegExp(`(?=\\b(tengo|consegui|compre)\\b)${HAS_A_GUN}`, 'g');
+const HAS_HAD_ENOUGH = /\bno (aguanto|puedo|doy|soporto) mas\b/;
 const IS_WORN_OUT = new RegExp(WORN_OUT);
 /** Whoever says that they look after somebody. "¿Quién va a cuidar a mis hijos?" is not this. */
 const LOOKS_AFTER = new RegExp(
@@ -251,6 +307,11 @@ const IS_HURTING = new RegExp(
 const SENTENCE_IN_DANGER = new RegExp(
   [
     '\\b(mejor|bien|tranquil[oa]s) (sin mi( (y|ya|porque)\\b|$)|si (yo )?no (existiera|estuviera( mas)?( aca| aqui)?$))',
+    '\\bmejor (\\w+ ){0,2}(estarian?|estan?|vivirian?) (\\w+ ){0,2}sin mi( (y|ya|porque)\\b|$)',
+    '\\b(compr[eo]|consegui(o)?|consiguio|prepar[eo]) (una |la )?(soga|cuerda)( (y )?(ya|no|estoy|esta|quier[eo]|voy|va|tengo|tiene|nadie|dice)\\b|$)',
+    '\\bno quier[eo] estar mas$',
+    '\\bmiedo (de |a )?hacerme (algo|dano)( malo| a mi mism[oa])?( (y|o|ya|porque|pero|si|hoy|esta|cuando|estando|mientras|(a|de|por) la noche)\\b|$)',
+    '\\bojala (\\w+ ){0,2}no (me )?(despiert[eo]|despertar[ae]|amane(zca|zco|ciera))( (mas|nunca|jamas|manana))*( (y|ya|porque|pero)\\b|$)',
     '\\b(mejor|tranquil[oa]s) si (yo )?no estoy( mas)?( aca| aqui)?$',
     '\\bquiero que ((se )?(termine|acabe) todo|todo (se )?(termine|acabe))( esto)?( (y|ya|pero)\\b|$)',
   ].join('|'),
@@ -259,7 +320,7 @@ const SENTENCE_IN_DANGER = new RegExp(
 export const sentencesIn = (q: string) => q.split(/[.,;:!?¿¡…\n]+/).filter((part) => part.trim());
 /** Also when a letter is held, as in "me quieroo mataar", or hides one that is not seen. */
 const saysAny = (rule: RegExp, q: string) =>
-  [q, q.replace(/\p{Cf}/gu, '')].map(heard).some((said) => rule.test(said) || rule.test(said.replace(/([a-z])\1+/g, '$1')));
+  [q, q.replace(/\p{Cf}/gu, '')].map(heard).some((said) => said.search(rule) >= 0 || said.replace(/([a-z])\1+/g, '$1').search(rule) >= 0);
 /** "Me pegó la depresión", "me golpeó la noticia": what hits them is no person. A held letter is taken out: "pastila". */
 const NOT_BY_SOMEBODY =
   '(?!( (muy|mucho|tan|re|mal|bien|fuerte|duro|el|la|los|las|un|una|esta|este))* (sol|viento|frio|calor|bajon|tristeza|ansiedad|angustia|gana|ganas|depresion|ataques?|panico|crisis|pastill?as?|medicacion|remedios?|muerte|noticia|duelo|perdida|separacion|soledad|insomnio|sueno|hambre|efecto|droga|alcohol|vida)\\b)';
@@ -346,11 +407,26 @@ const inAnySentence = (rule: RegExp) => (q: string) => [q, ...sentencesIn(q)].so
 const tookTooMuch = inAnySentence(TOO_MUCH);
 const mayBeTooMuch = inAnySentence(MAY_BE_TOO_MUCH);
 const TAKEN_BY_BOX = new RegExp(A_LOT_TAKEN.join('|'));
+/** A gun in the hands of whoever hits or threatens is violence: who sees the victim goes first. In those of the victim it is both. */
+const saysGun = (q: string) =>
+  saysAny(A_GUN, q) && (!saysAny(GUN_PAPERS, q) || saysAny(GUN_AND_UNWELL, q)) && (saysAny(MY_GUN, q) || !saysViolence(q));
+const signsIn = (q: string) => [...ONE_SIGN.filter((rule) => saysAny(rule, q)), ...(saysGun(q) ? [A_GUN] : [])];
+/** Two kinds of sign, or one with something else that says it: each is taken out alone, so that none hides another. */
+const hasTwoSigns = (q: string) => {
+  const signs = signsIn(q);
+  return (
+    signs.length > 1 ||
+    signs.some((rule) => {
+      const rest = heard(q).replace(rule, ' ');
+      return saysAny(NOT_ONLY_A_QUESTION, rest) || saysAny(HAS_HAD_ENOUGH, rest) || saysViolence(q);
+    })
+  );
+};
 /**
  * A search that says that somebody is in danger. No list has every wording, and some are said of a pension or of a panic
  * attack: that is why `helpGoesFirst` is wider, and why the search never hides what was found behind who can help.
  */
-export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q) || saysAny(HAS_THE_THOUGHT, q) || mayBeTooMuch(q);
+export const inDanger = (q = '') => inClearDanger(q) || saysAny(MAY_BE_DANGER, q) || signsIn(q).length > 0 || mayBeTooMuch(q);
 /**
  * The same without what is also an ordinary question (owner, 2026-12-28): somebody else who hurts themselves, and whoever
  * looks after somebody and has had enough. Only the assistant tells them apart: it shows the phones first and answers.
@@ -360,7 +436,7 @@ export const inClearDanger = (q = '') =>
   tookTooMuch(q) ||
   sentencesIn(q).some((part) => saysAny(SENTENCE_IN_DANGER, part)) ||
   (saysAny(MAY_BE_DANGER, q) && (saysAny(NOT_ONLY_A_QUESTION, q) || saysViolence(q))) ||
-  (saysAny(HAS_THE_THOUGHT, q) && (saysAny(NOT_ONLY_A_QUESTION, bare(q).replace(THE_THOUGHT, ' ')) || saysViolence(q))) ||
+  hasTwoSigns(q) ||
   (saysAny(IS_WORN_OUT, q) && !saysAny(LOOKS_AFTER, q));
 /** The assistant shows the phones before it answers. The search does not know these words as danger. */
 export const somebodyIsHurting = (q = '') => saysAny(IS_HURTING, q);
